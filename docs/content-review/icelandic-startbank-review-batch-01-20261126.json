@@ -1,0 +1,1985 @@
+{
+  "id": "icelandic-startbank-review-batch-01-20261126",
+  "owner": ":16",
+  "dependsOnDraft": {
+    "pullRequest": 378,
+    "startBankCandidate": "efa59508aa45dc3a624c62ffd2f3c9ae4d6570200a85c3c3a5b0a468d8902f43"
+  },
+  "baseMainAtPassStart": "5b9095978b5225d987ddaa0276b5d30ebd79db35",
+  "stage": "pending-independent-language-review-not-runtime",
+  "language": "is",
+  "batch": {
+    "level": "easy",
+    "selected": 50,
+    "totalEasyInFrozenStartBank": 80,
+    "remainingEasyAfterBatch": 30,
+    "firstEntryId": "is.ordinary.01.06",
+    "lastEntryId": "is.ordinary.11.19",
+    "nextEntryId": "is.ordinary.11.22",
+    "sha256": "cda80ed1ed403f03749a48a8c1f22757929366c82813ddb2a43e156bf68fcae6"
+  },
+  "acceptanceSummary": {
+    "accepted": 0,
+    "pending": 50,
+    "rejected": 0
+  },
+  "net": {
+    "reusedVocabulary": 50,
+    "newlyAuthoredVocabulary": 0,
+    "newGrammarExercises": 0,
+    "newMainEntries": 0,
+    "newVerifiedPlayableProductionEntries": 0
+  },
+  "items": [
+    {
+      "sequence": 1,
+      "entryId": "is.ordinary.01.06",
+      "sourcePath": "content/source/icelandic-01.json",
+      "sourceBlob": "fe4a3cdd795ba198e82c04cccb97d9677e59899b",
+      "sourceRowSha256": "4c75ed0240d2e98227ad375e8a0459427808fb0b33726f5d7ab6eedb7ff3aec7",
+      "conceptId": "subject.animal.mouse",
+      "displayWord": "MÚS",
+      "acceptedAnswer": "MÚS",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Kort konkret djurnamn med tre bokstäver;ú behålls som egen bokstav.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Ett litet gnagande djur med lång svans och spetsig nos.",
+          "vague": "Ett litet prassel bakom skåpet kan komma från en oväntad gnagande gäst."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Lítið nagdýr með langan hala.",
+          "vague": "Lítið dýr skýst undir skápinn og nagar korn."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Samma avgränsade konkreta betydelse som den sparade referensposten;egen isländsk lemma,genus,nivå och egna direkt/vagt-par. Inga främmande böjningsformer används som isländska svar."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 2,
+      "entryId": "is.ordinary.01.07",
+      "sourcePath": "content/source/icelandic-01.json",
+      "sourceBlob": "fe4a3cdd795ba198e82c04cccb97d9677e59899b",
+      "sourceRowSha256": "b51aa3af0d69c53745bd60549aaf1700996b990459a4726af42db965f1a752b5",
+      "conceptId": "core.sheep",
+      "displayWord": "KIND",
+      "acceptedAnswer": "KIND",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra vanliga bokstäver och en konkret djurbetydelse;inte engelsk kind.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Ulligt djur på ängen",
+          "vague": "En varm tröja kan börja sin resa när ullen klipps på ängen."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Húsdýr með ull sem er klippt af því.",
+          "vague": "Á túninu heyrist jarm og úr ullinni má búa til garn."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Samma avgränsade konkreta betydelse som den sparade referensposten;egen isländsk lemma,genus,nivå och egna direkt/vagt-par. Inga främmande böjningsformer används som isländska svar."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 3,
+      "entryId": "is.ordinary.01.11",
+      "sourcePath": "content/source/icelandic-01.json",
+      "sourceBlob": "fe4a3cdd795ba198e82c04cccb97d9677e59899b",
+      "sourceRowSha256": "43491783337090f64e0edfb37ceff6f8d8ece9cc4df1e27aa03ae042af0816d3",
+      "conceptId": "core.apple",
+      "displayWord": "EPLI",
+      "acceptedAnswer": "EPLI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Kort konkret fruktnamn med stabil bokstavsföljd;pl-klustret behålls.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En rund frukt med kärnor, som växer på träd och kan vara röd, grön eller gul.",
+          "vague": "Av denna frukt kan man göra mos eller fyllning till en paj."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Ávöxtur sem vex á eplatré og hefur kjarna með fræjum.",
+          "vague": "Þú bítur í rauðan eða grænan ávöxt og skilur kjarnann eftir."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": true,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Samma avgränsade konkreta betydelse som den sparade referensposten;egen isländsk lemma,genus,nivå och egna direkt/vagt-par. Inga främmande böjningsformer används som isländska svar."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 4,
+      "entryId": "is.ordinary.01.12",
+      "sourcePath": "content/source/icelandic-01.json",
+      "sourceBlob": "fe4a3cdd795ba198e82c04cccb97d9677e59899b",
+      "sourceRowSha256": "dea55c6f47afec0fb0b538c3f720f6d3b3abff1aba9d84808e0800afe3bbd442",
+      "conceptId": "core.egg",
+      "displayWord": "EGG",
+      "acceptedAnswer": "EGG",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Tre bokstäver i en konkret grundform;dubbel-g ska behållas.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Något som en höna lägger, med skal och en gula och vita inuti.",
+          "vague": "Det kan kokas i sitt skal eller knäckas i en stekpanna."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Hlutur með skurn sem fugl verpir og ungi getur vaxið í.",
+          "vague": "Þegar skurnin brotnar sést gul miðja í glærum vökva."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Samma avgränsade konkreta betydelse som den sparade referensposten;egen isländsk lemma,genus,nivå och egna direkt/vagt-par. Inga främmande böjningsformer används som isländska svar."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 5,
+      "entryId": "is.ordinary.01.13",
+      "sourcePath": "content/source/icelandic-01.json",
+      "sourceBlob": "fe4a3cdd795ba198e82c04cccb97d9677e59899b",
+      "sourceRowSha256": "d278919cfb14dca06fb71edd343269db2e30d962b24a71a10ca7f91407361538",
+      "conceptId": "legacy.sv.0183",
+      "displayWord": "BÓK",
+      "acceptedAnswer": "BÓK",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Tre bokstäver i en konkret grundform;ó får inte försvinna vid normalisering.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Sammanbundna sidor med text eller bilder att läsa.",
+          "vague": "Du bläddrar för att komma vidare i texten eller bilderna."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Hlutur með síðum sem hægt er að lesa.",
+          "vague": "Þú flettir áfram til að sjá hvernig sagan endar."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Samma avgränsade konkreta betydelse som den sparade referensposten;egen isländsk lemma,genus,nivå och egna direkt/vagt-par. Inga främmande böjningsformer används som isländska svar."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 6,
+      "entryId": "is.ordinary.01.15",
+      "sourcePath": "content/source/icelandic-01.json",
+      "sourceBlob": "fe4a3cdd795ba198e82c04cccb97d9677e59899b",
+      "sourceRowSha256": "5fa30268c0d0659c095ddb7d57f4f63c8f51d95c279792196cd32a81e5a56efc",
+      "conceptId": "core.sun",
+      "displayWord": "SÓL",
+      "acceptedAnswer": "SÓL",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Kort himlakroppsord med tre bokstäver;ó behålls.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Stjärnan som ger oss dagsljus.",
+          "vague": "På barnets teckning får en rund figur strålar runt sig uppe i hörnet."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Stjarnan sem gefur jörðinni birtu og hita.",
+          "vague": "Þegar skýin færast frá verður bjart og skugginn þinn sést á jörðinni."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Samma avgränsade konkreta betydelse som den sparade referensposten;egen isländsk lemma,genus,nivå och egna direkt/vagt-par. Inga främmande böjningsformer används som isländska svar."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 7,
+      "entryId": "is.ordinary.02.02",
+      "sourcePath": "content/source/icelandic-02.json",
+      "sourceBlob": "cc5541e580f8e099b4e1a8263fa722b770761eac",
+      "sourceRowSha256": "ff337691af84464f2c384e34a959d37c2ed3072294b4a485344ca135bfafbc24",
+      "conceptId": "subject.body.hair",
+      "displayWord": "HÁR",
+      "acceptedAnswer": "HÁR",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Tre bokstäver i konkret massbetydelse;á är en egen bokstav.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Strån som växer på huvudet och kan klippas.",
+          "vague": "Efter besöket hos frisören kan avklippta strån ligga kvar på golvet."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Þræðir sem vaxa úr húðinni, til dæmis á höfðinu.",
+          "vague": "Þú greiðir það á morgnana og getur látið klippa það."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Eget modellbeslut för vald konkret betydelse,nominativ singular/genus,nivå och isländska direkt/vagt-par.12 stödpar återanvänds från exakt samma betydelsereferens;inte ny granskning av dessa stödpar eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 8,
+      "entryId": "is.ordinary.02.05",
+      "sourcePath": "content/source/icelandic-02.json",
+      "sourceBlob": "cc5541e580f8e099b4e1a8263fa722b770761eac",
+      "sourceRowSha256": "9d24e71b3fb2deb8adab250df9fbdf366e54c61fd515a7e01a389e05f1970447",
+      "conceptId": "subject.body.nose",
+      "displayWord": "NEF",
+      "acceptedAnswer": "NEF",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Tre vanliga bokstäver i en konkret kroppslemma.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Den del av ansiktet som du känner lukter med.",
+          "vague": "När doften av nybakade bullar sprider sig kan den hitta ledtråden före ögonen."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Líkamshluti í andlitinu sem þú finnur lykt með.",
+          "vague": "Þú hnerrar og grípur vasaklút þegar þér kitlar í því."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Eget modellbeslut för vald konkret betydelse,nominativ singular/genus,nivå och isländska direkt/vagt-par.12 stödpar återanvänds från exakt samma betydelsereferens;inte ny granskning av dessa stödpar eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 9,
+      "entryId": "is.ordinary.02.15",
+      "sourcePath": "content/source/icelandic-02.json",
+      "sourceBlob": "cc5541e580f8e099b4e1a8263fa722b770761eac",
+      "sourceRowSha256": "c8883d72e8245dbf6d6bae48e4f4df8974e8484172cd697999ea443da0e04fe4",
+      "conceptId": "legacy.sv.0185",
+      "displayWord": "RÚM",
+      "acceptedAnswer": "RÚM",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Tre bokstäver i konkret sovmöbelbetydelse;inte utrymme som homonym.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En möbel som man ligger i för att sova.",
+          "vague": "Madrass och lakan brukar höra till sovplatsen."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Húsgagn sem þú liggur í þegar þú sefur.",
+          "vague": "Dýna, lak og sæng bíða þín þegar kominn er háttatími."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Eget modellbeslut för vald konkret betydelse,nominativ singular/genus,nivå och isländska direkt/vagt-par.12 stödpar återanvänds från exakt samma betydelsereferens;inte ny granskning av dessa stödpar eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 10,
+      "entryId": "is.ordinary.02.16",
+      "sourcePath": "content/source/icelandic-02.json",
+      "sourceBlob": "cc5541e580f8e099b4e1a8263fa722b770761eac",
+      "sourceRowSha256": "3b8098df7f652a09e3c382a34a3e0ced5472ef1bba5040881ed4e4e6e5c3c721",
+      "conceptId": "legacy.sv.0188",
+      "displayWord": "LAMPI",
+      "acceptedAnswer": "LAMPI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Kort konkret föremål och transparent lamp-stam med full isländsk i-form.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Den lyser upp rummet",
+          "vague": "När dagsljuset inte räcker kan den lysa över läsplatsen."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Tæki sem gefur ljós í herbergi.",
+          "vague": "Þú kveikir á honum þegar of dimmt er til að lesa."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Eget modellbeslut för vald konkret betydelse,nominativ singular/genus,nivå och isländska direkt/vagt-par.12 stödpar återanvänds från exakt samma betydelsereferens;inte ny granskning av dessa stödpar eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 11,
+      "entryId": "is.ordinary.02.25",
+      "sourcePath": "content/source/icelandic-02.json",
+      "sourceBlob": "cc5541e580f8e099b4e1a8263fa722b770761eac",
+      "sourceRowSha256": "51b412e23e0514eba05f64504df51632d2b1eec7d4cd0196d66fe1561a0a0b92",
+      "conceptId": "core.banana",
+      "displayWord": "BANANI",
+      "acceptedAnswer": "BANANI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Konkret frukt med enkel bokstavsföljd;full isländsk i-lemma krävs.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En avlång, böjd frukt som ofta har gult skal när den är mogen.",
+          "vague": "Efter mellanmålet ligger ett tomt, flikigt skal kvar bredvid servetten."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Langur, boginn ávöxtur sem hefur oft gult hýði.",
+          "vague": "Þú flettir hýðinu niður áður en þú bítur í mjúkan ávöxtinn."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Eget modellbeslut för vald konkret betydelse,nominativ singular/genus,nivå och isländska direkt/vagt-par.12 stödpar återanvänds från exakt samma betydelsereferens;inte ny granskning av dessa stödpar eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 12,
+      "entryId": "is.ordinary.02.37",
+      "sourcePath": "content/source/icelandic-02.json",
+      "sourceBlob": "cc5541e580f8e099b4e1a8263fa722b770761eac",
+      "sourceRowSha256": "85e3ccfed85809f3c2f34ec7a48a8214bb820ad22ec13495d74866178b99e0fa",
+      "conceptId": "legacy.sv.0195",
+      "displayWord": "LEST",
+      "acceptedAnswer": "LEST",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra bokstäver i vald tåg-betydelse;last/homonymer är inte den valda referensen.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Ett fordon med sammankopplade vagnar som går på räls.",
+          "vague": "Vagnar följer samma spår och resenärer väntar vid perrongen."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Farartæki úr tengdum vögnum sem fer eftir teinum.",
+          "vague": "Farþegarnir bíða á brautarpallinum þar til vagnarnir renna að."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Eget modellbeslut för vald konkret betydelse,nominativ singular/genus,nivå och isländska direkt/vagt-par.12 stödpar återanvänds från exakt samma betydelsereferens;inte ny granskning av dessa stödpar eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 13,
+      "entryId": "is.ordinary.02.45",
+      "sourcePath": "content/source/icelandic-02.json",
+      "sourceBlob": "cc5541e580f8e099b4e1a8263fa722b770761eac",
+      "sourceRowSha256": "a69aaad5835dca2452529ce250151268a254b6f2e5ac03f930765a2c44143b62",
+      "conceptId": "legacy.sv.0209",
+      "displayWord": "SÍMI",
+      "acceptedAnswer": "SÍMI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra bokstäver och en konkret samtalsapparat;í behålls.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Man ringer med den",
+          "vague": "En signal kan tala om att någon långt borta vill prata."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Tæki sem þú notar til að hringja og tala við fólk langt í burtu.",
+          "vague": "Hann hringir og þú svarar til að heyra hver vill tala við þig."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Eget modellbeslut för vald konkret betydelse,nominativ singular/genus,nivå och isländska direkt/vagt-par.12 stödpar återanvänds från exakt samma betydelsereferens;inte ny granskning av dessa stödpar eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 14,
+      "entryId": "is.ordinary.03.03",
+      "sourcePath": "content/source/icelandic-03.json",
+      "sourceBlob": "5eec387c137f39d08660d546f6af75918fa412b5",
+      "sourceRowSha256": "b27fd3ae7a2799e66707ed34f4414a5dbc284993bdab17e780571da7cdffb971",
+      "conceptId": "shared.action.sleep",
+      "displayWord": "SOFA",
+      "acceptedAnswer": "SOFA",
+      "partOfSpeech": "verb",
+      "grammaticalGender": null,
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra enkla bokstäver i vilobetydelsen;inte sofna som betyder somna.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Vila i ett tillstånd där man inte är vaken.",
+          "vague": "Du lägger huvudet på kudden; nästa sak du märker är väckarklockan."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Að hvílast án þess að vera vakandi.",
+          "vague": "Þú leggur höfuðið á koddann og tekur næst eftir vekjaraklukkunni."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individuellt modellbeslut för samma avgränsade handling som referensposten. Exakt isländsk infinitiv utan að;inga böjda former eller alternativa synonymer godkänns automatiskt. Eget isländskt par;stödpar återanvänds utan ny semantisk acceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 15,
+      "entryId": "is.ordinary.03.07",
+      "sourcePath": "content/source/icelandic-03.json",
+      "sourceBlob": "5eec387c137f39d08660d546f6af75918fa412b5",
+      "sourceRowSha256": "5fc1793a50d87f69f3a1f4ed3c6e93aa601b554b7de841d2e03b08d2528b6ac2",
+      "conceptId": "shared.action.dance",
+      "displayWord": "DANSA",
+      "acceptedAnswer": "DANSA",
+      "partOfSpeech": "verb",
+      "grammaticalGender": null,
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Kort konkret rörelseverb med vanlig bokstavsföljd.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Röra kroppen till musik",
+          "vague": "Stolarna skjuts åt sidan och fötterna får följa låtens takt på det fria golvet."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Að hreyfa líkamann í takt við tónlist.",
+          "vague": "Stólarnir eru færðir til hliðar og fæturnir fylgja takti lagsins."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individuellt modellbeslut för samma avgränsade handling som referensposten. Exakt isländsk infinitiv utan að;inga böjda former eller alternativa synonymer godkänns automatiskt. Eget isländskt par;stödpar återanvänds utan ny semantisk acceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 16,
+      "entryId": "is.ordinary.03.08",
+      "sourcePath": "content/source/icelandic-03.json",
+      "sourceBlob": "5eec387c137f39d08660d546f6af75918fa412b5",
+      "sourceRowSha256": "b2e7d6fbb454b6c9f5c26568e9e9c8976fc90aeb02565abe95aeb441ce79bdb6",
+      "conceptId": "shared.action.jump",
+      "displayWord": "HOPPA",
+      "acceptedAnswer": "HOPPA",
+      "partOfSpeech": "verb",
+      "grammaticalGender": null,
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Kort rörelseverb med dubbel-p som behålls.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Lyfta sig upp från marken med benen",
+          "vague": "Pölen ligger mellan dig och stigen; efter ett avstamp är du på andra sidan med torra skor."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Að lyfta sér frá jörðinni með fótunum.",
+          "vague": "Pollur er í veginum en ein snögg hreyfing kemur þér yfir hann með þurra skó."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individuellt modellbeslut för samma avgränsade handling som referensposten. Exakt isländsk infinitiv utan að;inga böjda former eller alternativa synonymer godkänns automatiskt. Eget isländskt par;stödpar återanvänds utan ny semantisk acceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 17,
+      "entryId": "is.ordinary.03.10",
+      "sourcePath": "content/source/icelandic-03.json",
+      "sourceBlob": "5eec387c137f39d08660d546f6af75918fa412b5",
+      "sourceRowSha256": "4c2940e7c7e22e55feb6a5052dc6759f1fc79d3d41a024ff51e22f2334bef8c8",
+      "conceptId": "shared.action.read",
+      "displayWord": "LESA",
+      "acceptedAnswer": "LESA",
+      "partOfSpeech": "verb",
+      "grammaticalGender": null,
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra vanliga bokstäver i full infinitiv.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Förstå skrivna ord och meningar.",
+          "vague": "En lapp på dörren berättar varför butiken är stängd, om du tolkar tecknen på den."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Að skilja skrifuð orð og setningar.",
+          "vague": "Skilti á hurðinni segir hvers vegna búðin er lokuð þegar þú skilur orðin á því."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individuellt modellbeslut för samma avgränsade handling som referensposten. Exakt isländsk infinitiv utan að;inga böjda former eller alternativa synonymer godkänns automatiskt. Eget isländskt par;stödpar återanvänds utan ny semantisk acceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 18,
+      "entryId": "is.ordinary.03.12",
+      "sourcePath": "content/source/icelandic-03.json",
+      "sourceBlob": "5eec387c137f39d08660d546f6af75918fa412b5",
+      "sourceRowSha256": "778dc63ca6ee6ffc3de28c8ab038f5063d920df444275472701409a634923214",
+      "conceptId": "shared.action.bake",
+      "displayWord": "BAKA",
+      "acceptedAnswer": "BAKA",
+      "partOfSpeech": "verb",
+      "grammaticalGender": null,
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra enkla bokstäver och konkret ugnsbetydelse.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Göra bröd eller kakor i ugnen",
+          "vague": "Doften fyller köket medan du väntar på att plåtens bullar ska bli gyllenbruna."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Að búa til brauð eða kökur í ofni.",
+          "vague": "Ilmur fyllir eldhúsið meðan bollurnar á plötunni verða gullnar."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individuellt modellbeslut för samma avgränsade handling som referensposten. Exakt isländsk infinitiv utan að;inga böjda former eller alternativa synonymer godkänns automatiskt. Eget isländskt par;stödpar återanvänds utan ny semantisk acceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 19,
+      "entryId": "is.ordinary.03.13",
+      "sourcePath": "content/source/icelandic-03.json",
+      "sourceBlob": "5eec387c137f39d08660d546f6af75918fa412b5",
+      "sourceRowSha256": "317c014510c1b009ec8ac7b6d760fdae3a954189f5da88178d24d2fba3c77ffe",
+      "conceptId": "shared.action.cook",
+      "displayWord": "ELDA",
+      "acceptedAnswer": "ELDA",
+      "partOfSpeech": "verb",
+      "grammaticalGender": null,
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra vanliga bokstäver;vald matlagningsbetydelse.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Tillreda råvaror så att de blir en måltid.",
+          "vague": "Gästerna kommer snart, så du hackar grönsaker och smakar av det som finns i grytan."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Að búa til mat.",
+          "vague": "Gestirnir koma bráðum svo þú skerð grænmeti og smakkar það sem er í pottinum."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individuellt modellbeslut för samma avgränsade handling som referensposten. Exakt isländsk infinitiv utan að;inga böjda former eller alternativa synonymer godkänns automatiskt. Eget isländskt par;stödpar återanvänds utan ny semantisk acceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 20,
+      "entryId": "is.ordinary.03.27",
+      "sourcePath": "content/source/icelandic-03.json",
+      "sourceBlob": "5eec387c137f39d08660d546f6af75918fa412b5",
+      "sourceRowSha256": "b7c4e62da23915375944cccf723471a5c31f42d34af8c033e68d9b2aacdb6ad7",
+      "conceptId": "beginner.en.verb.talk",
+      "displayWord": "TALA",
+      "acceptedAnswer": "TALA",
+      "partOfSpeech": "verb",
+      "grammaticalGender": null,
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra enkla bokstäver i vald samtalsbetydelse.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Säga ord till någon.",
+          "vague": "Två vänner turas om att berätta om sin dag."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Að segja orð við aðra manneskju.",
+          "vague": "Tveir vinir skiptast á að segja frá deginum sínum."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individuellt modellbeslut för samma avgränsade handling som referensposten. Exakt isländsk infinitiv utan að;inga böjda former eller alternativa synonymer godkänns automatiskt. Eget isländskt par;stödpar återanvänds utan ny semantisk acceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 21,
+      "entryId": "is.ordinary.03.32",
+      "sourcePath": "content/source/icelandic-03.json",
+      "sourceBlob": "5eec387c137f39d08660d546f6af75918fa412b5",
+      "sourceRowSha256": "a2a82136f10a99e3e9dacb87cb8bf246ba9b3f2ad197a64c6283ee7d28a4b339",
+      "conceptId": "beginner.en.verb.give",
+      "displayWord": "GEFA",
+      "acceptedAnswer": "GEFA",
+      "partOfSpeech": "verb",
+      "grammaticalGender": null,
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra enkla bokstäver i vald överlåtelsebetydelse.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Låta någon annan få något.",
+          "vague": "På födelsedagen räcker du över ett paket som någon annan får behålla."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Að láta aðra manneskju fá eitthvað.",
+          "vague": "Í afmælinu réttir þú vininum pakka sem hann má eiga."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individuellt modellbeslut för samma avgränsade handling som referensposten. Exakt isländsk infinitiv utan að;inga böjda former eller alternativa synonymer godkänns automatiskt. Eget isländskt par;stödpar återanvänds utan ny semantisk acceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 22,
+      "entryId": "is.ordinary.06.01",
+      "sourcePath": "content/source/icelandic-06.json",
+      "sourceBlob": "cb6ba9c2b2763d55e1d6efdb52cd281bf46e8b38",
+      "sourceRowSha256": "afe096fe105b6e932a04036bee8ac61c42df3e988f58878a114efbeaf173beaa",
+      "conceptId": "legacy.sv.0153",
+      "displayWord": "ÍS",
+      "acceptedAnswer": "ÍS",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Kort konkret tvåbokstavig form;í behålls och betydelsen är fruset vatten.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Fruset vatten",
+          "vague": "I saftglaset blir den kalla kuben allt mindre medan drycken kyls."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Vatn sem hefur frosið og orðið hart.",
+          "vague": "Kaldur moli í glasinu minnkar þegar drykkurinn kólnar."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Egen isländsk lemma/genus/nivå och eget direkt/vagt-par för exakt den konkreta betydelsen hos referensen.12 stödpar återanvänds utan ny semantisk eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 23,
+      "entryId": "is.ordinary.06.02",
+      "sourcePath": "content/source/icelandic-06.json",
+      "sourceBlob": "cb6ba9c2b2763d55e1d6efdb52cd281bf46e8b38",
+      "sourceRowSha256": "a412de314363620ab7fb9c05ded53464d03109a1f4005e7de6ba51149723cf20",
+      "conceptId": "legacy.sv.0154",
+      "displayWord": "HAF",
+      "acceptedAnswer": "HAF",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Tre vanliga bokstäver i en konkret havsbetydelse.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Ett stort sammanhängande område med saltvatten.",
+          "vague": "Från kusten kan du se ett fartyg försvinna långt bort mot horisonten."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Stórt, samhangandi svæði af söltu vatni.",
+          "vague": "Frá ströndinni sérðu skip hverfa langt úti við sjóndeildarhringinn."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Egen isländsk lemma/genus/nivå och eget direkt/vagt-par för exakt den konkreta betydelsen hos referensen.12 stödpar återanvänds utan ny semantisk eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 24,
+      "entryId": "is.ordinary.06.04",
+      "sourcePath": "content/source/icelandic-06.json",
+      "sourceBlob": "cb6ba9c2b2763d55e1d6efdb52cd281bf46e8b38",
+      "sourceRowSha256": "b29f55df44d3c4c1d1cdf0a9f30fc083f753f99018be88a364583e0711ba33a0",
+      "conceptId": "core.river",
+      "displayWord": "Á",
+      "acceptedAnswer": "Á",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Ett fullständigt substantiv med en bokstav;accenten är nödvändig och betydelsen är vattendrag,inte preposition.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Ett större naturligt vattendrag som rinner i en fåra genom landskapet.",
+          "vague": "Från bron ser du vattnet fortsätta förbi från den ena sidan till den andra."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Náttúrulegt vatnsfall sem rennur um landið til sjávar eða stöðuvatns.",
+          "vague": "Þú stendur á brú og horfir á vatnið renna áfram undir þér."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Egen isländsk lemma/genus/nivå och eget direkt/vagt-par för exakt den konkreta betydelsen hos referensen.12 stödpar återanvänds utan ny semantisk eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 25,
+      "entryId": "is.ordinary.06.06",
+      "sourcePath": "content/source/icelandic-06.json",
+      "sourceBlob": "cb6ba9c2b2763d55e1d6efdb52cd281bf46e8b38",
+      "sourceRowSha256": "6444f4fd35ac0f0133a0e2b1b875f3649e7d910400c9f312a862e5b9e457ca85",
+      "conceptId": "legacy.sv.0149",
+      "displayWord": "GRAS",
+      "acceptedAnswer": "GRAS",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra regelbundna bokstäver i en konkret växtbetydelse.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Låga växter med smala blad som kan täcka en grön yta.",
+          "vague": "Efter klippningen fastnar korta gröna strån under skorna."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Lágar grænar plöntur sem þekja tún eða lóð.",
+          "vague": "Grænir bútar festast við skóna eftir sláttinn."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Egen isländsk lemma/genus/nivå och eget direkt/vagt-par för exakt den konkreta betydelsen hos referensen.12 stödpar återanvänds utan ny semantisk eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 26,
+      "entryId": "is.ordinary.06.19",
+      "sourcePath": "content/source/icelandic-06.json",
+      "sourceBlob": "cb6ba9c2b2763d55e1d6efdb52cd281bf46e8b38",
+      "sourceRowSha256": "20032f257bfdc32ab618929179b11476c84778a863d904ba78770a6fd8b6d208",
+      "conceptId": "subject.body.toe",
+      "displayWord": "TÁ",
+      "acceptedAnswer": "TÁ",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Två bokstäver i konkret kroppsbetydelse;á bevaras.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En av de små, rörliga delarna längst fram på foten.",
+          "vague": "Den kan råka sticka ut genom ett hål längst fram i strumpan."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Einn af litlu hreyfanlegu hlutunum fremst á fætinum.",
+          "vague": "Hún getur stungist út um gat fremst á sokknum."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Egen isländsk lemma/genus/nivå och eget direkt/vagt-par för exakt den konkreta betydelsen hos referensen.12 stödpar återanvänds utan ny semantisk eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 27,
+      "entryId": "is.ordinary.06.27",
+      "sourcePath": "content/source/icelandic-06.json",
+      "sourceBlob": "cb6ba9c2b2763d55e1d6efdb52cd281bf46e8b38",
+      "sourceRowSha256": "dab3588c0637b97503cdd430f799e9fac081f5501fe74e998f9c5134c86cb8ec",
+      "conceptId": "subject.body.forehead",
+      "displayWord": "ENNI",
+      "acceptedAnswer": "ENNI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": null,
+      "level": "easy",
+      "levelReason": "Fyra vanliga bokstäver ochtydlig konkret kroppsdel;dubbel-n behålls.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Del av ansiktet ovanför ögonbrynen",
+          "vague": "När luggen klipps kort kan mer av den här delen av ansiktet bli synlig."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Sá hluti andlitsins sem er fyrir ofan augabrúnirnar.",
+          "vague": "Þegar toppurinn er klipptur stuttur sést meira af þessum hluta andlitsins."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Egen isländsk lemma/genus/nivå och eget direkt/vagt-par för exakt den konkreta betydelsen hos referensen.12 stödpar återanvänds utan ny semantisk eller modersmålsacceptans."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 28,
+      "entryId": "is.ordinary.07.01",
+      "sourcePath": "content/source/icelandic-07.json",
+      "sourceBlob": "126604e3fd036286c3f9f82625187bdaaa8a5c41",
+      "sourceRowSha256": "578152b6a3e52a09f5ad5868cbdb2ae0360965154188f30d7ea885ce3fdd9397",
+      "conceptId": "legacy.sv.0297",
+      "displayWord": "MAMMA",
+      "acceptedAnswer": "MAMMA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Kort vardagligt tilltal;dubbel-m.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En kvinnlig förälder till ett barn.",
+          "vague": "Ett vardagligt namn på den som också kallas mor."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Kunnuglegt orð yfir móður barns.",
+          "vague": "Barnið notar þetta stutta orð þegar það kallar á móður sína."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Own model-selected Icelandic sense,number,gender,level and clue pair.12 existing support pairs reused for this exact reference;not new independent linguistic acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 29,
+      "entryId": "is.ordinary.07.02",
+      "sourcePath": "content/source/icelandic-07.json",
+      "sourceBlob": "126604e3fd036286c3f9f82625187bdaaa8a5c41",
+      "sourceRowSha256": "daa58199a882a9a1a25cfeba29236c24d137cb27a98d70731c3195fbcd9b1910",
+      "conceptId": "legacy.sv.0298",
+      "displayWord": "PABBI",
+      "acceptedAnswer": "PABBI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Kort vardagligt tilltal;dubbel-b.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En manlig förälder till ett barn.",
+          "vague": "Ett vardagligt namn på den som också kallas far."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Kunnuglegt orð yfir föður barns.",
+          "vague": "Barnið notar þetta stutta orð þegar það kallar á föður sinn."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Own model-selected Icelandic sense,number,gender,level and clue pair.12 existing support pairs reused for this exact reference;not new independent linguistic acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 30,
+      "entryId": "is.ordinary.07.03",
+      "sourcePath": "content/source/icelandic-07.json",
+      "sourceBlob": "126604e3fd036286c3f9f82625187bdaaa8a5c41",
+      "sourceRowSha256": "6af4a9a2f2e8377b2a249c2ea03f97bd001e8e43d9640d07cc05c3b1e9264c74",
+      "conceptId": "shared.extra.grandmother",
+      "displayWord": "AMMA",
+      "acceptedAnswer": "AMMA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra vanliga bokstäver;vald gemensam farmor/mormor.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Din mammas eller pappas mamma.",
+          "vague": "Du är hennes barnbarn, oavsett vilken sida av familjen hon finns på."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Móðir móður þinnar eða föður þíns.",
+          "vague": "Þú ert barnabarn hennar, hvorum megin sem hún er í fjölskyldunni."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Own model-selected Icelandic sense,number,gender,level and clue pair.12 existing support pairs reused for this exact reference;not new independent linguistic acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 31,
+      "entryId": "is.ordinary.07.04",
+      "sourcePath": "content/source/icelandic-07.json",
+      "sourceBlob": "126604e3fd036286c3f9f82625187bdaaa8a5c41",
+      "sourceRowSha256": "a22753f8e2df2ff5a031c6e191e61539239505d5c169d1ab0a27708db21a9446",
+      "conceptId": "shared.extra.grandfather",
+      "displayWord": "AFI",
+      "acceptedAnswer": "AFI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Tre bokstäver;vald gemensam farfar/morfar.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Din mammas eller pappas pappa.",
+          "vague": "Du är hans barnbarn, oavsett vilken sida av familjen han finns på."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Faðir móður þinnar eða föður þíns.",
+          "vague": "Þú ert barnabarn hans, hvort sem hann er faðir mömmu eða pabba."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Own model-selected Icelandic sense,number,gender,level and clue pair.12 existing support pairs reused for this exact reference;not new independent linguistic acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 32,
+      "entryId": "is.ordinary.07.16",
+      "sourcePath": "content/source/icelandic-07.json",
+      "sourceBlob": "126604e3fd036286c3f9f82625187bdaaa8a5c41",
+      "sourceRowSha256": "f2f3b5858efa319e333f616bb20488c6b9ef094483a3fb8452934a979d188db6",
+      "conceptId": "subject.clothing.winter-hat",
+      "displayWord": "HÚFA",
+      "acceptedAnswer": "HÚFA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Kort konkret form;ú bevaras.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Mjuk huvudbonad som värmer när det är kallt.",
+          "vague": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Mjúk höfuðflík sem heldur hita á höfði og eyrum.",
+          "vague": "Áður en barnið fer út í snjóinn leitar það að mjúku skjóli fyrir höfuðið."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Own model-selected Icelandic sense,number,gender,level and clue pair.12 existing support pairs reused for this exact reference;not new independent linguistic acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 33,
+      "entryId": "is.ordinary.08.03",
+      "sourcePath": "content/source/icelandic-08.json",
+      "sourceBlob": "70744a45685b45474309a48df465c5f1246129d3",
+      "sourceRowSha256": "9ae02ccd774baaa8675912c07fa9e1d7da823396a64b905c4b2d94ef7c4d0c37",
+      "conceptId": "legacy.sv.0062",
+      "displayWord": "GULUR",
+      "acceptedAnswer": "GULUR",
+      "partOfSpeech": "adjective",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fem bokstäver i välavgränsad färgform.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Färgen på skalet hos en mogen citron.",
+          "vague": "På utflykten skalas en mogen banan innan mellanmålet börjar."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Liturinn á hýði þroskaðrar sítrónu.",
+          "vague": "Barnið velur þennan lit þegar það teiknar sól með geislum."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Own Icelandic positive,strong masculine nominative singular decision,level and clue pair. Exact reference concept and12 existing support pairs retained. Not independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 34,
+      "entryId": "is.ordinary.09.01",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "12e30b6939baca98af1c7d10ec0385eefa071f6b8b86b65faa00a10a83238c12",
+      "conceptId": "core.soup",
+      "displayWord": "SÚPA",
+      "acceptedAnswer": "SÚPA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Kort konkret form;ú.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+          "vague": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Fljótandi matur sem er oft borðaður úr skál með skeið.",
+          "vague": "Þú hallar skeiðinni varlega svo hádegismaturinn renni ekki af henni."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 35,
+      "entryId": "is.ordinary.09.03",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "5461888f7dfc2e7f95067c6e9313a15e1ab74f2160e322bf0b9060a4d81ec72e",
+      "conceptId": "legacy.sv.0100",
+      "displayWord": "KAKA",
+      "acceptedAnswer": "KAKA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver i konkret bakverkslemma.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+          "vague": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Sætt bakkelsi sem er oft bakað úr deigi í móti.",
+          "vague": "Á afmælinu er sætt bakkelsi skorið í sneiðar fyrir gestina."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 36,
+      "entryId": "is.ordinary.09.05",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "c51e6e93dc2823f579787276fb7dd9bc61b37df22645f97916dde63a6cfd58bd",
+      "conceptId": "legacy.sv.0104",
+      "displayWord": "PASTA",
+      "acceptedAnswer": "PASTA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fem vanliga bokstäver i etablerat matord.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+          "vague": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Matur eins og spagettí og makkarónur, oft soðinn í vatni.",
+          "vague": "Langar lengjur eða litlar pípur bíða eftir sósunni á diskinum."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 37,
+      "entryId": "is.ordinary.09.06",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "f417666092ad2670b1589e9e7ad3b670b4af3090df0a7e4bdc7d524bda695fa6",
+      "conceptId": "legacy.sv.0105",
+      "displayWord": "PERA",
+      "acceptedAnswer": "PERA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver;avser frukt,inte glödlampa.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+          "vague": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Ávöxtur sem er oft breiðari neðst en efst.",
+          "vague": "Við bitum í ávöxtinn með mjóa toppnum og breiða neðri hlutanum."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 38,
+      "entryId": "is.ordinary.09.09",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "aa53016aa101ae521cda4e7efd04902f6f790cb7d6d11c9314b3fc9bc0b0ab35",
+      "conceptId": "legacy.sv.0109",
+      "displayWord": "KEX",
+      "acceptedAnswer": "KEX",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Tre bokstäver;valt torrt knaprigt bakverk.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Knaprigt och torrt bakverk",
+          "vague": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Lítið þurrt og stökkt bakkelsi.",
+          "vague": "Það getur brotnað í mola þegar þú bítur í það."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 39,
+      "entryId": "is.ordinary.09.10",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "5bc6332291f007a4d6d36dbe1a386c976d78b82b04a671181c3c93b9659a0b1a",
+      "conceptId": "legacy.sv.0111",
+      "displayWord": "TE",
+      "acceptedAnswer": "TE",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Två bokstäver;dryck med teblad.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En dryck som görs genom att låta blad dra i varmt vatten.",
+          "vague": "En liten påse kan få dra i koppen innan man lyfter upp den med ett snöre."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Drykkur gerður með því að láta telauf liggja í heitu vatni.",
+          "vague": "Lítill poki fær að liggja í bollanum þar til vatnið hefur tekið lit og bragð."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 40,
+      "entryId": "is.ordinary.09.12",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "55edad9b906dc21722d1bf5fa10aa5c718461dc2f9b62e49c1a75debbdbca164",
+      "conceptId": "legacy.sv.0113",
+      "displayWord": "BOLLA",
+      "acceptedAnswer": "BOLLA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Kort konkret bakverk;dubbel-l.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Ett litet, mjukt och sött bröd, ibland smaksatt med kanel.",
+          "vague": "På bageriets plåt ligger små snurror som ska följa med till fikabordet."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Lítið mjúkt og sætt brauð, stundum með kanil.",
+          "vague": "Á bakkanum liggur lítið sætt brauð sem þú getur haldið á í annarri hendi."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 41,
+      "entryId": "is.ordinary.09.17",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "78113a5cf661fa3c4014c49d14cfcb5abf535180a5110f4b097dbf5fd0b4819e",
+      "conceptId": "legacy.sv.0218",
+      "displayWord": "TEPPI",
+      "acceptedAnswer": "TEPPI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fem bokstäver;valt värmande täcke/filt,inte matta.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Håller dig varm",
+          "vague": "Du kan dra tyget över knäna när det känns kallt."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Þykkt stykki úr efni sem er notað til að halda hita á manni.",
+          "vague": "Þú dregur þetta yfir þig í sófanum þegar þér verður kalt."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 42,
+      "entryId": "is.ordinary.09.19",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "cb0e682c8b9de8802a88e549b16c3dd12c931758d6234cda71c924f0ac37524a",
+      "conceptId": "subject.home.floor",
+      "displayWord": "GÓLF",
+      "acceptedAnswer": "GÓLF",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Kort konkret form;ó oglf.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Man går på det inomhus",
+          "vague": "Om du tappar en penna inomhus hamnar den ofta här."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Flöturinn inni í húsi sem þú gengur á.",
+          "vague": "Fæturnir snerta þetta þegar þú stendur inni í herbergi."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 43,
+      "entryId": "is.ordinary.09.20",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "6ddfc2bdbf7d2bb190518eaff24ff3a9187023934c78d90fc1d6d07d18b27920",
+      "conceptId": "subject.home.sofa",
+      "displayWord": "SÓFI",
+      "acceptedAnswer": "SÓFI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver;ó ochkonkret möbel.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Mjuk möbel att sitta i",
+          "vague": "Här kan man sjunka ned bredvid någon under en filmkväll."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Mjúkt húsgagn með plássi fyrir fleiri en einn að sitja.",
+          "vague": "Fjölskyldan getur kúrt saman á þessu fyrir framan sjónvarpið."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 44,
+      "entryId": "is.ordinary.09.28",
+      "sourcePath": "content/source/icelandic-09.json",
+      "sourceBlob": "ade6ea9ab6ffab53046449da04369f54e20fbf19",
+      "sourceRowSha256": "2015710f70416129692c8470865649396a162afcfbef6247eeb0d33b7a0888c2",
+      "conceptId": "subject.home.rug",
+      "displayWord": "MOTTA",
+      "acceptedAnswer": "MOTTA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fem bokstäver;dubbel-t i mattbetydelse.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Vävd eller knuten textil som läggs på golvet.",
+          "vague": "Ett mjukt lager som kan göra ett kallt golv skönare att gå på."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Þykkt stykki úr efni sem hylur hluta af gólfi.",
+          "vague": "Þú stígur á mjúkan flöt sem liggur ofan á gólfinu fyrir framan sófann."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Individually selected Icelandic meaning,gender,number,level and own clue pair.12 support pairs reused from this exact reference;no independent native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 45,
+      "entryId": "is.ordinary.11.01",
+      "sourcePath": "content/source/icelandic-11.json",
+      "sourceBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+      "sourceRowSha256": "a73ca56d510b16aedf54884dc048768d22f8bbdce7ae3d017b9980bd8745aab2",
+      "conceptId": "subject.animal.rooster",
+      "displayWord": "HANI",
+      "acceptedAnswer": "HANI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver; vuxet handjur av höns.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Den väcker oss på morgonen",
+          "vague": "På gården kan väckarklockan ibland ha fjädrar och en röd kam."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Karldýr hænsna sem galar.",
+          "vague": "Á morgnana heyrist hátt gal frá hænsnakofanum."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Own model-selected Icelandic lemma,gender,number,level andpair for the reference sense.12 existing support pairs reused,not new independent translations/native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 46,
+      "entryId": "is.ordinary.11.02",
+      "sourcePath": "content/source/icelandic-11.json",
+      "sourceBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+      "sourceRowSha256": "e9f222e18dc51c7e265d0ffb3a4cc0ae92dbdd6b3570ab11e590854df869a12c",
+      "conceptId": "core.goat",
+      "displayWord": "GEIT",
+      "acceptedAnswer": "GEIT",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver med ei; konkret husdjur.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "Ett mindre klövdjur som ofta hålls på gårdar",
+          "vague": "En matgäst med klövar kan välja en smal klippavsats framför en bekväm stig."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Húsdýr með horn sem getur haft lítið skegg.",
+          "vague": "Dýrið klifrar lipurlega og nartar í lauf og greinar."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Own model-selected Icelandic lemma,gender,number,level andpair for the reference sense.12 existing support pairs reused,not new independent translations/native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 47,
+      "entryId": "is.ordinary.11.10",
+      "sourcePath": "content/source/icelandic-11.json",
+      "sourceBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+      "sourceRowSha256": "7ed8cc6cb98640f922147fbe3946f3279985520857710fb4f38adb35db1977fb",
+      "conceptId": "subject.animal.monkey",
+      "displayWord": "API",
+      "acceptedAnswer": "API",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Tre bokstäver i konkret djurlemma.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En primat som använder händerna för att gripa och ofta klättra.",
+          "vague": "I ett djuräventyr kan en banan försvinna upp bland grenarna i två gripande händer."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Dýr sem notar hendurnar til að klifra í trjám.",
+          "vague": "Það grípur um greinina og færir sig lipurlega milli trjánna."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Own model-selected Icelandic lemma,gender,number,level andpair for the reference sense.12 existing support pairs reused,not new independent translations/native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 48,
+      "entryId": "is.ordinary.11.11",
+      "sourcePath": "content/source/icelandic-11.json",
+      "sourceBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+      "sourceRowSha256": "77f8444ce06187d4b6dab852cfe5945ac44ec5014c8e13d574a67c10374ea91d",
+      "conceptId": "subject.animal.chick",
+      "displayWord": "UNGI",
+      "acceptedAnswer": "UNGI",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver med ng; här hönsunge.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En ung tamfågel som piper och har mjukt dun, ofta gult.",
+          "vague": "Ett knackande inifrån ägget kan snart följas av små pip."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Lítill nýklakinn fugl, hér afkvæmi hænu.",
+          "vague": "Lítið dúnmjúkt afkvæmi hænunnar kemur út úr egginu."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Own model-selected Icelandic lemma,gender,number,level andpair for the reference sense.12 existing support pairs reused,not new independent translations/native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 49,
+      "entryId": "is.ordinary.11.12",
+      "sourcePath": "content/source/icelandic-11.json",
+      "sourceBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+      "sourceRowSha256": "a90ff20c13e33a4b82d0fd215f4c8d070b2ea3f47a626f3121c7c4c2cfe6616a",
+      "conceptId": "subject.animal.pigeon",
+      "displayWord": "DÚFA",
+      "acceptedAnswer": "DÚFA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver; ú i stadsfågel.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En fågel som ofta syns nära människor i tät miljö",
+          "vague": "Ett litet meddelande kan fästas vid benet före flygturen hem."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Fugl sem sést oft nálægt fólki í borgum.",
+          "vague": "Á torginu vaggar fuglinn um og tínir mola af jörðinni."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "sourceMeaningReview": "Own model-selected Icelandic lemma,gender,number,level andpair for the reference sense.12 existing support pairs reused,not new independent translations/native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    },
+    {
+      "sequence": 50,
+      "entryId": "is.ordinary.11.19",
+      "sourcePath": "content/source/icelandic-11.json",
+      "sourceBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+      "sourceRowSha256": "b8fafdbb32f1c9444df8934c8ffcab3bb7923e01f52e274c4056fd2d6740b318",
+      "conceptId": "subject.animal.owl",
+      "displayWord": "UGLA",
+      "acceptedAnswer": "UGLA",
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalNumber": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver medgl.",
+      "cluePairsForActivation": {
+        "icelandicWordWithSwedishClues": {
+          "direct": "En rovfågel med stora framåtriktade ögon; många arter jagar på natten.",
+          "vague": "När de flesta har lagt sig kan en tyst jägare lämna sin gren."
+        },
+        "swedishWordWithIcelandicClues": {
+          "direct": "Fugl með stór augu sem veiðir oft á nóttunni.",
+          "vague": "Stóru augun fylgjast með hreyfingu í myrkrinu frá grein í trénu."
+        }
+      },
+      "existingEvidence": {
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": false,
+        "sourceMeaningReview": "Own model-selected Icelandic lemma,gender,number,level andpair for the reference sense.12 existing support pairs reused,not new independent translations/native acceptance."
+      },
+      "acceptance": {
+        "wordAndMeaning": "open",
+        "lemmaGenderNumber": "open",
+        "directClues": "open",
+        "vagueClues": "open",
+        "acceptedAnswer": "open",
+        "voiceAndPronunciation": "open",
+        "finalDecision": "pending-independent-review"
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "icelandic-startbank-review-decisions-01-20261127",
+  "owner": ":16",
+  "stage": "editorial-field-decisions-and-applied-swedish-clue-repairs-not-native-or-runtime-acceptance",
+  "baseMainAtPassStart": "5b9095978b5225d987ddaa0276b5d30ebd79db35",
+  "dependsOn": {
+    "pullRequest": 378,
+    "commit": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+    "reviewBatchPath": "docs/content-review/icelandic-startbank-review-batch-01-20261126.json",
+    "reviewBatchBlob": "6f6f60f4fdb5aa693eb705a4b496bb55d38d98c4",
+    "reviewBatchDigest": "cda80ed1ed403f03749a48a8c1f22757929366c82813ddb2a43e156bf68fcae6",
+    "startBankDigest": "efa59508aa45dc3a624c62ffd2f3c9ae4d6570200a85c3c3a5b0a468d8902f43"
+  },
+  "scope": {
+    "level": "easy",
+    "reviewedItems": 50,
+    "firstEntryId": "is.ordinary.01.06",
+    "lastEntryId": "is.ordinary.11.19",
+    "nextEntryId": "is.ordinary.11.22"
+  },
+  "reviewedItemIds": [
+    "is.ordinary.01.06", "is.ordinary.01.07", "is.ordinary.01.11", "is.ordinary.01.12",
+    "is.ordinary.01.13", "is.ordinary.01.15", "is.ordinary.02.02", "is.ordinary.02.05",
+    "is.ordinary.02.15", "is.ordinary.02.16", "is.ordinary.02.25", "is.ordinary.02.37",
+    "is.ordinary.02.45", "is.ordinary.03.03", "is.ordinary.03.07", "is.ordinary.03.08",
+    "is.ordinary.03.10", "is.ordinary.03.12", "is.ordinary.03.13", "is.ordinary.03.27",
+    "is.ordinary.03.32", "is.ordinary.06.01", "is.ordinary.06.02", "is.ordinary.06.04",
+    "is.ordinary.06.06", "is.ordinary.06.19", "is.ordinary.06.27", "is.ordinary.07.01",
+    "is.ordinary.07.02", "is.ordinary.07.03", "is.ordinary.07.04", "is.ordinary.07.16",
+    "is.ordinary.08.03", "is.ordinary.09.01", "is.ordinary.09.03", "is.ordinary.09.05",
+    "is.ordinary.09.06", "is.ordinary.09.09", "is.ordinary.09.10", "is.ordinary.09.12",
+    "is.ordinary.09.17", "is.ordinary.09.19", "is.ordinary.09.20", "is.ordinary.09.28",
+    "is.ordinary.11.01", "is.ordinary.11.02", "is.ordinary.11.10", "is.ordinary.11.11",
+    "is.ordinary.11.12", "is.ordinary.11.19"
+  ],
+  "fieldDecisions": {
+    "stableIdSourceRowAndLevelScreened": 50,
+    "wordMeaningEditoriallyScreened": 50,
+    "easyLevelEditoriallyAccepted": 50,
+    "acceptedAnswerNormalizationScreened": 50,
+    "directSwedishClueEditoriallyAccepted": 50,
+    "directIcelandicClueEditoriallyScreened": 50,
+    "vagueSwedishClueAcceptedAsSaved": 47,
+    "vagueSwedishClueReplacementProposed": 3,
+    "vagueSwedishClueReplacementApplied": 3,
+    "vagueIcelandicClueEditoriallyScreened": 50,
+    "lemmaGenderNumberBackedByRecordedPrimaryEvidence": 13,
+    "lemmaGenderNumberStillNeedsIndependentEvidence": 37,
+    "nativeIcelandicAcceptance": 0,
+    "voiceAndPronunciationAcceptance": 0,
+    "finalPublicationAccepted": 0
+  },
+  "primaryEvidenceBackedIds": [
+    "is.ordinary.01.06", "is.ordinary.01.07", "is.ordinary.01.11", "is.ordinary.01.12",
+    "is.ordinary.01.13", "is.ordinary.01.15", "is.ordinary.06.01", "is.ordinary.06.19",
+    "is.ordinary.07.16", "is.ordinary.09.03", "is.ordinary.11.02", "is.ordinary.11.10",
+    "is.ordinary.11.12"
+  ],
+  "heldSwedishVagueClues": [
+    {
+      "entryId": "is.ordinary.01.07",
+      "savedText": "En varm tröja kan börja sin resa när djurets päls klipps.",
+      "status": "applied-in-source-and-review-batch",
+      "reason": "Päls är för ospecifikt för den valda fårbetydelsen; ull är det beslutade materialet i övriga ledtrådar.",
+      "proposedReplacement": "En varm tröja kan börja sin resa när ullen klipps på ängen."
+    },
+    {
+      "entryId": "is.ordinary.03.27",
+      "savedText": "Ett samtal.",
+      "status": "applied-in-source-and-review-batch",
+      "reason": "Substantivfrasen ger inte tillräcklig ledning till verbet tala.",
+      "proposedReplacement": "Två vänner turas om att berätta om sin dag."
+    },
+    {
+      "entryId": "is.ordinary.03.32",
+      "savedText": "En present.",
+      "status": "applied-in-source-and-review-batch",
+      "reason": "Substantivfrasen kan peka på föremålet och inte på handlingen ge.",
+      "proposedReplacement": "På födelsedagen räcker du över ett paket som någon annan får behålla."
+    }
+  ],
+  "openNativeReview": {
+    "allIcelandicClues": 50,
+    "lemmaGenderNumberWithoutRecordedPrimaryEvidence": 37,
+    "acceptedAnswerPronunciation": 50,
+    "qwertyAndIcelandicInput": 50,
+    "deviceAndProduction": 50
+  },
+  "counting": {
+    "reusedExistingVocabularyReviewed": 50,
+    "newlyAuthoredVocabulary": 0,
+    "newlyAuthoredSwedishVagueClueReplacements": 3,
+    "appliedSwedishVagueClueReplacements": 3,
+    "independentlyAcceptedStartBankVocabulary": 0,
+    "newMainVocabulary": 0,
+    "newVerifiedPlayableProductionVocabulary": 0
+  },
+  "guardrails": {
+    "doesNotModifySourceBank": true,
+    "doesNotOpenActivationGate": true,
+    "doesNotClaimNativeAcceptance": true,
+    "doesNotClaimVoiceAcceptance": true,
+    "doesNotChangeBornholmslek": true
+  }
+}

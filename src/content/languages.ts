@@ -1,4 +1,6 @@
 import type {ContentLanguage} from './validation';
+import {ICELANDIC_ORDINARY_ACTIVATION} from './icelandicOrdinaryActivation';
+export const plannedLanguageOptions=[ICELANDIC_ORDINARY_ACTIVATION] as const;
 export const languageOptions:{code:ContentLanguage;countryCode:string;name:string;label:string}[]=[
  {code:'sv',countryCode:'SE',name:'Svenska',label:'svenska'},
  {code:'fi',countryCode:'FI',name:'Suomi',label:'finska'},

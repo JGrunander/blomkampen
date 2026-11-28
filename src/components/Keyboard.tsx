@@ -1,5 +1,6 @@
 import './KeyboardLayoutToggle.css';
 import {gameText} from '@/content/gameLocale';
+import {ICELANDIC_ORDINARY_ACTIVATION} from '@/content/icelandicOrdinaryActivation';
 import GeographyChoiceIcon from './GeographyChoiceIcon';
 import CharacterInput from './CharacterInput';
 import {alphabetFor} from '@/utils/gameLanguageRules';
@@ -25,6 +26,7 @@ interface KeyboardProps {
   onGuess: (letter: string) => void;
   disabled: boolean;
   language: Language;
+  wordInputLanguage?: typeof ICELANDIC_ORDINARY_ACTIVATION.code;
   letterSize: LetterSize;
   rowCount: RowCount;
   onRowCountChange: (count: RowCount) => void;
@@ -37,7 +39,8 @@ interface KeyboardProps {
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, wordInputLanguage, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+  const usesIcelandicKeys = wordInputLanguage === ICELANDIC_ORDINARY_ACTIVATION.code;
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
@@ -60,7 +63,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const held = useRef(false);
   const clearHold = () => { if (holdTimer.current) clearTimeout(holdTimer.current); };
-  useEffect(() => { setVariants(null); clearHold(); return clearHold; }, [language, layout, guessedLetters, disabled]);
+  useEffect(() => { setVariants(null); clearHold(); return clearHold; }, [language, wordInputLanguage, layout, guessedLetters, disabled]);
   const accents: Record<string, Record<string,string>> = {
     fr: { A:'ÀÂÆ', C:'Ç', E:'ÉÈÊË', I:'ÎÏ', O:'ÔŒ', U:'ÙÛÜ', Y:'Ÿ' },
     es: { A:'Á', E:'É', I:'Í', O:'Ó', U:'ÚÜ' },
@@ -69,7 +72,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
   // In beginner mode the five-key whitelist also applies to QWERTY accent popovers.
   // Without this filter a visible base key could reveal extra selectable letters.
   const alternatives = (letter:string) => {
-    const choices = layout === 'qwerty' ? accents[language]?.[letter] ?? '' : '';
+    const choices = layout === 'qwerty' && !usesIcelandicKeys ? accents[language]?.[letter] ?? '' : '';
     return visibleLetters ? Array.from(choices).filter(choice => visibleLetters.has(choice)).join('') : choices;
   };
   const keyboardRef = useRef<HTMLDivElement>(null);
@@ -104,7 +107,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
     };
-  }, [layout, language, rowCount, userSetRowCount, onRowCountChange]);
+  }, [layout, language, wordInputLanguage, rowCount, userSetRowCount, onRowCountChange]);
 
   // Alphabetical layout - 3 rows
   const swedishAlpha3 = [
@@ -212,6 +215,13 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
 
 
   const getRows = () => {
+    if (usesIcelandicKeys) {
+      // On-screen layout with direct keys for accented vowels and Icelandic letters.
+      if (layout === 'qwerty') return ['ERTYUIOPÐÚÍÓ', 'ASDFGHJKLÆÖ', 'ÞXVBNMÁÉÝ'].map(row => Array.from(row));
+      const letters = Array.from(ICELANDIC_ORDINARY_ACTIVATION.alphabet);
+      const width = Math.ceil(letters.length / rowCount);
+      return Array.from({ length: rowCount }, (_, index) => letters.slice(index * width, (index + 1) * width));
+    }
     if(language==='de'||language==='es'||language==='ja'||language==='fr'||language==='nb'||language==='fi'||language==='da'){
       const letters=Array.from(alphabetFor(language));
       if(layout==='qwerty'&&language==='fr')return ['AZERTYUIOP','QSDFGHJKLM','WXCVBN'].map(row=>Array.from(row));
@@ -250,9 +260,10 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
     return englishAlpha3;
   };
 
-  if(language==='zh-Hans'||language==='ko'||language==='ja')return <>{newWordControl}<CharacterInput extraLetters={extraScriptLetters} key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/></>;
+  if(!usesIcelandicKeys && (language==='zh-Hans'||language==='ko'||language==='ja'))return <>{newWordControl}<CharacterInput extraLetters={extraScriptLetters} key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/></>;
   const rows = getRows().map(row => [...row]);
   const isQwerty = layout === "qwerty";
+  const flexibleKeyWidth = !isQwerty || language !== 'sv' || usesIcelandicKeys;
 
   const sizeClasses = {
     1: {
@@ -303,10 +314,10 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
 
   const renderButton = (letter: string, index: number) =>
   visibleLetters && !visibleLetters.has(letter)
-    ? <div key={letter} aria-hidden="true" className={!isQwerty || language !== 'sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
-        <span className={`${isQwerty && hasLongRows ? currentSize.buttonQwerty : currentSize.button} ${!isQwerty || language !== 'sv' ? "!w-full min-w-0" : ""} block rounded-lg sm:rounded-xl md:rounded-2xl border border-primary/10 bg-white/25`} />
+    ? <div key={letter} aria-hidden="true" className={flexibleKeyWidth ? "relative min-w-0 flex-1" : "relative shrink-0"}>
+        <span className={`${isQwerty && hasLongRows ? currentSize.buttonQwerty : currentSize.button} ${flexibleKeyWidth ? "!w-full min-w-0" : ""} block rounded-lg sm:rounded-xl md:rounded-2xl border border-primary/10 bg-white/25`} />
       </div>
-    : <div key={letter} className={!isQwerty || language!=='sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
+    : <div key={letter} className={flexibleKeyWidth ? "relative min-w-0 flex-1" : "relative shrink-0"}>
   <motion.button
     ref={button => { if (button) letterButtons.current.set(letter, button); else letterButtons.current.delete(letter); }}
     type="button"
@@ -344,7 +355,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
         ${isQwerty && hasLongRows ?
     `${currentSize.buttonQwerty} ${currentSize.textQwerty}` :
     `${currentSize.button} ${currentSize.text}`}
-        ${!isQwerty || language!=='sv' ? "!w-full min-w-0 select-none touch-manipulation" : ""}
+        ${flexibleKeyWidth ? "!w-full min-w-0 select-none touch-manipulation" : ""}
         select-none touch-manipulation
         rounded-lg sm:rounded-xl md:rounded-2xl font-bold
         transition-[width,height,font-size,line-height,background-color] duration-150 ease-out motion-reduce:transition-none
@@ -481,7 +492,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
             const startIndex = cumulativeIndex;
             cumulativeIndex += row.length;
             return (
-              <div key={rowIndex} data-testid="letter-row" style={!isQwerty || language!=='sv' ? {width: `${row.length / Math.max(...rows.map(r=>r.length)) * 100}%`} : undefined} className={`flex ${!isQwerty ? "flex-nowrap min-w-0" : ""} ${!isQwerty || hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
+              <div key={rowIndex} data-testid="letter-row" style={flexibleKeyWidth ? {width: `${row.length / Math.max(...rows.map(r=>r.length)) * 100}%`} : undefined} className={`flex ${!isQwerty ? "flex-nowrap min-w-0" : ""} ${!isQwerty || hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
                 {row.map((letter, index) => renderButton(letter, startIndex + index))}
               </div>);
 
