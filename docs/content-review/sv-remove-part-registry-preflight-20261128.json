@@ -1,0 +1,1430 @@
+{
+  "scope": "Source-only V8 registry/merge preflight on pinned blobs; pending bank only; no actual language, image, TTS, browser or device acceptance; no final integration SHA check. #53 comparison only; old positional IDs across drafts must not be blindly merged. Separate read of 11 prior pending banks found 1739 distinct IDs, no sv-remove-part- prefix and no Swedish removePart bank. No new authorship. Original #93 replaced by corrected #94 version.",
+  "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "ref": "21795c610930ffd4baa7f65d3114cb4f774ee1f6",
+  "spec": {
+    "swedishSoundPlayWords.ts": {
+      "path": "src/content/swedishSoundPlayWords.ts",
+      "ref": "21795c610930ffd4baa7f65d3114cb4f774ee1f6",
+      "sha": "b31216361b01a14dbbacf4963c31972b38cca8d4"
+    },
+    "swedishListeningPictures.json": {
+      "path": "src/content/swedishListeningPictures.json",
+      "ref": "21795c610930ffd4baa7f65d3114cb4f774ee1f6",
+      "sha": "36c58dd516930873d8c4eb14421baa011ed57b80"
+    },
+    "swedishOralChallenges.ts": {
+      "path": "src/content/swedishOralChallenges.ts",
+      "ref": "21795c610930ffd4baa7f65d3114cb4f774ee1f6",
+      "sha": "323434956f4e4ab1f104ad99b56f79daf7915276"
+    },
+    "swedishListeningPath.ts": {
+      "path": "src/content/swedishListeningPath.ts",
+      "ref": "21795c610930ffd4baa7f65d3114cb4f774ee1f6",
+      "sha": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe"
+    },
+    "soundPlayBankRegistry.ts": {
+      "path": "src/content/soundPlayBankRegistry.ts",
+      "ref": "21795c610930ffd4baa7f65d3114cb4f774ee1f6",
+      "sha": "f3e9b74442e6be16b53038a3432e271bb0268233"
+    },
+    "soundPartRemoval.ts": {
+      "path": "src/content/soundPartRemoval.ts",
+      "ref": "21795c610930ffd4baa7f65d3114cb4f774ee1f6",
+      "sha": "028482807bd01f122ab19f34144687acc6fff774"
+    },
+    "playableSoundRounds.ts": {
+      "path": "src/content/playableSoundRounds.ts",
+      "ref": "21795c610930ffd4baa7f65d3114cb4f774ee1f6",
+      "sha": "09f1da7278c4520d7c3380c0223babc6d8ecdb2c"
+    },
+    "exp56": {
+      "path": "src/content/swedishOralExpansion20261117.ts",
+      "ref": "c83857cae0ff1aead2955fc8452ce6bfff38c231",
+      "sha": "bdb362c02dc74489e58608278d985a4737680509"
+    },
+    "second56": {
+      "path": "src/content/swedishRemovePartSecond50.ts",
+      "ref": "c83857cae0ff1aead2955fc8452ce6bfff38c231",
+      "sha": "0881628910688ebd0968a5a62ee9ca6aecb31c16"
+    },
+    "exp53": {
+      "path": "src/content/swedishOralExpansion20261117b.ts",
+      "ref": "bb2ac10f06571a6fb01016d439cd15e49a34b0e7",
+      "sha": "310f533d2f0b65dcc75982eec5238829a1b28572"
+    },
+    "third94": {
+      "path": "src/content/soundPlay/sv-remove-part-next50c-20261122-draft.json",
+      "ref": "c15c0a2dff470826e0a48e54b5868409b4f5a439",
+      "sha": "b8a36e4db490887c96e42fa833bcd7f584557634"
+    },
+    "fourth94": {
+      "path": "src/content/soundPlay/sv-remove-part-next51d-20261122-1757-extra-draft.json",
+      "ref": "c15c0a2dff470826e0a48e54b5868409b4f5a439",
+      "sha": "b0169892a47861be48cda26b1244d2dd05f251a8"
+    }
+  },
+  "summary": {
+    "checks": 1187,
+    "before": 18,
+    "after": 204,
+    "selected": 186,
+    "source56": 87,
+    "source94": 101,
+    "variants": [
+      "svampkorg",
+      "vattenmelon"
+    ],
+    "existingDistinct": 15,
+    "source53": {
+      "rows": 32,
+      "directions": 18,
+      "compoundRows": 23,
+      "uniqueNotCovered": [
+        "vattenskål",
+        "hundkoja",
+        "snöflinga",
+        "stolben",
+        "båtmotor",
+        "dörrklocka",
+        "bokhylla",
+        "skosnöre"
+      ],
+      "idCollisions": 30
+    }
+  },
+  "checks": 1187,
+  "before": 18,
+  "after": 204,
+  "selected": 186,
+  "source56": 87,
+  "source94": 101,
+  "duplicates": [],
+  "variants": [
+    {
+      "source": "#56 first expansion",
+      "task": {
+        "id": "sv-remove-part-022",
+        "compoundWord": "svampkorg",
+        "removedPart": "korg",
+        "answer": "svamp",
+        "options": [
+          "svamp",
+          "hund",
+          "ros"
+        ],
+        "answerExplanation": "Svampkorg utan korg blir svamp."
+      }
+    },
+    {
+      "source": "#56 first expansion",
+      "task": {
+        "id": "sv-remove-part-026",
+        "compoundWord": "vattenmelon",
+        "removedPart": "melon",
+        "answer": "vatten",
+        "options": [
+          "vatten",
+          "piano",
+          "hund"
+        ],
+        "answerExplanation": "Vattenmelon utan melon blir vatten."
+      }
+    }
+  ],
+  "rejected": [],
+  "pictureChanges": [],
+  "provenance": [
+    {
+      "id": "sv-remove-part-019",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-020",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-021",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-023",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-024",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-025",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-027",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-028",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-029",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-030",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-031",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-032",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-033",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-034",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-035",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-036",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-037",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-038",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-039",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-040",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-041",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-042",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-043",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-044",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-045",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-046",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-047",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-048",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-049",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-050",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-051",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-052",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-053",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-054",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-055",
+      "source": "#56 first expansion"
+    },
+    {
+      "id": "sv-remove-part-056",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-057",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-058",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-059",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-060",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-061",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-062",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-063",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-064",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-065",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-066",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-067",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-068",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-069",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-070",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-071",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-072",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-073",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-074",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-075",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-076",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-077",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-078",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-079",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-080",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-081",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-082",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-083",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-084",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-085",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-086",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-087",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-088",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-089",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-090",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-091",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-092",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-093",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-094",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-095",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-096",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-097",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-098",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-099",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-100",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-101",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-102",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-103",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-104",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-105",
+      "source": "#56 second expansion"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-001",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-002",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-003",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-004",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-005",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-006",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-007",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-008",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-009",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-010",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-011",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-012",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-013",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-014",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-015",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-016",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-017",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-018",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-019",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-020",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-021",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-022",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-023",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-024",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-025",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-026",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-027",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-028",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-029",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-030",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-031",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-032",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-033",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-034",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-035",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-036",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-037",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-038",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-039",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-040",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-041",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-042",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-043",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-044",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-045",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-046",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-047",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-048",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-049",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-050",
+      "source": "third94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-001",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-002",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-003",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-004",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-005",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-006",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-007",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-008",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-009",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-010",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-011",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-012",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-013",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-014",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-015",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-016",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-017",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-018",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-019",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-020",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-021",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-022",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-023",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-024",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-025",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-026",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-027",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-028",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-029",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-030",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-031",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-032",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-033",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-034",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-035",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-036",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-037",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-038",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-039",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-040",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-041",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-042",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-043",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-044",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-045",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-046",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-047",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-048",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-049",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-050",
+      "source": "fourth94"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-051",
+      "source": "fourth94"
+    }
+  ],
+  "comparison53": [
+    {
+      "task": {
+        "id": "sv-remove-part-019",
+        "compoundWord": "snöboll",
+        "removedPart": "snö",
+        "answer": "boll",
+        "options": [
+          "boll",
+          "katt",
+          "bil"
+        ],
+        "answerExplanation": "Snöboll utan snö blir boll."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-020",
+        "compoundWord": "snöboll",
+        "removedPart": "boll",
+        "answer": "snö",
+        "options": [
+          "snö",
+          "hus",
+          "ko"
+        ],
+        "answerExplanation": "Snöboll utan boll blir snö."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-021",
+        "compoundWord": "regnjacka",
+        "removedPart": "regn",
+        "answer": "jacka",
+        "options": [
+          "jacka",
+          "sko",
+          "hatt"
+        ],
+        "answerExplanation": "Regnjacka utan regn blir jacka."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-022",
+        "compoundWord": "regnjacka",
+        "removedPart": "jacka",
+        "answer": "regn",
+        "options": [
+          "regn",
+          "sol",
+          "mus"
+        ],
+        "answerExplanation": "Regnjacka utan jacka blir regn."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": true,
+      "idCollision": false
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-023",
+        "compoundWord": "sänglampa",
+        "removedPart": "säng",
+        "answer": "lampa",
+        "options": [
+          "lampa",
+          "ko",
+          "nyckel"
+        ],
+        "answerExplanation": "Sänglampa utan säng blir lampa."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-024",
+        "compoundWord": "sänglampa",
+        "removedPart": "lampa",
+        "answer": "säng",
+        "options": [
+          "säng",
+          "hund",
+          "äpple"
+        ],
+        "answerExplanation": "Sänglampa utan lampa blir säng."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-025",
+        "compoundWord": "vattenskål",
+        "removedPart": "vatten",
+        "answer": "skål",
+        "options": [
+          "skål",
+          "bil",
+          "piano"
+        ],
+        "answerExplanation": "Vattenskål utan vatten blir skål."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-026",
+        "compoundWord": "vattenskål",
+        "removedPart": "skål",
+        "answer": "vatten",
+        "options": [
+          "vatten",
+          "katt",
+          "penna"
+        ],
+        "answerExplanation": "Vattenskål utan skål blir vatten."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": false
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-027",
+        "compoundWord": "hundkorg",
+        "removedPart": "hund",
+        "answer": "korg",
+        "options": [
+          "korg",
+          "sol",
+          "äpple"
+        ],
+        "answerExplanation": "Hundkorg utan hund blir korg."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-028",
+        "compoundWord": "hundkorg",
+        "removedPart": "korg",
+        "answer": "hund",
+        "options": [
+          "hund",
+          "fisk",
+          "båt"
+        ],
+        "answerExplanation": "Hundkorg utan korg blir hund."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-029",
+        "compoundWord": "solhatt",
+        "removedPart": "sol",
+        "answer": "hatt",
+        "options": [
+          "hatt",
+          "lampa",
+          "tomat"
+        ],
+        "answerExplanation": "Solhatt utan sol blir hatt."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-030",
+        "compoundWord": "solhatt",
+        "removedPart": "hatt",
+        "answer": "sol",
+        "options": [
+          "sol",
+          "ko",
+          "hund"
+        ],
+        "answerExplanation": "Solhatt utan hatt blir sol."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-031",
+        "compoundWord": "hundkoja",
+        "removedPart": "koja",
+        "answer": "hund",
+        "options": [
+          "hund",
+          "mus",
+          "bil"
+        ],
+        "answerExplanation": "Hundkoja utan koja blir hund."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-032",
+        "compoundWord": "kattunge",
+        "removedPart": "unge",
+        "answer": "katt",
+        "options": [
+          "katt",
+          "hund",
+          "fisk"
+        ],
+        "answerExplanation": "Kattunge utan unge blir katt."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-033",
+        "compoundWord": "isbjörn",
+        "removedPart": "is",
+        "answer": "björn",
+        "options": [
+          "björn",
+          "ko",
+          "hatt"
+        ],
+        "answerExplanation": "Isbjörn utan is blir björn."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-034",
+        "compoundWord": "snöflinga",
+        "removedPart": "flinga",
+        "answer": "snö",
+        "options": [
+          "snö",
+          "buss",
+          "sol"
+        ],
+        "answerExplanation": "Snöflinga utan flinga blir snö."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-035",
+        "compoundWord": "julgran",
+        "removedPart": "jul",
+        "answer": "gran",
+        "options": [
+          "gran",
+          "ko",
+          "katt"
+        ],
+        "answerExplanation": "Julgran utan jul blir gran."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-036",
+        "compoundWord": "badboll",
+        "removedPart": "bad",
+        "answer": "boll",
+        "options": [
+          "boll",
+          "sko",
+          "glasögon"
+        ],
+        "answerExplanation": "Badboll utan bad blir boll."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-037",
+        "compoundWord": "tennisboll",
+        "removedPart": "tennis",
+        "answer": "boll",
+        "options": [
+          "boll",
+          "ko",
+          "sol"
+        ],
+        "answerExplanation": "Tennisboll utan tennis blir boll."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-038",
+        "compoundWord": "basketboll",
+        "removedPart": "basket",
+        "answer": "boll",
+        "options": [
+          "boll",
+          "fisk",
+          "sko"
+        ],
+        "answerExplanation": "Basketboll utan basket blir boll."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-039",
+        "compoundWord": "stolben",
+        "removedPart": "ben",
+        "answer": "stol",
+        "options": [
+          "stol",
+          "hund",
+          "mus"
+        ],
+        "answerExplanation": "Stolben utan ben blir stol."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-040",
+        "compoundWord": "båtmotor",
+        "removedPart": "motor",
+        "answer": "båt",
+        "options": [
+          "båt",
+          "äpple",
+          "tåg"
+        ],
+        "answerExplanation": "Båtmotor utan motor blir båt."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-041",
+        "compoundWord": "cykelhjul",
+        "removedPart": "hjul",
+        "answer": "cykel",
+        "options": [
+          "cykel",
+          "ko",
+          "piano"
+        ],
+        "answerExplanation": "Cykelhjul utan hjul blir cykel."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-042",
+        "compoundWord": "dörrklocka",
+        "removedPart": "dörr",
+        "answer": "klocka",
+        "options": [
+          "klocka",
+          "hund",
+          "säng"
+        ],
+        "answerExplanation": "Dörrklocka utan dörr blir klocka."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-043",
+        "compoundWord": "bokhylla",
+        "removedPart": "hylla",
+        "answer": "bok",
+        "options": [
+          "bok",
+          "katt",
+          "bil"
+        ],
+        "answerExplanation": "Bokhylla utan hylla blir bok."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-044",
+        "compoundWord": "kattmat",
+        "removedPart": "mat",
+        "answer": "katt",
+        "options": [
+          "katt",
+          "fisk",
+          "sko"
+        ],
+        "answerExplanation": "Kattmat utan mat blir katt."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-045",
+        "compoundWord": "hundmat",
+        "removedPart": "mat",
+        "answer": "hund",
+        "options": [
+          "hund",
+          "sol",
+          "stol"
+        ],
+        "answerExplanation": "Hundmat utan mat blir hund."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-046",
+        "compoundWord": "vattenmelon",
+        "removedPart": "melon",
+        "answer": "vatten",
+        "options": [
+          "vatten",
+          "skål",
+          "hund"
+        ],
+        "answerExplanation": "Vattenmelon utan melon blir vatten."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-047",
+        "compoundWord": "svampkorg",
+        "removedPart": "svamp",
+        "answer": "korg",
+        "options": [
+          "korg",
+          "fisk",
+          "hus"
+        ],
+        "answerExplanation": "Svampkorg utan svamp blir korg."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-048",
+        "compoundWord": "svampkorg",
+        "removedPart": "korg",
+        "answer": "svamp",
+        "options": [
+          "svamp",
+          "tåg",
+          "äpple"
+        ],
+        "answerExplanation": "Svampkorg utan korg blir svamp."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-049",
+        "compoundWord": "skosnöre",
+        "removedPart": "snöre",
+        "answer": "sko",
+        "options": [
+          "sko",
+          "bil",
+          "kanin"
+        ],
+        "answerExplanation": "Skosnöre utan snöre blir sko."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-050",
+        "compoundWord": "solstol",
+        "removedPart": "sol",
+        "answer": "stol",
+        "options": [
+          "stol",
+          "äpple",
+          "hund"
+        ],
+        "answerExplanation": "Solstol utan sol blir stol."
+      },
+      "directionAlreadyCovered": true,
+      "compoundAlreadyCovered": true,
+      "idCollision": true
+    }
+  ],
+  "baseDistinctCompounds": 15
+}
