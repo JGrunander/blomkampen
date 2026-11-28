@@ -1,0 +1,1283 @@
+{
+  "date": "2026-11-28",
+  "scope": "Existing Swedish final-sound sources, model/editorial screening and isolated source execution only; not approval",
+  "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "candidateParent": "260e9f2a05eb7baacdfae3f70ae83274683f0195",
+  "sourcePR": 57,
+  "sourceRef": "18ae2cd4f9226a894759dd3a987fbba43aa6c454",
+  "sourceBlobs": [
+    "a1a76c693afd2b8e7350f642c521fd3c92ae52f2",
+    "47fda85b1bfb1ae60dc32094b58e045624e2bad3"
+  ],
+  "sourceRows": 76,
+  "sourceCounts": {
+    "original26": 26,
+    "next50": 50
+  },
+  "newPendingIds": 65,
+  "sourceAssertions": 454,
+  "isolatedRuntimeAssertions": 1525,
+  "queue": {
+    "checks": 1525,
+    "base": 1024,
+    "baseDistinct": 24,
+    "prior": 98,
+    "new": 65,
+    "merged": 1187
+  },
+  "held": [
+    {
+      "id": "sv-ending-20261122-061",
+      "cue": "kaktus",
+      "answer": "ris",
+      "options": [
+        "sol",
+        "ris",
+        "katt"
+      ],
+      "reason": "Risbilden kan benämnas risgryn, vilket ändrar slutljudet."
+    },
+    {
+      "id": "sv-ending-20261122-086",
+      "cue": "tiger",
+      "answer": "dator",
+      "options": [
+        "katt",
+        "mus",
+        "dator"
+      ],
+      "reason": "Datorbilden kan benämnas laptop; facit /r/ kan gå förlorat."
+    },
+    {
+      "id": "sv-ending-20261122-088",
+      "cue": "helikopter",
+      "answer": "byxor",
+      "options": [
+        "fisk",
+        "byxor",
+        "sol"
+      ],
+      "reason": "Byxor kan benämnas byxa i singular."
+    },
+    {
+      "id": "sv-ending-20261122-089",
+      "cue": "byxor",
+      "answer": "skidor",
+      "options": [
+        "katt",
+        "bok",
+        "skidor"
+      ],
+      "reason": "Skidor kan benämnas skida."
+    },
+    {
+      "id": "sv-ending-20261122-091",
+      "cue": "hand",
+      "answer": "hund",
+      "options": [
+        "bil",
+        "hund",
+        "mus"
+      ],
+      "reason": "Hand och hund kan få reducerat slut-d; röstprov."
+    },
+    {
+      "id": "sv-ending-20261122-092",
+      "cue": "tand",
+      "answer": "bröd",
+      "options": [
+        "katt",
+        "sol",
+        "bröd"
+      ],
+      "reason": "Tand och bröd kan få reducerat slut-d; röstprov."
+    },
+    {
+      "id": "sv-ending-20261122-093",
+      "cue": "bröd",
+      "answer": "tand",
+      "options": [
+        "tand",
+        "fisk",
+        "hus"
+      ],
+      "reason": "Bröd och tand kan få reducerat slut-d; röstprov."
+    },
+    {
+      "id": "sv-ending-pr57-20261117-päron",
+      "cue": "päron",
+      "answer": "ren",
+      "options": [
+        "ren",
+        "sol",
+        "mus"
+      ],
+      "reason": "Renbilden kan benämnas hjort."
+    },
+    {
+      "id": "sv-ending-pr57-20261117-lejon",
+      "cue": "lejon",
+      "answer": "ren",
+      "options": [
+        "ren",
+        "fisk",
+        "lamm"
+      ],
+      "reason": "Renbilden kan benämnas hjort."
+    },
+    {
+      "id": "sv-ending-pr57-20261117-räv",
+      "cue": "räv",
+      "answer": "löv",
+      "options": [
+        "löv",
+        "ko",
+        "gris"
+      ],
+      "reason": "Lövbilden kan benämnas blad."
+    },
+    {
+      "id": "sv-ending-pr57-20261117-svan",
+      "cue": "svan",
+      "answer": "ren",
+      "options": [
+        "ren",
+        "katt",
+        "mus"
+      ],
+      "reason": "Renbilden kan benämnas hjort."
+    }
+  ],
+  "selected": [
+    {
+      "id": "sv-ending-20261122-051",
+      "source": "PR57 next50",
+      "cue": "raket",
+      "answer": "hatt",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "sol",
+          "phoneme": "l"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-052",
+      "source": "PR57 next50",
+      "cue": "tomat",
+      "answer": "katt",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "hus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-053",
+      "source": "PR57 next50",
+      "cue": "morot",
+      "answer": "fot",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "ko",
+          "phoneme": "u"
+        },
+        {
+          "word": "sol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-054",
+      "source": "PR57 next50",
+      "cue": "paket",
+      "answer": "häst",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "mus",
+          "phoneme": "s"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-055",
+      "source": "PR57 next50",
+      "cue": "elefant",
+      "answer": "katt",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "hund",
+          "phoneme": "d"
+        },
+        {
+          "word": "stol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-056",
+      "source": "PR57 next50",
+      "cue": "trumpet",
+      "answer": "hatt",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "bok",
+          "phoneme": "k"
+        },
+        {
+          "word": "svan",
+          "phoneme": "n"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-057",
+      "source": "PR57 next50",
+      "cue": "potatis",
+      "answer": "mus",
+      "phoneme": "s",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "sol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-058",
+      "source": "PR57 next50",
+      "cue": "ros",
+      "answer": "hus",
+      "phoneme": "s",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "hund",
+          "phoneme": "d"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-059",
+      "source": "PR57 next50",
+      "cue": "sax",
+      "answer": "gris",
+      "phoneme": "s",
+      "distractors": [
+        {
+          "word": "hatt",
+          "phoneme": "t"
+        },
+        {
+          "word": "bok",
+          "phoneme": "k"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-060",
+      "source": "PR57 next50",
+      "cue": "sjukhus",
+      "answer": "buss",
+      "phoneme": "s",
+      "distractors": [
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        },
+        {
+          "word": "stol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-062",
+      "source": "PR57 next50",
+      "cue": "kamel",
+      "answer": "bil",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "mus",
+          "phoneme": "s"
+        },
+        {
+          "word": "hatt",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-063",
+      "source": "PR57 next50",
+      "cue": "krokodil",
+      "answer": "stol",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "ko",
+          "phoneme": "u"
+        },
+        {
+          "word": "katt",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-064",
+      "source": "PR57 next50",
+      "cue": "fiol",
+      "answer": "sol",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "hund",
+          "phoneme": "d"
+        },
+        {
+          "word": "gris",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-065",
+      "source": "PR57 next50",
+      "cue": "spegel",
+      "answer": "skål",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-066",
+      "source": "PR57 next50",
+      "cue": "nyckel",
+      "answer": "cykel",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "hus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-067",
+      "source": "PR57 next50",
+      "cue": "gaffel",
+      "answer": "bil",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "båt",
+          "phoneme": "t"
+        },
+        {
+          "word": "hund",
+          "phoneme": "d"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-068",
+      "source": "PR57 next50",
+      "cue": "stövel",
+      "answer": "stol",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "gris",
+          "phoneme": "s"
+        },
+        {
+          "word": "bok",
+          "phoneme": "k"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-069",
+      "source": "PR57 next50",
+      "cue": "spindel",
+      "answer": "sol",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "svan",
+          "phoneme": "n"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-070",
+      "source": "PR57 next50",
+      "cue": "kanin",
+      "answer": "banan",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "sol",
+          "phoneme": "l"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-071",
+      "source": "PR57 next50",
+      "cue": "delfin",
+      "answer": "svan",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "hatt",
+          "phoneme": "t"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-072",
+      "source": "PR57 next50",
+      "cue": "pingvin",
+      "answer": "päron",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-073",
+      "source": "PR57 next50",
+      "cue": "telefon",
+      "answer": "melon",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "sol",
+          "phoneme": "l"
+        },
+        {
+          "word": "hund",
+          "phoneme": "d"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-074",
+      "source": "PR57 next50",
+      "cue": "glasögon",
+      "answer": "kanin",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "bok",
+          "phoneme": "k"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-075",
+      "source": "PR57 next50",
+      "cue": "vulkan",
+      "answer": "banan",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "hus",
+          "phoneme": "s"
+        },
+        {
+          "word": "häst",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-076",
+      "source": "PR57 next50",
+      "cue": "flygplan",
+      "answer": "svan",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "sol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-077",
+      "source": "PR57 next50",
+      "cue": "flaska",
+      "answer": "apa",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-078",
+      "source": "PR57 next50",
+      "cue": "skola",
+      "answer": "groda",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "sol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-079",
+      "source": "PR57 next50",
+      "cue": "lampa",
+      "answer": "duva",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "mus",
+          "phoneme": "s"
+        },
+        {
+          "word": "hatt",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-080",
+      "source": "PR57 next50",
+      "cue": "paprika",
+      "answer": "panda",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "stol",
+          "phoneme": "l"
+        },
+        {
+          "word": "hund",
+          "phoneme": "d"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-081",
+      "source": "PR57 next50",
+      "cue": "anka",
+      "answer": "fluga",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-082",
+      "source": "PR57 next50",
+      "cue": "kaka",
+      "answer": "krabba",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "hatt",
+          "phoneme": "t"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-083",
+      "source": "PR57 next50",
+      "cue": "tårta",
+      "answer": "gurka",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "sol",
+          "phoneme": "l"
+        },
+        {
+          "word": "katt",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-084",
+      "source": "PR57 next50",
+      "cue": "strumpa",
+      "answer": "apa",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        },
+        {
+          "word": "hund",
+          "phoneme": "d"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-085",
+      "source": "PR57 next50",
+      "cue": "nyckelpiga",
+      "answer": "groda",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-087",
+      "source": "PR57 next50",
+      "cue": "gitarr",
+      "answer": "traktor",
+      "phoneme": "r",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "hus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-090",
+      "source": "PR57 next50",
+      "cue": "skidor",
+      "answer": "tiger",
+      "phoneme": "r",
+      "distractors": [
+        {
+          "word": "sol",
+          "phoneme": "l"
+        },
+        {
+          "word": "hund",
+          "phoneme": "d"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-094",
+      "source": "PR57 next50",
+      "cue": "ring",
+      "answer": "säng",
+      "phoneme": "ŋ",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-095",
+      "source": "PR57 next50",
+      "cue": "ballong",
+      "answer": "ring",
+      "phoneme": "ŋ",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-096",
+      "source": "PR57 next50",
+      "cue": "säng",
+      "answer": "ballong",
+      "phoneme": "ŋ",
+      "distractors": [
+        {
+          "word": "ko",
+          "phoneme": "u"
+        },
+        {
+          "word": "hus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-097",
+      "source": "PR57 next50",
+      "cue": "skunk",
+      "answer": "bok",
+      "phoneme": "k",
+      "distractors": [
+        {
+          "word": "sol",
+          "phoneme": "l"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-098",
+      "source": "PR57 next50",
+      "cue": "tallrik",
+      "answer": "fisk",
+      "phoneme": "k",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-099",
+      "source": "PR57 next50",
+      "cue": "fabrik",
+      "answer": "mask",
+      "phoneme": "k",
+      "distractors": [
+        {
+          "word": "hund",
+          "phoneme": "d"
+        },
+        {
+          "word": "stol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-20261122-100",
+      "source": "PR57 next50",
+      "cue": "halsduk",
+      "answer": "bok",
+      "phoneme": "k",
+      "distractors": [
+        {
+          "word": "svan",
+          "phoneme": "n"
+        },
+        {
+          "word": "sol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-bil",
+      "source": "PR57 original26",
+      "cue": "bil",
+      "answer": "stol",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "hund",
+          "phoneme": "d"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-stol",
+      "source": "PR57 original26",
+      "cue": "stol",
+      "answer": "bil",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-skål",
+      "source": "PR57 original26",
+      "cue": "skål",
+      "answer": "sol",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "häst",
+          "phoneme": "t"
+        },
+        {
+          "word": "ko",
+          "phoneme": "u"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-cykel",
+      "source": "PR57 original26",
+      "cue": "cykel",
+      "answer": "stol",
+      "phoneme": "l",
+      "distractors": [
+        {
+          "word": "apa",
+          "phoneme": "a"
+        },
+        {
+          "word": "gris",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-gris",
+      "source": "PR57 original26",
+      "cue": "gris",
+      "answer": "mus",
+      "phoneme": "s",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "katt",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-ris",
+      "source": "PR57 original26",
+      "cue": "ris",
+      "answer": "hus",
+      "phoneme": "s",
+      "distractors": [
+        {
+          "word": "lamm",
+          "phoneme": "m"
+        },
+        {
+          "word": "häst",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-mus",
+      "source": "PR57 original26",
+      "cue": "mus",
+      "answer": "gris",
+      "phoneme": "s",
+      "distractors": [
+        {
+          "word": "ko",
+          "phoneme": "u"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-fot",
+      "source": "PR57 original26",
+      "cue": "fot",
+      "answer": "hatt",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "sol",
+          "phoneme": "l"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-ost",
+      "source": "PR57 original26",
+      "cue": "ost",
+      "answer": "häst",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "ko",
+          "phoneme": "u"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-katt",
+      "source": "PR57 original26",
+      "cue": "katt",
+      "answer": "fot",
+      "phoneme": "t",
+      "distractors": [
+        {
+          "word": "mus",
+          "phoneme": "s"
+        },
+        {
+          "word": "sol",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-fisk",
+      "source": "PR57 original26",
+      "cue": "fisk",
+      "answer": "bok",
+      "phoneme": "k",
+      "distractors": [
+        {
+          "word": "lamm",
+          "phoneme": "m"
+        },
+        {
+          "word": "räv",
+          "phoneme": "v"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-mask",
+      "source": "PR57 original26",
+      "cue": "mask",
+      "answer": "bok",
+      "phoneme": "k",
+      "distractors": [
+        {
+          "word": "hund",
+          "phoneme": "d"
+        },
+        {
+          "word": "gris",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-bok",
+      "source": "PR57 original26",
+      "cue": "bok",
+      "answer": "fisk",
+      "phoneme": "k",
+      "distractors": [
+        {
+          "word": "mus",
+          "phoneme": "s"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-duva",
+      "source": "PR57 original26",
+      "cue": "duva",
+      "answer": "groda",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "ko",
+          "phoneme": "u"
+        },
+        {
+          "word": "katt",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-citron",
+      "source": "PR57 original26",
+      "cue": "citron",
+      "answer": "svan",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "sol",
+          "phoneme": "l"
+        },
+        {
+          "word": "hund",
+          "phoneme": "d"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-melon",
+      "source": "PR57 original26",
+      "cue": "melon",
+      "answer": "banan",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "ko",
+          "phoneme": "u"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-löv",
+      "source": "PR57 original26",
+      "cue": "löv",
+      "answer": "kniv",
+      "phoneme": "v",
+      "distractors": [
+        {
+          "word": "lamm",
+          "phoneme": "m"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-groda",
+      "source": "PR57 original26",
+      "cue": "groda",
+      "answer": "apa",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "mus",
+          "phoneme": "s"
+        },
+        {
+          "word": "katt",
+          "phoneme": "t"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-myra",
+      "source": "PR57 original26",
+      "cue": "myra",
+      "answer": "duva",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "fisk",
+          "phoneme": "k"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-panda",
+      "source": "PR57 original26",
+      "cue": "panda",
+      "answer": "apa",
+      "phoneme": "a",
+      "distractors": [
+        {
+          "word": "katt",
+          "phoneme": "t"
+        },
+        {
+          "word": "hund",
+          "phoneme": "d"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-sko",
+      "source": "PR57 original26",
+      "cue": "sko",
+      "answer": "ko",
+      "phoneme": "u",
+      "distractors": [
+        {
+          "word": "bil",
+          "phoneme": "l"
+        },
+        {
+          "word": "mus",
+          "phoneme": "s"
+        }
+      ]
+    },
+    {
+      "id": "sv-ending-pr57-20261117-banan",
+      "source": "PR57 original26",
+      "cue": "banan",
+      "answer": "päron",
+      "phoneme": "n",
+      "distractors": [
+        {
+          "word": "mus",
+          "phoneme": "s"
+        },
+        {
+          "word": "bil",
+          "phoneme": "l"
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "src/content/swedishSoundPlayWords.ts": "b31216361b01a14dbbacf4963c31972b38cca8d4",
+    "src/content/swedishListeningPictures.json": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "src/content/soundPlay/variantWords.json": "05ab881bc9a0002b475793b65515c74070e59d4b",
+    "src/content/playableSoundRounds.ts": "09f1da7278c4520d7c3380c0223babc6d8ecdb2c",
+    "src/content/soundPlayBankRegistry.ts": "f3e9b74442e6be16b53038a3432e271bb0268233",
+    "src/content/swedishListeningPath.ts": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe",
+    "src/content/swedishFinalSounds.ts": "6e5ffb6a72135ae7fa02539e0bff258060fa8dd5",
+    "src/content/swedishOralChallenges.ts": "323434956f4e4ab1f104ad99b56f79daf7915276",
+    "src/content/swedishListeningExpansion20261112.ts": "e745db130d84b8896dd065c7cda7e129377913d8",
+    "src/content/soundPlayAdaptive.ts": "d81a11fda61192a180ca97248cc2c0a9a3d4e3ed",
+    "src/content/soundRoundQueue.ts": "33fd297e551bf7ba9549c168311287f38d3b6f2f",
+    "src/content/soundMemoryPosition.ts": "f067041238aea7a1bb64fc048567a660dcf5f5d1",
+    "src/content/soundPlay/pending-review/sv-ending-registry-prep-20261126.json": "1b84394badeeb655239f713e703c8e97cc9b5064"
+  },
+  "reproduction": "Reuse the pinned setup and flow of scripts/check-spraklekar-sv-base-net-20261128.cjs, restrict to ending and load original and supplemental banks with approved status solely in memory. SwedishSoundPlay uses activity.oralPrompt ?? shortSoundPrompt(item, language); the first probe's shortSoundPrompt-only assumption was incorrect, corrected here. Verify existing rows, each new oralPrompt and answer, mode/language routing and unique cue. Full project and actual bank approval remain mandatory.",
+  "unresolved": [
+    "Independent pronunciation and actual sv-SE TTS",
+    "Rendered child-picture interpretation",
+    "Full Vitest/TypeScript/Workers/Actions/Chromium on exact final integration SHA",
+    "Held horn/korn from #102 unchanged; not reintroduced"
+  ],
+  "newAuthored": 0,
+  "newApproved": 0,
+  "newPlayable": 0
+}
