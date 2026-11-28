@@ -12,7 +12,7 @@ const pins={
   "src/content/swedishListeningExpansion20261112.ts": "e745db130d84b8896dd065c7cda7e129377913d8",
   "src/content/soundPlayAdaptive.ts": "d81a11fda61192a180ca97248cc2c0a9a3d4e3ed",
   "src/content/soundRoundQueue.ts": "33fd297e551bf7ba9549c168311287f38d3b6f2f",
-  "src/content/soundMemoryPosition.ts": "f067041238aea7a1bb64fc048567a660dcf5f1",
+  "src/content/soundMemoryPosition.ts": "f067041238aea7a1bb64fc048567a660dcf5f5d1",
   "src/content/soundPlay/pending-review/sv-rhyme-registry-prep-20261126.json": "d564de968974e0e5798465e40fa10a6f7ba687c8",
   "src/content/soundPlay/pending-review/sv-rhyme-pr53-supplement-20261128.json": "1b6232f4e4707929181c140583d2fa57a601be22",
   "src/content/soundPlay/pending-review/sv-rhyme-pr57-supplement-20261128.json": "d94d5ca5933de8856a6c659ec63a5e40e4548636",
