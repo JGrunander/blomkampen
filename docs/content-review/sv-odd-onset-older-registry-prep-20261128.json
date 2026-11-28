@@ -1,0 +1,2994 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "status": "pending-review",
+  "date": "2026-11-28",
+  "main": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "parent": "aee5ad274dce32be2774b55208db93f227754b58",
+  "scope": "Existing #56/#53 source rows only. Preserve 97 previous odd-onset IDs. No content approvals, no new authored tasks or assets. Same matched pair with different odd word is treated conservatively as a variant and held outside the bank. Alternate pending picture proposals are also checked for overlap.",
+  "sourcePins": {
+    "swedishSoundPlayWords.ts": {
+      "path": "src/content/swedishSoundPlayWords.ts",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "b31216361b01a14dbbacf4963c31972b38cca8d4"
+    },
+    "swedishListeningPictures.json": {
+      "path": "src/content/swedishListeningPictures.json",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "36c58dd516930873d8c4eb14421baa011ed57b80"
+    },
+    "swedishOralChallenges.ts": {
+      "path": "src/content/swedishOralChallenges.ts",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "323434956f4e4ab1f104ad99b56f79daf7915276"
+    },
+    "swedishListeningPath.ts": {
+      "path": "src/content/swedishListeningPath.ts",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe"
+    },
+    "soundPlayBankRegistry.ts": {
+      "path": "src/content/soundPlayBankRegistry.ts",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "f3e9b74442e6be16b53038a3432e271bb0268233"
+    },
+    "soundPartRemoval.ts": {
+      "path": "src/content/soundPartRemoval.ts",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "028482807bd01f122ab19f34144687acc6fff774"
+    },
+    "playableSoundRounds.ts": {
+      "path": "src/content/playableSoundRounds.ts",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "09f1da7278c4520d7c3380c0223babc6d8ecdb2c"
+    },
+    "exp56": {
+      "path": "src/content/swedishOralExpansion20261117.ts",
+      "ref": "c83857cae0ff1aead2955fc8452ce6bfff38c231",
+      "sha": "bdb362c02dc74489e58608278d985a4737680509"
+    },
+    "second56": {
+      "path": "src/content/swedishOddOnsetSecond50.ts",
+      "ref": "c83857cae0ff1aead2955fc8452ce6bfff38c231",
+      "sha": "3c14675694ceda8670e1166792f5f3af58851951"
+    },
+    "exp53": {
+      "path": "src/content/swedishOralExpansion20261117b.ts",
+      "ref": "bb2ac10f06571a6fb01016d439cd15e49a34b0e7",
+      "sha": "310f533d2f0b65dcc75982eec5238829a1b28572"
+    },
+    "challenge53": {
+      "path": "src/content/swedishOralChallenges.ts",
+      "ref": "bb2ac10f06571a6fb01016d439cd15e49a34b0e7",
+      "sha": "f9175dcaf011e9d5a0c0bcdb03cc035cf318e128"
+    },
+    "oldBank": {
+      "path": "src/content/soundPlay/pending-review/sv-oddOnset-registry-prep-20261126.json",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "812f50efaf9fdf6d0c5c40191c36280242a7842b"
+    },
+    "proposals": {
+      "path": "docs/content-review/sound-play-pending/sv-picture-label-proposals-20261127.json",
+      "ref": "aee5ad274dce32be2774b55208db93f227754b58",
+      "sha": "4568871144e57f03594374d53e35cf5373e77a5a"
+    }
+  },
+  "checks": 513,
+  "before": 113,
+  "after": 172,
+  "selected": 59,
+  "sourceCounts": [
+    [
+      "#56 first",
+      34
+    ],
+    [
+      "#56 second",
+      50
+    ],
+    [
+      "#53 inline",
+      14
+    ],
+    [
+      "#53 expansion",
+      20
+    ]
+  ],
+  "duplicates": [
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-027",
+      "task": {
+        "id": "sv-odd-onset-pr53-027",
+        "spokenPrompt": "hatt … bil … hund",
+        "answer": "bil",
+        "options": [
+          "hatt",
+          "bil",
+          "hund"
+        ],
+        "answerExplanation": "Hatt och hund börjar med h-ljudet. Bil börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "hatt",
+        "hund",
+        "bil",
+        "h",
+        "b"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-021",
+      "task": {
+        "id": "sv-odd-onset-021",
+        "spokenPrompt": "ko … fisk … kanin",
+        "answer": "fisk",
+        "options": [
+          "ko",
+          "fisk",
+          "kanin"
+        ],
+        "answerExplanation": "Ko och kanin börjar med k-ljudet. Fisk börjar med f-ljudet."
+      },
+      "sourceRow": [
+        "ko",
+        "kanin",
+        "fisk",
+        "k",
+        "f"
+      ]
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-038",
+      "task": {
+        "id": "sv-odd-onset-038",
+        "spokenPrompt": "lejon … båt … löv",
+        "answer": "båt",
+        "options": [
+          "lejon",
+          "båt",
+          "löv"
+        ],
+        "answerExplanation": "Lejon och löv börjar med l-ljudet. Båt börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "lejon",
+        "löv",
+        "båt",
+        "l",
+        "b"
+      ]
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-040",
+      "task": {
+        "id": "sv-odd-onset-040",
+        "spokenPrompt": "löv … lejon … vatten",
+        "answer": "vatten",
+        "options": [
+          "löv",
+          "lejon",
+          "vatten"
+        ],
+        "answerExplanation": "Löv och lejon börjar med l-ljudet. Vatten börjar med v-ljudet."
+      },
+      "sourceRow": [
+        "löv",
+        "lejon",
+        "vatten",
+        "l",
+        "v"
+      ]
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-043",
+      "task": {
+        "id": "sv-odd-onset-043",
+        "spokenPrompt": "ägg … radio … raket",
+        "answer": "ägg",
+        "options": [
+          "ägg",
+          "radio",
+          "raket"
+        ],
+        "answerExplanation": "Radio och raket börjar med r-ljudet. Ägg börjar med ä-ljudet."
+      },
+      "sourceRow": [
+        "radio",
+        "raket",
+        "ägg",
+        "r",
+        "ä"
+      ]
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-067",
+      "task": {
+        "id": "sv-odd-onset-067",
+        "spokenPrompt": "fönster … fisk … båt",
+        "answer": "båt",
+        "options": [
+          "fönster",
+          "fisk",
+          "båt"
+        ],
+        "answerExplanation": "Fönster och fisk börjar med f-ljudet. Båt börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "fönster",
+        "fisk",
+        "båt",
+        "f",
+        "b"
+      ]
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-073",
+      "task": {
+        "id": "sv-odd-onset-073",
+        "spokenPrompt": "hatt … hummer … ros",
+        "answer": "ros",
+        "options": [
+          "hatt",
+          "hummer",
+          "ros"
+        ],
+        "answerExplanation": "Hatt och hummer börjar med h-ljudet. Ros börjar med r-ljudet."
+      },
+      "sourceRow": [
+        "hatt",
+        "hummer",
+        "ros",
+        "h",
+        "r"
+      ]
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-074",
+      "task": {
+        "id": "sv-odd-onset-074",
+        "spokenPrompt": "haj … hink … ko",
+        "answer": "ko",
+        "options": [
+          "haj",
+          "hink",
+          "ko"
+        ],
+        "answerExplanation": "Haj och hink börjar med h-ljudet. Ko börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "haj",
+        "hink",
+        "ko",
+        "h",
+        "k"
+      ]
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-081",
+      "task": {
+        "id": "sv-odd-onset-081",
+        "spokenPrompt": "linjal … lejon … katt",
+        "answer": "katt",
+        "options": [
+          "linjal",
+          "lejon",
+          "katt"
+        ],
+        "answerExplanation": "Linjal och lejon börjar med l-ljudet. Katt börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "linjal",
+        "lejon",
+        "katt",
+        "l",
+        "k"
+      ]
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-085",
+      "task": {
+        "id": "sv-odd-onset-085",
+        "spokenPrompt": "nalle … ko … nyckel",
+        "answer": "ko",
+        "options": [
+          "nalle",
+          "ko",
+          "nyckel"
+        ],
+        "answerExplanation": "Nalle och nyckel börjar med n-ljudet. Ko börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "nalle",
+        "nyckel",
+        "ko",
+        "n",
+        "k"
+      ]
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-086",
+      "task": {
+        "id": "sv-odd-onset-086",
+        "spokenPrompt": "noshörning … mus … nyckelpiga",
+        "answer": "mus",
+        "options": [
+          "noshörning",
+          "mus",
+          "nyckelpiga"
+        ],
+        "answerExplanation": "Noshörning och nyckelpiga börjar med n-ljudet. Mus börjar med m-ljudet."
+      },
+      "sourceRow": [
+        "noshörning",
+        "nyckelpiga",
+        "mus",
+        "n",
+        "m"
+      ]
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-091",
+      "task": {
+        "id": "sv-odd-onset-091",
+        "spokenPrompt": "ring … räka … mus",
+        "answer": "mus",
+        "options": [
+          "ring",
+          "räka",
+          "mus"
+        ],
+        "answerExplanation": "Ring och räka börjar med r-ljudet. Mus börjar med m-ljudet."
+      },
+      "sourceRow": [
+        "ring",
+        "räka",
+        "mus",
+        "r",
+        "m"
+      ]
+    },
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-019",
+      "task": {
+        "id": "sv-odd-onset-pr53-019",
+        "spokenPrompt": "mus … melon … ko",
+        "answer": "ko",
+        "options": [
+          "mus",
+          "melon",
+          "ko"
+        ],
+        "answerExplanation": "Mus och melon börjar med m-ljudet. Ko börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "mus",
+        "melon",
+        "ko",
+        "m",
+        "k"
+      ]
+    },
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-021",
+      "task": {
+        "id": "sv-odd-onset-pr53-021",
+        "spokenPrompt": "bil … räv … raket",
+        "answer": "bil",
+        "options": [
+          "bil",
+          "räv",
+          "raket"
+        ],
+        "answerExplanation": "Räv och raket börjar med r-ljudet. Bil börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "räv",
+        "raket",
+        "bil",
+        "r",
+        "b"
+      ]
+    },
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-024",
+      "task": {
+        "id": "sv-odd-onset-pr53-024",
+        "spokenPrompt": "löv … hatt … lampa",
+        "answer": "hatt",
+        "options": [
+          "löv",
+          "hatt",
+          "lampa"
+        ],
+        "answerExplanation": "Löv och lampa börjar med l-ljudet. Hatt börjar med h-ljudet."
+      },
+      "sourceRow": [
+        "löv",
+        "lampa",
+        "hatt",
+        "l",
+        "h"
+      ]
+    },
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-025",
+      "task": {
+        "id": "sv-odd-onset-pr53-025",
+        "spokenPrompt": "tåg … boll … tårta",
+        "answer": "boll",
+        "options": [
+          "tåg",
+          "boll",
+          "tårta"
+        ],
+        "answerExplanation": "Tåg och tårta börjar med t-ljudet. Boll börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "tåg",
+        "tårta",
+        "boll",
+        "t",
+        "b"
+      ]
+    },
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-028",
+      "task": {
+        "id": "sv-odd-onset-pr53-028",
+        "spokenPrompt": "ko … mus … kanin",
+        "answer": "mus",
+        "options": [
+          "ko",
+          "mus",
+          "kanin"
+        ],
+        "answerExplanation": "Ko och kanin börjar med k-ljudet. Mus börjar med m-ljudet."
+      },
+      "sourceRow": [
+        "ko",
+        "kanin",
+        "mus",
+        "k",
+        "m"
+      ]
+    },
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-029",
+      "task": {
+        "id": "sv-odd-onset-pr53-029",
+        "spokenPrompt": "sol … bil … svan",
+        "answer": "bil",
+        "options": [
+          "sol",
+          "bil",
+          "svan"
+        ],
+        "answerExplanation": "Sol och svan börjar med s-ljudet. Bil börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "sol",
+        "svan",
+        "bil",
+        "s",
+        "b"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-031",
+      "task": {
+        "id": "sv-odd-onset-pr53-031",
+        "spokenPrompt": "nalle … nyckel … sol",
+        "answer": "sol",
+        "options": [
+          "nalle",
+          "nyckel",
+          "sol"
+        ],
+        "answerExplanation": "Nalle och nyckel börjar med n-ljudet. Sol börjar med s-ljudet."
+      },
+      "sourceRow": [
+        "nalle",
+        "nyckel",
+        "sol",
+        "n",
+        "s"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-034",
+      "task": {
+        "id": "sv-odd-onset-pr53-034",
+        "spokenPrompt": "penna … fisk … panda",
+        "answer": "fisk",
+        "options": [
+          "penna",
+          "fisk",
+          "panda"
+        ],
+        "answerExplanation": "Penna och panda börjar med p-ljudet. Fisk börjar med f-ljudet."
+      },
+      "sourceRow": [
+        "penna",
+        "panda",
+        "fisk",
+        "p",
+        "f"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-036",
+      "task": {
+        "id": "sv-odd-onset-pr53-036",
+        "spokenPrompt": "tiger … tomat … räv",
+        "answer": "räv",
+        "options": [
+          "tiger",
+          "tomat",
+          "räv"
+        ],
+        "answerExplanation": "Tiger och tomat börjar med t-ljudet. Räv börjar med r-ljudet."
+      },
+      "sourceRow": [
+        "tiger",
+        "tomat",
+        "räv",
+        "t",
+        "r"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-037",
+      "task": {
+        "id": "sv-odd-onset-pr53-037",
+        "spokenPrompt": "katt … korg … lampa",
+        "answer": "lampa",
+        "options": [
+          "katt",
+          "korg",
+          "lampa"
+        ],
+        "answerExplanation": "Katt och korg börjar med k-ljudet. Lampa börjar med l-ljudet."
+      },
+      "sourceRow": [
+        "katt",
+        "korg",
+        "lampa",
+        "k",
+        "l"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-038",
+      "task": {
+        "id": "sv-odd-onset-pr53-038",
+        "spokenPrompt": "lamm … lejon … bil",
+        "answer": "bil",
+        "options": [
+          "lamm",
+          "lejon",
+          "bil"
+        ],
+        "answerExplanation": "Lamm och lejon börjar med l-ljudet. Bil börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "lamm",
+        "lejon",
+        "bil",
+        "l",
+        "b"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-042",
+      "task": {
+        "id": "sv-odd-onset-pr53-042",
+        "spokenPrompt": "trumma … hund … häst",
+        "answer": "trumma",
+        "options": [
+          "trumma",
+          "hund",
+          "häst"
+        ],
+        "answerExplanation": "Hund och häst börjar med h-ljudet. Trumma börjar med t-ljudet."
+      },
+      "sourceRow": [
+        "hund",
+        "häst",
+        "trumma",
+        "h",
+        "t"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-043",
+      "task": {
+        "id": "sv-odd-onset-pr53-043",
+        "spokenPrompt": "tomat … skola … sko",
+        "answer": "tomat",
+        "options": [
+          "tomat",
+          "skola",
+          "sko"
+        ],
+        "answerExplanation": "Skola och sko börjar med s-ljudet. Tomat börjar med t-ljudet."
+      },
+      "sourceRow": [
+        "skola",
+        "sko",
+        "tomat",
+        "s",
+        "t"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-044",
+      "task": {
+        "id": "sv-odd-onset-pr53-044",
+        "spokenPrompt": "fjäril … boll … banan",
+        "answer": "fjäril",
+        "options": [
+          "fjäril",
+          "boll",
+          "banan"
+        ],
+        "answerExplanation": "Boll och banan börjar med b-ljudet. Fjäril börjar med f-ljudet."
+      },
+      "sourceRow": [
+        "boll",
+        "banan",
+        "fjäril",
+        "b",
+        "f"
+      ]
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-047",
+      "task": {
+        "id": "sv-odd-onset-pr53-047",
+        "spokenPrompt": "nalle … noshörning … traktor",
+        "answer": "traktor",
+        "options": [
+          "nalle",
+          "noshörning",
+          "traktor"
+        ],
+        "answerExplanation": "Nalle och noshörning börjar med n-ljudet. Traktor börjar med t-ljudet."
+      },
+      "sourceRow": [
+        "nalle",
+        "noshörning",
+        "traktor",
+        "n",
+        "t"
+      ]
+    }
+  ],
+  "held": [
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-028",
+      "task": {
+        "id": "sv-odd-onset-028",
+        "spokenPrompt": "mask … päron … mygga",
+        "answer": "päron",
+        "options": [
+          "mask",
+          "päron",
+          "mygga"
+        ],
+        "answerExplanation": "Mask och mygga börjar med m-ljudet. Päron börjar med p-ljudet."
+      },
+      "sourceRow": [
+        "mask",
+        "mygga",
+        "päron",
+        "m",
+        "p"
+      ],
+      "reason": "mask: may be called daggmask"
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-032",
+      "task": {
+        "id": "sv-odd-onset-032",
+        "spokenPrompt": "flaska … morot … flöjt",
+        "answer": "morot",
+        "options": [
+          "flaska",
+          "morot",
+          "flöjt"
+        ],
+        "answerExplanation": "Flaska och flöjt börjar med f-ljudet. Morot börjar med m-ljudet."
+      },
+      "sourceRow": [
+        "flaska",
+        "flöjt",
+        "morot",
+        "f",
+        "m"
+      ],
+      "reason": "flaska: may be called vattenflaska"
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-036",
+      "task": {
+        "id": "sv-odd-onset-036",
+        "spokenPrompt": "snigel … apa … snäcka",
+        "answer": "apa",
+        "options": [
+          "snigel",
+          "apa",
+          "snäcka"
+        ],
+        "answerExplanation": "Snigel och snäcka börjar med s-ljudet. Apa börjar med a-ljudet."
+      },
+      "sourceRow": [
+        "snigel",
+        "snäcka",
+        "apa",
+        "s",
+        "a"
+      ],
+      "reason": "snäcka: may be called snigel or snäckskal"
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-037",
+      "task": {
+        "id": "sv-odd-onset-037",
+        "spokenPrompt": "lamm … zebra … lampa",
+        "answer": "zebra",
+        "options": [
+          "lamm",
+          "zebra",
+          "lampa"
+        ],
+        "answerExplanation": "Lamm och lampa börjar med l-ljudet. Zebra börjar med s-ljudet."
+      },
+      "sourceRow": [
+        "lamm",
+        "lampa",
+        "zebra",
+        "l",
+        "s"
+      ],
+      "reason": "lamm: may be called får; lampa: may be called glödlampa; Odd word zebra needs pronunciation review"
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-042",
+      "task": {
+        "id": "sv-odd-onset-042",
+        "spokenPrompt": "ost … ros … ring",
+        "answer": "ost",
+        "options": [
+          "ost",
+          "ros",
+          "ring"
+        ],
+        "answerExplanation": "Ros och ring börjar med r-ljudet. Ost börjar med o-ljudet."
+      },
+      "sourceRow": [
+        "ros",
+        "ring",
+        "ost",
+        "r",
+        "o"
+      ],
+      "reason": "Odd word ost needs pronunciation review"
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-044",
+      "task": {
+        "id": "sv-odd-onset-044",
+        "spokenPrompt": "tomat … ris … ren",
+        "answer": "tomat",
+        "options": [
+          "tomat",
+          "ris",
+          "ren"
+        ],
+        "answerExplanation": "Ris och ren börjar med r-ljudet. Tomat börjar med t-ljudet."
+      },
+      "sourceRow": [
+        "ris",
+        "ren",
+        "tomat",
+        "r",
+        "t"
+      ],
+      "reason": "ren: may be called hjort"
+    },
+    {
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-045",
+      "task": {
+        "id": "sv-odd-onset-045",
+        "spokenPrompt": "äpple … häst … hus",
+        "answer": "äpple",
+        "options": [
+          "äpple",
+          "häst",
+          "hus"
+        ],
+        "answerExplanation": "Häst och hus börjar med h-ljudet. Äpple börjar med ä-ljudet."
+      },
+      "sourceRow": [
+        "häst",
+        "hus",
+        "äpple",
+        "h",
+        "ä"
+      ],
+      "reason": "Odd word äpple needs pronunciation review"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-051",
+      "task": {
+        "id": "sv-odd-onset-051",
+        "spokenPrompt": "apa … anka … bil",
+        "answer": "bil",
+        "options": [
+          "apa",
+          "anka",
+          "bil"
+        ],
+        "answerExplanation": "Apa och anka börjar med a-ljudet. Bil börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "apa",
+        "anka",
+        "bil",
+        "a",
+        "b"
+      ],
+      "reason": "apa: vowel quantity/quality; compare actual initial vowel; anka: vowel quantity/quality; compare actual initial vowel"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-052",
+      "task": {
+        "id": "sv-odd-onset-052",
+        "spokenPrompt": "apelsin … ananas … hund",
+        "answer": "hund",
+        "options": [
+          "apelsin",
+          "ananas",
+          "hund"
+        ],
+        "answerExplanation": "Apelsin och ananas börjar med a-ljudet. Hund börjar med h-ljudet."
+      },
+      "sourceRow": [
+        "apelsin",
+        "ananas",
+        "hund",
+        "a",
+        "h"
+      ],
+      "reason": "apelsin: vowel quality; local pronunciation; ananas: vowel quality; local pronunciation"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-053",
+      "task": {
+        "id": "sv-odd-onset-053",
+        "spokenPrompt": "ambulans … avokado … mus",
+        "answer": "mus",
+        "options": [
+          "ambulans",
+          "avokado",
+          "mus"
+        ],
+        "answerExplanation": "Ambulans och avokado börjar med a-ljudet. Mus börjar med m-ljudet."
+      },
+      "sourceRow": [
+        "ambulans",
+        "avokado",
+        "mus",
+        "a",
+        "m"
+      ],
+      "reason": "ambulans: vowel quality; local pronunciation; avokado: vowel quality; local pronunciation"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-054",
+      "task": {
+        "id": "sv-odd-onset-054",
+        "spokenPrompt": "ägg … älg … ko",
+        "answer": "ko",
+        "options": [
+          "ägg",
+          "älg",
+          "ko"
+        ],
+        "answerExplanation": "Ägg och älg börjar med ä-ljudet. Ko börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "ägg",
+        "älg",
+        "ko",
+        "ä",
+        "k"
+      ],
+      "reason": "ägg: vowel quality; local pronunciation; älg: vowel quality; local pronunciation"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-059",
+      "task": {
+        "id": "sv-odd-onset-059",
+        "spokenPrompt": "sol … brandbil … blåbär",
+        "answer": "sol",
+        "options": [
+          "sol",
+          "brandbil",
+          "blåbär"
+        ],
+        "answerExplanation": "Brandbil och blåbär börjar med b-ljudet. Sol börjar med s-ljudet."
+      },
+      "sourceRow": [
+        "brandbil",
+        "blåbär",
+        "sol",
+        "b",
+        "s"
+      ],
+      "reason": "brandbil: may be called brandbil or räddningsbil"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-062",
+      "task": {
+        "id": "sv-odd-onset-062",
+        "spokenPrompt": "drake … dinosaurie … ros",
+        "answer": "ros",
+        "options": [
+          "drake",
+          "dinosaurie",
+          "ros"
+        ],
+        "answerExplanation": "Drake och dinosaurie börjar med d-ljudet. Ros börjar med r-ljudet."
+      },
+      "sourceRow": [
+        "drake",
+        "dinosaurie",
+        "ros",
+        "d",
+        "r"
+      ],
+      "reason": "drake: dragon/kite ambiguity; dinosaurie: specific dinosaur name"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-064",
+      "task": {
+        "id": "sv-odd-onset-064",
+        "spokenPrompt": "fisk … dusch … duva",
+        "answer": "fisk",
+        "options": [
+          "fisk",
+          "dusch",
+          "duva"
+        ],
+        "answerExplanation": "Dusch och duva börjar med d-ljudet. Fisk börjar med f-ljudet."
+      },
+      "sourceRow": [
+        "dusch",
+        "duva",
+        "fisk",
+        "d",
+        "f"
+      ],
+      "reason": "dusch: may be called dusch or kran"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-069",
+      "task": {
+        "id": "sv-odd-onset-069",
+        "spokenPrompt": "bil … gran … glass",
+        "answer": "bil",
+        "options": [
+          "bil",
+          "gran",
+          "glass"
+        ],
+        "answerExplanation": "Gran och glass börjar med g-ljudet. Bil börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "gran",
+        "glass",
+        "bil",
+        "g",
+        "b"
+      ],
+      "reason": "gran: may be called träd"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-071",
+      "task": {
+        "id": "sv-odd-onset-071",
+        "spokenPrompt": "guldmedalj … hund … gurka",
+        "answer": "hund",
+        "options": [
+          "guldmedalj",
+          "hund",
+          "gurka"
+        ],
+        "answerExplanation": "Guldmedalj och gurka börjar med g-ljudet. Hund börjar med h-ljudet."
+      },
+      "sourceRow": [
+        "guldmedalj",
+        "gurka",
+        "hund",
+        "g",
+        "h"
+      ],
+      "reason": "guldmedalj: may be called medalj"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-075",
+      "task": {
+        "id": "sv-odd-onset-075",
+        "spokenPrompt": "igelkott … isbit … båt",
+        "answer": "båt",
+        "options": [
+          "igelkott",
+          "isbit",
+          "båt"
+        ],
+        "answerExplanation": "Igelkott och isbit börjar med i-ljudet. Båt börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "igelkott",
+        "isbit",
+        "båt",
+        "i",
+        "b"
+      ],
+      "reason": "igelkott: vowel quantity/quality; local pronunciation; isbit: vowel quantity/quality; local pronunciation"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-077",
+      "task": {
+        "id": "sv-odd-onset-077",
+        "spokenPrompt": "mus … jordglob … juicepaket",
+        "answer": "mus",
+        "options": [
+          "mus",
+          "jordglob",
+          "juicepaket"
+        ],
+        "answerExplanation": "Jordglob och juicepaket börjar med j-ljudet. Mus börjar med m-ljudet."
+      },
+      "sourceRow": [
+        "jordglob",
+        "juicepaket",
+        "mus",
+        "j",
+        "m"
+      ],
+      "reason": "jordglob: may be called glob; juicepaket: may be called juice or paket"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-078",
+      "task": {
+        "id": "sv-odd-onset-078",
+        "spokenPrompt": "hund … klocka … krabba",
+        "answer": "hund",
+        "options": [
+          "hund",
+          "klocka",
+          "krabba"
+        ],
+        "answerExplanation": "Klocka och krabba börjar med k-ljudet. Hund börjar med h-ljudet."
+      },
+      "sourceRow": [
+        "klocka",
+        "krabba",
+        "hund",
+        "k",
+        "h"
+      ],
+      "reason": "klocka: may be called armbandsur"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-082",
+      "task": {
+        "id": "sv-odd-onset-082",
+        "spokenPrompt": "lampa … lama … sol",
+        "answer": "sol",
+        "options": [
+          "lampa",
+          "lama",
+          "sol"
+        ],
+        "answerExplanation": "Lampa och lama börjar med l-ljudet. Sol börjar med s-ljudet."
+      },
+      "sourceRow": [
+        "lampa",
+        "lama",
+        "sol",
+        "l",
+        "s"
+      ],
+      "reason": "lampa: may be called glödlampa"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-093",
+      "task": {
+        "id": "sv-odd-onset-093",
+        "spokenPrompt": "ko … snö … sax",
+        "answer": "ko",
+        "options": [
+          "ko",
+          "snö",
+          "sax"
+        ],
+        "answerExplanation": "Snö och sax börjar med s-ljudet. Ko börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "snö",
+        "sax",
+        "ko",
+        "s",
+        "k"
+      ],
+      "reason": "snö: may be called snöflinga"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-094",
+      "task": {
+        "id": "sv-odd-onset-094",
+        "spokenPrompt": "häst … sol … strand",
+        "answer": "häst",
+        "options": [
+          "häst",
+          "sol",
+          "strand"
+        ],
+        "answerExplanation": "Sol och strand börjar med s-ljudet. Häst börjar med h-ljudet."
+      },
+      "sourceRow": [
+        "sol",
+        "strand",
+        "häst",
+        "s",
+        "h"
+      ],
+      "reason": "strand: may be called strand or badplats"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-097",
+      "task": {
+        "id": "sv-odd-onset-097",
+        "spokenPrompt": "varg … väska … katt",
+        "answer": "katt",
+        "options": [
+          "varg",
+          "väska",
+          "katt"
+        ],
+        "answerExplanation": "Varg och väska börjar med v-ljudet. Katt börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "varg",
+        "väska",
+        "katt",
+        "v",
+        "k"
+      ],
+      "reason": "väska: may be called handväska"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-098",
+      "task": {
+        "id": "sv-odd-onset-098",
+        "spokenPrompt": "vindruva … vattenmelon … ko",
+        "answer": "ko",
+        "options": [
+          "vindruva",
+          "vattenmelon",
+          "ko"
+        ],
+        "answerExplanation": "Vindruva och vattenmelon börjar med v-ljudet. Ko börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "vindruva",
+        "vattenmelon",
+        "ko",
+        "v",
+        "k"
+      ],
+      "reason": "vindruva: may be called druva; vattenmelon: may be called melon"
+    },
+    {
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-100",
+      "task": {
+        "id": "sv-odd-onset-100",
+        "spokenPrompt": "buss … älg … äpple",
+        "answer": "buss",
+        "options": [
+          "buss",
+          "älg",
+          "äpple"
+        ],
+        "answerExplanation": "Älg och äpple börjar med ä-ljudet. Buss börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "älg",
+        "äpple",
+        "buss",
+        "ä",
+        "b"
+      ],
+      "reason": "älg: vowel quality; local pronunciation; äpple: vowel quality; local pronunciation"
+    },
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-023",
+      "task": {
+        "id": "sv-odd-onset-pr53-023",
+        "spokenPrompt": "gran … mus … groda",
+        "answer": "mus",
+        "options": [
+          "gran",
+          "mus",
+          "groda"
+        ],
+        "answerExplanation": "Gran och groda börjar med g-ljudet. Mus börjar med m-ljudet."
+      },
+      "sourceRow": [
+        "gran",
+        "groda",
+        "mus",
+        "g",
+        "m"
+      ],
+      "reason": "gran: may be called träd"
+    },
+    {
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-026",
+      "task": {
+        "id": "sv-odd-onset-pr53-026",
+        "spokenPrompt": "val … katt … vindruva",
+        "answer": "katt",
+        "options": [
+          "val",
+          "katt",
+          "vindruva"
+        ],
+        "answerExplanation": "Val och vindruva börjar med v-ljudet. Katt börjar med k-ljudet."
+      },
+      "sourceRow": [
+        "val",
+        "vindruva",
+        "katt",
+        "v",
+        "k"
+      ],
+      "reason": "vindruva: may be called druva"
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-040",
+      "task": {
+        "id": "sv-odd-onset-pr53-040",
+        "spokenPrompt": "piano … mask … melon",
+        "answer": "piano",
+        "options": [
+          "piano",
+          "mask",
+          "melon"
+        ],
+        "answerExplanation": "Mask och melon börjar med m-ljudet. Piano börjar med p-ljudet."
+      },
+      "sourceRow": [
+        "mask",
+        "melon",
+        "piano",
+        "m",
+        "p"
+      ],
+      "reason": "mask: may be called daggmask"
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-041",
+      "task": {
+        "id": "sv-odd-onset-pr53-041",
+        "spokenPrompt": "båt … fisk … fiol",
+        "answer": "båt",
+        "options": [
+          "båt",
+          "fisk",
+          "fiol"
+        ],
+        "answerExplanation": "Fisk och fiol börjar med f-ljudet. Båt börjar med b-ljudet."
+      },
+      "sourceRow": [
+        "fisk",
+        "fiol",
+        "båt",
+        "f",
+        "b"
+      ],
+      "reason": "fiol: may be called violin"
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-048",
+      "task": {
+        "id": "sv-odd-onset-pr53-048",
+        "spokenPrompt": "dusch … dator … svan",
+        "answer": "svan",
+        "options": [
+          "dusch",
+          "dator",
+          "svan"
+        ],
+        "answerExplanation": "Dusch och dator börjar med d-ljudet. Svan börjar med s-ljudet."
+      },
+      "sourceRow": [
+        "dusch",
+        "dator",
+        "svan",
+        "d",
+        "s"
+      ],
+      "reason": "dusch: may be called dusch or kran"
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-049",
+      "task": {
+        "id": "sv-odd-onset-pr53-049",
+        "spokenPrompt": "trumpet … traktor … äpple",
+        "answer": "äpple",
+        "options": [
+          "trumpet",
+          "traktor",
+          "äpple"
+        ],
+        "answerExplanation": "Trumpet och traktor börjar med t-ljudet. Äpple börjar med ä-ljudet."
+      },
+      "sourceRow": [
+        "trumpet",
+        "traktor",
+        "äpple",
+        "t",
+        "ä"
+      ],
+      "reason": "Odd word äpple needs pronunciation review"
+    },
+    {
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-050",
+      "task": {
+        "id": "sv-odd-onset-pr53-050",
+        "spokenPrompt": "väska … våffla … gitarr",
+        "answer": "gitarr",
+        "options": [
+          "väska",
+          "våffla",
+          "gitarr"
+        ],
+        "answerExplanation": "Väska och våffla börjar med v-ljudet. Gitarr börjar med g-ljudet."
+      },
+      "sourceRow": [
+        "väska",
+        "våffla",
+        "gitarr",
+        "v",
+        "g"
+      ],
+      "reason": "Initial phoneme discrepancy"
+    }
+  ],
+  "provenance": [
+    {
+      "id": "sv-odd-onset-017",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-017",
+      "sourceRow": [
+        "banan",
+        "bil",
+        "mus",
+        "b",
+        "m"
+      ],
+      "pictures": [
+        {
+          "word": "mus",
+          "picture": "🐭"
+        },
+        {
+          "word": "banan",
+          "picture": "🍌"
+        },
+        {
+          "word": "bil",
+          "picture": "🚗"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-018",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-018",
+      "sourceRow": [
+        "boll",
+        "buss",
+        "katt",
+        "b",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "boll",
+          "picture": "⚽"
+        },
+        {
+          "word": "katt",
+          "picture": "🐈"
+        },
+        {
+          "word": "buss",
+          "picture": "🚌"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-019",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-019",
+      "sourceRow": [
+        "bok",
+        "båt",
+        "sol",
+        "b",
+        "s"
+      ],
+      "pictures": [
+        {
+          "word": "bok",
+          "picture": "📕"
+        },
+        {
+          "word": "båt",
+          "picture": "⛵"
+        },
+        {
+          "word": "sol",
+          "picture": "☀️"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-020",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-020",
+      "sourceRow": [
+        "bro",
+        "bröd",
+        "hund",
+        "b",
+        "h"
+      ],
+      "pictures": [
+        {
+          "word": "hund",
+          "picture": "🐕"
+        },
+        {
+          "word": "bro",
+          "picture": "🌉"
+        },
+        {
+          "word": "bröd",
+          "picture": "🍞"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-022",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-022",
+      "sourceRow": [
+        "katt",
+        "kamel",
+        "ros",
+        "k",
+        "r"
+      ],
+      "pictures": [
+        {
+          "word": "katt",
+          "picture": "🐈"
+        },
+        {
+          "word": "ros",
+          "picture": "🌹"
+        },
+        {
+          "word": "kamel",
+          "picture": "🐪"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-023",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-023",
+      "sourceRow": [
+        "krokodil",
+        "krabba",
+        "lampa",
+        "k",
+        "l"
+      ],
+      "pictures": [
+        {
+          "word": "krokodil",
+          "picture": "🐊"
+        },
+        {
+          "word": "krabba",
+          "picture": "🦀"
+        },
+        {
+          "word": "lampa",
+          "picture": "💡"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-024",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-024",
+      "sourceRow": [
+        "korv",
+        "korg",
+        "piano",
+        "k",
+        "p"
+      ],
+      "pictures": [
+        {
+          "word": "piano",
+          "picture": "🎹"
+        },
+        {
+          "word": "korv",
+          "picture": "🌭"
+        },
+        {
+          "word": "korg",
+          "picture": "🧺"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-025",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-025",
+      "sourceRow": [
+        "mus",
+        "myra",
+        "bil",
+        "m",
+        "b"
+      ],
+      "pictures": [
+        {
+          "word": "mus",
+          "picture": "🐭"
+        },
+        {
+          "word": "bil",
+          "picture": "🚗"
+        },
+        {
+          "word": "myra",
+          "picture": "🐜"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-026",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-026",
+      "sourceRow": [
+        "måne",
+        "morot",
+        "häst",
+        "m",
+        "h"
+      ],
+      "pictures": [
+        {
+          "word": "måne",
+          "picture": "🌙"
+        },
+        {
+          "word": "morot",
+          "picture": "🥕"
+        },
+        {
+          "word": "häst",
+          "picture": "🐎"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-027",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-027",
+      "sourceRow": [
+        "melon",
+        "mango",
+        "duva",
+        "m",
+        "d"
+      ],
+      "pictures": [
+        {
+          "word": "duva",
+          "picture": "🕊️"
+        },
+        {
+          "word": "melon",
+          "picture": "🍈"
+        },
+        {
+          "word": "mango",
+          "picture": "🥭"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-029",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-029",
+      "sourceRow": [
+        "fisk",
+        "fjäril",
+        "ko",
+        "f",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "fisk",
+          "picture": "🐟"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "fjäril",
+          "picture": "🦋"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-030",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-030",
+      "sourceRow": [
+        "fot",
+        "får",
+        "bok",
+        "f",
+        "b"
+      ],
+      "pictures": [
+        {
+          "word": "fot",
+          "picture": "🦶"
+        },
+        {
+          "word": "får",
+          "picture": "🐑"
+        },
+        {
+          "word": "bok",
+          "picture": "📕"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-031",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-031",
+      "sourceRow": [
+        "fluga",
+        "flamingo",
+        "trumma",
+        "f",
+        "t"
+      ],
+      "pictures": [
+        {
+          "word": "trumma",
+          "picture": "🥁"
+        },
+        {
+          "word": "fluga",
+          "picture": "🪰"
+        },
+        {
+          "word": "flamingo",
+          "picture": "🦩"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-033",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-033",
+      "sourceRow": [
+        "sol",
+        "svan",
+        "räv",
+        "s",
+        "r"
+      ],
+      "pictures": [
+        {
+          "word": "sol",
+          "picture": "☀️"
+        },
+        {
+          "word": "räv",
+          "picture": "🦊"
+        },
+        {
+          "word": "svan",
+          "picture": "🦢"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-034",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-034",
+      "sourceRow": [
+        "sko",
+        "spindel",
+        "gris",
+        "s",
+        "g"
+      ],
+      "pictures": [
+        {
+          "word": "sko",
+          "picture": "👟"
+        },
+        {
+          "word": "spindel",
+          "picture": "🕷️"
+        },
+        {
+          "word": "gris",
+          "picture": "🐖"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-035",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-035",
+      "sourceRow": [
+        "sten",
+        "stol",
+        "tiger",
+        "s",
+        "t"
+      ],
+      "pictures": [
+        {
+          "word": "tiger",
+          "picture": "🐅"
+        },
+        {
+          "word": "sten",
+          "picture": "🪨"
+        },
+        {
+          "word": "stol",
+          "picture": "🪑"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-039",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-039",
+      "sourceRow": [
+        "lök",
+        "lama",
+        "kanin",
+        "l",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "lök",
+          "picture": "🧅"
+        },
+        {
+          "word": "kanin",
+          "picture": "🐇"
+        },
+        {
+          "word": "lama",
+          "picture": "🦙"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-041",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-041",
+      "sourceRow": [
+        "räv",
+        "räka",
+        "glass",
+        "r",
+        "g"
+      ],
+      "pictures": [
+        {
+          "word": "räv",
+          "picture": "🦊"
+        },
+        {
+          "word": "räka",
+          "picture": "🦐"
+        },
+        {
+          "word": "glass",
+          "picture": "🍦"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-046",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-046",
+      "sourceRow": [
+        "hund",
+        "haj",
+        "svamp",
+        "h",
+        "s"
+      ],
+      "pictures": [
+        {
+          "word": "svamp",
+          "picture": "🍄"
+        },
+        {
+          "word": "hund",
+          "picture": "🐕"
+        },
+        {
+          "word": "haj",
+          "picture": "🦈"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-047",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-047",
+      "sourceRow": [
+        "hatt",
+        "hummer",
+        "nalle",
+        "h",
+        "n"
+      ],
+      "pictures": [
+        {
+          "word": "hatt",
+          "picture": "🎩"
+        },
+        {
+          "word": "nalle",
+          "picture": "🧸"
+        },
+        {
+          "word": "hummer",
+          "picture": "🦞"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-048",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-048",
+      "sourceRow": [
+        "hink",
+        "honung",
+        "tårta",
+        "h",
+        "t"
+      ],
+      "pictures": [
+        {
+          "word": "hink",
+          "picture": "🪣"
+        },
+        {
+          "word": "honung",
+          "picture": "🍯"
+        },
+        {
+          "word": "tårta",
+          "picture": "🎂"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-049",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-049",
+      "sourceRow": [
+        "tiger",
+        "tomat",
+        "val",
+        "t",
+        "v"
+      ],
+      "pictures": [
+        {
+          "word": "val",
+          "picture": "🐋"
+        },
+        {
+          "word": "tiger",
+          "picture": "🐅"
+        },
+        {
+          "word": "tomat",
+          "picture": "🍅"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-050",
+      "source": "#56 first",
+      "originalId": "sv-odd-onset-050",
+      "sourceRow": [
+        "trumma",
+        "tåg",
+        "soppa",
+        "t",
+        "s"
+      ],
+      "pictures": [
+        {
+          "word": "trumma",
+          "picture": "🥁"
+        },
+        {
+          "word": "soppa",
+          "picture": "🍲"
+        },
+        {
+          "word": "tåg",
+          "picture": "🚆"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-055",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-055",
+      "sourceRow": [
+        "björn",
+        "bröd",
+        "fisk",
+        "b",
+        "f"
+      ],
+      "pictures": [
+        {
+          "word": "björn",
+          "picture": "🐻"
+        },
+        {
+          "word": "bröd",
+          "picture": "🍞"
+        },
+        {
+          "word": "fisk",
+          "picture": "🐟"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-056",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-056",
+      "sourceRow": [
+        "bläckfisk",
+        "blomma",
+        "val",
+        "b",
+        "v"
+      ],
+      "pictures": [
+        {
+          "word": "val",
+          "picture": "🐋"
+        },
+        {
+          "word": "bläckfisk",
+          "picture": "🐙"
+        },
+        {
+          "word": "blomma",
+          "picture": "🌼"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-057",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-057",
+      "sourceRow": [
+        "ballong",
+        "basketboll",
+        "ko",
+        "b",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "ballong",
+          "picture": "🎈"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "basketboll",
+          "picture": "🏀"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-058",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-058",
+      "sourceRow": [
+        "broccoli",
+        "buss",
+        "häst",
+        "b",
+        "h"
+      ],
+      "pictures": [
+        {
+          "word": "broccoli",
+          "picture": "🥦"
+        },
+        {
+          "word": "buss",
+          "picture": "🚌"
+        },
+        {
+          "word": "häst",
+          "picture": "🐎"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-060",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-060",
+      "sourceRow": [
+        "citron",
+        "cykel",
+        "katt",
+        "s",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "katt",
+          "picture": "🐈"
+        },
+        {
+          "word": "citron",
+          "picture": "🍋"
+        },
+        {
+          "word": "cykel",
+          "picture": "🚲"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-061",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-061",
+      "sourceRow": [
+        "delfin",
+        "duva",
+        "ko",
+        "d",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "delfin",
+          "picture": "🐬"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "duva",
+          "picture": "🕊️"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-063",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-063",
+      "sourceRow": [
+        "dator",
+        "docka",
+        "lamm",
+        "d",
+        "l"
+      ],
+      "pictures": [
+        {
+          "word": "dator",
+          "picture": "💻"
+        },
+        {
+          "word": "docka",
+          "picture": "🪆"
+        },
+        {
+          "word": "lamm",
+          "picture": "🐑"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-065",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-065",
+      "sourceRow": [
+        "flodhäst",
+        "fladdermus",
+        "ko",
+        "f",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "flodhäst",
+          "picture": "🦛"
+        },
+        {
+          "word": "fladdermus",
+          "picture": "🦇"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-066",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-066",
+      "sourceRow": [
+        "flygplan",
+        "flöjt",
+        "katt",
+        "f",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "flygplan",
+          "picture": "✈️"
+        },
+        {
+          "word": "katt",
+          "picture": "🐈"
+        },
+        {
+          "word": "flöjt",
+          "picture": "🪈"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-068",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-068",
+      "sourceRow": [
+        "fågel",
+        "fjäril",
+        "tåg",
+        "f",
+        "t"
+      ],
+      "pictures": [
+        {
+          "word": "fågel",
+          "picture": "🐦"
+        },
+        {
+          "word": "fjäril",
+          "picture": "🦋"
+        },
+        {
+          "word": "tåg",
+          "picture": "🚆"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-070",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-070",
+      "sourceRow": [
+        "groda",
+        "gris",
+        "ko",
+        "g",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "groda",
+          "picture": "🐸"
+        },
+        {
+          "word": "gris",
+          "picture": "🐖"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-072",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-072",
+      "sourceRow": [
+        "hund",
+        "helikopter",
+        "mus",
+        "h",
+        "m"
+      ],
+      "pictures": [
+        {
+          "word": "hund",
+          "picture": "🐕"
+        },
+        {
+          "word": "mus",
+          "picture": "🐭"
+        },
+        {
+          "word": "helikopter",
+          "picture": "🚁"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-076",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-076",
+      "sourceRow": [
+        "jacka",
+        "julgran",
+        "katt",
+        "j",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "jacka",
+          "picture": "🧥"
+        },
+        {
+          "word": "julgran",
+          "picture": "🎄"
+        },
+        {
+          "word": "katt",
+          "picture": "🐈"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-079",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-079",
+      "sourceRow": [
+        "kanot",
+        "kaktus",
+        "gris",
+        "k",
+        "g"
+      ],
+      "pictures": [
+        {
+          "word": "gris",
+          "picture": "🐖"
+        },
+        {
+          "word": "kanot",
+          "picture": "🛶"
+        },
+        {
+          "word": "kaktus",
+          "picture": "🌵"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-080",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-080",
+      "sourceRow": [
+        "ko",
+        "kokosnöt",
+        "sol",
+        "k",
+        "s"
+      ],
+      "pictures": [
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "sol",
+          "picture": "☀️"
+        },
+        {
+          "word": "kokosnöt",
+          "picture": "🥥"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-083",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-083",
+      "sourceRow": [
+        "manet",
+        "mjölk",
+        "hund",
+        "m",
+        "h"
+      ],
+      "pictures": [
+        {
+          "word": "manet",
+          "picture": "🪼"
+        },
+        {
+          "word": "mjölk",
+          "picture": "🥛"
+        },
+        {
+          "word": "hund",
+          "picture": "🐕"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-084",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-084",
+      "sourceRow": [
+        "mikrofon",
+        "melon",
+        "fisk",
+        "m",
+        "f"
+      ],
+      "pictures": [
+        {
+          "word": "fisk",
+          "picture": "🐟"
+        },
+        {
+          "word": "mikrofon",
+          "picture": "🎤"
+        },
+        {
+          "word": "melon",
+          "picture": "🍈"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-087",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-087",
+      "sourceRow": [
+        "papegoja",
+        "panda",
+        "sol",
+        "p",
+        "s"
+      ],
+      "pictures": [
+        {
+          "word": "papegoja",
+          "picture": "🦜"
+        },
+        {
+          "word": "sol",
+          "picture": "☀️"
+        },
+        {
+          "word": "panda",
+          "picture": "🐼"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-088",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-088",
+      "sourceRow": [
+        "pingvin",
+        "pizza",
+        "katt",
+        "p",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "pingvin",
+          "picture": "🐧"
+        },
+        {
+          "word": "pizza",
+          "picture": "🍕"
+        },
+        {
+          "word": "katt",
+          "picture": "🐈"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-089",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-089",
+      "sourceRow": [
+        "present",
+        "päron",
+        "hund",
+        "p",
+        "h"
+      ],
+      "pictures": [
+        {
+          "word": "hund",
+          "picture": "🐕"
+        },
+        {
+          "word": "present",
+          "picture": "🎁"
+        },
+        {
+          "word": "päron",
+          "picture": "🍐"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-090",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-090",
+      "sourceRow": [
+        "raket",
+        "räv",
+        "ko",
+        "r",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "raket",
+          "picture": "🚀"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "räv",
+          "picture": "🦊"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-092",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-092",
+      "sourceRow": [
+        "strumpa",
+        "soppa",
+        "hund",
+        "s",
+        "h"
+      ],
+      "pictures": [
+        {
+          "word": "strumpa",
+          "picture": "🧦"
+        },
+        {
+          "word": "soppa",
+          "picture": "🍲"
+        },
+        {
+          "word": "hund",
+          "picture": "🐕"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-095",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-095",
+      "sourceRow": [
+        "tårta",
+        "traktor",
+        "mus",
+        "t",
+        "m"
+      ],
+      "pictures": [
+        {
+          "word": "mus",
+          "picture": "🐭"
+        },
+        {
+          "word": "tårta",
+          "picture": "🎂"
+        },
+        {
+          "word": "traktor",
+          "picture": "🚜"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-096",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-096",
+      "sourceRow": [
+        "tand",
+        "tomat",
+        "ko",
+        "t",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "tand",
+          "picture": "🦷"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "tomat",
+          "picture": "🍅"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-099",
+      "source": "#56 second",
+      "originalId": "sv-odd-onset-099",
+      "sourceRow": [
+        "val",
+        "vatten",
+        "mus",
+        "v",
+        "m"
+      ],
+      "pictures": [
+        {
+          "word": "val",
+          "picture": "🐋"
+        },
+        {
+          "word": "vatten",
+          "picture": "💧"
+        },
+        {
+          "word": "mus",
+          "picture": "🐭"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-017",
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-017",
+      "sourceRow": [
+        "fisk",
+        "fot",
+        "mus",
+        "f",
+        "m"
+      ],
+      "pictures": [
+        {
+          "word": "mus",
+          "picture": "🐭"
+        },
+        {
+          "word": "fisk",
+          "picture": "🐟"
+        },
+        {
+          "word": "fot",
+          "picture": "🦶"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-018",
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-018",
+      "sourceRow": [
+        "bil",
+        "buss",
+        "tåg",
+        "b",
+        "t"
+      ],
+      "pictures": [
+        {
+          "word": "bil",
+          "picture": "🚗"
+        },
+        {
+          "word": "tåg",
+          "picture": "🚆"
+        },
+        {
+          "word": "buss",
+          "picture": "🚌"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-020",
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-020",
+      "sourceRow": [
+        "hus",
+        "häst",
+        "sol",
+        "h",
+        "s"
+      ],
+      "pictures": [
+        {
+          "word": "hus",
+          "picture": "🏠"
+        },
+        {
+          "word": "häst",
+          "picture": "🐎"
+        },
+        {
+          "word": "sol",
+          "picture": "☀️"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-022",
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-022",
+      "sourceRow": [
+        "piano",
+        "papegoja",
+        "ko",
+        "p",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "piano",
+          "picture": "🎹"
+        },
+        {
+          "word": "papegoja",
+          "picture": "🦜"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-030",
+      "source": "#53 inline",
+      "originalId": "sv-odd-onset-030",
+      "sourceRow": [
+        "bok",
+        "boll",
+        "sol",
+        "b",
+        "s"
+      ],
+      "pictures": [
+        {
+          "word": "bok",
+          "picture": "📕"
+        },
+        {
+          "word": "sol",
+          "picture": "☀️"
+        },
+        {
+          "word": "boll",
+          "picture": "⚽"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-032",
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-032",
+      "sourceRow": [
+        "dator",
+        "dörr",
+        "mus",
+        "d",
+        "m"
+      ],
+      "pictures": [
+        {
+          "word": "dator",
+          "picture": "💻"
+        },
+        {
+          "word": "dörr",
+          "picture": "🚪"
+        },
+        {
+          "word": "mus",
+          "picture": "🐭"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-033",
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-033",
+      "sourceRow": [
+        "glass",
+        "glasögon",
+        "hatt",
+        "g",
+        "h"
+      ],
+      "pictures": [
+        {
+          "word": "hatt",
+          "picture": "🎩"
+        },
+        {
+          "word": "glass",
+          "picture": "🍦"
+        },
+        {
+          "word": "glasögon",
+          "picture": "👓"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-035",
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-035",
+      "sourceRow": [
+        "varg",
+        "vatten",
+        "ko",
+        "v",
+        "k"
+      ],
+      "pictures": [
+        {
+          "word": "varg",
+          "picture": "🐺"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "vatten",
+          "picture": "💧"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-039",
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-039",
+      "sourceRow": [
+        "räka",
+        "ros",
+        "hund",
+        "r",
+        "h"
+      ],
+      "pictures": [
+        {
+          "word": "räka",
+          "picture": "🦐"
+        },
+        {
+          "word": "ros",
+          "picture": "🌹"
+        },
+        {
+          "word": "hund",
+          "picture": "🐕"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-045",
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-045",
+      "sourceRow": [
+        "jordgubbe",
+        "jordnöt",
+        "panda",
+        "j",
+        "p"
+      ],
+      "pictures": [
+        {
+          "word": "panda",
+          "picture": "🐼"
+        },
+        {
+          "word": "jordgubbe",
+          "picture": "🍓"
+        },
+        {
+          "word": "jordnöt",
+          "picture": "🥜"
+        }
+      ]
+    },
+    {
+      "id": "sv-odd-onset-pr53-046",
+      "source": "#53 expansion",
+      "originalId": "sv-odd-onset-046",
+      "sourceRow": [
+        "sax",
+        "säl",
+        "nyckel",
+        "s",
+        "n"
+      ],
+      "pictures": [
+        {
+          "word": "sax",
+          "picture": "✂️"
+        },
+        {
+          "word": "nyckel",
+          "picture": "🔑"
+        },
+        {
+          "word": "säl",
+          "picture": "🦭"
+        }
+      ]
+    }
+  ],
+  "positions": [
+    20,
+    20,
+    19
+  ],
+  "globalDedup": {
+    "previousPendingIds": 1932,
+    "addedPreviouslyAuthored": 59,
+    "totalPendingIds": 1991,
+    "collisions": 0,
+    "scope": "Separate V8 read of 13 previous pending bank blobs at pinned parent aee5ad27; compared all prior IDs with all 59 selected IDs. Not a complete all-PR semantic audit."
+  },
+  "remainingAcceptance": {
+    "nativeSpeech": false,
+    "actualTTS": false,
+    "childPicture": false,
+    "fullProjectTests": false,
+    "browser": false,
+    "physicalIPad": false,
+    "production": false
+  },
+  "pictureNotes": "Fallback picture keys and contrast groups only. In the 59 pending rows confirm child naming, especially bread/limpa, boat/segelbåt, honey/burk, bucket/spann, peanut/nötter, water/droppe, glasses/solglasögon, and lamb/får. These are review points, not accepted or observed failures.",
+  "testCommand": "node scripts/check-spraklekar-sv-odd-onset-older-20261128.cjs",
+  "verification": "V8 scoped core executed on pinned GitHub content; Node git/hash adapter not executed. Exact SHA mandatory Actions and Workers preview still required."
+}
