@@ -1,7 +1,7 @@
 import {renderToStaticMarkup} from 'react-dom/server';
 import {useState} from 'react';
 import {cleanup,fireEvent,render,screen,within} from '@testing-library/react';
-import {afterEach,describe,it,expect} from 'vitest';
+import {afterEach,describe,it,expect,vi} from 'vitest';
 import HintLanguageSelector from '../components/HintLanguageSelector';
 import HintCard from '../components/HintCard';
 import LanguageSelector from '../components/LanguageSelector';
@@ -12,8 +12,12 @@ import {ICELANDIC_ORDINARY_ACTIVATION} from '../content/icelandicOrdinaryActivat
 import {ICELANDIC_ORDINARY_START_BANK} from '../content/icelandicOrdinaryStartBank';
 import {type IcelandicOrdinaryWiringReview} from '../content/icelandicOrdinaryWiring';
 import frozenWords from '../content/icelandicOrdinaryStartBankWords.json';
+import * as speech from '../utils/speechHelper';
 
-afterEach(cleanup);
+afterEach(() => {
+ cleanup();
+ vi.restoreAllMocks();
+});
 
 describe('independent word and clue flag styles',()=>{
  for(const language of languageOptions)it(`${language.code} uses crayon only for the clue selector`,()=>{
@@ -70,12 +74,27 @@ function TestSelectors({content = testContent, review = testReview, selected = f
  return <>
   <LanguageSelector language="sv" onLanguageChange={() => selectWord(false)}
    icelandic={{content, review, selected: wordSelected, onSelect: () => selectWord(true)}} />
-  <HintCard hint="En ledtråd" hintLanguage="sv" onHintLanguageChange={() => selectHint(false)}
+  <HintCard hint={hintSelected ? 'Íslensk vísbending' : 'En ledtråd'} hintLanguage="sv" onHintLanguageChange={() => selectHint(false)}
    icelandicHintMenu={{content, review, selected: hintSelected, onSelect: () => selectHint(true)}} />
  </>;
 }
 
 describe('Icelandic language menus with a complete test-only bank', () => {
+ it('reads the actual clue card in the selected clue language independently of the word language', () => {
+  const speak = vi.spyOn(speech, 'speakText').mockResolvedValue('spoken');
+  render(<TestSelectors />);
+  const listen = () => fireEvent.click(screen.getByRole('button', {name: 'Hör ledtråden'}));
+  fireEvent.click(screen.getByRole('button', {name: /Ord på: Svenska/}));
+  fireEvent.click(screen.getByRole('button', {name: 'Íslenska'}));
+  listen();
+  expect(speak).toHaveBeenLastCalledWith('En ledtråd', 'sv');
+  fireEvent.click(screen.getByRole('button', {name: /Ledtråd på: Svenska/}));
+  fireEvent.click(screen.getByRole('button', {name: 'Íslenska'}));
+  expect(screen.getByText('Íslensk vísbending')).toHaveAttribute('lang', 'is');
+  listen();
+  expect(speak).toHaveBeenLastCalledWith('Íslensk vísbending', 'is');
+ });
+
  it.each([
   ['the catalogue is missing a frozen ID', {...testContent, entries: testContent.entries.slice(0, -1)}, testReview],
   ['the clue menu review is incomplete', testContent, {...testReview, menus: {...testReview.menus, clueOptionAccepted: false}}],

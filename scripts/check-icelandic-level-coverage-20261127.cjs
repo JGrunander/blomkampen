@@ -47,7 +47,7 @@ assert.deepEqual(
 
 const normalize = (answer) => answer.normalize('NFC').trim().toLocaleUpperCase('is-IS');
 const publishedIcelandic = entries.filter((entry) =>
-  entry.status === 'published' && entry.exerciseType === 'vocabulary' && entry.language === 'is',
+  entry.reviewStatus === 'published' && entry.exerciseType === 'vocabulary' && entry.language === 'is',
 );
 const mainCounts = Object.fromEntries(levels.map((level) => [
   level,
