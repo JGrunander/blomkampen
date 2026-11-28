@@ -1,0 +1,3242 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "owner": ":46",
+  "sourcePR": 215,
+  "sourceSHA": "b509de2e22b91c175095831923ffd28f537d55bf",
+  "mainAtReview": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "priorCandidate": "0026c0e3453901490eac5f065a0e03e8ccf9ce0d",
+  "language": "en-AU",
+  "mode": "oddOnset",
+  "status": "pending-review",
+  "sourceFiles": [
+    {
+      "path": "src/content/soundPlay/en-au-odd-onset-401-450-20261124-draft.json",
+      "ref": "b509de2e22b91c175095831923ffd28f537d55bf",
+      "blob": "66c74dd2653c4813c8e12c29f55744b29a6bcd75"
+    },
+    {
+      "path": "src/content/soundPlay/en-au-odd-onset-451-500-20261124-draft.json",
+      "ref": "b509de2e22b91c175095831923ffd28f537d55bf",
+      "blob": "f632125aa2f5cad2b75284b2bbc30d2888f50984"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "src/content/englishSoundPlayPictures.json",
+      "ref": "0026c0e3453901490eac5f065a0e03e8ccf9ce0d",
+      "blob": "658193b306c0b690234961d9b123e5994ac80183"
+    },
+    {
+      "path": "src/content/englishPictureContrast.ts",
+      "ref": "0026c0e3453901490eac5f065a0e03e8ccf9ce0d",
+      "blob": "67775b665d704603aca490134ff0f5199c2e0f7d"
+    },
+    {
+      "path": "src/content/languages.ts",
+      "ref": "0026c0e3453901490eac5f065a0e03e8ccf9ce0d",
+      "blob": "a3070192f54b620aa0eb0059816e0fa1a1e3be7c"
+    },
+    {
+      "path": "src/content/soundPlayBankRegistry.ts",
+      "ref": "0026c0e3453901490eac5f065a0e03e8ccf9ce0d",
+      "blob": "261465aa6fedaee63878c75ee8f4517d602c933b"
+    },
+    {
+      "path": "src/content/localSoundPlay.ts",
+      "ref": "0026c0e3453901490eac5f065a0e03e8ccf9ce0d",
+      "blob": "c3a9fc2360b7515a4179d6edbeb3c9a672cbfbcd"
+    }
+  ],
+  "priorComparison": {
+    "mainBlob": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "priorSourceRows": 384,
+    "priorUniqueIDs": 384,
+    "baseRows": 16,
+    "priorTrios": 400,
+    "priorPairs": 395,
+    "manifestExact": true,
+    "priorSourceBlobs": [
+      "8d54526bcabbf0e296f7533b5910bae7882380f5",
+      "93cdd09987b2125a2debb54931d55a7b5655564d",
+      "9810220c3abf914ac54315ee071a73ec44a3560d",
+      "50a5a1ed9c98a5ff38859a7857a2402388d90b2f",
+      "f5f3e5a1593f088357e4f12170bddd652bf57434",
+      "d943869b3ad3a282bed803f5584709a39f6064fc",
+      "801d535cc3a25318912a9b2ad4c07defdf7cbf7c",
+      "89200f60043755d87fd4094719c3289fe4de6757"
+    ],
+    "changedPendingBanksCompared": 17,
+    "changedPendingIDsCompared": 853,
+    "regionalIDOverlap": 0,
+    "scope": "Compared eight pinned source files and current main's 16 base rows in separate V8 read; 17 changed pending banks contain only sv/fi IDs. Not a complete audit of all offline or other PR sources."
+  },
+  "reviewScope": "Text and emoji-key review only. All rows still require actual en-AU voice, child picture and device acceptance. High-priority holds are not in the pending bank. Do not copy these rows into base en or approved-banks; language profile missing.",
+  "nextProfileRequirements": [
+    "Distinct Språklekar-only en-AU locale and menu selection (not an ordinary word-language activation).",
+    "Explicit en-AU TTS voice selection; no silent en-GB fallback or success claim without voice.",
+    "Reviewed existing picture keys and local labels, first-phoneme rules and dedicated runtime queue.",
+    "Direct oddOnset, mixed and course routing with no leakage into base en, en-US or en-CA; actual menu→question→answer→next and mandatory final checks."
+  ],
+  "rows": [
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.401",
+      "sourceNumber": 401,
+      "options": [
+        "frog",
+        "baby",
+        "basket"
+      ],
+      "answer": "frog",
+      "answerExplanation": "baby and basket begin with /b/. frog begins with /f/.",
+      "sourceIPA": [
+        "/f/",
+        "/b/",
+        "/b/"
+      ],
+      "editorialNote": "General Australian: Same voiced stop, unlike the fricative in frog.",
+      "lexicalNotes": [
+        {
+          "word": "baby",
+          "note": "Infant /ɪ/"
+        },
+        {
+          "word": "basket",
+          "note": "Hamper /h/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.402",
+      "sourceNumber": 402,
+      "options": [
+        "bat",
+        "moon",
+        "bread"
+      ],
+      "answer": "moon",
+      "answerExplanation": "bat and bread begin with /b/. moon begins with /m/.",
+      "sourceIPA": [
+        "/b/",
+        "/m/",
+        "/b/"
+      ],
+      "editorialNote": "General Australian: Bread continues with r; moon starts with a nasal.",
+      "lexicalNotes": [
+        {
+          "word": "bat",
+          "note": "Animal image, not cricket bat; same initial"
+        },
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        },
+        {
+          "word": "bread",
+          "note": "Loaf /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "bread"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.403",
+      "sourceNumber": 403,
+      "options": [
+        "bed",
+        "bell",
+        "dog"
+      ],
+      "answer": "dog",
+      "answerExplanation": "bed and bell begin with /b/. dog begins with /d/.",
+      "sourceIPA": [
+        "/b/",
+        "/b/",
+        "/d/"
+      ],
+      "editorialNote": "General Australian: Furniture and bell share b, unlike dog.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.404",
+      "sourceNumber": 404,
+      "options": [
+        "cat",
+        "bee",
+        "bone"
+      ],
+      "answer": "cat",
+      "answerExplanation": "bee and bone begin with /b/. cat begins with /k/.",
+      "sourceIPA": [
+        "/k/",
+        "/b/",
+        "/b/"
+      ],
+      "editorialNote": "General Australian: Shared b despite different vowels.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.405",
+      "sourceNumber": 405,
+      "options": [
+        "bird",
+        "leaf",
+        "bucket"
+      ],
+      "answer": "leaf",
+      "answerExplanation": "bird and bucket begin with /b/. leaf begins with /l/.",
+      "sourceIPA": [
+        "/b/",
+        "/l/",
+        "/b/"
+      ],
+      "editorialNote": "General Australian: Bird and bucket share b; leaf starts with l.",
+      "lexicalNotes": [
+        {
+          "word": "bird",
+          "note": "Species name may change onset"
+        },
+        {
+          "word": "leaf",
+          "note": "Leaves /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "bird"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.406",
+      "sourceNumber": 406,
+      "options": [
+        "book",
+        "butterfly",
+        "goat"
+      ],
+      "answer": "goat",
+      "answerExplanation": "book and butterfly begin with /b/. goat begins with /g/.",
+      "sourceIPA": [
+        "/b/",
+        "/b/",
+        "/g/"
+      ],
+      "editorialNote": "General Australian: Shared b in distinct picture concepts.",
+      "lexicalNotes": [
+        {
+          "word": "butterfly",
+          "note": "Moth /m/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.407",
+      "sourceNumber": 407,
+      "options": [
+        "fish",
+        "banana",
+        "bell"
+      ],
+      "answer": "fish",
+      "answerExplanation": "banana and bell begin with /b/. fish begins with /f/.",
+      "sourceIPA": [
+        "/f/",
+        "/b/",
+        "/b/"
+      ],
+      "editorialNote": "General Australian: Same onset despite different stress patterns.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.408",
+      "sourceNumber": 408,
+      "options": [
+        "bear",
+        "sun",
+        "brick"
+      ],
+      "answer": "sun",
+      "answerExplanation": "bear and brick begin with /b/. sun begins with /s/.",
+      "sourceIPA": [
+        "/b/",
+        "/s/",
+        "/b/"
+      ],
+      "editorialNote": "General Australian: Brick has b before r; bear has a different vowel.",
+      "lexicalNotes": [
+        {
+          "word": "brick",
+          "note": "Block /b/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.409",
+      "sourceNumber": 409,
+      "options": [
+        "cat",
+        "crown",
+        "moon"
+      ],
+      "answer": "moon",
+      "answerExplanation": "cat and crown begin with /k/. moon begins with /m/.",
+      "sourceIPA": [
+        "/k/",
+        "/k/",
+        "/m/"
+      ],
+      "editorialNote": "General Australian: Crown begins k before r; cat begins plain k.",
+      "lexicalNotes": [
+        {
+          "word": "crown",
+          "note": "Tiara /t/"
+        },
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "crown"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.410",
+      "sourceNumber": 410,
+      "options": [
+        "fish",
+        "cow",
+        "coat"
+      ],
+      "answer": "fish",
+      "answerExplanation": "cow and coat begin with /k/. fish begins with /f/.",
+      "sourceIPA": [
+        "/f/",
+        "/k/",
+        "/k/"
+      ],
+      "editorialNote": "General Australian: Same k although their vowels differ.",
+      "lexicalNotes": [
+        {
+          "word": "coat",
+          "note": "Jacket /dʒ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "coat"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.411",
+      "sourceNumber": 411,
+      "options": [
+        "key",
+        "dog",
+        "crayon"
+      ],
+      "answer": "dog",
+      "answerExplanation": "key and crayon begin with /k/. dog begins with /d/.",
+      "sourceIPA": [
+        "/k/",
+        "/d/",
+        "/k/"
+      ],
+      "editorialNote": "General Australian: Shared k despite spelling and following r.",
+      "lexicalNotes": [
+        {
+          "word": "crayon",
+          "note": "Pencil /p/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "crayon"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.412",
+      "sourceNumber": 412,
+      "options": [
+        "kite",
+        "candle",
+        "frog"
+      ],
+      "answer": "frog",
+      "answerExplanation": "kite and candle begin with /k/. frog begins with /f/.",
+      "sourceIPA": [
+        "/k/",
+        "/k/",
+        "/f/"
+      ],
+      "editorialNote": "General Australian: Same k; candle has two syllables.",
+      "lexicalNotes": [
+        {
+          "word": "kite",
+          "note": "Check kite not a shape"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.413",
+      "sourceNumber": 413,
+      "options": [
+        "bear",
+        "camel",
+        "coconut"
+      ],
+      "answer": "bear",
+      "answerExplanation": "camel and coconut begin with /k/. bear begins with /b/.",
+      "sourceIPA": [
+        "/b/",
+        "/k/",
+        "/k/"
+      ],
+      "editorialNote": "General Australian: Both longer words start k; bear starts b.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.414",
+      "sourceNumber": 414,
+      "options": [
+        "carrot",
+        "sun",
+        "crab"
+      ],
+      "answer": "sun",
+      "answerExplanation": "carrot and crab begin with /k/. sun begins with /s/.",
+      "sourceIPA": [
+        "/k/",
+        "/s/",
+        "/k/"
+      ],
+      "editorialNote": "General Australian: Crab continues with r after k.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.415",
+      "sourceNumber": 415,
+      "options": [
+        "cucumber",
+        "coin",
+        "leaf"
+      ],
+      "answer": "leaf",
+      "answerExplanation": "cucumber and coin begin with /k/. leaf begins with /l/.",
+      "sourceIPA": [
+        "/k/",
+        "/k/",
+        "/l/"
+      ],
+      "editorialNote": "General Australian: Initial k despite different syllable counts.",
+      "lexicalNotes": [
+        {
+          "word": "leaf",
+          "note": "Leaves /l/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.416",
+      "sourceNumber": 416,
+      "options": [
+        "moon",
+        "castle",
+        "cow"
+      ],
+      "answer": "moon",
+      "answerExplanation": "castle and cow begin with /k/. moon begins with /m/.",
+      "sourceIPA": [
+        "/m/",
+        "/k/",
+        "/k/"
+      ],
+      "editorialNote": "General Australian: Silent t in castle is irrelevant.",
+      "lexicalNotes": [
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        },
+        {
+          "word": "castle",
+          "note": "Palace /p/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "castle"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.417",
+      "sourceNumber": 417,
+      "options": [
+        "duck",
+        "fish",
+        "door"
+      ],
+      "answer": "fish",
+      "answerExplanation": "duck and door begin with /d/. fish begins with /f/.",
+      "sourceIPA": [
+        "/d/",
+        "/f/",
+        "/d/"
+      ],
+      "editorialNote": "General Australian: Shared d despite non-rhotic vowel in door.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.418",
+      "sourceNumber": 418,
+      "options": [
+        "donkey",
+        "doughnut",
+        "sun"
+      ],
+      "answer": "sun",
+      "answerExplanation": "donkey and doughnut begin with /d/. sun begins with /s/.",
+      "sourceIPA": [
+        "/d/",
+        "/d/",
+        "/s/"
+      ],
+      "editorialNote": "General Australian: Both start d despite different spelling.",
+      "lexicalNotes": [
+        {
+          "word": "donkey",
+          "note": "Horse /h/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "donkey"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.419",
+      "sourceNumber": 419,
+      "options": [
+        "pig",
+        "dog",
+        "dove"
+      ],
+      "answer": "pig",
+      "answerExplanation": "dog and dove begin with /d/. pig begins with /p/.",
+      "sourceIPA": [
+        "/p/",
+        "/d/",
+        "/d/"
+      ],
+      "editorialNote": "General Australian: Verify dove rather than pigeon before activation.",
+      "lexicalNotes": [
+        {
+          "word": "dove",
+          "note": "Pigeon /p/ or bird /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "dove"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.420",
+      "sourceNumber": 420,
+      "options": [
+        "fish",
+        "moon",
+        "foot"
+      ],
+      "answer": "moon",
+      "answerExplanation": "fish and foot begin with /f/. moon begins with /m/.",
+      "sourceIPA": [
+        "/f/",
+        "/m/",
+        "/f/"
+      ],
+      "editorialNote": "General Australian: Initial f despite different vowels.",
+      "lexicalNotes": [
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.421",
+      "sourceNumber": 421,
+      "options": [
+        "fox",
+        "frog",
+        "cat"
+      ],
+      "answer": "cat",
+      "answerExplanation": "fox and frog begin with /f/. cat begins with /k/.",
+      "sourceIPA": [
+        "/f/",
+        "/f/",
+        "/k/"
+      ],
+      "editorialNote": "General Australian: Frog begins f before r; fox has f before a vowel.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.422",
+      "sourceNumber": 422,
+      "options": [
+        "dog",
+        "feather",
+        "fire"
+      ],
+      "answer": "dog",
+      "answerExplanation": "feather and fire begin with /f/. dog begins with /d/.",
+      "sourceIPA": [
+        "/d/",
+        "/f/",
+        "/f/"
+      ],
+      "editorialNote": "General Australian: Shared f regardless of later sounds.",
+      "lexicalNotes": [
+        {
+          "word": "feather",
+          "note": "Quill /k/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.423",
+      "sourceNumber": 423,
+      "options": [
+        "fairy",
+        "bear",
+        "foot"
+      ],
+      "answer": "bear",
+      "answerExplanation": "fairy and foot begin with /f/. bear begins with /b/.",
+      "sourceIPA": [
+        "/f/",
+        "/b/",
+        "/f/"
+      ],
+      "editorialNote": "General Australian: Fairy motif requires naming acceptance.",
+      "lexicalNotes": [
+        {
+          "word": "fairy",
+          "note": "Angel /eɪ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "fairy"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.424",
+      "sourceNumber": 424,
+      "options": [
+        "flamingo",
+        "foot",
+        "leaf"
+      ],
+      "answer": "leaf",
+      "answerExplanation": "flamingo and foot begin with /f/. leaf begins with /l/.",
+      "sourceIPA": [
+        "/f/",
+        "/f/",
+        "/l/"
+      ],
+      "editorialNote": "General Australian: Flamingo begins f before l; foot has a vowel next.",
+      "lexicalNotes": [
+        {
+          "word": "leaf",
+          "note": "Leaves /l/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.425",
+      "sourceNumber": 425,
+      "options": [
+        "sun",
+        "farmer",
+        "frog"
+      ],
+      "answer": "sun",
+      "answerExplanation": "farmer and frog begin with /f/. sun begins with /s/.",
+      "sourceIPA": [
+        "/s/",
+        "/f/",
+        "/f/"
+      ],
+      "editorialNote": "General Australian: Both start f despite different lengths.",
+      "lexicalNotes": [
+        {
+          "word": "farmer",
+          "note": "Gardener /g/ or person /p/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "farmer"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.426",
+      "sourceNumber": 426,
+      "options": [
+        "fountain",
+        "pig",
+        "fish"
+      ],
+      "answer": "pig",
+      "answerExplanation": "fountain and fish begin with /f/. pig begins with /p/.",
+      "sourceIPA": [
+        "/f/",
+        "/p/",
+        "/f/"
+      ],
+      "editorialNote": "General Australian: Fountain must be named reliably.",
+      "lexicalNotes": [
+        {
+          "word": "fountain",
+          "note": "Water /w/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "fountain"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.427",
+      "sourceNumber": 427,
+      "options": [
+        "fly",
+        "fox",
+        "goat"
+      ],
+      "answer": "goat",
+      "answerExplanation": "fly and fox begin with /f/. goat begins with /g/.",
+      "sourceIPA": [
+        "/f/",
+        "/f/",
+        "/g/"
+      ],
+      "editorialNote": "General Australian: Fly means insect, not the verb.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.428",
+      "sourceNumber": 428,
+      "options": [
+        "moon",
+        "goat",
+        "gloves"
+      ],
+      "answer": "moon",
+      "answerExplanation": "goat and gloves begin with /g/. moon begins with /m/.",
+      "sourceIPA": [
+        "/m/",
+        "/g/",
+        "/g/"
+      ],
+      "editorialNote": "General Australian: Gloves has g before l; goat has g before a vowel.",
+      "lexicalNotes": [
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        },
+        {
+          "word": "gloves",
+          "note": "Mittens /m/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "gloves"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.429",
+      "sourceNumber": 429,
+      "options": [
+        "goose",
+        "cat",
+        "gloves"
+      ],
+      "answer": "cat",
+      "answerExplanation": "goose and gloves begin with /g/. cat begins with /k/.",
+      "sourceIPA": [
+        "/g/",
+        "/k/",
+        "/g/"
+      ],
+      "editorialNote": "General Australian: Voiced g contrasts with cat's k.",
+      "lexicalNotes": [
+        {
+          "word": "goose",
+          "note": "Duck /d/"
+        },
+        {
+          "word": "gloves",
+          "note": "Mittens /m/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "goose",
+        "gloves"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.430",
+      "sourceNumber": 430,
+      "options": [
+        "girl",
+        "guitar",
+        "dog"
+      ],
+      "answer": "dog",
+      "answerExplanation": "girl and guitar begin with /g/. dog begins with /d/.",
+      "sourceIPA": [
+        "/g/",
+        "/g/",
+        "/d/"
+      ],
+      "editorialNote": "General Australian: Both begin hard g; guitar is not soft g.",
+      "lexicalNotes": [
+        {
+          "word": "girl",
+          "note": "Child /tʃ/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.431",
+      "sourceNumber": 431,
+      "options": [
+        "frog",
+        "garlic",
+        "goggles"
+      ],
+      "answer": "frog",
+      "answerExplanation": "garlic and goggles begin with /g/. frog begins with /f/.",
+      "sourceIPA": [
+        "/f/",
+        "/g/",
+        "/g/"
+      ],
+      "editorialNote": "General Australian: Goggles motif needs correct naming.",
+      "lexicalNotes": [
+        {
+          "word": "goggles",
+          "note": "Swimming goggles /s/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "goggles"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.432",
+      "sourceNumber": 432,
+      "options": [
+        "ghost",
+        "leaf",
+        "guitar"
+      ],
+      "answer": "leaf",
+      "answerExplanation": "ghost and guitar begin with /g/. leaf begins with /l/.",
+      "sourceIPA": [
+        "/g/",
+        "/l/",
+        "/g/"
+      ],
+      "editorialNote": "General Australian: Shared g despite written gh.",
+      "lexicalNotes": [
+        {
+          "word": "leaf",
+          "note": "Leaves /l/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.433",
+      "sourceNumber": 433,
+      "options": [
+        "horse",
+        "hospital",
+        "pig"
+      ],
+      "answer": "pig",
+      "answerExplanation": "horse and hospital begin with /h/. pig begins with /p/.",
+      "sourceIPA": [
+        "/h/",
+        "/h/",
+        "/p/"
+      ],
+      "editorialNote": "General Australian: Initial h despite differing lengths.",
+      "lexicalNotes": [
+        {
+          "word": "hospital",
+          "note": "Building /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "hospital"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.434",
+      "sourceNumber": 434,
+      "options": [
+        "moon",
+        "hammer",
+        "hut"
+      ],
+      "answer": "moon",
+      "answerExplanation": "hammer and hut begin with /h/. moon begins with /m/.",
+      "sourceIPA": [
+        "/m/",
+        "/h/",
+        "/h/"
+      ],
+      "editorialNote": "General Australian: Shared h, unrelated motifs.",
+      "lexicalNotes": [
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        },
+        {
+          "word": "hut",
+          "note": "Cabin /k/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "hut"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.435",
+      "sourceNumber": 435,
+      "options": [
+        "hamster",
+        "cat",
+        "harp"
+      ],
+      "answer": "cat",
+      "answerExplanation": "hamster and harp begin with /h/. cat begins with /k/.",
+      "sourceIPA": [
+        "/h/",
+        "/k/",
+        "/h/"
+      ],
+      "editorialNote": "General Australian: Harp recognition needs testing.",
+      "lexicalNotes": [
+        {
+          "word": "hamster",
+          "note": "Mouse /m/"
+        },
+        {
+          "word": "harp",
+          "note": "Instrument /ɪ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "hamster",
+        "harp"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.436",
+      "sourceNumber": 436,
+      "options": [
+        "helicopter",
+        "hotel",
+        "dog"
+      ],
+      "answer": "dog",
+      "answerExplanation": "helicopter and hotel begin with /h/. dog begins with /d/.",
+      "sourceIPA": [
+        "/h/",
+        "/h/",
+        "/d/"
+      ],
+      "editorialNote": "General Australian: Both have audible initial h.",
+      "lexicalNotes": [
+        {
+          "word": "hotel",
+          "note": "Building /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "hotel"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.437",
+      "sourceNumber": 437,
+      "options": [
+        "bear",
+        "lion",
+        "llama"
+      ],
+      "answer": "bear",
+      "answerExplanation": "lion and llama begin with /l/. bear begins with /b/.",
+      "sourceIPA": [
+        "/b/",
+        "/l/",
+        "/l/"
+      ],
+      "editorialNote": "General Australian: Double l is not two initial phonemes.",
+      "lexicalNotes": [
+        {
+          "word": "llama",
+          "note": "Alpaca /æ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "llama"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.438",
+      "sourceNumber": 438,
+      "options": [
+        "lizard",
+        "sun",
+        "llama"
+      ],
+      "answer": "sun",
+      "answerExplanation": "lizard and llama begin with /l/. sun begins with /s/.",
+      "sourceIPA": [
+        "/l/",
+        "/s/",
+        "/l/"
+      ],
+      "editorialNote": "General Australian: Verify llama rather than alpaca.",
+      "lexicalNotes": [
+        {
+          "word": "llama",
+          "note": "Alpaca /æ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "llama"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.439",
+      "sourceNumber": 439,
+      "options": [
+        "lime",
+        "lollipop",
+        "dog"
+      ],
+      "answer": "dog",
+      "answerExplanation": "lime and lollipop begin with /l/. dog begins with /d/.",
+      "sourceIPA": [
+        "/l/",
+        "/l/",
+        "/d/"
+      ],
+      "editorialNote": "General Australian: Distinguish lime from lemon.",
+      "lexicalNotes": [
+        {
+          "word": "lime",
+          "note": "Lemon /l/; verify green-lime emoji renders as one image"
+        },
+        {
+          "word": "lollipop",
+          "note": "Lolly /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "lime"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.440",
+      "sourceNumber": 440,
+      "options": [
+        "cat",
+        "moon",
+        "magnet"
+      ],
+      "answer": "cat",
+      "answerExplanation": "moon and magnet begin with /m/. cat begins with /k/.",
+      "sourceIPA": [
+        "/k/",
+        "/m/",
+        "/m/"
+      ],
+      "editorialNote": "General Australian: Shared m unlike cat.",
+      "lexicalNotes": [
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        },
+        {
+          "word": "magnet",
+          "note": "Horseshoe /h/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "magnet"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.441",
+      "sourceNumber": 441,
+      "options": [
+        "melon",
+        "frog",
+        "mushroom"
+      ],
+      "answer": "frog",
+      "answerExplanation": "melon and mushroom begin with /m/. frog begins with /f/.",
+      "sourceIPA": [
+        "/m/",
+        "/f/",
+        "/m/"
+      ],
+      "editorialNote": "General Australian: Verify melon naming rather than fruit.",
+      "lexicalNotes": [
+        {
+          "word": "melon",
+          "note": "Cantaloupe /k/ or fruit /f/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "melon"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.442",
+      "sourceNumber": 442,
+      "options": [
+        "panda",
+        "pancake",
+        "cat"
+      ],
+      "answer": "cat",
+      "answerExplanation": "panda and pancake begin with /p/. cat begins with /k/.",
+      "sourceIPA": [
+        "/p/",
+        "/p/",
+        "/k/"
+      ],
+      "editorialNote": "General Australian: Shared p with distinct meanings.",
+      "lexicalNotes": [
+        {
+          "word": "pancake",
+          "note": "Pikelet /p/ or stack /s/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.443",
+      "sourceNumber": 443,
+      "options": [
+        "dog",
+        "pen",
+        "pear"
+      ],
+      "answer": "dog",
+      "answerExplanation": "pen and pear begin with /p/. dog begins with /d/.",
+      "sourceIPA": [
+        "/d/",
+        "/p/",
+        "/p/"
+      ],
+      "editorialNote": "General Australian: Initial p despite different vowels.",
+      "lexicalNotes": [
+        {
+          "word": "pen",
+          "note": "Pencil /p/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.444",
+      "sourceNumber": 444,
+      "options": [
+        "rabbit",
+        "frog",
+        "ribbon"
+      ],
+      "answer": "frog",
+      "answerExplanation": "rabbit and ribbon begin with /r/. frog begins with /f/.",
+      "sourceIPA": [
+        "/r/",
+        "/f/",
+        "/r/"
+      ],
+      "editorialNote": "General Australian: Non-rhoticity does not remove initial r.",
+      "lexicalNotes": [
+        {
+          "word": "ribbon",
+          "note": "Bow /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "ribbon"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.445",
+      "sourceNumber": 445,
+      "options": [
+        "ring",
+        "rose",
+        "cat"
+      ],
+      "answer": "cat",
+      "answerExplanation": "ring and rose begin with /r/. cat begins with /k/.",
+      "sourceIPA": [
+        "/r/",
+        "/r/",
+        "/k/"
+      ],
+      "editorialNote": "General Australian: Initial r despite different vowels.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.446",
+      "sourceNumber": 446,
+      "options": [
+        "moon",
+        "seal",
+        "sunflower"
+      ],
+      "answer": "moon",
+      "answerExplanation": "seal and sunflower begin with /s/. moon begins with /m/.",
+      "sourceIPA": [
+        "/m/",
+        "/s/",
+        "/s/"
+      ],
+      "editorialNote": "General Australian: Ensure flower is called sunflower.",
+      "lexicalNotes": [
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        },
+        {
+          "word": "seal",
+          "note": "Sea lion /s/ but different animal"
+        },
+        {
+          "word": "sunflower",
+          "note": "Flower /f/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "sunflower"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.447",
+      "sourceNumber": 447,
+      "options": [
+        "sock",
+        "dog",
+        "spider"
+      ],
+      "answer": "dog",
+      "answerExplanation": "sock and spider begin with /s/. dog begins with /d/.",
+      "sourceIPA": [
+        "/s/",
+        "/d/",
+        "/s/"
+      ],
+      "editorialNote": "General Australian: Spider starts s before p; sock starts plain s.",
+      "lexicalNotes": [
+        {
+          "word": "sock",
+          "note": "Socks /s/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.448",
+      "sourceNumber": 448,
+      "options": [
+        "tiger",
+        "tent",
+        "leaf"
+      ],
+      "answer": "leaf",
+      "answerExplanation": "tiger and tent begin with /t/. leaf begins with /l/.",
+      "sourceIPA": [
+        "/t/",
+        "/t/",
+        "/l/"
+      ],
+      "editorialNote": "General Australian: Shared t despite different vowels.",
+      "lexicalNotes": [
+        {
+          "word": "leaf",
+          "note": "Leaves /l/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.449",
+      "sourceNumber": 449,
+      "options": [
+        "bear",
+        "turtle",
+        "toothbrush"
+      ],
+      "answer": "bear",
+      "answerExplanation": "turtle and toothbrush begin with /t/. bear begins with /b/.",
+      "sourceIPA": [
+        "/b/",
+        "/t/",
+        "/t/"
+      ],
+      "editorialNote": "General Australian: Use initial sound only, not whole syllable.",
+      "lexicalNotes": [
+        {
+          "word": "turtle",
+          "note": "Tortoise /t/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-1746.450",
+      "sourceNumber": 450,
+      "options": [
+        "window",
+        "cat",
+        "wing"
+      ],
+      "answer": "cat",
+      "answerExplanation": "window and wing begin with /w/. cat begins with /k/.",
+      "sourceIPA": [
+        "/w/",
+        "/k/",
+        "/w/"
+      ],
+      "editorialNote": "General Australian: Shared w with contrasting meanings.",
+      "lexicalNotes": [
+        {
+          "word": "wing",
+          "note": "Feather /f/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "wing"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.451",
+      "sourceNumber": 451,
+      "options": [
+        "cat",
+        "broccoli",
+        "bucket"
+      ],
+      "answer": "cat",
+      "answerExplanation": "broccoli and bucket begin with /b/. cat begins with /k/.",
+      "sourceIPA": [
+        "/k/",
+        "/b/",
+        "/b/"
+      ],
+      "editorialNote": "Broccoli starts /b/ before /r/; bucket starts with the same stop.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.452",
+      "sourceNumber": 452,
+      "options": [
+        "broom",
+        "fish",
+        "butter"
+      ],
+      "answer": "fish",
+      "answerExplanation": "broom and butter begin with /b/. fish begins with /f/.",
+      "sourceIPA": [
+        "/b/",
+        "/f/",
+        "/b/"
+      ],
+      "editorialNote": "Broom has /br/ but only its first phoneme is compared with butter.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.453",
+      "sourceNumber": 453,
+      "options": [
+        "bus",
+        "butterfly",
+        "moon"
+      ],
+      "answer": "moon",
+      "answerExplanation": "bus and butterfly begin with /b/. moon begins with /m/.",
+      "sourceIPA": [
+        "/b/",
+        "/b/",
+        "/m/"
+      ],
+      "editorialNote": "Bus and butterfly share /b/ before their different vowels.",
+      "lexicalNotes": [
+        {
+          "word": "butterfly",
+          "note": "Moth /m/"
+        },
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.454",
+      "sourceNumber": 454,
+      "options": [
+        "penguin",
+        "bucket",
+        "boomerang"
+      ],
+      "answer": "penguin",
+      "answerExplanation": "bucket and boomerang begin with /b/. penguin begins with /p/.",
+      "sourceIPA": [
+        "/p/",
+        "/b/",
+        "/b/"
+      ],
+      "editorialNote": "Both begin /b/; boomerang is a familiar Australian object.",
+      "lexicalNotes": [
+        {
+          "word": "boomerang",
+          "note": "Confirm recognisable local object"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.455",
+      "sourceNumber": 455,
+      "options": [
+        "compass",
+        "dog",
+        "koala"
+      ],
+      "answer": "dog",
+      "answerExplanation": "compass and koala begin with /k/. dog begins with /d/.",
+      "sourceIPA": [
+        "/k/",
+        "/d/",
+        "/k/"
+      ],
+      "editorialNote": "Written c and k both represent initial /k/ here.",
+      "lexicalNotes": [
+        {
+          "word": "compass",
+          "note": "Check navigational compass"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.456",
+      "sourceNumber": 456,
+      "options": [
+        "crocodile",
+        "kite",
+        "pear"
+      ],
+      "answer": "pear",
+      "answerExplanation": "crocodile and kite begin with /k/. pear begins with /p/.",
+      "sourceIPA": [
+        "/k/",
+        "/k/",
+        "/p/"
+      ],
+      "editorialNote": "Crocodile begins /kr/; kite starts with the same first stop.",
+      "lexicalNotes": [
+        {
+          "word": "crocodile",
+          "note": "Alligator /æ/"
+        },
+        {
+          "word": "kite",
+          "note": "Check kite not a shape"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "crocodile"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.457",
+      "sourceNumber": 457,
+      "options": [
+        "rabbit",
+        "key",
+        "koala"
+      ],
+      "answer": "rabbit",
+      "answerExplanation": "key and koala begin with /k/. rabbit begins with /r/.",
+      "sourceIPA": [
+        "/r/",
+        "/k/",
+        "/k/"
+      ],
+      "editorialNote": "Different vowels after initial /k/ do not affect the task.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.458",
+      "sourceNumber": 458,
+      "options": [
+        "kangaroo",
+        "frog",
+        "keyboard"
+      ],
+      "answer": "frog",
+      "answerExplanation": "kangaroo and keyboard begin with /k/. frog begins with /f/.",
+      "sourceIPA": [
+        "/k/",
+        "/f/",
+        "/k/"
+      ],
+      "editorialNote": "Both start /k/; the different following vowels do not matter.",
+      "lexicalNotes": [
+        {
+          "word": "keyboard",
+          "note": "Piano /p/ or computer /k/; check exact motif"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "keyboard"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.459",
+      "sourceNumber": 459,
+      "options": [
+        "donkey",
+        "dumpling",
+        "banana"
+      ],
+      "answer": "banana",
+      "answerExplanation": "donkey and dumpling begin with /d/. banana begins with /b/.",
+      "sourceIPA": [
+        "/d/",
+        "/d/",
+        "/b/"
+      ],
+      "editorialNote": "Both start /d/ before different vowels; dumpling image may need local naming review.",
+      "lexicalNotes": [
+        {
+          "word": "donkey",
+          "note": "Horse /h/"
+        },
+        {
+          "word": "dumpling",
+          "note": "Dim sim /d/ or wonton /w/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "donkey",
+        "dumpling"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.460",
+      "sourceNumber": 460,
+      "options": [
+        "fish",
+        "door",
+        "drum"
+      ],
+      "answer": "fish",
+      "answerExplanation": "door and drum begin with /d/. fish begins with /f/.",
+      "sourceIPA": [
+        "/f/",
+        "/d/",
+        "/d/"
+      ],
+      "editorialNote": "Drum has /dr/ with potential affrication; verify audibly before activation.",
+      "lexicalNotes": [],
+      "priorityHold": true,
+      "holdWords": [],
+      "requiresSpecificListening": true,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.461",
+      "sourceNumber": 461,
+      "options": [
+        "dragon",
+        "soap",
+        "duck"
+      ],
+      "answer": "soap",
+      "answerExplanation": "dragon and duck begin with /d/. soap begins with /s/.",
+      "sourceIPA": [
+        "/d/",
+        "/s/",
+        "/d/"
+      ],
+      "editorialNote": "Dragon has /dr/ with potential affrication; verify audible contrast with duck.",
+      "lexicalNotes": [
+        {
+          "word": "soap",
+          "note": "Bar /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [],
+      "requiresSpecificListening": true,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.462",
+      "sourceNumber": 462,
+      "options": [
+        "dress",
+        "doughnut",
+        "leaf"
+      ],
+      "answer": "leaf",
+      "answerExplanation": "dress and doughnut begin with /d/. leaf begins with /l/.",
+      "sourceIPA": [
+        "/d/",
+        "/d/",
+        "/l/"
+      ],
+      "editorialNote": "Dress has /dr/ with potential affrication; retain only if clear to children.",
+      "lexicalNotes": [
+        {
+          "word": "leaf",
+          "note": "Leaves /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [],
+      "requiresSpecificListening": true,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.463",
+      "sourceNumber": 463,
+      "options": [
+        "dog",
+        "feather",
+        "flute"
+      ],
+      "answer": "dog",
+      "answerExplanation": "feather and flute begin with /f/. dog begins with /d/.",
+      "sourceIPA": [
+        "/d/",
+        "/f/",
+        "/f/"
+      ],
+      "editorialNote": "Flute begins /fl/; feather begins /f/ before a vowel.",
+      "lexicalNotes": [
+        {
+          "word": "feather",
+          "note": "Quill /k/"
+        },
+        {
+          "word": "flute",
+          "note": "Recorder /r/ or instrument /ɪ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "flute"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.464",
+      "sourceNumber": 464,
+      "options": [
+        "fire",
+        "kite",
+        "fish"
+      ],
+      "answer": "kite",
+      "answerExplanation": "fire and fish begin with /f/. kite begins with /k/.",
+      "sourceIPA": [
+        "/f/",
+        "/k/",
+        "/f/"
+      ],
+      "editorialNote": "Non-rhotic fire pronunciation does not affect initial /f/.",
+      "lexicalNotes": [
+        {
+          "word": "kite",
+          "note": "Check kite not a shape"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.465",
+      "sourceNumber": 465,
+      "options": [
+        "fly",
+        "foot",
+        "cat"
+      ],
+      "answer": "cat",
+      "answerExplanation": "fly and foot begin with /f/. cat begins with /k/.",
+      "sourceIPA": [
+        "/f/",
+        "/f/",
+        "/k/"
+      ],
+      "editorialNote": "Fly begins /fl/; foot begins /f/ alone.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.466",
+      "sourceNumber": 466,
+      "options": [
+        "guitar",
+        "fountain",
+        "flamingo"
+      ],
+      "answer": "guitar",
+      "answerExplanation": "fountain and flamingo begin with /f/. guitar begins with /g/.",
+      "sourceIPA": [
+        "/g/",
+        "/f/",
+        "/f/"
+      ],
+      "editorialNote": "Both start /f/ despite the extra /l/ in flamingo.",
+      "lexicalNotes": [
+        {
+          "word": "fountain",
+          "note": "Water /w/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "fountain"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.467",
+      "sourceNumber": 467,
+      "options": [
+        "ghost",
+        "fish",
+        "girl"
+      ],
+      "answer": "fish",
+      "answerExplanation": "ghost and girl begin with /g/. fish begins with /f/.",
+      "sourceIPA": [
+        "/g/",
+        "/f/",
+        "/g/"
+      ],
+      "editorialNote": "Ghost has silent h after g; both start with hard /g/.",
+      "lexicalNotes": [
+        {
+          "word": "girl",
+          "note": "Child /tʃ/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.468",
+      "sourceNumber": 468,
+      "options": [
+        "girl",
+        "goose",
+        "pencil"
+      ],
+      "answer": "pencil",
+      "answerExplanation": "girl and goose begin with /g/. pencil begins with /p/.",
+      "sourceIPA": [
+        "/g/",
+        "/g/",
+        "/p/"
+      ],
+      "editorialNote": "Both have /g/, not the /dʒ/ of giraffe.",
+      "lexicalNotes": [
+        {
+          "word": "girl",
+          "note": "Child /tʃ/"
+        },
+        {
+          "word": "goose",
+          "note": "Duck /d/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "goose"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.469",
+      "sourceNumber": 469,
+      "options": [
+        "moon",
+        "glasses",
+        "goat"
+      ],
+      "answer": "moon",
+      "answerExplanation": "glasses and goat begin with /g/. moon begins with /m/.",
+      "sourceIPA": [
+        "/m/",
+        "/g/",
+        "/g/"
+      ],
+      "editorialNote": "Glasses starts /gl/; goat starts with the same stop.",
+      "lexicalNotes": [
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        },
+        {
+          "word": "glasses",
+          "note": "Specs /s/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "glasses"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.470",
+      "sourceNumber": 470,
+      "options": [
+        "gloves",
+        "turtle",
+        "guitar"
+      ],
+      "answer": "turtle",
+      "answerExplanation": "gloves and guitar begin with /g/. turtle begins with /t/.",
+      "sourceIPA": [
+        "/g/",
+        "/t/",
+        "/g/"
+      ],
+      "editorialNote": "Both begin hard /g/; the second phoneme differs.",
+      "lexicalNotes": [
+        {
+          "word": "gloves",
+          "note": "Mittens /m/"
+        },
+        {
+          "word": "turtle",
+          "note": "Tortoise /t/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "gloves"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.471",
+      "sourceNumber": 471,
+      "options": [
+        "hedgehog",
+        "hospital",
+        "cat"
+      ],
+      "answer": "cat",
+      "answerExplanation": "hedgehog and hospital begin with /h/. cat begins with /k/.",
+      "sourceIPA": [
+        "/h/",
+        "/h/",
+        "/k/"
+      ],
+      "editorialNote": "Both have pronounced initial /h/ in the target variety.",
+      "lexicalNotes": [
+        {
+          "word": "hedgehog",
+          "note": "Echidna /ɪ/ (locally familiar)"
+        },
+        {
+          "word": "hospital",
+          "note": "Building /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "hedgehog",
+        "hospital"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.472",
+      "sourceNumber": 472,
+      "options": [
+        "robot",
+        "helicopter",
+        "hut"
+      ],
+      "answer": "robot",
+      "answerExplanation": "helicopter and hut begin with /h/. robot begins with /r/.",
+      "sourceIPA": [
+        "/r/",
+        "/h/",
+        "/h/"
+      ],
+      "editorialNote": "Both begin /h/ with different following vowels.",
+      "lexicalNotes": [
+        {
+          "word": "hut",
+          "note": "Cabin /k/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "hut"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.473",
+      "sourceNumber": 473,
+      "options": [
+        "horse",
+        "fish",
+        "headphones"
+      ],
+      "answer": "fish",
+      "answerExplanation": "horse and headphones begin with /h/. fish begins with /f/.",
+      "sourceIPA": [
+        "/h/",
+        "/f/",
+        "/h/"
+      ],
+      "editorialNote": "Horse has pronounced initial /h/; headphones starts with /h/ too.",
+      "lexicalNotes": [
+        {
+          "word": "headphones",
+          "note": "Earphones /ɪə/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "headphones"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.474",
+      "sourceNumber": 474,
+      "options": [
+        "house",
+        "headphones",
+        "lemon"
+      ],
+      "answer": "lemon",
+      "answerExplanation": "house and headphones begin with /h/. lemon begins with /l/.",
+      "sourceIPA": [
+        "/h/",
+        "/h/",
+        "/l/"
+      ],
+      "editorialNote": "House starts /h/ before a diphthong; headphones starts /h/ before a vowel.",
+      "lexicalNotes": [
+        {
+          "word": "headphones",
+          "note": "Earphones /ɪə/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "headphones"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.475",
+      "sourceNumber": 475,
+      "options": [
+        "dog",
+        "leopard",
+        "lollipop"
+      ],
+      "answer": "dog",
+      "answerExplanation": "leopard and lollipop begin with /l/. dog begins with /d/.",
+      "sourceIPA": [
+        "/d/",
+        "/l/",
+        "/l/"
+      ],
+      "editorialNote": "Both start /l/; leopard spelling does not determine the vowel.",
+      "lexicalNotes": [
+        {
+          "word": "leopard",
+          "note": "Cheetah /tʃ/ or big cat /b/"
+        },
+        {
+          "word": "lollipop",
+          "note": "Lolly /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "leopard"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.476",
+      "sourceNumber": 476,
+      "options": [
+        "lion",
+        "goat",
+        "lipstick"
+      ],
+      "answer": "goat",
+      "answerExplanation": "lion and lipstick begin with /l/. goat begins with /g/.",
+      "sourceIPA": [
+        "/l/",
+        "/g/",
+        "/l/"
+      ],
+      "editorialNote": "Lion and lipstick share /l/ despite different vowels.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.477",
+      "sourceNumber": 477,
+      "options": [
+        "lizard",
+        "lollipop",
+        "fish"
+      ],
+      "answer": "fish",
+      "answerExplanation": "lizard and lollipop begin with /l/. fish begins with /f/.",
+      "sourceIPA": [
+        "/l/",
+        "/l/",
+        "/f/"
+      ],
+      "editorialNote": "Both words begin with audible /l/.",
+      "lexicalNotes": [
+        {
+          "word": "lollipop",
+          "note": "Lolly /l/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.478",
+      "sourceNumber": 478,
+      "options": [
+        "train",
+        "lobster",
+        "lipstick"
+      ],
+      "answer": "train",
+      "answerExplanation": "lobster and lipstick begin with /l/. train begins with /t/.",
+      "sourceIPA": [
+        "/t/",
+        "/l/",
+        "/l/"
+      ],
+      "editorialNote": "Both share /l/ across different syllable patterns; train onset needs listening.",
+      "lexicalNotes": [
+        {
+          "word": "lobster",
+          "note": "Crayfish /k/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "lobster"
+      ],
+      "requiresSpecificListening": true,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.479",
+      "sourceNumber": 479,
+      "options": [
+        "moon",
+        "cat",
+        "mouth"
+      ],
+      "answer": "cat",
+      "answerExplanation": "moon and mouth begin with /m/. cat begins with /k/.",
+      "sourceIPA": [
+        "/m/",
+        "/k/",
+        "/m/"
+      ],
+      "editorialNote": "Both start /m/ despite different vowel sounds.",
+      "lexicalNotes": [
+        {
+          "word": "moon",
+          "note": "Crescent /k/"
+        }
+      ],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.480",
+      "sourceNumber": 480,
+      "options": [
+        "mouse",
+        "mushroom",
+        "spider"
+      ],
+      "answer": "spider",
+      "answerExplanation": "mouse and mushroom begin with /m/. spider begins with /s/.",
+      "sourceIPA": [
+        "/m/",
+        "/m/",
+        "/s/"
+      ],
+      "editorialNote": "Initial /m/ is shared; the following vowel differs.",
+      "lexicalNotes": [
+        {
+          "word": "mouse",
+          "note": "Rat /r/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "mouse"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.481",
+      "sourceNumber": 481,
+      "options": [
+        "fish",
+        "mouth",
+        "mountain"
+      ],
+      "answer": "fish",
+      "answerExplanation": "mouth and mountain begin with /m/. fish begins with /f/.",
+      "sourceIPA": [
+        "/f/",
+        "/m/",
+        "/m/"
+      ],
+      "editorialNote": "Both start /m/; their vowels are not the task.",
+      "lexicalNotes": [
+        {
+          "word": "mountain",
+          "note": "Hill /h/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "mountain"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.482",
+      "sourceNumber": 482,
+      "options": [
+        "mountain",
+        "horse",
+        "mosquito"
+      ],
+      "answer": "horse",
+      "answerExplanation": "mountain and mosquito begin with /m/. horse begins with /h/.",
+      "sourceIPA": [
+        "/m/",
+        "/h/",
+        "/m/"
+      ],
+      "editorialNote": "Both start /m/ despite different stress patterns.",
+      "lexicalNotes": [
+        {
+          "word": "mountain",
+          "note": "Hill /h/"
+        },
+        {
+          "word": "mosquito",
+          "note": "Mossie /m/ or insect /ɪ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "mountain"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.483",
+      "sourceNumber": 483,
+      "options": [
+        "pizza",
+        "popcorn",
+        "dog"
+      ],
+      "answer": "dog",
+      "answerExplanation": "pizza and popcorn begin with /p/. dog begins with /d/.",
+      "sourceIPA": [
+        "/p/",
+        "/p/",
+        "/d/"
+      ],
+      "editorialNote": "Pizza begins /p/ even though z has a different later sound.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.484",
+      "sourceNumber": 484,
+      "options": [
+        "window",
+        "potato",
+        "printer"
+      ],
+      "answer": "window",
+      "answerExplanation": "potato and printer begin with /p/. window begins with /w/.",
+      "sourceIPA": [
+        "/w/",
+        "/p/",
+        "/p/"
+      ],
+      "editorialNote": "Printer begins /pr/; potato begins /p/ alone.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.485",
+      "sourceNumber": 485,
+      "options": [
+        "purse",
+        "fish",
+        "peacock"
+      ],
+      "answer": "fish",
+      "answerExplanation": "purse and peacock begin with /p/. fish begins with /f/.",
+      "sourceIPA": [
+        "/p/",
+        "/f/",
+        "/p/"
+      ],
+      "editorialNote": "Both begin /p/ despite non-rhotic pronunciation of purse.",
+      "lexicalNotes": [
+        {
+          "word": "purse",
+          "note": "Wallet /w/"
+        },
+        {
+          "word": "peacock",
+          "note": "Bird /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "purse",
+        "peacock"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.486",
+      "sourceNumber": 486,
+      "options": [
+        "peanuts",
+        "printer",
+        "zebra"
+      ],
+      "answer": "zebra",
+      "answerExplanation": "peanuts and printer begin with /p/. zebra begins with /z/.",
+      "sourceIPA": [
+        "/p/",
+        "/p/",
+        "/z/"
+      ],
+      "editorialNote": "Both start /p/; printer has a following /r/.",
+      "lexicalNotes": [
+        {
+          "word": "peanuts",
+          "note": "Nuts /n/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "peanuts"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.487",
+      "sourceNumber": 487,
+      "options": [
+        "cat",
+        "ribbon",
+        "rocket"
+      ],
+      "answer": "cat",
+      "answerExplanation": "ribbon and rocket begin with /r/. cat begins with /k/.",
+      "sourceIPA": [
+        "/k/",
+        "/r/",
+        "/r/"
+      ],
+      "editorialNote": "Both start pronounced /r/ even in non-rhotic Australian English.",
+      "lexicalNotes": [
+        {
+          "word": "ribbon",
+          "note": "Bow /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "ribbon"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.488",
+      "sourceNumber": 488,
+      "options": [
+        "ring",
+        "duck",
+        "robot"
+      ],
+      "answer": "duck",
+      "answerExplanation": "ring and robot begin with /r/. duck begins with /d/.",
+      "sourceIPA": [
+        "/r/",
+        "/d/",
+        "/r/"
+      ],
+      "editorialNote": "Both have initial /r/ before different vowels.",
+      "lexicalNotes": [],
+      "priorityHold": false,
+      "holdWords": [],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.489",
+      "sourceNumber": 489,
+      "options": [
+        "rocket",
+        "rooster",
+        "duck"
+      ],
+      "answer": "duck",
+      "answerExplanation": "rocket and rooster begin with /r/. duck begins with /d/.",
+      "sourceIPA": [
+        "/r/",
+        "/r/",
+        "/d/"
+      ],
+      "editorialNote": "Both start /r/; rooster may be named differently, so picture naming needs review.",
+      "lexicalNotes": [
+        {
+          "word": "rooster",
+          "note": "Cock /k/ or chook /tʃ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "rooster"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.490",
+      "sourceNumber": 490,
+      "options": [
+        "panda",
+        "rose",
+        "raccoon"
+      ],
+      "answer": "panda",
+      "answerExplanation": "rose and raccoon begin with /r/. panda begins with /p/.",
+      "sourceIPA": [
+        "/p/",
+        "/r/",
+        "/r/"
+      ],
+      "editorialNote": "Both start /r/; raccoon is less locally familiar and needs child review.",
+      "lexicalNotes": [
+        {
+          "word": "raccoon",
+          "note": "Less locally familiar; animal /æ/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "raccoon"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.491",
+      "sourceNumber": 491,
+      "options": [
+        "star",
+        "dog",
+        "suitcase"
+      ],
+      "answer": "dog",
+      "answerExplanation": "star and suitcase begin with /s/. dog begins with /d/.",
+      "sourceIPA": [
+        "/s/",
+        "/d/",
+        "/s/"
+      ],
+      "editorialNote": "Star starts /st/; suitcase starts /s/ alone.",
+      "lexicalNotes": [
+        {
+          "word": "star",
+          "note": "Check star rather than sticker"
+        },
+        {
+          "word": "suitcase",
+          "note": "Bag /b/ or luggage /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "suitcase"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.492",
+      "sourceNumber": 492,
+      "options": [
+        "swan",
+        "skateboard",
+        "violin"
+      ],
+      "answer": "violin",
+      "answerExplanation": "swan and skateboard begin with /s/. violin begins with /v/.",
+      "sourceIPA": [
+        "/s/",
+        "/s/",
+        "/v/"
+      ],
+      "editorialNote": "Swan starts /sw/ and skateboard /sk/; only /s/ is compared.",
+      "lexicalNotes": [
+        {
+          "word": "violin",
+          "note": "Fiddle /f/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "violin"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.493",
+      "sourceNumber": 493,
+      "options": [
+        "fish",
+        "sunflower",
+        "strawberry"
+      ],
+      "answer": "fish",
+      "answerExplanation": "sunflower and strawberry begin with /s/. fish begins with /f/.",
+      "sourceIPA": [
+        "/f/",
+        "/s/",
+        "/s/"
+      ],
+      "editorialNote": "Both begin /s/ despite the /str/ cluster in strawberry.",
+      "lexicalNotes": [
+        {
+          "word": "sunflower",
+          "note": "Flower /f/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "sunflower"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.494",
+      "sourceNumber": 494,
+      "options": [
+        "suitcase",
+        "hammer",
+        "strawberry"
+      ],
+      "answer": "hammer",
+      "answerExplanation": "suitcase and strawberry begin with /s/. hammer begins with /h/.",
+      "sourceIPA": [
+        "/s/",
+        "/h/",
+        "/s/"
+      ],
+      "editorialNote": "Suitcase begins /s/; strawberry starts with the same first phoneme.",
+      "lexicalNotes": [
+        {
+          "word": "suitcase",
+          "note": "Bag /b/ or luggage /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "suitcase"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.495",
+      "sourceNumber": 495,
+      "options": [
+        "turtle",
+        "turkey",
+        "cat"
+      ],
+      "answer": "cat",
+      "answerExplanation": "turtle and turkey begin with /t/. cat begins with /k/.",
+      "sourceIPA": [
+        "/t/",
+        "/t/",
+        "/k/"
+      ],
+      "editorialNote": "Both start clear /t/ before the Australian NURSE vowel.",
+      "lexicalNotes": [
+        {
+          "word": "turtle",
+          "note": "Tortoise /t/"
+        },
+        {
+          "word": "turkey",
+          "note": "Bird /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "turkey"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.496",
+      "sourceNumber": 496,
+      "options": [
+        "book",
+        "tiger",
+        "toilet"
+      ],
+      "answer": "book",
+      "answerExplanation": "tiger and toilet begin with /t/. book begins with /b/.",
+      "sourceIPA": [
+        "/b/",
+        "/t/",
+        "/t/"
+      ],
+      "editorialNote": "Both start /t/ before different diphthongs.",
+      "lexicalNotes": [
+        {
+          "word": "toilet",
+          "note": "Loo /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "toilet"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.497",
+      "sourceNumber": 497,
+      "options": [
+        "ticket",
+        "dog",
+        "tooth"
+      ],
+      "answer": "dog",
+      "answerExplanation": "ticket and tooth begin with /t/. dog begins with /d/.",
+      "sourceIPA": [
+        "/t/",
+        "/d/",
+        "/t/"
+      ],
+      "editorialNote": "Both begin /t/; tooth ends with a different dental sound.",
+      "lexicalNotes": [
+        {
+          "word": "ticket",
+          "note": "Pass /p/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "ticket"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.498",
+      "sourceNumber": 498,
+      "options": [
+        "teapot",
+        "turkey",
+        "rose"
+      ],
+      "answer": "rose",
+      "answerExplanation": "teapot and turkey begin with /t/. rose begins with /r/.",
+      "sourceIPA": [
+        "/t/",
+        "/t/",
+        "/r/"
+      ],
+      "editorialNote": "Both have /t/ before different vowels.",
+      "lexicalNotes": [
+        {
+          "word": "teapot",
+          "note": "Kettle /k/"
+        },
+        {
+          "word": "turkey",
+          "note": "Bird /b/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "teapot",
+        "turkey"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.499",
+      "sourceNumber": 499,
+      "options": [
+        "cat",
+        "wing",
+        "wood"
+      ],
+      "answer": "cat",
+      "answerExplanation": "wing and wood begin with /w/. cat begins with /k/.",
+      "sourceIPA": [
+        "/k/",
+        "/w/",
+        "/w/"
+      ],
+      "editorialNote": "Both start /w/ despite distinct vowels; wood image requires naming review.",
+      "lexicalNotes": [
+        {
+          "word": "wing",
+          "note": "Feather /f/"
+        },
+        {
+          "word": "wood",
+          "note": "Log /l/"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [
+        "wing",
+        "wood"
+      ],
+      "requiresSpecificListening": false,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    },
+    {
+      "id": "soundplay.en-AU.oddOnset.source.20261124-2046.500",
+      "sourceNumber": 500,
+      "options": [
+        "wolf",
+        "fish",
+        "whale"
+      ],
+      "answer": "fish",
+      "answerExplanation": "wolf and whale begin with /w/. fish begins with /f/.",
+      "sourceIPA": [
+        "/w/",
+        "/f/",
+        "/w/"
+      ],
+      "editorialNote": "Whale generally begins /w/ in General Australian; wolf shares it.",
+      "lexicalNotes": [
+        {
+          "word": "whale",
+          "note": "Confirm /w/ in local voice"
+        }
+      ],
+      "priorityHold": true,
+      "holdWords": [],
+      "requiresSpecificListening": true,
+      "nativeSpeechApproved": false,
+      "pictureApproved": false,
+      "ttsVerified": false,
+      "playable": false
+    }
+  ],
+  "results": {
+    "checks": 1055,
+    "priorTrios": 400,
+    "priorPairs": 395,
+    "totalTrios": 500,
+    "totalSharedPairs": 495,
+    "sourceRows": 100,
+    "pendingFormatRows": 39,
+    "heldRows": 61,
+    "distinctWords": 150
+  },
+  "negativeMutationTests": 3
+}
