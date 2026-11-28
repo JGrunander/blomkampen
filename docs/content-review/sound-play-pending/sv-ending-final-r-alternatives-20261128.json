@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "language": "sv",
+  "status": "pending-review",
+  "parent": "409f99639e28b60d0a38cce03843965cc990cc91",
+  "main": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "priorPath": "docs/content-review/sound-play-pending/sv-picture-held-alternatives-20261128.json",
+  "priorScript": "scripts/check-sv-picture-held-alternatives-20261128.cjs",
+  "sourceBlobs": {
+    "src/content/soundPlay/pending-review/sv-ending-held-rn-replacements-20261128.json": "d94f59cc9d55e46c00ffd50cdfb657df0200b9af",
+    "src/content/soundPlay/pending-review/sv-ending-pr57-held-replacements-20261128.json": "ec44fac645e5cbf52825ee28feaabb8a6b839d23",
+    "src/content/soundPlay/pending-review/sv-ending-pr57-registry-prep-20261128.json": "3998fc53d026d8c938d4b30056bffdd6e4747c63",
+    "src/content/soundPlay/pending-review/sv-ending-registry-prep-20261126.json": "1b84394badeeb655239f713e703c8e97cc9b5064",
+    "src/content/soundPlay/pending-review/sv-oddOnset-older-source-registry-prep-20261128.json": "a2b5cc0e08f2143564381d0d25a7410c74873f44",
+    "src/content/soundPlay/pending-review/sv-oddOnset-registry-prep-20261126.json": "812f50efaf9fdf6d0c5c40191c36280242a7842b",
+    "src/content/soundPlay/pending-review/sv-rhyme-held-replacements-20261128.json": "90462ad83b7ac44582294678a6606658943e3753",
+    "src/content/soundPlay/pending-review/sv-rhyme-pr53-supplement-20261128.json": "1b6232f4e4707929181c140583d2fa57a601be22",
+    "src/content/soundPlay/pending-review/sv-rhyme-pr57-supplement-20261128.json": "d94d5ca5933de8856a6c659ec63a5e40e4548636",
+    "src/content/soundPlay/pending-review/sv-rhyme-registry-prep-20261126.json": "d564de968974e0e5798465e40fa10a6f7ba687c8",
+    "docs/content-review/sound-play-pending/sv-picture-label-proposals-20261127.json": "4568871144e57f03594374d53e35cf5373e77a5a",
+    "src/content/swedishSoundPlayWords.ts": "b31216361b01a14dbbacf4963c31972b38cca8d4",
+    "src/content/swedishListeningPictures.json": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "src/content/swedishOralChallenges.ts": "323434956f4e4ab1f104ad99b56f79daf7915276",
+    "src/content/swedishListeningPath.ts": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe",
+    "src/content/soundPlayBankRegistry.ts": "261465aa6fedaee63878c75ee8f4517d602c933b",
+    "docs/content-review/sound-play-pending/sv-picture-label-proposals-dedup-20261128.json": "b2c24bcb9e7ddb9f8a946fc2534c202b53f86a42",
+    "docs/content-review/sound-play-pending/sv-picture-pair-variants-20261128.json": "e2fabb5ffad48113f222a40aad9f6ce407eec2a4",
+    "docs/content-review/sound-play-pending/sv-picture-held-alternatives-20261128.json": "92ed49d64133c2dbdde1f4085bc1f78d5a6582a7",
+    "scripts/check-sv-picture-held-alternatives-20261128.cjs": "8f3d83adc9f4c768f9a825718ef0942f1a289f68"
+  },
+  "proposals": [
+    {
+      "id": "sv-ending-20261122-133",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-133",
+        "spokenPrompt": "morfar",
+        "answer": "tiger",
+        "options": [
+          "sol",
+          "katt",
+          "tiger"
+        ],
+        "answerExplanation": "morfar och tiger slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-133",
+        "spokenPrompt": "pussel",
+        "answer": "sol",
+        "options": [
+          "sol",
+          "ko",
+          "äpple"
+        ],
+        "answerExplanation": "Pussel och sol slutar med samma ljud."
+      },
+      "phonemes": {
+        "pussel": "l",
+        "sol": "l",
+        "ko": "uː",
+        "äpple": "e"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-134",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-134",
+        "spokenPrompt": "syster",
+        "answer": "traktor",
+        "options": [
+          "traktor",
+          "hus",
+          "kanin"
+        ],
+        "answerExplanation": "syster och traktor slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-134",
+        "spokenPrompt": "grus",
+        "answer": "hus",
+        "options": [
+          "bil",
+          "hus",
+          "kanin"
+        ],
+        "answerExplanation": "Grus och hus slutar med samma ljud."
+      },
+      "phonemes": {
+        "grus": "s",
+        "bil": "l",
+        "hus": "s",
+        "kanin": "n"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-135",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-135",
+        "spokenPrompt": "papper",
+        "answer": "byxor",
+        "options": [
+          "fisk",
+          "byxor",
+          "mus"
+        ],
+        "answerExplanation": "papper och byxor slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-135",
+        "spokenPrompt": "puss",
+        "answer": "mus",
+        "options": [
+          "fisk",
+          "ko",
+          "mus"
+        ],
+        "answerExplanation": "Puss och mus slutar med samma ljud."
+      },
+      "phonemes": {
+        "puss": "s",
+        "fisk": "k",
+        "ko": "uː",
+        "mus": "s"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-136",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-136",
+        "spokenPrompt": "socker",
+        "answer": "skidor",
+        "options": [
+          "katt",
+          "svan",
+          "skidor"
+        ],
+        "answerExplanation": "socker och skidor slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-136",
+        "spokenPrompt": "gardin",
+        "answer": "svan",
+        "options": [
+          "katt",
+          "svan",
+          "bil"
+        ],
+        "answerExplanation": "Gardin och svan slutar med samma ljud."
+      },
+      "phonemes": {
+        "gardin": "n",
+        "katt": "t",
+        "svan": "n",
+        "bil": "l"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-137",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-137",
+        "spokenPrompt": "vinter",
+        "answer": "dator",
+        "options": [
+          "dator",
+          "duva",
+          "bok"
+        ],
+        "answerExplanation": "vinter och dator slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-137",
+        "spokenPrompt": "tegel",
+        "answer": "bil",
+        "options": [
+          "bil",
+          "duva",
+          "bok"
+        ],
+        "answerExplanation": "Tegel och bil slutar med samma ljud."
+      },
+      "phonemes": {
+        "tegel": "l",
+        "bil": "l",
+        "duva": "a",
+        "bok": "k"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-138",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-138",
+        "spokenPrompt": "hummer",
+        "answer": "tiger",
+        "options": [
+          "bil",
+          "tiger",
+          "gris"
+        ],
+        "answerExplanation": "hummer och tiger slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-138",
+        "spokenPrompt": "spis",
+        "answer": "gris",
+        "options": [
+          "bil",
+          "ko",
+          "gris"
+        ],
+        "answerExplanation": "Spis och gris slutar med samma ljud."
+      },
+      "phonemes": {
+        "spis": "s",
+        "bil": "l",
+        "ko": "uː",
+        "gris": "s"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-157",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-157",
+        "spokenPrompt": "dörr",
+        "answer": "tiger",
+        "options": [
+          "tiger",
+          "apa",
+          "bil"
+        ],
+        "answerExplanation": "dörr och tiger slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-157",
+        "spokenPrompt": "schack",
+        "answer": "bok",
+        "options": [
+          "bok",
+          "apa",
+          "bil"
+        ],
+        "answerExplanation": "Schack och bok slutar med samma ljud."
+      },
+      "phonemes": {
+        "schack": "k",
+        "bok": "k",
+        "apa": "a",
+        "bil": "l"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-167",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-167",
+        "spokenPrompt": "bur",
+        "answer": "traktor",
+        "options": [
+          "häst",
+          "traktor",
+          "banan"
+        ],
+        "answerExplanation": "bur och traktor slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-167",
+        "spokenPrompt": "dun",
+        "answer": "banan",
+        "options": [
+          "häst",
+          "sol",
+          "banan"
+        ],
+        "answerExplanation": "Dun och banan slutar med samma ljud."
+      },
+      "phonemes": {
+        "dun": "n",
+        "häst": "t",
+        "sol": "l",
+        "banan": "n"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-177",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-177",
+        "spokenPrompt": "tur",
+        "answer": "dator",
+        "options": [
+          "gris",
+          "cykel",
+          "dator"
+        ],
+        "answerExplanation": "tur och dator slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-177",
+        "spokenPrompt": "kanel",
+        "answer": "cykel",
+        "options": [
+          "gris",
+          "cykel",
+          "ko"
+        ],
+        "answerExplanation": "Kanel och cykel slutar med samma ljud."
+      },
+      "phonemes": {
+        "kanel": "l",
+        "gris": "s",
+        "cykel": "l",
+        "ko": "uː"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-187",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-187",
+        "spokenPrompt": "fyr",
+        "answer": "tiger",
+        "options": [
+          "tiger",
+          "duva",
+          "kanin"
+        ],
+        "answerExplanation": "fyr och tiger slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-187",
+        "spokenPrompt": "klo",
+        "answer": "ko",
+        "options": [
+          "ko",
+          "bil",
+          "kanin"
+        ],
+        "answerExplanation": "Klo och ko slutar med samma ljud."
+      },
+      "phonemes": {
+        "klo": "uː",
+        "ko": "uː",
+        "bil": "l",
+        "kanin": "n"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    },
+    {
+      "id": "sv-ending-20261122-197",
+      "mode": "ending",
+      "original": {
+        "id": "sv-ending-20261122-197",
+        "spokenPrompt": "sår",
+        "answer": "traktor",
+        "options": [
+          "fot",
+          "traktor",
+          "val"
+        ],
+        "answerExplanation": "sår och traktor slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-197",
+        "spokenPrompt": "skrot",
+        "answer": "fot",
+        "options": [
+          "fot",
+          "mus",
+          "val"
+        ],
+        "answerExplanation": "Skrot och fot slutar med samma ljud."
+      },
+      "phonemes": {
+        "skrot": "t",
+        "fot": "t",
+        "mus": "s",
+        "val": "l"
+      },
+      "reason": "Alternativ utan slut-r i vare sig mål eller facit; det ursprungliga r-paret kräver faktisk sv-SE-röstkontroll. Behåll ID, välj endast en version.",
+      "review": "pending-review"
+    }
+  ],
+  "acceptance": {
+    "editorialModelScreening": true,
+    "independentLanguage": false,
+    "actualVoice": false,
+    "actualRenderedImages": false,
+    "runtime": false,
+    "production": false
+  },
+  "scope": "11 alternativa payloads för tidigare hållna svenska slut-r-ID. 43 tillsammans med föregående 32; original eller alternativ, aldrig båda. Noll nya ID, inget innehållsgodkännande. Alternativa benämningar (hus/villa, gris/svin, ko/kossa m.fl.) samt faktisk röst och bild kvar.",
+  "verification": {
+    "newChecks": 104,
+    "priorChecks": 255,
+    "rows": 405,
+    "ending": 176,
+    "alternatives": 43,
+    "holdsWithAlternative": 11,
+    "approved": 0,
+    "negativeMutationsRejected": 4,
+    "scope": "Isolated V8 source assertions using exact fetched blob identities; no project build, Vitest, real audio or rendering. Node CLI supplied for reproducibility, not run."
+  }
+}
