@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
-import {publishedCatalog, publishedWords} from '@/content/runtime';
+import {publishedCatalog, publishedWords, publishedIcelandicOrdinaryLaunch} from '@/content/runtime';
+import {createIcelandicOrdinaryRoundPicker} from '@/content/icelandicOrdinaryRounds';
 import {eligibleGameplayWords} from '@/utils/wordSelection';
 import {WORD_LEVELS} from '@/utils/wordLevels';
 import type {ContentLanguage} from '@/content/validation';
@@ -144,6 +145,33 @@ function ActivityFeed() {
  </section>;
 }
 
+const starter = publishedIcelandicOrdinaryLaunch;
+const starterRounds = starter && createIcelandicOrdinaryRoundPicker(starter.bank, starter.review, starter.levels);
+const plannedLanguages = Object.entries(progress.languages as Record<string, {status: string; remaining: string}>)
+ .filter(([code]) => !languageCodes.includes(code as ContentLanguage) && (code !== 'is' || !starterRounds));
+
+function IcelandicStarterBank() {
+ if (!starterRounds) return null;
+ const directions = [
+  {code: 'is', label: 'Isländska ord med svenska ledtrådar'},
+  {code: 'sv', label: 'Svenska ord med isländska ledtrådar'},
+ ] as const;
+ return <section aria-label="Isländska startbanken" className="rounded-xl border p-4 space-y-2">
+  <h3 className="font-bold">Isländska startbanken</h3>
+  <div className="overflow-x-auto">
+   <table className="w-full text-left text-sm">
+    <caption className="py-2 text-left">Unika ordsvar i det inlästa bygget</caption>
+    <thead><tr>{['Spelriktning', 'Lätt', 'Medel', 'Svår'].map(label => <th key={label} scope="col" className="p-2">{label}</th>)}</tr></thead>
+    <tbody>{directions.map(({code, label}) => <tr key={code} className="border-t">
+     <th scope="row" className="p-2">{label}</th>
+     {WORD_LEVELS.map(level => <td key={level} className="p-2 tabular-nums">{starterRounds.countWords(code, level)}</td>)}
+    </tr>)}</tbody>
+   </table>
+  </div>
+  <p className="text-sm text-muted-foreground">Språkets fullständiga ordmål och provspelning i produktion följs separat i arbetslistan.</p>
+ </section>;
+}
+
 export default function ProgressOverview(){
  const [versionCheck,setVersionCheck] = useState('');
  const [newer,setNewer] = useState(false);
@@ -166,7 +194,7 @@ export default function ProgressOverview(){
   <ActivityFeed />
   <div className="rounded-xl border bg-muted/40 p-4 space-y-2">
    <h2 className="text-lg font-bold">Aktuellt arbetsläge</h2>
-   <p className="text-sm">{publishedCatalog.entries.length} godkända övningsposter · {languageCodes.length} inlagda språk.</p>
+   <p className="text-sm">Gemensamma spelkatalogen innehåller {publishedCatalog.entries.length} godkända övningsposter på {languageCodes.length} språk.</p>
    <p className="text-sm">Senaste ordkatalogkontroll: {progress.reviewedAt ? date(progress.reviewedAt) : 'saknas'}{progress.checkpoint ? ` · ${progress.checkpoint}` : ''}. Byggd {date(progress.builtAt)}.</p>
    {progress.soundPlay?.checkpoint && <p className="text-sm font-semibold">Separat språkström: ljudlekar ({progress.soundPlay.active}) · {progress.soundPlay.checkpoint}. Ordinarie arbetslistan och Bornholmslek fortsätter självständigt med separata kontrollpunkter.</p>}
    <p className="text-xs text-muted-foreground">Inläst version: {progress.fingerprint}{progress.commit ? ` · GitHub ${progress.commit.slice(0,8)}` : ' · GitHub-version saknas i byggmiljön'}. Lokala utkast påverkar inte denna översikt.</p>
@@ -180,10 +208,11 @@ export default function ProgressOverview(){
    <p className="text-xs text-muted-foreground">Redovisas separat från ordkatalogens och ljudlekarnas antal. En GUI-kontroll godkänner inte språk, uppläsning eller fysisk enhetskontroll.</p>
   </aside>}
   <div className="overflow-x-auto rounded-xl border"><table className="w-full text-left text-sm"><caption className="p-3 text-left font-semibold">Språk: innehåll och återstående arbete</caption><thead className="bg-muted"><tr>{['Språk','Arbetsstatus','Godkända poster','Bornholmsleken · unika ord','Unika ord totalt','Lätt','Medel','Svår','Kategorier','Återstår / senast kontrollerat'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.code} className="border-t align-top"><th className="p-3">{row.name}</th><td className="p-3 font-semibold">{row.status}</td><td className="p-3 tabular-nums">{row.entries || '—'}</td><td className="p-3 tabular-nums">{row.soundWords}</td><td className="p-3 tabular-nums font-semibold">{row.allWords}</td>{WORD_LEVELS.map(level=><td key={level} className="p-3 tabular-nums">{row.entries ? row.levels[level] : '—'}</td>)}<td className="p-3">{row.entries ? row.categories : '—'}</td><td className="min-w-64 p-3">{row.remaining}{row.date&&<span className="mt-1 block text-xs text-muted-foreground">Kontrollerat {date(row.date)}</span>}</td></tr>)}</tbody></table></div>
+  <IcelandicStarterBank />
   <div className="rounded-xl border p-4 space-y-2"><h3 className="font-bold">Kommande språk i arbetslistan</h3>
-   <p className="text-sm text-muted-foreground">Dessa språk saknas ännu i den byggda spelbankens språklista. De visas som planerade eller pågående utvecklingsarbeten, inte som valbara elevspråk.</p>
-   {Object.entries(progress.languages as Record<string,{status:string;remaining:string;date:string|null}>).filter(([code])=>!languageCodes.includes(code as ContentLanguage)).length===0 ? <p className="text-sm">Inga ytterligare språk registrerade i arbetslistan.</p> :
-    <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Språk</th><th className="p-2">Arbetsstatus</th><th className="p-2">Återstår</th></tr></thead><tbody>{Object.entries(progress.languages as Record<string,{status:string;remaining:string;date:string|null}>).filter(([code])=>!languageCodes.includes(code as ContentLanguage)).map(([code,row])=><tr className="border-t" key={code}><th className="p-2">{plannedNames[code]??code}</th><td className="p-2">{row.status}</td><td className="p-2">{row.remaining}</td></tr>)}</tbody></table></div>}
+   <p className="text-sm text-muted-foreground">Dessa språk visas som planerade eller pågående utvecklingsarbeten enligt arbetslistan.</p>
+   {plannedLanguages.length===0 ? <p className="text-sm">Inga ytterligare språk registrerade i arbetslistan.</p> :
+    <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Språk</th><th className="p-2">Arbetsstatus</th><th className="p-2">Återstår</th></tr></thead><tbody>{plannedLanguages.map(([code,row])=><tr className="border-t" key={code}><th scope="row" className="p-2">{plannedNames[code]??code}</th><td className="p-2">{row.status}</td><td className="p-2">{row.remaining}</td></tr>)}</tbody></table></div>}
   </div>
   <p className="text-sm text-muted-foreground">Bornholmsleken räknar orden i språkets bildbank. Unika ord totalt räknar varje ord en gång per språk i Bornholmsleken och de godkända listorna tillsammans. Lätt, Medel och Svår räknar unika spelbara svar per nivå, inklusive Barnvisor. Prov, Babblarna och teckenspråk ingår inte. Antal poster eller kategorier innebär inte att ett språk är färdiggranskat. ”Klart för överenskommen omfattning” gäller språkarbetet; den gemensamma slutöversynen redovisas separat.</p>
   {progress.counters.length>0&&<div className="rounded-xl border p-4"><h3 className="font-bold">Pågående språk: avgränsad återstående granskning</h3><ul className="list-disc pl-5 text-sm">{progress.counters.map(text=><li key={text}>{text}</li>)}</ul><p className="mt-2 text-sm text-muted-foreground">Detta är ett kontrollurval, inte ett totalmått eller en procent för hela språkets färdigställande.</p></div>}

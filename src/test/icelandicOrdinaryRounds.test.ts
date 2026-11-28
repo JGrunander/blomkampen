@@ -27,10 +27,20 @@ describe('ordinary Icelandic cross-language rounds', () => {
   it('visits every frozen item without repeats in each explicit level', () => {
     const pick = picker(bank.entries)!;
     for (const level of ['easy', 'medium', 'hard'] as const) {
+      expect(pick.countWords('is', level)).toBe(startBank.counts[level]);
       const ids = new Set(Array.from({length: startBank.counts[level]}, () => pick('is', 'sv', level)?.entryId));
       expect(ids).not.toContain(undefined);
       expect(ids).toEqual(new Set(frozenWords.filter(([id]) => levels[id].level === level).map(([id]) => id)));
     }
+  });
+
+  it('counts repeated Swedish answers once per level, just like the playable deck', () => {
+    const moon = {...swedishCat, entryId: 'legacy.sv.0143', displayWord: 'MÅNE', acceptedAnswers: ['MÅNE']};
+    const pick = picker([...bank.entries, moon, {...moon, entryId: 'legacy.sv.0458'}])!;
+    expect(pick.countWords('sv', 'easy')).toBe(2);
+    expect(pick.countWords('sv', 'hard')).toBe(0);
+    expect(new Set([pick('sv', 'is', 'easy')?.word, pick('sv', 'is', 'easy')?.word]))
+      .toEqual(new Set(['KATT', 'MÅNE']));
   });
 
   it('fails closed on pending review, stale levels or missing vague clues', () => {

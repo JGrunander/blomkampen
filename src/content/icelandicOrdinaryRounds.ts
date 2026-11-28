@@ -70,21 +70,26 @@ export function createIcelandicOrdinaryRoundPicker(
   });
   if (!reverse.length) return undefined;
 
+  const roundsForLevels = (wordLanguage: IcelandicRoundLanguage, levels: readonly WordLevel[]) => {
+    const deck = wordLanguage === 'is' ? forward : reverse;
+    const seen = new Set<string>();
+    return deck.filter(round => {
+      if (!levels.includes(round.level) || seen.has(round.word)) return false;
+      seen.add(round.word);
+      return true;
+    });
+  };
   const pickWord = createShuffledWordPicker<IcelandicOrdinaryRound>(random);
   const pick = (wordLanguage: IcelandicRoundLanguage, clueLanguage: IcelandicRoundLanguage,
     difficulty: WordLevelSelection, previousWord?: string) => {
     if (wordLanguage === clueLanguage) return undefined;
     const levels = selectedWordLevels(difficulty);
-    const deck = wordLanguage === 'is' ? forward : reverse;
-    const seen = new Set<string>();
-    const unique = deck.filter(round => {
-      if (!levels.includes(round.level) || seen.has(round.word)) return false;
-      seen.add(round.word);
-      return true;
-    });
-    return pickWord(unique, `${wordLanguage}:${clueLanguage}:${levels.join(',')}`, previousWord);
+    return pickWord(roundsForLevels(wordLanguage, levels),
+      `${wordLanguage}:${clueLanguage}:${levels.join(',')}`, previousWord);
   };
   return Object.assign(pick, {
+    countWords: (wordLanguage: IcelandicRoundLanguage, level: WordLevel) =>
+      roundsForLevels(wordLanguage, [level]).length,
     hasLevel: (wordLanguage: IcelandicRoundLanguage, level: WordLevel) =>
       (wordLanguage === 'is' ? forward : reverse).some(round => round.level === level),
   });
