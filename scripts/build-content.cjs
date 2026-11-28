@@ -155,7 +155,7 @@ assertValid(bank);
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
 const icelandicDraft=require('./icelandic-startbank-catalog.cjs').buildIcelandicStartBank(bank);
 const {readIcelandicOrdinaryApproval,prepareIcelandicOrdinaryPublication}=require('./icelandic-ordinary-publication.cjs');
-const {bank:publicationBank,release:icelandicOrdinaryRelease}=prepareIcelandicOrdinaryPublication(bank,icelandicDraft,readIcelandicOrdinaryApproval());
+const icelandicOrdinaryRelease=prepareIcelandicOrdinaryPublication(bank,icelandicDraft,readIcelandicOrdinaryApproval());
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
@@ -170,7 +170,7 @@ for(const e of bank.entries.filter(e=>e.reviewStatus==='published'&&e.language==
  for(const c of chars.filter(c=>/^[\u3400-\u9fff]$/u.test(c)))if(!readings[c]?.length)throw Error(`Missing pinyin input reading for ${c}: ${e.entryId}`);
 }
 fs.writeFileSync(readingPath,JSON.stringify(Object.fromEntries(Object.entries(readings).sort(([a],[b])=>a<b?-1:a>b?1:0)),null,2)+'\n');
-const entries=publicationBank.entries.filter(e=>e.reviewStatus==='published').map(({reviewNote,source,partOfSpeechReviewed,categoryLabel,...entry})=>entry);
+const entries=bank.entries.filter(e=>e.reviewStatus==='published').map(({reviewNote,source,partOfSpeechReviewed,categoryLabel,...entry})=>entry);
 // Canonical peers already supply native clues through exerciseHint. Avoid shipping
 // the identical eight translations on every peer; retain all independent clues
 // for legacy variants and language-specific grammar exercises.
@@ -181,8 +181,6 @@ for(const e of entries){
  if(!e.hintTranslations)continue;
  const retained={...e.hintTranslations};
  for(const [language,hint] of Object.entries(retained)){
-  // The Icelandic word deck requires its explicitly reviewed Swedish pair.
-  if(e.language==='is'&&language==='sv')continue;
   const candidates=byConcept.get(e.conceptId).filter(t=>t.language===language&&sameExercise(e,t));
   if(e.translationEntryIds?.[language]&&e.translationEntryIds[language]!==candidates[0]?.entryId)continue;
   if(candidates.length===1&&hint.hint===candidates[0].hint&&hint.vagueHint===candidates[0].vagueHint)delete retained[language];
@@ -190,14 +188,15 @@ for(const e of entries){
  if(Object.keys(retained).length)e.hintTranslations=retained;else delete e.hintTranslations;
 }
 const media=loadTS('src/content/media.ts').availableMediaIds;
-const publication=validation.validatePackage({...publicationBank,entries},{forPublication:true,approvedIcelandicEntries:icelandicOrdinaryRelease&&Object.keys(icelandicOrdinaryRelease.levels),enabledLanguages:Object.keys(publicationBank.languageVariants),availableInputModes:['alphabet','hanzi-tiles','pinyin','kana','hangul'],availableMediaIds:media});
+const publication=validation.validatePackage({...bank,entries},{forPublication:true,enabledLanguages:Object.keys(bank.languageVariants),availableInputModes:['alphabet','hanzi-tiles','pinyin','kana','hangul'],availableMediaIds:media});
 if(!publication.valid)throw Error(publication.issues.slice(0,20).map(i=>`${i.entryId}: ${i.message}`).join('\n'));
 const supported={sv:'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ',en:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',sr:'АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ'};
 for(const e of entries)if(supported[e.language]){const alphabet=supported[e.inputAlphabetId];if(!alphabet||e.acceptedAnswers.some(a=>[...a].some(c=>!alphabet.includes(c)&&c!==' '&&c!=='-')))throw Error(`Unsupported input in existing alphabet game: ${e.entryId}`);}
 const ids=new Set(entries.flatMap(e=>e.categoryIds));
-const published={schemaVersion:1,clueSets:publicationBank.clueSets,languageVariants:publicationBank.languageVariants,categories:publicationBank.categories.filter(c=>ids.has(c.id)),entries,
+const published={schemaVersion:1,clueSets:bank.clueSets,languageVariants:bank.languageVariants,categories:bank.categories.filter(c=>ids.has(c.id)),entries,
  ...(icelandicOrdinaryRelease?{icelandicOrdinaryRelease}:{})};
 require('./build-progress.cjs').writeProgress(root, published);
 fs.writeFileSync(path.join(root,'src/content/published.json'),JSON.stringify(published)+'\n');
 fs.writeFileSync(path.join(root,'src/content/category-index.json'),JSON.stringify(published.categories)+'\n');
-console.log(`Content: ${entries.length} published, ${publicationBank.entries.length-entries.length} drafts/review`);
+console.log(`Content: ${entries.length} published, ${bank.entries.length-entries.length} drafts/review`);
+if(icelandicOrdinaryRelease)console.log(`Icelandic ordinary starter bank: ${icelandicOrdinaryRelease.bank.entries.length} published for Swedish–Icelandic rounds`);

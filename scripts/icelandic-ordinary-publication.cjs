@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
-const {root} = require('./content-tools.cjs');
+const {root, loadTS, validation} = require('./content-tools.cjs');
 const loadContent = require('./load-content-module.cjs');
 const selectionPath = 'docs/content-review/icelandic-startbank-selection-20261126.json';
 const {selection} = require('../' + selectionPath);
@@ -40,7 +40,7 @@ function icelandicOrdinaryReleaseDigests(bank, draft) {
 }
 
 function prepareIcelandicOrdinaryPublication(bank, draft, approval) {
-  if (approval === undefined) return {bank};
+  if (approval === undefined) return undefined;
 
   const {sourceDigest, gameplayDigest} = icelandicOrdinaryReleaseDigests(bank, draft);
   if (approval?.schemaVersion !== 1 || approval.sourceDigest !== sourceDigest ||
@@ -48,22 +48,35 @@ function prepareIcelandicOrdinaryPublication(bank, draft, approval) {
     throw new Error('Icelandic ordinary approval does not match the current sources and gameplay bank');
   }
 
+  const entries = draft.catalog.entries.map(entry => ({...entry, reviewStatus: 'published'}));
+  const languageVariants = {is: draft.catalog.languageVariants.is};
   const reviewedCategories = new Map(draft.catalog.categories.map(category => [category.id, category]));
+  const release = {review: approval.review, levels: draft.levels, bank: {languageVariants, entries}};
   const candidate = {
     ...bank,
-    languageVariants: {...bank.languageVariants, is: draft.catalog.languageVariants.is},
+    languageVariants: {...bank.languageVariants, ...languageVariants},
     categories: bank.categories.map(category => reviewedCategories.get(category.id) ?? category),
-    entries: [...bank.entries, ...draft.catalog.entries.map(entry => ({...entry, reviewStatus: 'published'}))],
+    entries: [...bank.entries.filter(entry => entry.reviewStatus === 'published'), ...entries],
   };
-  const release = {review: approval.review, levels: draft.levels};
-  const {resolveIcelandicOrdinaryLaunch} = loadContent('src/content/icelandicOrdinaryRelease.ts');
+  const checked = validation.validatePackage(candidate, {
+    forPublication: true,
+    approvedIcelandicEntries: Object.keys(draft.levels),
+    enabledLanguages: Object.keys(candidate.languageVariants),
+    availableInputModes: ['alphabet', 'hanzi-tiles', 'pinyin', 'kana', 'hangul'],
+    availableMediaIds: loadTS('src/content/media.ts').availableMediaIds,
+  });
+  if (!checked.valid) {
+    throw new Error(checked.issues.slice(0, 20).map(issue => `${issue.entryId ?? ''}: ${issue.message}`).join('\n'));
+  }
+
+  const {resolveBuiltIcelandicOrdinaryLaunch} = loadContent('src/content/icelandicOrdinaryRelease.ts');
   const {createIcelandicOrdinaryRoundPicker} = loadContent('src/content/icelandicOrdinaryRounds.ts');
-  const launch = resolveIcelandicOrdinaryLaunch(candidate, release);
+  const launch = resolveBuiltIcelandicOrdinaryLaunch(bank, release);
   const picker = launch && createIcelandicOrdinaryRoundPicker(launch.bank, launch.review, launch.levels);
   if (!picker || ['easy', 'medium', 'hard'].some(level => !picker.hasLevel('sv', level))) {
     throw new Error('Icelandic ordinary release requires complete review and playable rounds in both directions');
   }
-  return {bank: candidate, release};
+  return release;
 }
 
 module.exports = {readIcelandicOrdinaryApproval, icelandicOrdinaryReleaseDigests, prepareIcelandicOrdinaryPublication};

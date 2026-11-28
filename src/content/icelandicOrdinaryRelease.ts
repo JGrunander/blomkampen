@@ -1,6 +1,7 @@
 import {ICELANDIC_ORDINARY_START_BANK} from './icelandicOrdinaryStartBank';
 import frozenWords from './icelandicOrdinaryStartBankWords.json';
 import {icelandicOrdinaryWiringStatus} from './icelandicOrdinaryWiring';
+import {formatHintText} from './hintOrthography';
 import type {IcelandicOrdinaryLaunch} from './icelandicOrdinaryRounds';
 
 /** Use an approval record from the built content together with that build's published bank. */
@@ -42,4 +43,39 @@ export function resolveIcelandicOrdinaryLaunch(
     counts.hard !== ICELANDIC_ORDINARY_START_BANK.counts.hard) return undefined;
 
   return {bank, review, levels};
+}
+
+/** Attach the published starter bank only to the two Swedish–Icelandic game decks. */
+export function resolveBuiltIcelandicOrdinaryLaunch(
+  ordinary: IcelandicOrdinaryLaunch['bank'],
+  release: unknown,
+): IcelandicOrdinaryLaunch | undefined {
+  if (typeof release !== 'object' || release === null) return undefined;
+  const {bank} = release as {bank?: IcelandicOrdinaryLaunch['bank']};
+  if (!bank?.languageVariants?.is || !Array.isArray(bank.entries) || bank.entries.length !== frozenWords.length ||
+    bank.entries.some(entry => !entry || entry.language !== 'is' || entry.reviewStatus !== 'published' ||
+      entry.exerciseType !== 'vocabulary' || entry.inputAlphabetId !== 'is' || entry.exerciseKey ||
+      typeof entry.hint !== 'string' || typeof entry.vagueHint !== 'string' ||
+      typeof entry.hintTranslations?.sv?.hint !== 'string' ||
+      typeof entry.hintTranslations?.sv?.vagueHint !== 'string')) return undefined;
+
+  const starterEntries = bank.entries.map(entry => {
+    const swedish = entry.hintTranslations?.sv;
+    return {
+      ...entry,
+      hint: formatHintText(entry.hint, 'is'),
+      vagueHint: formatHintText(entry.vagueHint ?? '', 'is'),
+      hintTranslations: swedish ? {
+        ...entry.hintTranslations,
+        sv: {hint: formatHintText(swedish.hint, 'sv'), vagueHint: formatHintText(swedish.vagueHint ?? '', 'sv')},
+      } : entry.hintTranslations,
+    };
+  });
+  if (starterEntries.some(entry => !entry.hint || !entry.vagueHint || entry.hint === entry.vagueHint ||
+    !entry.hintTranslations?.sv?.hint || !entry.hintTranslations.sv.vagueHint ||
+    entry.hintTranslations.sv.hint === entry.hintTranslations.sv.vagueHint)) return undefined;
+  return resolveIcelandicOrdinaryLaunch({
+    languageVariants: {...ordinary.languageVariants, is: bank.languageVariants.is},
+    entries: [...ordinary.entries, ...starterEntries],
+  }, release);
 }

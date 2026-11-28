@@ -44,22 +44,24 @@ const approval = {
 };
 
 test('without an approval the built bank stays exactly as it was', () => {
-  assert.deepEqual(prepareIcelandicOrdinaryPublication(bank, draft), {bank});
+  assert.equal(prepareIcelandicOrdinaryPublication(bank, draft), undefined);
   assert.equal(bank.languageVariants.is, undefined);
   assert.equal(bank.icelandicOrdinaryRelease, undefined);
 });
 
 test('a matching simulated approval enables the exact start bank with playable levels in both directions', () => {
-  const {bank: published, release} = prepareIcelandicOrdinaryPublication(bank, draft, approval);
-  assert.equal(published.entries.length - bank.entries.length, 424);
-  const icelandic = published.entries.filter(entry => entry.language === 'is');
+  const release = prepareIcelandicOrdinaryPublication(bank, draft, approval);
+  const icelandic = release.bank.entries;
   assert.equal(icelandic.length, 424);
   assert(icelandic.every(entry => entry.exerciseType === 'vocabulary' && entry.reviewStatus === 'published'));
-  assert.equal(published.languageVariants.is.name, 'Íslenska');
-  assert(icelandic.every(entry => entry.categoryIds.every(id => published.categories.find(c => c.id === id)?.labels.is)));
+  assert.equal(release.bank.languageVariants.is.name, 'Íslenska');
+  assert.equal(bank.languageVariants.is, undefined);
+  assert.equal(bank.entries.some(entry => entry.language === 'is'), false);
 
+  const {resolveBuiltIcelandicOrdinaryLaunch} = loadContent('src/content/icelandicOrdinaryRelease.ts');
+  const launch = resolveBuiltIcelandicOrdinaryLaunch(bank, release);
   const {createIcelandicOrdinaryRoundPicker} = loadContent('src/content/icelandicOrdinaryRounds.ts');
-  const picker = createIcelandicOrdinaryRoundPicker(published, release.review, release.levels);
+  const picker = createIcelandicOrdinaryRoundPicker(launch.bank, launch.review, launch.levels);
   for (const level of ['easy', 'medium', 'hard']) {
     assert(picker('is', 'sv', level)?.vagueHint);
     assert(picker('sv', 'is', level)?.hint);
@@ -85,9 +87,15 @@ test('rejects stale approval or partial review', () => {
 });
 
 test('publication validation rejects bypassing the reviewed IDs', () => {
-  const {bank: published, release} = prepareIcelandicOrdinaryPublication(bank, draft, approval);
-  const isEntries = published.entries.filter(entry => entry.language === 'is');
-  const onlyIcelandic = {...published, entries: isEntries};
+  const release = prepareIcelandicOrdinaryPublication(bank, draft, approval);
+  const isEntries = release.bank.entries;
+  const labelsById = new Map(draft.catalog.categories.map(category => [category.id, category]));
+  const onlyIcelandic = {
+    ...bank,
+    languageVariants: {...bank.languageVariants, ...release.bank.languageVariants},
+    categories: bank.categories.map(category => labelsById.get(category.id) ?? category),
+    entries: isEntries,
+  };
   const options = {
     forPublication: true, enabledLanguages: ['is'], approvedIcelandicEntries: Object.keys(release.levels),
   };
@@ -97,4 +105,32 @@ test('publication validation rejects bypassing the reviewed IDs', () => {
   assert(!validation.validatePackage({
     ...onlyIcelandic, entries: [{...isEntries[0], exerciseType: 'grammar-completion'}, ...isEntries.slice(1)],
   }, options).valid);
+});
+
+test('the runtime rejects entries outside the isolated starter bank', () => {
+  const release = prepareIcelandicOrdinaryPublication(bank, draft, approval);
+  const {resolveBuiltIcelandicOrdinaryLaunch} = loadContent('src/content/icelandicOrdinaryRelease.ts');
+  const [first, ...rest] = release.bank.entries;
+  for (const changed of [
+    {...first, language: 'sv'},
+    {...first, reviewStatus: 'draft'},
+    {...first, hintTranslations: undefined},
+    {...first, vagueHint: first.hint},
+    {...first, entryId: rest[0].entryId},
+  ]) {
+    const bad = {...release, bank: {...release.bank, entries: [changed, ...rest]}};
+    assert.equal(resolveBuiltIcelandicOrdinaryLaunch(bank, bad), undefined);
+  }
+  assert.equal(resolveBuiltIcelandicOrdinaryLaunch(bank, {...release, bank: undefined}), undefined);
+});
+
+test('history counts the isolated starter bank when it is included in a build', () => {
+  const {assertRunMatches} = require('./build-progress.cjs');
+  const work = {languageContinuation: {latestCheckpoint: 'starter-fixture', current: 'is'}};
+  const row = {id: 'starter-fixture', language: 'is', publishedEntries: 0};
+  const release = prepareIcelandicOrdinaryPublication(bank, draft, approval);
+  const combinedBuild = {...bank, icelandicOrdinaryRelease: release};
+  assert.doesNotThrow(() => assertRunMatches(work, [row], bank));
+  assert.throws(() => assertRunMatches(work, [row], combinedBuild), /Statushistorikens antal/);
+  assert.doesNotThrow(() => assertRunMatches(work, [{...row, publishedEntries: 424}], combinedBuild));
 });
