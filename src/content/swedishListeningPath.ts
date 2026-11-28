@@ -1,4 +1,5 @@
 import {swedishFinalSound} from "./swedishFinalSounds";
+import {swedishFinalSoundExpansion} from "./swedishFinalSoundExpansion20261117";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {additionalSwedishSentences, additionalSwedishSyllables} from "./swedishListeningExpansion20261112";
 import { soundPlayPictures, type SoundPlayMode, type SoundPlayRound } from "./swedishSoundPlayWords";
@@ -105,6 +106,9 @@ const examples: Record<GuidedMode, Example[]> = {
     ["Vilket ord får du av dator och mus?", "datormus", "räv", "trumma"],
     ["Vilket ord får du av post och låda?", "postlåda", "boll", "apa"],
     ["Vilket ord får du av film och kamera?", "filmkamera", "gris", "piano"],
+    // First 50 distinct spoken compounds: single-object pictures, not permutation rows.
+    ["Vilket ord får du av is och bit?", "isbit", "katt", "bil"],
+    ["Vilket ord får du av juice och paket?", "juicepaket", "hund", "buss"],
   ],
   ending: [
     ["Vilket ord slutar med samma ljud som pil?", "sol", "ko", "gris"],
@@ -131,6 +135,7 @@ const examples: Record<GuidedMode, Example[]> = {
     ["Vilket ord slutar med samma ljud som brev?", "löv", "bi", "ö"],
     ["Vilket ord slutar med samma ljud som jacka?", "apa", "bi", "ö"],
     ["Vilket ord slutar med samma ljud som mössa?", "groda", "bi", "ö"],
+    ...swedishFinalSoundExpansion,
   ],
 };
 
