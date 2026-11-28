@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "owner": ":46",
+  "language": "fi",
+  "sourcePRs": [
+    96,
+    97
+  ],
+  "sourcePins": [
+    {
+      "pr": 96,
+      "sha": "a3a955b64ca739323e99f9437434607e08b47ec3",
+      "path": "src/content/soundPlay/fi-word-count-draft-20261122.json",
+      "blob": "a135fc83133ec7b9a8259286bb570ff1420db769"
+    },
+    {
+      "pr": 96,
+      "sha": "a3a955b64ca739323e99f9437434607e08b47ec3",
+      "path": "src/content/soundPlay/fi-odd-onset-draft-20261122.json",
+      "blob": "f7074d2367bcd5498cfb976967a26af4312c97d7"
+    },
+    {
+      "pr": 97,
+      "sha": "a7b7d561dea504c95cae3430aeed6ba82c0c503b",
+      "path": "src/content/soundPlay/fi-remove-part-44-draft-20261122-2000.json",
+      "blob": "59c7b555c0114ea78d2fe932418266d9470ab7ef"
+    }
+  ],
+  "mainAtReview": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "priorCandidate": "bf964d3d199be72d0ad5adde597f905a99f0d1b8",
+  "comparison": "The six source IDs excluded from the preceding pending banks are reconciled. The earlier rough count of eight included two nonexistent exclusions. Only six exact ID exclusions were found. Three already represented by equivalent pending sentences and one by an existing base trio. Do not duplicate those four.",
+  "alreadyRepresented": [
+    {
+      "sourceId": "fi-sentence-draft-20261122-007",
+      "phrase": "Poro kävelee",
+      "samePendingId": "fi-oral-sentence-20261122-002",
+      "answer": 2
+    },
+    {
+      "sourceId": "fi-sentence-draft-20261122-008",
+      "phrase": "Hylje sukeltaa",
+      "samePendingId": "fi-oral-sentence-20261122-005",
+      "answer": 2
+    },
+    {
+      "sourceId": "fi-sentence-draft-20261122-014",
+      "phrase": "Kenkä putoaa",
+      "samePendingId": "fi-oral-sentence-20261122-010",
+      "answer": 2
+    },
+    {
+      "sourceId": "fi-odd-onset-draft-20261122-026",
+      "options": [
+        "rotta",
+        "rapu",
+        "kukka"
+      ],
+      "answer": "kukka",
+      "sameBaseId": "fi-odd-onset-009"
+    }
+  ],
+  "replacements": [
+    {
+      "id": "fi-remove-part-draft-20261122-2000-021",
+      "original": {
+        "compoundWord": "congarumpu",
+        "removedPart": "conga",
+        "answer": "rumpu",
+        "choices": [
+          "sieni",
+          "kivi",
+          "rumpu"
+        ]
+      },
+      "replacement": {
+        "id": "fi-remove-part-draft-20261122-2000-021",
+        "compoundWord": "leikkirumpu",
+        "removedPart": "leikki",
+        "answer": "rumpu",
+        "options": [
+          "sieni",
+          "kivi",
+          "rumpu"
+        ],
+        "answerExplanation": "Kun sanasta leikkirumpu poistetaan leikki, jäljelle jää rumpu."
+      },
+      "reason": "Leikkirumpu is a transparent child-oriented compound (toy drum). Remove leikki, preserve exact answer rumpu and all previous pictures. Verify natural spoken phrasing and actual drum image."
+    },
+    {
+      "id": "fi-remove-part-draft-20261122-2000-027",
+      "original": {
+        "compoundWord": "vetoketjusuu",
+        "removedPart": "vetoketju",
+        "answer": "suu",
+        "choices": [
+          "rumpu",
+          "peruna",
+          "suu"
+        ]
+      },
+      "replacement": {
+        "id": "fi-remove-part-draft-20261122-2000-027",
+        "compoundWord": "puutalo",
+        "removedPart": "puu",
+        "answer": "talo",
+        "options": [
+          "rumpu",
+          "peruna",
+          "talo"
+        ],
+        "answerExplanation": "Kun sanasta puutalo poistetaan puu, jäljelle jää talo."
+      },
+      "reason": "Puutalo is a common transparent compound (wooden house), unlike the unusual metaphor vetoketjusuu. Remove puu; talo is the exact remainder and its existing picture is distinct from rumpu/peruna."
+    }
+  ],
+  "allPending": true,
+  "nativeSpeechApproved": false,
+  "actualTTSVerified": false,
+  "childPicturesApproved": false,
+  "physicalIPadVerified": false,
+  "playable": false,
+  "results": {
+    "isolatedV8Assertions": 795,
+    "registeredOnlyInMemory": 255,
+    "counts": {
+      "sentence": {
+        "base": 256,
+        "pending": 128,
+        "merged": 384,
+        "overlap": 0
+      },
+      "syllables": {
+        "base": 236,
+        "pending": 50,
+        "merged": 286,
+        "overlap": 0
+      },
+      "oddOnset": {
+        "base": 16,
+        "pending": 33,
+        "merged": 49,
+        "overlap": 0
+      },
+      "removePart": {
+        "base": 14,
+        "pending": 44,
+        "merged": 58,
+        "overlap": 0
+      }
+    },
+    "fullProjectVitest": false,
+    "fullProjectBuild": false,
+    "productionVerified": false
+  },
+  "testCommand": "node scripts/check-spraklekar-fi-held-replacements-20261128.cjs",
+  "priorTestBlob": "471a3f75aaba150bd25d1fb1e2d3f9bad5f1ba07",
+  "bankBlob": "60478339b5201539c9faf956b651663a6b0efebc"
+}
