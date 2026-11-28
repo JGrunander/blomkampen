@@ -51,7 +51,10 @@ export function resolveBuiltIcelandicOrdinaryLaunch(
   release: unknown,
 ): IcelandicOrdinaryLaunch | undefined {
   if (typeof release !== 'object' || release === null) return undefined;
-  const {bank} = release as {bank?: IcelandicOrdinaryLaunch['bank']};
+  const {bank, reverseClues} = release as {
+    bank?: IcelandicOrdinaryLaunch['bank'];
+    reverseClues?: Record<string, {hint: string; vagueHint: string}>;
+  };
   if (!bank?.languageVariants?.is || !Array.isArray(bank.entries) || bank.entries.length !== frozenWords.length ||
     bank.entries.some(entry => !entry || entry.language !== 'is' || entry.reviewStatus !== 'published' ||
       entry.exerciseType !== 'vocabulary' || entry.inputAlphabetId !== 'is' || entry.exerciseKey ||
@@ -74,8 +77,21 @@ export function resolveBuiltIcelandicOrdinaryLaunch(
   if (starterEntries.some(entry => !entry.hint || !entry.vagueHint || entry.hint === entry.vagueHint ||
     !entry.hintTranslations?.sv?.hint || !entry.hintTranslations.sv.vagueHint ||
     entry.hintTranslations.sv.hint === entry.hintTranslations.sv.vagueHint)) return undefined;
+
+  if (!reverseClues || typeof reverseClues !== 'object' || Array.isArray(reverseClues)) return undefined;
+  const overrides = new Map(Object.entries(reverseClues));
+  const ordinaryEntries = ordinary.entries.map(entry => {
+    const pair = overrides.get(entry.entryId);
+    if (entry.language !== 'sv' || entry.inputAlphabetId !== 'sv' || entry.reviewStatus !== 'published' ||
+      entry.exerciseType !== 'vocabulary' || entry.exerciseKey || !pair ||
+      typeof pair.hint !== 'string' || typeof pair.vagueHint !== 'string' ||
+      !pair.hint.trim() || !pair.vagueHint.trim() || pair.hint.trim() === pair.vagueHint.trim()) return entry;
+    overrides.delete(entry.entryId);
+    return {...entry, hintTranslations: {...entry.hintTranslations, is: pair}};
+  });
+  if (overrides.size) return undefined;
   return resolveIcelandicOrdinaryLaunch({
     languageVariants: {...ordinary.languageVariants, is: bank.languageVariants.is},
-    entries: [...ordinary.entries, ...starterEntries],
+    entries: [...ordinaryEntries, ...starterEntries],
   }, release);
 }

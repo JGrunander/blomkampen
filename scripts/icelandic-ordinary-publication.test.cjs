@@ -4,6 +4,7 @@ const {validation} = require('./content-tools.cjs');
 const loadContent = require('./load-content-module.cjs');
 const {buildIcelandicStartBank} = require('./icelandic-startbank-catalog.cjs');
 const {icelandicOrdinaryReleaseDigests, prepareIcelandicOrdinaryPublication} = require('./icelandic-ordinary-publication.cjs');
+const reverseClueSources = require('../content/source/icelandic-ordinary-reverse-clues.json');
 
 const {
   icelandicOrdinaryRelease: previousRelease,
@@ -84,6 +85,59 @@ test('rejects stale approval or partial review', () => {
   assert.throws(() => prepareIcelandicOrdinaryPublication(bank, draft, {
     ...approval, review: {...approval.review, devices: {...approval.review.devices, ipadAccepted: false}},
   }), /requires complete review/);
+});
+
+test('uses the four reviewed pairs only for Swedish answers with Icelandic clues', () => {
+  const {resolveBuiltIcelandicOrdinaryLaunch} = loadContent('src/content/icelandicOrdinaryRelease.ts');
+  const {createIcelandicOrdinaryRoundPicker} = loadContent('src/content/icelandicOrdinaryRounds.ts');
+  const {formatHintText} = loadContent('src/content/hintOrthography.ts');
+  const release = prepareIcelandicOrdinaryPublication(bank, draft, approval);
+  const launch = resolveBuiltIcelandicOrdinaryLaunch(bank, release);
+  const pick = createIcelandicOrdinaryRoundPicker(launch.bank, launch.review, launch.levels, () => 0);
+  const collect = (language, clueLanguage, level) => new Map(Array.from(
+    {length: pick.countWords(language, level)},
+    () => {
+      const round = pick(language, clueLanguage, level);
+      return [round.entryId, round];
+    },
+  ));
+  const swedish = new Map([...collect('sv', 'is', 'medium'), ...collect('sv', 'is', 'hard')]);
+  const icelandic = new Map(['easy', 'medium', 'hard'].flatMap(level => [...collect('is', 'sv', level)]));
+  assert.equal(Object.keys(release.reverseClues).length, 4);
+  for (const source of reverseClueSources) {
+    const {swedishEntryId, icelandicEntryId, answer, hint, vagueHint} = source;
+    const reverse = swedish.get(swedishEntryId);
+    const originalIcelandic = draft.catalog.entries.find(entry => entry.entryId === icelandicEntryId);
+    const forward = icelandic.get(icelandicEntryId);
+    assert.equal(reverse.word, answer);
+    assert.equal(reverse.hint, formatHintText(hint, 'is'));
+    assert.equal(reverse.vagueHint, formatHintText(vagueHint, 'is'));
+    assert.equal(forward.hint, formatHintText(originalIcelandic.hintTranslations.sv.hint, 'sv'));
+    assert.equal(forward.vagueHint, formatHintText(originalIcelandic.hintTranslations.sv.vagueHint, 'sv'));
+    assert.equal(bank.entries.find(entry => entry.entryId === swedishEntryId).hintTranslations?.is, undefined);
+  }
+  assert.equal(resolveBuiltIcelandicOrdinaryLaunch(bank, {...release, reverseClues: undefined}), undefined);
+  assert.equal(resolveBuiltIcelandicOrdinaryLaunch(bank, {
+    ...release,
+    reverseClues: {...release.reverseClues, unknown: {hint: 'Eitt.', vagueHint: 'Annað.'}},
+  }), undefined);
+});
+
+test('rejects an approval with the original reverse clue wording or a changed Swedish primary answer', () => {
+  const release = prepareIcelandicOrdinaryPublication(bank, draft, approval);
+  const {swedishEntryId, icelandicEntryId} = reverseClueSources[0];
+  const peer = draft.catalog.entries.find(entry => entry.entryId === icelandicEntryId);
+  const stale = icelandicOrdinaryReleaseDigests(bank, draft, {
+    ...release.reverseClues,
+    [swedishEntryId]: {hint: peer.hint, vagueHint: peer.vagueHint},
+  });
+  assert.equal(stale.sourceDigest, approval.sourceDigest);
+  assert.notEqual(stale.gameplayDigest, approval.gameplayDigest);
+  assert.throws(() => prepareIcelandicOrdinaryPublication(bank, draft, {...approval, ...stale}), /does not match/);
+  const entries = bank.entries.map(entry => entry.entryId === swedishEntryId
+    ? {...entry, acceptedAnswers: ['FARMOR', 'MORMOR']}
+    : entry);
+  assert.throws(() => prepareIcelandicOrdinaryPublication({...bank, entries}, draft, approval), /Invalid Icelandic reverse clue/);
 });
 
 test('publication validation rejects bypassing the reviewed IDs', () => {

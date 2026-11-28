@@ -5,6 +5,7 @@ const {root, loadTS, validation} = require('./content-tools.cjs');
 const loadContent = require('./load-content-module.cjs');
 const selectionPath = 'docs/content-review/icelandic-startbank-selection-20261126.json';
 const {selection} = require('../' + selectionPath);
+const reverseCluesPath = 'content/source/icelandic-ordinary-reverse-clues.json';
 const receiptPath = path.join(root, 'content', 'reviews', 'icelandic-ordinary-release.json');
 const digest = content => createHash('sha256').update(content).digest('hex');
 
@@ -17,17 +18,43 @@ function readIcelandicOrdinaryApproval() {
   }
 }
 
-function icelandicOrdinaryReleaseDigests(bank, draft) {
-  const files = [selectionPath, ...selection.sourceBlocks.map(block => `content/source/icelandic-${block}.json`)];
+const isSwedishWord = entry => entry.language === 'sv' && entry.inputAlphabetId === 'sv' &&
+  entry.reviewStatus === 'published' && entry.exerciseType === 'vocabulary' && !entry.exerciseKey;
+const publishedIcelandicWords = draft => ({
+  entries: draft.catalog.entries.map(entry => ({...entry, reviewStatus: 'published'})),
+});
+
+function readReverseClues(bank, draft) {
+  const {equivalentEntry} = loadContent('src/content/exercises.ts');
+  const {formatHintText} = loadContent('src/content/hintOrthography.ts');
+  const swedish = new Map(bank.entries.filter(isSwedishWord).map(entry => [entry.entryId, entry]));
+  const icelandic = publishedIcelandicWords(draft);
+  const overrides = new Map();
+  for (const row of JSON.parse(fs.readFileSync(path.join(root, reverseCluesPath), 'utf8'))) {
+    const {swedishEntryId, icelandicEntryId, answer} = row;
+    const entry = swedish.get(swedishEntryId);
+    const peer = entry && equivalentEntry(icelandic, entry, 'is');
+    const hint = typeof row.hint === 'string' && formatHintText(row.hint, 'is');
+    const vagueHint = typeof row.vagueHint === 'string' && formatHintText(row.vagueHint, 'is');
+    if (overrides.has(swedishEntryId) || !entry || entry.acceptedAnswers[0] !== answer ||
+        !peer || peer.entryId !== icelandicEntryId ||
+        !hint || !vagueHint || hint === vagueHint) {
+      throw new Error(`Invalid Icelandic reverse clue for ${swedishEntryId}`);
+    }
+    overrides.set(swedishEntryId, {hint, vagueHint});
+  }
+  return Object.fromEntries(overrides);
+}
+
+function icelandicOrdinaryReleaseDigests(bank, draft, reverseClues = readReverseClues(bank, draft)) {
+  const files = [selectionPath, reverseCluesPath, ...selection.sourceBlocks.map(block => `content/source/icelandic-${block}.json`)];
   const sourceDigest = digest(JSON.stringify(files.map(file => [file, digest(fs.readFileSync(path.join(root, file)))])));
   const {exerciseHint} = loadContent('src/content/exercises.ts');
   const {wordLevelDecisions} = loadContent('src/utils/wordLevels.ts');
-  const icelandic = {entries: draft.catalog.entries.map(entry => ({...entry, reviewStatus: 'published'}))};
+  const icelandic = publishedIcelandicWords(draft);
   const reverse = [];
-  for (const entry of bank.entries) {
-    if (entry.language !== 'sv' || entry.inputAlphabetId !== 'sv' || entry.reviewStatus !== 'published' ||
-      entry.exerciseType !== 'vocabulary' || entry.exerciseKey) continue;
-    const pair = exerciseHint(icelandic, entry, 'is');
+  for (const entry of bank.entries.filter(isSwedishWord)) {
+    const pair = reverseClues[entry.entryId] ?? exerciseHint(icelandic, entry, 'is');
     if (pair) reverse.push([entry.entryId, entry.acceptedAnswers, entry.categoryIds, wordLevelDecisions.sv[entry.entryId], pair]);
   }
   return {
@@ -42,7 +69,8 @@ function icelandicOrdinaryReleaseDigests(bank, draft) {
 function prepareIcelandicOrdinaryPublication(bank, draft, approval) {
   if (approval === undefined) return undefined;
 
-  const {sourceDigest, gameplayDigest} = icelandicOrdinaryReleaseDigests(bank, draft);
+  const reverseClues = readReverseClues(bank, draft);
+  const {sourceDigest, gameplayDigest} = icelandicOrdinaryReleaseDigests(bank, draft, reverseClues);
   if (approval?.schemaVersion !== 1 || approval.sourceDigest !== sourceDigest ||
     approval.gameplayDigest !== gameplayDigest) {
     throw new Error('Icelandic ordinary approval does not match the current sources and gameplay bank');
@@ -51,7 +79,7 @@ function prepareIcelandicOrdinaryPublication(bank, draft, approval) {
   const entries = draft.catalog.entries.map(entry => ({...entry, reviewStatus: 'published'}));
   const languageVariants = {is: draft.catalog.languageVariants.is};
   const reviewedCategories = new Map(draft.catalog.categories.map(category => [category.id, category]));
-  const release = {review: approval.review, levels: draft.levels, bank: {languageVariants, entries}};
+  const release = {review: approval.review, levels: draft.levels, bank: {languageVariants, entries}, reverseClues};
   const candidate = {
     ...bank,
     languageVariants: {...bank.languageVariants, ...languageVariants},
