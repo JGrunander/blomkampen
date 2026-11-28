@@ -47,6 +47,7 @@ const swedishPeerCandidates = [
   ['beginner.sv.20261104.adjective.cold', 'KALL', 'is.ordinary.04.14', 'KALDUR'],
   ['beginner.sv.20261104.adjective.warm', 'VARM', 'is.ordinary.04.15', 'HLÝR'],
   ['beginner.sv.20261104.adjective.new', 'NY', 'is.ordinary.04.17', 'NÝR'],
+  ['beginner.sv.20261104.adjective.wet', 'VÅT', 'is.ordinary.04.20', 'BLAUTUR'],
   ['beginner.sv.20261104.adjective.dry', 'TORR', 'is.ordinary.04.21', 'ÞURR'],
   ['beginner.sv.20261104.adjective.soft', 'MJUK', 'is.ordinary.04.22', 'MJÚKUR'],
   ['beginner.sv.20261104.adjective.hard', 'HÅRD', 'is.ordinary.04.23', 'HARÐUR'],
