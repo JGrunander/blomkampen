@@ -32,6 +32,7 @@ const categoryLabels = {
 // Explicitly reviewed meaning matches across different concept IDs. Kept in the
 // draft until the Swedish word → Icelandic clue path is approved for release.
 const swedishPeerCandidates = require('../content/source/icelandic-ordinary-reverse-links.json');
+const reviewedSwedishDirectClues = require('../content/source/icelandic-ordinary-forward-clues.json');
 
 function buildIcelandicStartBank(bank) {
   const sources = selection.sourceBlocks.map(block => require(
@@ -48,6 +49,17 @@ function buildIcelandicStartBank(bank) {
   assert.deepEqual(rows.map(row => [row.entryId, row.displayWord]), frozenWords);
   for (const key of ['entryId', 'displayWord', 'conceptId']) {
     assert.equal(new Set(rows.map(row => row[key])).size, selection.counts.total, `Duplicate ${key}`);
+  }
+  const sourceById = new Map(rows.map(row => [row.entryId, row]));
+  const swedishDirectClues = new Map();
+  for (const {entryId, word, previous, hint} of reviewedSwedishDirectClues) {
+    const row = sourceById.get(entryId);
+    assert(!swedishDirectClues.has(entryId), `Duplicate Icelandic forward clue: ${entryId}`);
+    assert(row && row.displayWord === word && row.hintTranslations.sv.hint === previous,
+      `Stale Icelandic forward clue: ${entryId}`);
+    assert(typeof hint === 'string' && hint.trim() && hint !== previous && hint !== row.hintTranslations.sv.vagueHint,
+      `Invalid Icelandic forward clue: ${entryId}`);
+    swedishDirectClues.set(entryId, hint);
   }
 
   const liveEntries = new Map(bank.entries.map(entry => [entry.entryId, entry]));
@@ -89,7 +101,10 @@ function buildIcelandicStartBank(bank) {
     levels[entryId] = { word: displayWord, level };
     return {
       entryId, conceptId, language: 'is', categoryIds, displayWord, acceptedAnswers,
-      hint, vagueHint, hintTranslations, partOfSpeech, grammaticalGender, grammaticalNumber,
+      hint, vagueHint, hintTranslations: swedishDirectClues.has(entryId)
+        ? {...hintTranslations, sv: {...hintTranslations.sv, hint: swedishDirectClues.get(entryId)}}
+        : hintTranslations,
+      partOfSpeech, grammaticalGender, grammaticalNumber,
       verbForm, grammaticalCase, adjectiveDegree, adjectiveInflection,
       answerFormInstruction, answerFormInstructions, exerciseType: 'vocabulary',
       inputAlphabetId: 'is', difficulty: level === 'easy' ? 'easy' : 'hard', reviewStatus: 'draft',

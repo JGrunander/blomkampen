@@ -6,6 +6,7 @@ const {buildIcelandicStartBank} = require('./icelandic-startbank-catalog.cjs');
 const {icelandicOrdinaryReleaseDigests, prepareIcelandicOrdinaryPublication} = require('./icelandic-ordinary-publication.cjs');
 const reverseClueSources = require('../content/source/icelandic-ordinary-reverse-clues.json');
 const reverseLinks = require('../content/source/icelandic-ordinary-reverse-links.json');
+const forwardClues = require('../content/source/icelandic-ordinary-forward-clues.json');
 
 const {
   icelandicOrdinaryRelease: previousRelease,
@@ -98,6 +99,38 @@ test('keeps exact Icelandic answers out of the native starter clues', () => {
       }
     }
   }
+});
+
+test('applies reviewed Swedish direct clues to the same frozen Icelandic answers', () => {
+  const {resolveBuiltIcelandicOrdinaryLaunch} = loadContent('src/content/icelandicOrdinaryRelease.ts');
+  const {createIcelandicOrdinaryRoundPicker} = loadContent('src/content/icelandicOrdinaryRounds.ts');
+  const {formatHintText} = loadContent('src/content/hintOrthography.ts');
+  const release = prepareIcelandicOrdinaryPublication(bank, draft, approval);
+  const launch = resolveBuiltIcelandicOrdinaryLaunch(bank, release);
+  const picker = createIcelandicOrdinaryRoundPicker(launch.bank, launch.review, launch.levels, () => 0);
+  const rounds = new Map(Array.from({length: picker.countWords('is', 'easy')}, () => {
+    const round = picker('is', 'sv', 'easy');
+    return [round.entryId, round];
+  }));
+  assert.equal(rounds.size, 80);
+  const reviewed = new Map(forwardClues.map(clue => [clue.entryId, clue]));
+  for (const source of require('../docs/content-review/icelandic-startbank-selection-20261126.json').selection.sourceBlocks) {
+    for (const row of require(`../content/source/icelandic-${source}.json`).rows) {
+      if (row.exerciseType !== 'vocabulary' || row.level !== 'easy') continue;
+      const round = rounds.get(row.entryId);
+      const clue = reviewed.get(row.entryId);
+      const {hint, vagueHint} = row.hintTranslations.sv;
+      assert.equal(round.word, row.displayWord, row.entryId);
+      if (clue) {
+        assert.equal(clue.word, round.word, row.entryId);
+        assert.equal(clue.previous, hint, row.entryId);
+        reviewed.delete(row.entryId);
+      }
+      assert.equal(round.hint, formatHintText(clue?.hint ?? hint, 'sv'), row.entryId);
+      assert.equal(round.vagueHint, formatHintText(vagueHint, 'sv'), row.entryId);
+    }
+  }
+  assert.equal(reviewed.size, 0);
 });
 
 test('uses the four reviewed pairs and the 21 links only for Swedish answers with Icelandic clues', () => {

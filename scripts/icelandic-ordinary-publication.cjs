@@ -7,6 +7,7 @@ const selectionPath = 'docs/content-review/icelandic-startbank-selection-2026112
 const {selection} = require('../' + selectionPath);
 const reverseCluesPath = 'content/source/icelandic-ordinary-reverse-clues.json';
 const reverseLinksPath = 'content/source/icelandic-ordinary-reverse-links.json';
+const forwardCluesPath = 'content/source/icelandic-ordinary-forward-clues.json';
 const receiptPath = path.join(root, 'content', 'reviews', 'icelandic-ordinary-release.json');
 const digest = content => createHash('sha256').update(content).digest('hex');
 
@@ -67,7 +68,7 @@ function readReverseClues(bank, draft) {
 
 function icelandicOrdinaryReleaseDigests(bank, draft, reverseClues = readReverseClues(bank, draft)) {
   const files = [
-    selectionPath, reverseCluesPath, reverseLinksPath,
+    selectionPath, reverseCluesPath, reverseLinksPath, forwardCluesPath,
     ...selection.sourceBlocks.map(block => `content/source/icelandic-${block}.json`),
   ];
   const sourceDigest = digest(JSON.stringify(files.map(file => [file, digest(fs.readFileSync(path.join(root, file)))])));
