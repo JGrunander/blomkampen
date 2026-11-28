@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-28",
+  "pass": "06:46",
+  "workstream": "sound-play",
+  "status": "pending-review",
+  "baseMain": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "parent": "b690ae469586e3bb7d5c6305f8c4482bb3f3b5ce",
+  "source": {
+    "pr": 57,
+    "sha": "18ae2cd4f9226a894759dd3a987fbba43aa6c454",
+    "file": "src/content/swedishListeningPath.ts",
+    "blob": "0d777949af7f117d22b1e5a6390e5c5f15558066",
+    "mainAndCandidateBlob": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe",
+    "sourceRows": 50,
+    "mainRows": 48,
+    "overlap": 48
+  },
+  "prepared": 2,
+  "authoredNew": 0,
+  "approvedNew": 0,
+  "mainAdded": 0,
+  "productionVerifiedNew": 0,
+  "newPictures": 0,
+  "newAudio": 0,
+  "reviewNotes": {
+    "isbit": "is + bit is an exact and familiar Swedish compound; existing ice cube picture needs actual image naming and voice check, cat/car are distinct",
+    "juicepaket": "juice + paket is an exact Swedish compound; juice-box picture may be named juice, dricka or juiceförpackning; actual visual naming and voice remain mandatory, dog/bus distinct"
+  },
+  "technical": {
+    "sourceCheck": "Executed on exact source blobs via V8, stripped known TS annotations. Existing script adapted in memory, not new test file. Added actual swedishProgressiveBlendRounds from pinned soundPlayAdaptive.ts (d81a11fda61192a180ca97248cc2c0a9a3d4e3ed), evaluated guidedRounds and progressive rows, registry, direct merge and short cue source. Candidate UI f426424e4bca3bd2eef8ac439b391b2745fddc7c reads activity.oralPrompt before shortSoundPrompt; actual voice not exercised.",
+    "script": "scripts/check-spraklekar-sv-base-net-20261128.cjs",
+    "scriptBlob": "1087b2768ca62481715de992f687081d054474c4",
+    "checksPassed": 1088,
+    "baseRows": 1066,
+    "baseSemanticKeys": 66,
+    "pending": 2,
+    "simulatedMergedRows": 1068,
+    "overlap": 0,
+    "pendingRejected": true,
+    "registryRouting": [
+      "compounds",
+      "blend",
+      "all",
+      "course"
+    ],
+    "noLeak": [
+      "rhyme",
+      "ending",
+      "memory",
+      "sentence",
+      "fi/compounds"
+    ],
+    "scope": "Direct queue and registry only, no full all/course UI execution, Vite, React, TTS, browser or physical iPad. No production acceptance."
+  },
+  "next": "Actual Swedish voice, picture naming, real menu and play path and all mandatory QA on exact final integration SHA; hold pending until approved. No old runtime files copied."
+}
