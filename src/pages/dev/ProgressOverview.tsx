@@ -42,7 +42,9 @@ function PendingIntegrationPanel() {
  const [showAll,setShowAll]=useState(false);
  const pending=pendingIntegration.entries.filter(item=>stream==='all'||item.stream===stream);
  const reports=[...(progress.runs??[]),...(progress.soundPlay?.runs??[])];
- const linkedCommits=new Set(reports.map(item=>item.commit).filter((sha):sha is string=>typeof sha==='string'&&sha.length===40).map(sha=>sha.toLowerCase()));
+ const linkedCommits=new Set(reports.flatMap(item=>
+   'commit' in item && typeof item.commit==='string' && item.commit.length===40 ? [item.commit.toLowerCase()] : []
+ ));
  const codeWithNoDirectReport=(progress.gitActivity?.commits??[]).filter(c=>c.area!=='Rapportering'&&c.area!=='Övrig kod'&&!linkedCommits.has(c.sha.toLowerCase()));
  const byTrack=(track:'16'|'46')=>pendingIntegration.entries.filter(e=>e.stream===track).length;
  return <section aria-label="Utfört men inte infört" className="rounded-xl border p-4 space-y-4">
@@ -91,7 +93,7 @@ function ActivityFeed() {
   ...(progress.soundPlay?.runs ?? []).map(run=>({
    id:'sound-'+run.id,date:run.date,stream:'Bornholmslek' as Stream,
    title:run.language+' · '+run.outcome,detail:run.summary,remaining:run.remaining,
-   kind:'Arbetsrapport' as const,commit:run.commit,metrics:[
+   kind:'Arbetsrapport' as const,commit:'commit' in run && typeof run.commit==='string' ? run.commit : undefined,metrics:[
     run.newBaseTasks == null ? 'Nya grunduppgifter: ej uppmätt' : run.newBaseTasks+' nya grunduppgifter',
     run.newAudioFiles == null ? 'Nya ljudfiler: ej uppmätt' : run.newAudioFiles+' nya ljudfiler'
    ].join(' · ')
