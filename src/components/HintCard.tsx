@@ -8,8 +8,8 @@ import CharacterPortrait, {type PortraitId} from "./CharacterPortrait";
 import { RotateCcw, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
-import HintLanguageSelector from "./HintLanguageSelector";
-import type { HintLanguage } from "@/utils/hintLanguageHelper";
+import HintLanguageSelector, { type HintLanguage } from "./HintLanguageSelector";
+import type { IcelandicMenuAccess } from "./LanguageFlagSelector";
 import { isAudioMuted } from "@/utils/audioMute";
 import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { thematicCategories } from "@/utils/wordClassHelper";
@@ -35,7 +35,8 @@ interface HintCardProps {
   category?: string;
   language?: import('@/content/validation').ContentLanguage;
   hintLanguage?: HintLanguage;
-  availableHintLanguages?: HintLanguage[];
+  availableHintLanguages?: readonly (HintLanguage | 'is')[];
+  icelandicHintMenu?: IcelandicMenuAccess;
   onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
   canUndoNewWord?: boolean;
@@ -47,7 +48,7 @@ const HintCard = ({
   hint, partOfSpeech, geoEntityId, characterId, lyricPrompt, lyricSongTitle, lyricLanguage,
   category, 
   language = "sv", 
-  hintLanguage, availableHintLanguages,
+  hintLanguage, availableHintLanguages, icelandicHintMenu,
   onHintLanguageChange,
   onNewGame, canUndoNewWord = false, 
   showHint = true,
@@ -149,6 +150,7 @@ const HintCard = ({
                 hintLanguage={hintLanguage}
                 uiLanguage={language}
                 onHintLanguageChange={onHintLanguageChange}
+                icelandic={icelandicHintMenu}
               />
             </div>
           ));
