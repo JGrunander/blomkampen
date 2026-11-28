@@ -1,4 +1,5 @@
-import { ICELANDIC_ORDINARY_ACTIVATION } from './icelandicOrdinaryActivation';
+import { ICELANDIC_ORDINARY_ACTIVATION, type IcelandicRuntimeEntry } from './icelandicOrdinaryActivation';
+import frozenWords from './icelandicOrdinaryStartBankWords.json';
 
 export const ICELANDIC_ORDINARY_START_BANK = {
   language: ICELANDIC_ORDINARY_ACTIVATION.code,
@@ -29,6 +30,36 @@ export type IcelandicStartBankPublicationReview = {
   acceptedAnswersAccepted: number;
   voiceAndPronunciationAccepted: number;
 };
+
+/** Match the reviewed identities and answers against the actual built catalogue. */
+export function hasFrozenIcelandicStartBank(entries: readonly IcelandicRuntimeEntry[]): boolean {
+  const published = new Map<string, IcelandicRuntimeEntry>();
+  const expected = new Map(frozenWords.map(([id, answer]) => [id, answer]));
+  if (expected.size !== ICELANDIC_ORDINARY_START_BANK.counts.total) return false;
+
+  for (const entry of entries) {
+    const id = entry.entryId;
+    if (
+      !id ||
+      !expected.has(id) ||
+      entry.language !== ICELANDIC_ORDINARY_ACTIVATION.code ||
+      entry.reviewStatus !== 'published'
+    ) continue;
+
+    if (published.has(id)) return false;
+    published.set(id, entry);
+  }
+
+  for (const [id, answer] of expected) {
+    const entry = published.get(id);
+    if (
+      entry?.exerciseType !== ICELANDIC_ORDINARY_START_BANK.selector.exerciseType ||
+      entry.acceptedAnswers?.length !== 1 ||
+      entry.acceptedAnswers[0] !== answer
+    ) return false;
+  }
+  return true;
+}
 
 /**
  * Keeps the frozen Icelandic candidate bank out of publication until every

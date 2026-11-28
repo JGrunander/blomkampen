@@ -3,6 +3,7 @@ import {
   icelandicOrdinaryLanguageOption,
 } from './icelandicOrdinaryActivation';
 import {
+  hasFrozenIcelandicStartBank,
   isIcelandicStartBankPublicationReady,
   type IcelandicStartBankPublicationReview,
 } from './icelandicOrdinaryStartBank';
@@ -63,6 +64,7 @@ export type IcelandicOrdinaryWiringReview = {
 export type IcelandicOrdinaryWiringBlocker =
   | 'start-bank-review'
   | 'runtime-language-and-published-vocabulary'
+  | 'runtime-frozen-start-bank'
   | 'word-menu'
   | 'clue-menu'
   | 'alphabet'
@@ -96,6 +98,7 @@ export function icelandicOrdinaryWiringStatus(
 
   if (!isIcelandicStartBankPublicationReady(review.startBank)) blockers.push('start-bank-review');
   if (!runtimeOption) blockers.push('runtime-language-and-published-vocabulary');
+  else if (!hasFrozenIcelandicStartBank(content.entries ?? [])) blockers.push('runtime-frozen-start-bank');
   if (!review.menus.wordOptionAccepted) blockers.push('word-menu');
   if (!review.menus.clueOptionAccepted) blockers.push('clue-menu');
   if (!review.input.alphabetAccepted) blockers.push('alphabet');

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ICELANDIC_ORDINARY_ACTIVATION } from '@/content/icelandicOrdinaryActivation';
 import { ICELANDIC_ORDINARY_START_BANK } from '@/content/icelandicOrdinaryStartBank';
+import frozenWords from '@/content/icelandicOrdinaryStartBankWords.json';
 import {
   ICELANDIC_ORDINARY_WIRING,
   icelandicOrdinaryWiringStatus,
@@ -36,7 +37,10 @@ const matchingRuntimeContent = {
       alphabet: ICELANDIC_ORDINARY_ACTIVATION.alphabet,
     },
   },
-  entries: [{ language: 'is', exerciseType: 'vocabulary', reviewStatus: 'published' }],
+  entries: frozenWords.map(([entryId, answer]) => ({
+    entryId, language: 'is', exerciseType: 'vocabulary', reviewStatus: 'published',
+    acceptedAnswers: [answer],
+  })),
 };
 
 describe('Icelandic ordinary-language wiring slice', () => {
@@ -115,5 +119,29 @@ describe('Icelandic ordinary-language wiring slice', () => {
       expect(incomplete.ready).toBe(false);
       expect(incomplete.activeOption).toBeUndefined();
     }
+  });
+
+  it('requires every frozen ID and its exact reviewed answer in published vocabulary', () => {
+    const [first, ...rest] = matchingRuntimeContent.entries;
+    const unrelated = { ...first, entryId: 'is.unrelated' };
+    for (const entries of [
+      [first],
+      [...rest, unrelated],
+      [...rest, { ...first, acceptedAnswers: ['ANNAR'] }],
+      [...rest, { ...first, acceptedAnswers: [...first.acceptedAnswers, 'ANNAR'] }],
+      [...rest, { ...first, exerciseType: 'grammar-completion' }],
+      [...rest, { ...first, reviewStatus: 'draft' }],
+      [...rest, { ...first, language: 'sv' }],
+      [first, ...rest, first],
+    ]) {
+      const result = icelandicOrdinaryWiringStatus({ ...matchingRuntimeContent, entries }, completeReview);
+      expect(result.activeOption).toBeUndefined();
+      expect(result.blockers).toEqual(['runtime-frozen-start-bank']);
+    }
+
+    const withLaterWords = icelandicOrdinaryWiringStatus({
+      ...matchingRuntimeContent, entries: [unrelated, ...matchingRuntimeContent.entries],
+    }, completeReview);
+    expect(withLaterWords.activeOption).toBe(ICELANDIC_ORDINARY_ACTIVATION);
   });
 });

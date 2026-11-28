@@ -10,9 +10,17 @@ export const ICELANDIC_ORDINARY_ACTIVATION = {
   voiceTags: ['is-IS', 'is'],
 } as const;
 
+export type IcelandicRuntimeEntry = {
+  entryId?: string;
+  language?: string;
+  exerciseType?: string;
+  reviewStatus?: string;
+  acceptedAnswers?: readonly string[];
+};
+
 type ActivationPackage = {
   languageVariants?: Record<string, { locale?: string; name?: string; alphabet?: string }>;
-  entries?: Array<{ language?: string; exerciseType?: string; reviewStatus?: string }>;
+  entries?: readonly IcelandicRuntimeEntry[];
 };
 
 export function icelandicOrdinaryLanguageOption(
