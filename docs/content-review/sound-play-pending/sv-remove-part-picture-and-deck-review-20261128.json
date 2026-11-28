@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "status": "pending-review",
+  "language": "sv",
+  "mode": "removePart",
+  "sourceCommit": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+  "sources": {
+    "swedishSoundPlayWords.ts": {
+      "path": "src/content/swedishSoundPlayWords.ts",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "b31216361b01a14dbbacf4963c31972b38cca8d4"
+    },
+    "swedishListeningPictures.json": {
+      "path": "src/content/swedishListeningPictures.json",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "36c58dd516930873d8c4eb14421baa011ed57b80"
+    },
+    "swedishOralChallenges.ts": {
+      "path": "src/content/swedishOralChallenges.ts",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "323434956f4e4ab1f104ad99b56f79daf7915276"
+    },
+    "swedishListeningPath.ts": {
+      "path": "src/content/swedishListeningPath.ts",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe"
+    },
+    "soundPlayBankRegistry.ts": {
+      "path": "src/content/soundPlayBankRegistry.ts",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "261465aa6fedaee63878c75ee8f4517d602c933b"
+    },
+    "soundPartRemoval.ts": {
+      "path": "src/content/soundPartRemoval.ts",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "028482807bd01f122ab19f34144687acc6fff774"
+    },
+    "soundRoundQueue.ts": {
+      "path": "src/content/soundRoundQueue.ts",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "33fd297e551bf7ba9549c168311287f38d3b6f2f"
+    },
+    "swedishPictureOverrides.ts": {
+      "path": "src/content/swedishPictureOverrides.ts",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "9ecd0a554ec33de84a43affef971b7ed09b767b9"
+    },
+    "bankA": {
+      "path": "src/content/soundPlay/pending-review/sv-removePart-registry-prep-20261128.json",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "e4dff1f5d8408f0795c2e5f0f50af0d188ff77e7"
+    },
+    "bankB": {
+      "path": "src/content/soundPlay/pending-review/sv-removePart-pr53-supplement-20261128.json",
+      "ref": "97a89bfc12d661962269ff4307f43eaae33c17fc",
+      "sha": "fc4718e4c0438d37d4b061f54618bc845a3daea6"
+    }
+  },
+  "checks": 122811,
+  "roundsTested": 40512,
+  "positions": [
+    13497,
+    13494,
+    13521
+  ],
+  "originalCount": 193,
+  "baseCount": 18,
+  "combinedCount": 211,
+  "proposals": [
+    {
+      "id": "sv-remove-part-033",
+      "original": {
+        "id": "sv-remove-part-033",
+        "compoundWord": "familjebil",
+        "removedPart": "familje",
+        "answer": "bil",
+        "options": [
+          "bil",
+          "katt",
+          "sol"
+        ],
+        "answerExplanation": "Familjebil utan familje blir bil."
+      },
+      "replacement": {
+        "id": "sv-remove-part-033",
+        "compoundWord": "glassbil",
+        "removedPart": "glass",
+        "answer": "bil",
+        "options": [
+          "bil",
+          "katt",
+          "sol"
+        ],
+        "answerExplanation": "Glassbil utan glass blir bil."
+      },
+      "reason": "Familje- is a bound compound form; glass + bil provides two familiar independent words.",
+      "status": "pending-review"
+    },
+    {
+      "id": "sv-remove-part-next51d-20261122-008",
+      "original": {
+        "id": "sv-remove-part-next51d-20261122-008",
+        "compoundWord": "matbok",
+        "removedPart": "mat",
+        "answer": "bok",
+        "options": [
+          "häst",
+          "båt",
+          "bok"
+        ],
+        "answerExplanation": "Matbok utan mat blir bok."
+      },
+      "replacement": {
+        "id": "sv-remove-part-next51d-20261122-008",
+        "compoundWord": "seriebok",
+        "removedPart": "serie",
+        "answer": "bok",
+        "options": [
+          "häst",
+          "båt",
+          "bok"
+        ],
+        "answerExplanation": "Seriebok utan serie blir bok."
+      },
+      "reason": "Matbok is less natural for young children; seriebok is a more concrete book type, distinct from the existing recipe book.",
+      "status": "pending-review"
+    }
+  ],
+  "pictureReview": [
+    {
+      "word": "skog",
+      "reason": "Single tree may be called gran/träd rather than skog.",
+      "kind": "emoji-fallback",
+      "asset": "🌲",
+      "answerIds": [
+        "sv-remove-part-089",
+        "sv-remove-part-090"
+      ],
+      "distractorIds": [],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "flaska",
+      "reason": "Baby-bottle motif may prompt nappflaska.",
+      "kind": "emoji-fallback",
+      "asset": "🍼",
+      "answerIds": [
+        "sv-remove-part-next50c-20261122-022",
+        "sv-remove-part-next50c-20261122-023",
+        "sv-remove-part-next50c-20261122-024",
+        "sv-remove-part-next50c-20261122-025",
+        "sv-remove-part-next50c-20261122-026"
+      ],
+      "distractorIds": [],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "vatten",
+      "reason": "Single droplet may prompt droppe.",
+      "kind": "emoji-fallback",
+      "asset": "💧",
+      "answerIds": [
+        "sv-remove-part-next50c-20261122-045",
+        "sv-remove-part-next51d-20261122-029",
+        "sv-remove-part-next51d-20261122-030",
+        "sv-remove-part-next51d-20261122-031"
+      ],
+      "distractorIds": [],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "lampa",
+      "reason": "Light bulb may be called glödlampa.",
+      "kind": "emoji-fallback",
+      "asset": "💡",
+      "answerIds": [
+        "sv-remove-part-047",
+        "sv-remove-part-048"
+      ],
+      "distractorIds": [
+        "sv-remove-part-041",
+        "sv-remove-part-067",
+        "sv-remove-part-084",
+        "sv-remove-part-089",
+        "sv-remove-part-096",
+        "sv-remove-part-next50c-20261122-006",
+        "sv-remove-part-next50c-20261122-027",
+        "sv-remove-part-next51d-20261122-007"
+      ],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "snö",
+      "reason": "Cloud-and-snow motif may prompt moln/snöfall.",
+      "kind": "emoji-fallback",
+      "asset": "🌨️",
+      "answerIds": [
+        "sv-remove-part-pr53-snoflinga"
+      ],
+      "distractorIds": [],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "skål",
+      "reason": "Bowl may include a spoon.",
+      "kind": "emoji-fallback",
+      "asset": "🥣",
+      "answerIds": [
+        "sv-remove-part-092",
+        "sv-remove-part-pr53-vattenskal"
+      ],
+      "distractorIds": [],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "kaka",
+      "reason": "Cookie can be called småkaka/kex.",
+      "kind": "emoji-fallback",
+      "asset": "🍪",
+      "answerIds": [
+        "sv-remove-part-041",
+        "sv-remove-part-042",
+        "sv-remove-part-043",
+        "sv-remove-part-097",
+        "sv-remove-part-098",
+        "sv-remove-part-next50c-20261122-013",
+        "sv-remove-part-next50c-20261122-014",
+        "sv-remove-part-next50c-20261122-015",
+        "sv-remove-part-next50c-20261122-016",
+        "sv-remove-part-next50c-20261122-017"
+      ],
+      "distractorIds": [],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "tårta",
+      "reason": "Birthday cake can be called födelsedagstårta.",
+      "kind": "emoji-fallback",
+      "asset": "🎂",
+      "answerIds": [
+        "sv-remove-part-next50c-20261122-018",
+        "sv-remove-part-next50c-20261122-019",
+        "sv-remove-part-next50c-20261122-020",
+        "sv-remove-part-next50c-20261122-021"
+      ],
+      "distractorIds": [
+        "sv-remove-part-next51d-20261122-024",
+        "sv-remove-part-next51d-20261122-032"
+      ],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "boll",
+      "reason": "Football motif can be called fotboll.",
+      "kind": "emoji-fallback",
+      "asset": "⚽",
+      "answerIds": [
+        "sv-remove-part-023",
+        "sv-remove-part-024",
+        "sv-remove-part-025",
+        "sv-remove-part-061",
+        "sv-remove-part-062",
+        "sv-remove-part-063",
+        "sv-remove-part-064",
+        "sv-remove-part-065",
+        "sv-remove-part-next51d-20261122-033",
+        "sv-remove-part-next51d-20261122-034",
+        "sv-remove-part-next51d-20261122-035",
+        "sv-remove-part-next51d-20261122-036",
+        "sv-remove-part-next51d-20261122-037",
+        "sv-remove-part-next51d-20261122-038",
+        "sv-remove-part-next51d-20261122-039"
+      ],
+      "distractorIds": [
+        "sv-remove-part-next50c-20261122-022",
+        "sv-remove-part-next50c-20261122-036",
+        "sv-remove-part-next51d-20261122-025"
+      ],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "hatt",
+      "reason": "Top hat can be called cylinderhatt.",
+      "kind": "emoji-fallback",
+      "asset": "🎩",
+      "answerIds": [
+        "sv-remove-part-057"
+      ],
+      "distractorIds": [
+        "sv-remove-part-next51d-20261122-007"
+      ],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "sko",
+      "reason": "Sneaker can be called gympasko.",
+      "kind": "emoji-fallback",
+      "asset": "👟",
+      "answerIds": [
+        "sv-remove-part-next50c-20261122-044",
+        "sv-remove-part-next51d-20261122-032",
+        "sv-remove-part-pr53-skosnore"
+      ],
+      "distractorIds": [
+        "sv-remove-part-next51d-20261122-012",
+        "sv-remove-part-next51d-20261122-021",
+        "sv-remove-part-next51d-20261122-028",
+        "sv-remove-part-next51d-20261122-034",
+        "sv-remove-part-next51d-20261122-042"
+      ],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "skola",
+      "reason": "School building can be called hus or skolhus.",
+      "kind": "emoji-fallback",
+      "asset": "🏫",
+      "answerIds": [
+        "sv-remove-part-044",
+        "sv-remove-part-045",
+        "sv-remove-part-046"
+      ],
+      "distractorIds": [],
+      "status": "actual-picture-and-child-label-review-open"
+    },
+    {
+      "word": "båt",
+      "reason": "Sailboat can be called segelbåt.",
+      "kind": "emoji-fallback",
+      "asset": "⛵",
+      "answerIds": [
+        "sv-remove-part-055",
+        "sv-remove-part-073",
+        "sv-remove-part-074",
+        "sv-remove-part-075",
+        "sv-remove-part-076",
+        "sv-remove-part-next51d-20261122-017",
+        "sv-remove-part-next51d-20261122-018",
+        "sv-remove-part-next51d-20261122-019",
+        "sv-remove-part-pr53-batmotor"
+      ],
+      "distractorIds": [
+        "sv-remove-part-059",
+        "sv-remove-part-065",
+        "sv-remove-part-066",
+        "sv-remove-part-095",
+        "sv-remove-part-098",
+        "sv-remove-part-next50c-20261122-005",
+        "sv-remove-part-next50c-20261122-031",
+        "sv-remove-part-next50c-20261122-040",
+        "sv-remove-part-next50c-20261122-048",
+        "sv-remove-part-next51d-20261122-008",
+        "sv-remove-part-next51d-20261122-014",
+        "sv-remove-part-next51d-20261122-034",
+        "sv-remove-part-next51d-20261122-043"
+      ],
+      "status": "actual-picture-and-child-label-review-open"
+    }
+  ],
+  "originalBankIds": [
+    "sv-removePart-registry-prep-20261128",
+    "sv-removePart-pr53-supplement-20261128"
+  ],
+  "scope": "Real Swedish source functions and simulated bank registration; all/course queue tested on removal-only subset. No live approval or full React/Vite/voice/device check."
+}
