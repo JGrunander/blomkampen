@@ -217,8 +217,10 @@ export function soundPlayBankKey(round: SoundPlayRound, fallbackCue = round[0], 
     return JSON.stringify([stage, key(metadata.compoundWord), key(metadata.removedPart), key(answer)]);
   }
   const cue = metadata?.clip ?? (stage === "oddOnset" ? "" : metadata?.oralPrompt ?? fallbackCue);
-  const choices = stage === "oddOnset" ? options.map(key).sort() : undefined;
-  return JSON.stringify([stage, key(cue), key(answer), choices, metadata?.position]);
+  // The same three spoken choices define one odd-onset question. Including the
+  // answer in its identity allowed a contradictory facit to evade deduplication.
+  if (stage === "oddOnset") return JSON.stringify([stage, options.map(key).sort()]);
+  return JSON.stringify([stage, key(cue), key(answer), undefined, metadata?.position]);
 }
 
 export function soundPlayBankRounds(

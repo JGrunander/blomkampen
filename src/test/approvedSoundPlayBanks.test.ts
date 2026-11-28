@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { soundPlayModesFor } from "../content/soundPlayModes";
 import { languageOptions } from "../content/languages";
-import { readApprovedSoundPlayBanks } from "../content/soundPlayBankRegistry";
+import { readApprovedSoundPlayBanks, soundPlayBankKey } from "../content/soundPlayBankRegistry";
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import { createSoundPlayDeck } from "../content/soundRoundQueue";
 import { soundTapReveal } from "../content/soundTapReveal";
@@ -91,6 +91,35 @@ describe("approved sound play banks", () => {
           units[0] += space;
           reject({ ...task, spokenPrompt: units.join(""), answerUnits: units });
         }
+      }
+    }
+  });
+
+
+  it.each([
+    ["fi", "src/content/soundPlay/pending-review/fi-oddOnset-registry-prep-20261126.json", 33],
+    ["sv", "src/content/soundPlay/pending-review/sv-oddOnset-registry-prep-20261126.json", 97],
+  ] as const)("rejects conflicting facit for the same %s odd-onset choices", (language, path, count) => {
+    type Task = { id: string; answer: string; options: string[]; answerExplanation: string };
+    const source = JSON.parse(readFileSync(path, "utf8")) as {
+      id: string; language: string; mode: string; status: string; schemaVersion: number; tasks: Task[];
+    };
+    expect(source).toMatchObject({ language, mode: "oddOnset", status: "pending-review" });
+    expect(source.tasks).toHaveLength(count);
+    const bank = { ...source, status: "approved" };
+    const rounds = read(bank);
+    expect(rounds).toHaveLength(count);
+    const byId = new Map(rounds.map(entry => [entry.round[3]?.oralTaskId, entry.round]));
+    for (const task of source.tasks) {
+      const round = byId.get(task.id)!;
+      for (const wrong of task.options.filter(word => word !== task.answer)) {
+        const conflicting = { ...task, id: task.id + "-conflict", answer: wrong, options: [...task.options].reverse() };
+        const single = read({ ...bank, tasks: [conflicting] })[0].round;
+        expect(soundPlayBankKey(single), task.id).toBe(soundPlayBankKey(round));
+        expect(() => readApprovedSoundPlayBanks({
+          "first.json": { ...bank, tasks: [task] },
+          "second.json": { ...bank, id: bank.id + "-other", tasks: [conflicting] },
+        }, () => false), task.id).toThrow(/Duplicate exercise/);
       }
     }
   });

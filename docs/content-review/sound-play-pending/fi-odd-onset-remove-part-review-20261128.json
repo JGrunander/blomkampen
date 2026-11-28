@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "status": "pending-review",
+  "language": "fi",
+  "reviewedSource": {
+    "commit": "8c9ec4478eccc0537cf297270aeffd9485bc6dbd",
+    "oddOnset": {
+      "path": "src/content/soundPlay/pending-review/fi-oddOnset-registry-prep-20261126.json",
+      "blob": "4d9d520acfffb66d46bc362233159ca42e1c84b8",
+      "count": 33
+    },
+    "removePart": {
+      "path": "src/content/soundPlay/pending-review/fi-removePart-registry-prep-20261126.json",
+      "blob": "6d784d5e0c0bdc4a8b88c7dca6d17b0a9de2002a",
+      "count": 42
+    }
+  },
+  "reviewScope": "Text-/modellgranskning och bildsymbolscreening, ej native/TTS/rendering eller innehållsgodkännande. Original och förslag får inte räknas dubbelt.",
+  "proposals": [
+    {
+      "id": "fi-remove-part-draft-20261122-2000-003",
+      "original": {
+        "id": "fi-remove-part-draft-20261122-2000-003",
+        "options": [
+          "kissa",
+          "takki",
+          "juna"
+        ],
+        "answer": "juna",
+        "answerExplanation": "Kun sanasta pikajuna poistetaan pika, jäljelle jää juna.",
+        "compoundWord": "pikajuna",
+        "removedPart": "pika"
+      },
+      "proposed": {
+        "id": "fi-remove-part-draft-20261122-2000-003",
+        "options": [
+          "kissa",
+          "takki",
+          "juna"
+        ],
+        "answer": "juna",
+        "answerExplanation": "Kun sanasta leikkijuna poistetaan leikki, jäljelle jää juna.",
+        "compoundWord": "leikkijuna",
+        "removedPart": "leikki"
+      },
+      "reason": "Pikajuna: pika är mindre självständigt och barnnära än leikki (lek)."
+    },
+    {
+      "id": "fi-remove-part-draft-20261122-2000-013",
+      "original": {
+        "id": "fi-remove-part-draft-20261122-2000-013",
+        "options": [
+          "bussi",
+          "kissa",
+          "kivi"
+        ],
+        "answer": "bussi",
+        "answerExplanation": "Kun sanasta minibussi poistetaan mini, jäljelle jää bussi.",
+        "compoundWord": "minibussi",
+        "removedPart": "mini"
+      },
+      "proposed": {
+        "id": "fi-remove-part-draft-20261122-2000-013",
+        "options": [
+          "bussi",
+          "kissa",
+          "kivi"
+        ],
+        "answer": "bussi",
+        "answerExplanation": "Kun sanasta koulubussi poistetaan koulu, jäljelle jää bussi.",
+        "compoundWord": "koulubussi",
+        "removedPart": "koulu"
+      },
+      "reason": "Minibussi: mini är ett prefixliknande led; koulu är ett bekant självständigt ord."
+    }
+  ],
+  "pictureReview": [
+    {
+      "word": "takka",
+      "symbol": "🔥",
+      "reason": "Eld (tuli) kan vara barnets benämning i stället för eldstad; särskilt viktigt för första ljudet."
+    },
+    {
+      "word": "sorsa",
+      "symbol": "🦆",
+      "reason": "Ankka är också möjlig benämning; skulle ändra första ljudet."
+    },
+    {
+      "word": "hirvi",
+      "symbol": "🫎",
+      "reason": "Kontrollera faktisk rendering och att barn känner igen älg, inte annan hjort."
+    },
+    {
+      "word": "huilu",
+      "symbol": "🪈",
+      "reason": "Kontrollera flöjtmotiv och glyph-stöd; kan tolkas som annan blåsinstrumenttyp."
+    },
+    {
+      "word": "sydän",
+      "symbol": "🫀",
+      "reason": "Kontrollera att barn identifierar det anatomiska hjärtat som sydän."
+    },
+    {
+      "word": "kello",
+      "symbol": "⌚",
+      "reason": "Klocka eller armbandsur: kontrollera begriplighet i ta-bort-del."
+    }
+  ],
+  "localChecks": {
+    "assertions": 536,
+    "conflictsRejectedFullRegistryFi": 66,
+    "conflictsSameKeyFiSv": 260,
+    "sourceIds": 75,
+    "additionalApproved": 0,
+    "production": 0
+  },
+  "remaining": "Full Vitest/projekt/typkontroll, faktisk bildrendering och fi-FI röst/native, #387/#409 och exakt integrations-SHA med obligatoriska grindar."
+}
