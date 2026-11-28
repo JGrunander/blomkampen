@@ -169,7 +169,7 @@ function toRound(
   } else if (compoundWord !== undefined || removedPart !== undefined) {
     throw fail(`Unexpected part removal: ${id}`);
   }
-  if (mode === "listen" || clip !== undefined) {
+  if (mode === "listen" || mode === "phonemes" || clip !== undefined) {
     if ((mode !== "listen" && mode !== "phonemes") || !nonempty(clip) ||
         !/^[A-Za-z0-9_-]+$/u.test(clip) || !clipExists(clip) ||
         (mode === "listen" && (objectSound(language, answer)?.clip !== clip ||

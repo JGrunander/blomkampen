@@ -105,6 +105,21 @@ describe("approved sound play banks", () => {
     },
   );
 
+  it("requires a real recording for phoneme synthesis and preserves its clip", () => {
+    const task = { id: "sv-phoneme-recording-test", answer: "sol", options: ["sol", "mus", "säl"] };
+    const bank = { ...fixtures.swedish, mode: "phonemes", tasks: [task] };
+    const readPhonemes = (candidate: unknown) =>
+      readApprovedSoundPlayBanks({ "phoneme.json": candidate }, clip => clip === "sol");
+    for (const spokenPrompt of ["s … uː … l", "sol"]) {
+      expect(() => readPhonemes({ ...bank, tasks: [{ ...task, spokenPrompt }] })).toThrow(/audio clip/);
+    }
+    expect(() => readPhonemes(bank)).toThrow(/audio clip/);
+    expect(() => readPhonemes({ ...bank, tasks: [{ ...task, clip: "not-recorded" }] })).toThrow(/audio clip/);
+    expect(readPhonemes({ ...bank, tasks: [{ ...task, clip: "sol" }] })).toMatchObject([
+      { language: "sv", mode: "phonemes", round: ["", "sol", ["sol", "mus", "säl"], { clip: "sol", stage: "phonemes" }] },
+    ]);
+  });
+
   it.each([
     [{ ...fixtures.swedish, status: "draft" }, /approved status/],
     [{ ...fixtures.swedish, language: "is" }, /no activated game profile/],
