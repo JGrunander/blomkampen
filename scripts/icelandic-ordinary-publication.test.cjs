@@ -87,6 +87,18 @@ test('rejects stale approval or partial review', () => {
   }), /requires complete review/);
 });
 
+test('keeps exact Icelandic answers out of the native starter clues', () => {
+  const words = text => ` ${(text.normalize('NFC').toLocaleUpperCase('is')
+    .match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).join(' ')} `;
+  for (const entry of draft.catalog.entries) {
+    for (const field of ['hint', 'vagueHint']) {
+      for (const answer of entry.acceptedAnswers) {
+        assert(!words(entry[field]).includes(words(answer)), `${entry.entryId}/${field} contains ${answer}`);
+      }
+    }
+  }
+});
+
 test('uses the four reviewed pairs only for Swedish answers with Icelandic clues', () => {
   const {resolveBuiltIcelandicOrdinaryLaunch} = loadContent('src/content/icelandicOrdinaryRelease.ts');
   const {createIcelandicOrdinaryRoundPicker} = loadContent('src/content/icelandicOrdinaryRounds.ts');
