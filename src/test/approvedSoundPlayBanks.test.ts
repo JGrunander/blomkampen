@@ -197,6 +197,29 @@ describe("approved sound play banks", () => {
   });
 
   it.each([
+    " sv-räv", "sv-räv ", "sv-\träv", "sv-räv\n",
+    "sv-ra\u0308v", "sv-r\u200bäv", "sv-räv\u0000", "sv-räv\u00a0", "sv-räv\u202e",
+  ])("rejects noncanonical bank and task IDs (%j)", id => {
+    expect(() => read({ ...fixtures.swedish, id })).toThrow(/bank ID/);
+    expect(() => read({ ...fixtures.swedish, tasks: [{ ...fixtures.task, id }] })).toThrow(/task ID/);
+  });
+
+  it("preserves canonical Unicode IDs and rejects aliases across distinct exercises", () => {
+    const first = { ...fixtures.task, id: "sv-räv" };
+    const second = { id: "sv-katt", spokenPrompt: "Katten sover.", answer: 2,
+      answerUnits: ["Katten", "sover"] };
+    const bank = { ...fixtures.swedish, id: "sv-räv-bank", tasks: [first] };
+    expect(read(bank)[0].round[3]?.oralTaskId).toBe(first.id);
+    expect(read({ ...bank, tasks: [first, second] })).toHaveLength(2);
+    expect(() => read({ ...bank, tasks: [first, { ...second, id: first.id + " " }] }))
+      .toThrow(/task ID/);
+    expect(() => readApprovedSoundPlayBanks({
+      "a.json": bank,
+      "b.json": { ...bank, id: bank.id.normalize("NFD"), tasks: [second] },
+    }, () => false)).toThrow(/bank ID/);
+  });
+
+  it.each([
     [{ ...fixtures.swedish, status: "draft" }, /approved status/],
     [{ ...fixtures.swedish, language: "is" }, /no activated game profile/],
     [{ ...fixtures.swedish, language: "ja" }, /Mode is unavailable/],

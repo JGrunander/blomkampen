@@ -41,6 +41,13 @@ function nonempty(value: unknown): value is string {
   return typeof value === "string" && normalizeSoundPlayText(value).length > 0;
 }
 
+// Stable source IDs are opaque and case-sensitive, but must have a single
+// Unicode spelling and cannot contain invisible separators/control characters.
+function validRegistryId(value: unknown): value is string {
+  return typeof value === "string" && nonempty(value) && value === value.normalize("NFC") &&
+    !/[\s\p{Cc}\p{Cf}]/u.test(value);
+}
+
 function texts(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(nonempty);
 }
@@ -79,7 +86,7 @@ export function readApprovedSoundPlayBanks(
     if (!object(bank)) throw fail("Expected a JSON object");
     const { schemaVersion, status, id, language, mode, tasks } = bank;
     if (schemaVersion !== 1 || status !== "approved") throw fail("Only schema version 1 and approved status are accepted");
-    if (!nonempty(id) || bankIds.has(id)) throw fail("Missing or duplicate bank ID");
+    if (!validRegistryId(id) || bankIds.has(id)) throw fail("Missing or duplicate bank ID");
     if (!nonempty(language) || !isContentLanguage(language) ||
         (language !== "sv" && language !== "en" && !localSoundPlay(language))) {
       throw fail("Language has no activated game profile");
@@ -103,7 +110,7 @@ export function readApprovedSoundPlayBanks(
     for (const task of tasks as unknown[]) {
       if (!object(task)) throw fail("Expected a task object");
       const taskId = task.id;
-      if (!nonempty(taskId) || taskIds.has(taskId)) throw fail("Missing or duplicate task ID");
+      if (!validRegistryId(taskId) || taskIds.has(taskId)) throw fail("Missing or duplicate task ID");
       const round = toRound(language, mode, task, taskId, clipExists, fail);
       const fingerprint = JSON.stringify([language, soundPlayBankKey(round)]);
       if (taskKeys.has(fingerprint)) throw fail(`Duplicate exercise: ${taskId}`);
