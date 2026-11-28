@@ -1,0 +1,99 @@
+{
+  "date": "2026-11-28",
+  "pass": "06:46",
+  "workstream": "sound-play",
+  "status": "pending-review",
+  "baseMain": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "parent": "85634df8e03d8d05f29b82c7302ce27daa4051b4",
+  "source": {
+    "pr": 57,
+    "sha": "18ae2cd4f9226a894759dd3a987fbba43aa6c454",
+    "file": "src/content/swedishSoundPlayWords.ts",
+    "blob": "df61dcaf262f28383b11d1d056f49a19f80fc038",
+    "scope": "12 explicitly reviewedRhymeDistractors and associated rhymePrompts; no old GUI or runtime imported"
+  },
+  "existing": {
+    "mainWordBlob": "015d126ed4cb04888f382e2377e314333d293ad5",
+    "pendingRhymeBlob": "d564de968974e0e5798465e40fa10a6f7ba687c8",
+    "previousPending": 41,
+    "duplicatePairs": [
+      [
+        "lås",
+        "gås"
+      ],
+      [
+        "fin",
+        "kanin"
+      ],
+      [
+        "paket",
+        "raket"
+      ],
+      [
+        "landa",
+        "panda"
+      ],
+      [
+        "stiger",
+        "tiger"
+      ]
+    ]
+  },
+  "prepared": 7,
+  "authoredNew": 0,
+  "approvedNew": 0,
+  "mainAdded": 0,
+  "productionVerifiedNew": 0,
+  "newPictures": 0,
+  "newAudio": 0,
+  "reviewNotes": {
+    "fisk": "disk/fisk, stressed short i + sk; fish picture vs car and sun",
+    "strand": "brand/strand, stressed vowel + nd in standard Swedish; beach picture needs actual naming check (strand/badstrand)",
+    "trumma": "summa/trumma, stressed short u + mma; drum vs car and horse",
+    "penna": "känna/penna, stressed short ä-sound + nna; pencil/penna/blyertspenna naming check",
+    "lampa": "trampa/lampa, stressed short a + mpa; bulb may be called glödlampa, hold until picture naming verified",
+    "strumpa": "pumpa/strumpa, stressed short u + mpa; sock vs house and cat",
+    "korg": "torg/korg, stressed vowel + rg with shared Swedish pronunciation; basket vs cow and house"
+  },
+  "technical": {
+    "sourceCheck": "Executed in V8 with original exact project source and explicitly stripped TypeScript annotations; source script reused, no new test file. In-memory adaptation selects previous rhyme bank and this bank only, adjusts registered count from 1486 to 48, and restricts loop to rhyme.",
+    "script": "scripts/check-spraklekar-sv-base-net-20261128.cjs",
+    "scriptBlob": "1087b2768ca62481715de992f687081d054474c4",
+    "checksPassed": 1092,
+    "baseRows": 1041,
+    "baseSemanticKeys": 38,
+    "previousPending": 41,
+    "combinedPending": 48,
+    "simulatedMergedRows": 1089,
+    "overlap": 0,
+    "pendingRejected": true,
+    "priorRowsAllBanks": 2056,
+    "priorUniqueIds": 2056,
+    "combinedUniqueIds": 2063,
+    "combinedBankIds": 16,
+    "allBanksPending": true,
+    "scope": "Not global semantic revision, full app, React, Vite, browser, real TTS, or physical iPad. No production acceptance. Original source checks preserve all 1041 original rows."
+  },
+  "actions": {
+    "sha": "970d8c0a14aab273025c2d3f0bd719d4a5935fb0",
+    "failedNoSteps": [
+      [
+        46052734294,
+        140687782343
+      ],
+      [
+        46052734315,
+        140687782312
+      ],
+      [
+        46052734262,
+        140688160123
+      ]
+    ],
+    "workersCheck": 140688738165,
+    "workersConclusion": "success",
+    "manualStarts": 0,
+    "reason": "No fresh evidence permitting retry; #387 owned by :16 and its type correction remains pending. Workers success applies to #409, not this new draft or eventual integration SHA."
+  },
+  "next": "Review picture labels and actual voice individually, then test approved banks on exact final integration SHA after #387. No active runner routing changes. Preserve existing pending banks."
+}
