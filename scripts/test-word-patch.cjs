@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const {apply} = require('./apply-word-patch.cjs');
+const initial = () => ({revision:3,entries:[{entryId:'a',hint:'old',difficulty:'easy'},{entryId:'b',hint:'other'}]});
+const patch = {version:1,changes:[{entryId:'a',field:'hint',before:'old',after:'new'},{entryId:'b',field:'hint',before:'other',after:'newer'}]};
+let b=initial(); assert.equal(apply(b,patch),2); assert.equal(b.revision,4); assert.equal(apply(b,patch),0); assert.equal(b.revision,4);
+b=initial(); b.entries[1].hint='changed elsewhere'; const copy=structuredClone(b); assert.throws(()=>apply(b,patch),/Conflict/); assert.deepEqual(b,copy);
+assert.throws(()=>apply(initial(),{version:1,changes:[patch.changes[0],patch.changes[0]]}),/Duplicate/);
+assert.throws(()=>apply(initial(),{version:1,changes:[{entryId:'missing',field:'hint',before:'x',after:'y'}]}),/not found/);
+assert.throws(()=>apply(initial(),{version:1,changes:[{entryId:'a',field:'difficulty',before:'easy',after:'unknown'}]}),/difficulty/);
+console.log('Guarded word patch checks passed');
