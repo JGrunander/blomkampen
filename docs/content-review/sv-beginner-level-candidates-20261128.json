@@ -1,0 +1,2409 @@
+{
+  "schemaVersion": 1,
+  "locale": "sv",
+  "status": "pending-review",
+  "purpose": "Isolerad återanvändning av redan författade #64-kandidater. Inte approved-banks, ingen runtime-import eller aktivering.",
+  "source": {
+    "pr": 64,
+    "commit": "039f0ee8e7026d57cb3cda7da9beffafb1a36f49",
+    "path": "src/content/beginnerSwedishThreeLevelDraft.ts",
+    "blob": "34f58af1f34484416e40122e8a71a7c3ea2d0ee9"
+  },
+  "baseline": {
+    "commit": "36289ea3d7d1ea5821b5af30cbe775cf91db26f7",
+    "easyPath": "src/content/beginnerWords.ts",
+    "easyBlob": "7090ad43d05a54982981e558702a6b436d2cd8b0",
+    "main": "173dce405abe1fb08af519b2f4a4b58e3e2ef608"
+  },
+  "reviewScope": "Individuell redaktionell förgranskning av alla 100; inga påståenden om mänsklig modersmålsacceptans, verklig TTS, React, typkontroll, enhet eller produktion. Ljudnära bokstäver är hypoteser för faktiskt uttalsprov, inte godkännanden.",
+  "references": [
+    "https://svenska.se/hjalp/uttal/",
+    "https://omniglot.com/writing/swedish.htm",
+    "https://svenska.se/?activeTab=alla&exactMatch=true&q=gel",
+    "https://ordbas.se/gel"
+  ],
+  "replacementProposal": {
+    "word": "TÅL",
+    "level": "hard",
+    "clue": "En jacka som klarar regn ___ vatten.",
+    "incorrectKeys": [
+      "D",
+      "I"
+    ],
+    "nearSoundKey": "D",
+    "status": "proposal-only-not-counted",
+    "replacesOnlyIfApproved": "GEL"
+  },
+  "rows": [
+    {
+      "id": "sv-beginner-medium-kam",
+      "word": "KAM",
+      "level": "medium",
+      "clue": "Den drar du genom håret för att reda ut tovor.",
+      "incorrectKeys": [
+        "P",
+        "Ö"
+      ],
+      "editorialNote": "Hårredskap, inte borste; tovor avgränsar.",
+      "sourceRow": 1,
+      "sourceOriginal": {
+        "clue": "Den drar du genom håret för att reda ut tovor.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-kål",
+      "word": "KÅL",
+      "level": "medium",
+      "clue": "En grönsak med många blad som sitter tätt ihop.",
+      "incorrectKeys": [
+        "M",
+        "I"
+      ],
+      "editorialNote": "Grönsak med täta blad.",
+      "sourceRow": 2,
+      "sourceOriginal": {
+        "clue": "En grönsak med många blad som sitter tätt ihop.",
+        "incorrectKeys": [
+          "M",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-köa",
+      "word": "KÖA",
+      "level": "medium",
+      "clue": "Att stå i en rad och vänta på sin tur kallas att ___.",
+      "incorrectKeys": [
+        "T",
+        "I"
+      ],
+      "editorialNote": "Infinitiv styrs med ny luckmening.",
+      "sourceRow": 3,
+      "sourceOriginal": {
+        "clue": "Det gör du när du väntar på din tur i en lång rad.",
+        "incorrectKeys": [
+          "G",
+          "U"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-kär",
+      "word": "KÄR",
+      "level": "medium",
+      "clue": "Så kan man vara när man tycker väldigt mycket om någon.",
+      "incorrectKeys": [
+        "T",
+        "O"
+      ],
+      "editorialNote": "Känsla för någon.",
+      "sourceRow": 4,
+      "sourceOriginal": {
+        "clue": "Så kan man vara när man tycker väldigt mycket om någon.",
+        "incorrectKeys": [
+          "T",
+          "O"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-lim",
+      "word": "LIM",
+      "level": "medium",
+      "clue": "Det klibbiga du använder för att fästa papper på papper.",
+      "incorrectKeys": [
+        "P",
+        "Å"
+      ],
+      "editorialNote": "Klistrig massa, inte tejp.",
+      "sourceRow": 5,
+      "sourceOriginal": {
+        "clue": "Det klibbiga du använder för att fästa papper på papper.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-liv",
+      "word": "LIV",
+      "level": "medium",
+      "clue": "Det har alla levande människor, djur och växter.",
+      "incorrectKeys": [
+        "K",
+        "Ö"
+      ],
+      "editorialNote": "Abstrakt ord konkretiserat med levande varelser.",
+      "sourceRow": 6,
+      "sourceOriginal": {
+        "clue": "Det har alla levande människor, djur och växter.",
+        "incorrectKeys": [
+          "K",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-lag",
+      "word": "LAG",
+      "level": "medium",
+      "clue": "En grupp spelare som spelar tillsammans mot andra.",
+      "incorrectKeys": [
+        "P",
+        "Ö"
+      ],
+      "editorialNote": "Spelargrupp, inte rättsregel.",
+      "sourceRow": 7,
+      "sourceOriginal": {
+        "clue": "En grupp spelare som spelar tillsammans mot andra.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-lås",
+      "word": "LÅS",
+      "level": "medium",
+      "clue": "Det sitter på en dörr och öppnas med en nyckel.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Dörr och nyckel avgränsar.",
+      "sourceRow": 8,
+      "sourceOriginal": {
+        "clue": "Det sitter på en dörr och öppnas med en nyckel.",
+        "incorrectKeys": [
+          "P",
+          "U"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-låt",
+      "word": "LÅT",
+      "level": "medium",
+      "clue": "En sång eller ett musikstycke som du kan lyssna på.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Musikbetydelse, inte imperativ.",
+      "sourceRow": 9,
+      "sourceOriginal": {
+        "clue": "En sång eller ett musikstycke som du kan lyssna på.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-lår",
+      "word": "LÅR",
+      "level": "medium",
+      "clue": "Den stora delen av benet mellan höft och knä.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Exakt kroppsdel.",
+      "sourceRow": 10,
+      "sourceOriginal": {
+        "clue": "Den stora delen av benet mellan höft och knä.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-lös",
+      "word": "LÖS",
+      "level": "medium",
+      "clue": "Så är en knut när den inte längre sitter hårt.",
+      "incorrectKeys": [
+        "P",
+        "A"
+      ],
+      "editorialNote": "Adjektiv om knut utan spänning.",
+      "sourceRow": 11,
+      "sourceOriginal": {
+        "clue": "Så är en knut när den inte längre sitter hårt.",
+        "incorrectKeys": [
+          "P",
+          "A"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-gås",
+      "word": "GÅS",
+      "level": "medium",
+      "clue": "En stor fågel med lång hals som liknar en stor anka.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Långhalsad fågel, inte anka.",
+      "sourceRow": 12,
+      "sourceOriginal": {
+        "clue": "En stor fågel med lång hals som liknar en stor anka.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-går",
+      "word": "GÅR",
+      "level": "medium",
+      "clue": "Det gör du när du tar steg med fötterna utan att springa.",
+      "incorrectKeys": [
+        "P",
+        "E"
+      ],
+      "editorialNote": "Presens av gå, inte springer.",
+      "sourceRow": 13,
+      "sourceOriginal": {
+        "clue": "Det gör du när du tar steg med fötterna utan att springa.",
+        "incorrectKeys": [
+          "P",
+          "E"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-göm",
+      "word": "GÖM",
+      "level": "medium",
+      "clue": "En uppmaning att lägga undan en sak så den inte syns.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Imperativ, lägga undan utom synhåll.",
+      "sourceRow": 14,
+      "sourceOriginal": {
+        "clue": "En uppmaning att lägga undan en sak så den inte syns.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-gas",
+      "word": "GAS",
+      "level": "medium",
+      "clue": "Luft är ett exempel på ett sådant ämne. Det kan fylla en ballong och har ingen egen form.",
+      "incorrectKeys": [
+        "M",
+        "Ö"
+      ],
+      "editorialNote": "Luft som exempel; mindre beroende av gasspis.",
+      "sourceRow": 15,
+      "sourceOriginal": {
+        "clue": "Det kan driva vissa spisar och kan brinna när man lagar mat.",
+        "incorrectKeys": [
+          "M",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-bär",
+      "word": "BÄR",
+      "level": "medium",
+      "clue": "Små söta frukter som växer i skogen, ofta blå eller röda.",
+      "incorrectKeys": [
+        "T",
+        "O"
+      ],
+      "editorialNote": "Plural av små frukter, inte bära.",
+      "sourceRow": 16,
+      "sourceOriginal": {
+        "clue": "Små söta frukter som växer i skogen, ofta blå eller röda.",
+        "incorrectKeys": [
+          "P",
+          "O"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-böj",
+      "word": "BÖJ",
+      "level": "medium",
+      "clue": "Det kan en lärare säga när du ska göra armen krokig.",
+      "incorrectKeys": [
+        "K",
+        "A"
+      ],
+      "editorialNote": "Uppmaning att göra armen krokig.",
+      "sourceRow": 17,
+      "sourceOriginal": {
+        "clue": "Det kan en lärare säga när du ska göra armen krokig.",
+        "incorrectKeys": [
+          "P",
+          "U"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-byt",
+      "word": "BYT",
+      "level": "medium",
+      "clue": "En uppmaning när du ska ta en annan plats eller sak i stället.",
+      "incorrectKeys": [
+        "L",
+        "A"
+      ],
+      "editorialNote": "Uppmaning att ersätta något.",
+      "sourceRow": 18,
+      "sourceOriginal": {
+        "clue": "En uppmaning när du ska ta en annan plats eller sak i stället.",
+        "incorrectKeys": [
+          "L",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-bio",
+      "word": "BIO",
+      "level": "medium",
+      "clue": "Dit går du för att se en film på en stor duk.",
+      "incorrectKeys": [
+        "K",
+        "Ä"
+      ],
+      "editorialNote": "Plats där film visas på stor duk.",
+      "sourceRow": 19,
+      "sourceOriginal": {
+        "clue": "Dit går du för att se en film på en stor duk.",
+        "incorrectKeys": [
+          "K",
+          "Ä"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-duk",
+      "word": "DUK",
+      "level": "medium",
+      "clue": "Den kan ligga på matbordet under tallrikarna.",
+      "incorrectKeys": [
+        "P",
+        "Ä"
+      ],
+      "editorialNote": "Textil på bord, inte filmduk.",
+      "sourceRow": 20,
+      "sourceOriginal": {
+        "clue": "Den kan ligga på matbordet under tallrikarna.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-dal",
+      "word": "DAL",
+      "level": "medium",
+      "clue": "En låg plats i naturen mellan två berg eller kullar.",
+      "incorrectKeys": [
+        "P",
+        "Ö"
+      ],
+      "editorialNote": "Låg terräng mellan höjder.",
+      "sourceRow": 21,
+      "sourceOriginal": {
+        "clue": "En låg plats i naturen mellan två berg eller kullar.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-dun",
+      "word": "DUN",
+      "level": "medium",
+      "clue": "Det mjuka, lätta som finns under ytterfjädrarna på fåglar.",
+      "incorrectKeys": [
+        "P",
+        "Ä"
+      ],
+      "editorialNote": "Mjuka underfjädrar.",
+      "sourceRow": 22,
+      "sourceOriginal": {
+        "clue": "Det mjuka, lätta som finns under ytterfjädrarna på fåglar.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-deg",
+      "word": "DEG",
+      "level": "medium",
+      "clue": "Den mjuka massan du knådar innan du bakar bröd.",
+      "incorrectKeys": [
+        "P",
+        "Å"
+      ],
+      "editorialNote": "Knådas före brödbak.",
+      "sourceRow": 23,
+      "sourceOriginal": {
+        "clue": "Den mjuka massan du knådar innan du bakar bröd.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-dra",
+      "word": "DRA",
+      "level": "medium",
+      "clue": "Motsatsen till att skjuta något från dig är att ___ det mot dig.",
+      "incorrectKeys": [
+        "P",
+        "Ö"
+      ],
+      "editorialNote": "Infinitiv styrs med lucka.",
+      "sourceRow": 24,
+      "sourceOriginal": {
+        "clue": "Motsatsen till att skjuta något ifrån dig: du tar det mot dig.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-eko",
+      "word": "EKO",
+      "level": "medium",
+      "clue": "När ditt rop kommer tillbaka från ett berg hör du ett sådant.",
+      "incorrectKeys": [
+        "P",
+        "A"
+      ],
+      "editorialNote": "Återkommande rop.",
+      "sourceRow": 25,
+      "sourceOriginal": {
+        "clue": "När ditt rop kommer tillbaka från ett berg hör du ett sådant.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-eld",
+      "word": "ELD",
+      "level": "medium",
+      "clue": "Den brinner i en brasa och är varm och lyser.",
+      "incorrectKeys": [
+        "P",
+        "Å"
+      ],
+      "editorialNote": "Värme och ljus från brasa, inte rök.",
+      "sourceRow": 26,
+      "sourceOriginal": {
+        "clue": "Den brinner i en brasa och är varm och lyser.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-ung",
+      "word": "UNG",
+      "level": "medium",
+      "clue": "Motsatsen till gammal när du pratar om en person.",
+      "incorrectKeys": [
+        "P",
+        "A"
+      ],
+      "editorialNote": "Motsats till gammal.",
+      "sourceRow": 27,
+      "sourceOriginal": {
+        "clue": "Motsatsen till gammal när du pratar om en person.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-föl",
+      "word": "FÖL",
+      "level": "medium",
+      "clue": "En hästunge kallas så.",
+      "incorrectKeys": [
+        "P",
+        "A"
+      ],
+      "editorialNote": "Hästunge.",
+      "sourceRow": 28,
+      "sourceOriginal": {
+        "clue": "En hästunge kallas så.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-fön",
+      "word": "FÖN",
+      "level": "medium",
+      "clue": "Den blåser varm luft och torkar håret efter duschen.",
+      "incorrectKeys": [
+        "P",
+        "A"
+      ],
+      "editorialNote": "Torkar håret, hårtork har fler än tre bokstäver.",
+      "sourceRow": 29,
+      "sourceOriginal": {
+        "clue": "Den blåser varm luft och torkar håret efter duschen.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-hög",
+      "word": "HÖG",
+      "level": "medium",
+      "clue": "Motsatsen till låg när något når långt upp.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Adjektiv, inte substantivet hög.",
+      "sourceRow": 30,
+      "sourceOriginal": {
+        "clue": "Motsatsen till låg när något når långt upp.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-hal",
+      "word": "HAL",
+      "level": "medium",
+      "clue": "Så kan en isig väg vara när man lätt slinter.",
+      "incorrectKeys": [
+        "P",
+        "Ö"
+      ],
+      "editorialNote": "Isig yta och risk att slinta.",
+      "sourceRow": 31,
+      "sourceOriginal": {
+        "clue": "Så kan en isig väg vara när man lätt slinter.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-hov",
+      "word": "HOV",
+      "level": "medium",
+      "clue": "Den hårda delen längst ner på hästens ben.",
+      "incorrectKeys": [
+        "P",
+        "Ä"
+      ],
+      "editorialNote": "Hästens fotdel, inte kungligt hov.",
+      "sourceRow": 32,
+      "sourceOriginal": {
+        "clue": "Den hårda delen längst ner på hästens ben.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-hör",
+      "word": "HÖR",
+      "level": "medium",
+      "clue": "Det gör du med öronen när någon pratar.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Presens; öron och tal.",
+      "sourceRow": 33,
+      "sourceOriginal": {
+        "clue": "Det gör du med öronen när någon pratar.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-hål",
+      "word": "HÅL",
+      "level": "medium",
+      "clue": "En öppning rakt igenom en sak eller ner i marken.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Öppning i föremål eller mark.",
+      "sourceRow": 34,
+      "sourceOriginal": {
+        "clue": "En öppning rakt igenom en sak eller ner i marken.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-häl",
+      "word": "HÄL",
+      "level": "medium",
+      "clue": "Den bakre delen på undersidan av din fot.",
+      "incorrectKeys": [
+        "P",
+        "O"
+      ],
+      "editorialNote": "Bakre undersida av fot.",
+      "sourceRow": 35,
+      "sourceOriginal": {
+        "clue": "Den bakre delen på undersidan av din fot.",
+        "incorrectKeys": [
+          "P",
+          "O"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-jag",
+      "word": "JAG",
+      "level": "medium",
+      "clue": "Ordet du använder när du berättar något om dig själv.",
+      "incorrectKeys": [
+        "P",
+        "Ö"
+      ],
+      "editorialNote": "Första person subjektform.",
+      "sourceRow": 36,
+      "sourceOriginal": {
+        "clue": "Ordet du använder när du berättar något om dig själv.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-jul",
+      "word": "JUL",
+      "level": "medium",
+      "clue": "En högtid i december då många pyntar en gran.",
+      "incorrectKeys": [
+        "P",
+        "A"
+      ],
+      "editorialNote": "December och pyntad gran.",
+      "sourceRow": 37,
+      "sourceOriginal": {
+        "clue": "En högtid i december då många pyntar en gran.",
+        "incorrectKeys": [
+          "P",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-mät",
+      "word": "MÄT",
+      "level": "medium",
+      "clue": "En uppmaning att använda en linjal för att se hur lång något är.",
+      "incorrectKeys": [
+        "P",
+        "O"
+      ],
+      "editorialNote": "Imperativ, linjal.",
+      "sourceRow": 38,
+      "sourceOriginal": {
+        "clue": "En uppmaning att använda en linjal för att se hur lång något är.",
+        "incorrectKeys": [
+          "P",
+          "O"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-mår",
+      "word": "MÅR",
+      "level": "medium",
+      "clue": "Det verb som fyller luckan i frågan \"Hur ___ du idag?\"",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Presens av må i luckmening.",
+      "sourceRow": 39,
+      "sourceOriginal": {
+        "clue": "Det verb som fyller luckan i frågan \"Hur ___ du idag?\"",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-ord",
+      "word": "ORD",
+      "level": "medium",
+      "clue": "Bokstäver som sätts ihop och betyder något kan bilda ett sådant.",
+      "incorrectKeys": [
+        "P",
+        "Ä"
+      ],
+      "editorialNote": "Språklig enhet med betydelse.",
+      "sourceRow": 40,
+      "sourceOriginal": {
+        "clue": "Bokstäver som sätts ihop och betyder något kan bilda ett sådant.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-öva",
+      "word": "ÖVA",
+      "level": "medium",
+      "clue": "Om du vill bli bättre på att spela kan du ___ flera gånger.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Infinitiv förtydligas med lucka.",
+      "sourceRow": 41,
+      "sourceOriginal": {
+        "clue": "Det gör du om och om igen för att bli bättre på något.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-par",
+      "word": "PAR",
+      "level": "medium",
+      "clue": "Två saker som hör ihop, till exempel två vantar.",
+      "incorrectKeys": [
+        "K",
+        "Ö"
+      ],
+      "editorialNote": "Två saker som hör ihop.",
+      "sourceRow": 42,
+      "sourceOriginal": {
+        "clue": "Två saker som hör ihop, till exempel två vantar.",
+        "incorrectKeys": [
+          "K",
+          "Ö"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-pöl",
+      "word": "PÖL",
+      "level": "medium",
+      "clue": "En liten samling vatten på marken efter regn.",
+      "incorrectKeys": [
+        "K",
+        "I"
+      ],
+      "editorialNote": "Liten vattenansamling.",
+      "sourceRow": 43,
+      "sourceOriginal": {
+        "clue": "En liten samling vatten på marken efter regn.",
+        "incorrectKeys": [
+          "K",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-rök",
+      "word": "RÖK",
+      "level": "medium",
+      "clue": "Det gråa som stiger upp från en brasa.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Det som stiger från brasa.",
+      "sourceRow": 44,
+      "sourceOriginal": {
+        "clue": "Det gråa som stiger upp från en brasa.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-rim",
+      "word": "RIM",
+      "level": "medium",
+      "clue": "När två ord låter lika på slutet har de ett sådant.",
+      "incorrectKeys": [
+        "P",
+        "Å"
+      ],
+      "editorialNote": "Ljudlikhet i ordslut, inte stavningslikhet.",
+      "sourceRow": 45,
+      "sourceOriginal": {
+        "clue": "När två ord låter lika på slutet har de ett sådant.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-råd",
+      "word": "RÅD",
+      "level": "medium",
+      "clue": "Ett hjälpsamt tips som någon ger dig.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Hjälpsamt tips, inte myndighet.",
+      "sourceRow": 46,
+      "sourceOriginal": {
+        "clue": "Ett hjälpsamt tips som någon ger dig.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-rot",
+      "word": "ROT",
+      "level": "medium",
+      "clue": "Den del av en växt som oftast finns nere i jorden.",
+      "incorrectKeys": [
+        "P",
+        "E"
+      ],
+      "editorialNote": "Växtdel i mark.",
+      "sourceRow": 47,
+      "sourceOriginal": {
+        "clue": "Den del av en växt som oftast finns nere i jorden.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-söm",
+      "word": "SÖM",
+      "level": "medium",
+      "clue": "En rad stygn som håller ihop tygstycken.",
+      "incorrectKeys": [
+        "P",
+        "I"
+      ],
+      "editorialNote": "Stygnrad som sammanfogar tyg.",
+      "sourceRow": 48,
+      "sourceOriginal": {
+        "clue": "En rad stygn som håller ihop tygstycken.",
+        "incorrectKeys": [
+          "P",
+          "I"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-syr",
+      "word": "SYR",
+      "level": "medium",
+      "clue": "Det gör du med nål och tråd när du lagar ett hål i tyget.",
+      "incorrectKeys": [
+        "P",
+        "Å"
+      ],
+      "editorialNote": "Presens; nål och tråd.",
+      "sourceRow": 49,
+      "sourceOriginal": {
+        "clue": "Det gör du med nål och tråd när du lagar ett hål i tyget.",
+        "incorrectKeys": [
+          "P",
+          "Å"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-medium-trä",
+      "word": "TRÄ",
+      "level": "medium",
+      "clue": "Ett hårt material som man kan såga och bygga möbler av.",
+      "incorrectKeys": [
+        "P",
+        "O"
+      ],
+      "editorialNote": "Material, inte träd eller imperativ.",
+      "sourceRow": 50,
+      "sourceOriginal": {
+        "clue": "Ett hårt material som man kan såga och bygga möbler av.",
+        "incorrectKeys": [
+          "P",
+          "O"
+        ]
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-sax",
+      "word": "SAX",
+      "level": "hard",
+      "clue": "Man använder den när man klipper papper.",
+      "incorrectKeys": [
+        "Z",
+        "H"
+      ],
+      "nearSoundKey": "Z",
+      "nearSoundRationale": "Z kan återge s-ljud i lånord; barnprov krävs.",
+      "editorialNote": "Konkret klippverktyg.",
+      "sourceRow": 1,
+      "sourceOriginal": {
+        "clue": "Man använder den när man klipper papper.",
+        "incorrectKeys": [
+          "Z",
+          "H"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-såg",
+      "word": "SÅG",
+      "level": "hard",
+      "clue": "Ett verktyg med tänder som kan dela en träbit.",
+      "incorrectKeys": [
+        "O",
+        "P"
+      ],
+      "nearSoundKey": "O",
+      "nearSoundRationale": "O kan återge långt å-ljud som i sova.",
+      "editorialNote": "Verktyg, inte dåtidsform av se.",
+      "sourceRow": 2,
+      "sourceOriginal": {
+        "clue": "Ett verktyg med tänder som kan dela en träbit.",
+        "incorrectKeys": [
+          "Z",
+          "P"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-sil",
+      "word": "SIL",
+      "level": "hard",
+      "clue": "Den har många hål och hjälper dig hälla bort pastavatten.",
+      "incorrectKeys": [
+        "C",
+        "B"
+      ],
+      "nearSoundKey": "C",
+      "nearSoundRationale": "C före i kan återge s-ljud.",
+      "editorialNote": "Häller bort vätska.",
+      "sourceRow": 3,
+      "sourceOriginal": {
+        "clue": "Den har många hål och hjälper dig hälla bort pastavatten.",
+        "incorrectKeys": [
+          "Z",
+          "B"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-sot",
+      "word": "SOT",
+      "level": "hard",
+      "clue": "Det svarta pulvret som kan fastna i en skorsten.",
+      "incorrectKeys": [
+        "Z",
+        "Ä"
+      ],
+      "nearSoundKey": "Z",
+      "nearSoundRationale": "Z som s-ljudskandidat i lånord.",
+      "editorialNote": "Svart pulver i skorsten.",
+      "sourceRow": 4,
+      "sourceOriginal": {
+        "clue": "Det svarta pulvret som kan fastna i en skorsten.",
+        "incorrectKeys": [
+          "Z",
+          "Ä"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-sak",
+      "word": "SAK",
+      "level": "hard",
+      "clue": "Ett annat ord för en grej som du kan hålla i.",
+      "incorrectKeys": [
+        "Z",
+        "Ö"
+      ],
+      "nearSoundKey": "Z",
+      "nearSoundRationale": "Z som s-ljudskandidat i lånord.",
+      "editorialNote": "Allmän konkret grej.",
+      "sourceRow": 5,
+      "sourceOriginal": {
+        "clue": "Ett annat ord för en grej som du kan hålla i.",
+        "incorrectKeys": [
+          "Z",
+          "Ö"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-sal",
+      "word": "SAL",
+      "level": "hard",
+      "clue": "Ett stort rum där en hel grupp kan samlas.",
+      "incorrectKeys": [
+        "Z",
+        "U"
+      ],
+      "nearSoundKey": "Z",
+      "nearSoundRationale": "Z som s-ljudskandidat i lånord.",
+      "editorialNote": "Stort samlingsrum.",
+      "sourceRow": 6,
+      "sourceOriginal": {
+        "clue": "Ett stort rum där en hel grupp kan samlas.",
+        "incorrectKeys": [
+          "Z",
+          "U"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-sen",
+      "word": "SEN",
+      "level": "hard",
+      "clue": "Så är en buss som kommer efter rätt klockslag.",
+      "incorrectKeys": [
+        "C",
+        "Å"
+      ],
+      "nearSoundKey": "C",
+      "nearSoundRationale": "C före e kan återge s-ljud.",
+      "editorialNote": "Adjektiv om försenad buss.",
+      "sourceRow": 7,
+      "sourceOriginal": {
+        "clue": "Så är en buss som kommer efter rätt klockslag.",
+        "incorrectKeys": [
+          "Z",
+          "Å"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-sår",
+      "word": "SÅR",
+      "level": "hard",
+      "clue": "Det kan bli på knät när du ramlar och skrapar dig.",
+      "incorrectKeys": [
+        "O",
+        "K"
+      ],
+      "nearSoundKey": "O",
+      "nearSoundRationale": "O kan återge långt å-ljud; kontrollera före r.",
+      "editorialNote": "Skada på knä, inte verb.",
+      "sourceRow": 8,
+      "sourceOriginal": {
+        "clue": "Det kan bli på knät när du ramlar och skrapar dig.",
+        "incorrectKeys": [
+          "Z",
+          "K"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-sök",
+      "word": "SÖK",
+      "level": "hard",
+      "clue": "Ett kort uppmaningsord när du ska leta efter något.",
+      "incorrectKeys": [
+        "Z",
+        "B"
+      ],
+      "nearSoundKey": "Z",
+      "nearSoundRationale": "Z som s-ljudskandidat i lånord.",
+      "editorialNote": "Imperativ att leta.",
+      "sourceRow": 9,
+      "sourceOriginal": {
+        "clue": "Ett kort uppmaningsord när du ska leta efter något.",
+        "incorrectKeys": [
+          "Z",
+          "B"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-säg",
+      "word": "SÄG",
+      "level": "hard",
+      "clue": "En uppmaning när du ska berätta något med rösten.",
+      "incorrectKeys": [
+        "Z",
+        "O"
+      ],
+      "nearSoundKey": "Z",
+      "nearSoundRationale": "Z som s-ljudskandidat, oberoende av g:s uttal.",
+      "editorialNote": "Imperativ att tala.",
+      "sourceRow": 10,
+      "sourceOriginal": {
+        "clue": "En uppmaning när du ska berätta något med rösten.",
+        "incorrectKeys": [
+          "Z",
+          "O"
+        ],
+        "nearSoundKey": "Z"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-vas",
+      "word": "VAS",
+      "level": "hard",
+      "clue": "Ett kärl där man ställer blommor i vatten.",
+      "incorrectKeys": [
+        "F",
+        "J"
+      ],
+      "nearSoundKey": "F",
+      "nearSoundRationale": "F/V är närliggande frikativor med tonkontrast.",
+      "editorialNote": "Kärl med blommor, inte kruka.",
+      "sourceRow": 11,
+      "sourceOriginal": {
+        "clue": "Ett kärl där man ställer blommor i vatten.",
+        "incorrectKeys": [
+          "W",
+          "J"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-vår",
+      "word": "VÅR",
+      "level": "hard",
+      "clue": "Årstiden efter vintern när knoppar spricker ut.",
+      "incorrectKeys": [
+        "O",
+        "K"
+      ],
+      "nearSoundKey": "O",
+      "nearSoundRationale": "O kan återge långt å-ljud; kontrollera före r.",
+      "editorialNote": "Årstid, inte possessivt pronomen.",
+      "sourceRow": 12,
+      "sourceOriginal": {
+        "clue": "Årstiden efter vintern när knoppar spricker ut.",
+        "incorrectKeys": [
+          "W",
+          "K"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-vän",
+      "word": "VÄN",
+      "level": "hard",
+      "clue": "En kompis som du tycker om att leka med.",
+      "incorrectKeys": [
+        "E",
+        "P"
+      ],
+      "nearSoundKey": "E",
+      "nearSoundRationale": "E kan återge kort ä-ljud.",
+      "editorialNote": "Kompis.",
+      "sourceRow": 13,
+      "sourceOriginal": {
+        "clue": "En kompis som du tycker om att leka med.",
+        "incorrectKeys": [
+          "W",
+          "P"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-våg",
+      "word": "VÅG",
+      "level": "hard",
+      "clue": "Den rullar mot stranden när det blåser över havet.",
+      "incorrectKeys": [
+        "O",
+        "X"
+      ],
+      "nearSoundKey": "O",
+      "nearSoundRationale": "O kan återge långt å-ljud.",
+      "editorialNote": "Havsvåg, inte våg som väger.",
+      "sourceRow": 14,
+      "sourceOriginal": {
+        "clue": "Den rullar mot stranden när det blåser över havet.",
+        "incorrectKeys": [
+          "W",
+          "X"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-våt",
+      "word": "VÅT",
+      "level": "hard",
+      "clue": "Så blir jackan om den ligger ute i regnet.",
+      "incorrectKeys": [
+        "O",
+        "I"
+      ],
+      "nearSoundKey": "O",
+      "nearSoundRationale": "O kan återge långt å-ljud.",
+      "editorialNote": "Regnjackans tillstånd.",
+      "sourceRow": 15,
+      "sourceOriginal": {
+        "clue": "Så blir jackan om den ligger ute i regnet.",
+        "incorrectKeys": [
+          "W",
+          "I"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-vax",
+      "word": "VAX",
+      "level": "hard",
+      "clue": "Ett ämne som många levande ljus är gjorda av.",
+      "incorrectKeys": [
+        "F",
+        "D"
+      ],
+      "nearSoundKey": "F",
+      "nearSoundRationale": "F/V tonkontrast; FAX har annan betydelse.",
+      "editorialNote": "Material i många ljus.",
+      "sourceRow": 16,
+      "sourceOriginal": {
+        "clue": "Ett ämne som många levande ljus är gjorda av.",
+        "incorrectKeys": [
+          "W",
+          "D"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-vis",
+      "word": "VIS",
+      "level": "hard",
+      "clue": "Så kan en person som ger kloka råd beskrivas.",
+      "incorrectKeys": [
+        "Y",
+        "K"
+      ],
+      "nearSoundKey": "Y",
+      "nearSoundRationale": "I/Y främre vokaler med rundningskontrast.",
+      "editorialNote": "Klok person.",
+      "sourceRow": 17,
+      "sourceOriginal": {
+        "clue": "Så kan en person som ger kloka råd beskrivas.",
+        "incorrectKeys": [
+          "W",
+          "Ä"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-vet",
+      "word": "VET",
+      "level": "hard",
+      "clue": "Det gör du när du kan svaret utan att gissa.",
+      "incorrectKeys": [
+        "F",
+        "K"
+      ],
+      "nearSoundKey": "F",
+      "nearSoundRationale": "F/V tonkontrast; FET passar inte ledtråden.",
+      "editorialNote": "Presens av veta.",
+      "sourceRow": 18,
+      "sourceOriginal": {
+        "clue": "Det gör du när du kan svaret utan att gissa.",
+        "incorrectKeys": [
+          "W",
+          "K"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-väs",
+      "word": "VÄS",
+      "level": "hard",
+      "clue": "En uppmaning att låta som en arg katt eller en orm.",
+      "incorrectKeys": [
+        "F",
+        "K"
+      ],
+      "nearSoundKey": "F",
+      "nearSoundRationale": "F/V tonkontrast; K är ett annat ljud.",
+      "editorialNote": "Imperativ; barnspråkskontroll.",
+      "sourceRow": 19,
+      "sourceOriginal": {
+        "clue": "Låtsas vara en arg katt och gör ett långt sss-ljud.",
+        "incorrectKeys": [
+          "W",
+          "P"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-specific-review",
+      "specificReview": "Kontrollera imperativformen och TTS.",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-väx",
+      "word": "VÄX",
+      "level": "hard",
+      "clue": "En uppmaning till en liten planta att bli större.",
+      "incorrectKeys": [
+        "E",
+        "T"
+      ],
+      "nearSoundKey": "E",
+      "nearSoundRationale": "E kan återge kort ä-ljud.",
+      "editorialNote": "Imperativ, inte plural av växt.",
+      "sourceRow": 20,
+      "sourceOriginal": {
+        "clue": "En uppmaning till en liten planta att bli större.",
+        "incorrectKeys": [
+          "W",
+          "T"
+        ],
+        "nearSoundKey": "W"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-gem",
+      "word": "GEM",
+      "level": "hard",
+      "clue": "En liten böjd metallbit som håller ihop papper.",
+      "incorrectKeys": [
+        "J",
+        "T"
+      ],
+      "nearSoundKey": "J",
+      "nearSoundRationale": "Mjukt g kan motsvara j-ljud före e.",
+      "editorialNote": "Pappersklämma, inte ädelsten.",
+      "sourceRow": 21,
+      "sourceOriginal": {
+        "clue": "En liten böjd metallbit som håller ihop papper.",
+        "incorrectKeys": [
+          "J",
+          "T"
+        ],
+        "nearSoundKey": "J"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-gel",
+      "word": "GEL",
+      "level": "hard",
+      "clue": "En tjock kladdig massa som ibland sätts i håret.",
+      "incorrectKeys": [
+        "J",
+        "P"
+      ],
+      "nearSoundKey": "J",
+      "nearSoundRationale": "J-alternativet är inte säkert utan verklig uttalskontroll.",
+      "editorialNote": "Lånord; gelé/kräm kan vara alternativ benämning.",
+      "sourceRow": 22,
+      "sourceOriginal": {
+        "clue": "En tjock kladdig massa som ibland sätts i håret.",
+        "incorrectKeys": [
+          "J",
+          "P"
+        ],
+        "nearSoundKey": "J"
+      },
+      "reviewStatus": "pending-specific-review",
+      "specificReview": "Säkerställ benämning och uttal i vald sv-SE-röst. J som ljudnära kandidat är inte tillräckligt belagd.",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-gök",
+      "word": "GÖK",
+      "level": "hard",
+      "clue": "En fågel vars läte många härmar med ko-ko.",
+      "incorrectKeys": [
+        "J",
+        "S"
+      ],
+      "nearSoundKey": "J",
+      "nearSoundRationale": "Mjukt g före ö kan återge j-ljud.",
+      "editorialNote": "Fågelns välkända läte.",
+      "sourceRow": 23,
+      "sourceOriginal": {
+        "clue": "En fågel vars läte många härmar med ko-ko.",
+        "incorrectKeys": [
+          "J",
+          "S"
+        ],
+        "nearSoundKey": "J"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-gym",
+      "word": "GYM",
+      "level": "hard",
+      "clue": "Ett rum med redskap där människor tränar sina muskler.",
+      "incorrectKeys": [
+        "J",
+        "Å"
+      ],
+      "nearSoundKey": "J",
+      "nearSoundRationale": "Mjukt g före y kan återge j-ljud.",
+      "editorialNote": "Träningslokal.",
+      "sourceRow": 24,
+      "sourceOriginal": {
+        "clue": "Ett rum med redskap där människor tränar sina muskler.",
+        "incorrectKeys": [
+          "J",
+          "Å"
+        ],
+        "nearSoundKey": "J"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-gör",
+      "word": "GÖR",
+      "level": "hard",
+      "clue": "En uppmaning när någon ska sätta igång med en uppgift.",
+      "incorrectKeys": [
+        "J",
+        "S"
+      ],
+      "nearSoundKey": "J",
+      "nearSoundRationale": "Mjukt g före ö kan återge j-ljud.",
+      "editorialNote": "Vardaglig uppmaning.",
+      "sourceRow": 25,
+      "sourceOriginal": {
+        "clue": "En uppmaning när någon ska sätta igång med en uppgift.",
+        "incorrectKeys": [
+          "J",
+          "S"
+        ],
+        "nearSoundKey": "J"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-fem",
+      "word": "FEM",
+      "level": "hard",
+      "clue": "Så många fingrar finns det på en vanlig hand.",
+      "incorrectKeys": [
+        "Ä",
+        "K"
+      ],
+      "nearSoundKey": "Ä",
+      "nearSoundRationale": "Kort E/Ä kan vara närliggande/samma vokalljud.",
+      "editorialNote": "Antal fingrar på vanlig hand.",
+      "sourceRow": 26,
+      "sourceOriginal": {
+        "clue": "Så många fingrar finns det på en vanlig hand.",
+        "incorrectKeys": [
+          "Ä",
+          "Z"
+        ],
+        "nearSoundKey": "Ä"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-fel",
+      "word": "FEL",
+      "level": "hard",
+      "clue": "Motsatsen till rätt när ett svar inte stämmer.",
+      "incorrectKeys": [
+        "V",
+        "Å"
+      ],
+      "nearSoundKey": "V",
+      "nearSoundRationale": "F/V tonkontrast.",
+      "editorialNote": "Motsats till rätt.",
+      "sourceRow": 27,
+      "sourceOriginal": {
+        "clue": "Motsatsen till rätt när ett svar inte stämmer.",
+        "incorrectKeys": [
+          "V",
+          "Å"
+        ],
+        "nearSoundKey": "V"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-fil",
+      "word": "FIL",
+      "level": "hard",
+      "clue": "En syrlig vit mjölkprodukt som äts med flingor.",
+      "incorrectKeys": [
+        "V",
+        "X"
+      ],
+      "nearSoundKey": "V",
+      "nearSoundRationale": "F/V tonkontrast.",
+      "editorialNote": "Mjölkprodukt, inte datorfil.",
+      "sourceRow": 28,
+      "sourceOriginal": {
+        "clue": "En syrlig vit mjölkprodukt som äts med flingor.",
+        "incorrectKeys": [
+          "V",
+          "X"
+        ],
+        "nearSoundKey": "V"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-fat",
+      "word": "FAT",
+      "level": "hard",
+      "clue": "En låg och bred tallrik där kakor kan ligga.",
+      "incorrectKeys": [
+        "V",
+        "Ö"
+      ],
+      "nearSoundKey": "V",
+      "nearSoundRationale": "F/V tonkontrast.",
+      "editorialNote": "Låg serveringstallrik.",
+      "sourceRow": 29,
+      "sourceOriginal": {
+        "clue": "En låg och bred tallrik där kakor kan ligga.",
+        "incorrectKeys": [
+          "V",
+          "Ö"
+        ],
+        "nearSoundKey": "V"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-far",
+      "word": "FAR",
+      "level": "hard",
+      "clue": "Ett annat ord för pappa.",
+      "incorrectKeys": [
+        "V",
+        "I"
+      ],
+      "nearSoundKey": "V",
+      "nearSoundRationale": "F/V tonkontrast; VAR har annan betydelse.",
+      "editorialNote": "Pappa, inte verbet fara.",
+      "sourceRow": 30,
+      "sourceOriginal": {
+        "clue": "Ett annat ord för pappa.",
+        "incorrectKeys": [
+          "V",
+          "I"
+        ],
+        "nearSoundKey": "V"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-tid",
+      "word": "TID",
+      "level": "hard",
+      "clue": "Det som en klocka visar och hjälper oss passa.",
+      "incorrectKeys": [
+        "Y",
+        "Å"
+      ],
+      "nearSoundKey": "Y",
+      "nearSoundRationale": "I/Y främre vokaler med rundningskontrast.",
+      "editorialNote": "Klockans mätstorhet.",
+      "sourceRow": 31,
+      "sourceOriginal": {
+        "clue": "Det som en klocka visar och hjälper oss passa.",
+        "incorrectKeys": [
+          "Y",
+          "Å"
+        ],
+        "nearSoundKey": "Y"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-tår",
+      "word": "TÅR",
+      "level": "hard",
+      "clue": "En droppe som rinner från ögat när man gråter.",
+      "incorrectKeys": [
+        "D",
+        "V"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D klusiler med tonkontrast.",
+      "editorialNote": "Droppe vid gråt.",
+      "sourceRow": 32,
+      "sourceOriginal": {
+        "clue": "En droppe som rinner från ögat när man gråter.",
+        "incorrectKeys": [
+          "D",
+          "V"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-tyg",
+      "word": "TYG",
+      "level": "hard",
+      "clue": "Det mjuka material som många kläder sys av.",
+      "incorrectKeys": [
+        "D",
+        "A"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D tonkontrast, A tydlig annan vokal.",
+      "editorialNote": "Textil för kläder.",
+      "sourceRow": 33,
+      "sourceOriginal": {
+        "clue": "Det mjuka material som många kläder sys av.",
+        "incorrectKeys": [
+          "D",
+          "Ö"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-tur",
+      "word": "TUR",
+      "level": "hard",
+      "clue": "I ett spel får du vänta på din ___ innan du får kasta tärningen.",
+      "incorrectKeys": [
+        "D",
+        "X"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D tonkontrast.",
+      "editorialNote": "Luckmening i spel, inte lycka.",
+      "sourceRow": 34,
+      "sourceOriginal": {
+        "clue": "I ett spel får alla vänta på sin egen gång.",
+        "incorrectKeys": [
+          "D",
+          "X"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-tom",
+      "word": "TOM",
+      "level": "hard",
+      "clue": "Så är en låda som inte innehåller något.",
+      "incorrectKeys": [
+        "D",
+        "Ä"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D tonkontrast.",
+      "editorialNote": "Låda utan innehåll.",
+      "sourceRow": 35,
+      "sourceOriginal": {
+        "clue": "Så är en låda som inte innehåller något.",
+        "incorrectKeys": [
+          "D",
+          "Ä"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-två",
+      "word": "TVÅ",
+      "level": "hard",
+      "clue": "Hur många skor brukar man ha på båda fötterna tillsammans?",
+      "incorrectKeys": [
+        "D",
+        "K"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D tonkontrast; kontrollera konsonantklustret.",
+      "editorialNote": "Antalet skor på två fötter.",
+      "sourceRow": 36,
+      "sourceOriginal": {
+        "clue": "Hur många skor brukar man ha på båda fötterna tillsammans?",
+        "incorrectKeys": [
+          "D",
+          "B"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-töm",
+      "word": "TÖM",
+      "level": "hard",
+      "clue": "En uppmaning när du ska hälla allt vatten ur en hink.",
+      "incorrectKeys": [
+        "D",
+        "A"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D tonkontrast.",
+      "editorialNote": "Imperativ att ta bort allt vatten.",
+      "sourceRow": 37,
+      "sourceOriginal": {
+        "clue": "En uppmaning när du ska hälla allt vatten ur en hink.",
+        "incorrectKeys": [
+          "D",
+          "A"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-tal",
+      "word": "TAL",
+      "level": "hard",
+      "clue": "I matematiken är till exempel sju och tolv varsitt sådant.",
+      "incorrectKeys": [
+        "D",
+        "Ö"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D tonkontrast.",
+      "editorialNote": "Matematik, inte siffertecken eller anförande.",
+      "sourceRow": 38,
+      "sourceOriginal": {
+        "clue": "Ett annat ord för ett nummer i matematiken.",
+        "incorrectKeys": [
+          "D",
+          "Ö"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-tam",
+      "word": "TAM",
+      "level": "hard",
+      "clue": "Så kallas ett djur som är vant vid människor och inte vilt.",
+      "incorrectKeys": [
+        "D",
+        "U"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D tonkontrast.",
+      "editorialNote": "Djur vant vid människor.",
+      "sourceRow": 39,
+      "sourceOriginal": {
+        "clue": "Så kallas ett djur som är vant vid människor och inte vilt.",
+        "incorrectKeys": [
+          "D",
+          "U"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-tar",
+      "word": "TAR",
+      "level": "hard",
+      "clue": "Det gör du när du plockar upp något från bordet.",
+      "incorrectKeys": [
+        "D",
+        "Ö"
+      ],
+      "nearSoundKey": "D",
+      "nearSoundRationale": "T/D tonkontrast.",
+      "editorialNote": "Presens av ta.",
+      "sourceRow": 40,
+      "sourceOriginal": {
+        "clue": "Det gör du när du plockar upp något från bordet.",
+        "incorrectKeys": [
+          "D",
+          "Ö"
+        ],
+        "nearSoundKey": "D"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-mur",
+      "word": "MUR",
+      "level": "hard",
+      "clue": "En vägg av tegel eller sten, ofta ute i en trädgård.",
+      "incorrectKeys": [
+        "N",
+        "E"
+      ],
+      "nearSoundKey": "N",
+      "nearSoundRationale": "M/N nasaler med platskontrast.",
+      "editorialNote": "Sten- eller tegelvägg.",
+      "sourceRow": 41,
+      "sourceOriginal": {
+        "clue": "En vägg av tegel eller sten, ofta ute i en trädgård.",
+        "incorrectKeys": [
+          "N",
+          "O"
+        ],
+        "nearSoundKey": "N"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-mås",
+      "word": "MÅS",
+      "level": "hard",
+      "clue": "En ljus fågel som ofta skriker nära stranden.",
+      "incorrectKeys": [
+        "N",
+        "E"
+      ],
+      "nearSoundKey": "N",
+      "nearSoundRationale": "M/N nasaler med platskontrast.",
+      "editorialNote": "Fågel vid strand.",
+      "sourceRow": 42,
+      "sourceOriginal": {
+        "clue": "En ljus fågel som ofta skriker nära stranden.",
+        "incorrectKeys": [
+          "N",
+          "E"
+        ],
+        "nearSoundKey": "N"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-mål",
+      "word": "MÅL",
+      "level": "hard",
+      "clue": "Dit man försöker skjuta bollen i fotboll.",
+      "incorrectKeys": [
+        "N",
+        "K"
+      ],
+      "nearSoundKey": "N",
+      "nearSoundRationale": "M/N nasaler med platskontrast.",
+      "editorialNote": "Fotbollsmål, inte måltid.",
+      "sourceRow": 43,
+      "sourceOriginal": {
+        "clue": "Dit man försöker skjuta bollen i fotboll.",
+        "incorrectKeys": [
+          "N",
+          "Z"
+        ],
+        "nearSoundKey": "N"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-mys",
+      "word": "MYS",
+      "level": "hard",
+      "clue": "En uppmaning att ha det skönt under en filt, kanske med en bok.",
+      "incorrectKeys": [
+        "N",
+        "T"
+      ],
+      "nearSoundKey": "N",
+      "nearSoundRationale": "M/N nasaler med platskontrast.",
+      "editorialNote": "Uppmaning; behöver barnprov.",
+      "sourceRow": 44,
+      "sourceOriginal": {
+        "clue": "En uppmaning att ha det skönt under en filt, kanske med en bok.",
+        "incorrectKeys": [
+          "N",
+          "T"
+        ],
+        "nearSoundKey": "N"
+      },
+      "reviewStatus": "pending-specific-review",
+      "specificReview": "Kontrollera imperativformen i barnprov.",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-mor",
+      "word": "MOR",
+      "level": "hard",
+      "clue": "Ett annat ord för mamma.",
+      "incorrectKeys": [
+        "N",
+        "Ä"
+      ],
+      "nearSoundKey": "N",
+      "nearSoundRationale": "M/N nasaler med platskontrast.",
+      "editorialNote": "Släktskapsord för mamma.",
+      "sourceRow": 45,
+      "sourceOriginal": {
+        "clue": "Ett annat ord för mamma.",
+        "incorrectKeys": [
+          "N",
+          "Ä"
+        ],
+        "nearSoundKey": "N"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-nål",
+      "word": "NÅL",
+      "level": "hard",
+      "clue": "En tunn vass metallsak som används när man syr.",
+      "incorrectKeys": [
+        "M",
+        "Ä"
+      ],
+      "nearSoundKey": "M",
+      "nearSoundRationale": "N/M nasaler med platskontrast.",
+      "editorialNote": "Spetsig metallsak för sömnad.",
+      "sourceRow": 46,
+      "sourceOriginal": {
+        "clue": "En tunn vass metallsak som används när man syr.",
+        "incorrectKeys": [
+          "M",
+          "Ä"
+        ],
+        "nearSoundKey": "M"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-nos",
+      "word": "NOS",
+      "level": "hard",
+      "clue": "Det en hund har längst fram för att lukta på saker.",
+      "incorrectKeys": [
+        "M",
+        "X"
+      ],
+      "nearSoundKey": "M",
+      "nearSoundRationale": "N/M nasaler med platskontrast.",
+      "editorialNote": "Hundens luktdel, inte människans näsa.",
+      "sourceRow": 47,
+      "sourceOriginal": {
+        "clue": "Det en hund har längst fram för att lukta på saker.",
+        "incorrectKeys": [
+          "M",
+          "X"
+        ],
+        "nearSoundKey": "M"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-nät",
+      "word": "NÄT",
+      "level": "hard",
+      "clue": "Det kan sitta i ett fotbollsmål eller användas för att fånga fisk.",
+      "incorrectKeys": [
+        "M",
+        "U"
+      ],
+      "nearSoundKey": "M",
+      "nearSoundRationale": "N/M nasaler med platskontrast.",
+      "editorialNote": "Fiske eller fotboll.",
+      "sourceRow": 48,
+      "sourceOriginal": {
+        "clue": "Det kan sitta i ett fotbollsmål eller användas för att fånga fisk.",
+        "incorrectKeys": [
+          "M",
+          "U"
+        ],
+        "nearSoundKey": "M"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-nöt",
+      "word": "NÖT",
+      "level": "hard",
+      "clue": "Något med hårt skal som en ekorre kan samla.",
+      "incorrectKeys": [
+        "M",
+        "F"
+      ],
+      "nearSoundKey": "M",
+      "nearSoundRationale": "N/M nasaler med platskontrast.",
+      "editorialNote": "Hårt skal och ekorre, inte nötkreatur.",
+      "sourceRow": 49,
+      "sourceOriginal": {
+        "clue": "Något med hårt skal som en ekorre kan samla.",
+        "incorrectKeys": [
+          "M",
+          "F"
+        ],
+        "nearSoundKey": "M"
+      },
+      "reviewStatus": "pending-native-review",
+      "nativeSpeechApproved": false,
+      "playable": false
+    },
+    {
+      "id": "sv-beginner-hard-nys",
+      "word": "NYS",
+      "level": "hard",
+      "clue": "Ett uppmaningsord för att göra ett atjoo-ljud med näsan.",
+      "incorrectKeys": [
+        "M",
+        "B"
+      ],
+      "nearSoundKey": "M",
+      "nearSoundRationale": "N/M nasaler med platskontrast.",
+      "editorialNote": "Ovanlig imperativform; barnprov behövs.",
+      "sourceRow": 50,
+      "sourceOriginal": {
+        "clue": "En uppmaning när näsan kittlar och luften plötsligt kommer ut.",
+        "incorrectKeys": [
+          "M",
+          "B"
+        ],
+        "nearSoundKey": "M"
+      },
+      "reviewStatus": "pending-specific-review",
+      "specificReview": "Kontrollera att barn förstår imperativformen, inte endast infinitiv nysa.",
+      "nativeSpeechApproved": false,
+      "playable": false
+    }
+  ],
+  "validation": {
+    "executed": "V8 isolated assertions against exact fetched sources",
+    "assertions": 1863,
+    "counts": {
+      "medium": 50,
+      "hard": 50
+    },
+    "uniqueIncludingEasy": 150,
+    "clueChanges": 8,
+    "keyChanges": 35,
+    "nearChanges": 14,
+    "specific": 4,
+    "activeNew": 0,
+    "originalSourceChecked": true,
+    "fullProjectTestsPassed": false
+  }
+}
