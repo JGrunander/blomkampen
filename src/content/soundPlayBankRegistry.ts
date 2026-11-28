@@ -25,6 +25,10 @@ function key(value: string) {
 function soundPlayCountMatches(
   language: ContentLanguage, mode: string, spokenText: string, units: string[],
 ) {
+  // In the Swedish and Finnish count banks each explicit unit is one word or
+  // one syllable, never a whitespace-separated group or padded fragment.
+  // Reconstruction alone would accept e.g. ["Räven springer", "fort"] as two words.
+  if ((language === "sv" || language === "fi") && units.some(unit => /\s/u.test(unit))) return false;
   const joiner = mode === "sentence" && language !== "zh-Hans" ? " " : "";
   return normalizeSoundPlayText(units.join(joiner)) === normalizeSoundPlayText(spokenText);
 }

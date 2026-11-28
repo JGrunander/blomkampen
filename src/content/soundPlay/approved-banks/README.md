@@ -27,3 +27,5 @@ Utkast ligger utanför katalogen. Format- och byggkontroller kompletterar språk
 Kontrollera laddningen med `npx vitest run src/test/approvedSoundPlayBanks.test.ts` och med projektets vanliga bygge för integrationskandidaten.
 
 En godkänd bank kan dessutom ange `category: { id, label }` för en separat lokal menyknapp under en redan befintlig övningsmekanik. Återanvänd samma ID och lokala etikett för fler banker i kategorin. Banker utan category fyller på det befintliga läget utan ny knapp. Provmärkningar får endast göras i en separat tillfällig test-worktree; lägg aldrig prov-JSON i denna katalog i Git.
+
+För svenska och finska räkne- och klappbanker måste varje explicit `answerUnits`-del vara ett enskilt ord respektive en enskild stavelse utan blanksteg, även utan inledande eller avslutande blanksteg. Två ord får inte grupperas i samma del för att minska facitantalet. Detta är en strukturell spärr för dessa två språk, inte en automatisk språkgranskning av stavelsegränser eller uttal. Övriga språks särskilda muntliga enheter behåller sina regler.

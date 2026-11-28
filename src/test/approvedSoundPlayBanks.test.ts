@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { soundPlayModesFor } from "../content/soundPlayModes";
 import { languageOptions } from "../content/languages";
@@ -44,6 +45,52 @@ describe("approved sound play banks", () => {
       expect(soundTapReveal(round, language)).toMatchObject({ exactBreaks: true, parts: round[3]?.answerUnits });
       for (const { code } of languageOptions.filter(option => option.code !== language)) {
         expect(playableSoundRounds(code, "all").some(find)).toBe(false);
+      }
+    }
+  });
+
+  // Run on all four actual pending count banks. No approved JSON is written.
+  it.each([
+    ["sv", "sentence", "docs/content-review/sound-play-pending/sv-sentence-registry-prep-20261126.json", 500],
+    ["sv", "syllables", "docs/content-review/sound-play-pending/sv-syllables-registry-prep-20261126.json", 500],
+    ["fi", "sentence", "src/content/soundPlay/pending-review/fi-sentence-registry-prep-20261126.json", 128],
+    ["fi", "syllables", "src/content/soundPlay/pending-review/fi-syllables-registry-prep-20261126.json", 50],
+  ] as const)("preserves %s %s source units and rejects grouped or padded count units", (language, mode, path, count) => {
+    type Task = { id: string; spokenPrompt: string; answer: number; answerUnits: string[] };
+    const bank = JSON.parse(readFileSync(path, "utf8")) as {
+      id: string; status: string; schemaVersion: number; language: string; mode: string; tasks: Task[];
+    };
+    expect(bank).toMatchObject({ language, mode, status: "pending-review" });
+    expect(bank.tasks).toHaveLength(count);
+    expect(() => read(bank)).toThrow(/approved status/);
+    const approved = { ...bank, status: "approved" };
+    const entries = read(approved);
+    expect(entries).toHaveLength(count);
+    const byId = new Map(entries.map(entry => [entry.round[3]?.oralTaskId, entry.round]));
+    expect(byId.size).toBe(count);
+    for (const task of bank.tasks) {
+      const round = byId.get(task.id)!;
+      expect(round[1], task.id).toBe(String(task.answer));
+      expect(round[3]?.answerUnits, task.id).toEqual(task.answerUnits);
+      expect(soundTapReveal(round, language), task.id).toMatchObject({
+        exactBreaks: true, parts: task.answerUnits,
+      });
+      const reject = (candidate: Task) =>
+        expect(() => read({ ...approved, tasks: [candidate] }), task.id).toThrow(/Invalid count/);
+      if (mode === "sentence") {
+        // Merging two adjacent words used to reconstruct the same sentence
+        // while silently reducing the expected number of words.
+        for (let i = 0; i + 1 < task.answerUnits.length; i++) {
+          const units = [...task.answerUnits];
+          units.splice(i, 2, units[i] + " " + units[i + 1]);
+          reject({ ...task, answer: units.length, answerUnits: units });
+        }
+      } else {
+        for (const space of [" ", "\t", "\u00a0"]) {
+          const units = [...task.answerUnits];
+          units[0] += space;
+          reject({ ...task, spokenPrompt: units.join(""), answerUnits: units });
+        }
       }
     }
   });
