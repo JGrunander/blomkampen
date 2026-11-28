@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
-import { beginnerChoices } from "@/content/beginnerWords";
+import { beginnerChoices, beginnerSwedishWords, initialBeginnerEasyDeck, advanceBeginnerEasyDeck } from "@/content/beginnerWords";
 import { playBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 
@@ -24,9 +24,12 @@ vi.mock("@/components/WordDisplay", () => ({
     </div>,
 }));
 vi.mock("@/components/Keyboard", () => ({
-  default: ({ visibleLetters }: { visibleLetters: ReadonlySet<string> }) =>
-    <div data-testid="beginner-keys">{Array.from(visibleLetters).sort().join("")}</div>,
+  default: ({ visibleLetters, newWordControl }: { visibleLetters: ReadonlySet<string>; newWordControl?: import("react").ReactNode }) =>
+    <>{newWordControl}<div data-testid="beginner-keys">{Array.from(visibleLetters).sort().join("")}</div></>,
 }));
+
+beforeEach(() => { vi.spyOn(Math, "random").mockReturnValue(0.999999); });
+afterEach(() => { vi.restoreAllMocks(); });
 
 describe("Blomkampen nybörjare – actual beginner page keyboard routing", () => {
   it("shows a separate result, replays the answer and starts the next round", () => {
@@ -42,7 +45,24 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(speakText).toHaveBeenCalledWith("SOL", "sv");
     fireEvent.click(result.getByRole("button", { name: "Nästa" }));
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("B__");
+  });
+
+  it("exhausts the real fifty-word bank before reshuffling, including a forced boundary collision", () => {
+    const n = beginnerSwedishWords.length;
+    let deck = initialBeginnerEasyDeck(n, () => 0.999999);
+    const first = [];
+    for (let i = 0; i < n; i++) {
+      first.push(beginnerSwedishWords[deck.order[deck.next]].word);
+      if (i < n - 1) deck = advanceBeginnerEasyDeck(deck);
+    }
+    expect(new Set(first).size).toBe(50);
+    const saved = deck;
+    let calls = 0;
+    deck = advanceBeginnerEasyDeck(deck, () => calls++ === 0 ? 0 : 0.999999);
+    expect(beginnerSwedishWords[deck.order[deck.next]].word).not.toBe(first[n - 1]);
+    expect(new Set(deck.order).size).toBe(50);
+    expect(saved.order[saved.next]).toBe(n - 1);
   });
 
   it("honors mute when replaying a solved answer", () => {
@@ -54,9 +74,9 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(screen.getByRole("alert").textContent).toContain("Ljudet är avstängt");
   });
 
-  it("keeps three empty slots and exactly five visible keyboard choices", () => {
+  it("prefills only the first slot and keeps exactly five keyboard choices", () => {
     render(<BeginnerSoundPlay language="sv" />);
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
     expect(screen.getByTestId("beginner-keys").textContent).toHaveLength(5);
     expect(screen.getByTestId("beginner-flower")).toBeTruthy();
   });
@@ -64,12 +84,13 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
   it("ignores invisible physical keys and modifiers, then reveals a correct letter and undoes", () => {
     render(<BeginnerSoundPlay language="sv" />);
     fireEvent.keyDown(window, { key: "Z" });
-    fireEvent.keyDown(window, { key: "S", ctrlKey: true });
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    fireEvent.keyDown(window, { key: "O", ctrlKey: true });
     fireEvent.keyDown(window, { key: "S" });
     expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
+    fireEvent.keyDown(window, { key: "O" });
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("SO_");
     fireEvent.keyDown(window, { key: "Backspace" });
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
   });
 
   it("does not consume keys typed inside an input or dialog", () => {
@@ -78,9 +99,9 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     const dialog = document.createElement("div");
     dialog.setAttribute("role", "dialog");
     container.append(input, dialog);
-    fireEvent.keyDown(input, { key: "S" });
-    fireEvent.keyDown(dialog, { key: "S" });
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    fireEvent.keyDown(input, { key: "O" });
+    fireEvent.keyDown(dialog, { key: "O" });
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
   });
 
   it("undoes the most recent physical distractor without changing the word", () => {
@@ -92,7 +113,7 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(screen.getByLabelText("1 fel av två möjliga")).toBeTruthy();
     fireEvent.keyDown(window, { key: "Backspace" });
     expect(screen.getByLabelText("0 fel av två möjliga")).toBeTruthy();
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
   });
   it("plays one gentle success tone only when the final correct letter is entered", () => {
     vi.mocked(playBornholmslekSuccessTone).mockClear();

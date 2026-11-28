@@ -1,6 +1,7 @@
 // Bornholmslek > Blomkampen nybörjare. Initial Swedish editorial bank.
 // Only enable a language after its fifty own words and clues are reviewed.
 import type { ContentLanguage } from "./validation";
+import { shuffled } from "./soundRoundQueue";
 
 export type BeginnerWord = {readonly word: string; readonly clue: string};
 
@@ -232,3 +233,17 @@ export function beginnerCourseDestination(language: ContentLanguage): "beginner"
   return beginnerWords[language]?.length === 50 ? "beginner" : "all";
 }
 
+// Reuse the reviewed Easy-only queue policy from the three-level draft.
+// Shuffle without replacement; swap at a cycle boundary instead of losing a word.
+export type BeginnerEasyDeck = Readonly<{ order: readonly number[]; next: number }>;
+export function initialBeginnerEasyDeck(length: number, random: () => number = Math.random): BeginnerEasyDeck {
+  return { order: shuffled(Array.from({ length }, (_, i) => i), random), next: 0 };
+}
+export function advanceBeginnerEasyDeck(deck: BeginnerEasyDeck, random: () => number = Math.random): BeginnerEasyDeck {
+  if (!deck.order.length) return deck;
+  if (deck.next + 1 < deck.order.length) return { ...deck, next: deck.next + 1 };
+  const prior = deck.order[deck.next];
+  const order = initialBeginnerEasyDeck(deck.order.length, random).order.slice();
+  if (order.length > 1 && order[0] === prior) [order[0], order[1]] = [order[1], order[0]];
+  return { order, next: 0 };
+}

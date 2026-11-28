@@ -40,7 +40,7 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
       ? render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={mainWords} /></MemoryRouter>)
       : render(<BeginnerSoundPlay language="sv" />);
   }
-  it('starts immediately and restores the exact old word, guesses and mistakes within 2 seconds', () => {
+  it('starts immediately and restores the exact old word, guesses and mistakes before the undo deadline', () => {
     mount();
     const old = word();
     press(old[0]);
@@ -51,7 +51,7 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
     expect(errors).toBe('1');
     next();
     expect(word()).not.toBe(old);
-    expect(screen.getByTestId('round').textContent).toBe('');
+    expect(screen.getByTestId('round').textContent).toBe(mode === 'beginner' ? word()[0] : '');
     act(() => vi.advanceTimersByTime(1999));
     undo();
     expect(word()).toBe(old);
@@ -63,7 +63,7 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
       expect(screen.getByTestId('errors')).toHaveTextContent('0');
     }
   });
-  it('hides the separate undo button at exactly 2 seconds while New word remains available', () => {
+  it('hides the separate undo button at exactly 3 seconds while New word remains available', () => {
     mount();
     const newWord = screen.getByRole('button', { name: 'Nytt ord' });
     next();
@@ -97,5 +97,5 @@ it('clears beginner undo on a language switch and cannot restore a Swedish round
   expect(screen.queryByRole('button', { name: 'Ångra' })).not.toBeInTheDocument();
   rerender(<BeginnerSoundPlay language="sv" />);
   expect(screen.queryByRole('button', { name: 'Ångra' })).toBeNull();
-  expect(screen.getByTestId('round').textContent).toBe('');
+  expect(screen.getByTestId('round').textContent).toBe(word()[0]);
 });
