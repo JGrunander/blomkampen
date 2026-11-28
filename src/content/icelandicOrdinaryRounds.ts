@@ -3,19 +3,26 @@ import {ICELANDIC_ORDINARY_START_BANK} from './icelandicOrdinaryStartBank';
 import frozenWords from './icelandicOrdinaryStartBankWords.json';
 import {icelandicOrdinaryWiringStatus, type IcelandicOrdinaryWiringReview} from './icelandicOrdinaryWiring';
 import {createShuffledWordPicker} from '@/utils/shuffledWordPicker';
-import {selectedWordLevels, WORD_LEVELS, wordLevelDecisions, type WordLevelSelection} from '@/utils/wordLevels';
+import {selectedWordLevels, WORD_LEVELS, wordLevelDecisions, type WordLevel, type WordLevelSelection} from '@/utils/wordLevels';
 
-type RoundLanguage = 'sv' | 'is';
+export type IcelandicRoundLanguage = 'sv' | 'is';
 type LevelDecisions = Readonly<Record<string, {word: string; level: string} | undefined>>;
 type RoundCatalogue = {
   languageVariants: Parameters<typeof icelandicOrdinaryWiringStatus>[0]['languageVariants'];
   entries: readonly ExerciseEntry[];
 };
 
+export type IcelandicOrdinaryLaunch = {
+  bank: RoundCatalogue;
+  review: IcelandicOrdinaryWiringReview;
+  levels: LevelDecisions;
+};
+
 const frozenIds = new Set(frozenWords.map(([id]) => id));
 
-function toRound(entry: ExerciseEntry, levels: LevelDecisions, clueLanguage: RoundLanguage,
+function toRound(entry: ExerciseEntry, levels: LevelDecisions, clueLanguage: IcelandicRoundLanguage,
   pair: ReturnType<typeof exerciseHint>) {
+  if (entry.language !== 'is' && entry.language !== 'sv') return undefined;
   const word = entry.acceptedAnswers[0]?.normalize('NFC').trim().toUpperCase();
   const decision = levels[entry.entryId];
   const level = WORD_LEVELS.find(candidate => candidate === decision?.level);
@@ -30,6 +37,8 @@ function toRound(entry: ExerciseEntry, levels: LevelDecisions, clueLanguage: Rou
     hint, vagueHint,
   };
 }
+
+export type IcelandicOrdinaryRound = NonNullable<ReturnType<typeof toRound>>;
 
 /** Builds the two ordinary game decks for a reviewed Icelandic launch bank. */
 export function createIcelandicOrdinaryRoundPicker(
@@ -61,8 +70,8 @@ export function createIcelandicOrdinaryRoundPicker(
   });
   if (!reverse.length) return undefined;
 
-  const pickWord = createShuffledWordPicker<NonNullable<ReturnType<typeof toRound>>>(random);
-  return (wordLanguage: RoundLanguage, clueLanguage: RoundLanguage,
+  const pickWord = createShuffledWordPicker<IcelandicOrdinaryRound>(random);
+  const pick = (wordLanguage: IcelandicRoundLanguage, clueLanguage: IcelandicRoundLanguage,
     difficulty: WordLevelSelection, previousWord?: string) => {
     if (wordLanguage === clueLanguage) return undefined;
     const levels = selectedWordLevels(difficulty);
@@ -75,4 +84,8 @@ export function createIcelandicOrdinaryRoundPicker(
     });
     return pickWord(unique, `${wordLanguage}:${clueLanguage}:${levels.join(',')}`, previousWord);
   };
+  return Object.assign(pick, {
+    hasLevel: (wordLanguage: IcelandicRoundLanguage, level: WordLevel) =>
+      (wordLanguage === 'is' ? forward : reverse).some(round => round.level === level),
+  });
 }
