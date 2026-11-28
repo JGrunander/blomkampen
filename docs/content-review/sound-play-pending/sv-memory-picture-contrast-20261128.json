@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "status": "pending-review",
+  "language": "sv",
+  "mode": "memory",
+  "sourceRef": "970d8c0a14aab273025c2d3f0bd719d4a5935fb0",
+  "refinedSourceRef": "cab0dc0e5c4c122098e678de4180651d7250fcef",
+  "sourceBankBlobs": {
+    "two": "75393fe2fbd4cc66474b070e0206709bc82cbc44",
+    "three": "7c91a76571e12308e4e368a6dd234a675d92bee9"
+  },
+  "priorTwoFixes": [
+    "sv-memory-20261122-200",
+    "sv-memory-20261122-245"
+  ],
+  "scope": "250 existing IDs only, no new tasks, no approval. Earlier two tree/gran corrections are preserved. Source-level picture mapping: all 59 different choice labels have emoji fallback, no atlas tile or explicit override in the pinned view. Actual platform rendering, native TTS and child naming remain untested.",
+  "pictureEvidence": {
+    "atlas": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "wordMap": "b31216361b01a14dbbacf4963c31972b38cca8d4",
+    "overrides": "9ecd0a554ec33de84a43affef971b7ed09b767b9",
+    "view": "f426424e4bca3bd2eef8ac439b391b2745fddc7c",
+    "labels": {
+      "skål": "🥣",
+      "sked": "🥄",
+      "tallrik": "🍽️",
+      "penna": "✏️",
+      "piano": "🎹",
+      "gitarr": "🎸"
+    }
+  },
+  "proposals": [
+    {
+      "id": "sv-memory-20261122-099",
+      "original": [
+        "skål",
+        "tallrik",
+        "sked"
+      ],
+      "originalOptions": [
+        "tallrik",
+        "skål",
+        "sked"
+      ],
+      "replacement": [
+        "penna",
+        "tallrik",
+        "sked"
+      ],
+      "replacementOptions": [
+        "tallrik",
+        "penna",
+        "sked"
+      ],
+      "answer": "sked",
+      "position": 2
+    },
+    {
+      "id": "sv-memory-20261122-146",
+      "original": [
+        "sked",
+        "skål",
+        "tårta"
+      ],
+      "originalOptions": [
+        "sked",
+        "skål",
+        "tårta"
+      ],
+      "replacement": [
+        "sked",
+        "piano",
+        "tårta"
+      ],
+      "replacementOptions": [
+        "sked",
+        "piano",
+        "tårta"
+      ],
+      "answer": "tårta",
+      "position": 2
+    },
+    {
+      "id": "sv-memory-20261122-192",
+      "original": [
+        "sked",
+        "skål",
+        "ägg"
+      ],
+      "originalOptions": [
+        "ägg",
+        "sked",
+        "skål"
+      ],
+      "replacement": [
+        "sked",
+        "gitarr",
+        "ägg"
+      ],
+      "replacementOptions": [
+        "ägg",
+        "sked",
+        "gitarr"
+      ],
+      "answer": "ägg",
+      "position": 2
+    }
+  ],
+  "remainingReview": [
+    {
+      "ids": [
+        "sv-memory-20261118-049",
+        "sv-memory-20261122-095",
+        "sv-memory-20261122-142",
+        "sv-memory-20261122-197"
+      ],
+      "reason": "ros/tulpan/solros are distinct symbols but a child may call each blomma; test actual naming and spoken words, especially three flowers."
+    },
+    {
+      "ids": [
+        "sv-memory-20261118-048",
+        "sv-memory-20261122-148",
+        "sv-memory-20261122-195"
+      ],
+      "reason": "cykel/motorcykel/sparkcykel differ visually; shared suffix and possible generic cykel make these a deliberate harder memory contrast, verify actual child understanding."
+    },
+    {
+      "ids": [
+        "sv-memory-20261118-044",
+        "sv-memory-20261122-199"
+      ],
+      "reason": "kaka/tårta use cookie and birthday cake icons, distinct but generic pastry naming may cause uncertainty; verify without text."
+    },
+    {
+      "ids": [
+        "sv-memory-20261122-178",
+        "sv-memory-20261122-250"
+      ],
+      "reason": "tallrik/skål or tallrik/sked: visually different fallback symbols but tableware details require device check; no established duplicate visual."
+    }
+  ],
+  "rejectedCandidate": {
+    "id": "sv-memory-20261122-146",
+    "replacement": "buss",
+    "reason": "duplicates an unordered heard set in the 250 pending IDs; replaced by piano."
+  },
+  "actualScopedTest": {
+    "baselineAssertions": 14982,
+    "overlayAssertions": 14982,
+    "additionalAssertions": 18,
+    "baseRows": 5309,
+    "simulatedRows": 5559,
+    "overlap": 0,
+    "unverified": [
+      "Node CLI",
+      "full checkout Vitest/TypeScript/build",
+      "actual image rendering/TTS",
+      "native/child acceptance",
+      "mandatory final integration Actions and Workers"
+    ]
+  }
+}
