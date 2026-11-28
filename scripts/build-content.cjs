@@ -153,6 +153,7 @@ require('./danish-172.cjs').apply(bank);
 require('./apply-nb-da-clue-repairs.cjs').apply(bank);
 assertValid(bank);
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
+require('./icelandic-startbank-catalog.cjs').buildIcelandicStartBank(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
