@@ -19,7 +19,8 @@ const pins={
   "src/content/soundPlay/pending-review/sv-ending-registry-prep-20261126.json": "1b84394badeeb655239f713e703c8e97cc9b5064",
   "src/content/soundPlay/pending-review/sv-ending-pr57-registry-prep-20261128.json": "3998fc53d026d8c938d4b30056bffdd6e4747c63",
   "src/content/soundPlay/pending-review/sv-rhyme-held-replacements-20261128.json": "90462ad83b7ac44582294678a6606658943e3753",
-  "src/content/soundPlay/pending-review/sv-ending-held-rn-replacements-20261128.json": "d94f59cc9d55e46c00ffd50cdfb657df0200b9af"
+  "src/content/soundPlay/pending-review/sv-ending-held-rn-replacements-20261128.json": "d94f59cc9d55e46c00ffd50cdfb657df0200b9af",
+  "src/content/soundPlay/pending-review/sv-ending-pr57-held-replacements-20261128.json": "ec44fac645e5cbf52825ee28feaabb8a6b839d23"
 };
 function verify(read,pins,banks) {
  const src=p=>read("src/content/"+p,pins["src/content/"+p]);
@@ -78,5 +79,5 @@ function verify(read,pins,banks) {
 }
 
 function read(path,sha){const raw=fs.readFileSync(path);const actual=crypto.createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");if(actual!==sha)throw Error("Source changed: "+path+" expected "+sha+" got "+actual);return raw.toString("utf8");}
-const banks=Object.fromEntries(["src/content/soundPlay/pending-review/sv-rhyme-registry-prep-20261126.json","src/content/soundPlay/pending-review/sv-rhyme-pr53-supplement-20261128.json","src/content/soundPlay/pending-review/sv-rhyme-pr57-supplement-20261128.json","src/content/soundPlay/pending-review/sv-ending-registry-prep-20261126.json","src/content/soundPlay/pending-review/sv-ending-pr57-registry-prep-20261128.json","src/content/soundPlay/pending-review/sv-rhyme-held-replacements-20261128.json","src/content/soundPlay/pending-review/sv-ending-held-rn-replacements-20261128.json"].map(path=>[path,JSON.parse(read(path,pins[path]))]));
+const banks=Object.fromEntries(["src/content/soundPlay/pending-review/sv-rhyme-registry-prep-20261126.json","src/content/soundPlay/pending-review/sv-rhyme-pr53-supplement-20261128.json","src/content/soundPlay/pending-review/sv-rhyme-pr57-supplement-20261128.json","src/content/soundPlay/pending-review/sv-ending-registry-prep-20261126.json","src/content/soundPlay/pending-review/sv-ending-pr57-registry-prep-20261128.json","src/content/soundPlay/pending-review/sv-rhyme-held-replacements-20261128.json","src/content/soundPlay/pending-review/sv-ending-held-rn-replacements-20261128.json","src/content/soundPlay/pending-review/sv-ending-pr57-held-replacements-20261128.json"].map(path=>[path,JSON.parse(read(path,pins[path]))]));
 console.log(JSON.stringify(verify(read,pins,banks),null,2));
