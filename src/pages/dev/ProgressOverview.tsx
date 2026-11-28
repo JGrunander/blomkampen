@@ -33,6 +33,10 @@ const date = (value:string)=>new Date(value.length===10 ? value+'T12:00:00Z' : v
 type Stream = 'Huvudspelet'|'Bornholmslek'|'Design och gränssnitt'|'Rapportering'|'Övrig kod';
 type ActivityItem = {id:string; date:string; stream:Stream; title:string; detail:string; kind:'Kodändring'|'Arbetsrapport'; remaining?:string; commit?:string|null; metrics?:string};
 
+function reportCommit(report: object): string | undefined {
+ return 'commit' in report && typeof report.commit === 'string' ? report.commit : undefined;
+}
+
 /** A queue of work that may be completed in a branch but is not verified in main.
  * The JSON is a dated snapshot. Never infer production acceptance from an open PR or commit.
  */
@@ -41,7 +45,7 @@ function PendingIntegrationPanel() {
  const [showAll,setShowAll]=useState(false);
  const pending=pendingIntegration.entries.filter(item=>stream==='all'||item.stream===stream);
  const reports=[...(progress.runs??[]),...(progress.soundPlay?.runs??[])];
- const linkedCommits=new Set(reports.map(item=>item.commit).filter((sha):sha is string=>typeof sha==='string'&&sha.length===40).map(sha=>sha.toLowerCase()));
+ const linkedCommits=new Set(reports.map(reportCommit).filter((sha):sha is string=>typeof sha==='string'&&sha.length===40).map(sha=>sha.toLowerCase()));
  const codeWithNoDirectReport=(progress.gitActivity?.commits??[]).filter(c=>c.area!=='Rapportering'&&c.area!=='Övrig kod'&&!linkedCommits.has(c.sha.toLowerCase()));
  const byTrack=(track:'16'|'46')=>pendingIntegration.entries.filter(e=>e.stream===track).length;
  return <section aria-label="Utfört men inte infört" className="rounded-xl border p-4 space-y-4">
@@ -81,7 +85,7 @@ function ActivityFeed() {
    id:'report-'+run.id, date:run.date,
    stream:(run.workstream === 'ui' ? 'Design och gränssnitt' : 'Huvudspelet') as Stream,
    title:run.language+' · '+run.outcome, detail:run.summary, remaining:run.remaining,
-   kind:'Arbetsrapport' as const, commit:run.commit,
+   kind:'Arbetsrapport' as const, commit:reportCommit(run),
    metrics:run.workstream === 'ui' ? undefined : [
     run.newEntries == null ? 'Nya poster: ej uppmätt' : run.newEntries+' nya poster',
     run.reviewedPairs == null ? 'Granskade ledtrådspar: ej uppmätt' : run.reviewedPairs+' granskade ledtrådspar'
@@ -90,7 +94,7 @@ function ActivityFeed() {
   ...(progress.soundPlay?.runs ?? []).map(run=>({
    id:'sound-'+run.id,date:run.date,stream:'Bornholmslek' as Stream,
    title:run.language+' · '+run.outcome,detail:run.summary,remaining:run.remaining,
-   kind:'Arbetsrapport' as const,commit:run.commit,metrics:[
+   kind:'Arbetsrapport' as const,commit:reportCommit(run),metrics:[
     run.newBaseTasks == null ? 'Nya grunduppgifter: ej uppmätt' : run.newBaseTasks+' nya grunduppgifter',
     run.newAudioFiles == null ? 'Nya ljudfiler: ej uppmätt' : run.newAudioFiles+' nya ljudfiler'
    ].join(' · ')
