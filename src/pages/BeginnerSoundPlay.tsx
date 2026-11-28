@@ -3,11 +3,11 @@ import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw, Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
-import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
+import { beginnerChoices, beginnerWords, initialBeginnerEasyDeck, advanceBeginnerEasyDeck, type BeginnerEasyDeck } from "@/content/beginnerWords";
 import { swedishBeginnerDraftBanks, swedishMediumCandidates, swedishHardCandidates } from "@/content/beginnerSwedishThreeLevelDraft";
 import { beginnerDraftReleaseReady, swedishThreeLevelReleaseReview } from "@/content/beginnerDraftReleaseGate";
 import { beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
-import { newBeginnerSession, beginnerAdvance, beginnerCurrent, beginnerPreFilled, initialBeginnerEasyDeck, advanceBeginnerEasyDeck, type BeginnerSession, type BeginnerEasyDeck } from "@/content/beginnerSession";
+import { newBeginnerSession, beginnerAdvance, beginnerCurrent, beginnerPreFilled, type BeginnerSession } from "@/content/beginnerSession";
 import { alphabetFor } from "@/utils/gameLanguageRules";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
@@ -34,21 +34,15 @@ export default function BeginnerSoundPlay({
   muted?: boolean;
 }) {
   const bank = beginnerWords[language] ?? [];
-  // Drafts are present in GitHub, but must not become selectable game rounds
-  // until all 100 new candidates AND the reviewed project build are approved.
-  const threeLevelsApproved = beginnerDraftReleaseReady(
+  const banks = language === "sv" && beginnerDraftReleaseReady(
     swedishMediumCandidates, swedishHardCandidates, swedishThreeLevelReleaseReview,
-  );
-  const banks = language === "sv" && threeLevelsApproved ? swedishBeginnerDraftBanks : null;
-  const [roundIndex, setRoundIndex] = useState(0);
-  // The approved Easy-only 50-word bank still needs its own shuffled bag while
-  // the 100 Medium/Hard draft words remain explicitly blocked from release.
-  const [fallbackDeck, setFallbackDeck] = useState<BeginnerEasyDeck>(() => initialBeginnerEasyDeck(bank.length));
-  // Avoid a second initial shuffle: that would change the first word after
-  // React mounts and could trigger a second automatic clue playback.
-  const fallbackDeckLanguage = useRef(language);
+  ) ? swedishBeginnerDraftBanks : null;
   const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
-  const level:BeginnerLevel = session?.level ?? "easy";
+  const level: BeginnerLevel = session?.level ?? "easy";
+  const [deck, setDeck] = useState<BeginnerEasyDeck & { language: ContentLanguage }>(() => ({
+    ...initialBeginnerEasyDeck(bank.length), language,
+  }));
+  const [roundIndex, setRoundIndex] = useState(0);
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
   const [guessHistory, setGuessHistory] = useState<string[]>([]);
@@ -56,35 +50,35 @@ export default function BeginnerSoundPlay({
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const newWordUndo = useNewWordUndo<{
-    roundIndex: number; session: BeginnerSession | null; fallbackDeck: BeginnerEasyDeck; guessedLetters: Set<string>; wrongGuesses: number;
+    roundIndex: number; deck: typeof deck; session: BeginnerSession | null; guessedLetters: Set<string>; wrongGuesses: number;
     guessHistory: string[]; audioIssue: string;
   }>(language);
-  const current = fallbackDeckLanguage.current !== language ? undefined : banks && session ? beginnerCurrent(session, banks) : bank.length ? bank[fallbackDeck.order[fallbackDeck.next] ?? 0] : undefined;
+  const current = deck.language === language
+    ? banks && session ? beginnerCurrent(session, banks) : bank[deck.order[deck.next]]
+    : undefined;
   const answer = current?.word ?? "";
-  // Lätt can safely prefill the first letter in the existing reviewed
-  // Swedish 50-word bank even while new Medel/Svår source drafts are blocked.
-  const fallbackFirst = !banks && language === "sv" && current?.word
-    ? Array.from(current.word.normalize("NFC"))[0].toLocaleUpperCase("sv") : null;
+  // Only the already enabled Swedish Easy bank receives the approved prefill.
+  const prefilled = language === "sv" && answer && level === "easy" ? Array.from(answer)[0] : null;
   const displayGuesses = useMemo(() => new Set([
-    ...guessedLetters, ...(banks && session ? beginnerPreFilled(session,banks) : fallbackFirst ? [fallbackFirst] : []),
-  ]), [guessedLetters,banks,session,fallbackFirst]);
+    ...guessedLetters, ...(current && banks && session ? beginnerPreFilled(session, banks) : prefilled ? [prefilled] : []),
+  ]), [guessedLetters, prefilled, current, banks, session]);
   const correctLetters = useMemo(
     () => new Set([...displayGuesses].filter(letter => answer.includes(letter))),
     [displayGuesses, answer],
   );
   const won = Boolean(answer) && [...answer].every(letter => displayGuesses.has(letter));
   const choices = useMemo(
-    () => banks && session ? beginnerVisibleKeys(beginnerCurrent(session,banks)) :
-       current ? beginnerChoices(current.word, Array.from(language === 'sv' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' : alphabetFor(language)), roundIndex) : new Set<string>(),
+    () => !current ? new Set<string>() : banks && session ? beginnerVisibleKeys(beginnerCurrent(session, banks)) :
+      beginnerChoices(current.word, Array.from(language === 'sv' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' : alphabetFor(language)), roundIndex, language),
     [current, language, roundIndex, banks, session],
   );
+
   useEffect(() => {
     setRoundIndex(0);
-    if (fallbackDeckLanguage.current !== language) {
-      fallbackDeckLanguage.current = language;
-      setFallbackDeck(initialBeginnerEasyDeck(bank.length));
-      setSession(banks ? newBeginnerSession(banks) : null);
-    }
+    if (deck.language !== language) setSession(banks ? newBeginnerSession(banks) : null);
+    setDeck(previous => previous.language === language ? previous : ({
+      ...initialBeginnerEasyDeck(beginnerWords[language]?.length ?? 0), language,
+    }));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
@@ -101,8 +95,8 @@ export default function BeginnerSoundPlay({
     stopBornholmslekSuccessTone();
     setAudioIssue("");
     setRoundIndex(index => index + 1);
-    setFallbackDeck(previous => banks ? previous : advanceBeginnerEasyDeck(previous));
-    setSession(previous => previous && banks ? beginnerAdvance(previous,banks) : previous);
+    setDeck(previous => !banks && previous.language === language ? ({ ...advanceBeginnerEasyDeck(previous), language }) : previous);
+    setSession(previous => previous && banks ? beginnerAdvance(previous, banks) : previous);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
@@ -115,7 +109,7 @@ export default function BeginnerSoundPlay({
       cancelSpeech();
       stopBornholmslekSuccessTone();
       setRoundIndex(previous.roundIndex);
-      setFallbackDeck(previous.fallbackDeck);
+      setDeck(previous.deck);
       setSession(previous.session);
       setGuessedLetters(previous.guessedLetters);
       setWrongGuesses(previous.wrongGuesses);
@@ -126,7 +120,7 @@ export default function BeginnerSoundPlay({
   };
 
   const handleNewWord = () => {
-    newWordUndo.remember({ roundIndex, session, fallbackDeck, guessedLetters: new Set(guessedLetters),
+    newWordUndo.remember({ roundIndex, deck, session, guessedLetters: new Set(guessedLetters),
       wrongGuesses, guessHistory: [...guessHistory], audioIssue });
     next();
   };
