@@ -1,0 +1,157 @@
+{
+  "scope": "Pinned V8 source-only preflight, pending only, no new authorship or content approval; Node adapter syntax checked, not executed. No browser/TTS/device acceptance.",
+  "main": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "base": "9390a1e8d01f8e5e66951e26a8619ce2e87e0e26",
+  "source": "#53 bb2ac10f06571a6fb01016d439cd15e49a34b0e7",
+  "sourceBlob": "310f533d2f0b65dcc75982eec5238829a1b28572",
+  "checks": 1245,
+  "directBefore": 18,
+  "directAfter": 211,
+  "previousPending": 1925,
+  "totalPending": 1932,
+  "supplement": [
+    {
+      "originalId": "sv-remove-part-025",
+      "task": {
+        "id": "sv-remove-part-pr53-vattenskal",
+        "compoundWord": "vattenskål",
+        "removedPart": "vatten",
+        "answer": "skål",
+        "options": [
+          "skål",
+          "bil",
+          "piano"
+        ],
+        "answerExplanation": "Vattenskål utan vatten blir skål."
+      }
+    },
+    {
+      "originalId": "sv-remove-part-031",
+      "task": {
+        "id": "sv-remove-part-pr53-hundkoja",
+        "compoundWord": "hundkoja",
+        "removedPart": "koja",
+        "answer": "hund",
+        "options": [
+          "hund",
+          "mus",
+          "bil"
+        ],
+        "answerExplanation": "Hundkoja utan koja blir hund."
+      }
+    },
+    {
+      "originalId": "sv-remove-part-034",
+      "task": {
+        "id": "sv-remove-part-pr53-snoflinga",
+        "compoundWord": "snöflinga",
+        "removedPart": "flinga",
+        "answer": "snö",
+        "options": [
+          "snö",
+          "buss",
+          "sol"
+        ],
+        "answerExplanation": "Snöflinga utan flinga blir snö."
+      }
+    },
+    {
+      "originalId": "sv-remove-part-039",
+      "task": {
+        "id": "sv-remove-part-pr53-stolben",
+        "compoundWord": "stolben",
+        "removedPart": "ben",
+        "answer": "stol",
+        "options": [
+          "stol",
+          "hund",
+          "mus"
+        ],
+        "answerExplanation": "Stolben utan ben blir stol."
+      }
+    },
+    {
+      "originalId": "sv-remove-part-040",
+      "task": {
+        "id": "sv-remove-part-pr53-batmotor",
+        "compoundWord": "båtmotor",
+        "removedPart": "motor",
+        "answer": "båt",
+        "options": [
+          "båt",
+          "äpple",
+          "tåg"
+        ],
+        "answerExplanation": "Båtmotor utan motor blir båt."
+      }
+    },
+    {
+      "originalId": "sv-remove-part-043",
+      "task": {
+        "id": "sv-remove-part-pr53-bokhylla",
+        "compoundWord": "bokhylla",
+        "removedPart": "hylla",
+        "answer": "bok",
+        "options": [
+          "bok",
+          "katt",
+          "bil"
+        ],
+        "answerExplanation": "Bokhylla utan hylla blir bok."
+      }
+    },
+    {
+      "originalId": "sv-remove-part-049",
+      "task": {
+        "id": "sv-remove-part-pr53-skosnore",
+        "compoundWord": "skosnöre",
+        "removedPart": "snöre",
+        "answer": "sko",
+        "options": [
+          "sko",
+          "bil",
+          "kanin"
+        ],
+        "answerExplanation": "Skosnöre utan snöre blir sko."
+      }
+    }
+  ],
+  "held": [
+    {
+      "task": {
+        "id": "sv-remove-part-026",
+        "compoundWord": "vattenskål",
+        "removedPart": "skål",
+        "answer": "vatten",
+        "options": [
+          "vatten",
+          "katt",
+          "penna"
+        ],
+        "answerExplanation": "Vattenskål utan skål blir vatten."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": false,
+      "reason": "Alternative direction, not independent compound"
+    },
+    {
+      "task": {
+        "id": "sv-remove-part-042",
+        "compoundWord": "dörrklocka",
+        "removedPart": "dörr",
+        "answer": "klocka",
+        "options": [
+          "klocka",
+          "hund",
+          "säng"
+        ],
+        "answerExplanation": "Dörrklocka utan dörr blir klocka."
+      },
+      "directionAlreadyCovered": false,
+      "compoundAlreadyCovered": false,
+      "idCollision": true,
+      "reason": "Clock vs bell picture ambiguity"
+    }
+  ]
+}
