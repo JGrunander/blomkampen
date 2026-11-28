@@ -31,29 +31,7 @@ const categoryLabels = {
 };
 // Explicitly reviewed meaning matches across different concept IDs. Kept in the
 // draft until the Swedish word → Icelandic clue path is approved for release.
-const swedishPeerCandidates = [
-  ['legacy.sv.0178', 'BÄCK', 'is.ordinary.06.11', 'LÆKUR'],
-  ['beginner.sv.20261104.verb.walk', 'GÅ', 'is.ordinary.03.26', 'GANGA'],
-  ['beginner.sv.20261104.verb.smile', 'LE', 'is.ordinary.03.28', 'BROSA'],
-  ['beginner.sv.20261104.verb.give', 'GE', 'is.ordinary.03.32', 'GEFA'],
-  ['beginner.sv.20261104.adjective.big', 'STOR', 'is.ordinary.04.01', 'STÓR'],
-  ['beginner.sv.20261104.adjective.long', 'LÅNG', 'is.ordinary.04.03', 'LANGUR'],
-  ['beginner.sv.20261104.adjective.short', 'KORT', 'is.ordinary.04.04', 'STUTTUR'],
-  ['beginner.sv.20261104.adjective.wide', 'BRED', 'is.ordinary.04.05', 'BREIÐUR'],
-  ['beginner.sv.20261104.adjective.thin', 'TUNN', 'is.ordinary.04.07', 'ÞUNNUR'],
-  ['beginner.sv.20261104.adjective.light', 'LÄTT', 'is.ordinary.04.08', 'LÉTTUR'],
-  ['beginner.sv.20261104.adjective.low', 'LÅG', 'is.ordinary.04.09', 'LÁGUR'],
-  ['beginner.sv.20261104.adjective.hot', 'HET', 'is.ordinary.04.13', 'HEITUR'],
-  ['beginner.sv.20261104.adjective.cold', 'KALL', 'is.ordinary.04.14', 'KALDUR'],
-  ['beginner.sv.20261104.adjective.warm', 'VARM', 'is.ordinary.04.15', 'HLÝR'],
-  ['beginner.sv.20261104.adjective.new', 'NY', 'is.ordinary.04.17', 'NÝR'],
-  ['beginner.sv.20261104.adjective.wet', 'VÅT', 'is.ordinary.04.20', 'BLAUTUR'],
-  ['beginner.sv.20261104.adjective.dry', 'TORR', 'is.ordinary.04.21', 'ÞURR'],
-  ['beginner.sv.20261104.adjective.soft', 'MJUK', 'is.ordinary.04.22', 'MJÚKUR'],
-  ['beginner.sv.20261104.adjective.hard', 'HÅRD', 'is.ordinary.04.23', 'HARÐUR'],
-  ['beginner.sv.20261104.adjective.empty', 'TOM', 'is.ordinary.04.24', 'TÓMUR'],
-  ['beginner.sv.20261104.adjective.weak', 'SVAG', 'is.ordinary.04.27', 'VEIKUR'],
-];
+const swedishPeerCandidates = require('../content/source/icelandic-ordinary-reverse-links.json');
 
 function buildIcelandicStartBank(bank) {
   const sources = selection.sourceBlocks.map(block => require(

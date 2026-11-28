@@ -6,6 +6,7 @@ const loadContent = require('./load-content-module.cjs');
 const selectionPath = 'docs/content-review/icelandic-startbank-selection-20261126.json';
 const {selection} = require('../' + selectionPath);
 const reverseCluesPath = 'content/source/icelandic-ordinary-reverse-clues.json';
+const reverseLinksPath = 'content/source/icelandic-ordinary-reverse-links.json';
 const receiptPath = path.join(root, 'content', 'reviews', 'icelandic-ordinary-release.json');
 const digest = content => createHash('sha256').update(content).digest('hex');
 
@@ -29,6 +30,7 @@ function readReverseClues(bank, draft) {
   const {formatHintText} = loadContent('src/content/hintOrthography.ts');
   const swedish = new Map(bank.entries.filter(isSwedishWord).map(entry => [entry.entryId, entry]));
   const icelandic = publishedIcelandicWords(draft);
+  const icelandicById = new Map(icelandic.entries.map(entry => [entry.entryId, entry]));
   const overrides = new Map();
   for (const row of JSON.parse(fs.readFileSync(path.join(root, reverseCluesPath), 'utf8'))) {
     const {swedishEntryId, icelandicEntryId, answer} = row;
@@ -43,11 +45,31 @@ function readReverseClues(bank, draft) {
     }
     overrides.set(swedishEntryId, {hint, vagueHint});
   }
+  const linkedIcelandicIds = new Set();
+  for (const [swedishId, swedishAnswer, icelandicId, icelandicAnswer] of
+    JSON.parse(fs.readFileSync(path.join(root, reverseLinksPath), 'utf8'))) {
+    const entry = swedish.get(swedishId);
+    const peer = icelandicById.get(icelandicId);
+    if (overrides.has(swedishId) || linkedIcelandicIds.has(icelandicId) ||
+        !entry || entry.acceptedAnswers[0] !== swedishAnswer ||
+        !peer || peer.acceptedAnswers[0] !== icelandicAnswer || entry.partOfSpeech !== peer.partOfSpeech ||
+        entry.hintTranslations?.is || entry.translationEntryIds?.is || equivalentEntry(icelandic, entry, 'is')) {
+      throw new Error(`Invalid Icelandic reverse link for ${swedishId}`);
+    }
+    const hint = formatHintText(peer.hint, 'is');
+    const vagueHint = formatHintText(peer.vagueHint, 'is');
+    if (!hint || !vagueHint || hint === vagueHint) throw new Error(`Missing Icelandic clue pair for ${icelandicId}`);
+    overrides.set(swedishId, {hint, vagueHint});
+    linkedIcelandicIds.add(icelandicId);
+  }
   return Object.fromEntries(overrides);
 }
 
 function icelandicOrdinaryReleaseDigests(bank, draft, reverseClues = readReverseClues(bank, draft)) {
-  const files = [selectionPath, reverseCluesPath, ...selection.sourceBlocks.map(block => `content/source/icelandic-${block}.json`)];
+  const files = [
+    selectionPath, reverseCluesPath, reverseLinksPath,
+    ...selection.sourceBlocks.map(block => `content/source/icelandic-${block}.json`),
+  ];
   const sourceDigest = digest(JSON.stringify(files.map(file => [file, digest(fs.readFileSync(path.join(root, file)))])));
   const {exerciseHint} = loadContent('src/content/exercises.ts');
   const {wordLevelDecisions} = loadContent('src/utils/wordLevels.ts');

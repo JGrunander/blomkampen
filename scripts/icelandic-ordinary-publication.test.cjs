@@ -5,6 +5,7 @@ const loadContent = require('./load-content-module.cjs');
 const {buildIcelandicStartBank} = require('./icelandic-startbank-catalog.cjs');
 const {icelandicOrdinaryReleaseDigests, prepareIcelandicOrdinaryPublication} = require('./icelandic-ordinary-publication.cjs');
 const reverseClueSources = require('../content/source/icelandic-ordinary-reverse-clues.json');
+const reverseLinks = require('../content/source/icelandic-ordinary-reverse-links.json');
 
 const {
   icelandicOrdinaryRelease: previousRelease,
@@ -99,7 +100,7 @@ test('keeps exact Icelandic answers out of the native starter clues', () => {
   }
 });
 
-test('uses the four reviewed pairs only for Swedish answers with Icelandic clues', () => {
+test('uses the four reviewed pairs and the 21 links only for Swedish answers with Icelandic clues', () => {
   const {resolveBuiltIcelandicOrdinaryLaunch} = loadContent('src/content/icelandicOrdinaryRelease.ts');
   const {createIcelandicOrdinaryRoundPicker} = loadContent('src/content/icelandicOrdinaryRounds.ts');
   const {formatHintText} = loadContent('src/content/hintOrthography.ts');
@@ -113,9 +114,27 @@ test('uses the four reviewed pairs only for Swedish answers with Icelandic clues
       return [round.entryId, round];
     },
   ));
+  const linkedEasy = collect('sv', 'is', 'easy');
   const swedish = new Map([...collect('sv', 'is', 'medium'), ...collect('sv', 'is', 'hard')]);
   const icelandic = new Map(['easy', 'medium', 'hard'].flatMap(level => [...collect('is', 'sv', level)]));
-  assert.equal(Object.keys(release.reverseClues).length, 4);
+  assert.equal(Object.keys(release.reverseClues).length, 25);
+  const baselineClues = Object.fromEntries(reverseClueSources.map(({swedishEntryId}) =>
+    [swedishEntryId, release.reverseClues[swedishEntryId]]));
+  const baseline = resolveBuiltIcelandicOrdinaryLaunch(bank, {...release, reverseClues: baselineClues});
+  const baselinePick = createIcelandicOrdinaryRoundPicker(baseline.bank, baseline.review, baseline.levels);
+  assert.equal(linkedEasy.size - baselinePick.countWords('sv', 'easy'), 21);
+  for (const level of ['medium', 'hard']) {
+    assert.equal(pick.countWords('sv', level), baselinePick.countWords('sv', level));
+  }
+  for (const [swedishId, answer, icelandicId] of reverseLinks) {
+    const peer = draft.catalog.entries.find(entry => entry.entryId === icelandicId);
+    const {word, hint, vagueHint} = linkedEasy.get(swedishId);
+    assert.equal(word, answer);
+    assert.equal(hint, formatHintText(peer.hint, 'is'));
+    assert.equal(vagueHint, formatHintText(peer.vagueHint, 'is'));
+    assert.equal(icelandic.get(icelandicId).hint, formatHintText(peer.hintTranslations.sv.hint, 'sv'));
+    assert.equal(bank.entries.find(entry => entry.entryId === swedishId).hintTranslations?.is, undefined);
+  }
   for (const source of reverseClueSources) {
     const {swedishEntryId, icelandicEntryId, answer, hint, vagueHint} = source;
     const reverse = swedish.get(swedishEntryId);
@@ -150,6 +169,14 @@ test('rejects an approval with the original reverse clue wording or a changed Sw
     ? {...entry, acceptedAnswers: ['FARMOR', 'MORMOR']}
     : entry);
   assert.throws(() => prepareIcelandicOrdinaryPublication({...bank, entries}, draft, approval), /Invalid Icelandic reverse clue/);
+  const [linkedSwedishId, , linkedIcelandicId] = reverseLinks[0];
+  const { [linkedSwedishId]: removed, ...withoutLink } = release.reverseClues;
+  const oldLinks = icelandicOrdinaryReleaseDigests(bank, draft, withoutLink);
+  assert.notEqual(oldLinks.gameplayDigest, approval.gameplayDigest);
+  assert.throws(() => prepareIcelandicOrdinaryPublication(bank, draft, {...approval, ...oldLinks}), /does not match/);
+  const relinkedBank = {...bank, entries: bank.entries.map(entry => entry.entryId === linkedSwedishId
+    ? {...entry, translationEntryIds: {...entry.translationEntryIds, is: linkedIcelandicId}} : entry)};
+  assert.throws(() => prepareIcelandicOrdinaryPublication(relinkedBank, draft, approval), /Invalid Icelandic reverse link/);
 });
 
 test('publication validation rejects bypassing the reviewed IDs', () => {
