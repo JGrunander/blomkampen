@@ -25,8 +25,8 @@
     "contrast": "67775b665d704603aca490134ff0f5199c2e0f7d"
   },
   "sourceRows": 51,
-  "pendingRows": 30,
-  "heldRows": 21,
+  "pendingRows": 27,
+  "heldRows": 24,
   "sourceOverlapPolicy": "The older #91 .025 and .026 are the sole pending representatives of the two pairs also in #105 .016 and .018; #105 held rows must never be activated in addition. The current #105 pending projection contains neither pair.",
   "newGroundIds": 0,
   "newMedia": 0,
@@ -146,12 +146,12 @@
       ],
       "options": [
         "seal",
-        "bug",
+        "fish",
         "bat"
       ],
       "phonemes": [
         "l",
-        "g",
+        "ʃ",
         "t"
       ],
       "canonicalOverlap": [],
@@ -410,31 +410,6 @@
       "pictureAccepted": false
     },
     {
-      "id": "soundplay.en-AU.ending.source.021",
-      "cue": "can",
-      "answer": "moon",
-      "finalSound": "n",
-      "originalOptions": [
-        "cat",
-        "rock",
-        "moon"
-      ],
-      "options": [
-        "bee",
-        "rock",
-        "moon"
-      ],
-      "phonemes": [
-        "iː",
-        "k",
-        "n"
-      ],
-      "canonicalOverlap": [],
-      "actualTTSVerified": false,
-      "nativeSpeechApproved": false,
-      "pictureAccepted": false
-    },
-    {
       "id": "soundplay.en-AU.ending.source.023",
       "cue": "tin",
       "answer": "lion",
@@ -620,31 +595,6 @@
       "pictureAccepted": false
     },
     {
-      "id": "soundplay.en-AU.ending.source.038",
-      "cue": "laugh",
-      "answer": "leaf",
-      "finalSound": "f",
-      "originalOptions": [
-        "cat",
-        "leaf",
-        "bee"
-      ],
-      "options": [
-        "cat",
-        "leaf",
-        "bee"
-      ],
-      "phonemes": [
-        "t",
-        "f",
-        "iː"
-      ],
-      "canonicalOverlap": [],
-      "actualTTSVerified": false,
-      "nativeSpeechApproved": false,
-      "pictureAccepted": false
-    },
-    {
       "id": "soundplay.en-AU.ending.source.039",
       "cue": "head",
       "answer": "bed",
@@ -663,31 +613,6 @@
         "t",
         "iː",
         "d"
-      ],
-      "canonicalOverlap": [],
-      "actualTTSVerified": false,
-      "nativeSpeechApproved": false,
-      "pictureAccepted": false
-    },
-    {
-      "id": "soundplay.en-AU.ending.source.040",
-      "cue": "red",
-      "answer": "cloud",
-      "finalSound": "d",
-      "originalOptions": [
-        "cloud",
-        "moon",
-        "ship"
-      ],
-      "options": [
-        "cloud",
-        "moon",
-        "ship"
-      ],
-      "phonemes": [
-        "d",
-        "n",
-        "p"
       ],
       "canonicalOverlap": [],
       "actualTTSVerified": false,
@@ -1068,6 +993,98 @@
       "finalSound": "θ",
       "reason": "Mouth image may be named lips; /s/ instead of /θ/.",
       "overlaps": []
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.021",
+      "cue": "can",
+      "answer": "moon",
+      "options": [
+        "cat",
+        "rock",
+        "moon"
+      ],
+      "finalSound": "n",
+      "reason": "Moon glyph is a crescent; crescent ends /t/. Also rock may be called stone (/n/). Hold until a clear singular moon picture and label are confirmed.",
+      "overlaps": []
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.038",
+      "cue": "laugh",
+      "answer": "leaf",
+      "options": [
+        "cat",
+        "leaf",
+        "bee"
+      ],
+      "finalSound": "f",
+      "reason": "Leaf glyph can denote leaves, with /z/ instead of /f/. Hold for unambiguous singular picture.",
+      "overlaps": []
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.040",
+      "cue": "red",
+      "answer": "cloud",
+      "options": [
+        "cloud",
+        "moon",
+        "ship"
+      ],
+      "finalSound": "d",
+      "reason": "Cloud glyph may be labelled clouds (/z/), not cloud (/d/). Hold for singular picture naming.",
+      "overlaps": []
     }
-  ]
+  ],
+  "followUp20261129": {
+    "parent": "05429eadef2b4affe3d135fbf2bec91467644ad4",
+    "revisions": [
+      {
+        "id": "soundplay.en-AU.ending.source.006",
+        "before": [
+          "seal",
+          "bug",
+          "bat"
+        ],
+        "after": [
+          "seal",
+          "fish",
+          "bat"
+        ],
+        "reason": "Bug glyph is a caterpillar; insect ends /t/. Fish ends /ʃ/ and is distinct."
+      },
+      {
+        "id": "soundplay.en-AU.ending.source.021",
+        "before": [
+          "bee",
+          "rock",
+          "moon"
+        ],
+        "after": null,
+        "reason": "Moon glyph is a crescent; crescent ends /t/. Also rock may be called stone (/n/). Hold until a clear singular moon picture and label are confirmed."
+      },
+      {
+        "id": "soundplay.en-AU.ending.source.038",
+        "before": [
+          "cat",
+          "leaf",
+          "bee"
+        ],
+        "after": null,
+        "reason": "Leaf glyph can denote leaves, with /z/ instead of /f/. Hold for unambiguous singular picture."
+      },
+      {
+        "id": "soundplay.en-AU.ending.source.040",
+        "before": [
+          "cloud",
+          "moon",
+          "ship"
+        ],
+        "after": null,
+        "reason": "Cloud glyph may be labelled clouds (/z/), not cloud (/d/). Hold for singular picture naming."
+      }
+    ],
+    "previousReportBlob": "e861f6d9592fff553c0bea3a4b14ac1686428d6e",
+    "priorScopedChecksExecuted": 461,
+    "scope": "Editorial picture naming; no actual child picture or TTS acceptance.",
+    "serializationChecksExecuted": 201
+  }
 }
