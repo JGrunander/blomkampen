@@ -1,0 +1,2710 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "mode": "ending",
+  "createdDate": "2026-11-23",
+  "scheduledPass": "2026-11-23T18:46:00+01:00",
+  "owner": ":46",
+  "baseMainSha": "06fc544822c4979dde468b6ad294612c014c8d27",
+  "sourceStatus": "isolated-unactivated-editorial-draft",
+  "sourceComparison": {
+    "againstMainFile": "src/content/englishListeningPath.json",
+    "mainBlobSha": "687fdd900f262d31f368119ba7a7b5e02ea54189",
+    "mainEndingPairs": 96,
+    "relatedDrafts": [
+      {
+        "pr": 91,
+        "file": "src/content/soundPlay/en-AU-final-sounds-20261122-1603-draft.json",
+        "blobSha": "423f1f1129192d14b385c471ac7da5541dc3f89e",
+        "entries": 51
+      },
+      {
+        "pr": 105,
+        "file": "src/content/soundPlay/en-au-ending-50-20261123-draft.json",
+        "blobSha": "ce91012931d26418be8bc90b83d80f8876b0fcac",
+        "entries": 50
+      }
+    ],
+    "comparedDistinctExistingCueCount": 134,
+    "sourceCueDedupComplete": true
+  },
+  "counts": {
+    "sourceCandidates": 50,
+    "confirmedPlayableAdded": 0,
+    "mediaAdded": 0,
+    "phonemeGroups": 10,
+    "correctPositions": [
+      17,
+      17,
+      16
+    ]
+  },
+  "acceptance": {
+    "editorialSourceStructure": true,
+    "individualPreliminaryPhonology": true,
+    "nativeEnAUSpeaker": false,
+    "actualEnAUTTS": false,
+    "visualPictureAssetReview": false,
+    "nodeTestExecuted": false,
+    "reactVitest": false,
+    "typeCheck": false,
+    "productionBuild": false,
+    "realBrowser": false,
+    "physicalIPad": false,
+    "playable": false
+  },
+  "countingPolicy": "One unique spoken cue with a distinct explicit correct-picture task is one independent source candidate. Shuffle/answer order is not an additional basic exercise.",
+  "entries": [
+    {
+      "id": "soundplay.en-AU.ending.source.101",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "basket",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"basket\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "cat",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "mouse",
+          "emoji": "🐁",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The second syllable ends in a distinct /t/.",
+      "incorrectOptions": [
+        {
+          "word": "dog",
+          "phoneme": "g",
+          "reason": "\"dog\" ends in /g/, not /t/."
+        },
+        {
+          "word": "mouse",
+          "phoneme": "s",
+          "reason": "\"mouse\" ends in /s/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.102",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "helmet",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"helmet\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "boat",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "pig",
+          "emoji": "🐖",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "boat",
+          "emoji": "⛵",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "ice",
+          "emoji": "🧊",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The unstressed final syllable still ends in /t/.",
+      "incorrectOptions": [
+        {
+          "word": "pig",
+          "phoneme": "g",
+          "reason": "\"pig\" ends in /g/, not /t/."
+        },
+        {
+          "word": "ice",
+          "phoneme": "s",
+          "reason": "\"ice\" ends in /s/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.103",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "robot",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"robot\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "goat",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "frog",
+          "emoji": "🐸",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "dress",
+          "emoji": "👗",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "emoji": "🐐",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "Listen for the final /t/, not the first /r/.",
+      "incorrectOptions": [
+        {
+          "word": "frog",
+          "phoneme": "g",
+          "reason": "\"frog\" ends in /g/, not /t/."
+        },
+        {
+          "word": "dress",
+          "phoneme": "s",
+          "reason": "\"dress\" ends in /s/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.104",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "biscuit",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"biscuit\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "rat",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "rat",
+          "emoji": "🐀",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bug",
+          "emoji": "🐛",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "house",
+          "emoji": "🏠",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The final consonant is /t/; Australian vowel quality is irrelevant.",
+      "incorrectOptions": [
+        {
+          "word": "bug",
+          "phoneme": "g",
+          "reason": "\"bug\" ends in /g/, not /t/."
+        },
+        {
+          "word": "house",
+          "phoneme": "s",
+          "reason": "\"house\" ends in /s/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.105",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "pocket",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"pocket\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "kite",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "leg",
+          "emoji": "🦵",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "kite",
+          "emoji": "🪁",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bus",
+          "emoji": "🚌",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "Check final /t/ after its unstressed syllable.",
+      "incorrectOptions": [
+        {
+          "word": "leg",
+          "phoneme": "g",
+          "reason": "\"leg\" ends in /g/, not /t/."
+        },
+        {
+          "word": "bus",
+          "phoneme": "s",
+          "reason": "\"bus\" ends in /s/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.106",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "lamp",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"lamp\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "ship",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "sun",
+          "emoji": "☀️",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "shell",
+          "emoji": "🐚",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "ship",
+          "emoji": "🚢",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final /p/ follows /m/.",
+      "incorrectOptions": [
+        {
+          "word": "sun",
+          "phoneme": "n",
+          "reason": "\"sun\" ends in /n/, not /p/."
+        },
+        {
+          "word": "shell",
+          "phoneme": "l",
+          "reason": "\"shell\" ends in /l/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.107",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "hop",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"hop\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "soap",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "seal",
+          "emoji": "🦭",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The short spoken word ends in /p/.",
+      "incorrectOptions": [
+        {
+          "word": "moon",
+          "phoneme": "n",
+          "reason": "\"moon\" ends in /n/, not /p/."
+        },
+        {
+          "word": "seal",
+          "phoneme": "l",
+          "reason": "\"seal\" ends in /l/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.108",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "jump",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"jump\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "laptop",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "pen",
+          "emoji": "🖊",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "laptop",
+          "emoji": "💻",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "wheel",
+          "emoji": "🛞",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The consonant cluster ends in /p/.",
+      "incorrectOptions": [
+        {
+          "word": "pen",
+          "phoneme": "n",
+          "reason": "\"pen\" ends in /n/, not /p/."
+        },
+        {
+          "word": "wheel",
+          "phoneme": "l",
+          "reason": "\"wheel\" ends in /l/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.109",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "tap",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"tap\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "clamp",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "lion",
+          "emoji": "🦁",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "snail",
+          "emoji": "🐌",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "clamp",
+          "emoji": "🗜",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final stop is voiceless /p/.",
+      "incorrectOptions": [
+        {
+          "word": "lion",
+          "phoneme": "n",
+          "reason": "\"lion\" ends in /n/, not /p/."
+        },
+        {
+          "word": "snail",
+          "phoneme": "l",
+          "reason": "\"snail\" ends in /l/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.110",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "clip",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"clip\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "envelope",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "envelope",
+          "emoji": "✉",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "emoji": "🚆",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The consonant cluster ends with /p/.",
+      "incorrectOptions": [
+        {
+          "word": "train",
+          "phoneme": "n",
+          "reason": "\"train\" ends in /n/, not /p/."
+        },
+        {
+          "word": "bell",
+          "phoneme": "l",
+          "reason": "\"bell\" ends in /l/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.111",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "picnic",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"picnic\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "duck",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "ram",
+          "emoji": "🐏",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "duck",
+          "emoji": "🦆",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "wolf",
+          "emoji": "🐺",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The final unstressed syllable ends in /k/.",
+      "incorrectOptions": [
+        {
+          "word": "ram",
+          "phoneme": "m",
+          "reason": "\"ram\" ends in /m/, not /k/."
+        },
+        {
+          "word": "wolf",
+          "phoneme": "f",
+          "reason": "\"wolf\" ends in /f/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.112",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "brick",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"brick\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "rock",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "scarf",
+          "emoji": "🧣",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "emoji": "🪨",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The word ends in /k/ following /rɪ/.",
+      "incorrectOptions": [
+        {
+          "word": "drum",
+          "phoneme": "m",
+          "reason": "\"drum\" ends in /m/, not /k/."
+        },
+        {
+          "word": "scarf",
+          "phoneme": "f",
+          "reason": "\"scarf\" ends in /f/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.113",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "shark",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"shark\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "book",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "worm",
+          "emoji": "🪱",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "giraffe",
+          "emoji": "🦒",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "Non-rhotic Australian English still ends this word with /k/.",
+      "incorrectOptions": [
+        {
+          "word": "worm",
+          "phoneme": "m",
+          "reason": "\"worm\" ends in /m/, not /k/."
+        },
+        {
+          "word": "giraffe",
+          "phoneme": "f",
+          "reason": "\"giraffe\" ends in /f/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.114",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "music",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"music\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "sock",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "mushroom",
+          "emoji": "🍄",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "sock",
+          "emoji": "🧦",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The final consonant is /k/ in standard spoken English.",
+      "incorrectOptions": [
+        {
+          "word": "mushroom",
+          "phoneme": "m",
+          "reason": "\"mushroom\" ends in /m/, not /k/."
+        },
+        {
+          "word": "leaf",
+          "phoneme": "f",
+          "reason": "\"leaf\" ends in /f/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.115",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "chalk",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"chalk\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "hook",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "broom",
+          "emoji": "🧹",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "hook",
+          "emoji": "🪝",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "Final /k/ is audible despite the silent written l.",
+      "incorrectOptions": [
+        {
+          "word": "broom",
+          "phoneme": "m",
+          "reason": "\"broom\" ends in /m/, not /k/."
+        },
+        {
+          "word": "leaf",
+          "phoneme": "f",
+          "reason": "\"leaf\" ends in /f/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.116",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "hug",
+      "cueFinalIPA": "/g/",
+      "spokenPrompt": "Listen to \"hug\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "dog",
+      "answerFinalIPA": "/g/",
+      "pictureChoices": [
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bus",
+          "emoji": "🚌",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "cloud",
+          "emoji": "☁",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The final sound is voiced /g/, not /k/.",
+      "incorrectOptions": [
+        {
+          "word": "bus",
+          "phoneme": "s",
+          "reason": "\"bus\" ends in /s/, not /g/."
+        },
+        {
+          "word": "cloud",
+          "phoneme": "d",
+          "reason": "\"cloud\" ends in /d/, not /g/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.117",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "plug",
+      "cueFinalIPA": "/g/",
+      "spokenPrompt": "Listen to \"plug\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "pig",
+      "answerFinalIPA": "/g/",
+      "pictureChoices": [
+        {
+          "word": "mouse",
+          "emoji": "🐁",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "emoji": "🐖",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bread",
+          "emoji": "🍞",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The consonant cluster ends with voiced /g/.",
+      "incorrectOptions": [
+        {
+          "word": "mouse",
+          "phoneme": "s",
+          "reason": "\"mouse\" ends in /s/, not /g/."
+        },
+        {
+          "word": "bread",
+          "phoneme": "d",
+          "reason": "\"bread\" ends in /d/, not /g/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.118",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "rug",
+      "cueFinalIPA": "/g/",
+      "spokenPrompt": "Listen to \"rug\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "frog",
+      "answerFinalIPA": "/g/",
+      "pictureChoices": [
+        {
+          "word": "ice",
+          "emoji": "🧊",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "wood",
+          "emoji": "🪵",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "frog",
+          "emoji": "🐸",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The word ends with voiced /g/.",
+      "incorrectOptions": [
+        {
+          "word": "ice",
+          "phoneme": "s",
+          "reason": "\"ice\" ends in /s/, not /g/."
+        },
+        {
+          "word": "wood",
+          "phoneme": "d",
+          "reason": "\"wood\" ends in /d/, not /g/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.119",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "wig",
+      "cueFinalIPA": "/g/",
+      "spokenPrompt": "Listen to \"wig\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "bug",
+      "answerFinalIPA": "/g/",
+      "pictureChoices": [
+        {
+          "word": "bug",
+          "emoji": "🐛",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "dress",
+          "emoji": "👗",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bird",
+          "emoji": "🐦",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The word ends with voiced /g/.",
+      "incorrectOptions": [
+        {
+          "word": "dress",
+          "phoneme": "s",
+          "reason": "\"dress\" ends in /s/, not /g/."
+        },
+        {
+          "word": "bird",
+          "phoneme": "d",
+          "reason": "\"bird\" ends in /d/, not /g/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.120",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "big",
+      "cueFinalIPA": "/g/",
+      "spokenPrompt": "Listen to \"big\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "leg",
+      "answerFinalIPA": "/g/",
+      "pictureChoices": [
+        {
+          "word": "house",
+          "emoji": "🏠",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leg",
+          "emoji": "🦵",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bed",
+          "emoji": "🛏",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The word ends with voiced /g/.",
+      "incorrectOptions": [
+        {
+          "word": "house",
+          "phoneme": "s",
+          "reason": "\"house\" ends in /s/, not /g/."
+        },
+        {
+          "word": "bed",
+          "phoneme": "d",
+          "reason": "\"bed\" ends in /d/, not /g/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.121",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "ribbon",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"ribbon\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "sun",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "boat",
+          "emoji": "⛵",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "sun",
+          "emoji": "☀️",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final syllable finishes on /n/.",
+      "incorrectOptions": [
+        {
+          "word": "bell",
+          "phoneme": "l",
+          "reason": "\"bell\" ends in /l/, not /n/."
+        },
+        {
+          "word": "boat",
+          "phoneme": "t",
+          "reason": "\"boat\" ends in /t/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.122",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "seven",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"seven\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "moon",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "shell",
+          "emoji": "🐚",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "emoji": "🐐",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The last audible consonant is /n/.",
+      "incorrectOptions": [
+        {
+          "word": "shell",
+          "phoneme": "l",
+          "reason": "\"shell\" ends in /l/, not /n/."
+        },
+        {
+          "word": "goat",
+          "phoneme": "t",
+          "reason": "\"goat\" ends in /t/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.123",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "lemon",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"lemon\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "pen",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "seal",
+          "emoji": "🦭",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "pen",
+          "emoji": "🖊",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "rat",
+          "emoji": "🐀",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The last audible consonant is /n/.",
+      "incorrectOptions": [
+        {
+          "word": "seal",
+          "phoneme": "l",
+          "reason": "\"seal\" ends in /l/, not /n/."
+        },
+        {
+          "word": "rat",
+          "phoneme": "t",
+          "reason": "\"rat\" ends in /t/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.124",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "oven",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"oven\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "lion",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "wheel",
+          "emoji": "🛞",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "kite",
+          "emoji": "🪁",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "lion",
+          "emoji": "🦁",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The word ends in /n/ after an unstressed vowel.",
+      "incorrectOptions": [
+        {
+          "word": "wheel",
+          "phoneme": "l",
+          "reason": "\"wheel\" ends in /l/, not /n/."
+        },
+        {
+          "word": "kite",
+          "phoneme": "t",
+          "reason": "\"kite\" ends in /t/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.125",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "garden",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"garden\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "train",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "train",
+          "emoji": "🚆",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "snail",
+          "emoji": "🐌",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "Non-rhotic en-AU still ends this word in /n/.",
+      "incorrectOptions": [
+        {
+          "word": "snail",
+          "phoneme": "l",
+          "reason": "\"snail\" ends in /l/, not /n/."
+        },
+        {
+          "word": "cat",
+          "phoneme": "t",
+          "reason": "\"cat\" ends in /t/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.126",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bottom",
+      "cueFinalIPA": "/m/",
+      "spokenPrompt": "Listen to \"bottom\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "ram",
+      "answerFinalIPA": "/m/",
+      "pictureChoices": [
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "ram",
+          "emoji": "🐏",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The final consonant /m/ is audible after the unstressed vowel.",
+      "incorrectOptions": [
+        {
+          "word": "leaf",
+          "phoneme": "f",
+          "reason": "\"leaf\" ends in /f/, not /m/."
+        },
+        {
+          "word": "soap",
+          "phoneme": "p",
+          "reason": "\"soap\" ends in /p/, not /m/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.127",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "dream",
+      "cueFinalIPA": "/m/",
+      "spokenPrompt": "Listen to \"dream\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "drum",
+      "answerFinalIPA": "/m/",
+      "pictureChoices": [
+        {
+          "word": "wolf",
+          "emoji": "🐺",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "laptop",
+          "emoji": "💻",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final voiced nasal is /m/.",
+      "incorrectOptions": [
+        {
+          "word": "wolf",
+          "phoneme": "f",
+          "reason": "\"wolf\" ends in /f/, not /m/."
+        },
+        {
+          "word": "laptop",
+          "phoneme": "p",
+          "reason": "\"laptop\" ends in /p/, not /m/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.128",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "broom",
+      "cueFinalIPA": "/m/",
+      "spokenPrompt": "Listen to \"broom\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "worm",
+      "answerFinalIPA": "/m/",
+      "pictureChoices": [
+        {
+          "word": "worm",
+          "emoji": "🪱",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "scarf",
+          "emoji": "🧣",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "clamp",
+          "emoji": "🗜",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The final voiced nasal is /m/.",
+      "incorrectOptions": [
+        {
+          "word": "scarf",
+          "phoneme": "f",
+          "reason": "\"scarf\" ends in /f/, not /m/."
+        },
+        {
+          "word": "clamp",
+          "phoneme": "p",
+          "reason": "\"clamp\" ends in /p/, not /m/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.129",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "cream",
+      "cueFinalIPA": "/m/",
+      "spokenPrompt": "Listen to \"cream\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "mushroom",
+      "answerFinalIPA": "/m/",
+      "pictureChoices": [
+        {
+          "word": "giraffe",
+          "emoji": "🦒",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "mushroom",
+          "emoji": "🍄",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "envelope",
+          "emoji": "✉",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The final consonant is /m/.",
+      "incorrectOptions": [
+        {
+          "word": "giraffe",
+          "phoneme": "f",
+          "reason": "\"giraffe\" ends in /f/, not /m/."
+        },
+        {
+          "word": "envelope",
+          "phoneme": "p",
+          "reason": "\"envelope\" ends in /p/, not /m/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.130",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "foam",
+      "cueFinalIPA": "/m/",
+      "spokenPrompt": "Listen to \"foam\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "broom",
+      "answerFinalIPA": "/m/",
+      "pictureChoices": [
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "ship",
+          "emoji": "🚢",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "broom",
+          "emoji": "🧹",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final consonant is /m/.",
+      "incorrectOptions": [
+        {
+          "word": "leaf",
+          "phoneme": "f",
+          "reason": "\"leaf\" ends in /f/, not /m/."
+        },
+        {
+          "word": "ship",
+          "phoneme": "p",
+          "reason": "\"ship\" ends in /p/, not /m/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.131",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "necklace",
+      "cueFinalIPA": "/s/",
+      "spokenPrompt": "Listen to \"necklace\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "bus",
+      "answerFinalIPA": "/s/",
+      "pictureChoices": [
+        {
+          "word": "bus",
+          "emoji": "🚌",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bed",
+          "emoji": "🛏",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "emoji": "🪨",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The ending is /s/, not the /z/ of some plurals.",
+      "incorrectOptions": [
+        {
+          "word": "bed",
+          "phoneme": "d",
+          "reason": "\"bed\" ends in /d/, not /s/."
+        },
+        {
+          "word": "rock",
+          "phoneme": "k",
+          "reason": "\"rock\" ends in /k/, not /s/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.132",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "palace",
+      "cueFinalIPA": "/s/",
+      "spokenPrompt": "Listen to \"palace\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "mouse",
+      "answerFinalIPA": "/s/",
+      "pictureChoices": [
+        {
+          "word": "cloud",
+          "emoji": "☁",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "mouse",
+          "emoji": "🐁",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The word ends in /s/ despite its written ce.",
+      "incorrectOptions": [
+        {
+          "word": "cloud",
+          "phoneme": "d",
+          "reason": "\"cloud\" ends in /d/, not /s/."
+        },
+        {
+          "word": "book",
+          "phoneme": "k",
+          "reason": "\"book\" ends in /k/, not /s/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.133",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "lettuce",
+      "cueFinalIPA": "/s/",
+      "spokenPrompt": "Listen to \"lettuce\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "ice",
+      "answerFinalIPA": "/s/",
+      "pictureChoices": [
+        {
+          "word": "bread",
+          "emoji": "🍞",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "sock",
+          "emoji": "🧦",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "ice",
+          "emoji": "🧊",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The last consonant is /s/.",
+      "incorrectOptions": [
+        {
+          "word": "bread",
+          "phoneme": "d",
+          "reason": "\"bread\" ends in /d/, not /s/."
+        },
+        {
+          "word": "sock",
+          "phoneme": "k",
+          "reason": "\"sock\" ends in /k/, not /s/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.134",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "promise",
+      "cueFinalIPA": "/s/",
+      "spokenPrompt": "Listen to \"promise\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "dress",
+      "answerFinalIPA": "/s/",
+      "pictureChoices": [
+        {
+          "word": "dress",
+          "emoji": "👗",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "wood",
+          "emoji": "🪵",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "hook",
+          "emoji": "🪝",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The word finishes with /s/ in the unstressed syllable.",
+      "incorrectOptions": [
+        {
+          "word": "wood",
+          "phoneme": "d",
+          "reason": "\"wood\" ends in /d/, not /s/."
+        },
+        {
+          "word": "hook",
+          "phoneme": "k",
+          "reason": "\"hook\" ends in /k/, not /s/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.135",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "compass",
+      "cueFinalIPA": "/s/",
+      "spokenPrompt": "Listen to \"compass\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "house",
+      "answerFinalIPA": "/s/",
+      "pictureChoices": [
+        {
+          "word": "bird",
+          "emoji": "🐦",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "house",
+          "emoji": "🏠",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "duck",
+          "emoji": "🦆",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The final consonant is /s/ after its unstressed vowel.",
+      "incorrectOptions": [
+        {
+          "word": "bird",
+          "phoneme": "d",
+          "reason": "\"bird\" ends in /d/, not /s/."
+        },
+        {
+          "word": "duck",
+          "phoneme": "k",
+          "reason": "\"duck\" ends in /k/, not /s/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.136",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "tunnel",
+      "cueFinalIPA": "/l/",
+      "spokenPrompt": "Listen to \"tunnel\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "bell",
+      "answerFinalIPA": "/l/",
+      "pictureChoices": [
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "emoji": "🐖",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final sonorant is /l/.",
+      "incorrectOptions": [
+        {
+          "word": "cat",
+          "phoneme": "t",
+          "reason": "\"cat\" ends in /t/, not /l/."
+        },
+        {
+          "word": "pig",
+          "phoneme": "g",
+          "reason": "\"pig\" ends in /g/, not /l/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.137",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "camel",
+      "cueFinalIPA": "/l/",
+      "spokenPrompt": "Listen to \"camel\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "shell",
+      "answerFinalIPA": "/l/",
+      "pictureChoices": [
+        {
+          "word": "shell",
+          "emoji": "🐚",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "boat",
+          "emoji": "⛵",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "frog",
+          "emoji": "🐸",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The final sonorant is /l/.",
+      "incorrectOptions": [
+        {
+          "word": "boat",
+          "phoneme": "t",
+          "reason": "\"boat\" ends in /t/, not /l/."
+        },
+        {
+          "word": "frog",
+          "phoneme": "g",
+          "reason": "\"frog\" ends in /g/, not /l/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.138",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "towel",
+      "cueFinalIPA": "/l/",
+      "spokenPrompt": "Listen to \"towel\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "seal",
+      "answerFinalIPA": "/l/",
+      "pictureChoices": [
+        {
+          "word": "goat",
+          "emoji": "🐐",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "seal",
+          "emoji": "🦭",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bug",
+          "emoji": "🐛",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The final audible consonant is /l/; the vowel sequence varies.",
+      "incorrectOptions": [
+        {
+          "word": "goat",
+          "phoneme": "t",
+          "reason": "\"goat\" ends in /t/, not /l/."
+        },
+        {
+          "word": "bug",
+          "phoneme": "g",
+          "reason": "\"bug\" ends in /g/, not /l/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.139",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "travel",
+      "cueFinalIPA": "/l/",
+      "spokenPrompt": "Listen to \"travel\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "wheel",
+      "answerFinalIPA": "/l/",
+      "pictureChoices": [
+        {
+          "word": "rat",
+          "emoji": "🐀",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leg",
+          "emoji": "🦵",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "wheel",
+          "emoji": "🛞",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final sonorant is /l/.",
+      "incorrectOptions": [
+        {
+          "word": "rat",
+          "phoneme": "t",
+          "reason": "\"rat\" ends in /t/, not /l/."
+        },
+        {
+          "word": "leg",
+          "phoneme": "g",
+          "reason": "\"leg\" ends in /g/, not /l/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.140",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "pencil",
+      "cueFinalIPA": "/l/",
+      "spokenPrompt": "Listen to \"pencil\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "snail",
+      "answerFinalIPA": "/l/",
+      "pictureChoices": [
+        {
+          "word": "snail",
+          "emoji": "🐌",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "kite",
+          "emoji": "🪁",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The final sonorant is /l/.",
+      "incorrectOptions": [
+        {
+          "word": "kite",
+          "phoneme": "t",
+          "reason": "\"kite\" ends in /t/, not /l/."
+        },
+        {
+          "word": "dog",
+          "phoneme": "g",
+          "reason": "\"dog\" ends in /g/, not /l/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.141",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "cliff",
+      "cueFinalIPA": "/f/",
+      "spokenPrompt": "Listen to \"cliff\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "leaf",
+      "answerFinalIPA": "/f/",
+      "pictureChoices": [
+        {
+          "word": "ship",
+          "emoji": "🚢",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The word ends in voiceless /f/.",
+      "incorrectOptions": [
+        {
+          "word": "ship",
+          "phoneme": "p",
+          "reason": "\"ship\" ends in /p/, not /f/."
+        },
+        {
+          "word": "moon",
+          "phoneme": "n",
+          "reason": "\"moon\" ends in /n/, not /f/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.142",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "golf",
+      "cueFinalIPA": "/f/",
+      "spokenPrompt": "Listen to \"golf\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "wolf",
+      "answerFinalIPA": "/f/",
+      "pictureChoices": [
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "pen",
+          "emoji": "🖊",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "wolf",
+          "emoji": "🐺",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final consonant is /f/ in common en-AU pronunciation.",
+      "incorrectOptions": [
+        {
+          "word": "soap",
+          "phoneme": "p",
+          "reason": "\"soap\" ends in /p/, not /f/."
+        },
+        {
+          "word": "pen",
+          "phoneme": "n",
+          "reason": "\"pen\" ends in /n/, not /f/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.143",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "puff",
+      "cueFinalIPA": "/f/",
+      "spokenPrompt": "Listen to \"puff\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "scarf",
+      "answerFinalIPA": "/f/",
+      "pictureChoices": [
+        {
+          "word": "scarf",
+          "emoji": "🧣",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "laptop",
+          "emoji": "💻",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "lion",
+          "emoji": "🦁",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The final consonant is /f/.",
+      "incorrectOptions": [
+        {
+          "word": "laptop",
+          "phoneme": "p",
+          "reason": "\"laptop\" ends in /p/, not /f/."
+        },
+        {
+          "word": "lion",
+          "phoneme": "n",
+          "reason": "\"lion\" ends in /n/, not /f/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.144",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "giraffe",
+      "cueFinalIPA": "/f/",
+      "spokenPrompt": "Listen to \"giraffe\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "giraffe",
+      "answerFinalIPA": "/f/",
+      "pictureChoices": [
+        {
+          "word": "clamp",
+          "emoji": "🗜",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "giraffe",
+          "emoji": "🦒",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "emoji": "🚆",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The final sound is /f/ despite the spelling.",
+      "incorrectOptions": [
+        {
+          "word": "clamp",
+          "phoneme": "p",
+          "reason": "\"clamp\" ends in /p/, not /f/."
+        },
+        {
+          "word": "train",
+          "phoneme": "n",
+          "reason": "\"train\" ends in /n/, not /f/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.145",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "safe",
+      "cueFinalIPA": "/f/",
+      "spokenPrompt": "Listen to \"safe\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "leaf",
+      "answerFinalIPA": "/f/",
+      "pictureChoices": [
+        {
+          "word": "envelope",
+          "emoji": "✉",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "sun",
+          "emoji": "☀️",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final sound is /f/ despite its silent e.",
+      "incorrectOptions": [
+        {
+          "word": "envelope",
+          "phoneme": "p",
+          "reason": "\"envelope\" ends in /p/, not /f/."
+        },
+        {
+          "word": "sun",
+          "phoneme": "n",
+          "reason": "\"sun\" ends in /n/, not /f/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.146",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "sword",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"sword\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "bed",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "bed",
+          "emoji": "🛏",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "duck",
+          "emoji": "🦆",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The w is silent; word-final consonant is /d/.",
+      "incorrectOptions": [
+        {
+          "word": "duck",
+          "phoneme": "k",
+          "reason": "\"duck\" ends in /k/, not /d/."
+        },
+        {
+          "word": "drum",
+          "phoneme": "m",
+          "reason": "\"drum\" ends in /m/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.147",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "slide",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"slide\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "cloud",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "rock",
+          "emoji": "🪨",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "cloud",
+          "emoji": "☁",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "worm",
+          "emoji": "🪱",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "The final voiced stop is /d/.",
+      "incorrectOptions": [
+        {
+          "word": "rock",
+          "phoneme": "k",
+          "reason": "\"rock\" ends in /k/, not /d/."
+        },
+        {
+          "word": "worm",
+          "phoneme": "m",
+          "reason": "\"worm\" ends in /m/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.148",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "kid",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"kid\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "bread",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "mushroom",
+          "emoji": "🍄",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bread",
+          "emoji": "🍞",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "The final voiced stop is /d/.",
+      "incorrectOptions": [
+        {
+          "word": "book",
+          "phoneme": "k",
+          "reason": "\"book\" ends in /k/, not /d/."
+        },
+        {
+          "word": "mushroom",
+          "phoneme": "m",
+          "reason": "\"mushroom\" ends in /m/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.149",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "playground",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"playground\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "wood",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "wood",
+          "emoji": "🪵",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "sock",
+          "emoji": "🧦",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "broom",
+          "emoji": "🧹",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "The final sound is /d/.",
+      "incorrectOptions": [
+        {
+          "word": "sock",
+          "phoneme": "k",
+          "reason": "\"sock\" ends in /k/, not /d/."
+        },
+        {
+          "word": "broom",
+          "phoneme": "m",
+          "reason": "\"broom\" ends in /m/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.150",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "beard",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"beard\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "bird",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "hook",
+          "emoji": "🪝",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bird",
+          "emoji": "🐦",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "ram",
+          "emoji": "🐏",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "Non-rhotic Australian pronunciation ends with /d/.",
+      "incorrectOptions": [
+        {
+          "word": "hook",
+          "phoneme": "k",
+          "reason": "\"hook\" ends in /k/, not /d/."
+        },
+        {
+          "word": "ram",
+          "phoneme": "m",
+          "reason": "\"ram\" ends in /m/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    }
+  ]
+}
