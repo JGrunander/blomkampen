@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { soundTapReveal } from "../content/soundTapReveal";
+import { finnishTapRounds } from "../content/finnishListeningPath";
 import { chineseSentenceSource } from "../content/chineseListeningPath";
 import { norwegianSyllableSource } from "../content/norwegianListeningPath";
 import { swedishSyllableCounts } from "../content/swedishListeningPath";
@@ -123,4 +124,30 @@ it("keeps the whole word together if the source has no verified breaks", () => {
   const reveal=soundTapReveal(round,"en");
   expect(reveal?.exactBreaks).toBe(false);
   expect(reveal?.parts).toEqual(["helikopter"]);
+});
+
+it("preserves authored Finnish syllable boundaries in every existing clap round", () => {
+  const rounds = finnishTapRounds();
+  expect(rounds.length).toBeGreaterThanOrEqual(236);
+  expect(new Set(rounds.map(round => round[0])).size).toBe(rounds.length);
+  for (const round of rounds) {
+    const parts = round[3]?.answerUnits;
+    expect(parts, round[0]).toBeDefined();
+    expect(parts?.length, round[0]).toBe(round[3]?.taps);
+    expect(parts?.join(""), round[0]).toBe(round[0]);
+    const reveal = soundTapReveal(round, "fi");
+    expect(reveal?.exactBreaks, round[0]).toBe(true);
+    expect(reveal?.parts, round[0]).toEqual(parts);
+    expect(reveal?.countLabel, round[0]).toBe(round[3]?.taps === 1 ? "1 tavu" : `${round[3]?.taps} tavua`);
+  }
+  for (const [word, parts] of [
+    ["yö", ["yö"]],
+    ["vesi", ["ve", "si"]],
+    ["matto", ["mat", "to"]],
+    ["kengät", ["ken", "gät"]],
+  ] as const) {
+    const round = rounds.find(row => row[0] === word);
+    expect(round, word).toBeDefined();
+    expect(soundTapReveal(round!, "fi")?.parts).toEqual(parts);
+  }
 });
