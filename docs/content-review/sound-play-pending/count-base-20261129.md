@@ -1,0 +1,13 @@
+# Språklekar :46 — 2026-11-29 02:46 — count-base and pending-union
+
+Reservation #118 / 7249064587. Read main 173dce405abe1fb08af519b2f4a4b58e3e2ef608; candidate e516acb2cad706790ebf872996807a42c7ba05a4. No approved-bank edits.
+
+## Actually executed on retrieved source blobs (V8)
+
+- All 23 pinned pending banks were checked in three disjoint language/mode partitions: six count/memory banks (1,428 IDs/keys; 250 distinct unordered memory sets), eight rhyme/ending banks including held replacements (249 IDs/keys), nine odd-onset/removal/compound banks including en-AU and held replacements (467 IDs/keys). Zero collisions within each partition. Bank IDs and task ID prefix families are disjoint between partitions; registry keys contain distinct mode groups. Thus 2,144 source IDs/keys in the scoped inventory. A single 23-bank invocation of the older script could not run within connector call limits; these are partitioned checks, not a complete project checkout. 2,081 ordinary sv/fi, 24 held replacements, 39 en-AU; none are new authored work or approved by these tests.
+- Executed Swedish source tapRounds function with its real two source arrays, TS annotations removed. Compared normalized question keys and facit against the 500+500 pending rows. Base 132 sentence and 138 syllable; zero overlap or contradictory facit; prospective net +500 and +500.
+- Reconstructed Finnish source count lists exactly as finnishTapRounds/finnishSentenceRounds assemble them, with seven real expansion files and original JSON: base 256 sentence and 236 syllable, all unique, zero overlap or contradictory facit against pending 128+50; prospective net +128 and +50. All eleven count source/dependency blobs matched candidate and main. This establishes source-level potential +1,178 distinct count questions; not approved, not loaded by Vite, not verified in the final game deck or production. The new read-only Node script pins these source blobs, extracts the actual count functions and uses the registry key function; the saved full script itself has not executed in a complete checkout.
+
+## Gates
+
+#409 runs 46052734294,46052734315,46052734262 completed/failure; #410 runs 46201305035,46201305052 completed/failure. Prior zero-step evidence unchanged. Candidate PR workflow list and combined status empty. Local github.com DNS unavailable. No manual Actions start/retry, routing, main, publication, billing or approval changes. No new runner diagnosis. Next: use the real loader, full six targeted Vitest files and E2E on exact final integration candidate with :16, compare other pending modes against real base queues and hold alternatives. Actual TTS/device/editorial acceptance remains open. Net new authored IDs, approvals, main and verified playable production: zero.
