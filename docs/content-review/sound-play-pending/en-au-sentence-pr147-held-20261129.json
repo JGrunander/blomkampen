@@ -1,0 +1,200 @@
+{
+  "status": "pending-editorial-and-regional-voice-review",
+  "scope": "Seven existing IDs withheld, not new authored IDs. Select only one version per ID. Actual en-AU voice and native review still required. 245 projected pending tasks are already authored source rows, not new exercises. Three known overlapping offline package sentence targets and other regional PRs still need global reconciliation; no activation.",
+  "sourcePR": 147,
+  "sourceMain": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "priorPendingComparison": {
+    "banks": 23,
+    "rows": 2144,
+    "idOverlap": 0,
+    "scope": "pinned 23-bank list, not full global draft inventory"
+  },
+  "alternatives": [
+    {
+      "id": "en-AU-sentence-20261123-009",
+      "original": {
+        "spokenPrompt": "A possum climbs.",
+        "answer": 3,
+        "answerUnits": [
+          "A",
+          "possum",
+          "climbs"
+        ]
+      },
+      "proposed": {
+        "spokenPrompt": "Possums eat blossoms.",
+        "answer": 3,
+        "answerUnits": [
+          "Possums",
+          "eat",
+          "blossoms"
+        ]
+      },
+      "reason": "only article differs from The possum climbs"
+    },
+    {
+      "id": "en-AU-sentence-20261123-021",
+      "original": {
+        "spokenPrompt": "I open my lunch box.",
+        "answer": 5,
+        "answerUnits": [
+          "I",
+          "open",
+          "my",
+          "lunch",
+          "box"
+        ]
+      },
+      "proposed": {
+        "spokenPrompt": "I open my blue bag.",
+        "answer": 5,
+        "answerUnits": [
+          "I",
+          "open",
+          "my",
+          "blue",
+          "bag"
+        ]
+      },
+      "reason": "lunch box/lunchbox compound ambiguity"
+    },
+    {
+      "id": "en-AU-sentence-20261123-029",
+      "original": {
+        "spokenPrompt": "I wear a sun hat.",
+        "answer": 5,
+        "answerUnits": [
+          "I",
+          "wear",
+          "a",
+          "sun",
+          "hat"
+        ]
+      },
+      "proposed": {
+        "spokenPrompt": "I wear my yellow hat.",
+        "answer": 5,
+        "answerUnits": [
+          "I",
+          "wear",
+          "my",
+          "yellow",
+          "hat"
+        ]
+      },
+      "reason": "sun hat/sunhat compound ambiguity"
+    },
+    {
+      "id": "en-AU-count-20261123-029",
+      "original": {
+        "spokenPrompt": "The ball rolled away.",
+        "answer": 4,
+        "answerUnits": [
+          "The",
+          "ball",
+          "rolled",
+          "away"
+        ]
+      },
+      "proposed": {
+        "spokenPrompt": "The marble rolls downhill.",
+        "answer": 4,
+        "answerUnits": [
+          "The",
+          "marble",
+          "rolls",
+          "downhill"
+        ]
+      },
+      "reason": "only tense differs from The ball rolls away"
+    },
+    {
+      "id": "en-AU-count-20261123-034",
+      "original": {
+        "spokenPrompt": "My sister packed her lunchbox.",
+        "answer": 5,
+        "answerUnits": [
+          "My",
+          "sister",
+          "packed",
+          "her",
+          "lunchbox"
+        ]
+      },
+      "proposed": {
+        "spokenPrompt": "My sister packed her sandwich.",
+        "answer": 5,
+        "answerUnits": [
+          "My",
+          "sister",
+          "packed",
+          "her",
+          "sandwich"
+        ]
+      },
+      "reason": "lunchbox/lunch box compound ambiguity"
+    },
+    {
+      "id": "en-AU-sentence-043",
+      "original": {
+        "spokenPrompt": "We put our lunch boxes on the table",
+        "answer": 8,
+        "answerUnits": [
+          "We",
+          "put",
+          "our",
+          "lunch",
+          "boxes",
+          "on",
+          "the",
+          "table"
+        ]
+      },
+      "proposed": {
+        "spokenPrompt": "We put all our bags on the table",
+        "answer": 8,
+        "answerUnits": [
+          "We",
+          "put",
+          "all",
+          "our",
+          "bags",
+          "on",
+          "the",
+          "table"
+        ]
+      },
+      "reason": "lunch boxes/lunchboxes compound ambiguity"
+    },
+    {
+      "id": "en-AU-sentence-046",
+      "original": {
+        "spokenPrompt": "The gardener waters the young gum tree",
+        "answer": 7,
+        "answerUnits": [
+          "The",
+          "gardener",
+          "waters",
+          "the",
+          "young",
+          "gum",
+          "tree"
+        ]
+      },
+      "proposed": {
+        "spokenPrompt": "The gardener waters the young trees daily",
+        "answer": 7,
+        "answerUnits": [
+          "The",
+          "gardener",
+          "waters",
+          "the",
+          "young",
+          "trees",
+          "daily"
+        ]
+      },
+      "reason": "gum tree/gumtree compound ambiguity"
+    }
+  ]
+}
