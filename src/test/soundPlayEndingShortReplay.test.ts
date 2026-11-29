@@ -54,7 +54,7 @@ describe("English last sounds: shell ends in /l/", () => {
     expect(rounds).toHaveLength(1096);
     expect(new Set(rounds.map(([q, a, options]) => JSON.stringify([q, a, [...options].sort()]))).size).toBe(1096);
     for (const [question, answer, options] of rounds) {
-      const cue = question.match(/^Which word ends with the same sound as (.+)\\?$/u)?.[1];
+      const cue = question.match(/^Which word ends with the same sound as (.+)\?$/u)?.[1];
       const expected = rows.get(JSON.stringify([cue, answer]));
       expect(expected).toBeTruthy();
       expect(finals[answer]).toBe(expected);
