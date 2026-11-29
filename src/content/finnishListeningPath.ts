@@ -27,6 +27,6 @@ export function finnishTapRounds():SoundPlayRound[]{
  return [...original,...extra];
 }
 export function finnishSentenceRounds():SoundPlayRound[]{
- return [...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences,...finnishReviewSentences,...finnishAuditSentences].map(([sentence,count])=>[sentence+'.',String(count),[],{taps:count,unit:'words',stage:'sentence'}]);
+ return [...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences,...finnishReviewSentences,...finnishAuditSentences].map(([sentence,count,words])=>[sentence+'.',String(count),[],{taps:count,unit:'words',stage:'sentence',answerUnits:[...words]}]);
 }
 export function finnishQuantityRounds():SoundPlayRound[]{return source.quantity.map(row=>[row.context,row.answer,[...row.options],{stage:'quantity'}]);}

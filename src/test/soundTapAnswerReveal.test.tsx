@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { soundTapReveal } from "../content/soundTapReveal";
-import { finnishTapRounds } from "../content/finnishListeningPath";
+import { finnishTapRounds, finnishSentenceRounds } from "../content/finnishListeningPath";
 import { chineseSentenceSource } from "../content/chineseListeningPath";
 import { norwegianSyllableSource } from "../content/norwegianListeningPath";
 import { swedishSyllableCounts } from "../content/swedishListeningPath";
@@ -150,4 +150,24 @@ it("preserves authored Finnish syllable boundaries in every existing clap round"
     expect(round, word).toBeDefined();
     expect(soundTapReveal(round!, "fi")?.parts).toEqual(parts);
   }
+});
+
+
+it("preserves authored Finnish word boundaries in every existing sentence round", () => {
+  const rounds = finnishSentenceRounds();
+  expect(rounds.length).toBeGreaterThanOrEqual(256);
+  expect(new Set(rounds.map(round => round[0])).size).toBe(rounds.length);
+  for (const round of rounds) {
+    const parts = round[3]?.answerUnits;
+    expect(parts, round[0]).toBeDefined();
+    expect(parts?.length, round[0]).toBe(round[3]?.taps);
+    expect(parts?.join(" ") + ".", round[0]).toBe(round[0]);
+    const reveal = soundTapReveal(round, "fi");
+    expect(reveal?.exactBreaks, round[0]).toBe(true);
+    expect(reveal?.parts, round[0]).toEqual(parts);
+    expect(reveal?.countLabel, round[0]).toBe(`${round[3]?.taps} sanaa`);
+  }
+  const compound = rounds.find(row => row[0] === "Minä sidon kengännauhat.");
+  expect(compound).toBeDefined();
+  expect(soundTapReveal(compound!, "fi")?.parts).toEqual(["Minä", "sidon", "kengännauhat"]);
 });

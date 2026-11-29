@@ -13,7 +13,7 @@ const read = (path, sha) => {
 const c = "src/content/";
 const sv = read(c+"swedishListeningPath.ts", "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe");
 const svExpansion = read(c+"swedishListeningExpansion20261112.ts", "e745db130d84b8896dd065c7cda7e129377913d8");
-const fi = read(c+"finnishListeningPath.ts", "30b3f4e2a0cbb0a39442873173022457a2714765");
+const fi = read(c+"finnishListeningPath.ts", "34d794ab2443b2a0e40de18bfde933071ea44b95");
 const source = JSON.parse(read(c+"finnishListeningPath.json", "de50b11043115f7d19a807928024fcb7a6499dad"));
 const fiSources = [
   ["Expansion","e1aa5cb38285f2ff0d87bad5052fe638d75a099c"],
