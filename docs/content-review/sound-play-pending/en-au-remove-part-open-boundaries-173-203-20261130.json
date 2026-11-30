@@ -1,0 +1,4297 @@
+{
+  "date": "2026-11-30",
+  "workstream": "sound-play",
+  "owner": 46,
+  "scope": "Source-only exact helper regression, 200 previously authored rows newly screened, #173 50 retested; no active bank.",
+  "main": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+  "candidate": "970d8c0a14aab273025c2d3f0bd719d4a5935fb0",
+  "priorDraft": "ab092ed79ae13a96d11f7ad133ab1e6562f53321",
+  "sources": [
+    {
+      "pr": 173,
+      "blob": "81863ebe8717593436dff9d81203297237712a75"
+    },
+    {
+      "pr": 179,
+      "blob": "f9413bd9b29779c2c827165eda6044bb051c8b4c"
+    },
+    {
+      "pr": 188,
+      "blob": "7ea707bbadc19776805cdb7b40a4e1bf942ee379"
+    },
+    {
+      "pr": 197,
+      "blob": "28749b0652e8b7ab46bfbdfe4666616c11e3066b"
+    },
+    {
+      "pr": 203,
+      "blob": "17779aceffa702e5e7b6ae4e54b77230410e4943"
+    }
+  ],
+  "replay": "node scripts/qa-en-au-remove-part-open-boundaries-20261130.cjs",
+  "replayScriptBlob": "efb83c29d3c117e667c3b135c78dfbeae6fb1bf4",
+  "testExecution": "4302 actual V8 assertions against exact fetched source blobs (actual boundary and contrast source with type annotations removed, no complete checkout); 20 targeted proposal regression cases. Node CLI not executed; no full loader/Vitest/TSC/preview/browser.",
+  "counts": {
+    "sourceRows": 250,
+    "newlyScreened": 200,
+    "previousRowsRetested": 50,
+    "previousPartitionRowsCompared": 235,
+    "englishBaseRowsCompared": 18,
+    "scopedIdOrCompoundOverlaps": 0,
+    "legacyAccepted": 2,
+    "legacyRejected": 248,
+    "proposedBoundaryAccepted": 250,
+    "sourcePictureReferences": 750,
+    "sourcePictureReferenceMismatches": 0,
+    "missingDirectWordKeyRows": 26,
+    "ambiguousDirectImageRowsAmongCompleteRows": 0,
+    "preparedPending": 1,
+    "held": 249,
+    "newIds": 0,
+    "newMedia": 0,
+    "approvedBanks": 0,
+    "productionPlayableAdded": 0
+  },
+  "perPr": [
+    {
+      "pr": 173,
+      "rows": 50,
+      "closed": 0,
+      "open": 50,
+      "missingDirectWordKeyRows": 0
+    },
+    {
+      "pr": 179,
+      "rows": 50,
+      "closed": 2,
+      "open": 48,
+      "missingDirectWordKeyRows": 19
+    },
+    {
+      "pr": 188,
+      "rows": 50,
+      "closed": 0,
+      "open": 50,
+      "missingDirectWordKeyRows": 5
+    },
+    {
+      "pr": 197,
+      "rows": 50,
+      "closed": 0,
+      "open": 50,
+      "missingDirectWordKeyRows": 1
+    },
+    {
+      "pr": 203,
+      "rows": 50,
+      "closed": 0,
+      "open": 50,
+      "missingDirectWordKeyRows": 1
+    }
+  ],
+  "aliasCandidates": {
+    "milk => glass of milk": [
+      "soundplay.en-AU.removePart.source.20261124-1346.304"
+    ],
+    "chocolate => chocolate bar": [
+      "soundplay.en-AU.removePart.source.20261124-1346.307",
+      "soundplay.en-AU.removePart.source.20261124-1546.355"
+    ],
+    "apple => red apple": [
+      "soundplay.en-AU.removePart.source.20261124-1346.309",
+      "soundplay.en-AU.removePart.source.20261124-1346.311",
+      "soundplay.en-AU.removePart.source.20261124-1346.315",
+      "soundplay.en-AU.removePart.source.20261124-1346.321",
+      "soundplay.en-AU.removePart.source.20261124-1346.323",
+      "soundplay.en-AU.removePart.source.20261124-1346.325",
+      "soundplay.en-AU.removePart.source.20261124-1346.327",
+      "soundplay.en-AU.removePart.source.20261124-1346.335",
+      "soundplay.en-AU.removePart.source.20261124-1346.339",
+      "soundplay.en-AU.removePart.source.20261124-1346.347",
+      "soundplay.en-AU.removePart.source.20261124-1346.351",
+      "soundplay.en-AU.removePart.source.20261124-1546.391",
+      "soundplay.en-AU.removePart.source.20261124-1846.404"
+    ],
+    "rice => cooked rice": [
+      "soundplay.en-AU.removePart.source.20261124-1346.310"
+    ],
+    "cheese => cheese wedge": [
+      "soundplay.en-AU.removePart.source.20261124-1346.311"
+    ],
+    "tree => deciduous tree": [
+      "soundplay.en-AU.removePart.source.20261124-1346.318",
+      "soundplay.en-AU.removePart.source.20261124-1546.374",
+      "soundplay.en-AU.removePart.source.20261124-1546.376"
+    ],
+    "flower => blossom": [
+      "soundplay.en-AU.removePart.source.20261124-1346.319"
+    ],
+    "car => automobile": [
+      "soundplay.en-AU.removePart.source.20261124-1346.336",
+      "soundplay.en-AU.removePart.source.20261124-1546.403"
+    ],
+    "plane => airplane": [
+      "soundplay.en-AU.removePart.source.20261124-1346.342"
+    ],
+    "phone => mobile phone": [
+      "soundplay.en-AU.removePart.source.20261124-1346.349"
+    ],
+    "aeroplane => airplane": [
+      "soundplay.en-AU.removePart.source.20261124-2146.472"
+    ]
+  },
+  "proposal": {
+    "implementation": "export function hasLocaleExactPartRemovalBoundary(language: string, compound: string, removed: string, remaining: string): boolean {\n  if (language !== \"en-AU\") return hasExactPartRemovalBoundary(compound, removed, remaining);\n  if (!removed || !remaining || /\\s/u.test(removed) || /\\s/u.test(remaining)) return false;\n  return hasExactPartRemovalBoundary(compound, removed, remaining) || compound === removed + \" \" + remaining || compound === remaining + \" \" + removed;\n}",
+    "registryCall": "Only after en-AU is a real ContentLanguage and localSoundPlay profile: replace the boundary check in soundPlayBankRegistry with hasLocaleExactPartRemovalBoundary(language, compoundWord, removedPart, answer). Preserve all other locales. No en alias or activation.",
+    "scope": "Exact single ASCII space between single-token constituents for en-AU only. Preserve spoken text and answer. Reject double spaces, tab, NBSP, hyphen, wrong answer, arbitrary middle substring, whitespace inside a constituent. The current exact helper accepts a malformed leading-space constituent if concatenation matches; proposed guard closes it for en-AU. Multiword constituents remain unapproved.",
+    "pictureNotes": "The existing source picture keys and glyphs matched. Registry uses exact answer/option words as image keys; 26 rows need explicit regional mappings, not replacing the spoken answer with a picture label. No actual child image approval."
+  },
+  "acceptance": {
+    "regionalProfile": false,
+    "actualEnAUTTS": false,
+    "nativeSpeaker": false,
+    "actualVisualPictures": false,
+    "fullRegistryLoader": false,
+    "vitest": false,
+    "tsc": false,
+    "workersPreview": false,
+    "realBrowser": false,
+    "physicalIPad": false
+  },
+  "rows": [
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.254",
+      "compound": "soap dish",
+      "removedPart": "dish",
+      "answer": "soap",
+      "options": [
+        "soap",
+        "pencil",
+        "mirror"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a bar of soap, not a soap dish.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.255",
+      "compound": "shower cap",
+      "removedPart": "cap",
+      "answer": "shower",
+      "options": [
+        "gloves",
+        "shower",
+        "scarf"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a clear shower-head image, not the waterproof cap.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.256",
+      "compound": "toilet roll",
+      "removedPart": "roll",
+      "answer": "toilet",
+      "options": [
+        "bucket",
+        "mirror",
+        "toilet"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a complete toilet; the roll is removed.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.257",
+      "compound": "toilet seat",
+      "removedPart": "toilet",
+      "answer": "seat",
+      "options": [
+        "seat",
+        "book",
+        "bell"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a single seat; local picture naming as seat rather than chair needs checking.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.258",
+      "compound": "tissue box",
+      "removedPart": "tissue",
+      "answer": "box",
+      "options": [
+        "pencil",
+        "box",
+        "ring"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an ordinary box, not a tissue dispenser.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.259",
+      "compound": "coat pocket",
+      "removedPart": "pocket",
+      "answer": "coat",
+      "options": [
+        "shorts",
+        "gloves",
+        "coat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a whole coat, not a highlighted pocket.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.260",
+      "compound": "laundry basket",
+      "removedPart": "laundry",
+      "answer": "basket",
+      "options": [
+        "basket",
+        "soap",
+        "broom"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a standalone basket without requiring the laundry context.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.261",
+      "compound": "door knocker",
+      "removedPart": "knocker",
+      "answer": "door",
+      "options": [
+        "window",
+        "door",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "The spoken exercise does not restore a knocking sound clip; show a closed door.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.262",
+      "compound": "window frame",
+      "removedPart": "frame",
+      "answer": "window",
+      "options": [
+        "mirror",
+        "pencil",
+        "window"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a window with panes, not the detached frame.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.263",
+      "compound": "door lock",
+      "removedPart": "lock",
+      "answer": "door",
+      "options": [
+        "door",
+        "bell",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Remove the lock word, leaving door; use a full door image.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.264",
+      "compound": "book cover",
+      "removedPart": "cover",
+      "answer": "book",
+      "options": [
+        "calendar",
+        "book",
+        "pencil"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a complete book, not only the cover.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.265",
+      "compound": "wall calendar",
+      "removedPart": "wall",
+      "answer": "calendar",
+      "options": [
+        "mirror",
+        "chair",
+        "calendar"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a calendar without needing a wall.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.266",
+      "compound": "school desk",
+      "removedPart": "desk",
+      "answer": "school",
+      "options": [
+        "school",
+        "house",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a recognisable school building; not a desk.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.267",
+      "compound": "pencil sharpener",
+      "removedPart": "sharpener",
+      "answer": "pencil",
+      "options": [
+        "scissors",
+        "pencil",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a pencil, not a sharpener.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.268",
+      "compound": "pencil holder",
+      "removedPart": "holder",
+      "answer": "pencil",
+      "options": [
+        "ribbon",
+        "crayon",
+        "pencil"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "One pencil alone; neither a holder nor a bunch of pencils.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.269",
+      "compound": "fire engine",
+      "removedPart": "engine",
+      "answer": "fire",
+      "options": [
+        "fire",
+        "bus",
+        "moon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a controlled symbolic flame rather than a vehicle.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.270",
+      "compound": "baby bottle",
+      "removedPart": "bottle",
+      "answer": "baby",
+      "options": [
+        "dog",
+        "baby",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a baby alone, not a feeding bottle.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.271",
+      "compound": "train station",
+      "removedPart": "station",
+      "answer": "train",
+      "options": [
+        "bus",
+        "boat",
+        "train"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a train image rather than a building or station.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.272",
+      "compound": "ice skate",
+      "removedPart": "skate",
+      "answer": "ice",
+      "options": [
+        "ice",
+        "ring",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use ice cubes; do not use skating gear.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.273",
+      "compound": "polar bear",
+      "removedPart": "polar",
+      "answer": "bear",
+      "options": [
+        "frog",
+        "bear",
+        "fox"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an ordinary bear, not necessarily a polar bear.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.274",
+      "compound": "guide dog",
+      "removedPart": "guide",
+      "answer": "dog",
+      "options": [
+        "cat",
+        "moon",
+        "dog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one dog without a harness; guide has been removed.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.275",
+      "compound": "spider web",
+      "removedPart": "web",
+      "answer": "spider",
+      "options": [
+        "spider",
+        "bee",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one spider without the web.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.276",
+      "compound": "butterfly net",
+      "removedPart": "net",
+      "answer": "butterfly",
+      "options": [
+        "bird",
+        "butterfly",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a butterfly alone; no net.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.277",
+      "compound": "stop sign",
+      "removedPart": "stop",
+      "answer": "sign",
+      "options": [
+        "book",
+        "chair",
+        "sign"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a generic sign without readable answer text.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.278",
+      "compound": "fountain pen",
+      "removedPart": "fountain",
+      "answer": "pen",
+      "options": [
+        "pen",
+        "pencil",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an ink pen rather than a fountain or the whole named pen style.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.279",
+      "compound": "coat hanger",
+      "removedPart": "hanger",
+      "answer": "coat",
+      "options": [
+        "shorts",
+        "coat",
+        "gloves"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a coat without a hanger in the image.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.280",
+      "compound": "egg cup",
+      "removedPart": "cup",
+      "answer": "egg",
+      "options": [
+        "bread",
+        "carrot",
+        "egg"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use one egg, not an egg cup.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.281",
+      "compound": "bird feeder",
+      "removedPart": "feeder",
+      "answer": "bird",
+      "options": [
+        "bird",
+        "frog",
+        "cat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a bird alone, not the feeder.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.282",
+      "compound": "crab pot",
+      "removedPart": "pot",
+      "answer": "crab",
+      "options": [
+        "fish",
+        "crab",
+        "turtle"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian crab pot is a trap; the remaining word crab names the animal.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.283",
+      "compound": "beach umbrella",
+      "removedPart": "beach",
+      "answer": "umbrella",
+      "options": [
+        "scarf",
+        "bucket",
+        "umbrella"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a standalone umbrella rather than a beach scene.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.284",
+      "compound": "bus stop",
+      "removedPart": "stop",
+      "answer": "bus",
+      "options": [
+        "bus",
+        "train",
+        "boat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a bus rather than a stop sign or shelter.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.285",
+      "compound": "seat belt",
+      "removedPart": "belt",
+      "answer": "seat",
+      "options": [
+        "book",
+        "seat",
+        "bell"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use one seat; check the local label and do not show a chair distractor.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.286",
+      "compound": "steering wheel",
+      "removedPart": "steering",
+      "answer": "wheel",
+      "options": [
+        "train",
+        "ring",
+        "wheel"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a single wheel rather than a steering wheel; check the visual label.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.287",
+      "compound": "bicycle bell",
+      "removedPart": "bicycle",
+      "answer": "bell",
+      "options": [
+        "bell",
+        "book",
+        "drum"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a single bell, not a mounted bicycle bell.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.288",
+      "compound": "bicycle lock",
+      "removedPart": "lock",
+      "answer": "bicycle",
+      "options": [
+        "train",
+        "bicycle",
+        "boat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a bicycle without the lock; the two units remain intact.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.289",
+      "compound": "dragon fruit",
+      "removedPart": "fruit",
+      "answer": "dragon",
+      "options": [
+        "tiger",
+        "frog",
+        "dragon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Dragon fruit is a plant food, but removing fruit leaves the spoken word dragon.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.290",
+      "compound": "bread roll",
+      "removedPart": "roll",
+      "answer": "bread",
+      "options": [
+        "bread",
+        "egg",
+        "carrot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a plain bread loaf, not the whole bread roll.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.291",
+      "compound": "fish finger",
+      "removedPart": "finger",
+      "answer": "fish",
+      "options": [
+        "crab",
+        "fish",
+        "bird"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian fish finger is a food item; fish alone remains.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.292",
+      "compound": "chicken nugget",
+      "removedPart": "nugget",
+      "answer": "chicken",
+      "options": [
+        "duck",
+        "frog",
+        "chicken"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show the animal chicken, not cooked food; spoken unit remains.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.293",
+      "compound": "sandwich press",
+      "removedPart": "press",
+      "answer": "sandwich",
+      "options": [
+        "sandwich",
+        "carrot",
+        "egg"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a plain sandwich rather than an appliance.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.294",
+      "compound": "egg timer",
+      "removedPart": "timer",
+      "answer": "egg",
+      "options": [
+        "bread",
+        "egg",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an egg, not the timer.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.295",
+      "compound": "butter knife",
+      "removedPart": "knife",
+      "answer": "butter",
+      "options": [
+        "egg",
+        "bread",
+        "butter"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show butter as a standalone food; no knife.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.296",
+      "compound": "banana peel",
+      "removedPart": "peel",
+      "answer": "banana",
+      "options": [
+        "banana",
+        "pear",
+        "carrot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a whole banana, not the peel.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.297",
+      "compound": "carrot cake",
+      "removedPart": "cake",
+      "answer": "carrot",
+      "options": [
+        "egg",
+        "carrot",
+        "banana"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a carrot alone, not cake.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.298",
+      "compound": "potato salad",
+      "removedPart": "salad",
+      "answer": "potato",
+      "options": [
+        "carrot",
+        "egg",
+        "potato"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a whole potato, not a bowl of salad.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.299",
+      "compound": "tomato sauce",
+      "removedPart": "sauce",
+      "answer": "tomato",
+      "options": [
+        "tomato",
+        "carrot",
+        "banana"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian tomato sauce; use one tomato.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.300",
+      "compound": "lemon peel",
+      "removedPart": "peel",
+      "answer": "lemon",
+      "options": [
+        "banana",
+        "lemon",
+        "carrot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a whole lemon, rather than only its skin.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.301",
+      "compound": "coconut milk",
+      "removedPart": "milk",
+      "answer": "coconut",
+      "options": [
+        "banana",
+        "egg",
+        "coconut"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a coconut alone; no glass of milk.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.302",
+      "compound": "bacon sandwich",
+      "removedPart": "sandwich",
+      "answer": "bacon",
+      "options": [
+        "bacon",
+        "egg",
+        "carrot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show bacon rashers, not the sandwich.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 173,
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.303",
+      "compound": "apple pie",
+      "removedPart": "apple",
+      "answer": "pie",
+      "options": [
+        "banana",
+        "pie",
+        "carrot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a generic pie; no other pie or pastry alternative.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.304",
+      "compound": "milk carton",
+      "removedPart": "carton",
+      "answer": "milk",
+      "options": [
+        "milk",
+        "moon",
+        "frog"
+      ],
+      "missingDirect": [
+        {
+          "word": "milk",
+          "pictureKey": "glass of milk"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show milk in a clear glass, not the carton itself.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.305",
+      "compound": "cheese sandwich",
+      "removedPart": "cheese",
+      "answer": "sandwich",
+      "options": [
+        "fish",
+        "sandwich",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use the sandwich picture without identifying its filling.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.306",
+      "compound": "peanut butter",
+      "removedPart": "peanut",
+      "answer": "butter",
+      "options": [
+        "chair",
+        "dog",
+        "butter"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "The remaining word butter is pictured as ordinary butter; the task is word removal, not ingredients.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.307",
+      "compound": "chocolate milk",
+      "removedPart": "milk",
+      "answer": "chocolate",
+      "options": [
+        "chocolate",
+        "pencil",
+        "star"
+      ],
+      "missingDirect": [
+        {
+          "word": "chocolate",
+          "pictureKey": "chocolate bar"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use chocolate, not a glass of flavoured milk; label the bar chocolate.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.308",
+      "compound": "lemon juice",
+      "removedPart": "juice",
+      "answer": "lemon",
+      "options": [
+        "frog",
+        "lemon",
+        "leaf"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one whole lemon rather than a glass of juice.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.309",
+      "compound": "apple juice",
+      "removedPart": "juice",
+      "answer": "apple",
+      "options": [
+        "book",
+        "bell",
+        "apple"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one apple, not juice; the colour is not part of the spoken answer.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.310",
+      "compound": "rice pudding",
+      "removedPart": "pudding",
+      "answer": "rice",
+      "options": [
+        "rice",
+        "dog",
+        "mirror"
+      ],
+      "missingDirect": [
+        {
+          "word": "rice",
+          "pictureKey": "cooked rice"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show plain cooked rice, not a pudding bowl.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.311",
+      "compound": "cheese grater",
+      "removedPart": "grater",
+      "answer": "cheese",
+      "options": [
+        "star",
+        "cheese",
+        "apple"
+      ],
+      "missingDirect": [
+        {
+          "word": "cheese",
+          "pictureKey": "cheese wedge"
+        },
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a wedge of cheese, not the kitchen utensil.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.312",
+      "compound": "ice rink",
+      "removedPart": "rink",
+      "answer": "ice",
+      "options": [
+        "leaf",
+        "moon",
+        "ice"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show ice without a rink or skate; establish the spoken label ice.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.313",
+      "compound": "pizza box",
+      "removedPart": "box",
+      "answer": "pizza",
+      "options": [
+        "pizza",
+        "bell",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show pizza without packaging, rather than the whole compound.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.314",
+      "compound": "salt shaker",
+      "removedPart": "shaker",
+      "answer": "salt",
+      "options": [
+        "mirror",
+        "salt",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "The salt emoji represents a shaker; acceptance requires a separate clearly labelled salt image or confirmation that the card is named salt, not shaker.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.315",
+      "compound": "bread knife",
+      "removedPart": "knife",
+      "answer": "bread",
+      "options": [
+        "apple",
+        "pencil",
+        "bread"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a loaf of bread; no knife should appear in the answer.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.316",
+      "compound": "bread bin",
+      "removedPart": "bin",
+      "answer": "bread",
+      "options": [
+        "bread",
+        "moon",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian bread bin is a container for bread; depict bread only.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.317",
+      "compound": "banana bread",
+      "removedPart": "bread",
+      "answer": "banana",
+      "options": [
+        "fish",
+        "banana",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a banana; not a cake or the whole baked loaf.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.318",
+      "compound": "apple tree",
+      "removedPart": "apple",
+      "answer": "tree",
+      "options": [
+        "pencil",
+        "star",
+        "tree"
+      ],
+      "missingDirect": [
+        {
+          "word": "tree",
+          "pictureKey": "deciduous tree"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a generic tree without visible apples or written labels.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.319",
+      "compound": "flower pot",
+      "removedPart": "pot",
+      "answer": "flower",
+      "options": [
+        "flower",
+        "pencil",
+        "star"
+      ],
+      "missingDirect": [
+        {
+          "word": "flower",
+          "pictureKey": "blossom"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one flower without a pot; use spoken label flower rather than blossom.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.320",
+      "compound": "flower crown",
+      "removedPart": "flower",
+      "answer": "crown",
+      "options": [
+        "frog",
+        "crown",
+        "leaf"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a crown, not the whole floral crown or a flower.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.321",
+      "compound": "dog bed",
+      "removedPart": "dog",
+      "answer": "bed",
+      "options": [
+        "star",
+        "apple",
+        "bed"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a plain bed without a dog; the spoken unit bed remains.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.322",
+      "compound": "cat flap",
+      "removedPart": "flap",
+      "answer": "cat",
+      "options": [
+        "cat",
+        "dog",
+        "mirror"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a cat alone, not a pet door; confirm flap vocabulary with children.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.323",
+      "compound": "rabbit hutch",
+      "removedPart": "hutch",
+      "answer": "rabbit",
+      "options": [
+        "star",
+        "rabbit",
+        "apple"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a single rabbit without its hutch; hutch familiarity requires local review.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.324",
+      "compound": "chicken coop",
+      "removedPart": "coop",
+      "answer": "chicken",
+      "options": [
+        "leaf",
+        "moon",
+        "chicken"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a live chicken rather than food or a coop; establish the local label chicken.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.325",
+      "compound": "frog pond",
+      "removedPart": "pond",
+      "answer": "frog",
+      "options": [
+        "frog",
+        "apple",
+        "pencil"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a frog alone without a pond scene.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.326",
+      "compound": "sheepdog",
+      "removedPart": "sheep",
+      "answer": "dog",
+      "options": [
+        "moon",
+        "dog",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "passes existing boundary",
+      "editorialNote": "Show a generic dog, without sheep; the separate unit is dog.",
+      "status": "pending-review; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.327",
+      "compound": "teddy bear",
+      "removedPart": "teddy",
+      "answer": "bear",
+      "options": [
+        "apple",
+        "pencil",
+        "bear"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a real bear image, not the whole teddy bear; explain this is spoken word play.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.328",
+      "compound": "toy train",
+      "removedPart": "toy",
+      "answer": "train",
+      "options": [
+        "train",
+        "moon",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a train image rather than a toy scene.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.329",
+      "compound": "toy box",
+      "removedPart": "toy",
+      "answer": "box",
+      "options": [
+        "fish",
+        "box",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an ordinary box, not one filled with toys.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.330",
+      "compound": "dollhouse",
+      "removedPart": "doll",
+      "answer": "house",
+      "options": [
+        "chair",
+        "dog",
+        "house"
+      ],
+      "missingDirect": [],
+      "boundary": "passes existing boundary",
+      "editorialNote": "Show an ordinary house. Australian alternative doll's house has a possessive /z/; use only the exact proposed spoken form dollhouse.",
+      "status": "held; regional doll's house vs dollhouse exact pronunciation requires review"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.331",
+      "compound": "swimming goggles",
+      "removedPart": "swimming",
+      "answer": "goggles",
+      "options": [
+        "goggles",
+        "pencil",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show goggles alone; the plural ending is retained.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.332",
+      "compound": "skateboard ramp",
+      "removedPart": "ramp",
+      "answer": "skateboard",
+      "options": [
+        "frog",
+        "skateboard",
+        "leaf"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a skateboard alone without a ramp; skateboard is one intact spoken constituent.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.333",
+      "compound": "bicycle helmet",
+      "removedPart": "helmet",
+      "answer": "bicycle",
+      "options": [
+        "book",
+        "bell",
+        "bicycle"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a bicycle, without a rider or helmet.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.334",
+      "compound": "bus driver",
+      "removedPart": "driver",
+      "answer": "bus",
+      "options": [
+        "bus",
+        "dog",
+        "mirror"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show the vehicle alone, not the driver.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.335",
+      "compound": "train ticket",
+      "removedPart": "train",
+      "answer": "ticket",
+      "options": [
+        "star",
+        "ticket",
+        "apple"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a generic ticket without train imagery or written answer; confirm ticket is the label.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.336",
+      "compound": "police car",
+      "removedPart": "police",
+      "answer": "car",
+      "options": [
+        "leaf",
+        "moon",
+        "car"
+      ],
+      "missingDirect": [
+        {
+          "word": "car",
+          "pictureKey": "automobile"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an ordinary car, not a police car; local spoken label car.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.337",
+      "compound": "fire station",
+      "removedPart": "station",
+      "answer": "fire",
+      "options": [
+        "fire",
+        "bell",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a small flame without an emergency vehicle; this is word play, not an environmental sound.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.338",
+      "compound": "car key",
+      "removedPart": "car",
+      "answer": "key",
+      "options": [
+        "mirror",
+        "key",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a generic key rather than a car or a keyring.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.339",
+      "compound": "boat ramp",
+      "removedPart": "ramp",
+      "answer": "boat",
+      "options": [
+        "apple",
+        "pencil",
+        "boat"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one boat without a ramp; avoid alternate ship or canoe label.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.340",
+      "compound": "school bell",
+      "removedPart": "school",
+      "answer": "bell",
+      "options": [
+        "bell",
+        "pencil",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one bell, not a school building or alarm clock.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.341",
+      "compound": "pencil case",
+      "removedPart": "case",
+      "answer": "pencil",
+      "options": [
+        "book",
+        "pencil",
+        "bell"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one pencil without the case.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.342",
+      "compound": "paper plane",
+      "removedPart": "paper",
+      "answer": "plane",
+      "options": [
+        "chair",
+        "dog",
+        "plane"
+      ],
+      "missingDirect": [
+        {
+          "word": "plane",
+          "pictureKey": "airplane"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a plane in its ordinary sense; verify local label plane, not aeroplane, for the word task.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.343",
+      "compound": "paper crown",
+      "removedPart": "paper",
+      "answer": "crown",
+      "options": [
+        "crown",
+        "pencil",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a crown alone, with no paper craft context.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.344",
+      "compound": "cardboard box",
+      "removedPart": "cardboard",
+      "answer": "box",
+      "options": [
+        "frog",
+        "box",
+        "leaf"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a simple box; no written labels or distracting contents.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.345",
+      "compound": "rubber duck",
+      "removedPart": "rubber",
+      "answer": "duck",
+      "options": [
+        "book",
+        "bell",
+        "duck"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a live duck image; the remaining spoken word duck is shared by toy and animal.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.346",
+      "compound": "picture book",
+      "removedPart": "picture",
+      "answer": "book",
+      "options": [
+        "book",
+        "mirror",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one closed book without a visible title or picture.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.347",
+      "compound": "desk chair",
+      "removedPart": "desk",
+      "answer": "chair",
+      "options": [
+        "apple",
+        "chair",
+        "frog"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a chair without a desk.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.348",
+      "compound": "laptop bag",
+      "removedPart": "bag",
+      "answer": "laptop",
+      "options": [
+        "leaf",
+        "moon",
+        "laptop"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a laptop without its bag.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.349",
+      "compound": "phone charger",
+      "removedPart": "charger",
+      "answer": "phone",
+      "options": [
+        "phone",
+        "bell",
+        "fish"
+      ],
+      "missingDirect": [
+        {
+          "word": "phone",
+          "pictureKey": "mobile phone"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a mobile phone without cable; use label phone.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.350",
+      "compound": "bunk bed",
+      "removedPart": "bunk",
+      "answer": "bed",
+      "options": [
+        "mirror",
+        "bed",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an ordinary bed rather than a bunk bed.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.351",
+      "compound": "hand soap",
+      "removedPart": "hand",
+      "answer": "soap",
+      "options": [
+        "apple",
+        "pencil",
+        "soap"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show soap without a hand or dispenser context.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.352",
+      "compound": "tooth fairy",
+      "removedPart": "tooth",
+      "answer": "fairy",
+      "options": [
+        "fairy",
+        "moon",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a generic fairy without tooth imagery; the answer is fairy.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 179,
+      "id": "soundplay.en-AU.removePart.source.20261124-1346.353",
+      "compound": "baby tooth",
+      "removedPart": "baby",
+      "answer": "tooth",
+      "options": [
+        "fish",
+        "tooth",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a single tooth, not a child or whole mouth.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.354",
+      "compound": "banana split",
+      "removedPart": "split",
+      "answer": "banana",
+      "options": [
+        "banana",
+        "moon",
+        "bee"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a single banana, not the dessert.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.355",
+      "compound": "chocolate biscuit",
+      "removedPart": "biscuit",
+      "answer": "chocolate",
+      "options": [
+        "frog",
+        "chocolate",
+        "pig"
+      ],
+      "missingDirect": [
+        {
+          "word": "chocolate",
+          "pictureKey": "chocolate bar"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a chocolate bar as the constituent; Australian biscuit wording is deliberate.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.356",
+      "compound": "ice bucket",
+      "removedPart": "ice",
+      "answer": "bucket",
+      "options": [
+        "cat",
+        "kite",
+        "bucket"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an empty bucket rather than a drink cooler.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.357",
+      "compound": "pear tree",
+      "removedPart": "tree",
+      "answer": "pear",
+      "options": [
+        "pear",
+        "dog",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a pear fruit rather than a tree.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.358",
+      "compound": "chicken pie",
+      "removedPart": "chicken",
+      "answer": "pie",
+      "options": [
+        "pen",
+        "pie",
+        "pear"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a plain pie image, not a slice of cake.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.359",
+      "compound": "fish market",
+      "removedPart": "market",
+      "answer": "fish",
+      "options": [
+        "book",
+        "star",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a single fish, not a market scene. Fish market replaces fish tank to avoid a near-synonym of fishbowl in earlier sources.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.360",
+      "compound": "dog collar",
+      "removedPart": "collar",
+      "answer": "dog",
+      "options": [
+        "dog",
+        "duck",
+        "bell"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a dog without a prominent collar.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.361",
+      "compound": "cat litter",
+      "removedPart": "litter",
+      "answer": "cat",
+      "options": [
+        "bee",
+        "cat",
+        "boat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show the animal only, not a litter tray.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.362",
+      "compound": "school bus",
+      "removedPart": "school",
+      "answer": "bus",
+      "options": [
+        "pig",
+        "chair",
+        "bus"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a familiar bus, rather than a school building.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.363",
+      "compound": "bus ticket",
+      "removedPart": "bus",
+      "answer": "ticket",
+      "options": [
+        "ticket",
+        "kite",
+        "rabbit"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Confirm the generic ticket icon is understood as a ticket.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.364",
+      "compound": "train driver",
+      "removedPart": "driver",
+      "answer": "train",
+      "options": [
+        "fish",
+        "train",
+        "egg"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a train rather than its operator.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.365",
+      "compound": "tram stop",
+      "removedPart": "stop",
+      "answer": "tram",
+      "options": [
+        "pear",
+        "wheel",
+        "tram"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a tram rather than a bus or train.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.366",
+      "compound": "car seat",
+      "removedPart": "car",
+      "answer": "seat",
+      "options": [
+        "seat",
+        "star",
+        "train"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Confirm that the image is named seat rather than chair.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.367",
+      "compound": "boat trailer",
+      "removedPart": "trailer",
+      "answer": "boat",
+      "options": [
+        "bell",
+        "boat",
+        "cow"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a small boat without a trailer.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.368",
+      "compound": "tennis racket",
+      "removedPart": "racket",
+      "answer": "tennis",
+      "options": [
+        "boat",
+        "shell",
+        "tennis"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Confirm the equipment icon can be named tennis; do not activate if children call it racket.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.369",
+      "compound": "football club",
+      "removedPart": "club",
+      "answer": "football",
+      "options": [
+        "football",
+        "chair",
+        "rock"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian football refers to several codes; confirm the intended image and local label.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.370",
+      "compound": "basketball court",
+      "removedPart": "court",
+      "answer": "basketball",
+      "options": [
+        "rabbit",
+        "basketball",
+        "nose"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use the basketball image rather than a court.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.371",
+      "compound": "toy robot",
+      "removedPart": "toy",
+      "answer": "robot",
+      "options": [
+        "egg",
+        "leaf",
+        "robot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use one robot rather than a collection of toys.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.372",
+      "compound": "robot dog",
+      "removedPart": "robot",
+      "answer": "dog",
+      "options": [
+        "dog",
+        "wheel",
+        "moon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show the independent word dog as a real dog, not a robot.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.373",
+      "compound": "rose bush",
+      "removedPart": "bush",
+      "answer": "rose",
+      "options": [
+        "train",
+        "rose",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a rose flower rather than an entire bush.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.374",
+      "compound": "palm tree",
+      "removedPart": "palm",
+      "answer": "tree",
+      "options": [
+        "cow",
+        "cat",
+        "tree"
+      ],
+      "missingDirect": [
+        {
+          "word": "tree",
+          "pictureKey": "deciduous tree"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a generic tree once palm has been removed.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.375",
+      "compound": "maple leaf",
+      "removedPart": "maple",
+      "answer": "leaf",
+      "options": [
+        "leaf",
+        "shell",
+        "dog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a leaf rather than the entire maple tree.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.376",
+      "compound": "gum tree",
+      "removedPart": "gum",
+      "answer": "tree",
+      "options": [
+        "rock",
+        "tree",
+        "pen"
+      ],
+      "missingDirect": [
+        {
+          "word": "tree",
+          "pictureKey": "deciduous tree"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Familiar Australian compound; use a generic tree as the residual word.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.377",
+      "compound": "tree frog",
+      "removedPart": "tree",
+      "answer": "frog",
+      "options": [
+        "nose",
+        "book",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a generic frog, not a combined tree and frog scene.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.378",
+      "compound": "rock pool",
+      "removedPart": "pool",
+      "answer": "rock",
+      "options": [
+        "rock",
+        "leaf",
+        "duck"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a rock rather than a pool or shore.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.379",
+      "compound": "moon rock",
+      "removedPart": "moon",
+      "answer": "rock",
+      "options": [
+        "bee",
+        "rock",
+        "boat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an ordinary rock rather than a moon scene.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.380",
+      "compound": "star chart",
+      "removedPart": "chart",
+      "answer": "star",
+      "options": [
+        "frog",
+        "pig",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one star, not a printed chart.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.381",
+      "compound": "cloud forest",
+      "removedPart": "forest",
+      "answer": "cloud",
+      "options": [
+        "cloud",
+        "cat",
+        "kite"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an isolated cloud rather than forest scenery.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.382",
+      "compound": "sea turtle",
+      "removedPart": "sea",
+      "answer": "turtle",
+      "options": [
+        "dog",
+        "turtle",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Check local turtle versus tortoise naming.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.383",
+      "compound": "sea otter",
+      "removedPart": "sea",
+      "answer": "otter",
+      "options": [
+        "pen",
+        "pear",
+        "otter"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an otter rather than a seal.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.384",
+      "compound": "sea eagle",
+      "removedPart": "sea",
+      "answer": "eagle",
+      "options": [
+        "eagle",
+        "book",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an eagle rather than an unspecified bird.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.385",
+      "compound": "sea snake",
+      "removedPart": "sea",
+      "answer": "snake",
+      "options": [
+        "duck",
+        "snake",
+        "bell"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a snake rather than a worm.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.386",
+      "compound": "coral reef",
+      "removedPart": "reef",
+      "answer": "coral",
+      "options": [
+        "bee",
+        "boat",
+        "coral"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a clear coral picture rather than an underwater landscape.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.387",
+      "compound": "killer whale",
+      "removedPart": "killer",
+      "answer": "whale",
+      "options": [
+        "whale",
+        "pig",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a whale for the independent word; no orca identification required.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.388",
+      "compound": "whale shark",
+      "removedPart": "whale",
+      "answer": "shark",
+      "options": [
+        "kite",
+        "shark",
+        "rabbit"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a shark, not a whale; this is sound manipulation, not species classification.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.389",
+      "compound": "tiger shark",
+      "removedPart": "tiger",
+      "answer": "shark",
+      "options": [
+        "fish",
+        "egg",
+        "shark"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a shark, not a tiger.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.390",
+      "compound": "brown bear",
+      "removedPart": "brown",
+      "answer": "bear",
+      "options": [
+        "bear",
+        "pear",
+        "wheel"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a bear without requiring colour recognition.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.391",
+      "compound": "apple sauce",
+      "removedPart": "sauce",
+      "answer": "apple",
+      "options": [
+        "star",
+        "apple",
+        "train"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a whole apple, not the sauce.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.392",
+      "compound": "lemon tart",
+      "removedPart": "tart",
+      "answer": "lemon",
+      "options": [
+        "bell",
+        "cow",
+        "lemon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a lemon rather than a pastry.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.393",
+      "compound": "ice cream",
+      "removedPart": "cream",
+      "answer": "ice",
+      "options": [
+        "ice",
+        "boat",
+        "shell"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Confirm the image is spoken as ice, not ice cube.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.394",
+      "compound": "chicken soup",
+      "removedPart": "soup",
+      "answer": "chicken",
+      "options": [
+        "chair",
+        "chicken",
+        "rock"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use the independent word chicken as an animal; check child comprehension.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.395",
+      "compound": "fish pie",
+      "removedPart": "fish",
+      "answer": "pie",
+      "options": [
+        "rabbit",
+        "nose",
+        "pie"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a pie, not the fish filling.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.396",
+      "compound": "dog park",
+      "removedPart": "park",
+      "answer": "dog",
+      "options": [
+        "dog",
+        "egg",
+        "leaf"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show one dog rather than a park scene.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.397",
+      "compound": "cat bed",
+      "removedPart": "cat",
+      "answer": "bed",
+      "options": [
+        "wheel",
+        "bed",
+        "moon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an ordinary bed rather than a pet bed.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.398",
+      "compound": "circus tent",
+      "removedPart": "circus",
+      "answer": "tent",
+      "options": [
+        "train",
+        "frog",
+        "tent"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a tent, not a clown or the circus scene. Circus tent replaces bird box to avoid overlap with birdhouse.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.399",
+      "compound": "rabbit food",
+      "removedPart": "food",
+      "answer": "rabbit",
+      "options": [
+        "rabbit",
+        "cow",
+        "cat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a rabbit without food beside it.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.400",
+      "compound": "horse race",
+      "removedPart": "race",
+      "answer": "horse",
+      "options": [
+        "shell",
+        "horse",
+        "dog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an individual horse; no racetrack required.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.401",
+      "compound": "school uniform",
+      "removedPart": "uniform",
+      "answer": "school",
+      "options": [
+        "rock",
+        "pen",
+        "school"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use the school building, not a uniform.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.402",
+      "compound": "car door",
+      "removedPart": "car",
+      "answer": "door",
+      "options": [
+        "door",
+        "nose",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a door as the independent word; distinguish doorway.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 188,
+      "id": "soundplay.en-AU.removePart.source.20261124-1546.403",
+      "compound": "toy car",
+      "removedPart": "toy",
+      "answer": "car",
+      "options": [
+        "leaf",
+        "car",
+        "duck"
+      ],
+      "missingDirect": [
+        {
+          "word": "car",
+          "pictureKey": "automobile"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use the normal car motif; verify local spoken label car.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.404",
+      "compound": "apple crumble",
+      "removedPart": "crumble",
+      "answer": "apple",
+      "options": [
+        "apple",
+        "cat",
+        "dog"
+      ],
+      "missingDirect": [
+        {
+          "word": "apple",
+          "pictureKey": "red apple"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a single apple rather than the baked dessert.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.405",
+      "compound": "ham sandwich",
+      "removedPart": "ham",
+      "answer": "sandwich",
+      "options": [
+        "bell",
+        "sandwich",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep sandwich, irrespective of the pictured filling.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.406",
+      "compound": "carrot soup",
+      "removedPart": "soup",
+      "answer": "carrot",
+      "options": [
+        "chair",
+        "crown",
+        "carrot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep the whole carrot, not the soup.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.407",
+      "compound": "cheese pizza",
+      "removedPart": "cheese",
+      "answer": "pizza",
+      "options": [
+        "pizza",
+        "banana",
+        "guitar"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep pizza; a particular topping is not needed.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.408",
+      "compound": "banana smoothie",
+      "removedPart": "smoothie",
+      "answer": "banana",
+      "options": [
+        "carrot",
+        "banana",
+        "lemon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep a whole banana rather than the blended drink.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.409",
+      "compound": "dinosaur egg",
+      "removedPart": "dinosaur",
+      "answer": "egg",
+      "options": [
+        "guitar",
+        "hammer",
+        "egg"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep egg; a simple egg is sufficient.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.410",
+      "compound": "tomato soup",
+      "removedPart": "soup",
+      "answer": "tomato",
+      "options": [
+        "tomato",
+        "frog",
+        "turtle"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep the whole tomato, not the prepared soup.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.411",
+      "compound": "toy boat",
+      "removedPart": "toy",
+      "answer": "boat",
+      "options": [
+        "pig",
+        "boat",
+        "drum"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep boat, not toy; show a recognisable boat.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.412",
+      "compound": "potato chips",
+      "removedPart": "chips",
+      "answer": "potato",
+      "options": [
+        "pencil",
+        "bee",
+        "potato"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian chips may mean hot or packet chips; the retained word is potato.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.413",
+      "compound": "snow leopard",
+      "removedPart": "snow",
+      "answer": "leopard",
+      "options": [
+        "leopard",
+        "owl",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Animal name; the retained spoken word is leopard, not specifically a snow leopard.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.414",
+      "compound": "onion rings",
+      "removedPart": "rings",
+      "answer": "onion",
+      "options": [
+        "moon",
+        "onion",
+        "egg"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a whole onion, not the sliced ring shape.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.415",
+      "compound": "snow goose",
+      "removedPart": "snow",
+      "answer": "goose",
+      "options": [
+        "book",
+        "ring",
+        "goose"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep goose; distinguish it from a swan or duck.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.416",
+      "compound": "mango chutney",
+      "removedPart": "chutney",
+      "answer": "mango",
+      "options": [
+        "mango",
+        "dog",
+        "crown"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Mango-based relish; child comprehension of chutney remains open.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.417",
+      "compound": "sea lion",
+      "removedPart": "sea",
+      "answer": "lion",
+      "options": [
+        "star",
+        "lion",
+        "duck"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Sea lion is not a land lion; the exercise concerns spoken parts, not definitions. Show a land lion.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.418",
+      "compound": "coconut cream",
+      "removedPart": "cream",
+      "answer": "coconut",
+      "options": [
+        "carrot",
+        "lemon",
+        "coconut"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a coconut, not a container of cream.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.419",
+      "compound": "sea cucumber",
+      "removedPart": "sea",
+      "answer": "cucumber",
+      "options": [
+        "cucumber",
+        "guitar",
+        "hammer"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Sea cucumber is an animal; the remaining spoken word is cucumber. Show the vegetable.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.420",
+      "compound": "egg sandwich",
+      "removedPart": "sandwich",
+      "answer": "egg",
+      "options": [
+        "pig",
+        "egg",
+        "drum"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep egg, not a sandwich containing egg.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.421",
+      "compound": "tree kangaroo",
+      "removedPart": "tree",
+      "answer": "kangaroo",
+      "options": [
+        "tent",
+        "cat",
+        "kangaroo"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A distinct animal name; keep kangaroo as the standalone word.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.422",
+      "compound": "garlic bread",
+      "removedPart": "bread",
+      "answer": "garlic",
+      "options": [
+        "garlic",
+        "turtle",
+        "bell"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use a recognisable garlic bulb, not the prepared bread.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.423",
+      "compound": "leaf beetle",
+      "removedPart": "leaf",
+      "answer": "beetle",
+      "options": [
+        "drum",
+        "beetle",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep beetle; distinguish it from a caterpillar.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.424",
+      "compound": "mushroom pizza",
+      "removedPart": "pizza",
+      "answer": "mushroom",
+      "options": [
+        "bee",
+        "banana",
+        "mushroom"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep the ingredient mushroom, not the whole pizza.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.425",
+      "compound": "fire ant",
+      "removedPart": "fire",
+      "answer": "ant",
+      "options": [
+        "ant",
+        "fish",
+        "bird"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep ant; the full name denotes a kind of ant, not literal fire.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.426",
+      "compound": "olive oil",
+      "removedPart": "oil",
+      "answer": "olive",
+      "options": [
+        "egg",
+        "olive",
+        "train"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an olive fruit rather than a bottle of oil.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.427",
+      "compound": "fire door",
+      "removedPart": "fire",
+      "answer": "door",
+      "options": [
+        "ring",
+        "frog",
+        "door"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an ordinary door, not necessarily a fire-rated door.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.428",
+      "compound": "duck pond",
+      "removedPart": "pond",
+      "answer": "duck",
+      "options": [
+        "duck",
+        "guitar",
+        "pencil"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep duck, not the water setting.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.429",
+      "compound": "camp chair",
+      "removedPart": "camp",
+      "answer": "chair",
+      "options": [
+        "lemon",
+        "chair",
+        "owl"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use an ordinary chair for the remaining word.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.430",
+      "compound": "dog lead",
+      "removedPart": "lead",
+      "answer": "dog",
+      "options": [
+        "hammer",
+        "moon",
+        "dog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian everyday term dog lead; show a dog without a lead.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.431",
+      "compound": "beach hut",
+      "removedPart": "beach",
+      "answer": "hut",
+      "options": [
+        "hut",
+        "hammer",
+        "moon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a simple hut, not a house or umbrella.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.432",
+      "compound": "rabbit hole",
+      "removedPart": "hole",
+      "answer": "rabbit",
+      "options": [
+        "umbrella",
+        "rabbit",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep a whole rabbit rather than the hole.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.433",
+      "compound": "beach volleyball",
+      "removedPart": "beach",
+      "answer": "volleyball",
+      "options": [
+        "cat",
+        "dog",
+        "volleyball"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use volleyball equipment; distinguish it from other sports.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.434",
+      "compound": "rock salt",
+      "removedPart": "salt",
+      "answer": "rock",
+      "options": [
+        "rock",
+        "bell",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Compound denotes mineral salt; keep the spoken word rock, not the substance.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.435",
+      "compound": "garden snail",
+      "removedPart": "garden",
+      "answer": "snail",
+      "options": [
+        "chair",
+        "snail",
+        "carrot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a snail, not a slug.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.436",
+      "compound": "school camp",
+      "removedPart": "camp",
+      "answer": "school",
+      "options": [
+        "banana",
+        "guitar",
+        "school"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A camp organised by a school; use the school building.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.437",
+      "compound": "garden shovel",
+      "removedPart": "garden",
+      "answer": "shovel",
+      "options": [
+        "shovel",
+        "bird",
+        "goat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Confirm Australian shovel versus spade labelling.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.438",
+      "compound": "guitar string",
+      "removedPart": "string",
+      "answer": "guitar",
+      "options": [
+        "goat",
+        "guitar",
+        "umbrella"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep the instrument rather than a separate string.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.439",
+      "compound": "music teacher",
+      "removedPart": "music",
+      "answer": "teacher",
+      "options": [
+        "frog",
+        "turtle",
+        "teacher"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Use the teacher label rather than musician.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.440",
+      "compound": "drum kit",
+      "removedPart": "kit",
+      "answer": "drum",
+      "options": [
+        "drum",
+        "pencil",
+        "bell"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a single drum, not the entire kit.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.441",
+      "compound": "nose ring",
+      "removedPart": "nose",
+      "answer": "ring",
+      "options": [
+        "drum",
+        "ring",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A standalone finger ring represents the retained word.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.442",
+      "compound": "violin case",
+      "removedPart": "case",
+      "answer": "violin",
+      "options": [
+        "owl",
+        "fish",
+        "violin"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep the instrument that the case holds.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.443",
+      "compound": "puzzle box",
+      "removedPart": "puzzle",
+      "answer": "box",
+      "options": [
+        "box",
+        "moon",
+        "egg"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a plain box, not a puzzle.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.444",
+      "compound": "camera lens",
+      "removedPart": "lens",
+      "answer": "camera",
+      "options": [
+        "book",
+        "camera",
+        "ring"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep a recognisable camera, not the lens alone.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.445",
+      "compound": "doll bed",
+      "removedPart": "doll",
+      "answer": "bed",
+      "options": [
+        "dog",
+        "crown",
+        "bed"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show a bed rather than a doll.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.446",
+      "compound": "bed sheet",
+      "removedPart": "sheet",
+      "answer": "bed",
+      "options": [
+        "bed",
+        "star",
+        "duck"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep the furniture word bed, not bedding.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.447",
+      "compound": "car mirror",
+      "removedPart": "car",
+      "answer": "mirror",
+      "options": [
+        "carrot",
+        "mirror",
+        "lemon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Show an ordinary mirror rather than specifically a car mirror.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.448",
+      "compound": "shower curtain",
+      "removedPart": "curtain",
+      "answer": "shower",
+      "options": [
+        "guitar",
+        "hammer",
+        "shower"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep shower, not the curtain or bath.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.449",
+      "compound": "car radio",
+      "removedPart": "car",
+      "answer": "radio",
+      "options": [
+        "radio",
+        "goat",
+        "umbrella"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A standalone radio represents the retained word.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.450",
+      "compound": "window blind",
+      "removedPart": "blind",
+      "answer": "window",
+      "options": [
+        "tent",
+        "window",
+        "cat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A blind covers a window; keep a recognisable window.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.451",
+      "compound": "car battery",
+      "removedPart": "car",
+      "answer": "battery",
+      "options": [
+        "turtle",
+        "bell",
+        "battery"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Generic battery picture represents the word, not specifically a car battery.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.452",
+      "compound": "train track",
+      "removedPart": "track",
+      "answer": "train",
+      "options": [
+        "train",
+        "book",
+        "ring"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Keep train, not the rails.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 197,
+      "id": "soundplay.en-AU.removePart.source.20261124-1846.453",
+      "compound": "car ferry",
+      "removedPart": "car",
+      "answer": "ferry",
+      "options": [
+        "bee",
+        "ferry",
+        "banana"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Identify a ferry rather than a generic boat.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.454",
+      "compound": "music box",
+      "removedPart": "music",
+      "answer": "box",
+      "options": [
+        "box",
+        "cat",
+        "fish"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A music box is a small mechanism that plays a tune; show an ordinary box.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.455",
+      "compound": "gift box",
+      "removedPart": "gift",
+      "answer": "box",
+      "options": [
+        "star",
+        "box",
+        "ring"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A box for a present; show the remaining box, not a wrapped gift.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.456",
+      "compound": "garden chair",
+      "removedPart": "garden",
+      "answer": "chair",
+      "options": [
+        "moon",
+        "bus",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A chair used outside; show one chair without garden scenery.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.457",
+      "compound": "camp bed",
+      "removedPart": "camp",
+      "answer": "bed",
+      "options": [
+        "bed",
+        "pear",
+        "dog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A portable bed for camping; show a bed without tent.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.458",
+      "compound": "picnic basket",
+      "removedPart": "picnic",
+      "answer": "basket",
+      "options": [
+        "pig",
+        "basket",
+        "moon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A basket for carrying picnic food; show an ordinary basket.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.459",
+      "compound": "library book",
+      "removedPart": "library",
+      "answer": "book",
+      "options": [
+        "kite",
+        "wheel",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A book borrowed from a library; show one book.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.460",
+      "compound": "recipe book",
+      "removedPart": "recipe",
+      "answer": "book",
+      "options": [
+        "book",
+        "cat",
+        "dog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A book of recipes; show one book without a food motif.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.461",
+      "compound": "colouring book",
+      "removedPart": "colouring",
+      "answer": "book",
+      "options": [
+        "star",
+        "book",
+        "duck"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian spelling colouring; show book rather than a crayon.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.462",
+      "compound": "toy horse",
+      "removedPart": "toy",
+      "answer": "horse",
+      "options": [
+        "fish",
+        "pear",
+        "horse"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A toy model of a horse; show the horse, not the toy packaging.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.463",
+      "compound": "toy drum",
+      "removedPart": "toy",
+      "answer": "drum",
+      "options": [
+        "drum",
+        "frog",
+        "tent"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A small play instrument; show a single drum.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.464",
+      "compound": "hand mirror",
+      "removedPart": "hand",
+      "answer": "mirror",
+      "options": [
+        "nose",
+        "mirror",
+        "cat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A small handheld mirror; show a single mirror.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.465",
+      "compound": "door key",
+      "removedPart": "door",
+      "answer": "key",
+      "options": [
+        "tent",
+        "fish",
+        "key"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A key that opens a door; show key alone.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.466",
+      "compound": "house key",
+      "removedPart": "house",
+      "answer": "key",
+      "options": [
+        "key",
+        "carrot",
+        "ring"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A key for a house; show key, not a house.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.467",
+      "compound": "rain cloud",
+      "removedPart": "rain",
+      "answer": "cloud",
+      "options": [
+        "dog",
+        "cloud",
+        "kite"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A cloud producing rain; show one cloud, no rain symbol.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.468",
+      "compound": "storm cloud",
+      "removedPart": "storm",
+      "answer": "cloud",
+      "options": [
+        "book",
+        "bell",
+        "cloud"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A cloud associated with a storm; show cloud alone, not lightning.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.469",
+      "compound": "fruit fly",
+      "removedPart": "fruit",
+      "answer": "fly",
+      "options": [
+        "fly",
+        "duck",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A kind of small fly; generic fly picture needs local label review.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.470",
+      "compound": "fruit bat",
+      "removedPart": "fruit",
+      "answer": "bat",
+      "options": [
+        "ring",
+        "bat",
+        "wheel"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A fruit-eating bat; show a bat, not sports equipment.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.471",
+      "compound": "wood duck",
+      "removedPart": "wood",
+      "answer": "duck",
+      "options": [
+        "kite",
+        "book",
+        "duck"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A duck species, familiar in Australia; generic duck image needs label review.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.472",
+      "compound": "toy aeroplane",
+      "removedPart": "toy",
+      "answer": "aeroplane",
+      "options": [
+        "aeroplane",
+        "kite",
+        "book"
+      ],
+      "missingDirect": [
+        {
+          "word": "aeroplane",
+          "pictureKey": "airplane"
+        }
+      ],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Australian aeroplane label; use the existing airplane picture key.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.473",
+      "compound": "toy bus",
+      "removedPart": "toy",
+      "answer": "bus",
+      "options": [
+        "star",
+        "bus",
+        "kite"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A toy model of a bus; show bus only.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.474",
+      "compound": "tram ticket",
+      "removedPart": "tram",
+      "answer": "ticket",
+      "options": [
+        "star",
+        "bus",
+        "ticket"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A ticket for travelling by tram; show one ticket.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.475",
+      "compound": "cinema ticket",
+      "removedPart": "cinema",
+      "answer": "ticket",
+      "options": [
+        "ticket",
+        "moon",
+        "dog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A ticket for seeing a film; show one ticket, not a film.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.476",
+      "compound": "bicycle basket",
+      "removedPart": "bicycle",
+      "answer": "basket",
+      "options": [
+        "pear",
+        "basket",
+        "moon"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A basket fitted to a bicycle; show basket only.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.477",
+      "compound": "toy guitar",
+      "removedPart": "toy",
+      "answer": "guitar",
+      "options": [
+        "pig",
+        "nose",
+        "guitar"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A play guitar; show a guitar without other instruments.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.478",
+      "compound": "toy rocket",
+      "removedPart": "toy",
+      "answer": "rocket",
+      "options": [
+        "rocket",
+        "bus",
+        "carrot"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A toy model of a rocket; show the rocket alone.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.479",
+      "compound": "horse stable",
+      "removedPart": "stable",
+      "answer": "horse",
+      "options": [
+        "chair",
+        "horse",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A building housing horses; retain horse as the single image.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.480",
+      "compound": "horse trailer",
+      "removedPart": "trailer",
+      "answer": "horse",
+      "options": [
+        "bell",
+        "pear",
+        "horse"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A trailer for carrying horses; show the horse rather than transport.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.481",
+      "compound": "dog biscuit",
+      "removedPart": "biscuit",
+      "answer": "dog",
+      "options": [
+        "dog",
+        "ring",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A biscuit made for dogs; retain dog, not food.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.482",
+      "compound": "dog whistle",
+      "removedPart": "whistle",
+      "answer": "dog",
+      "options": [
+        "wheel",
+        "dog",
+        "pear"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A whistle used to signal to dogs; retain dog.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.483",
+      "compound": "cat carrier",
+      "removedPart": "carrier",
+      "answer": "cat",
+      "options": [
+        "kite",
+        "tent",
+        "cat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A carrier for transporting a cat; show the cat alone.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.484",
+      "compound": "cat food",
+      "removedPart": "food",
+      "answer": "cat",
+      "options": [
+        "cat",
+        "dog",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Food for cats; retain a cat, not a bowl.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.485",
+      "compound": "bird nest",
+      "removedPart": "nest",
+      "answer": "bird",
+      "options": [
+        "carrot",
+        "bird",
+        "bus"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A nest built by birds; retain one bird.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.486",
+      "compound": "bird table",
+      "removedPart": "table",
+      "answer": "bird",
+      "options": [
+        "dog",
+        "star",
+        "bird"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A raised platform for feeding birds; retain bird.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.487",
+      "compound": "fish tank",
+      "removedPart": "tank",
+      "answer": "fish",
+      "options": [
+        "fish",
+        "ring",
+        "chair"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A tank for keeping fish; show a fish without tank.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.488",
+      "compound": "fish scales",
+      "removedPart": "scales",
+      "answer": "fish",
+      "options": [
+        "wheel",
+        "fish",
+        "book"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Scales covering a fish; retain fish, not measuring scales.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.489",
+      "compound": "frog call",
+      "removedPart": "call",
+      "answer": "frog",
+      "options": [
+        "kite",
+        "ring",
+        "frog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A frog's vocal call; retain frog, with no new sound clip.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.490",
+      "compound": "duck egg",
+      "removedPart": "egg",
+      "answer": "duck",
+      "options": [
+        "duck",
+        "cat",
+        "kite"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "An egg laid by a duck; retain duck, not egg.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.491",
+      "compound": "egg carton",
+      "removedPart": "carton",
+      "answer": "egg",
+      "options": [
+        "kite",
+        "egg",
+        "pear"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A carton for eggs; show a single egg.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.492",
+      "compound": "egg yolk",
+      "removedPart": "yolk",
+      "answer": "egg",
+      "options": [
+        "cat",
+        "bus",
+        "egg"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "The yellow part of an egg; show an egg rather than the yolk.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.493",
+      "compound": "bread crust",
+      "removedPart": "crust",
+      "answer": "bread",
+      "options": [
+        "bread",
+        "star",
+        "dog"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Outer part of bread; show ordinary bread.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.494",
+      "compound": "lemon curd",
+      "removedPart": "curd",
+      "answer": "lemon",
+      "options": [
+        "moon",
+        "lemon",
+        "duck"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A lemon-based spread; retain lemon, not a jar.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.495",
+      "compound": "banana cake",
+      "removedPart": "cake",
+      "answer": "banana",
+      "options": [
+        "pear",
+        "pig",
+        "banana"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Cake flavoured with banana; show banana, not cake.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.496",
+      "compound": "carrot juice",
+      "removedPart": "juice",
+      "answer": "carrot",
+      "options": [
+        "carrot",
+        "cat",
+        "nose"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Juice made from carrots; retain carrot.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.497",
+      "compound": "onion soup",
+      "removedPart": "soup",
+      "answer": "onion",
+      "options": [
+        "bus",
+        "onion",
+        "star"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Soup made with onions; retain onion.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.498",
+      "compound": "potato wedges",
+      "removedPart": "wedges",
+      "answer": "potato",
+      "options": [
+        "chair",
+        "frog",
+        "potato"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Potato cut into wedges; retain whole potato.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.499",
+      "compound": "tomato paste",
+      "removedPart": "paste",
+      "answer": "tomato",
+      "options": [
+        "tomato",
+        "bell",
+        "tent"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Concentrated tomato preparation; retain tomato.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.500",
+      "compound": "mango sorbet",
+      "removedPart": "sorbet",
+      "answer": "mango",
+      "options": [
+        "fish",
+        "mango",
+        "cat"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Frozen mango dessert; retain mango, not ice cream.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.501",
+      "compound": "coconut oil",
+      "removedPart": "oil",
+      "answer": "coconut",
+      "options": [
+        "frog",
+        "fish",
+        "coconut"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "Oil obtained from coconut; retain coconut.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.502",
+      "compound": "rabbit cage",
+      "removedPart": "cage",
+      "answer": "rabbit",
+      "options": [
+        "rabbit",
+        "nose",
+        "ring"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "An enclosure for a rabbit; retain rabbit.",
+      "status": "held; regional profile and acceptance missing"
+    },
+    {
+      "pr": 203,
+      "id": "soundplay.en-AU.removePart.source.20261124-2146.503",
+      "compound": "guitar pick",
+      "removedPart": "pick",
+      "answer": "guitar",
+      "options": [
+        "tent",
+        "guitar",
+        "kite"
+      ],
+      "missingDirect": [],
+      "boundary": "requires locale-aware open-boundary support",
+      "editorialNote": "A plectrum for playing guitar; retain guitar, not a pick.",
+      "status": "held; regional profile and acceptance missing"
+    }
+  ]
+}
