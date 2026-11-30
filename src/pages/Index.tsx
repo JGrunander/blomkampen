@@ -1,5 +1,6 @@
 import { lazyWithReload } from "@/utils/lazyWithReload";
 import HangmanGame from "@/components/HangmanGame";
+import { publishedIcelandicOrdinaryLaunch } from "@/content/runtime";
 import { lazy, Suspense } from "react";
 const DevPanel=lazyWithReload(()=>import("./dev/DevPanel"));
 import { resolveIndexView } from "./dev/previewUrl";
@@ -18,7 +19,7 @@ const Index = () => {
   const location=useLocation();
   const view = resolveIndexView(inIframe, window.location.hostname, window.location.search);
 
-  const game=<HangmanGame key={location.search}/>;
+  const game=<HangmanGame key={location.search} icelandicLaunch={publishedIcelandicOrdinaryLaunch}/>;
 
   // Published site / normal visit: always the plain game.
   if (view === "game") return game;

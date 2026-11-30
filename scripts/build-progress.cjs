@@ -130,7 +130,9 @@ function assertRunMatches(work, history, published) {
   && published.entries.some(entry => entry.language === run.language)
   && work.ordinaryWorkstream20261112?.latestCheckpoint === checkpoint;
  if (run.language !== active && !independentRepair) throw new Error('Senaste ordkörningens språk matchar inte aktuellt arbetsspråk.');
- const total = published.entries.filter(e=>e.language===run.language).length;
+ const countPublished = language => published.entries.filter(entry => entry.language === language).length +
+  (published.icelandicOrdinaryRelease?.bank.entries.filter(entry => entry.language === language).length ?? 0);
+ const total = countPublished(run.language);
  if (run.publishedEntries !== total) throw new Error('Statushistorikens antal stämmer inte med den byggda spelbanken. Uppdatera senaste körningens publishedEntries.');
  if (work.soundPlayContinuation) {
   const sound = work.soundPlayContinuation;
@@ -142,7 +144,7 @@ function assertRunMatches(work, history, published) {
   if (row.newEntries !== 0 || row.reviewedPairs !== 0) throw new Error('Ljudlekar får inte räknas som katalogposter eller ledtrådspar.');
   // A null sound-play catalogue total means unmeasured: do not invent a number.
   // Whenever it is measured, require equality with the actual built catalogue.
-  if (row.publishedEntries != null && row.publishedEntries !== published.entries.filter(e => e.language === row.language).length) throw new Error('Ljudkörningens separata katalogtotal stämmer inte med banken.');
+  if (row.publishedEntries != null && row.publishedEntries !== countPublished(row.language)) throw new Error('Ljudkörningens separata katalogtotal stämmer inte med banken.');
  }
 }
 module.exports = {progressFor, writeProgress, assertRunMatches};

@@ -2,14 +2,15 @@ import './HintCard.css';
 import CategoryLabel from './CategoryLabel';
 import {characterQuestionLabels} from '@/content/characterQuestionLabels';
 import {gameText} from '@/content/gameLocale';
+import {icelandicOrdinaryWiringStatus} from '@/content/icelandicOrdinaryWiring';
 import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
 import CharacterPortrait, {type PortraitId} from "./CharacterPortrait";
 import { RotateCcw, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
-import HintLanguageSelector from "./HintLanguageSelector";
-import type { HintLanguage } from "@/utils/hintLanguageHelper";
+import HintLanguageSelector, { type HintLanguage } from "./HintLanguageSelector";
+import type { IcelandicMenuAccess } from "./LanguageFlagSelector";
 import { isAudioMuted } from "@/utils/audioMute";
 import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { thematicCategories } from "@/utils/wordClassHelper";
@@ -35,7 +36,8 @@ interface HintCardProps {
   category?: string;
   language?: import('@/content/validation').ContentLanguage;
   hintLanguage?: HintLanguage;
-  availableHintLanguages?: HintLanguage[];
+  availableHintLanguages?: readonly (HintLanguage | 'is')[];
+  icelandicHintMenu?: IcelandicMenuAccess;
   onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
   canUndoNewWord?: boolean;
@@ -47,7 +49,7 @@ const HintCard = ({
   hint, partOfSpeech, geoEntityId, characterId, lyricPrompt, lyricSongTitle, lyricLanguage,
   category, 
   language = "sv", 
-  hintLanguage, availableHintLanguages,
+  hintLanguage, availableHintLanguages, icelandicHintMenu,
   onHintLanguageChange,
   onNewGame, canUndoNewWord = false, 
   showHint = true,
@@ -60,6 +62,9 @@ const HintCard = ({
       : false
   );
   const [muted, setMuted] = useState(isAudioMuted);
+  const clueLanguage = icelandicHintMenu?.selected &&
+    icelandicOrdinaryWiringStatus(icelandicHintMenu.content, icelandicHintMenu.review).ready
+    ? 'is' : hintLanguage ?? language;
   const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') || geoEntityId?.startsWith('city:') ? 'city' : null;
   const geoLabels = {
     fi: ['Maa', 'Kaupunki'], nb: ['Land', 'By'], da: ['Land', 'By'], sv: ['Land', 'Stad'], en: ['Country', 'City'], sr: ['Држава', 'Град'],
@@ -87,7 +92,7 @@ const HintCard = ({
     };
   }, []);
 
-  useEffect(() => () => cancelSpeech(), [hint, hintLanguage, language, showHint]);
+  useEffect(() => () => cancelSpeech(), [hint, clueLanguage, language, showHint]);
 
   const handleSpeak = () => {
     if (!showHint || !hint) return;
@@ -98,12 +103,11 @@ const HintCard = ({
       category?.includes(item.en) ||
       category?.includes(item.sr)
     );
-    const speechLanguage = hintLanguage ?? language;
-    const categoryLabel = (categoryData?.[speechLanguage as "sv"|"en"|"sr"] ?? "")
+    const categoryLabel = (categoryData?.[clueLanguage as "sv"|"en"|"sr"] ?? "")
       .replace(/^[^\p{L}\p{N}]+/u, "")
       .trim();
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
-    speakText(textToRead, speechLanguage);
+    speakText(textToRead, clueLanguage);
   };
   const getNewWordLabel = () => {
     if (canUndoNewWord) return "↶ " + gameText(language, "Ångra", "Undo", "Поништи");
@@ -149,6 +153,7 @@ const HintCard = ({
                 hintLanguage={hintLanguage}
                 uiLanguage={language}
                 onHintLanguageChange={onHintLanguageChange}
+                icelandic={icelandicHintMenu}
               />
             </div>
           ));
@@ -223,10 +228,10 @@ const HintCard = ({
         <div className="hint-card-body flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
           <p
             className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
-            lang={hintLanguage || language}
+            lang={clueLanguage}
           >
             {category && <span className="hint-category-prefix">{categoryControl}{showHint && hint ? " – " : ""}</span>}
-            {showHint && hint && <span className="hint-clue-text" lang={hintLanguage || language}>{hint}</span>}
+            {showHint && hint && <span className="hint-clue-text" lang={clueLanguage}>{hint}</span>}
             {audioControl && <> {audioControl}</>}
           </p>
         </div>

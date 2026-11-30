@@ -149,8 +149,13 @@ require('./danish-167.cjs').apply(bank);
 require('./danish-168.cjs').apply(bank);
 require('./danish-170.cjs').apply(bank);
 require('./danish-171.cjs').apply(bank);
-require('./danish-172.cjs').apply(bank);assertValid(bank);
+require('./danish-172.cjs').apply(bank);
+require('./apply-nb-da-clue-repairs.cjs').apply(bank);
+assertValid(bank);
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
+const icelandicDraft=require('./icelandic-startbank-catalog.cjs').buildIcelandicStartBank(bank);
+const {readIcelandicOrdinaryApproval,prepareIcelandicOrdinaryPublication}=require('./icelandic-ordinary-publication.cjs');
+const icelandicOrdinaryRelease=prepareIcelandicOrdinaryPublication(bank,icelandicDraft,readIcelandicOrdinaryApproval());
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
@@ -188,13 +193,10 @@ if(!publication.valid)throw Error(publication.issues.slice(0,20).map(i=>`${i.ent
 const supported={sv:'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ',en:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',sr:'АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ'};
 for(const e of entries)if(supported[e.language]){const alphabet=supported[e.inputAlphabetId];if(!alphabet||e.acceptedAnswers.some(a=>[...a].some(c=>!alphabet.includes(c)&&c!==' '&&c!=='-')))throw Error(`Unsupported input in existing alphabet game: ${e.entryId}`);}
 const ids=new Set(entries.flatMap(e=>e.categoryIds));
-const published={schemaVersion:1,clueSets:bank.clueSets,languageVariants:bank.languageVariants,categories:bank.categories.filter(c=>ids.has(c.id)),entries};
+const published={schemaVersion:1,clueSets:bank.clueSets,languageVariants:bank.languageVariants,categories:bank.categories.filter(c=>ids.has(c.id)),entries,
+ ...(icelandicOrdinaryRelease?{icelandicOrdinaryRelease}:{})};
+require('./build-progress.cjs').writeProgress(root, published);
 fs.writeFileSync(path.join(root,'src/content/published.json'),JSON.stringify(published)+'\n');
 fs.writeFileSync(path.join(root,'src/content/category-index.json'),JSON.stringify(published.categories)+'\n');
 console.log(`Content: ${entries.length} published, ${bank.entries.length-entries.length} drafts/review`);
-
-
-
-
-
-require('./build-progress.cjs').writeProgress(root, published);
+if(icelandicOrdinaryRelease)console.log(`Icelandic ordinary starter bank: ${icelandicOrdinaryRelease.bank.entries.length} published for Swedish–Icelandic rounds`);

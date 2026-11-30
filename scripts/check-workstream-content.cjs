@@ -6,17 +6,26 @@ function inspect(bank,baseline,expansion){
  const audit=auditBank(bank,[],baseline);
  for(const k of ['missingClueLookups','unresolvedLevelConflicts'])assert.equal(audit.summary[k],0,k);
  for(const k of ['missing-direct-clue','missing-indirect-clue','identical-direct-indirect-clue','possible-answer-leak:hint','possible-answer-leak:vagueHint'])assert.equal(audit.summary.flags[k]||0,0,k);
+ // Keep original reviews intact. A later reviewed revision authorizes only its exact pair of signatures.
+ const successors = new Map(require('../content/source/sync-review-successors.json').entries.map(row => [row.entryId, row]));
+ function checkReviewedEntry(id, group, previous, entry) {
+  const current = entrySignature(entry);
+  if (current === previous) return;
+  const successor = successors.get(id);
+  assert.ok(successor && successor.previous[group] === previous && successor.current === current, 'Changed reviewed entry '+id+' ('+group+')');
+ }
  const signatures={};
  for(const k of ['reviewedEntrySignatures','secondReviewSignatures']){
   const pairs=Object.entries(baseline[k]||{});assert(pairs.length,'Missing baseline signatures');
-  for(const [id,s]of pairs){assert(ids.has(id),'Missing baseline entry '+id);assert.equal(entrySignature(ids.get(id)),s,'Changed baseline review '+id);}
+  for(const [id,s]of pairs){assert(ids.has(id),'Missing baseline entry '+id);checkReviewedEntry(id,k,s,ids.get(id));}
   signatures[k]=pairs.length;
  }
- for(const [id,s]of Object.entries(expansion.entrySignatures||{})){assert(ids.has(id),'Missing expansion entry '+id);assert.equal(entrySignature(ids.get(id)),s,'Changed expansion review '+id);}
+ for(const [id,s]of Object.entries(expansion.entrySignatures||{})){assert(ids.has(id),'Missing expansion entry '+id);checkReviewedEntry(id,'entrySignatures',s,ids.get(id));}
  const cardinals=bank.entries.filter(e=>e.conceptId.startsWith('math.cardinal.'));
- assert.equal(cardinals.length,198);assert.equal(Object.keys(expansion.entrySignatures).length,198);
+ assert.equal(Object.keys(expansion.entrySignatures).length,198);
  const expected=[...Array.from({length:20},(_,i)=>i+1),100,1000],languages=Object.keys(bank.languageVariants);
- for(const n of expected)for(const l of languages)assert.equal(cardinals.filter(e=>e.entryId==='math.cardinal.'+n+'.'+l).length,1,'Missing cardinal '+n+' '+l);
+ assert.equal(cardinals.length,expected.length*languages.length);
+ for(const n of expected)for(const l of languages)assert.equal(cardinals.filter(e=>e.conceptId==='math.cardinal.'+n && e.language===l).length,1,'Missing cardinal '+n+' '+l);
  const geographyDirectory=path.join(root,'content/source');
  const geographyFiles=fs.readdirSync(geographyDirectory).filter(name=>/^geography-(?:europe|world)-.*\.json$/.test(name));
  const geographyRows=geographyFiles.flatMap(name=>JSON.parse(fs.readFileSync(path.join(geographyDirectory,name),'utf8')).entries.filter(e=>e.reviewStatus==='published'));
@@ -29,7 +38,7 @@ function inspect(bank,baseline,expansion){
  for(const c of expandedConcepts)for(const l of languages)assert.equal(bank.entries.filter(e=>e.conceptId===c&&e.language===l).length,1,'Missing or duplicate expansion peer '+c+' '+l);
  const grammarReviews=Object.entries(baseline.grammarReviewSignatures||{});
  for(const [id,signature]of grammarReviews){
-  const e=ids.get(id);assert(e,'Missing grammar review '+id);assert.equal(entrySignature(e),signature,'Changed grammar review '+id);
+  const e=ids.get(id);assert(e,'Missing grammar review '+id);checkReviewedEntry(id,'grammarReviewSignatures',signature,e);
   assert.equal(e.exerciseType,'grammar-completion');
   for(const l of languages){const clue=l===e.language?e:e.hintTranslations?.[l];assert(clue?.hint?.trim()&&clue?.vagueHint?.trim(),'Missing grammar clue pair '+id+' '+l);assert.notEqual(clue.hint.trim(),clue.vagueHint.trim());}
  }
@@ -46,6 +55,7 @@ if(require.main===module){
  console.log('PASS: '+JSON.stringify({published:summary.publishedEntries,vocabularyLookups:summary.vocabularyClueLookups,firstReviews:summary.baselineFirstReviews,secondReviews:summary.baselineSecondReviews,cardinalReviews:198,openGrammarEntries:summary.grammarEntriesMissingIndirect.length,longAnswers:summary.longAnswerEntries.length}));
 }
 module.exports={inspect};
+
 
 
 
