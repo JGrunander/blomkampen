@@ -1,0 +1,62 @@
+name: Ordinary Icelandic activation QA
+
+on:
+  push:
+    branches:
+      - draft/ordinary-icelandic-activation-qa-20261201-0016
+
+permissions:
+  contents: read
+
+jobs:
+  ordinary-icelandic-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out the exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: 'bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2'
+          persist-credentials: false
+
+      - name: Verify the tested commit and keep the release gate closed
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2'
+          test ! -e content/reviews/icelandic-ordinary-release.json
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and validate published content
+        run: npm run content:build
+
+      - name: Check workstream reviews and exam vocabulary
+        run: |
+          node scripts/check-workstream-content.cjs
+          node scripts/check-exam-vocabulary.mjs
+
+      - name: Check multilingual word links
+        run: npm run content:test-sync
+
+      - name: Test release, direct and vague clues and reviewed Icelandic sources
+        run: node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs scripts/icelandic-ordinary-publication.test.cjs
+
+      - name: Test the ordinary Icelandic player paths with fixtures
+        run: >-
+          npx vitest run --maxWorkers=2
+          src/test/icelandicHangmanGame.test.tsx
+          src/test/icelandicIndexLaunch.test.tsx
+          src/test/icelandicOrdinaryActivation.test.ts
+          src/test/icelandicOrdinaryInput.test.tsx
+          src/test/icelandicOrdinaryRelease.test.ts
+          src/test/icelandicOrdinaryRounds.test.ts
+          src/test/icelandicOrdinarySpeech.test.ts
+          src/test/icelandicOrdinaryStartBank.test.ts
+          src/test/icelandicOrdinaryWiring.test.ts
