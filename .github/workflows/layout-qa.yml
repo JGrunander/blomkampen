@@ -1,4 +1,4 @@
-name: Oracle – Språklekar bankregistrering
+name: GitHub Linux – Språklekar bankregistrering
 on:
   push:
     branches: [test/oracle-spraklekar-397]
@@ -6,23 +6,9 @@ permissions:
   contents: read
 jobs:
   bank:
-    runs-on: [self-hosted, oracle-verifiering]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Diagnose Git on Oracle
-        shell: bash
-        run: |
-          printf 'Runner PATH: %s\n' "$PATH"
-          rpm -q git-core git || true
-          if test -x /usr/bin/git; then
-            /usr/bin/git --version
-          else
-            echo '/usr/bin/git is missing or not executable'
-          fi
-          pgrep -x dnf || true
-          free -h
-      - name: Verify Git is installed on Oracle
-        run: git --version
       - uses: actions/checkout@v4
         with:
           ref: 74092cb509522ad5780a7048be4beeb8872bf895
