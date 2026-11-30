@@ -1,0 +1,5 @@
+# Bornholmslek :46 – en-AU Ta bort en del 151–200
+
+**Oaktiverat källutkast 24 november 2026.** 50 nya sammansättningar, 22 olika kvarvarande bildord. 200 riktade frågor/197 distinkta sammansättningar i jämförd union; 50/53 till 250 och 300/303 till 500 (frågor/sammansättningar). Ingen ny omkastning räknad. 150 befintliga bildnyckelreferenser, inga nya eller visuellt godkända medier. Explicit bildnyckel för eventuella alias. 17/17/16 rättplaceringar. Ingen aktivering/main/produktion.
+
+Bas 680038a38095b8ec3ec9e719a72831d280d42e8d; jämfört 18 main och #134/#141/#156 på exakta SHA. Ingen normaliserad compound-krock. Överlapp med Sätt ihop ord är separat pedagogisk handling. Äldre lokala paket inte certifierade. Barnnära exempel rockmelon minus rock, schoolyard minus yard, letterbox minus letter. Polysemi och mindre vanliga sammansättningar behöver faktisk lokal acceptans innan aktivering; samtliga facit är för den kvarvarande talade ordleden. 656 V8-källkontroller, 8 avvisade mutationer före sparning. Node-audit sparad ej körd i Node; verklig en-AU TTS/native, bild-/app-/enhetsprov återstår.
