@@ -1,0 +1,38 @@
+name: Spraklekar targeted regression QA
+
+on:
+  push:
+    branches:
+      - draft/spraklekar-focused-vitest-20261130-2346
+
+permissions:
+  contents: read
+
+jobs:
+  sound-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Check out the exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: 'f71d56ba8dbcfa8b03604efbf44ef889017f9f4e'
+          persist-credentials: false
+      - name: Verify the tested commit and keep test banks isolated
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'f71d56ba8dbcfa8b03604efbf44ef889017f9f4e'
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run content:build
+      - name: Check actual candidate types
+        run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Run changed sound regressions and Finnish source bank
+        run: npx vitest run src/test/objectSoundPlay.test.ts src/test/soundChallengeModeRouting.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/soundTapAnswerReveal.test.tsx src/test/finnishWholeBankSoundQA.test.ts --maxWorkers=2
