@@ -1,0 +1,560 @@
+{
+  "date": "2026-11-30",
+  "status": "pending-review",
+  "main": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "baseDraft": "2b2d36ff7101c24892429c2e898ec3cf473e7c9c",
+  "sourcePrs": [
+    {
+      "pr": 191,
+      "head": "951623d68568ea84ec84c15b6b420b1a61ecd184",
+      "range": "360-400",
+      "blob": "4044ebb681a122eaf32a4f7df9acc3e3d6a29d11"
+    },
+    {
+      "pr": 198,
+      "head": "91756521528b24f9de015c34f3b13f07a663ceb0",
+      "range": "401-450",
+      "blob": "ad954a0872bbec64ead74b6f5ef06e044807b38e"
+    },
+    {
+      "pr": 204,
+      "head": "39d77cb4b4c6ddf21ede547021edc1e8f2ce7845",
+      "range": "451-500",
+      "blob": "ea3bc7d7fbf049582f16ba525f1e24046f336365"
+    }
+  ],
+  "comparisonPins": [
+    {
+      "path": "src/content/englishListeningPath.json",
+      "blob": "8e62180cbdbadac4915fbdc2e733289195475048"
+    },
+    {
+      "path": "src/content/englishListeningExpansion20261112.ts",
+      "blob": "c3593a768d8ae8cc3489d04b1dbd2bc851ed1503"
+    },
+    {
+      "path": "src/content/englishListeningPath.ts",
+      "blob": "325def0c6a2f9c71ba34010c5c786b760c2b2378"
+    },
+    {
+      "path": "src/content/soundPlayBankRegistry.ts",
+      "blob": "387e44eb1f618295cd6aa5807f421f3014b2d144"
+    },
+    {
+      "path": "src/content/soundPlay/pending-review/en-AU-syllables-pr147-registry-prep-20261129.json",
+      "blob": "2df607ac3d565cbee59756e7fea83cf8ddf16abe"
+    },
+    {
+      "path": "docs/content-review/sound-play-pending/en-au-clap-pr147-held-20261129.json",
+      "blob": "4a13a2c7da11bcab31bb075a759be3e5ff4e3368"
+    }
+  ],
+  "sourceRows": 141,
+  "previousManifestTargets": 359,
+  "combinedManifestTargets": 500,
+  "actualEnglishBaseRounds": 140,
+  "priorPr147SourceRows": 106,
+  "distribution": {
+    "2": 133,
+    "3": 8
+  },
+  "stats": [
+    {
+      "pr": 191,
+      "source": 41,
+      "pending": 33,
+      "held": 8
+    },
+    {
+      "pr": 198,
+      "source": 50,
+      "pending": 38,
+      "held": 12
+    },
+    {
+      "pr": 204,
+      "source": 50,
+      "pending": 37,
+      "held": 13
+    }
+  ],
+  "held": [
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1646-003",
+        "spokenPrompt": "airport",
+        "answer": 2,
+        "answerUnits": [
+          "air",
+          "port"
+        ]
+      },
+      "sourcePr": 191,
+      "reason": "Regional vowel breaking can alter perceived beat count; verify actual Australian voice.",
+      "sourcePronunciationNote": "Proposed two beats; AIR and PORT each supply one nucleus; check local AIR breaking."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1646-018",
+        "spokenPrompt": "circle",
+        "answer": 2,
+        "answerUnits": [
+          "cir",
+          "cle"
+        ]
+      },
+      "sourcePr": 191,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; final syllabic l or weak vowel, not a third beat."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1646-022",
+        "spokenPrompt": "cupboard",
+        "answer": 2,
+        "answerUnits": [
+          "cup",
+          "board"
+        ]
+      },
+      "sourcePr": 191,
+      "reason": "Silent p and reduced second element; display cup|board is orthographic only.",
+      "sourcePronunciationNote": "Two beats; p is silent in ordinary pronunciation; second vowel may reduce."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1646-025",
+        "spokenPrompt": "eagle",
+        "answer": 2,
+        "answerUnits": [
+          "ea",
+          "gle"
+        ]
+      },
+      "sourcePr": 191,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; final syllabic l or weak vowel."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1646-026",
+        "spokenPrompt": "easel",
+        "answer": 2,
+        "answerUnits": [
+          "ea",
+          "sel"
+        ]
+      },
+      "sourcePr": 191,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; long first vowel, weak second syllable."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1646-027",
+        "spokenPrompt": "fairy",
+        "answer": 2,
+        "answerUnits": [
+          "fair",
+          "y"
+        ]
+      },
+      "sourcePr": 191,
+      "reason": "Regional vowel breaking can alter perceived beat count; verify actual Australian voice.",
+      "sourcePronunciationNote": "Two beats; r before the final vowel is pronounced; review SQUARE vowel."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1646-031",
+        "spokenPrompt": "giraffe",
+        "answer": 2,
+        "answerUnits": [
+          "gi",
+          "raffe"
+        ]
+      },
+      "sourcePr": 191,
+      "reason": "Check regional stressed vowel and display.",
+      "sourcePronunciationNote": "Two beats; soft g and stress on second syllable; proposed Australian broad vowel."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1646-033",
+        "spokenPrompt": "goggles",
+        "answer": 2,
+        "answerUnits": [
+          "gog",
+          "gles"
+        ]
+      },
+      "sourcePr": 191,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; final syllabic l plus /z/ does not add another beat."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-005",
+        "spokenPrompt": "jungle",
+        "answer": 2,
+        "answerUnits": [
+          "jun",
+          "gle"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats including final syllabic l or schwa-l."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-006",
+        "spokenPrompt": "kayak",
+        "answer": 2,
+        "answerUnits": [
+          "kay",
+          "ak"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Check two vowel nuclei in selected regional voice.",
+      "sourcePronunciationNote": "Two vowel nuclei in conventional kayak pronunciation."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-013",
+        "spokenPrompt": "label",
+        "answer": 2,
+        "answerUnits": [
+          "la",
+          "bel"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats with weak final schwa-l or syllabic l."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-015",
+        "spokenPrompt": "lagoon",
+        "answer": 2,
+        "answerUnits": [
+          "la",
+          "goon"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Verify initial weak vowel remains audible.",
+      "sourcePronunciationNote": "Two nuclei; stress on second, long oo vowel."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-019",
+        "spokenPrompt": "lemonade",
+        "answer": 3,
+        "answerUnits": [
+          "lem",
+          "on",
+          "ade"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Written lem|on|ade may invite incorrect isolated vowels.",
+      "sourcePronunciationNote": "Three beats; final ADE carries main stress."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-036",
+        "spokenPrompt": "marble",
+        "answer": 2,
+        "answerUnits": [
+          "mar",
+          "ble"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; non-rhotic first syllable and weak syllabic l."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-038",
+        "spokenPrompt": "marmot",
+        "answer": 2,
+        "answerUnits": [
+          "mar",
+          "mot"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Less familiar animal for young Australian children.",
+      "sourcePronunciationNote": "Two beats; no preconsonantal r in general Australian speech."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-040",
+        "spokenPrompt": "meadow",
+        "answer": 2,
+        "answerUnits": [
+          "mead",
+          "ow"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Written mead|ow can invite incorrect isolated vowels.",
+      "sourcePronunciationNote": "Two beats; short first vowel and final GOAT vowel."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-041",
+        "spokenPrompt": "medal",
+        "answer": 2,
+        "answerUnits": [
+          "med",
+          "al"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; weak final syllabic l or schwa-l."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-044",
+        "spokenPrompt": "metal",
+        "answer": 2,
+        "answerUnits": [
+          "met",
+          "al"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; weak final syllabic l or schwa-l."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-045",
+        "spokenPrompt": "microwave",
+        "answer": 3,
+        "answerUnits": [
+          "mi",
+          "cro",
+          "wave"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Written mi|cro|wave is display, not phonetic segmentation.",
+      "sourcePronunciationNote": "Three beats: PRICE, GOAT, FACE vowel nuclei."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-1946-048",
+        "spokenPrompt": "mitten",
+        "answer": 2,
+        "answerUnits": [
+          "mit",
+          "ten"
+        ]
+      },
+      "sourcePr": 198,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; weak final syllabic n or schwa-n."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-003",
+        "spokenPrompt": "necktie",
+        "answer": 2,
+        "answerUnits": [
+          "neck",
+          "tie"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Check local naming tie versus necktie.",
+      "sourcePronunciationNote": "NECK and TIE each have a vowel nucleus."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-006",
+        "spokenPrompt": "nightmare",
+        "answer": 2,
+        "answerUnits": [
+          "night",
+          "mare"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Regional vowel breaking can alter perceived beat count; verify actual Australian voice.",
+      "sourcePronunciationNote": "NIGHT and MARE each contain one vowel nucleus; final r is not a separate beat."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-009",
+        "spokenPrompt": "oatmeal",
+        "answer": 2,
+        "answerUnits": [
+          "oat",
+          "meal"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Check Australian familiarity: porridge/oats; do not automatically substitute.",
+      "sourcePronunciationNote": "OAT diphthong and MEAL vowel each give one beat."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-010",
+        "spokenPrompt": "ocean",
+        "answer": 2,
+        "answerUnits": [
+          "o",
+          "cean"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Written o|cean is display only; check reduced vowel.",
+      "sourcePronunciationNote": "Initial O diphthong plus unstressed second vowel, not three beats."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-011",
+        "spokenPrompt": "onion",
+        "answer": 2,
+        "answerUnits": [
+          "on",
+          "ion"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Written on|ion can mislead if replay reads parts; verify whole-word/reveal display.",
+      "sourcePronunciationNote": "Initial ON and the following yuhn-like syllable give two beats."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-021",
+        "spokenPrompt": "parcel",
+        "answer": 2,
+        "answerUnits": [
+          "par",
+          "cel"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats; first vowel stressed, final weak syllable."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-028",
+        "spokenPrompt": "pebble",
+        "answer": 2,
+        "answerUnits": [
+          "peb",
+          "ble"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Stressed PE vowel and weak final syllable, possibly syllabic l."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-031",
+        "spokenPrompt": "petal",
+        "answer": 2,
+        "answerUnits": [
+          "pet",
+          "al"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "First stressed vowel plus weak final syllable, possibly syllabic l."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-032",
+        "spokenPrompt": "pigeon",
+        "answer": 2,
+        "answerUnits": [
+          "pig",
+          "eon"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Written pig|eon can mislead if replay reads parts; verify whole-word/reveal display.",
+      "sourcePronunciationNote": "Two beats, with reduced second vowel."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-034",
+        "spokenPrompt": "pinkie",
+        "answer": 2,
+        "answerUnits": [
+          "pink",
+          "ie"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Regional spelling/naming pinky/little finger.",
+      "sourcePronunciationNote": "PINK and final ee vowel give two beats; familiar little finger term."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-039",
+        "spokenPrompt": "plumage",
+        "answer": 2,
+        "answerUnits": [
+          "plum",
+          "age"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Less familiar collective term for beginner children.",
+      "sourcePronunciationNote": "Two beats, second unstressed with a reduced vowel."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-044",
+        "spokenPrompt": "pretzel",
+        "answer": 2,
+        "answerUnits": [
+          "pret",
+          "zel"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats, final weak syllable may contain syllabic l."
+    },
+    {
+      "original": {
+        "id": "en-AU-clap-20261124-2246-047",
+        "spokenPrompt": "puzzle",
+        "answer": 2,
+        "answerUnits": [
+          "puz",
+          "zle"
+        ]
+      },
+      "sourcePr": 204,
+      "reason": "Weak final syllabic consonant needs actual regional listening.",
+      "sourcePronunciationNote": "Two beats, final weak syllable may contain syllabic l."
+    }
+  ],
+  "scope": "Editorial screening of already authored rows, no new IDs. Comparison with actual English base and the 106 PR147 records plus prior source manifests (not an independent reconstruction of all older PR rows, not global dedup, offline ZIP unverified). Orthographic display units are not phonetic syllabification. Every projected task remains unapproved; no regional profile or loader execution.",
+  "verification": {
+    "engine": "V8 with actual generator and registry helpers, TypeScript annotations removed",
+    "assertions": 1288,
+    "passed": 1288,
+    "fullProjectTestsExecuted": false,
+    "registryLoaderExecuted": false,
+    "actualTtsVerified": false,
+    "nativeSpeechApproved": false,
+    "deviceBrowserVerified": false,
+    "physicalIPadVerified": false
+  },
+  "next": "Review held rows with regional voice, confirm actual en-AU profile and approved bank, reconcile earlier PRs and ZIP, coordinate #410 and exact SHA mandatory QA."
+}
