@@ -1,0 +1,5 @@
+# Bornholmslek :46 – en-AU Ta bort en del 201–250
+
+Oaktiverat källutkast 24 november 2026. 50 nya sammansättningar mot 197 tidigare, 250 riktade frågor/247 distinkta sammansättningar i jämförd union. 250 riktningar uppnådda, 3 olika sammansättningar saknas till 250. 250/253 till 500. 25 olika kvarvarande ord, 150 bildnycklar, 0 nya bild-/ljudfiler. Exempel earache minus ache, mouthguard minus guard, sunscreen minus screen. Överlapp med Sätt ihop ord är separat pedagogisk handling. Polysemi, en-AU uttal, alternativa stavningar (glowworm), svårare ord som fishmonger, woodlouse, doorkeeper kräver lokal acceptans; lätt bas före avancerade. Ingen faktisk bildacceptans. Första källkontroll stoppade bookplate med saknad plate-nyckel; ändrat till book. Övriga bildkontrastbyten: [["eyeglasses","hat","pencil"]].
+
+Bas 680038a38095b8ec3ec9e719a72831d280d42e8d; #134/#141/#156/#158 lästa på exakta SHA. 657 V8-kontroller, 8 avvisade mutationer. Node-audit sparad, ej körd i Node CLI. Ingen full projekt-/TTS-/browser-/iPad-kontroll. Äldre lokala källor ej helt jämförda. 0 nya i main, 0 verifierat spelbara, 0 publicerade. Ingen runtime-import. Refs #118.
