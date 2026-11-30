@@ -1,0 +1,174 @@
+{
+  "id": "icelandic-level-coverage-ledger-20261127",
+  "owner": ":16",
+  "stage": "verified-source-coverage-not-native-accepted-not-runtime",
+  "language": "is",
+  "measuredAt": "2026-11-27T11:16:00+01:00",
+  "lockedSwedishReference": {
+    "commit": "1d1ae674aea715ed3274577e439725d6cd81d87f",
+    "scope": "exerciseType vocabulary, status published, deduplicated normalized primary answers with explicit level decisions",
+    "minimum": {
+      "easy": 410,
+      "medium": 388,
+      "hard": 170
+    },
+    "workingTarget": {
+      "easy": 410,
+      "medium": 400,
+      "hard": 400
+    }
+  },
+  "sources": {
+    "activationReadiness": {
+      "pullRequest": 378,
+      "commit": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+      "path": "docs/content-review/icelandic-activation-readiness-20261126.json",
+      "blob": "8cbfcddfed4baf07981cd417ba57d62112b6f3c6"
+    },
+    "startBankSelection": {
+      "path": "docs/content-review/icelandic-startbank-selection-20261126.json",
+      "digest": "efa59508aa45dc3a624c62ffd2f3c9ae4d6570200a85c3c3a5b0a468d8902f43"
+    },
+    "activationWiring": {
+      "pullRequest": 385,
+      "headBeforeCoverageLedger": "51f3316eab81b17f39962972a55251166492d49f"
+    },
+    "editorialReviewBatch01": {
+      "pullRequest": 388,
+      "commit": "d30f2a4ce87cd50c3bf24cab71c9118a430470ee",
+      "reviewedExistingEasyVocabulary": 50,
+      "independentlyAcceptedVocabulary": 0
+    },
+    "freshMain": {
+      "commit": "50178930eaf948eb98b29d4784122ab5c3a1c0df",
+      "catalogMetaBlob": "f11b6c3feb18faac8e1392b3d5c3089d3d8d87ed",
+      "catalogEntryBlobs": [
+        "35187aa6350705f4424e4453e0ce0a576117ca3b",
+        "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+        "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+        "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4",
+        "6eb51809d87362306b584d2cd2d90900297c9340",
+        "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2",
+        "eebe68d04fd94dbf109545846b6c536a8d66cf7f",
+        "b1787e4cf91c98dfc4791727bee9271216e7f608",
+        "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7",
+        "73db9aeae2c18e6eaca41c6e1ff56f43b3605410",
+        "208c45d046da3de39c2f71d26b4f5b4ed15255d5",
+        "a7b04514a565d1e597f0dcafe06de5b9e5241e58",
+        "7d9585cd753fc4942170a510b3686e33514cec07",
+        "03b4df249706e755dbe05be84e88fb3552cc02c8"
+      ],
+      "sourceBlobComparison": {
+        "filesCompared": 46,
+        "matchingRecordedBlobs": 46,
+        "mismatches": 0
+      }
+    }
+  },
+  "coverage": {
+    "savedSourceCandidates": {
+      "vocabulary": {
+        "easy": 80,
+        "medium": 162,
+        "hard": 213,
+        "total": 455
+      },
+      "components": {
+        "frozenStartBank": {
+          "easy": 80,
+          "medium": 156,
+          "hard": 188,
+          "total": 424
+        },
+        "hiddenExtensionsAlreadyInMainSource": {
+          "easy": 0,
+          "medium": 6,
+          "hard": 25,
+          "total": 31
+        }
+      },
+      "grammarExercises": 99,
+      "remainingToMinimum": {
+        "easy": 330,
+        "medium": 226,
+        "hard": 0
+      },
+      "remainingToWorkingTarget": {
+        "easy": 330,
+        "medium": 238,
+        "hard": 187
+      }
+    },
+    "independentlyAcceptedDraft": {
+      "vocabulary": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0,
+        "total": 0
+      },
+      "grammarExercises": 0,
+      "remainingToMinimum": {
+        "easy": 410,
+        "medium": 388,
+        "hard": 170
+      },
+      "remainingToWorkingTarget": {
+        "easy": 410,
+        "medium": 400,
+        "hard": 400
+      }
+    },
+    "mainCatalog": {
+      "scope": "fresh main published vocabulary, deduplicated normalized primary answers",
+      "vocabulary": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0,
+        "total": 0
+      },
+      "grammarExercises": 0,
+      "languageVariantPresent": false
+    },
+    "verifiedPlayableProduction": {
+      "vocabulary": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0,
+        "total": 0
+      },
+      "grammarExercises": 0,
+      "activationVerified": false,
+      "devicesVerified": []
+    }
+  },
+  "activation": {
+    "firstWiringSliceSaved": true,
+    "visible": false,
+    "startBankAccepted": false,
+    "runtimeImported": false,
+    "bothDirectionsAccepted": false,
+    "directAndVagueAccepted": false,
+    "acceptedAnswersAccepted": false,
+    "keyboardAccepted": false,
+    "voiceAccepted": false,
+    "mobileAccepted": false,
+    "ipadAccepted": false,
+    "desktopAccepted": false
+  },
+  "nextBlock": {
+    "kind": "reuse-and-review",
+    "description": "Continue the existing easy review queue at is.ordinary.11.22; resolve recorded lemma/gender/number evidence and the three held Swedish vague clues before any source-bank publication decision.",
+    "newWordsRequiredForThisBlock": 0
+  },
+  "net": {
+    "newVocabulary": 0,
+    "newGrammarExercises": 0,
+    "newCluePairs": 0,
+    "newMainEntries": 0,
+    "newVerifiedPlayableProductionEntries": 0
+  }
+}

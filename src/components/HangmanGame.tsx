@@ -12,12 +12,12 @@ import {sharedSelection} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder} from '@/content/categoryMenu';
 import { TeacherModeEntry } from './TeacherModeEntry';
 import { GameAbout } from './GameAbout';
-import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
+import {isScriptGuess,isWordSeparator,isWordSolved,normalizeLetter} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
 import {partOfSpeechLabel} from '@/content/grammar';
 import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
-import { useState, useCallback, useEffect, useRef, useId } from "react";
+import { useState, useCallback, useEffect, useRef, useId, useMemo } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
 import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, RotateCcw, Volume2, VolumeOff, Settings, ChevronDown } from "lucide-react";
@@ -57,6 +57,7 @@ import {canUseDragDrop} from "@/utils/dragModePolicy";
 import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import {publishedWords} from '@/content/runtime';
+import { createIcelandicOrdinaryRoundPicker, type IcelandicOrdinaryLaunch, type IcelandicOrdinaryRound } from '@/content/icelandicOrdinaryRounds';
 import {languageOptions,isContentLanguage} from '@/content/languages';
 import { eligibleGameplayWords, mainGameWordFilter, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
@@ -87,6 +88,8 @@ interface HangmanGameProps {
   forcedHintLanguage?: HintLanguage;
   /** Localized return label supplied by the teacher-sharing route. */
   teacherBackLabel?: string;
+  /** Optional reviewed language launch content supplied when the bank is ready. */
+  icelandicLaunch?: IcelandicOrdinaryLaunch;
 }
 
 function PageScaleSlider({ value, commit, label, onActivity }: {
@@ -160,7 +163,7 @@ function PageScaleSlider({ value, commit, label, onActivity }: {
   </div>;
 }
 
-const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel }: HangmanGameProps = {}) => {
+const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel, icelandicLaunch }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
   const isSharedCategory = !hasCustomWords && new URLSearchParams(window.location.search).has("category");
 
@@ -381,7 +384,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const requestedEntry=!customWords?publishedWords(language).find(e=>e.entryId===new URLSearchParams(window.location.search).get('entry')):undefined;
   const [difficulty, setDifficulty] = useState<WordLevelSelection>(requestedEntry?.difficulty??(customWords?.length&&!customWords.some(w=>w.difficulty==='easy')?'hard':DEFAULT_DIFFICULTY));
 
-  const [currentWord, setCurrentWord] = useState<WordData>(() =>
+  const [ordinaryWord, setCurrentWord] = useState<WordData>(() =>
     requestedEntry??pickWord(language, difficulty, undefined, mainGameWordFilter())
   );
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
@@ -410,6 +413,23 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   const soundPlayEligible = !hasCustomWords && !isSharedCategory;
   const soundPlay = soundPlayEligible && soundPlaySelected;
+  const [selectedIcelandicRound, setIcelandicRound] = useState<IcelandicOrdinaryRound>();
+  const icelandicPicker = useMemo(() => icelandicLaunch && createIcelandicOrdinaryRoundPicker(
+    icelandicLaunch.bank, icelandicLaunch.review, icelandicLaunch.levels,
+  ), [icelandicLaunch]);
+  const canSelectIcelandic = icelandicPicker && !hasCustomWords && !isSharedCategory &&
+    !requestedEntry && !soundPlay && language === 'sv' && hintLanguage === 'sv';
+  const icelandicRound = canSelectIcelandic ? selectedIcelandicRound : undefined;
+  const currentWord: WordData = icelandicRound ? {
+    word: icelandicRound.word,
+    entryId: icelandicRound.entryId,
+    categoryIds: icelandicRound.categoryIds,
+    category: '',
+    exerciseType: 'vocabulary',
+    hint: icelandicRound.hint,
+    vagueHint: icelandicRound.vagueHint,
+    difficulty: icelandicRound.level === 'easy' ? 'easy' : 'hard',
+  } : ordinaryWord;
 
   // Bornholmslek is an intentional listen-on-demand activity: no global mute choice.
   useEffect(() => {
@@ -611,11 +631,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const [originalHintDifficulty, setOriginalHintDifficulty] = useState<HintDifficulty | null>(null);
   
   const inputLanguage = exerciseInputLanguage(currentWord, language);
+  const wordInputLanguage = icelandicRound?.wordLanguage === 'is' ? 'is' : inputLanguage;
   const canonicalCategory = extractCategoryName(currentWord.category);
   const isEmptyWord = currentWord.word.length === 0;
   const keepAnswerTogether = currentWord.categoryIds?.includes("hogskoleprovet-sv") ||
     Array.from(currentWord.word.normalize("NFC")).length > 24;
-  const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,inputLanguage).some(candidate=>currentWord.word.includes(candidate))));
+  const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,wordInputLanguage).some(candidate=>currentWord.word.includes(candidate))));
   const gameWon = isWordSolved(currentWord.word,guessedLetters);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
   // Drag & drop is available ONLY for Babblarna and fingerspelling letters.
@@ -639,7 +660,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const showSilhouette = canUseSilhouette && silhouetteStatus === "revealed";
 
   const handleGuess = useCallback((letter: string) => {
-    const variants=guessLetters(letter,inputLanguage);
+    const variants=guessLetters(letter,wordInputLanguage);
     if (gameOver || (dragEligible && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
     if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) return;
     // Continuing to guess declines the visible offer for this word.
@@ -656,9 +677,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible, showHintOffer, showSilhouetteOffer, currentWord]);
+  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, wordInputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible, showHintOffer, showSilhouetteOffer, currentWord]);
   const captureRound = () => ({
-    currentWord, guessedLetters: new Set(guessedLetters), wrongGuesses,
+    ordinaryWord, icelandicRound, guessedLetters: new Set(guessedLetters), wrongGuesses,
     countryViewMode, countryVisible, showFlagEnlarged, silhouetteDecision,
     hintOfferShown, showHintOffer, showHint, hintDifficulty, activeHintDifficulty,
     originalShowHint, originalHintDifficulty, usedExtraHelp, winStreak,
@@ -666,6 +687,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   });
   const newWordUndo = useNewWordUndo<ReturnType<typeof captureRound>>(JSON.stringify([
     language, difficulty, wordFilter, soundPlay, soundPlayMode, hintLanguage,
+    icelandicRound?.wordLanguage, icelandicRound?.clueLanguage,
     maxWrongGuesses, toddlerMode, toddlerInputMode, signAlphabetDragMode,
     signWithoutFailure, babblarnaMistakes, isSuperHard, customWords,
   ]));
@@ -685,8 +707,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       setOriginalHintDifficulty(null);
     }
     
-    const nextWord = pickWord(language, difficulty, currentWord.word, wordFilter);
-    setCurrentWord(nextWord);
+    if (icelandicRound) {
+      const nextRound = icelandicPicker?.(
+        icelandicRound.wordLanguage, icelandicRound.clueLanguage, difficulty, currentWord.word,
+      );
+      if (!nextRound) return;
+      setIcelandicRound(nextRound);
+    } else {
+      setCurrentWord(pickWord(language, difficulty, currentWord.word, wordFilter));
+    }
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -698,14 +727,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setUsedExtraHelp(false);
 
     // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
-  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word, pickWord, newWordUndo.clear]);
+  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word, pickWord, icelandicRound, icelandicPicker, newWordUndo.clear]);
   
   const handleUndoNewWord = () => {
     const previous = newWordUndo.take();
     if (previous) {
       cancelSpeech();
       skipRestoredOutcome.current = gameWon !== previous.gameWon || gameLost !== previous.gameLost;
-      setCurrentWord(previous.currentWord);
+      setCurrentWord(previous.ordinaryWord);
+      setIcelandicRound(previous.icelandicRound);
       setGuessedLetters(previous.guessedLetters);
       setWrongGuesses(previous.wrongGuesses);
       setCountryViewMode(previous.countryViewMode);
@@ -831,22 +861,28 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Toggle super hard mode
   const handleSuperHardToggle = useCallback(() => {
     if (hasCustomWords || isSharedCategory || usesCategoryWordLevels(wordFilter)) return;
+    if (icelandicRound && !icelandicPicker?.hasLevel(icelandicRound.wordLanguage, 'hard')) return;
     const newSuperHard = !isSuperHard;
     setIsSuperHard(newSuperHard);
     setMaxWrongGuesses(newSuperHard ? SUPER_HARD_MAX_WRONG : DEFAULT_MAX_WRONG);
     setDifficulty("hard"); // Super hard always uses hard words
-    setCurrentWord(pickWord(language, "hard", undefined, wordFilter));
+    if (icelandicRound) {
+      setIcelandicRound(icelandicPicker?.(icelandicRound.wordLanguage, icelandicRound.clueLanguage, 'hard'));
+    } else {
+      setCurrentWord(pickWord(language, "hard", undefined, wordFilter));
+    }
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
-  }, [isSuperHard, language, wordFilter, hintDifficulty, hasCustomWords]);
+  }, [isSuperHard, language, wordFilter, hintDifficulty, hasCustomWords, isSharedCategory, icelandicRound, icelandicPicker, pickWord]);
 
   // Handle toddler mode toggle
   const handleToddlerModeChange = useCallback((enabled: boolean) => {
     setToddlerMode(enabled);
     if (enabled) {
       setToddlerInputMode(null); // No input mode pre-selected
+      setIcelandicRound(undefined);
       // Auto-select Babblarna category and easy difficulty
       const babblarnaFilter: WordFilter = { type: "category", categoryKey: "Babblarna" };
       setWordFilter(babblarnaFilter);
@@ -865,21 +901,27 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: WordLevelSelection) => {
     if (hasCustomWords || isSharedCategory) return;
+    if (icelandicRound) {
+      const nextRound = icelandicPicker?.(icelandicRound.wordLanguage, icelandicRound.clueLanguage, newDifficulty);
+      if (!nextRound) return;
+      setIcelandicRound(nextRound);
+    }
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
     const nextFilter=wordFilter; // Keep an explicit category; never silently broaden an empty pool.
     setWordFilter(nextFilter);
-    setCurrentWord(pickWord(language, newDifficulty, undefined, nextFilter));
+    if (!icelandicRound) setCurrentWord(pickWord(language, newDifficulty, undefined, nextFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
-  }, [language, wordFilter, hintDifficulty, hasCustomWords]);
+  }, [language, wordFilter, hintDifficulty, hasCustomWords, isSharedCategory, icelandicRound, icelandicPicker, pickWord]);
 
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language) => {
     manualLanguageChoice.current = true;
+    setIcelandicRound(undefined);
     setLanguage(newLanguage);
     // A language with no reviewed beginner bank must not inherit an unplayable mode.
     setSoundPlayMode(mode => mode === "beginner" && beginnerWords[newLanguage]?.length !== 50 ? "all" : mode);
@@ -911,8 +953,66 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     }, 30000);
   }, [difficulty, wordFilter, hintDifficulty]);
 
+  const selectIcelandic = (role: 'word' | 'clue') => {
+    if (!canSelectIcelandic) return;
+    const wordLanguage = role === 'word' ? 'is' : 'sv';
+    const clueLanguage = role === 'clue' ? 'is' : 'sv';
+    const fallbackLevel = WORD_LEVELS.find(level => icelandicPicker.hasLevel(wordLanguage, level));
+    const chosenLevels = selectedWordLevels(difficulty).filter(level => icelandicPicker.hasLevel(wordLanguage, level));
+    const nextDifficulty = chosenLevels.length ? chosenLevels : fallbackLevel;
+    if (!nextDifficulty) return;
+    const round = icelandicPicker(wordLanguage, clueLanguage, nextDifficulty);
+    if (!round) return;
+
+    manualLanguageChoice.current = true;
+    cancelSpeech();
+    newWordUndo.clear();
+    setIcelandicRound(round);
+    setDifficulty(nextDifficulty);
+    setWordFilter(mainGameWordFilter());
+    setToddlerMode(false);
+    setToddlerInputMode(null);
+    setIsSuperHard(false);
+    setHintOfferShown(false);
+    setShowHintOffer(false);
+    if (originalShowHint !== null) setShowHint(originalShowHint);
+    setOriginalShowHint(null);
+    setOriginalHintDifficulty(null);
+    const nextHintDifficulty = originalHintDifficulty ?? hintDifficulty;
+    setHintDifficulty(nextHintDifficulty);
+    setActiveHintDifficulty(nextHintDifficulty);
+    setGuessedLetters(new Set());
+    setWrongGuesses(0);
+    setUsedExtraHelp(false);
+    setWinStreak(0);
+    setShowBraJobbat(false);
+    setShowChallengeSuggestion(false);
+    setCountryViewMode(null);
+    setMobileGameSettingsOpen(false);
+  };
+
+  const handleOrdinaryHintLanguageChange = (newLanguage: HintLanguage) => {
+    if (icelandicRound && (icelandicRound.clueLanguage === 'is' || newLanguage !== 'sv')) {
+      handleLanguageChange(language);
+    }
+    setHintLanguage(newLanguage);
+  };
+
+  const icelandicWordMenu = canSelectIcelandic && icelandicLaunch && icelandicRound?.clueLanguage !== 'is' ? {
+    content: icelandicLaunch.bank, review: icelandicLaunch.review,
+    selected: icelandicRound?.wordLanguage === 'is', onSelect: () => selectIcelandic('word'),
+  } : undefined;
+  const icelandicClueMenu = canSelectIcelandic && icelandicLaunch && icelandicRound?.wordLanguage !== 'is' ? {
+    content: icelandicLaunch.bank, review: icelandicLaunch.review,
+    selected: icelandicRound?.clueLanguage === 'is', onSelect: () => selectIcelandic('clue'),
+  } : undefined;
+  const hasWordLevel = (level: typeof WORD_LEVELS[number]) => icelandicRound
+    ? !!icelandicPicker?.hasLevel(icelandicRound.wordLanguage, level)
+    : eligibleGameplayWords(publishedWords(language), level, language, wordFilter).length > 0;
+
   // Handle word filter change
   const handleWordFilterChange = useCallback((selection: WordFilter) => {
+    setIcelandicRound(undefined);
     const newFilter = mainGameWordFilter(selection);
     setWordFilter(newFilter);
     const nextDifficulty: WordLevelSelection = eligibleGameplayWords(publishedWords(language),difficulty,language,newFilter).length ? difficulty : WORD_LEVELS.find(level=>eligibleGameplayWords(publishedWords(language),level,language,newFilter).length)??difficulty;
@@ -979,7 +1079,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       // Settings own their keyboard input; adjusting them must not spend guesses.
       if (event.target instanceof Node && sizePanelRef.current?.contains(event.target)) return;
       if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
-      const key = event.key.normalize('NFC').replace(/ß/g,'ẞ').toUpperCase();
+      const key = normalizeLetter(event.key);
+      if (wordInputLanguage === 'is') {
+        if (isScriptGuess(event.key, 'is')) handleGuess(key);
+        return;
+      }
       const validLetters = getValidLetters(inputLanguage);
       if (key.length === 1 && validLetters.includes(key)) {
         handleGuess(key);
@@ -987,7 +1091,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleGuess, inputLanguage, aboutOpen, teacherInfoOpen, startDialogOpen, soundPlay]);
+  }, [handleGuess, inputLanguage, wordInputLanguage, aboutOpen, teacherInfoOpen, startDialogOpen, soundPlay]);
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
@@ -1177,6 +1281,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         language={language}
         onOpenChange={setStartDialogOpen}
         onChoose={game => {
+          setIcelandicRound(undefined);
           setSoundPlaySelected(game === 'sound');
           if (game === 'sound') {
             setSoundPlayMode(language === 'sv' || language === 'en' || language === 'fi' ? 'course' : 'all');
@@ -1328,7 +1433,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           {!hasCustomWords && (
             <>
-              {!soundPlay && <LanguageSelector language={language} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
+              {!soundPlay && <LanguageSelector language={language} onLanguageChange={value => {
+                setMobileGameSettingsOpen(false);
+                setSoundPlaySelected(false);
+                if (value !== language || icelandicRound?.clueLanguage !== 'is') handleLanguageChange(value);
+              }} entryId={currentWord.entryId} supportLanguage={hintLanguage} icelandic={icelandicWordMenu} />}
               {soundPlay && <LanguageSelector language={language} onLanguageChange={value => {
                 setMobileGameSettingsOpen(false);
                 if (value === language) return;
@@ -1342,7 +1451,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
-                onSoundPlay={soundPlayEligible ? () => { setMobileGameSettingsOpen(true); setSoundPlaySelected(true); setPracticePickerOpen(true); } : undefined}
+                onSoundPlay={soundPlayEligible ? () => { if (icelandicRound) handleLanguageChange(language); setMobileGameSettingsOpen(true); setSoundPlaySelected(true); setPracticePickerOpen(true); } : undefined}
                 onWordFilterChange={filter => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={value => { setToddlerInputMode(value); setMobileGameSettingsOpen(false); }}
@@ -1358,11 +1467,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
             wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
-            hasEasyWords={eligibleGameplayWords(publishedWords(language), "easy", language, wordFilter).length > 0}
-            hasMediumWords={eligibleGameplayWords(publishedWords(language), "medium", language, wordFilter).length > 0}
-            hasHardWords={eligibleGameplayWords(publishedWords(language), "hard", language, wordFilter).length > 0}
+            hasEasyWords={hasWordLevel("easy")}
+            hasMediumWords={hasWordLevel("medium")}
+            hasHardWords={hasWordLevel("hard")}
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty}
-            currentWordLevel={currentWord.difficulty}
+            currentWordLevel={icelandicRound?.level ?? currentWord.difficulty}
             maxWrongGuesses={maxWrongGuesses} 
             onPanelOpenChange={setDifficultyPanelOpen}
             onDifficultyChange={handleDifficultyChange} 
@@ -1436,11 +1545,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
             wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
-            hasEasyWords={eligibleGameplayWords(publishedWords(language), "easy", language, wordFilter).length > 0}
-            hasMediumWords={eligibleGameplayWords(publishedWords(language), "medium", language, wordFilter).length > 0}
-            hasHardWords={eligibleGameplayWords(publishedWords(language), "hard", language, wordFilter).length > 0}
+            hasEasyWords={hasWordLevel("easy")}
+            hasMediumWords={hasWordLevel("medium")}
+            hasHardWords={hasWordLevel("hard")}
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty}
-            currentWordLevel={currentWord.difficulty}
+            currentWordLevel={icelandicRound?.level ?? currentWord.difficulty}
             maxWrongGuesses={maxWrongGuesses} 
             onPanelOpenChange={setDifficultyPanelOpen}
             onDifficultyChange={handleDifficultyChange} 
@@ -1497,11 +1606,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             {(() => {
               // Get hint in the selected hint language
-              const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
+              const translatedHint = icelandicRound
+                ? {hint: activeHintDifficulty === 'hard' ? icelandicRound.vagueHint : icelandicRound.hint,
+                    vagueHint: icelandicRound.vagueHint, category: '', translationAvailable: true}
+                : getHintInLanguage(currentWord, language, hintLanguage);
               
-              const transformed = showHint 
-                ? translatedHint.translationAvailable ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint) : translatedHint
-                : null;
+              const transformed = !showHint ? null : !icelandicRound && translatedHint.translationAvailable
+                ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint)
+                : translatedHint;
               return (
                 <HintCard hideWordClass partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
                   lyricPrompt={currentWord.exerciseType==='nursery-lyric'?renderLyricGap(currentWord.lyricPrompt,currentWord.word,guessedLetters,gameOver):undefined}
@@ -1511,9 +1623,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   hint={isSignAlphabet ? translatedHint.hint : transformed?.hint}
                   category={transformed?.category || translatedHint.category}
                   language={language} 
-                  availableHintLanguages={languageOptions.filter(l=>getHintInLanguage(currentWord,language,l.code).translationAvailable).map(l=>l.code)}
+                  availableHintLanguages={icelandicRound ? [icelandicRound.clueLanguage] :
+                    languageOptions.filter(l=>getHintInLanguage(currentWord,language,l.code).translationAvailable).map(l=>l.code)}
                   hintLanguage={hintLanguage}
-                  onHintLanguageChange={setHintLanguage}
+                  icelandicHintMenu={icelandicClueMenu}
+                  onHintLanguageChange={handleOrdinaryHintLanguageChange}
                   showHint={showHint}
                 />
               );
@@ -1909,6 +2023,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     onGuess={handleGuess} 
                     disabled={gameOver} 
                     language={inputLanguage}
+                    wordInputLanguage={wordInputLanguage === 'is' ? 'is' : undefined}
                     letterSize={keyboardLetterSize}
                     rowCount={keyboardRowCount}
                     onRowCountChange={setKeyboardRowCount}
@@ -1927,7 +2042,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
 
         {/* Game Status Modal */}
-        <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} speechLanguage={inputLanguage} />
+        <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} speechLanguage={wordInputLanguage} />
 
         </>}
         {/* Word Class Info Overlay */}
