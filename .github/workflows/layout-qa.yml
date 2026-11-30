@@ -9,6 +9,18 @@ jobs:
     runs-on: [self-hosted, oracle-verifiering]
     timeout-minutes: 20
     steps:
+      - name: Diagnose Git on Oracle
+        shell: bash
+        run: |
+          printf 'Runner PATH: %s\n' "$PATH"
+          rpm -q git-core git || true
+          if test -x /usr/bin/git; then
+            /usr/bin/git --version
+          else
+            echo '/usr/bin/git is missing or not executable'
+          fi
+          pgrep -x dnf || true
+          free -h
       - name: Verify Git is installed on Oracle
         run: git --version
       - uses: actions/checkout@v4
