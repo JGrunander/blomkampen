@@ -21,12 +21,12 @@ export const finnishModes=[
  {value:'first',label:'Kuuntele – ensimmäinen'},{value:'middle',label:'Kuuntele – keskimmäinen'},{value:'last',label:'Kuuntele – viimeinen'},
 ] as const;
 export function finnishTapRounds():SoundPlayRound[]{
- const original:SoundPlayRound[]=source.syllables.map(row=>[row.word,String(row.count),[],{taps:row.count,unit:'syllables',stage:'syllables'}]);
+ const original:SoundPlayRound[]=source.syllables.map(row=>[row.word,String(row.count),[],{taps:row.count,unit:'syllables',stage:'syllables',answerUnits:[...row.segments]}]);
  const existing=new Set(source.syllables.map(row=>row.word));
- const extra:SoundPlayRound[]=[...additionalFinnishSyllables,...finnishFollowupSyllables,...finnishNextSyllables,...finnishMoreSyllables,...finnishExtraSyllables,...finnishReviewSyllables,...finnishAuditSyllables].filter(([word])=>!existing.has(word)).map(([word,count])=>[word,String(count),[],{taps:count,unit:'syllables',stage:'syllables'}]);
+ const extra:SoundPlayRound[]=[...additionalFinnishSyllables,...finnishFollowupSyllables,...finnishNextSyllables,...finnishMoreSyllables,...finnishExtraSyllables,...finnishReviewSyllables,...finnishAuditSyllables].filter(([word])=>!existing.has(word)).map(([word,count,segments])=>[word,String(count),[],{taps:count,unit:'syllables',stage:'syllables',answerUnits:[...segments]}]);
  return [...original,...extra];
 }
 export function finnishSentenceRounds():SoundPlayRound[]{
- return [...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences,...finnishReviewSentences,...finnishAuditSentences].map(([sentence,count])=>[sentence+'.',String(count),[],{taps:count,unit:'words',stage:'sentence'}]);
+ return [...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences,...finnishReviewSentences,...finnishAuditSentences].map(([sentence,count,words])=>[sentence+'.',String(count),[],{taps:count,unit:'words',stage:'sentence',answerUnits:[...words]}]);
 }
 export function finnishQuantityRounds():SoundPlayRound[]{return source.quantity.map(row=>[row.context,row.answer,[...row.options],{stage:'quantity'}]);}
