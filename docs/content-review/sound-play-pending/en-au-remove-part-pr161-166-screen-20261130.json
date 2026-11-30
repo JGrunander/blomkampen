@@ -1,0 +1,1097 @@
+{
+  "date": "2026-11-30",
+  "workstream": "sound-play",
+  "owner": 46,
+  "scope": "Editorial and source-only registry preparation; not activation or content approval.",
+  "main": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+  "source": [
+    {
+      "pr": 161,
+      "head": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+      "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+      "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4"
+    },
+    {
+      "pr": 166,
+      "head": "1d4e75a630e140901dd18fdd10851011b6b2dab7",
+      "path": "src/content/soundPlay/en-au-remove-part-251-253-20261124-draft.json",
+      "blob": "5a8f4943e68f03e83cfb8f7fbfbae1387b8db312"
+    }
+  ],
+  "comparison": {
+    "englishMainRemovalRows": 18,
+    "englishMainDistinctCompounds": 15,
+    "otherSourceRows": 432,
+    "otherSourcePRs": [
+      134,
+      141,
+      156,
+      158,
+      173,
+      179,
+      188,
+      197,
+      203
+    ],
+    "otherSourceBlobs": [
+      "2d6d68138741d90ea478dbf513ffb801e9b9622c",
+      "c84fd77c9bd7e2eea179e80655a2c17d4513009e",
+      "2065b3dabd76b95cc7d5817f4de24b0389b4847f",
+      "1b20e719f4af27fcba6b017ec4b9070e1e138b09",
+      "81863ebe8717593436dff9d81203297237712a75",
+      "f9413bd9b29779c2c827165eda6044bb051c8b4c",
+      "7ea707bbadc19776805cdb7b40a4e1bf942ee379",
+      "28749b0652e8b7ab46bfbdfe4666616c11e3066b",
+      "17779aceffa702e5e7b6ae4e54b77230410e4943"
+    ],
+    "priorPartitionRows": 182,
+    "priorPartitionBlobs": [
+      "57875dc668df931bb0ce6faa0472c8f1e7c01e07",
+      "374401cb35b45c0b607e61bcaa9eee1caefd4792"
+    ],
+    "overlaps": 0,
+    "scope": "Directly fetched comparison source files and previous partitions in preceding precheck; not all branches/ZIPs or complete runtime dedup."
+  },
+  "dependencies": {
+    "englishPictureBlob": "658193b306c0b690234961d9b123e5994ac80183",
+    "englishContrastBlob": "67775b665d704603aca490134ff0f5199c2e0f7d",
+    "boundaryBlob": "028482807bd01f122ab19f34144687acc6fff774",
+    "englishOralChallengesBlob": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "englishSoundPlayBlob": "8152aca1bcae5dd5ea20abdc72858318594afe3d",
+    "registryCandidate": "970d8c0a14aab273025c2d3f0bd719d4a5935fb0"
+  },
+  "checks": {
+    "runtime": "1222 V8 source assertions using equivalent pinned boundary and contrast logic, completed in preceding precheck; not full loader or Vitest",
+    "passed": 1222,
+    "failed": 0,
+    "pictureReferences": 159,
+    "sourceRows": 53,
+    "pending": 28,
+    "held": 25,
+    "newIDs": 0,
+    "newMedia": 0,
+    "approvedBanks": 0,
+    "productionPlayableAdded": 0
+  },
+  "acceptance": {
+    "regionalProfile": false,
+    "actualEnAUTTS": false,
+    "nativeSpeaker": false,
+    "actualVisualPictures": false,
+    "fullRegistryLoader": false,
+    "vitest": false,
+    "tsc": false,
+    "workersPreview": false,
+    "realBrowser": false,
+    "physicalIPad": false
+  },
+  "rows": [
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.201",
+      "sourcePR": 161,
+      "compound": "backbone",
+      "answer": "bone",
+      "removedPart": "back",
+      "options": [
+        "bone",
+        "book",
+        "fish"
+      ],
+      "sourcePictureKeys": [
+        "bone",
+        "book",
+        "fish"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.202",
+      "sourcePR": 161,
+      "compound": "earache",
+      "answer": "ear",
+      "removedPart": "ache",
+      "options": [
+        "nose",
+        "ear",
+        "foot"
+      ],
+      "sourcePictureKeys": [
+        "nose",
+        "ear",
+        "foot"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.203",
+      "sourcePR": 161,
+      "compound": "earlobe",
+      "answer": "ear",
+      "removedPart": "lobe",
+      "options": [
+        "eye",
+        "book",
+        "ear"
+      ],
+      "sourcePictureKeys": [
+        "eye",
+        "book",
+        "ear"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.204",
+      "sourcePR": 161,
+      "compound": "eardrum",
+      "answer": "drum",
+      "removedPart": "ear",
+      "options": [
+        "drum",
+        "flute",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "drum",
+        "flute",
+        "chair"
+      ],
+      "disposition": "held",
+      "reason": "Eardrum betecknar en kroppsdel; musikalisk drum/flute-kontrast kräver att barnet skiljer led från helordsbetydelsen."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.205",
+      "sourcePR": 161,
+      "compound": "earwax",
+      "answer": "ear",
+      "removedPart": "wax",
+      "options": [
+        "eye",
+        "ear",
+        "foot"
+      ],
+      "sourcePictureKeys": [
+        "eye",
+        "ear",
+        "foot"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.206",
+      "sourcePR": 161,
+      "compound": "earplug",
+      "answer": "ear",
+      "removedPart": "plug",
+      "options": [
+        "nose",
+        "book",
+        "ear"
+      ],
+      "sourcePictureKeys": [
+        "nose",
+        "book",
+        "ear"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.207",
+      "sourcePR": 161,
+      "compound": "eyelid",
+      "answer": "eye",
+      "removedPart": "lid",
+      "options": [
+        "eye",
+        "ear",
+        "nose"
+      ],
+      "sourcePictureKeys": [
+        "eye",
+        "ear",
+        "nose"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.208",
+      "sourcePR": 161,
+      "compound": "eyeshadow",
+      "answer": "eye",
+      "removedPart": "shadow",
+      "options": [
+        "ear",
+        "eye",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "ear",
+        "eye",
+        "chair"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.209",
+      "sourcePR": 161,
+      "compound": "eyepiece",
+      "answer": "eye",
+      "removedPart": "piece",
+      "options": [
+        "foot",
+        "book",
+        "eye"
+      ],
+      "sourcePictureKeys": [
+        "foot",
+        "book",
+        "eye"
+      ],
+      "disposition": "held",
+      "reason": "Eyepiece är ett avancerat optiskt fackord; pröva barnets ordkännedom."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.210",
+      "sourcePR": 161,
+      "compound": "eyeglasses",
+      "answer": "glasses",
+      "removedPart": "eye",
+      "options": [
+        "glasses",
+        "pencil",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "glasses",
+        "pencil",
+        "chair"
+      ],
+      "disposition": "held",
+      "reason": "Eyeglasses är mindre typiskt i Australien än glasses; lokal ordkännedom och glasögonbild behöver granskas."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.211",
+      "sourcePR": 161,
+      "compound": "mouthguard",
+      "answer": "mouth",
+      "removedPart": "guard",
+      "options": [
+        "nose",
+        "mouth",
+        "ear"
+      ],
+      "sourcePictureKeys": [
+        "nose",
+        "mouth",
+        "ear"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.212",
+      "sourcePR": 161,
+      "compound": "mouthpiece",
+      "answer": "mouth",
+      "removedPart": "piece",
+      "options": [
+        "ear",
+        "foot",
+        "mouth"
+      ],
+      "sourcePictureKeys": [
+        "ear",
+        "foot",
+        "mouth"
+      ],
+      "disposition": "held",
+      "reason": "Mouthpiece är flertydigt och kan vara svårt för yngre barn."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.213",
+      "sourcePR": 161,
+      "compound": "mouthwash",
+      "answer": "mouth",
+      "removedPart": "wash",
+      "options": [
+        "mouth",
+        "eye",
+        "nose"
+      ],
+      "sourcePictureKeys": [
+        "mouth",
+        "eye",
+        "nose"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.214",
+      "sourcePR": 161,
+      "compound": "legroom",
+      "answer": "leg",
+      "removedPart": "room",
+      "options": [
+        "foot",
+        "leg",
+        "ear"
+      ],
+      "sourcePictureKeys": [
+        "foot",
+        "leg",
+        "ear"
+      ],
+      "disposition": "held",
+      "reason": "Legroom är abstrakt; leg/foot kan dessutom benämnas otydligt på bild."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.215",
+      "sourcePR": 161,
+      "compound": "footwear",
+      "answer": "foot",
+      "removedPart": "wear",
+      "options": [
+        "book",
+        "eye",
+        "foot"
+      ],
+      "sourcePictureKeys": [
+        "book",
+        "eye",
+        "foot"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.216",
+      "sourcePR": 161,
+      "compound": "footrest",
+      "answer": "foot",
+      "removedPart": "rest",
+      "options": [
+        "foot",
+        "ear",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "foot",
+        "ear",
+        "book"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.217",
+      "sourcePR": 161,
+      "compound": "footboard",
+      "answer": "foot",
+      "removedPart": "board",
+      "options": [
+        "nose",
+        "foot",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "nose",
+        "foot",
+        "chair"
+      ],
+      "disposition": "held",
+      "reason": "Footboard är mindre barnnära; konkret betydelse och lokal benämning behöver bedömas."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.218",
+      "sourcePR": 161,
+      "compound": "fishbone",
+      "answer": "bone",
+      "removedPart": "fish",
+      "options": [
+        "egg",
+        "book",
+        "bone"
+      ],
+      "sourcePictureKeys": [
+        "egg",
+        "book",
+        "bone"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.219",
+      "sourcePR": 161,
+      "compound": "fishtail",
+      "answer": "fish",
+      "removedPart": "tail",
+      "options": [
+        "fish",
+        "bird",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "fish",
+        "bird",
+        "chair"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.220",
+      "sourcePR": 161,
+      "compound": "fishmonger",
+      "answer": "fish",
+      "removedPart": "monger",
+      "options": [
+        "crab",
+        "fish",
+        "rabbit"
+      ],
+      "sourcePictureKeys": [
+        "crab",
+        "fish",
+        "rabbit"
+      ],
+      "disposition": "held",
+      "reason": "Fishmonger har ovanlig andra ordled; invänta pedagogisk bekantskap."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.221",
+      "sourcePR": 161,
+      "compound": "dogfish",
+      "answer": "fish",
+      "removedPart": "dog",
+      "options": [
+        "dog",
+        "bird",
+        "fish"
+      ],
+      "sourcePictureKeys": [
+        "dog",
+        "bird",
+        "fish"
+      ],
+      "disposition": "held",
+      "reason": "Dogfish med dog som felalternativ behöver lokal art- och bildbenämningskontroll."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.222",
+      "sourcePR": 161,
+      "compound": "flatfish",
+      "answer": "fish",
+      "removedPart": "flat",
+      "options": [
+        "fish",
+        "cat",
+        "bird"
+      ],
+      "sourcePictureKeys": [
+        "fish",
+        "cat",
+        "bird"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.223",
+      "sourcePR": 161,
+      "compound": "blowfish",
+      "answer": "fish",
+      "removedPart": "blow",
+      "options": [
+        "frog",
+        "fish",
+        "bird"
+      ],
+      "sourcePictureKeys": [
+        "frog",
+        "fish",
+        "bird"
+      ],
+      "disposition": "held",
+      "reason": "Blowfish kan lokalt benämnas pufferfish; kontrollera bekantskap."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.224",
+      "sourcePR": 161,
+      "compound": "butterflyfish",
+      "answer": "butterfly",
+      "removedPart": "fish",
+      "options": [
+        "bee",
+        "cat",
+        "butterfly"
+      ],
+      "sourcePictureKeys": [
+        "bee",
+        "cat",
+        "butterfly"
+      ],
+      "disposition": "held",
+      "reason": "Butterflyfish är artnamn; skilj talade ordled från artbild."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.225",
+      "sourcePR": 161,
+      "compound": "sunfish",
+      "answer": "sun",
+      "removedPart": "fish",
+      "options": [
+        "sun",
+        "moon",
+        "leaf"
+      ],
+      "sourcePictureKeys": [
+        "sun",
+        "moon",
+        "leaf"
+      ],
+      "disposition": "held",
+      "reason": "Sunfish är artnamn; kontrollera lokal ordkännedom."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.226",
+      "sourcePR": 161,
+      "compound": "kingfish",
+      "answer": "fish",
+      "removedPart": "king",
+      "options": [
+        "rabbit",
+        "fish",
+        "cat"
+      ],
+      "sourcePictureKeys": [
+        "rabbit",
+        "fish",
+        "cat"
+      ],
+      "disposition": "held",
+      "reason": "Kingfish är lokalt bekant men artnamn och king som ordled kan behöva pedagogiskt stöd."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.227",
+      "sourcePR": 161,
+      "compound": "seabird",
+      "answer": "bird",
+      "removedPart": "sea",
+      "options": [
+        "fish",
+        "cat",
+        "bird"
+      ],
+      "sourcePictureKeys": [
+        "fish",
+        "cat",
+        "bird"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.228",
+      "sourcePR": 161,
+      "compound": "woodpecker",
+      "answer": "wood",
+      "removedPart": "pecker",
+      "options": [
+        "wood",
+        "rock",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "wood",
+        "rock",
+        "book"
+      ],
+      "disposition": "held",
+      "reason": "Woodpecker innehåller mindre barnnära pecker; wood-bilden måste skiljas från träföremål."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.229",
+      "sourcePR": 161,
+      "compound": "woodland",
+      "answer": "wood",
+      "removedPart": "land",
+      "options": [
+        "rock",
+        "wood",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "rock",
+        "wood",
+        "chair"
+      ],
+      "disposition": "held",
+      "reason": "Woodland kan associeras med skog snarare än materialet wood; kontrollera wood-bilden."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.230",
+      "sourcePR": 161,
+      "compound": "woodlouse",
+      "answer": "wood",
+      "removedPart": "louse",
+      "options": [
+        "rock",
+        "pencil",
+        "wood"
+      ],
+      "sourcePictureKeys": [
+        "rock",
+        "pencil",
+        "wood"
+      ],
+      "disposition": "held",
+      "reason": "Woodlouse har regionalt varierande namn och ovanlig led louse; wood-bild behöver granskas."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.231",
+      "sourcePR": 161,
+      "compound": "bookplate",
+      "answer": "book",
+      "removedPart": "plate",
+      "options": [
+        "book",
+        "pencil",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "book",
+        "pencil",
+        "chair"
+      ],
+      "disposition": "held",
+      "reason": "Bookplate är ett specialord för etikett; invänta pedagogisk bekantskap."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.232",
+      "sourcePR": 161,
+      "compound": "bookkeeper",
+      "answer": "book",
+      "removedPart": "keeper",
+      "options": [
+        "pencil",
+        "book",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "pencil",
+        "book",
+        "chair"
+      ],
+      "disposition": "held",
+      "reason": "Bookkeeper är ett abstrakt yrkesord; kontrollera att barnet känner till sammansättningen."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.233",
+      "sourcePR": 161,
+      "compound": "bookseller",
+      "answer": "book",
+      "removedPart": "seller",
+      "options": [
+        "cat",
+        "pencil",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "cat",
+        "pencil",
+        "book"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.234",
+      "sourcePR": 161,
+      "compound": "schoolroom",
+      "answer": "school",
+      "removedPart": "room",
+      "options": [
+        "school",
+        "house",
+        "bicycle"
+      ],
+      "sourcePictureKeys": [
+        "school",
+        "house",
+        "bicycle"
+      ],
+      "disposition": "held",
+      "reason": "School och house kan båda beskriva byggnadsmotiv; kontrollera tydlig bildkontrast."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.235",
+      "sourcePR": 161,
+      "compound": "schoolhouse",
+      "answer": "house",
+      "removedPart": "school",
+      "options": [
+        "school",
+        "house",
+        "train"
+      ],
+      "sourcePictureKeys": [
+        "school",
+        "house",
+        "train"
+      ],
+      "disposition": "held",
+      "reason": "Schoolhouse samt school/house kan ge semantiskt överlappande bilder."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.236",
+      "sourcePR": 161,
+      "compound": "schoolmate",
+      "answer": "school",
+      "removedPart": "mate",
+      "options": [
+        "hospital",
+        "fish",
+        "school"
+      ],
+      "sourcePictureKeys": [
+        "hospital",
+        "fish",
+        "school"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.237",
+      "sourcePR": 161,
+      "compound": "doorpost",
+      "answer": "door",
+      "removedPart": "post",
+      "options": [
+        "door",
+        "window",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "door",
+        "window",
+        "chair"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.238",
+      "sourcePR": 161,
+      "compound": "doorkeeper",
+      "answer": "door",
+      "removedPart": "keeper",
+      "options": [
+        "window",
+        "door",
+        "pencil"
+      ],
+      "sourcePictureKeys": [
+        "window",
+        "door",
+        "pencil"
+      ],
+      "disposition": "held",
+      "reason": "Doorkeeper är mindre barnnära; kontrollera lokal benämning och betydelse."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.239",
+      "sourcePR": 161,
+      "compound": "firecracker",
+      "answer": "fire",
+      "removedPart": "cracker",
+      "options": [
+        "snowman",
+        "bird",
+        "fire"
+      ],
+      "sourcePictureKeys": [
+        "snowman",
+        "bird",
+        "fire"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.240",
+      "sourcePR": 161,
+      "compound": "firelight",
+      "answer": "fire",
+      "removedPart": "light",
+      "options": [
+        "fire",
+        "moon",
+        "leaf"
+      ],
+      "sourcePictureKeys": [
+        "fire",
+        "moon",
+        "leaf"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.241",
+      "sourcePR": 161,
+      "compound": "moonbeam",
+      "answer": "moon",
+      "removedPart": "beam",
+      "options": [
+        "sun",
+        "moon",
+        "bird"
+      ],
+      "sourcePictureKeys": [
+        "sun",
+        "moon",
+        "bird"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.242",
+      "sourcePR": 161,
+      "compound": "moonstone",
+      "answer": "moon",
+      "removedPart": "stone",
+      "options": [
+        "rock",
+        "leaf",
+        "moon"
+      ],
+      "sourcePictureKeys": [
+        "rock",
+        "leaf",
+        "moon"
+      ],
+      "disposition": "held",
+      "reason": "Moonstone är ett ädelstensnamn, och rock kan associeras med hela ordet."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.243",
+      "sourcePR": 161,
+      "compound": "stardust",
+      "answer": "star",
+      "removedPart": "dust",
+      "options": [
+        "star",
+        "moon",
+        "leaf"
+      ],
+      "sourcePictureKeys": [
+        "star",
+        "moon",
+        "leaf"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.244",
+      "sourcePR": 161,
+      "compound": "sunscreen",
+      "answer": "sun",
+      "removedPart": "screen",
+      "options": [
+        "moon",
+        "sun",
+        "pencil"
+      ],
+      "sourcePictureKeys": [
+        "moon",
+        "sun",
+        "pencil"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.245",
+      "sourcePR": 161,
+      "compound": "sunshade",
+      "answer": "sun",
+      "removedPart": "shade",
+      "options": [
+        "cloud",
+        "bird",
+        "sun"
+      ],
+      "sourcePictureKeys": [
+        "cloud",
+        "bird",
+        "sun"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.246",
+      "sourcePR": 161,
+      "compound": "candlestick",
+      "answer": "candle",
+      "removedPart": "stick",
+      "options": [
+        "candle",
+        "pencil",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "candle",
+        "pencil",
+        "chair"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.247",
+      "sourcePR": 161,
+      "compound": "glowworm",
+      "answer": "worm",
+      "removedPart": "glow",
+      "options": [
+        "fish",
+        "worm",
+        "bird"
+      ],
+      "sourcePictureKeys": [
+        "fish",
+        "worm",
+        "bird"
+      ],
+      "disposition": "held",
+      "reason": "Glowworm/glow-worm samt lokal artbenämning behöver kontrolleras."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.248",
+      "sourcePR": 161,
+      "compound": "rosebud",
+      "answer": "rose",
+      "removedPart": "bud",
+      "options": [
+        "tulip",
+        "chair",
+        "rose"
+      ],
+      "sourcePictureKeys": [
+        "tulip",
+        "chair",
+        "rose"
+      ],
+      "disposition": "held",
+      "reason": "Rose och tulip kan benämnas flower; kontrollera särskild bildsemantik."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.249",
+      "sourcePR": 161,
+      "compound": "mousetrap",
+      "answer": "mouse",
+      "removedPart": "trap",
+      "options": [
+        "mouse",
+        "rabbit",
+        "bird"
+      ],
+      "sourcePictureKeys": [
+        "mouse",
+        "rabbit",
+        "bird"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0846.250",
+      "sourcePR": 161,
+      "compound": "anteater",
+      "answer": "ant",
+      "removedPart": "eater",
+      "options": [
+        "bee",
+        "ant",
+        "cat"
+      ],
+      "sourcePictureKeys": [
+        "bee",
+        "ant",
+        "cat"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0946.251",
+      "sourcePR": 166,
+      "compound": "birdcall",
+      "answer": "bird",
+      "removedPart": "call",
+      "options": [
+        "bird",
+        "frog",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "bird",
+        "frog",
+        "chair"
+      ],
+      "disposition": "pending-review",
+      "reason": "Tydliga hörbara ordled och skilda befintliga bildnycklar; faktisk en-AU-röst, bild och regional spelprofil återstår."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0946.252",
+      "sourcePR": 166,
+      "compound": "catwalk",
+      "answer": "cat",
+      "removedPart": "walk",
+      "options": [
+        "dog",
+        "cat",
+        "moon"
+      ],
+      "sourcePictureKeys": [
+        "dog",
+        "cat",
+        "moon"
+      ],
+      "disposition": "held",
+      "reason": "Catwalk är idiomatiskt; den talade gränsen är riktig men helordet mindre barnnära."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-0946.253",
+      "sourcePR": 166,
+      "compound": "fireproof",
+      "answer": "fire",
+      "removedPart": "proof",
+      "options": [
+        "fish",
+        "book",
+        "fire"
+      ],
+      "sourcePictureKeys": [
+        "fish",
+        "book",
+        "fire"
+      ],
+      "disposition": "held",
+      "reason": "Fireproof är adjektiv med abstrakt andra led; pröva pedagogisk bekantskap."
+    }
+  ]
+}
