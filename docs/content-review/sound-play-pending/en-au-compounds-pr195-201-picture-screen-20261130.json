@@ -1,0 +1,4197 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "owner": ":46",
+  "locale": "en-AU",
+  "mode": "compounds",
+  "status": "editorial-screen-only-not-a-runtime-bank",
+  "reservation": 7276002790,
+  "mainSha": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+  "source": [
+    {
+      "pr": 195,
+      "ref": "1cfacaee555c78694799313b9bbe5fb3544b90c5",
+      "path": "src/content/soundPlay/en-AU-compounds-401-450-20261124-draft.json",
+      "blob": "af8a10cad5e1680a81a7bc4e33f07b8b80188b3d"
+    },
+    {
+      "pr": 201,
+      "ref": "fe13d87a1adcca7717bf3981d6a0d22b7c2d7fec",
+      "path": "src/content/soundPlay/en-AU-compounds-451-500-20261124-draft.json",
+      "blob": "e7207c95c392c8490fe46c48888d68865267db42"
+    }
+  ],
+  "comparison": {
+    "priorPRs": [
+      132,
+      142,
+      157,
+      160,
+      164,
+      171,
+      176,
+      184
+    ],
+    "priorFiles": [
+      "src/content/soundPlay/en-AU-compounds-20261123-2146-draft.json",
+      "src/content/soundPlay/en-AU-compounds-20261123-2346-draft.json",
+      "src/content/soundPlay/en-AU-compounds-20261124-0746-draft.json",
+      "src/content/soundPlay/en-AU-compounds-20261124-0846-draft.json",
+      "src/content/soundPlay/en-AU-compounds-20261124-0946-draft.json",
+      "src/content/soundPlay/en-AU-compounds-20261124-1146-draft.json",
+      "src/content/soundPlay/en-AU-compounds-20261124-1246-draft.json",
+      "src/content/soundPlay/en-AU-compounds-20261124-1446-draft.json"
+    ],
+    "priorHeads": [
+      "bef48ababa8f2624ca105557230646572d99b9ff",
+      "01aae86c96ae411037fe0530b549a0c70defc223",
+      "4902c6d7ebeff1afcde75dcd9b0b44da3d5de1b5",
+      "5d7a3ca65f0c77a945f35c175381d5d0d2639110",
+      "b9608fa0570353d421421d8f654a1c644a9f7b33",
+      "a31bb51587e06a5d482d16fb41456b32d24042ee",
+      "dc77e4965e064c297d48a6802560dcc3252cec03",
+      "c5e4002c64652fda8a232a8dd8582c638467cf86"
+    ],
+    "priorBlobs": [
+      "f960cd9450fd9e658f349addca8890196ec186eb",
+      "7f97683a44cbd71db46a082af657b4acb85763b7",
+      "f27c25dd34235b05ece956db7bdac86186725377",
+      "edd0e1b5d02f0f392539a22fbf8278201a2f8202",
+      "a8d4ef882edeb9a92088a680c6c11d13ad5afbd5",
+      "c000b7f97389b3b3594428f09d4bee89810b2965",
+      "67c449a82050e419ae68ef63cead63dd18208893",
+      "addb0ea4f5fd3b8b7898b55758dc9db6cfed9c00"
+    ],
+    "priorSourceRows": 352,
+    "baseRows": 48,
+    "basePromptPairs": 24,
+    "normalizedPriorTargets": 400,
+    "normalizedUnion": 500,
+    "mainBlobs": [
+      "658193b306c0b690234961d9b123e5994ac80183",
+      "8152aca1bcae5dd5ea20abdc72858318594afe3d",
+      "687fdd900f262d31f368119ba7a7b5e02ea54189",
+      "67775b665d704603aca490134ff0f5199c2e0f7d"
+    ],
+    "scope": "Eight prior source files and two English main compound sources; not global runtime or offline package dedup."
+  },
+  "registry": {
+    "ref": "970d8c0a14aab273025c2d3f0bd719d4a5935fb0",
+    "notes": "Actual registry requires approved status, activated exact regional profile, three exact distinct word-to-picture keys and semantic contrast. No exact en-AU activation or alias to en; no target picture approved."
+  },
+  "checks": {
+    "assertions": 1100,
+    "failures": [],
+    "missingOrChangedDistractorRows": 0,
+    "directTargetKeys": 0,
+    "firstPictureBatch": 25,
+    "proposedExistingTargetKeyCount": 1,
+    "held": 100,
+    "approved": 0,
+    "newBaseTasks": 0,
+    "productionVerified": 0,
+    "fullAppQA": false
+  },
+  "entries": [
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.401",
+      "sourcePR": 195,
+      "parts": [
+        "apple",
+        "pie"
+      ],
+      "answer": "apple pie",
+      "spokenPrompt": "Put these words together: apple. pie.",
+      "proposedMode": "compounds",
+      "options": [
+        "apple pie",
+        "bread",
+        "carrot"
+      ],
+      "targetMotif": "Round pastry pie with cut slice revealing apple filling.",
+      "editorialNote": "Filling must show apple rather than generic pie.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bread",
+          "key": "bread",
+          "sourceEmoji": "🍞",
+          "actualGlyph": "🍞"
+        },
+        {
+          "word": "carrot",
+          "key": "carrot",
+          "sourceEmoji": "🥕",
+          "actualGlyph": "🥕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.402",
+      "sourcePR": 195,
+      "parts": [
+        "banana",
+        "bread"
+      ],
+      "answer": "banana bread",
+      "spokenPrompt": "Put these words together: banana. bread.",
+      "proposedMode": "compounds",
+      "options": [
+        "pizza",
+        "banana bread",
+        "pear"
+      ],
+      "targetMotif": "Sliced sweet loaf with banana and cut crumb visible.",
+      "editorialNote": "Distinguish banana loaf from plain bread.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "pizza",
+          "key": "pizza",
+          "sourceEmoji": "🍕",
+          "actualGlyph": "🍕"
+        },
+        {
+          "word": "pear",
+          "key": "pear",
+          "sourceEmoji": "🍐",
+          "actualGlyph": "🍐"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.403",
+      "sourcePR": 195,
+      "parts": [
+        "carrot",
+        "cake"
+      ],
+      "answer": "carrot cake",
+      "spokenPrompt": "Put these words together: carrot. cake.",
+      "proposedMode": "compounds",
+      "options": [
+        "egg",
+        "banana",
+        "carrot cake"
+      ],
+      "targetMotif": "Cake slice with carrot visible in crumb and carrot garnish.",
+      "editorialNote": "Do not use a written label to identify cake.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "egg",
+          "key": "egg",
+          "sourceEmoji": "🥚",
+          "actualGlyph": "🥚"
+        },
+        {
+          "word": "banana",
+          "key": "banana",
+          "sourceEmoji": "🍌",
+          "actualGlyph": "🍌"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.404",
+      "sourcePR": 195,
+      "parts": [
+        "fish",
+        "cake"
+      ],
+      "answer": "fish cake",
+      "spokenPrompt": "Put these words together: fish. cake.",
+      "proposedMode": "compounds",
+      "options": [
+        "fish cake",
+        "egg",
+        "bread"
+      ],
+      "targetMotif": "Round cooked fish patty cut open to show white fish flakes.",
+      "editorialNote": "Use fish patty rather than dessert cake.",
+      "additionalReview": "Generic fish-cake emoji depicts a different food; use Australian fish patty.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "egg",
+          "key": "egg",
+          "sourceEmoji": "🥚",
+          "actualGlyph": "🥚"
+        },
+        {
+          "word": "bread",
+          "key": "bread",
+          "sourceEmoji": "🍞",
+          "actualGlyph": "🍞"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.405",
+      "sourcePR": 195,
+      "parts": [
+        "salad",
+        "bowl"
+      ],
+      "answer": "salad bowl",
+      "spokenPrompt": "Put these words together: salad. bowl.",
+      "proposedMode": "compounds",
+      "options": [
+        "book",
+        "salad bowl",
+        "sock"
+      ],
+      "targetMotif": "Large bowl filled with lettuce and tomato salad.",
+      "editorialNote": "Show bowl holding salad, not soup.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        },
+        {
+          "word": "sock",
+          "key": "sock",
+          "sourceEmoji": "🧦",
+          "actualGlyph": "🧦"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.406",
+      "sourcePR": 195,
+      "parts": [
+        "dinner",
+        "plate"
+      ],
+      "answer": "dinner plate",
+      "spokenPrompt": "Put these words together: dinner. plate.",
+      "proposedMode": "compounds",
+      "options": [
+        "basket",
+        "dog",
+        "dinner plate"
+      ],
+      "targetMotif": "Large flat dinner plate with a small separated meal portion.",
+      "editorialNote": "Distinguish plate from shallow bowl.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        },
+        {
+          "word": "dog",
+          "key": "dog",
+          "sourceEmoji": "🐕",
+          "actualGlyph": "🐕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.407",
+      "sourcePR": 195,
+      "parts": [
+        "bread",
+        "knife"
+      ],
+      "answer": "bread knife",
+      "spokenPrompt": "Put these words together: bread. knife.",
+      "proposedMode": "compounds",
+      "options": [
+        "bread knife",
+        "pencil",
+        "cat"
+      ],
+      "targetMotif": "Long serrated kitchen knife slicing a loaf of bread.",
+      "editorialNote": "Serrated blade is the identifying feature.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "pencil",
+          "key": "pencil",
+          "sourceEmoji": "✏",
+          "actualGlyph": "✏"
+        },
+        {
+          "word": "cat",
+          "key": "cat",
+          "sourceEmoji": "🐈",
+          "actualGlyph": "🐈"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.408",
+      "sourcePR": 195,
+      "parts": [
+        "pizza",
+        "cutter"
+      ],
+      "answer": "pizza cutter",
+      "spokenPrompt": "Put these words together: pizza. cutter.",
+      "proposedMode": "compounds",
+      "options": [
+        "scissors",
+        "pizza cutter",
+        "hammer"
+      ],
+      "targetMotif": "Handled round cutting wheel beside a pizza slice.",
+      "editorialNote": "Show circular cutter wheel rather than shears.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "scissors",
+          "key": "scissors",
+          "sourceEmoji": "✂",
+          "actualGlyph": "✂"
+        },
+        {
+          "word": "hammer",
+          "key": "hammer",
+          "sourceEmoji": "🔨",
+          "actualGlyph": "🔨"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.409",
+      "sourcePR": 195,
+      "parts": [
+        "pizza",
+        "box"
+      ],
+      "answer": "pizza box",
+      "spokenPrompt": "Put these words together: pizza. box.",
+      "proposedMode": "compounds",
+      "options": [
+        "basket",
+        "book",
+        "pizza box"
+      ],
+      "targetMotif": "Open square shallow cardboard takeaway box holding pizza.",
+      "editorialNote": "The box itself must be visible.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.410",
+      "sourcePR": 195,
+      "parts": [
+        "egg",
+        "carton"
+      ],
+      "answer": "egg carton",
+      "spokenPrompt": "Put these words together: egg. carton.",
+      "proposedMode": "compounds",
+      "options": [
+        "egg carton",
+        "basket",
+        "pear"
+      ],
+      "targetMotif": "Moulded hinged egg carton containing several eggs.",
+      "editorialNote": "Distinguish from milk carton.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        },
+        {
+          "word": "pear",
+          "key": "pear",
+          "sourceEmoji": "🍐",
+          "actualGlyph": "🍐"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.411",
+      "sourcePR": 195,
+      "parts": [
+        "soup",
+        "bowl"
+      ],
+      "answer": "soup bowl",
+      "spokenPrompt": "Put these words together: soup. bowl.",
+      "proposedMode": "compounds",
+      "options": [
+        "teapot",
+        "soup bowl",
+        "book"
+      ],
+      "targetMotif": "Deep ceramic bowl containing soup, with no surrounding clutter.",
+      "editorialNote": "Soup and bowl must both be visible.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "teapot",
+          "key": "teapot",
+          "sourceEmoji": "🫖",
+          "actualGlyph": "🫖"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.412",
+      "sourcePR": 195,
+      "parts": [
+        "sauce",
+        "pan"
+      ],
+      "answer": "saucepan",
+      "spokenPrompt": "Put these words together: sauce. pan.",
+      "proposedMode": "compounds",
+      "options": [
+        "teapot",
+        "basket",
+        "saucepan"
+      ],
+      "targetMotif": "Deep metal saucepan with one long handle and lid.",
+      "editorialNote": "Use saucepan rather than shallow frying pan.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "teapot",
+          "key": "teapot",
+          "sourceEmoji": "🫖",
+          "actualGlyph": "🫖"
+        },
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.413",
+      "sourcePR": 195,
+      "parts": [
+        "sugar",
+        "bowl"
+      ],
+      "answer": "sugar bowl",
+      "spokenPrompt": "Put these words together: sugar. bowl.",
+      "proposedMode": "compounds",
+      "options": [
+        "sugar bowl",
+        "teapot",
+        "book"
+      ],
+      "targetMotif": "Small lidded serving bowl containing white sugar crystals.",
+      "editorialNote": "Show sugar rather than generic white substance.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "teapot",
+          "key": "teapot",
+          "sourceEmoji": "🫖",
+          "actualGlyph": "🫖"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.414",
+      "sourcePR": 195,
+      "parts": [
+        "pepper",
+        "mill"
+      ],
+      "answer": "pepper mill",
+      "spokenPrompt": "Put these words together: pepper. mill.",
+      "proposedMode": "compounds",
+      "options": [
+        "pencil",
+        "pepper mill",
+        "bell"
+      ],
+      "targetMotif": "Hand-operated tall pepper grinder with peppercorns beside base.",
+      "editorialNote": "Mill means grinder, not a shaker.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "pencil",
+          "key": "pencil",
+          "sourceEmoji": "✏",
+          "actualGlyph": "✏"
+        },
+        {
+          "word": "bell",
+          "key": "bell",
+          "sourceEmoji": "🔔",
+          "actualGlyph": "🔔"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.415",
+      "sourcePR": 195,
+      "parts": [
+        "coffee",
+        "pot"
+      ],
+      "answer": "coffee pot",
+      "spokenPrompt": "Put these words together: coffee. pot.",
+      "proposedMode": "compounds",
+      "options": [
+        "basket",
+        "book",
+        "coffee pot"
+      ],
+      "targetMotif": "Handled coffee-serving pot with spout and dark brewed coffee.",
+      "editorialNote": "Use coffee pot rather than ambiguous teapot.",
+      "additionalReview": "Coffee pot versus teapot needs visual distinction.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.416",
+      "sourcePR": 195,
+      "parts": [
+        "coffee",
+        "grinder"
+      ],
+      "answer": "coffee grinder",
+      "spokenPrompt": "Put these words together: coffee. grinder.",
+      "proposedMode": "compounds",
+      "options": [
+        "coffee grinder",
+        "teapot",
+        "carrot"
+      ],
+      "targetMotif": "Small grinder with visible coffee beans in top compartment.",
+      "editorialNote": "Show grinder rather than coffee machine.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "teapot",
+          "key": "teapot",
+          "sourceEmoji": "🫖",
+          "actualGlyph": "🫖"
+        },
+        {
+          "word": "carrot",
+          "key": "carrot",
+          "sourceEmoji": "🥕",
+          "actualGlyph": "🥕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.417",
+      "sourcePR": 195,
+      "parts": [
+        "milk",
+        "bottle"
+      ],
+      "answer": "milk bottle",
+      "spokenPrompt": "Put these words together: milk. bottle.",
+      "proposedMode": "compounds",
+      "options": [
+        "basket",
+        "milk bottle",
+        "book"
+      ],
+      "targetMotif": "Capped bottle containing visible white milk.",
+      "editorialNote": "Distinguish carton and baby feeding bottle.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.418",
+      "sourcePR": 195,
+      "parts": [
+        "dish",
+        "brush"
+      ],
+      "answer": "dish brush",
+      "spokenPrompt": "Put these words together: dish. brush.",
+      "proposedMode": "compounds",
+      "options": [
+        "toothbrush",
+        "sock",
+        "dish brush"
+      ],
+      "targetMotif": "Handled brush with round stiff bristles for washing plates.",
+      "editorialNote": "Distinguish dishwashing brush from toothbrush.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "toothbrush",
+          "key": "toothbrush",
+          "sourceEmoji": "🪥",
+          "actualGlyph": "🪥"
+        },
+        {
+          "word": "sock",
+          "key": "sock",
+          "sourceEmoji": "🧦",
+          "actualGlyph": "🧦"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.419",
+      "sourcePR": 195,
+      "parts": [
+        "pot",
+        "lid"
+      ],
+      "answer": "pot lid",
+      "spokenPrompt": "Put these words together: pot. lid.",
+      "proposedMode": "compounds",
+      "options": [
+        "pot lid",
+        "wheel",
+        "bell"
+      ],
+      "targetMotif": "Round cooking-pot lid with central knob beside pot rim.",
+      "editorialNote": "Show fitted rim and knob, not a plate.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "wheel",
+          "key": "wheel",
+          "sourceEmoji": "🛞",
+          "actualGlyph": "🛞"
+        },
+        {
+          "word": "bell",
+          "key": "bell",
+          "sourceEmoji": "🔔",
+          "actualGlyph": "🔔"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.420",
+      "sourcePR": 195,
+      "parts": [
+        "pot",
+        "holder"
+      ],
+      "answer": "pot holder",
+      "spokenPrompt": "Put these words together: pot. holder.",
+      "proposedMode": "compounds",
+      "options": [
+        "sock",
+        "pot holder",
+        "book"
+      ],
+      "targetMotif": "Square quilted heat pad used to grip a hot pot.",
+      "editorialNote": "Flat pad rather than oven mitt; local label may vary.",
+      "additionalReview": "Local label and pot holder versus oven mitt.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "sock",
+          "key": "sock",
+          "sourceEmoji": "🧦",
+          "actualGlyph": "🧦"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.421",
+      "sourcePR": 195,
+      "parts": [
+        "kitchen",
+        "sink"
+      ],
+      "answer": "kitchen sink",
+      "spokenPrompt": "Put these words together: kitchen. sink.",
+      "proposedMode": "compounds",
+      "options": [
+        "bed",
+        "chair",
+        "kitchen sink"
+      ],
+      "targetMotif": "Metal kitchen washing sink with tap and draining board.",
+      "editorialNote": "Show kitchen fixture rather than bathroom basin.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bed",
+          "key": "bed",
+          "sourceEmoji": "🛏",
+          "actualGlyph": "🛏"
+        },
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.422",
+      "sourcePR": 195,
+      "parts": [
+        "spice",
+        "rack"
+      ],
+      "answer": "spice rack",
+      "spokenPrompt": "Put these words together: spice. rack.",
+      "proposedMode": "compounds",
+      "options": [
+        "spice rack",
+        "book",
+        "basket"
+      ],
+      "targetMotif": "Small shelf holding several little jars of coloured spices.",
+      "editorialNote": "Shelf and spice jars form the target.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        },
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.423",
+      "sourcePR": 195,
+      "parts": [
+        "towel",
+        "rack"
+      ],
+      "answer": "towel rack",
+      "spokenPrompt": "Put these words together: towel. rack.",
+      "proposedMode": "compounds",
+      "options": [
+        "bed",
+        "towel rack",
+        "chair"
+      ],
+      "targetMotif": "Freestanding rack with horizontal bars and folded towels.",
+      "editorialNote": "Rack rather than a single hook.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bed",
+          "key": "bed",
+          "sourceEmoji": "🛏",
+          "actualGlyph": "🛏"
+        },
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.424",
+      "sourcePR": 195,
+      "parts": [
+        "soap",
+        "dispenser"
+      ],
+      "answer": "soap dispenser",
+      "spokenPrompt": "Put these words together: soap. dispenser.",
+      "proposedMode": "compounds",
+      "options": [
+        "toothbrush",
+        "book",
+        "soap dispenser"
+      ],
+      "targetMotif": "Pump-top container dispensing a drop of liquid soap.",
+      "editorialNote": "Pump and soap droplet identify the object.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "toothbrush",
+          "key": "toothbrush",
+          "sourceEmoji": "🪥",
+          "actualGlyph": "🪥"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.425",
+      "sourcePR": 195,
+      "parts": [
+        "shower",
+        "screen"
+      ],
+      "answer": "shower screen",
+      "spokenPrompt": "Put these words together: shower. screen.",
+      "proposedMode": "compounds",
+      "options": [
+        "shower screen",
+        "bed",
+        "basket"
+      ],
+      "targetMotif": "Transparent glass panel beside shower head and tray.",
+      "editorialNote": "Screen means glass partition, not display.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bed",
+          "key": "bed",
+          "sourceEmoji": "🛏",
+          "actualGlyph": "🛏"
+        },
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.426",
+      "sourcePR": 195,
+      "parts": [
+        "bath",
+        "plug"
+      ],
+      "answer": "bath plug",
+      "spokenPrompt": "Put these words together: bath. plug.",
+      "proposedMode": "compounds",
+      "options": [
+        "soap",
+        "bath plug",
+        "key"
+      ],
+      "targetMotif": "Rubber bath drain stopper attached to a short chain.",
+      "editorialNote": "Avoid confusion with an electrical plug.",
+      "additionalReview": "Bath plug versus electrical plug.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "soap",
+          "key": "soap",
+          "sourceEmoji": "🧼",
+          "actualGlyph": "🧼"
+        },
+        {
+          "word": "key",
+          "key": "key",
+          "sourceEmoji": "🔑",
+          "actualGlyph": "🔑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.427",
+      "sourcePR": 195,
+      "parts": [
+        "bath",
+        "bomb"
+      ],
+      "answer": "bath bomb",
+      "spokenPrompt": "Put these words together: bath. bomb.",
+      "proposedMode": "compounds",
+      "options": [
+        "sock",
+        "book",
+        "bath bomb"
+      ],
+      "targetMotif": "Colourful round bath product dissolving in fizzy bathwater.",
+      "editorialNote": "Use bath product and fizz, not an explosive motif.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "sock",
+          "key": "sock",
+          "sourceEmoji": "🧦",
+          "actualGlyph": "🧦"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.428",
+      "sourcePR": 195,
+      "parts": [
+        "shoe",
+        "brush"
+      ],
+      "answer": "shoe brush",
+      "spokenPrompt": "Put these words together: shoe. brush.",
+      "proposedMode": "compounds",
+      "options": [
+        "shoe brush",
+        "sock",
+        "pencil"
+      ],
+      "targetMotif": "Compact shoe-polishing brush beside a shoe.",
+      "editorialNote": "Show brush rather than shoe alone.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "sock",
+          "key": "sock",
+          "sourceEmoji": "🧦",
+          "actualGlyph": "🧦"
+        },
+        {
+          "word": "pencil",
+          "key": "pencil",
+          "sourceEmoji": "✏",
+          "actualGlyph": "✏"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.429",
+      "sourcePR": 195,
+      "parts": [
+        "shoe",
+        "box"
+      ],
+      "answer": "shoe box",
+      "spokenPrompt": "Put these words together: shoe. box.",
+      "proposedMode": "compounds",
+      "options": [
+        "basket",
+        "shoe box",
+        "book"
+      ],
+      "targetMotif": "Open rectangular cardboard shoe box containing shoes.",
+      "editorialNote": "Show both box and shoes.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.430",
+      "sourcePR": 195,
+      "parts": [
+        "tool",
+        "belt"
+      ],
+      "answer": "tool belt",
+      "spokenPrompt": "Put these words together: tool. belt.",
+      "proposedMode": "compounds",
+      "options": [
+        "book",
+        "umbrella",
+        "tool belt"
+      ],
+      "targetMotif": "Waist belt with pockets holding hammer and spanner.",
+      "editorialNote": "Distinguish belt from toolbox.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        },
+        {
+          "word": "umbrella",
+          "key": "umbrella",
+          "sourceEmoji": "☂",
+          "actualGlyph": "☂"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.431",
+      "sourcePR": 195,
+      "parts": [
+        "work",
+        "bench"
+      ],
+      "answer": "workbench",
+      "spokenPrompt": "Put these words together: work. bench.",
+      "proposedMode": "compounds",
+      "options": [
+        "workbench",
+        "chair",
+        "bed"
+      ],
+      "targetMotif": "Sturdy wooden work table with fitted vice at one edge.",
+      "editorialNote": "Bench for making things rather than sitting.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        },
+        {
+          "word": "bed",
+          "key": "bed",
+          "sourceEmoji": "🛏",
+          "actualGlyph": "🛏"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.432",
+      "sourcePR": 195,
+      "parts": [
+        "dust",
+        "pan"
+      ],
+      "answer": "dustpan",
+      "spokenPrompt": "Put these words together: dust. pan.",
+      "proposedMode": "compounds",
+      "options": [
+        "broom",
+        "dustpan",
+        "book"
+      ],
+      "targetMotif": "Flat scoop with handle and small pile of dust at edge.",
+      "editorialNote": "Show scoop rim and handle.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "broom",
+          "key": "broom",
+          "sourceEmoji": "🧹",
+          "actualGlyph": "🧹"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.433",
+      "sourcePR": 195,
+      "parts": [
+        "mop",
+        "bucket"
+      ],
+      "answer": "mop bucket",
+      "spokenPrompt": "Put these words together: mop. bucket.",
+      "proposedMode": "compounds",
+      "options": [
+        "book",
+        "chair",
+        "mop bucket"
+      ],
+      "targetMotif": "Cleaning bucket with upright mop and wringer.",
+      "editorialNote": "Wringer distinguishes it from ordinary bucket.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        },
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.434",
+      "sourcePR": 195,
+      "parts": [
+        "vacuum",
+        "cleaner"
+      ],
+      "answer": "vacuum cleaner",
+      "spokenPrompt": "Put these words together: vacuum. cleaner.",
+      "proposedMode": "compounds",
+      "options": [
+        "vacuum cleaner",
+        "broom",
+        "basket"
+      ],
+      "targetMotif": "Wheeled household vacuum with hose and floor head.",
+      "editorialNote": "Show distinct cleaning mechanism.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "broom",
+          "key": "broom",
+          "sourceEmoji": "🧹",
+          "actualGlyph": "🧹"
+        },
+        {
+          "word": "basket",
+          "key": "basket",
+          "sourceEmoji": "🧺",
+          "actualGlyph": "🧺"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.435",
+      "sourcePR": 195,
+      "parts": [
+        "door",
+        "stop"
+      ],
+      "answer": "doorstop",
+      "spokenPrompt": "Put these words together: door. stop.",
+      "proposedMode": "compounds",
+      "options": [
+        "window",
+        "doorstop",
+        "chair"
+      ],
+      "targetMotif": "Wedge placed under an open door holding it in position.",
+      "editorialNote": "Stop means wedge, not doorstep.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "window",
+          "key": "window",
+          "sourceEmoji": "🪟",
+          "actualGlyph": "🪟"
+        },
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.436",
+      "sourcePR": 195,
+      "parts": [
+        "window",
+        "box"
+      ],
+      "answer": "window box",
+      "spokenPrompt": "Put these words together: window. box.",
+      "proposedMode": "compounds",
+      "options": [
+        "book",
+        "chair",
+        "window box"
+      ],
+      "targetMotif": "Rectangular flower planter attached below an outside window.",
+      "editorialNote": "Show attachment below window.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        },
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.437",
+      "sourcePR": 195,
+      "parts": [
+        "flower",
+        "bed"
+      ],
+      "answer": "flower bed",
+      "spokenPrompt": "Put these words together: flower. bed.",
+      "proposedMode": "compounds",
+      "options": [
+        "flower bed",
+        "chair",
+        "dog"
+      ],
+      "targetMotif": "Clearly edged patch of soil planted with several flowers.",
+      "editorialNote": "Bed means a planted area.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        },
+        {
+          "word": "dog",
+          "key": "dog",
+          "sourceEmoji": "🐕",
+          "actualGlyph": "🐕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.438",
+      "sourcePR": 195,
+      "parts": [
+        "picnic",
+        "table"
+      ],
+      "answer": "picnic table",
+      "spokenPrompt": "Put these words together: picnic. table.",
+      "proposedMode": "compounds",
+      "options": [
+        "bed",
+        "picnic table",
+        "chair"
+      ],
+      "targetMotif": "Outdoor wooden table with attached benches.",
+      "editorialNote": "Show characteristic attached seats.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bed",
+          "key": "bed",
+          "sourceEmoji": "🛏",
+          "actualGlyph": "🛏"
+        },
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.439",
+      "sourcePR": 195,
+      "parts": [
+        "picnic",
+        "basket"
+      ],
+      "answer": "picnic basket",
+      "spokenPrompt": "Put these words together: picnic. basket.",
+      "proposedMode": "compounds",
+      "options": [
+        "book",
+        "umbrella",
+        "picnic basket"
+      ],
+      "targetMotif": "Woven carry basket open to reveal picnic food.",
+      "editorialNote": "Avoid basket-only icon.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        },
+        {
+          "word": "umbrella",
+          "key": "umbrella",
+          "sourceEmoji": "☂",
+          "actualGlyph": "☂"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.440",
+      "sourcePR": 195,
+      "parts": [
+        "cat",
+        "tree"
+      ],
+      "answer": "cat tree",
+      "spokenPrompt": "Put these words together: cat. tree.",
+      "proposedMode": "compounds",
+      "options": [
+        "cat tree",
+        "dog",
+        "chair"
+      ],
+      "targetMotif": "Carpeted climbing tower with platforms and scratching post for cat.",
+      "editorialNote": "Tree means indoor climbing furniture.",
+      "additionalReview": "Cat tree versus outdoor tree.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "dog",
+          "key": "dog",
+          "sourceEmoji": "🐕",
+          "actualGlyph": "🐕"
+        },
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.441",
+      "sourcePR": 195,
+      "parts": [
+        "foot",
+        "bridge"
+      ],
+      "answer": "footbridge",
+      "spokenPrompt": "Put these words together: foot. bridge.",
+      "proposedMode": "compounds",
+      "options": [
+        "boat",
+        "footbridge",
+        "train"
+      ],
+      "targetMotif": "Narrow pedestrian bridge crossing a stream.",
+      "editorialNote": "Show pedestrian scale rather than road traffic.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "boat",
+          "key": "boat",
+          "sourceEmoji": "⛵",
+          "actualGlyph": "⛵"
+        },
+        {
+          "word": "train",
+          "key": "train",
+          "sourceEmoji": "🚆",
+          "actualGlyph": "🚆"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.442",
+      "sourcePR": 195,
+      "parts": [
+        "ticket",
+        "machine"
+      ],
+      "answer": "ticket machine",
+      "spokenPrompt": "Put these words together: ticket. machine.",
+      "proposedMode": "compounds",
+      "options": [
+        "book",
+        "bicycle",
+        "ticket machine"
+      ],
+      "targetMotif": "Self-service ticket vending machine with buttons and ticket slot.",
+      "editorialNote": "No readable labels required.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        },
+        {
+          "word": "bicycle",
+          "key": "bicycle",
+          "sourceEmoji": "🚲",
+          "actualGlyph": "🚲"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.443",
+      "sourcePR": 195,
+      "parts": [
+        "car",
+        "horn"
+      ],
+      "answer": "car horn",
+      "spokenPrompt": "Put these words together: car. horn.",
+      "proposedMode": "compounds",
+      "options": [
+        "car horn",
+        "train",
+        "boat"
+      ],
+      "targetMotif": "Car steering wheel with horn button and small sound-wave symbol.",
+      "editorialNote": "Image must distinguish horn from steering wheel.",
+      "additionalReview": "Car horn is not steering wheel or sound-only cue.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "train",
+          "key": "train",
+          "sourceEmoji": "🚆",
+          "actualGlyph": "🚆"
+        },
+        {
+          "word": "boat",
+          "key": "boat",
+          "sourceEmoji": "⛵",
+          "actualGlyph": "⛵"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.444",
+      "sourcePR": 195,
+      "parts": [
+        "car",
+        "boot"
+      ],
+      "answer": "car boot",
+      "spokenPrompt": "Put these words together: car. boot.",
+      "proposedMode": "compounds",
+      "options": [
+        "bicycle",
+        "car boot",
+        "bus"
+      ],
+      "targetMotif": "Raised rear lid of car revealing luggage compartment.",
+      "editorialNote": "Boot is the usual Australian term for trunk.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bicycle",
+          "key": "bicycle",
+          "sourceEmoji": "🚲",
+          "actualGlyph": "🚲"
+        },
+        {
+          "word": "bus",
+          "key": "bus",
+          "sourceEmoji": "🚌",
+          "actualGlyph": "🚌"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.445",
+      "sourcePR": 195,
+      "parts": [
+        "space",
+        "suit"
+      ],
+      "answer": "space suit",
+      "spokenPrompt": "Put these words together: space. suit.",
+      "proposedMode": "compounds",
+      "options": [
+        "raincoat",
+        "backpack",
+        "space suit"
+      ],
+      "targetMotif": "Complete astronaut suit including helmet and life-support pack.",
+      "editorialNote": "Show suit rather than astronaut portrait.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "raincoat",
+          "key": "raincoat",
+          "sourceEmoji": "🧥🌧️",
+          "actualGlyph": "🧥🌧"
+        },
+        {
+          "word": "backpack",
+          "key": "backpack",
+          "sourceEmoji": "🎒",
+          "actualGlyph": "🎒"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.446",
+      "sourcePR": 195,
+      "parts": [
+        "space",
+        "station"
+      ],
+      "answer": "space station",
+      "spokenPrompt": "Put these words together: space. station.",
+      "proposedMode": "compounds",
+      "options": [
+        "space station",
+        "airplane",
+        "boat"
+      ],
+      "targetMotif": "Orbital station with connected modules and broad solar panels.",
+      "editorialNote": "Distinguish from single rocket or satellite.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "airplane",
+          "key": "airplane",
+          "sourceEmoji": "✈",
+          "actualGlyph": "✈"
+        },
+        {
+          "word": "boat",
+          "key": "boat",
+          "sourceEmoji": "⛵",
+          "actualGlyph": "⛵"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.447",
+      "sourcePR": 195,
+      "parts": [
+        "music",
+        "box"
+      ],
+      "answer": "music box",
+      "spokenPrompt": "Put these words together: music. box.",
+      "proposedMode": "compounds",
+      "options": [
+        "guitar",
+        "music box",
+        "drum"
+      ],
+      "targetMotif": "Small open mechanical music box with turning cylinder.",
+      "editorialNote": "Show mechanical mechanism, not speaker.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "guitar",
+          "key": "guitar",
+          "sourceEmoji": "🎸",
+          "actualGlyph": "🎸"
+        },
+        {
+          "word": "drum",
+          "key": "drum",
+          "sourceEmoji": "🥁",
+          "actualGlyph": "🥁"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.448",
+      "sourcePR": 195,
+      "parts": [
+        "music",
+        "stand"
+      ],
+      "answer": "music stand",
+      "spokenPrompt": "Put these words together: music. stand.",
+      "proposedMode": "compounds",
+      "options": [
+        "chair",
+        "book",
+        "music stand"
+      ],
+      "targetMotif": "Three-legged adjustable stand supporting musical notation.",
+      "editorialNote": "No answer text on sheet.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.449",
+      "sourcePR": 195,
+      "parts": [
+        "cook",
+        "book"
+      ],
+      "answer": "cookbook",
+      "spokenPrompt": "Put these words together: cook. book.",
+      "proposedMode": "compounds",
+      "options": [
+        "cookbook",
+        "pencil",
+        "teapot"
+      ],
+      "targetMotif": "Open recipe book with food illustrations and no readable title.",
+      "editorialNote": "Recipe concept must be clear without printed answer.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "pencil",
+          "key": "pencil",
+          "sourceEmoji": "✏",
+          "actualGlyph": "✏"
+        },
+        {
+          "word": "teapot",
+          "key": "teapot",
+          "sourceEmoji": "🫖",
+          "actualGlyph": "🫖"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-1746.450",
+      "sourcePR": 195,
+      "parts": [
+        "tree",
+        "stump"
+      ],
+      "answer": "tree stump",
+      "spokenPrompt": "Put these words together: tree. stump.",
+      "proposedMode": "compounds",
+      "options": [
+        "leaf",
+        "tree stump",
+        "rock"
+      ],
+      "targetMotif": "Low cut tree stump with visible annual rings and roots.",
+      "editorialNote": "Stump means remaining base, not full tree.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "leaf",
+          "key": "leaf",
+          "sourceEmoji": "🍃",
+          "actualGlyph": "🍃"
+        },
+        {
+          "word": "rock",
+          "key": "rock",
+          "sourceEmoji": "🪨",
+          "actualGlyph": "🪨"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.451",
+      "sourcePR": 201,
+      "parts": [
+        "pool",
+        "noodle"
+      ],
+      "answer": "pool noodle",
+      "spokenPrompt": "Put these words together: pool. noodle.",
+      "proposedMode": "compounds",
+      "options": [
+        "pool noodle",
+        "boat",
+        "basketball"
+      ],
+      "targetMotif": "Long brightly coloured foam cylinder floating in a pool, no person.",
+      "editorialNote": "Australian pool noodle denotes a foam flotation toy, not food.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "boat",
+          "key": "boat",
+          "sourceEmoji": "⛵",
+          "actualGlyph": "⛵"
+        },
+        {
+          "word": "basketball",
+          "key": "basketball",
+          "sourceEmoji": "🏀",
+          "actualGlyph": "🏀"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.452",
+      "sourcePR": 201,
+      "parts": [
+        "water",
+        "balloon"
+      ],
+      "answer": "water balloon",
+      "spokenPrompt": "Put these words together: water. balloon.",
+      "proposedMode": "compounds",
+      "options": [
+        "watermelon",
+        "water balloon",
+        "bucket"
+      ],
+      "targetMotif": "Small tied translucent balloon filled with water, with water visible in a splash.",
+      "editorialNote": "Distinguish water-filled toy from an ordinary air balloon.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "watermelon",
+          "key": "watermelon",
+          "sourceEmoji": "🍉",
+          "actualGlyph": "🍉"
+        },
+        {
+          "word": "bucket",
+          "key": "bucket",
+          "sourceEmoji": "🪣",
+          "actualGlyph": "🪣"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.453",
+      "sourcePR": 201,
+      "parts": [
+        "water",
+        "pump"
+      ],
+      "answer": "water pump",
+      "spokenPrompt": "Put these words together: water. pump.",
+      "proposedMode": "compounds",
+      "options": [
+        "bucket",
+        "wheel",
+        "water pump"
+      ],
+      "targetMotif": "Small hand-operated pump with water emerging from a spout and no fuel symbols.",
+      "editorialNote": "A water pump moves water; avoid depicting a petrol pump.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bucket",
+          "key": "bucket",
+          "sourceEmoji": "🪣",
+          "actualGlyph": "🪣"
+        },
+        {
+          "word": "wheel",
+          "key": "wheel",
+          "sourceEmoji": "🛞",
+          "actualGlyph": "🛞"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.454",
+      "sourcePR": 201,
+      "parts": [
+        "snow",
+        "globe"
+      ],
+      "answer": "snow globe",
+      "spokenPrompt": "Put these words together: snow. globe.",
+      "proposedMode": "compounds",
+      "options": [
+        "snow globe",
+        "snowman",
+        "bell"
+      ],
+      "targetMotif": "Glass globe on a base with a tiny snowy house and flakes suspended inside.",
+      "editorialNote": "Show the enclosing glass sphere, not a free-standing snowman.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "snowman",
+          "key": "snowman",
+          "sourceEmoji": "⛄",
+          "actualGlyph": "⛄"
+        },
+        {
+          "word": "bell",
+          "key": "bell",
+          "sourceEmoji": "🔔",
+          "actualGlyph": "🔔"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.455",
+      "sourcePR": 201,
+      "parts": [
+        "ski",
+        "lift"
+      ],
+      "answer": "ski lift",
+      "spokenPrompt": "Put these words together: ski. lift.",
+      "proposedMode": "compounds",
+      "options": [
+        "skis",
+        "ski lift",
+        "train"
+      ],
+      "targetMotif": "Chair suspended from a mountain cable over a snowy slope.",
+      "editorialNote": "Use a cable lift rather than a gondola-like cabin if possible.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "skis",
+          "key": "skis",
+          "sourceEmoji": "🎿",
+          "actualGlyph": "🎿"
+        },
+        {
+          "word": "train",
+          "key": "train",
+          "sourceEmoji": "🚆",
+          "actualGlyph": "🚆"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.456",
+      "sourcePR": 201,
+      "parts": [
+        "ski",
+        "boot"
+      ],
+      "answer": "ski boot",
+      "spokenPrompt": "Put these words together: ski. boot.",
+      "proposedMode": "compounds",
+      "options": [
+        "skis",
+        "sock",
+        "ski boot"
+      ],
+      "targetMotif": "Single rigid downhill ski boot with buckles and a flat binding sole.",
+      "editorialNote": "The rigid boot is distinct from ordinary winter footwear.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "skis",
+          "key": "skis",
+          "sourceEmoji": "🎿",
+          "actualGlyph": "🎿"
+        },
+        {
+          "word": "sock",
+          "key": "sock",
+          "sourceEmoji": "🧦",
+          "actualGlyph": "🧦"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.457",
+      "sourcePR": 201,
+      "parts": [
+        "sea",
+        "lion"
+      ],
+      "answer": "sea lion",
+      "spokenPrompt": "Put these words together: sea. lion.",
+      "proposedMode": "compounds",
+      "options": [
+        "sea lion",
+        "dolphin",
+        "penguin"
+      ],
+      "targetMotif": "Sea lion upright on a rock, with visible external ears and long front flippers.",
+      "editorialNote": "Avoid seal as a competing image; specialist visual distinction needs review.",
+      "additionalReview": "Sea lion versus seal requires species recognition.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "dolphin",
+          "key": "dolphin",
+          "sourceEmoji": "🐬",
+          "actualGlyph": "🐬"
+        },
+        {
+          "word": "penguin",
+          "key": "penguin",
+          "sourceEmoji": "🐧",
+          "actualGlyph": "🐧"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.458",
+      "sourcePR": 201,
+      "parts": [
+        "sea",
+        "turtle"
+      ],
+      "answer": "sea turtle",
+      "spokenPrompt": "Put these words together: sea. turtle.",
+      "proposedMode": "compounds",
+      "options": [
+        "crab",
+        "sea turtle",
+        "fish"
+      ],
+      "targetMotif": "Marine turtle swimming with paddle-like flippers in clear blue water.",
+      "editorialNote": "Do not show a tortoise or freshwater turtle.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "crab",
+          "key": "crab",
+          "sourceEmoji": "🦀",
+          "actualGlyph": "🦀"
+        },
+        {
+          "word": "fish",
+          "key": "fish",
+          "sourceEmoji": "🐟",
+          "actualGlyph": "🐟"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.459",
+      "sourcePR": 201,
+      "parts": [
+        "sea",
+        "urchin"
+      ],
+      "answer": "sea urchin",
+      "spokenPrompt": "Put these words together: sea. urchin.",
+      "proposedMode": "compounds",
+      "options": [
+        "shell",
+        "octopus",
+        "sea urchin"
+      ],
+      "targetMotif": "Round dark purple spiny sea urchin on a sandy seabed.",
+      "editorialNote": "Show long radial spines rather than a starfish shape.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "shell",
+          "key": "shell",
+          "sourceEmoji": "🐚",
+          "actualGlyph": "🐚"
+        },
+        {
+          "word": "octopus",
+          "key": "octopus",
+          "sourceEmoji": "🐙",
+          "actualGlyph": "🐙"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.460",
+      "sourcePR": 201,
+      "parts": [
+        "sea",
+        "weed"
+      ],
+      "answer": "seaweed",
+      "spokenPrompt": "Put these words together: sea. weed.",
+      "proposedMode": "compounds",
+      "options": [
+        "seaweed",
+        "leaf",
+        "fish"
+      ],
+      "targetMotif": "Green seaweed fronds attached to an underwater rock.",
+      "editorialNote": "Depict underwater algae rather than a floating terrestrial leaf.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "leaf",
+          "key": "leaf",
+          "sourceEmoji": "🍃",
+          "actualGlyph": "🍃"
+        },
+        {
+          "word": "fish",
+          "key": "fish",
+          "sourceEmoji": "🐟",
+          "actualGlyph": "🐟"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.461",
+      "sourcePR": 201,
+      "parts": [
+        "sword",
+        "fish"
+      ],
+      "answer": "swordfish",
+      "spokenPrompt": "Put these words together: sword. fish.",
+      "proposedMode": "compounds",
+      "options": [
+        "crab",
+        "swordfish",
+        "dolphin"
+      ],
+      "targetMotif": "Large streamlined fish with a long flat sword-like bill, underwater.",
+      "editorialNote": "Show the pointed bill clearly; avoid marlin confusion.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "crab",
+          "key": "crab",
+          "sourceEmoji": "🦀",
+          "actualGlyph": "🦀"
+        },
+        {
+          "word": "dolphin",
+          "key": "dolphin",
+          "sourceEmoji": "🐬",
+          "actualGlyph": "🐬"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.462",
+      "sourcePR": 201,
+      "parts": [
+        "cat",
+        "fish"
+      ],
+      "answer": "catfish",
+      "spokenPrompt": "Put these words together: cat. fish.",
+      "proposedMode": "compounds",
+      "options": [
+        "octopus",
+        "cat",
+        "catfish"
+      ],
+      "targetMotif": "Fish with prominent whisker-like barbels around the mouth.",
+      "editorialNote": "Whiskers must distinguish the species; the cat distractor is not a fish.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "octopus",
+          "key": "octopus",
+          "sourceEmoji": "🐙",
+          "actualGlyph": "🐙"
+        },
+        {
+          "word": "cat",
+          "key": "cat",
+          "sourceEmoji": "🐈",
+          "actualGlyph": "🐈"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.463",
+      "sourcePR": 201,
+      "parts": [
+        "clown",
+        "fish"
+      ],
+      "answer": "clownfish",
+      "spokenPrompt": "Put these words together: clown. fish.",
+      "proposedMode": "compounds",
+      "options": [
+        "clownfish",
+        "dolphin",
+        "crab"
+      ],
+      "targetMotif": "Single orange fish with white black-edged bands near an anemone.",
+      "editorialNote": "Use familiar orange clownfish colouring without other animals.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "dolphin",
+          "key": "dolphin",
+          "sourceEmoji": "🐬",
+          "actualGlyph": "🐬"
+        },
+        {
+          "word": "crab",
+          "key": "crab",
+          "sourceEmoji": "🦀",
+          "actualGlyph": "🦀"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.464",
+      "sourcePR": 201,
+      "parts": [
+        "fruit",
+        "bat"
+      ],
+      "answer": "fruit bat",
+      "spokenPrompt": "Put these words together: fruit. bat.",
+      "proposedMode": "compounds",
+      "options": [
+        "owl",
+        "fruit bat",
+        "pear"
+      ],
+      "targetMotif": "Flying fox hanging upside down with fox-like head, broad wings and large eyes.",
+      "editorialNote": "Flying fox is a local alias; avoid a generic small insect-eating bat.",
+      "additionalReview": "Flying fox is a common regional name.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "owl",
+          "key": "owl",
+          "sourceEmoji": "🦉",
+          "actualGlyph": "🦉"
+        },
+        {
+          "word": "pear",
+          "key": "pear",
+          "sourceEmoji": "🍐",
+          "actualGlyph": "🍐"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.465",
+      "sourcePR": 201,
+      "parts": [
+        "tree",
+        "frog"
+      ],
+      "answer": "tree frog",
+      "spokenPrompt": "Put these words together: tree. frog.",
+      "proposedMode": "compounds",
+      "options": [
+        "snake",
+        "bird",
+        "tree frog"
+      ],
+      "targetMotif": "Green frog with sticky toe pads perched on a branch.",
+      "editorialNote": "Use clearly arboreal toe pads; children may call it simply frog.",
+      "additionalReview": "Tree frog versus generic frog.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "snake",
+          "key": "snake",
+          "sourceEmoji": "🐍",
+          "actualGlyph": "🐍"
+        },
+        {
+          "word": "bird",
+          "key": "bird",
+          "sourceEmoji": "🐦",
+          "actualGlyph": "🐦"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.466",
+      "sourcePR": 201,
+      "parts": [
+        "bull",
+        "frog"
+      ],
+      "answer": "bullfrog",
+      "spokenPrompt": "Put these words together: bull. frog.",
+      "proposedMode": "compounds",
+      "options": [
+        "bullfrog",
+        "duck",
+        "turtle"
+      ],
+      "targetMotif": "Large broad-bodied frog with bulging eyes beside a pond.",
+      "editorialNote": "Species-level naming requires child and local reviewer acceptance.",
+      "additionalReview": "Species distinction may be too difficult.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "duck",
+          "key": "duck",
+          "sourceEmoji": "🦆",
+          "actualGlyph": "🦆"
+        },
+        {
+          "word": "turtle",
+          "key": "turtle",
+          "sourceEmoji": "🐢",
+          "actualGlyph": "🐢"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.467",
+      "sourcePR": 201,
+      "parts": [
+        "stick",
+        "insect"
+      ],
+      "answer": "stick insect",
+      "spokenPrompt": "Put these words together: stick. insect.",
+      "proposedMode": "compounds",
+      "options": [
+        "beetle",
+        "stick insect",
+        "spider"
+      ],
+      "targetMotif": "Long thin brown insect resembling a twig, on plain green leaves.",
+      "editorialNote": "Show six legs so the animal is not mistaken for a bare stick.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "beetle",
+          "key": "beetle",
+          "sourceEmoji": "🪲",
+          "actualGlyph": "🪲"
+        },
+        {
+          "word": "spider",
+          "key": "spider",
+          "sourceEmoji": "🕷",
+          "actualGlyph": "🕷"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.468",
+      "sourcePR": 201,
+      "parts": [
+        "silk",
+        "worm"
+      ],
+      "answer": "silkworm",
+      "spokenPrompt": "Put these words together: silk. worm.",
+      "proposedMode": "compounds",
+      "options": [
+        "snail",
+        "butterfly",
+        "silkworm"
+      ],
+      "targetMotif": "Pale caterpillar on a mulberry leaf next to a small white silk cocoon.",
+      "editorialNote": "Cocoon supports the intended species; no competing caterpillar image.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "snail",
+          "key": "snail",
+          "sourceEmoji": "🐌",
+          "actualGlyph": "🐌"
+        },
+        {
+          "word": "butterfly",
+          "key": "butterfly",
+          "sourceEmoji": "🦋",
+          "actualGlyph": "🦋"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.469",
+      "sourcePR": 201,
+      "parts": [
+        "earth",
+        "worm"
+      ],
+      "answer": "earthworm",
+      "spokenPrompt": "Put these words together: earth. worm.",
+      "proposedMode": "compounds",
+      "options": [
+        "earthworm",
+        "snail",
+        "leaf"
+      ],
+      "targetMotif": "Segmented pink-brown worm partly emerging from dark garden soil.",
+      "editorialNote": "Show soil context and visible ringed segments.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "snail",
+          "key": "snail",
+          "sourceEmoji": "🐌",
+          "actualGlyph": "🐌"
+        },
+        {
+          "word": "leaf",
+          "key": "leaf",
+          "sourceEmoji": "🍃",
+          "actualGlyph": "🍃"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.470",
+      "sourcePR": 201,
+      "parts": [
+        "wood",
+        "pecker"
+      ],
+      "answer": "woodpecker",
+      "spokenPrompt": "Put these words together: wood. pecker.",
+      "proposedMode": "compounds",
+      "options": [
+        "owl",
+        "woodpecker",
+        "leaf"
+      ],
+      "targetMotif": "Bird with pointed bill and red crown pecking a vertical tree trunk.",
+      "editorialNote": "Woodpeckers are not native to Australia; child familiarity is an open gate.",
+      "additionalReview": "Not native to Australia; check familiarity.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "owl",
+          "key": "owl",
+          "sourceEmoji": "🦉",
+          "actualGlyph": "🦉"
+        },
+        {
+          "word": "leaf",
+          "key": "leaf",
+          "sourceEmoji": "🍃",
+          "actualGlyph": "🍃"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.471",
+      "sourcePR": 201,
+      "parts": [
+        "king",
+        "fisher"
+      ],
+      "answer": "kingfisher",
+      "spokenPrompt": "Put these words together: king. fisher.",
+      "proposedMode": "compounds",
+      "options": [
+        "duck",
+        "frog",
+        "kingfisher"
+      ],
+      "targetMotif": "Bright blue and orange kingfisher perched above water with a long beak.",
+      "editorialNote": "Use a recognisable kingfisher profile; avoid generic bird distractor.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "duck",
+          "key": "duck",
+          "sourceEmoji": "🦆",
+          "actualGlyph": "🦆"
+        },
+        {
+          "word": "frog",
+          "key": "frog",
+          "sourceEmoji": "🐸",
+          "actualGlyph": "🐸"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.472",
+      "sourcePR": 201,
+      "parts": [
+        "black",
+        "bird"
+      ],
+      "answer": "blackbird",
+      "spokenPrompt": "Put these words together: black. bird.",
+      "proposedMode": "compounds",
+      "options": [
+        "blackbird",
+        "parrot",
+        "duck"
+      ],
+      "targetMotif": "Male common blackbird with black plumage and yellow-orange bill.",
+      "editorialNote": "Use the species, not any black-coloured bird; local naming acceptance open.",
+      "additionalReview": "Existing black bird icon is not species-specific.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "parrot",
+          "key": "parrot",
+          "sourceEmoji": "🦜",
+          "actualGlyph": "🦜"
+        },
+        {
+          "word": "duck",
+          "key": "duck",
+          "sourceEmoji": "🦆",
+          "actualGlyph": "🦆"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.473",
+      "sourcePR": 201,
+      "parts": [
+        "sugar",
+        "glider"
+      ],
+      "answer": "sugar glider",
+      "spokenPrompt": "Put these words together: sugar. glider.",
+      "proposedMode": "compounds",
+      "options": [
+        "koala",
+        "sugar glider",
+        "rabbit"
+      ],
+      "targetMotif": "Small grey marsupial gliding with stretched side membranes and long tail.",
+      "editorialNote": "Australian marsupial; do not depict a flying squirrel.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "koala",
+          "key": "koala",
+          "sourceEmoji": "🐨",
+          "actualGlyph": "🐨"
+        },
+        {
+          "word": "rabbit",
+          "key": "rabbit",
+          "sourceEmoji": "🐇",
+          "actualGlyph": "🐇"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.474",
+      "sourcePR": 201,
+      "parts": [
+        "flying",
+        "fish"
+      ],
+      "answer": "flying fish",
+      "spokenPrompt": "Put these words together: flying. fish.",
+      "proposedMode": "compounds",
+      "options": [
+        "crab",
+        "bird",
+        "flying fish"
+      ],
+      "targetMotif": "Fish leaping just above water with enlarged wing-like fins extended.",
+      "editorialNote": "Show a single actual flying fish, not a fish with artificial wings.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "crab",
+          "key": "crab",
+          "sourceEmoji": "🦀",
+          "actualGlyph": "🦀"
+        },
+        {
+          "word": "bird",
+          "key": "bird",
+          "sourceEmoji": "🐦",
+          "actualGlyph": "🐦"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.475",
+      "sourcePR": 201,
+      "parts": [
+        "rock",
+        "wallaby"
+      ],
+      "answer": "rock wallaby",
+      "spokenPrompt": "Put these words together: rock. wallaby.",
+      "proposedMode": "compounds",
+      "options": [
+        "rock wallaby",
+        "koala",
+        "rabbit"
+      ],
+      "targetMotif": "Small wallaby with long tail standing on rocky ledges.",
+      "editorialNote": "Distinguish wallaby from kangaroo; use only after local picture acceptance.",
+      "additionalReview": "Wallaby versus kangaroo.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "koala",
+          "key": "koala",
+          "sourceEmoji": "🐨",
+          "actualGlyph": "🐨"
+        },
+        {
+          "word": "rabbit",
+          "key": "rabbit",
+          "sourceEmoji": "🐇",
+          "actualGlyph": "🐇"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.476",
+      "sourcePR": 201,
+      "parts": [
+        "door",
+        "chain"
+      ],
+      "answer": "door chain",
+      "spokenPrompt": "Put these words together: door. chain.",
+      "proposedMode": "compounds",
+      "options": [
+        "bell",
+        "door chain",
+        "key"
+      ],
+      "targetMotif": "Short metal security chain fitted between a door and its frame.",
+      "editorialNote": "A door chain is a latch, not loose jewellery.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bell",
+          "key": "bell",
+          "sourceEmoji": "🔔",
+          "actualGlyph": "🔔"
+        },
+        {
+          "word": "key",
+          "key": "key",
+          "sourceEmoji": "🔑",
+          "actualGlyph": "🔑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.477",
+      "sourcePR": 201,
+      "parts": [
+        "door",
+        "frame"
+      ],
+      "answer": "door frame",
+      "spokenPrompt": "Put these words together: door. frame.",
+      "proposedMode": "compounds",
+      "options": [
+        "window",
+        "chair",
+        "door frame"
+      ],
+      "targetMotif": "Empty rectangular timber doorway frame with jambs and no door leaf.",
+      "editorialNote": "The frame must be clearly the structural surround.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "window",
+          "key": "window",
+          "sourceEmoji": "🪟",
+          "actualGlyph": "🪟"
+        },
+        {
+          "word": "chair",
+          "key": "chair",
+          "sourceEmoji": "🪑",
+          "actualGlyph": "🪑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.478",
+      "sourcePR": 201,
+      "parts": [
+        "window",
+        "lock"
+      ],
+      "answer": "window lock",
+      "spokenPrompt": "Put these words together: window. lock.",
+      "proposedMode": "compounds",
+      "options": [
+        "window lock",
+        "door",
+        "key"
+      ],
+      "targetMotif": "Small latch and lock mounted to a window sash, shown close up.",
+      "editorialNote": "Show window context and locking mechanism together.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "door",
+          "key": "door",
+          "sourceEmoji": "🚪",
+          "actualGlyph": "🚪"
+        },
+        {
+          "word": "key",
+          "key": "key",
+          "sourceEmoji": "🔑",
+          "actualGlyph": "🔑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.479",
+      "sourcePR": 201,
+      "parts": [
+        "window",
+        "seat"
+      ],
+      "answer": "window seat",
+      "spokenPrompt": "Put these words together: window. seat.",
+      "proposedMode": "compounds",
+      "options": [
+        "bed",
+        "window seat",
+        "book"
+      ],
+      "targetMotif": "Built-in cushioned bench directly beneath a window.",
+      "editorialNote": "Distinguish the integrated seat from an ordinary chair.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bed",
+          "key": "bed",
+          "sourceEmoji": "🛏",
+          "actualGlyph": "🛏"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.480",
+      "sourcePR": 201,
+      "parts": [
+        "window",
+        "blind"
+      ],
+      "answer": "window blind",
+      "spokenPrompt": "Put these words together: window. blind.",
+      "proposedMode": "compounds",
+      "options": [
+        "door",
+        "mirror",
+        "window blind"
+      ],
+      "targetMotif": "Window partly covered by slatted blind with pull cord.",
+      "editorialNote": "Avoid curtain as a distractor or alternate label.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "door",
+          "key": "door",
+          "sourceEmoji": "🚪",
+          "actualGlyph": "🚪"
+        },
+        {
+          "word": "mirror",
+          "key": "mirror",
+          "sourceEmoji": "🪞",
+          "actualGlyph": "🪞"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.481",
+      "sourcePR": 201,
+      "parts": [
+        "curtain",
+        "ring"
+      ],
+      "answer": "curtain ring",
+      "spokenPrompt": "Put these words together: curtain. ring.",
+      "proposedMode": "compounds",
+      "options": [
+        "curtain ring",
+        "key",
+        "bell"
+      ],
+      "targetMotif": "Single large ring clipped to fabric hanging from a curtain rod.",
+      "editorialNote": "Make curtain context visible; not a finger ring.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "key",
+          "key": "key",
+          "sourceEmoji": "🔑",
+          "actualGlyph": "🔑"
+        },
+        {
+          "word": "bell",
+          "key": "bell",
+          "sourceEmoji": "🔔",
+          "actualGlyph": "🔔"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.482",
+      "sourcePR": 201,
+      "parts": [
+        "light",
+        "switch"
+      ],
+      "answer": "light switch",
+      "spokenPrompt": "Put these words together: light. switch.",
+      "proposedMode": "compounds",
+      "options": [
+        "watch",
+        "light switch",
+        "key"
+      ],
+      "targetMotif": "Single rectangular wall-mounted rocker switch, close up on a plain wall.",
+      "editorialNote": "Show the switch itself rather than an electrical socket.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "watch",
+          "key": "watch",
+          "sourceEmoji": "⌚",
+          "actualGlyph": "⌚"
+        },
+        {
+          "word": "key",
+          "key": "key",
+          "sourceEmoji": "🔑",
+          "actualGlyph": "🔑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.483",
+      "sourcePR": 201,
+      "parts": [
+        "power",
+        "point"
+      ],
+      "answer": "power point",
+      "spokenPrompt": "Put these words together: power. point.",
+      "proposedMode": "compounds",
+      "options": [
+        "light bulb",
+        "telephone",
+        "power point"
+      ],
+      "targetMotif": "Australian wall socket with two angled slots and earth slot.",
+      "editorialNote": "Australian everyday name for electrical outlet; no American socket image.",
+      "additionalReview": "Use Australian outlet design.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "light bulb",
+          "key": "light bulb",
+          "sourceEmoji": "💡",
+          "actualGlyph": "💡"
+        },
+        {
+          "word": "telephone",
+          "key": "telephone",
+          "sourceEmoji": "☎",
+          "actualGlyph": "☎"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.484",
+      "sourcePR": 201,
+      "parts": [
+        "phone",
+        "charger"
+      ],
+      "answer": "phone charger",
+      "spokenPrompt": "Put these words together: phone. charger.",
+      "proposedMode": "compounds",
+      "options": [
+        "phone charger",
+        "radio",
+        "battery"
+      ],
+      "targetMotif": "Small wall plug and cable charging a mobile phone, charger prominent.",
+      "editorialNote": "Use Australian plug shape; charger, not the phone alone, is the target.",
+      "additionalReview": "Use Australian plug shape.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "radio",
+          "key": "radio",
+          "sourceEmoji": "📻",
+          "actualGlyph": "📻"
+        },
+        {
+          "word": "battery",
+          "key": "battery",
+          "sourceEmoji": "🔋",
+          "actualGlyph": "🔋"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.485",
+      "sourcePR": 201,
+      "parts": [
+        "phone",
+        "case"
+      ],
+      "answer": "phone case",
+      "spokenPrompt": "Put these words together: phone. case.",
+      "proposedMode": "compounds",
+      "options": [
+        "radio",
+        "phone case",
+        "purse"
+      ],
+      "targetMotif": "Empty protective smartphone case with camera cutout, beside a phone outline.",
+      "editorialNote": "Show the cover rather than a bare phone.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "radio",
+          "key": "radio",
+          "sourceEmoji": "📻",
+          "actualGlyph": "📻"
+        },
+        {
+          "word": "purse",
+          "key": "purse",
+          "sourceEmoji": "👛",
+          "actualGlyph": "👛"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.486",
+      "sourcePR": 201,
+      "parts": [
+        "mouse",
+        "mat"
+      ],
+      "answer": "mouse mat",
+      "spokenPrompt": "Put these words together: mouse. mat.",
+      "proposedMode": "compounds",
+      "options": [
+        "keyboard",
+        "pencil",
+        "mouse mat"
+      ],
+      "targetMotif": "Rectangular pad underneath a computer mouse on a desk.",
+      "editorialNote": "Australian/UK mouse mat; avoid an actual animal mouse image.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "keyboard",
+          "key": "keyboard",
+          "sourceEmoji": "⌨",
+          "actualGlyph": "⌨"
+        },
+        {
+          "word": "pencil",
+          "key": "pencil",
+          "sourceEmoji": "✏",
+          "actualGlyph": "✏"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.487",
+      "sourcePR": 201,
+      "parts": [
+        "desk",
+        "chair"
+      ],
+      "answer": "desk chair",
+      "spokenPrompt": "Put these words together: desk. chair.",
+      "proposedMode": "compounds",
+      "options": [
+        "desk chair",
+        "bed",
+        "book"
+      ],
+      "targetMotif": "Adjustable wheeled swivel chair in front of a desk.",
+      "editorialNote": "Show an office-style chair, not a dining chair.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bed",
+          "key": "bed",
+          "sourceEmoji": "🛏",
+          "actualGlyph": "🛏"
+        },
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.488",
+      "sourcePR": 201,
+      "parts": [
+        "ceiling",
+        "fan"
+      ],
+      "answer": "ceiling fan",
+      "spokenPrompt": "Put these words together: ceiling. fan.",
+      "proposedMode": "compounds",
+      "options": [
+        "flute",
+        "ceiling fan",
+        "light bulb"
+      ],
+      "targetMotif": "Fan with broad blades mounted flat to an indoor ceiling.",
+      "editorialNote": "Show overhead installation rather than a portable fan.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "flute",
+          "key": "flute",
+          "sourceEmoji": "🪈",
+          "actualGlyph": "🪈"
+        },
+        {
+          "word": "light bulb",
+          "key": "light bulb",
+          "sourceEmoji": "💡",
+          "actualGlyph": "💡"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.489",
+      "sourcePR": 201,
+      "parts": [
+        "paper",
+        "towel"
+      ],
+      "answer": "paper towel",
+      "spokenPrompt": "Put these words together: paper. towel.",
+      "proposedMode": "compounds",
+      "options": [
+        "book",
+        "teapot",
+        "paper towel"
+      ],
+      "targetMotif": "Roll of white absorbent kitchen paper with one textured sheet unrolled.",
+      "editorialNote": "Australian kitchen paper towel; avoid toilet-roll distractor.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "book",
+          "key": "book",
+          "sourceEmoji": "📕",
+          "actualGlyph": "📕"
+        },
+        {
+          "word": "teapot",
+          "key": "teapot",
+          "sourceEmoji": "🫖",
+          "actualGlyph": "🫖"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.490",
+      "sourcePR": 201,
+      "parts": [
+        "paper",
+        "plate"
+      ],
+      "answer": "paper plate",
+      "spokenPrompt": "Put these words together: paper. plate.",
+      "proposedMode": "compounds",
+      "options": [
+        "paper plate",
+        "bread",
+        "carrot"
+      ],
+      "targetMotif": "Plain round disposable white paper plate with fluted rim.",
+      "editorialNote": "Material and thin disposable rim must distinguish it from dinner plate.",
+      "additionalReview": "Paper plate versus dinner plate.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bread",
+          "key": "bread",
+          "sourceEmoji": "🍞",
+          "actualGlyph": "🍞"
+        },
+        {
+          "word": "carrot",
+          "key": "carrot",
+          "sourceEmoji": "🥕",
+          "actualGlyph": "🥕"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.491",
+      "sourcePR": 201,
+      "parts": [
+        "paper",
+        "plane"
+      ],
+      "answer": "paper plane",
+      "spokenPrompt": "Put these words together: paper. plane.",
+      "proposedMode": "compounds",
+      "options": [
+        "kite",
+        "paper plane",
+        "bird"
+      ],
+      "targetMotif": "Single folded paper aeroplane with crisp triangular wings.",
+      "editorialNote": "Australian paper plane is the familiar folded toy, not a powered aircraft.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "kite",
+          "key": "kite",
+          "sourceEmoji": "🪁",
+          "actualGlyph": "🪁"
+        },
+        {
+          "word": "bird",
+          "key": "bird",
+          "sourceEmoji": "🐦",
+          "actualGlyph": "🐦"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.492",
+      "sourcePR": 201,
+      "parts": [
+        "paper",
+        "lantern"
+      ],
+      "answer": "paper lantern",
+      "spokenPrompt": "Put these words together: paper. lantern.",
+      "proposedMode": "compounds",
+      "options": [
+        "candle",
+        "balloon",
+        "paper lantern"
+      ],
+      "targetMotif": "Round pleated coloured paper lantern suspended from a string.",
+      "editorialNote": "Show the ribbed paper shell and hanging loop.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "candle",
+          "key": "candle",
+          "sourceEmoji": "🕯",
+          "actualGlyph": "🕯"
+        },
+        {
+          "word": "balloon",
+          "key": "balloon",
+          "sourceEmoji": "🎈",
+          "actualGlyph": "🎈"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.493",
+      "sourcePR": 201,
+      "parts": [
+        "rubber",
+        "stamp"
+      ],
+      "answer": "rubber stamp",
+      "spokenPrompt": "Put these words together: rubber. stamp.",
+      "proposedMode": "compounds",
+      "options": [
+        "rubber stamp",
+        "pencil",
+        "key"
+      ],
+      "targetMotif": "Small hand stamp with handle and rubber base beside an unlettered ink impression.",
+      "editorialNote": "Do not show legible text or a postage stamp as the target.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "pencil",
+          "key": "pencil",
+          "sourceEmoji": "✏",
+          "actualGlyph": "✏"
+        },
+        {
+          "word": "key",
+          "key": "key",
+          "sourceEmoji": "🔑",
+          "actualGlyph": "🔑"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.494",
+      "sourcePR": 201,
+      "parts": [
+        "rubber",
+        "duck"
+      ],
+      "answer": "rubber duck",
+      "spokenPrompt": "Put these words together: rubber. duck.",
+      "proposedMode": "compounds",
+      "options": [
+        "frog",
+        "rubber duck",
+        "fish"
+      ],
+      "targetMotif": "Yellow toy duck with rounded plastic-like body floating in bath water.",
+      "editorialNote": "Avoid actual duck as distractor; toy identity should be unmistakable.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "frog",
+          "key": "frog",
+          "sourceEmoji": "🐸",
+          "actualGlyph": "🐸"
+        },
+        {
+          "word": "fish",
+          "key": "fish",
+          "sourceEmoji": "🐟",
+          "actualGlyph": "🐟"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.495",
+      "sourcePR": 201,
+      "parts": [
+        "finger",
+        "puppet"
+      ],
+      "answer": "finger puppet",
+      "spokenPrompt": "Put these words together: finger. puppet.",
+      "proposedMode": "compounds",
+      "options": [
+        "gloves",
+        "teddy bear",
+        "finger puppet"
+      ],
+      "targetMotif": "Small cloth animal puppet fitted over a single upright finger.",
+      "editorialNote": "Show the puppet sleeve on one finger, not a full hand puppet.",
+      "additionalReview": null,
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "gloves",
+          "key": "gloves",
+          "sourceEmoji": "🧤",
+          "actualGlyph": "🧤"
+        },
+        {
+          "word": "teddy bear",
+          "key": "teddy bear",
+          "sourceEmoji": "🧸",
+          "actualGlyph": "🧸"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.496",
+      "sourcePR": 201,
+      "parts": [
+        "pencil",
+        "grip"
+      ],
+      "answer": "pencil grip",
+      "spokenPrompt": "Put these words together: pencil. grip.",
+      "proposedMode": "compounds",
+      "options": [
+        "pencil grip",
+        "pen",
+        "notebook"
+      ],
+      "targetMotif": "Soft triangular rubber grip slipped around a pencil near the tip.",
+      "editorialNote": "Emphasise the removable grip, not the pencil as the main target.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "pen",
+          "key": "pen",
+          "sourceEmoji": "🖊",
+          "actualGlyph": "🖊"
+        },
+        {
+          "word": "notebook",
+          "key": "notebook",
+          "sourceEmoji": "📓",
+          "actualGlyph": "📓"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.497",
+      "sourcePR": 201,
+      "parts": [
+        "wind",
+        "turbine"
+      ],
+      "answer": "wind turbine",
+      "spokenPrompt": "Put these words together: wind. turbine.",
+      "proposedMode": "compounds",
+      "options": [
+        "house",
+        "wind turbine",
+        "kite"
+      ],
+      "targetMotif": "Tall modern white three-bladed wind turbine on a hill.",
+      "editorialNote": "Distinguish electricity-generating turbine from a traditional windmill.",
+      "additionalReview": "Wind turbine versus windmill.",
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "house",
+          "key": "house",
+          "sourceEmoji": "🏠",
+          "actualGlyph": "🏠"
+        },
+        {
+          "word": "kite",
+          "key": "kite",
+          "sourceEmoji": "🪁",
+          "actualGlyph": "🪁"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.498",
+      "sourcePR": 201,
+      "parts": [
+        "car",
+        "wash"
+      ],
+      "answer": "car wash",
+      "spokenPrompt": "Put these words together: car. wash.",
+      "proposedMode": "compounds",
+      "options": [
+        "bus",
+        "bicycle",
+        "car wash"
+      ],
+      "targetMotif": "Car passing between large rotating brushes and water jets.",
+      "editorialNote": "Show the washing equipment, not just a clean parked car.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "bus",
+          "key": "bus",
+          "sourceEmoji": "🚌",
+          "actualGlyph": "🚌"
+        },
+        {
+          "word": "bicycle",
+          "key": "bicycle",
+          "sourceEmoji": "🚲",
+          "actualGlyph": "🚲"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.499",
+      "sourcePR": 201,
+      "parts": [
+        "wheel",
+        "chair"
+      ],
+      "answer": "wheelchair",
+      "spokenPrompt": "Put these words together: wheel. chair.",
+      "proposedMode": "compounds",
+      "options": [
+        "wheelchair",
+        "bicycle",
+        "bed"
+      ],
+      "targetMotif": "Empty wheelchair with large rear wheels and footrests, side view.",
+      "editorialNote": "Show the mobility device clearly without requiring a person in the picture.",
+      "additionalReview": "Existing manual wheelchair glyph 🦽 is an exact-object candidate; propose explicit key mapping after local visual check, not generic fallback.",
+      "priority": "first-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": "manual wheelchair",
+      "distractorChecks": [
+        {
+          "word": "bicycle",
+          "key": "bicycle",
+          "sourceEmoji": "🚲",
+          "actualGlyph": "🚲"
+        },
+        {
+          "word": "bed",
+          "key": "bed",
+          "sourceEmoji": "🛏",
+          "actualGlyph": "🛏"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "soundplay.en-AU.compounds.source.20261124-2046.500",
+      "sourcePR": 201,
+      "parts": [
+        "tooth",
+        "pick"
+      ],
+      "answer": "toothpick",
+      "spokenPrompt": "Put these words together: tooth. pick.",
+      "proposedMode": "compounds",
+      "options": [
+        "toothbrush",
+        "toothpick",
+        "pen"
+      ],
+      "targetMotif": "Single thin pointed wooden toothpick on a plain table.",
+      "editorialNote": "Avoid showing it inside a mouth; distinguish the small wooden tool.",
+      "additionalReview": null,
+      "priority": "later-picture-batch",
+      "directTargetKey": null,
+      "proposedExistingTargetKey": null,
+      "distractorChecks": [
+        {
+          "word": "toothbrush",
+          "key": "toothbrush",
+          "sourceEmoji": "🪥",
+          "actualGlyph": "🪥"
+        },
+        {
+          "word": "pen",
+          "key": "pen",
+          "sourceEmoji": "🖊",
+          "actualGlyph": "🖊"
+        }
+      ],
+      "missingOrChangedDistractors": [],
+      "conflictingDistractorFamily": false,
+      "status": "held-pending-target-picture-and-regional-acceptance",
+      "pictureApproved": false,
+      "nativeSpeechApproved": false
+    }
+  ]
+}
