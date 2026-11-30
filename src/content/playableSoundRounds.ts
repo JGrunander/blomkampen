@@ -20,7 +20,10 @@ import {koreanOddOnsetRounds,koreanRemovePartRounds} from "./koreanOralChallenge
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {swedishOddOnsetRounds,swedishRemovePartRounds} from "./swedishOralChallenges";
-import {swedishProgressiveBlendRounds} from "./soundPlayAdaptive";
+import { shortSoundPrompt, swedishProgressiveBlendRounds } from "./soundPlayAdaptive";
+import { approvedSoundPlayBankEntries } from "./approvedSoundPlayBanks";
+import { soundPlayBankKey, soundPlayBankRounds } from "./soundPlayBankRegistry";
+import { soundRoundStage } from "./soundRoundQueue";
 import {englishOddOnsetRounds,englishRemovePartRounds} from "./englishOralChallenges";
 import {finnishOddOnsetRounds,finnishRemovePartRounds} from "./finnishOralChallenges";
 import {norwegianOddOnsetRounds,norwegianRemovePartRounds} from "./norwegianOralChallenges";
@@ -124,7 +127,7 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
   return rounds;
 }
 
-export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
+function existingSoundPlayRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
   if (language === "sv" && mode === "compounds") return [...guidedRounds("compounds"),...swedishProgressiveBlendRounds()];
   if (language === "sv" && mode === "oddOnset") return swedishOddOnsetRounds;
   if (language === "sv" && mode === "removePart") return swedishRemovePartRounds;
@@ -320,3 +323,19 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   return rounds;
 }
 
+export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode, categoryId?: string): SoundPlayRound[] {
+  if (categoryId !== undefined) {
+    return approvedSoundPlayBankEntries.filter(entry =>
+      entry.language === language && entry.mode === mode && entry.category?.id === categoryId
+    ).map(entry => entry.round);
+  }
+  const existing = existingSoundPlayRounds(language, mode);
+  const approved = soundPlayBankRounds(approvedSoundPlayBankEntries, language, mode);
+  if (approved.length === 0) return existing;
+
+  const existingKeys = new Set(existing.map(round =>
+    soundPlayBankKey(round, shortSoundPrompt(round, language), soundRoundStage(round))));
+  const existingIds = new Set(existing.map(round => round[3]?.oralTaskId));
+  return [...existing, ...approved.filter(round =>
+    !existingIds.has(round[3]?.oralTaskId) && !existingKeys.has(soundPlayBankKey(round)))];
+}
