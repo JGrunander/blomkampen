@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "scope": "en-AU beginner source review, no runtime changes",
+  "main": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+  "pin": {
+    "bank": {
+      "path": "src/content/soundPlay/en-au-beginner-150-20261124-draft.json",
+      "commit": "6f97631f43774ab5f95b95a7c23f60801b048b7c",
+      "blob": "0b77aa0aa194108032be16f18e76d7550622eb01"
+    },
+    "audit": {
+      "path": "scripts/qa-en-au-beginner-150-20261124.cjs",
+      "commit": "6f97631f43774ab5f95b95a7c23f60801b048b7c",
+      "blob": "1da0bc1526797835c7276b175c29e9993f22d127"
+    },
+    "legacy": {
+      "path": "src/content/beginnerEnglishDraft.ts",
+      "commit": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+      "blob": "80d0ef0ec7d5f2b93abb5cdf99d7f1ac6bd7b941"
+    },
+    "live": {
+      "path": "src/content/beginnerWords.ts",
+      "commit": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+      "blob": "05d7b4738a781c7eb3187c195be1463a7cf6cb5d"
+    },
+    "view": {
+      "path": "src/pages/BeginnerSoundPlay.tsx",
+      "commit": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+      "blob": "2ac22b9f70740ec02908148421d7f9186c9051ed"
+    },
+    "policy": {
+      "path": "src/content/beginnerThreeLevelPolicy.ts",
+      "commit": "039f0ee8e7026d57cb3cda7da9beffafb1a36f49",
+      "blob": "775fa271eccdc461b36b0947e5f20b5ac39375f8"
+    },
+    "session": {
+      "path": "src/content/beginnerSession.ts",
+      "commit": "039f0ee8e7026d57cb3cda7da9beffafb1a36f49",
+      "blob": "1249122f50c7f44d11efe42d4e11908d605a6135"
+    },
+    "gate": {
+      "path": "src/content/beginnerDraftReleaseGate.ts",
+      "commit": "039f0ee8e7026d57cb3cda7da9beffafb1a36f49",
+      "blob": "1f1c44bd440f5d2508a858c6a2518313a1a2e73c"
+    },
+    "region": {
+      "path": "src/content/validation.ts",
+      "commit": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+      "blob": "766e6ab97e6e0341d274328e2589b433237b5749"
+    }
+  },
+  "metrics": {
+    "prior": 2061,
+    "negative": 14,
+    "revised": 2061,
+    "negativeRevised": 14,
+    "additional": 1814,
+    "liveGeneratedMismatchAtVariantZero": 149,
+    "liveEasyMismatchAtVariantZero": 50,
+    "held": 12,
+    "pending": 138,
+    "edits": 7
+  },
+  "edits": [
+    {
+      "word": "RAT",
+      "clue": "An animal like a large mouse, with a long thin tail.",
+      "originalClue": "A rodent like a large mouse with a long tail."
+    },
+    {
+      "word": "CUP",
+      "clue": "You can drink from it, and it may sit on a saucer.",
+      "originalClue": "A small container you drink water from."
+    },
+    {
+      "word": "MUG",
+      "clue": "A sturdy drinking container with a handle, often used for hot drinks.",
+      "originalClue": "A drinking container with a handle."
+    },
+    {
+      "word": "CAP",
+      "clue": "A soft head covering with a peak at the front.",
+      "originalClue": "A soft head covering with a brim at the front."
+    },
+    {
+      "word": "GUM",
+      "clue": "The pink flesh around your teeth.",
+      "originalClue": "The pink part of your mouth around your teeth."
+    },
+    {
+      "word": "COB",
+      "clue": "The firm middle of corn that is left after you eat the yellow kernels.",
+      "originalClue": "The middle part of an ear of corn that holds the kernels."
+    },
+    {
+      "word": "ATE",
+      "clue": "Yesterday I did this with my lunch when I was hungry.",
+      "originalClue": "What you did to your lunch when you finished eating it yesterday."
+    }
+  ],
+  "holds": {
+    "APE": "Child vocabulary: distinguish ape from monkey; familiarity check.",
+    "COD": "Child familiarity with this fish in Australia.",
+    "CAB": "Check local familiarity with cab versus taxi.",
+    "CUE": "Abstract word and possible confusion with queue; child understanding.",
+    "GEM": "Check child familiarity with gem rather than jewel.",
+    "BOW": "Isolated answer TTS must use ribbon sense.",
+    "ROW": "Isolated answer TTS must use line sense, not quarrel.",
+    "EAR": "Verify regional NEAR vowel and whether I is a plausible competing grapheme.",
+    "WAX": "K is only a partial /ks/ replacement; verify meaningful distractor.",
+    "AXE": "K is only a partial /ks/ replacement; verify meaningful distractor.",
+    "COB": "Revised clue; confirm child familiarity with kernels/corn core.",
+    "OAT": "Singular grain is less familiar than oats; verify child recognition."
+  },
+  "findings": [
+    "Live registry contains sv only; course destination uses exact length 50; existing component generates distractors instead of using authored keys, and starts with empty guessed letters. Do not copy #64's stale UI over current main.",
+    "#64 policy/session source functions pass isolated tests on proposed 150-row bank. #64 gate tests only medium/hard; regional release must separately require reviewed Easy, correct locale, actual speech, independently localized clues, UI/tests and exact SHA.",
+    "#391 approved-banks README expressly excludes beginner; do not activate via that loader. en-AU is not in ContentLanguage; no alias to en.",
+    "Scope dedup: 150 distinct targets/IDs and 50 exact legacy English words on current main; 100 previously authored by #168, not new today. No exhaustive other branch/offline semantic dedup."
+  ],
+  "pending": 138,
+  "specificHolds": 12,
+  "newBaseTasks": 0,
+  "approved": 0,
+  "playable": 0,
+  "actualAudio": false,
+  "vitest": false,
+  "typescript": false,
+  "browser": false,
+  "physicalIPad": false
+}
