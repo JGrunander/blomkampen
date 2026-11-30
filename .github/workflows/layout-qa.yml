@@ -9,6 +9,8 @@ jobs:
     runs-on: [self-hosted, oracle-verifiering]
     timeout-minutes: 20
     steps:
+      - name: Verify Git is installed on Oracle
+        run: git --version
       - uses: actions/checkout@v4
         with:
           ref: 74092cb509522ad5780a7048be4beeb8872bf895
