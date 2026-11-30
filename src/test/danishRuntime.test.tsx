@@ -439,7 +439,8 @@ it('plays all Danish building clues with original media and distinct proper-name
  const onGuess=vi.fn();render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={onGuess} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);for(let i=0;i<2;i++){for(const c of ['Ö','Œ'])fireEvent.click(screen.getByRole('button',{name:c}));if(i===0)fireEvent.click(screen.getByRole('button',{name:/ABCD/}));}expect(onGuess).toHaveBeenCalledTimes(4);expect(onGuess).toHaveBeenCalledWith('Ö');expect(onGuess).toHaveBeenCalledWith('Œ');expect(guessLetters('O','da')).toEqual(['O']);expect(guessLetters('Ø','da')).toEqual(['Ø']);expect(guessLetters('Ö','da')).toEqual(['Ö']);expect(guessLetters('Œ','da')).toEqual(['Œ']);expect(isWordSolved(word('SACRÉ-CŒUR').word,new Set(Array.from(word('SACRÉ-CŒUR').word).filter(c=>c!=='Œ')))).toBe(false);expect(isWordSolved(word('KÖLNS DOMKIRKE').word,new Set(Array.from(word('KÖLNS DOMKIRKE').word).filter(c=>c!=='Ö')))).toBe(false);
 });
 
+// Each case mounts the full game with the published catalogue and a real image round.
 it.each([['danish.building.0','/buildings/eiffel.svg','Å'],['danish.building.24','/buildings/cologne.svg','Ö'],['danish.building.49','/buildings/sacre-coeur.svg','Œ']])('renders registered Danish building picture %s and accepts its physical letters',(id,src,key)=>{
  const before=window.location.href;try{localStorage.setItem('blomkampen.audioIntroSeen','1');window.history.replaceState({},'','/?entry='+id);render(<MemoryRouter><HangmanGame forcedLanguage="da"/></MemoryRouter>);expect(screen.getByRole('img',{name:'Billede af bygningen, du skal gætte'}).getAttribute('src')).toBe(src);fireEvent.keyDown(window,{key:key.toLocaleLowerCase('da-DK')});expect(screen.getByTestId('round-state').textContent!.split(':')[1]).toContain(key);}finally{window.history.replaceState({},'',before);}
-});
+},20_000);
 

@@ -20,13 +20,13 @@ describe('shared game in every language',()=>{
  it('accepts only complete CJK input units and rejects unfinished jamo and multiple units',()=>{
   expect(isScriptGuess('猫','zh-Hans')).toBe(true);expect(isScriptGuess('mao','zh-Hans')).toBe(false);expect(isScriptGuess('고','ko')).toBe(true);expect(isScriptGuess('ㄱ','ko')).toBe(false);expect(isScriptGuess('고양','ko')).toBe(false);expect(isScriptGuess('ぞ','ja')).toBe(true);
  });
- it('shared-bank words and grammar have distinct clues in all selectable support languages',()=>{
+ it.each(['de','es','zh-Hans','ja','ko','fr'] as const)('checks distinct shared-bank clues in all support languages for %s',(wordLanguage)=>{
   const violations: {entryId:string;language:string;problem:string}[]=[];
   let checked=0;
-  for(const entry of publishedCatalog.entries.filter(e=>['de','es','zh-Hans','ja','ko','fr'].includes(e.language)&&!e.entryId.startsWith('extension.')&&e.exerciseType!=='nursery-lyric'&&!e.categoryIds.some(id=>examCategory(id))))for(const {code} of languageOptions){
+  for(const entry of publishedCatalog.entries.filter(e=>e.language===wordLanguage&&!e.entryId.startsWith('extension.')&&e.exerciseType!=='nursery-lyric'&&!e.categoryIds.some(id=>examCategory(id))))for(const {code} of languageOptions){
    const hint=exerciseHint(publishedCatalog,entry,code);
    // Keep every lookup and the same language-specific thresholds. Collect
-   // failures before asserting so105900 successful lookups do not create
+   // failures before asserting so successful lookups do not create
    // hundreds of thousands of assertion/reporting objects or stall worker RPC.
    const minimum=['zh-Hans','ja','ko'].includes(code)?1:4;
    if(!hint || !(hint.hint.length>minimum))violations.push({entryId:entry.entryId,language:code,problem:'missing-or-short-direct'});
