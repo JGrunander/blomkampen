@@ -1,0 +1,1124 @@
+{
+  "date": "2026-11-30",
+  "workstream": "sound-play",
+  "owner": 46,
+  "scope": "Editorial preselection only; all 50 held technically. No activation.",
+  "main": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+  "source": {
+    "pr": 173,
+    "head": "a1faefed3542d4e44b37b6fa3e69507e8840a12b",
+    "blob": "81863ebe8717593436dff9d81203297237712a75",
+    "path": "src/content/soundPlay/en-au-remove-part-254-303-20261124-draft.json"
+  },
+  "comparison": {
+    "otherSourceRows": 200,
+    "otherSourceBlobs": [
+      "f9413bd9b29779c2c827165eda6044bb051c8b4c",
+      "7ea707bbadc19776805cdb7b40a4e1bf942ee379",
+      "28749b0652e8b7ab46bfbdfe4666616c11e3066b",
+      "17779aceffa702e5e7b6ae4e54b77230410e4943"
+    ],
+    "priorPartitionRows": 235,
+    "priorPartitionBlobs": [
+      "57875dc668df931bb0ce6faa0472c8f1e7c01e07",
+      "374401cb35b45c0b607e61bcaa9eee1caefd4792",
+      "5777ea46a566bf65fbb88b227c300665b3794e21"
+    ],
+    "englishMainRows": 18,
+    "englishMainDistinctCompounds": 15,
+    "overlaps": 0,
+    "scope": "Separate V8 precheck fetched source rows, previous partitions and main base removal rows; not all branches/ZIPs or complete runtime dedup."
+  },
+  "dependencies": {
+    "boundaryBlob": "028482807bd01f122ab19f34144687acc6fff774",
+    "englishPictureBlob": "658193b306c0b690234961d9b123e5994ac80183",
+    "englishContrastBlob": "67775b665d704603aca490134ff0f5199c2e0f7d",
+    "englishOralChallengesBlob": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "registryCandidate": "970d8c0a14aab273025c2d3f0bd719d4a5935fb0",
+    "registryBlob": "f3e9b74442e6be16b53038a3432e271bb0268233"
+  },
+  "checks": {
+    "assertionsPassed": 814,
+    "assertionsFailed": 0,
+    "sourceRows": 50,
+    "exactRegistryBoundaryRejected": 50,
+    "editorialPreselected": 34,
+    "specificEditorialReview": 16,
+    "pictureReferences": 150,
+    "held": 50,
+    "technicallyRegistryReady": 0,
+    "newIDs": 0,
+    "newMedia": 0,
+    "approvedBanks": 0,
+    "productionPlayableAdded": 0
+  },
+  "proposedFix": {
+    "scope": "Separate en-AU locale-aware exact boundary validation only, after profile support. Preserve written spaces, prompt and answer, never compact the actual text or remove arbitrary substrings. Existing closed-compound behavior for other locales remains unchanged.",
+    "logic": "exact(c,r,a) || (locale === 'en-AU' && (c === r + ' ' + a || c === a + ' ' + r))",
+    "verification": "10 isolated V8 positive/negative cases of equivalent proposal, not actual integration. Actual current exact helper equivalent rejected all 50. Add registry regression for open compounds, incorrect middle removal, double space, hyphen, wrong answer, other locales and existing closed compounds. Full loader, Vitest, TSC, Workers preview and runtime tests still required. Review older open-compound pending banks for same gap."
+  },
+  "acceptance": {
+    "regionalProfile": false,
+    "actualEnAUTTS": false,
+    "nativeSpeaker": false,
+    "actualVisualPictures": false,
+    "fullRegistryLoader": false,
+    "vitest": false,
+    "tsc": false,
+    "workersPreview": false,
+    "realBrowser": false,
+    "physicalIPad": false
+  },
+  "rows": [
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.254",
+      "sourcePR": 173,
+      "compound": "soap dish",
+      "removedPart": "dish",
+      "answer": "soap",
+      "options": [
+        "soap",
+        "pencil",
+        "mirror"
+      ],
+      "sourcePictureKeys": [
+        "soap",
+        "pencil",
+        "mirror"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.255",
+      "sourcePR": 173,
+      "compound": "shower cap",
+      "removedPart": "cap",
+      "answer": "shower",
+      "options": [
+        "gloves",
+        "shower",
+        "scarf"
+      ],
+      "sourcePictureKeys": [
+        "gloves",
+        "shower",
+        "scarf"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "🚿 kan benämnas shower head snarare än shower; bekräfta bildbenämning.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.256",
+      "sourcePR": 173,
+      "compound": "toilet roll",
+      "removedPart": "roll",
+      "answer": "toilet",
+      "options": [
+        "bucket",
+        "mirror",
+        "toilet"
+      ],
+      "sourcePictureKeys": [
+        "bucket",
+        "mirror",
+        "toilet"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.257",
+      "sourcePR": 173,
+      "compound": "toilet seat",
+      "removedPart": "toilet",
+      "answer": "seat",
+      "options": [
+        "seat",
+        "book",
+        "bell"
+      ],
+      "sourcePictureKeys": [
+        "seat",
+        "book",
+        "bell"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "💺 kan uppfattas som flygplansstol eller chair snarare än generell seat.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.258",
+      "sourcePR": 173,
+      "compound": "tissue box",
+      "removedPart": "tissue",
+      "answer": "box",
+      "options": [
+        "pencil",
+        "box",
+        "ring"
+      ],
+      "sourcePictureKeys": [
+        "pencil",
+        "box",
+        "ring"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.259",
+      "sourcePR": 173,
+      "compound": "coat pocket",
+      "removedPart": "pocket",
+      "answer": "coat",
+      "options": [
+        "shorts",
+        "gloves",
+        "coat"
+      ],
+      "sourcePictureKeys": [
+        "shorts",
+        "gloves",
+        "coat"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.260",
+      "sourcePR": 173,
+      "compound": "laundry basket",
+      "removedPart": "laundry",
+      "answer": "basket",
+      "options": [
+        "basket",
+        "soap",
+        "broom"
+      ],
+      "sourcePictureKeys": [
+        "basket",
+        "soap",
+        "broom"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.261",
+      "sourcePR": 173,
+      "compound": "door knocker",
+      "removedPart": "knocker",
+      "answer": "door",
+      "options": [
+        "window",
+        "door",
+        "chair"
+      ],
+      "sourcePictureKeys": [
+        "window",
+        "door",
+        "chair"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.262",
+      "sourcePR": 173,
+      "compound": "window frame",
+      "removedPart": "frame",
+      "answer": "window",
+      "options": [
+        "mirror",
+        "pencil",
+        "window"
+      ],
+      "sourcePictureKeys": [
+        "mirror",
+        "pencil",
+        "window"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.263",
+      "sourcePR": 173,
+      "compound": "door lock",
+      "removedPart": "lock",
+      "answer": "door",
+      "options": [
+        "door",
+        "bell",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "door",
+        "bell",
+        "book"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.264",
+      "sourcePR": 173,
+      "compound": "book cover",
+      "removedPart": "cover",
+      "answer": "book",
+      "options": [
+        "calendar",
+        "book",
+        "pencil"
+      ],
+      "sourcePictureKeys": [
+        "calendar",
+        "book",
+        "pencil"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.265",
+      "sourcePR": 173,
+      "compound": "wall calendar",
+      "removedPart": "wall",
+      "answer": "calendar",
+      "options": [
+        "mirror",
+        "chair",
+        "calendar"
+      ],
+      "sourcePictureKeys": [
+        "mirror",
+        "chair",
+        "calendar"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.266",
+      "sourcePR": 173,
+      "compound": "school desk",
+      "removedPart": "desk",
+      "answer": "school",
+      "options": [
+        "school",
+        "house",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "school",
+        "house",
+        "book"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "School och house är båda byggnader; kontrollera skolans bildidentitet.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.267",
+      "sourcePR": 173,
+      "compound": "pencil sharpener",
+      "removedPart": "sharpener",
+      "answer": "pencil",
+      "options": [
+        "scissors",
+        "pencil",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "scissors",
+        "pencil",
+        "book"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.268",
+      "sourcePR": 173,
+      "compound": "pencil holder",
+      "removedPart": "holder",
+      "answer": "pencil",
+      "options": [
+        "ribbon",
+        "crayon",
+        "pencil"
+      ],
+      "sourcePictureKeys": [
+        "ribbon",
+        "crayon",
+        "pencil"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Crayon och pencil kan förväxlas i liten svarsruta.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.269",
+      "sourcePR": 173,
+      "compound": "fire engine",
+      "removedPart": "engine",
+      "answer": "fire",
+      "options": [
+        "fire",
+        "bus",
+        "moon"
+      ],
+      "sourcePictureKeys": [
+        "fire",
+        "bus",
+        "moon"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Fire engine är ett fordon men fire är en låga; kontrollera förståelsen av ljudledet.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.270",
+      "sourcePR": 173,
+      "compound": "baby bottle",
+      "removedPart": "bottle",
+      "answer": "baby",
+      "options": [
+        "dog",
+        "baby",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "dog",
+        "baby",
+        "book"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.271",
+      "sourcePR": 173,
+      "compound": "train station",
+      "removedPart": "station",
+      "answer": "train",
+      "options": [
+        "bus",
+        "boat",
+        "train"
+      ],
+      "sourcePictureKeys": [
+        "bus",
+        "boat",
+        "train"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.272",
+      "sourcePR": 173,
+      "compound": "ice skate",
+      "removedPart": "skate",
+      "answer": "ice",
+      "options": [
+        "ice",
+        "ring",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "ice",
+        "ring",
+        "book"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.273",
+      "sourcePR": 173,
+      "compound": "polar bear",
+      "removedPart": "polar",
+      "answer": "bear",
+      "options": [
+        "frog",
+        "bear",
+        "fox"
+      ],
+      "sourcePictureKeys": [
+        "frog",
+        "bear",
+        "fox"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.274",
+      "sourcePR": 173,
+      "compound": "guide dog",
+      "removedPart": "guide",
+      "answer": "dog",
+      "options": [
+        "cat",
+        "moon",
+        "dog"
+      ],
+      "sourcePictureKeys": [
+        "cat",
+        "moon",
+        "dog"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.275",
+      "sourcePR": 173,
+      "compound": "spider web",
+      "removedPart": "web",
+      "answer": "spider",
+      "options": [
+        "spider",
+        "bee",
+        "frog"
+      ],
+      "sourcePictureKeys": [
+        "spider",
+        "bee",
+        "frog"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.276",
+      "sourcePR": 173,
+      "compound": "butterfly net",
+      "removedPart": "net",
+      "answer": "butterfly",
+      "options": [
+        "bird",
+        "butterfly",
+        "fish"
+      ],
+      "sourcePictureKeys": [
+        "bird",
+        "butterfly",
+        "fish"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.277",
+      "sourcePR": 173,
+      "compound": "stop sign",
+      "removedPart": "stop",
+      "answer": "sign",
+      "options": [
+        "book",
+        "chair",
+        "sign"
+      ],
+      "sourcePictureKeys": [
+        "book",
+        "chair",
+        "sign"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "🪧 kan benämnas placard eller protest sign; kontrollera generella sign.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.278",
+      "sourcePR": 173,
+      "compound": "fountain pen",
+      "removedPart": "fountain",
+      "answer": "pen",
+      "options": [
+        "pen",
+        "pencil",
+        "book"
+      ],
+      "sourcePictureKeys": [
+        "pen",
+        "pencil",
+        "book"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Pen/pencil är två visuellt närliggande skrivredskap; kräver bildkontroll.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.279",
+      "sourcePR": 173,
+      "compound": "coat hanger",
+      "removedPart": "hanger",
+      "answer": "coat",
+      "options": [
+        "shorts",
+        "coat",
+        "gloves"
+      ],
+      "sourcePictureKeys": [
+        "shorts",
+        "coat",
+        "gloves"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.280",
+      "sourcePR": 173,
+      "compound": "egg cup",
+      "removedPart": "cup",
+      "answer": "egg",
+      "options": [
+        "bread",
+        "carrot",
+        "egg"
+      ],
+      "sourcePictureKeys": [
+        "bread",
+        "carrot",
+        "egg"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.281",
+      "sourcePR": 173,
+      "compound": "bird feeder",
+      "removedPart": "feeder",
+      "answer": "bird",
+      "options": [
+        "bird",
+        "frog",
+        "cat"
+      ],
+      "sourcePictureKeys": [
+        "bird",
+        "frog",
+        "cat"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.282",
+      "sourcePR": 173,
+      "compound": "crab pot",
+      "removedPart": "pot",
+      "answer": "crab",
+      "options": [
+        "fish",
+        "crab",
+        "turtle"
+      ],
+      "sourcePictureKeys": [
+        "fish",
+        "crab",
+        "turtle"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Crab pot är en regionalt präglad fälla; verifiera naturligt lokalt uttal och barnförståelse.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.283",
+      "sourcePR": 173,
+      "compound": "beach umbrella",
+      "removedPart": "beach",
+      "answer": "umbrella",
+      "options": [
+        "scarf",
+        "bucket",
+        "umbrella"
+      ],
+      "sourcePictureKeys": [
+        "scarf",
+        "bucket",
+        "umbrella"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.284",
+      "sourcePR": 173,
+      "compound": "bus stop",
+      "removedPart": "stop",
+      "answer": "bus",
+      "options": [
+        "bus",
+        "train",
+        "boat"
+      ],
+      "sourcePictureKeys": [
+        "bus",
+        "train",
+        "boat"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.285",
+      "sourcePR": 173,
+      "compound": "seat belt",
+      "removedPart": "belt",
+      "answer": "seat",
+      "options": [
+        "book",
+        "seat",
+        "bell"
+      ],
+      "sourcePictureKeys": [
+        "book",
+        "seat",
+        "bell"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Seat-bilden 💺 kan benämnas chair eller aircraft seat.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.286",
+      "sourcePR": 173,
+      "compound": "steering wheel",
+      "removedPart": "steering",
+      "answer": "wheel",
+      "options": [
+        "train",
+        "ring",
+        "wheel"
+      ],
+      "sourcePictureKeys": [
+        "train",
+        "ring",
+        "wheel"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "🛞 kan benämnas tyre snarare än wheel, särskilt i australisk engelska.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.287",
+      "sourcePR": 173,
+      "compound": "bicycle bell",
+      "removedPart": "bicycle",
+      "answer": "bell",
+      "options": [
+        "bell",
+        "book",
+        "drum"
+      ],
+      "sourcePictureKeys": [
+        "bell",
+        "book",
+        "drum"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.288",
+      "sourcePR": 173,
+      "compound": "bicycle lock",
+      "removedPart": "lock",
+      "answer": "bicycle",
+      "options": [
+        "train",
+        "bicycle",
+        "boat"
+      ],
+      "sourcePictureKeys": [
+        "train",
+        "bicycle",
+        "boat"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.289",
+      "sourcePR": 173,
+      "compound": "dragon fruit",
+      "removedPart": "fruit",
+      "answer": "dragon",
+      "options": [
+        "tiger",
+        "frog",
+        "dragon"
+      ],
+      "sourcePictureKeys": [
+        "tiger",
+        "frog",
+        "dragon"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Dragon fruit är mat men dragon är en fantasivarelse; kontrollera överföringen till ljudled.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.290",
+      "sourcePR": 173,
+      "compound": "bread roll",
+      "removedPart": "roll",
+      "answer": "bread",
+      "options": [
+        "bread",
+        "egg",
+        "carrot"
+      ],
+      "sourcePictureKeys": [
+        "bread",
+        "egg",
+        "carrot"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.291",
+      "sourcePR": 173,
+      "compound": "fish finger",
+      "removedPart": "finger",
+      "answer": "fish",
+      "options": [
+        "crab",
+        "fish",
+        "bird"
+      ],
+      "sourcePictureKeys": [
+        "crab",
+        "fish",
+        "bird"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Fish finger är mat, fish är djuret; kontrollera lokal förståelse och uttal.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.292",
+      "sourcePR": 173,
+      "compound": "chicken nugget",
+      "removedPart": "nugget",
+      "answer": "chicken",
+      "options": [
+        "duck",
+        "frog",
+        "chicken"
+      ],
+      "sourcePictureKeys": [
+        "duck",
+        "frog",
+        "chicken"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Chicken nugget är mat medan bilden visar djuret; kontrollera ledets dubbla betydelse.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.293",
+      "sourcePR": 173,
+      "compound": "sandwich press",
+      "removedPart": "press",
+      "answer": "sandwich",
+      "options": [
+        "sandwich",
+        "carrot",
+        "egg"
+      ],
+      "sourcePictureKeys": [
+        "sandwich",
+        "carrot",
+        "egg"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.294",
+      "sourcePR": 173,
+      "compound": "egg timer",
+      "removedPart": "timer",
+      "answer": "egg",
+      "options": [
+        "bread",
+        "egg",
+        "fish"
+      ],
+      "sourcePictureKeys": [
+        "bread",
+        "egg",
+        "fish"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.295",
+      "sourcePR": 173,
+      "compound": "butter knife",
+      "removedPart": "knife",
+      "answer": "butter",
+      "options": [
+        "egg",
+        "bread",
+        "butter"
+      ],
+      "sourcePictureKeys": [
+        "egg",
+        "bread",
+        "butter"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Butter-bilden kan på liten skärm uppfattas som cheese.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.296",
+      "sourcePR": 173,
+      "compound": "banana peel",
+      "removedPart": "peel",
+      "answer": "banana",
+      "options": [
+        "banana",
+        "pear",
+        "carrot"
+      ],
+      "sourcePictureKeys": [
+        "banana",
+        "pear",
+        "carrot"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.297",
+      "sourcePR": 173,
+      "compound": "carrot cake",
+      "removedPart": "cake",
+      "answer": "carrot",
+      "options": [
+        "egg",
+        "carrot",
+        "banana"
+      ],
+      "sourcePictureKeys": [
+        "egg",
+        "carrot",
+        "banana"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.298",
+      "sourcePR": 173,
+      "compound": "potato salad",
+      "removedPart": "salad",
+      "answer": "potato",
+      "options": [
+        "carrot",
+        "egg",
+        "potato"
+      ],
+      "sourcePictureKeys": [
+        "carrot",
+        "egg",
+        "potato"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.299",
+      "sourcePR": 173,
+      "compound": "tomato sauce",
+      "removedPart": "sauce",
+      "answer": "tomato",
+      "options": [
+        "tomato",
+        "carrot",
+        "banana"
+      ],
+      "sourcePictureKeys": [
+        "tomato",
+        "carrot",
+        "banana"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Tomato sauce är lokal benämning; kontrollera en-AU-uttal och tomatbild.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.300",
+      "sourcePR": 173,
+      "compound": "lemon peel",
+      "removedPart": "peel",
+      "answer": "lemon",
+      "options": [
+        "banana",
+        "lemon",
+        "carrot"
+      ],
+      "sourcePictureKeys": [
+        "banana",
+        "lemon",
+        "carrot"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.301",
+      "sourcePR": 173,
+      "compound": "coconut milk",
+      "removedPart": "milk",
+      "answer": "coconut",
+      "options": [
+        "banana",
+        "egg",
+        "coconut"
+      ],
+      "sourcePictureKeys": [
+        "banana",
+        "egg",
+        "coconut"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.302",
+      "sourcePR": 173,
+      "compound": "bacon sandwich",
+      "removedPart": "sandwich",
+      "answer": "bacon",
+      "options": [
+        "bacon",
+        "egg",
+        "carrot"
+      ],
+      "sourcePictureKeys": [
+        "bacon",
+        "egg",
+        "carrot"
+      ],
+      "disposition": "held",
+      "editorialScreen": "preselected",
+      "reason": "Naturliga ordled och skilda befintliga bildnycklar i källan; lokal röst och faktisk bildacceptans återstår.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    },
+    {
+      "id": "soundplay.en-AU.removePart.source.20261124-1146.303",
+      "sourcePR": 173,
+      "compound": "apple pie",
+      "removedPart": "apple",
+      "answer": "pie",
+      "options": [
+        "banana",
+        "pie",
+        "carrot"
+      ],
+      "sourcePictureKeys": [
+        "banana",
+        "pie",
+        "carrot"
+      ],
+      "disposition": "held",
+      "editorialScreen": "needs-specific-review",
+      "reason": "Pie-bilden kan benämnas tart eller apple pie, vilket kan ge helordsbild.",
+      "technicalBlocker": "Exact current registry rejects the written space; no approved bank or locale profile."
+    }
+  ]
+}
