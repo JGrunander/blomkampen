@@ -1,0 +1,5 @@
+# Bornholmslek :46 – en-AU Ta bort en del, tre nya sammansättningar
+
+24 november 2026. Birdcall, catwalk och fireproof, med kvarvarande bildord bird, cat, fire. 250 distinkta sammansättningar i jämförd union (247 tidigare), 253 riktade frågor; 250 olika sammansättningar/247 riktningar kvar till 500. Ingen omkastning räknad. Fireproof kräver pedagogisk bekantskap; catwalk har idiomatisk helordsbetydelse, men de talade delarna är intakta. Nio befintliga bildnycklar, ej visuell acceptans. Inga nya medier.
+
+Bas 680038a38095b8ec3ec9e719a72831d280d42e8d; #134/#141/#156/#158/#161 och 18 main-rader jämförda. 46 V8-strukturassertioner och 8 avvisade mutationer. Node-audit sparad ej körd i Node CLI. 0 nya i main, 0 verifierat spelbara, 0 publicerade. TTS, native, bild, app och enhetsacceptans öppna. Äldre lokala paket ej fullständigt jämförda. Ingen runtime-import.
