@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-30",
+  "workstream": "sound-play",
+  "scope": "QA-only draft; no bank approval, main or production",
+  "baseMain": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+  "dependency": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+  "priorCandidate": "970d8c0a14aab273025c2d3f0bd719d4a5935fb0",
+  "priorRun": 46052734262,
+  "priorJob": 142092999160,
+  "firstFailedStep": 12,
+  "oldResult": {
+    "cleanVitest": 183,
+    "categoryFixtureVitest": 4,
+    "combinedBeforeVitest": 2,
+    "combinedAfterVitest": 2,
+    "postFixtureVitest": 133,
+    "browserPassed": 14,
+    "browserFailed": 1,
+    "cleanup": "success"
+  },
+  "failure": "actual pointer click on picture replay intercepted by overflowing ren fallback (🦌❄️) in next oddOnset round",
+  "localReducedBrowser": "old-style reduced Chromium fixture reproduced pointer interception; proposed sizing and explicit art-grid track rules passed 162 real clicks and bounding checks at six viewports and three zooms (not full application or physical-device acceptance)",
+  "bankSummary": [
+    {
+      "path": "docs/content-review/sound-play-pending/sv-memory-three-word-registry-prep-20261126.json",
+      "blob": "c7949ddb7888d9403d2bce4c6fffd0878eb4e56b",
+      "count": 150,
+      "status": "pending-review"
+    },
+    {
+      "path": "docs/content-review/sound-play-pending/sv-memory-two-word-registry-prep-20261126.json",
+      "blob": "75393fe2fbd4cc66474b070e0206709bc82cbc44",
+      "count": 100,
+      "status": "pending-review"
+    },
+    {
+      "path": "docs/content-review/sound-play-pending/sv-sentence-registry-prep-20261126.json",
+      "blob": "877cfde3c8278155412ae16fc0c8ff9f913c556e",
+      "count": 500,
+      "status": "pending-review"
+    },
+    {
+      "path": "docs/content-review/sound-play-pending/sv-syllables-registry-prep-20261126.json",
+      "blob": "be6b71dabcafd597a5a2308c70389c5ce662cad6",
+      "count": 500,
+      "status": "pending-review"
+    },
+    {
+      "path": "src/content/soundPlay/pending-review/fi-oddOnset-registry-prep-20261126.json",
+      "blob": "5aa2db564f24c37d69ac3f210f96e7a2a8c49887",
+      "count": 33,
+      "status": "pending-review"
+    },
+    {
+      "path": "src/content/soundPlay/pending-review/fi-removePart-registry-prep-20261126.json",
+      "blob": "6d784d5e0c0bdc4a8b88c7dca6d17b0a9de2002a",
+      "count": 42,
+      "status": "pending-review"
+    },
+    {
+      "path": "src/content/soundPlay/pending-review/fi-sentence-registry-prep-20261126.json",
+      "blob": "dbae8eb9963e0a840bbf4975db6d687927ea6bb7",
+      "count": 128,
+      "status": "pending-review"
+    },
+    {
+      "path": "src/content/soundPlay/pending-review/fi-syllables-registry-prep-20261126.json",
+      "blob": "2a8b903473e68979efb599c7e4e52d96caa1e185",
+      "count": 50,
+      "status": "pending-review"
+    },
+    {
+      "path": "src/content/soundPlay/pending-review/sv-ending-registry-prep-20261126.json",
+      "blob": "1b84394badeeb655239f713e703c8e97cc9b5064",
+      "count": 98,
+      "status": "pending-review"
+    },
+    {
+      "path": "src/content/soundPlay/pending-review/sv-oddOnset-registry-prep-20261126.json",
+      "blob": "812f50efaf9fdf6d0c5c40191c36280242a7842b",
+      "count": 97,
+      "status": "pending-review"
+    },
+    {
+      "path": "src/content/soundPlay/pending-review/sv-rhyme-registry-prep-20261126.json",
+      "blob": "d564de968974e0e5798465e40fa10a6f7ba687c8",
+      "count": 41,
+      "status": "pending-review"
+    }
+  ],
+  "uniquePriorIds": 1739,
+  "newIds": 0,
+  "activation": 0,
+  "dependencyPreservation": "HangmanGame selective category hunk application; preserve c4 ProgressOverview reportCommit and latest keyboard CSS; all other :16 files untouched",
+  "remaining": "full Actions and Workers preview on exact candidate, deterministic oddOnset app E2E, actual bank approval, final production check; :16 owns dependency and must integrate first"
+}

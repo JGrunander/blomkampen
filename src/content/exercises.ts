@@ -1,11 +1,24 @@
-import type {ContentEntry,ContentLanguage,ContentPackage} from './validation';
+import type {ContentEntry,ContentLanguage} from './validation';
+import type {ICELANDIC_ORDINARY_ACTIVATION} from './icelandicOrdinaryActivation';
+type ClueLanguage=ContentLanguage|typeof ICELANDIC_ORDINARY_ACTIVATION.code;
+type CluePair={hint:string;vagueHint?:string};
+export type ExerciseEntry=Omit<ContentEntry,'language'|'inputAlphabetId'|'hintTranslations'|'translationEntryIds'>&{
+ language:ClueLanguage;
+ inputAlphabetId:ClueLanguage;
+ hintTranslations?:Partial<Record<ClueLanguage,CluePair>>;
+ translationEntryIds?:Partial<Record<ClueLanguage,string>>;
+};
+type ExerciseCatalogue<Entry extends ExerciseEntry>={
+ entries:readonly Entry[];
+ clueSets?:Record<string,Partial<Record<ClueLanguage,CluePair>>>;
+};
 const vocabularyTypes=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map','character-image','building-image']);
-export function sameExercise(a:ContentEntry,b:ContentEntry){
+export function sameExercise(a:ExerciseEntry,b:ExerciseEntry){
  if(a.conceptId!==b.conceptId)return false;
  if(a.exerciseKey||b.exerciseKey)return !!a.exerciseKey&&a.exerciseKey===b.exerciseKey;
  return vocabularyTypes.has(a.exerciseType)&&vocabularyTypes.has(b.exerciseType);
 }
-export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language:ContentLanguage){
+export function equivalentEntry<Entry extends ExerciseEntry>(bank:ExerciseCatalogue<Entry>,source:ExerciseEntry,language:ClueLanguage){
  if(source.language===language&&source.reviewStatus==='published')return source;
  const targetId=source.translationEntryIds?.[language];
  if(targetId&&['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary'].includes(source.exerciseType)&&!source.exerciseKey){
@@ -22,7 +35,7 @@ export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language
  const sameLevel=candidates.filter(e=>e.difficulty===source.difficulty);
  return sameLevel.length===1?sameLevel[0]:candidates.length===1?candidates[0]:null;
 }
-export function exerciseHint(bank:ContentPackage,entry:ContentEntry,language:ContentLanguage){
+export function exerciseHint(bank:ExerciseCatalogue<ExerciseEntry>,entry:ExerciseEntry,language:ClueLanguage){
  if(entry.supportClueKey){
   const clue=bank.clueSets?.[entry.supportClueKey]?.[language];
   if(!clue||!entry.exercisePrompt)return null;
@@ -33,6 +46,7 @@ export function exerciseHint(bank:ContentPackage,entry:ContentEntry,language:Con
  const explicit=entry.hintTranslations?.[language];
  if(explicit)return explicit;
  if(entry.clueTemplate==='wordclass-context'){
+  if(language==='is')return null;
   // The grammar sentence stays in the answer language; only instructions change.
   const instructions:Record<ContentLanguage,string[]>={"da":["Udfyld det manglende ord.","Læs sammenhængen, og tænk over, hvilket ord der passer."],"fi":["Täydennä puuttuva sana.","Lue tilanne ja mieti, mikä sana sopii."],"nb":["Fyll inn ordet som mangler.","Les situasjonen og tenk på hvilket ord som passer."],"sv":["Fyll i det saknade ordet.","Läs situationen och fundera på vilket ord som passar."],"en":["Fill in the missing word.","Read the situation and think about which word fits."],"sr":["Допуни реч која недостаје.","Прочитај ситуацију и размисли која реч одговара."],"de":["Ergänze das fehlende Wort.","Lies die Situation und überlege, welches Wort passt."],"es":["Completa la palabra que falta.","Lee la situación y piensa qué palabra encaja."],"zh-Hans":["填入缺少的词。","读一读这个情境，想想哪个词合适。"],"ja":["空いているところに言葉を入れましょう。","場面を読んで、どんな言葉が合うか考えましょう。"],"ko":["빈칸에 알맞은 말을 넣어 보세요.","상황을 읽고 어떤 말이 어울리는지 생각해 보세요."],"fr":["Complète le mot manquant.","Lis la situation et réfléchis au mot qui convient."]};
   const context=(text:string)=>text.slice(text.indexOf('\n')+1);
