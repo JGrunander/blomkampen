@@ -1,0 +1,40 @@
+name: Ordinary runtime regression QA
+
+on:
+  push:
+    branches:
+      - draft/ordinary-focused-vitest-20261130-2316
+
+permissions:
+  contents: read
+
+jobs:
+  ordinary-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out the exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: 'bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2'
+          persist-credentials: false
+
+      - name: Verify the tested commit
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build published content
+        run: npm run content:build
+
+      - name: Run the three ordinary runtime suites
+        run: npx vitest run src/test/danishRuntime.test.tsx src/test/sharedGame.test.ts src/test/categoryPickerInteraction.test.tsx --maxWorkers=2
