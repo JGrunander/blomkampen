@@ -96,7 +96,7 @@ type ValidationPackage = Omit<ContentPackage, "entries" | "languageVariants" | "
   clueSets?: Record<string, Partial<Record<string, { hint: string; vagueHint: string }>>>;
 };
 
-export function validatePackage(input: unknown, options: { forPublication?: boolean; availableMediaIds?: string[]; availableInputModes?: string[]; enabledLanguages?: ContentLanguage[]; allowIcelandicDraft?: boolean } = {}) {
+export function validatePackage(input: unknown, options: { forPublication?: boolean; availableMediaIds?: string[]; availableInputModes?: string[]; enabledLanguages?: ContentLanguage[]; allowIcelandicDraft?: boolean; approvedIcelandicEntries?: readonly string[] } = {}) {
   const issues: ValidationIssue[] = [];
   const fail = (field: string, message: string, entryId?: string) => issues.push({ entryId, field, message });
   if (!input || typeof input !== "object") return { valid: false, issues: [{ field: "package", message: "Expected a JSON object" }] };
@@ -110,12 +110,14 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
   if(p.entries.length>20000 || p.categories.length>2000) return {valid:false,issues:[{field:"package",message:"Package exceeds content limits"}]};
   const establishedLanguages: ContentLanguage[] = ["sv", "en", "sr", "de", "es", "zh-Hans", "ja", "ko", "fr"];
   const allowIcelandicDraft = options.allowIcelandicDraft === true && !options.forPublication;
+  const approvedIcelandicEntries = new Set(options.forPublication ? options.approvedIcelandicEntries : undefined);
+  const remainingIcelandicEntries = new Set(approvedIcelandicEntries);
   const languageIds: string[] = [
     ...establishedLanguages,
     ...(p.languageVariants.fi ? ["fi"] : []),
     ...(p.languageVariants.nb ? ["nb"] : []),
     ...(p.languageVariants.da ? ["da"] : []),
-    ...(allowIcelandicDraft && p.languageVariants.is ? ["is"] : []),
+    ...((allowIcelandicDraft || approvedIcelandicEntries.size > 0) && p.languageVariants.is ? ["is"] : []),
   ];
   const optionalLanguages = new Set(["fi", "nb", "da", "is"]);
   for(const key of Object.keys(p.languageVariants)) if(!languageIds.includes(key)) fail("languageVariants",`Unsupported language: ${key}`);
@@ -172,6 +174,11 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if (!languageIds.includes(e.inputAlphabetId)) fail("inputAlphabetId", "Unsupported input alphabet", id);
     if (allowIcelandicDraft && e.language === "is" && e.reviewStatus !== "draft") {
       fail("reviewStatus", "Icelandic entries are limited to draft validation", id);
+    }
+    if (options.forPublication && e.language === "is" &&
+      (!remainingIcelandicEntries.delete(id) || e.reviewStatus !== "published" ||
+        e.exerciseType !== "vocabulary" || e.inputAlphabetId !== "is" || e.exerciseKey)) {
+      fail("reviewStatus", "Icelandic publication requires the exact approved ordinary vocabulary", id);
     }
     if (!Array.isArray(e.categoryIds) || !e.categoryIds.length || e.categoryIds.some(c => !categories.has(c))) fail("categoryIds", "Missing or unknown category", id);
     if (typeof e.displayWord !== "string" || !e.displayWord.trim()) fail("displayWord", "Missing displayed word", id);
@@ -247,6 +254,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
       if (e.requiredMediaId && !media.has(e.requiredMediaId)) fail("requiredMediaId", "Required reviewed media is missing", id);
     }
   }
+  if (remainingIcelandicEntries.size) fail("reviewStatus", "Approved Icelandic vocabulary is missing from the publication");
   return { valid: issues.length === 0, issues };
 }
 

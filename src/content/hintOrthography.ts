@@ -3,7 +3,7 @@ import type { ContentEntry, ContentLanguage, ContentPackage } from './validation
 // Presentation-only orthography. Keep reviewed source wording and signatures intact.
 // Never infer sentence boundaries from capitals (German nouns, names), abbreviations
 // or decimal/ordinal dots. Explicit newlines delimit the clue and exercise context.
-export function formatHintText(text: string, language: ContentLanguage): string {
+export function formatHintText(text: string, language: ContentLanguage | 'is'): string {
   const cjk = language === 'zh-Hans' || language === 'ja';
   return text.split('\n').map(raw => {
     let line = raw.trim();
