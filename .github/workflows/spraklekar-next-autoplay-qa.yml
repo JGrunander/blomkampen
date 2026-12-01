@@ -1,0 +1,32 @@
+name: Spraklekar Next accessibility isolated QA
+on:
+  pull_request:
+    paths:
+      - 'src/test/soundRoundAutoplay.test.tsx'
+      - 'src/pages/SwedishSoundPlay.tsx'
+      - '.github/workflows/spraklekar-next-autoplay-qa.yml'
+permissions:
+  contents: read
+jobs:
+  next-autoplay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify candidate
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+      - run: npm ci
+      - run: npm run content:build
+      - run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Run existing autoplay and round transitions across 12 locales
+        run: npx --no-install vitest run src/test/soundRoundAutoplay.test.tsx
