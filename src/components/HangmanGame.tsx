@@ -1510,7 +1510,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               // Get hint in the selected hint language
               const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
               
-              const transformed = showHint 
+              const transformed = showHint && !isSignAlphabet
                 ? translatedHint.translationAvailable ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint) : translatedHint
                 : null;
               return (
