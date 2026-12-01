@@ -27,9 +27,9 @@ export default function SignImageZoom({src,alt,title,imageClassName,triggerClass
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay data-testid="sign-image-zoom-backdrop" className="fixed inset-0 z-[100] bg-black/80" />
+        <Dialog.Overlay data-testid="sign-image-zoom-backdrop" className="fixed inset-0 z-[10000] bg-black/80" />
         <Dialog.Content aria-describedby={undefined}
-          className="fixed left-1/2 top-1/2 z-[101] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl bg-white p-2 shadow-xl"
+          className="fixed left-1/2 top-1/2 z-[10001] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl bg-white p-2 shadow-xl"
           style={{maxWidth:'calc(100vw - 32px)',maxHeight:'calc(100dvh - 32px)'}}
           onKeyDown={event=>{if(event.key!=='Tab'&&event.key!=='Escape')event.stopPropagation();}}>
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
