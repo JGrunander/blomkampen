@@ -1,4 +1,4 @@
-name: Spraklekar diagnostic Vitest only (type gate remains red)
+name: Spraklekar targeted regression QA
 
 on:
   push:
@@ -18,13 +18,13 @@ jobs:
       - name: Check out the exact candidate
         uses: actions/checkout@v4
         with:
-          ref: '33a4a38cc7170e437a401722635bfcfc63c9f7dc'
+          ref: 'b2541be5b6e1228413f691c2b2dedf0dac189e4e'
           persist-credentials: false
       - name: Verify the tested commit and keep test banks isolated
         run: |
           set -eu
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = '33a4a38cc7170e437a401722635bfcfc63c9f7dc'
+          test "$(git rev-parse HEAD)" = 'b2541be5b6e1228413f691c2b2dedf0dac189e4e'
           test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
       - uses: actions/setup-node@v4
         with:
@@ -32,7 +32,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run content:build
-      # Diagnostic continuation of run 46619400012: type check failed on exact SHA.
-      # No release approval; run only the previously skipped Vitest checks.
-      - name: Run six repaired sound regression contracts
-        run: npx vitest run src/test/soundTapAnswerReveal.test.tsx src/test/soundTapUndo.test.tsx src/test/finnishWholeBankSoundQA.test.ts src/test/icelandicOralRehearsal.test.ts src/test/swedishSoundPlayRuntime.test.tsx src/test/swedishSoundPlayModes.test.tsx --maxWorkers=2
+      - name: Check actual candidate types
+        run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Retest changed runtime regression after type repair
+        run: npx vitest run src/test/swedishSoundPlayRuntime.test.tsx --maxWorkers=2
