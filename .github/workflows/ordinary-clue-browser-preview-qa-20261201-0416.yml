@@ -1,0 +1,131 @@
+name: Ordinary Norwegian and Danish clue browser QA
+
+on:
+  push:
+    branches:
+      - draft/ordinary-browser-qa-20261201-0416-preview
+
+permissions:
+  contents: read
+
+jobs:
+  ordinary-clue-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out and verify the exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2
+          persist-credentials: false
+
+      - name: Verify checkout and closed activation gate
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the candidate with production settings
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+
+      - name: Follow two repaired ordinary game rounds in Chromium
+        shell: bash
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 8080 --strictPort > "$RUNNER_TEMP/ordinary-preview.log" 2>&1 &
+          game_server=$!
+          trap 'kill "$game_server" 2>/dev/null || true' EXIT
+          if ! timeout 240 bash -c 'until curl --fail --silent --output /dev/null http://127.0.0.1:8080/; do sleep 2; done'; then
+            cat "$RUNNER_TEMP/ordinary-vite.log"
+            exit 1
+          fi
+
+          trap 'cat "$RUNNER_TEMP/ordinary-preview.log"; kill "$game_server" 2>/dev/null || true' EXIT
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { chromium, expect } from '@playwright/test';
+
+          const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
+          const catalogue = readJson('src/content/published.json').entries;
+          const repairs = readJson('content/source/nb-da-clue-repairs.json');
+          const cases = [
+            { id: 'legacy.sv.0446', language: 'nb', label: 'Norsk bokmål' },
+            { id: 'pop.image.simba.sv', language: 'da', label: 'Dansk' },
+          ];
+          const failures = [];
+          const browser = await chromium.launch();
+          try {
+            for (const { id, language, label } of cases) {
+              const page = await browser.newPage({ viewport: { width: 1180, height: 820 }, reducedMotion: 'reduce' });
+              page.setDefaultTimeout(12000);
+              page.on('pageerror', error => console.error('Browser error:', error.message));
+              try {
+                const entry = catalogue.find(row => row.entryId === id);
+                const repair = repairs.find(row => row.language === language && row.entryIds.includes(id));
+                assert.ok(entry && repair, id);
+                assert.equal(entry.conceptId, repair.conceptId);
+                const answer = entry.acceptedAnswers[0];
+                const letters = [...new Set([...answer.normalize('NFC')].filter(char => /\p{L}/u.test(char)))];
+                assert.ok(letters.length > 1, id);
+
+                await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen', '1'));
+                await page.goto('http://127.0.0.1:8080/?mode=words&lang=sv&entry=' + encodeURIComponent(id), { waitUntil: 'domcontentloaded', timeout: 45000 });
+                await page.locator('[data-game-keyboard]').waitFor({ state: 'visible', timeout: 30000 });
+                await expect(page.locator('html')).toHaveAttribute('lang', 'sv');
+                const letter = char => page.getByRole('button', { name: char, exact: true });
+                await letter(letters[0]).click();
+
+                const card = page.locator('.game-hint-card');
+                await card.getByRole('button', { name: /^Ledtråd på/ }).click();
+                await page.getByRole('button', { name: label, exact: true }).click();
+                await expect(card.getByText(repair.hint, { exact: true })).toBeVisible();
+                await expect(letter(letters[0])).toBeDisabled();
+                await expect(page.locator('html')).toHaveAttribute('lang', 'sv');
+                console.log(id, language, 'direct clue via language menu; existing guess retained');
+
+                await page.locator('.difficulty-settings-trigger').click();
+                const vagueChoice = page.getByRole('button', { name: 'Vaga', exact: true });
+                if (await vagueChoice.isVisible()) {
+                  await vagueChoice.click();
+                  await page.keyboard.press('Escape');
+                }
+                await expect(card.getByText(repair.vagueHint, { exact: true })).toBeVisible();
+                console.log(id, language, 'vague clue through difficulty control');
+
+                for (const char of letters.slice(1)) await letter(char).click();
+                const result = page.getByRole('dialog');
+                await expect(result.getByText(answer, { exact: true })).toBeVisible();
+                console.log(id, language, 'correct answer via game keyboard');
+
+                await result.getByRole('button', { name: 'Nästa', exact: true }).click();
+                await expect(page.locator('.game-result-next')).toBeHidden();
+                await expect(card.getByRole('button', { name: 'Ledtråd på: ' + label, exact: true })).toBeVisible();
+                await expect(card.getByText(repair.vagueHint, { exact: true })).toBeHidden();
+                await expect(letter(letters[0])).toBeEnabled();
+                console.log(id, language, 'next round with cleared guess and retained clue language');
+              } catch (error) {
+                failures.push(error);
+                console.error(id, language, error);
+              } finally {
+                await page.close();
+              }
+            }
+          } finally {
+            await browser.close();
+          }
+          if (failures.length) throw new AggregateError(failures, 'Ordinary clue browser probe');
+          JS
