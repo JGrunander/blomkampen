@@ -5,6 +5,7 @@ for (const profile of [
   { path: '/', reduced: false, viewport: { width: 1180, height: 820 } },
 ]) {
   test(`Alla ord shares a category on ${profile.path}`, async ({ page }) => {
+    test.setTimeout(60_000);
     await page.setViewportSize(profile.viewport);
     await page.goto(`${profile.path}?lang=sv&support=en`);
     await page.locator('[data-start-game="word"]').click();
@@ -28,9 +29,21 @@ for (const profile of [
     expect([...url.searchParams]).toEqual([['lang', 'sv'], ['support', 'en'], ['category', 'class:verb']]);
 
     await page.goto(url.href);
-    await expect(page.locator('[data-game-keyboard]')).toBeVisible();
-    await expect(page.getByTestId('flower-word-class')).toContainText('Verb');
-    await page.getByRole('button', { name: 'Nytt ord', exact: true }).click();
+    await expect(page.getByTestId('flower-word-class')).toContainText('Verb', { timeout: 20_000 });
+    await page.getByRole('button', { name: 'Stäng', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Ord på: Svenska' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Ledtråd på: English' })).toBeVisible();
+    await expect(page.locator('.game-hint-card p')).not.toBeEmpty();
+
+    const roundResult = page.getByRole('dialog');
+    const next = roundResult.getByRole('button', { name: 'Nästa', exact: true });
+    for (const letter of 'QZXWJYCBGÅÄÖFDHVPKMONTURLSAEI') {
+      if (await next.isVisible()) break;
+      await page.getByRole('button', { name: letter, exact: true }).click();
+    }
+    await expect(roundResult.getByText('Ordet var:', { exact: false })).toBeVisible();
+    await expect(roundResult.locator('p[lang="sv"]')).toHaveText(/\p{L}/u);
+    await next.click();
     await expect(page.getByTestId('flower-word-class')).toContainText('Verb');
     await page.getByRole('link', { name: 'Tillbaka till huvudspelet' }).click();
     await expect(page).toHaveURL(`${profile.path}?lang=sv&support=en`);
