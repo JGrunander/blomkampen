@@ -16,10 +16,12 @@ const copy = {
  ko: ['선택한 카테고리 공유', '링크 복사', '링크가 복사되었어요!', '아래 칸의 링크를 복사해 주세요.', '힌트로 단어를 맞히고 철자와 언어를 배워요. 이 카테고리로 함께 해요:'],
 } satisfies Partial<Record<ContentLanguage, string[]>>;
 
-export default function ShareCategories({language, support, ids, label, disabled}: {
- language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean;
+export default function ShareCategories({language, support, ids, label, disabled, destinationPath}: {
+ language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean; destinationPath?: string;
 }) {
- const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids) : '';
+ const url = destinationPath
+  ? new URL(destinationPath + '?' + new URLSearchParams({lang: language, support}), window.location.origin).href
+  : ids.length ? categoryShareUrl(window.location.origin, language, support, ids) : '';
  return <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>;
 }
 
