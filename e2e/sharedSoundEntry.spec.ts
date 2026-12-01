@@ -54,7 +54,7 @@ async function selectCategory(page: Page, game: 'word' | 'sound') {
   await openSettings(page);
   await settings(page).locator('.category-picker-trigger').first().click();
   const picker = page.locator('.category-picker-panel');
-  await picker.getByRole('radio').filter({ has: page.getByText(game === 'sound' ? /^(?:[^\\p{L}]*?)?(?:Språklekar|Language Play)$/u : /^(?:Alla ord|All words)$/, { exact: true }) }).click();
+  await picker.getByRole('radio').filter({ has: page.locator('strong').filter({ hasText: game === 'sound' ? /(?:Språklekar|Language Play)$/ : /^(?:Alla ord|All words)$/ }) }).click();
   await picker.locator('.category-picker-apply').click();
   await expect(shell(page)).toHaveAttribute('data-game-mode', game);
 }
