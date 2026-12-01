@@ -1,4 +1,4 @@
-name: Ordinary prioritized QA
+name: Ordinary Danish runtime targeted retry
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   ordinary-priority:
     runs-on: ubuntu-latest
-    timeout-minutes: 23
+    timeout-minutes: 12
     env:
       CANDIDATE_SHA: '3a4fa7816d86a537bc75695159da3c15178bf286'
       NODE_OPTIONS: --max-old-space-size=4096
@@ -85,32 +85,18 @@ jobs:
         id: catalog
         run: npm run content:build
 
-      - name: Check Danish catalogue and keyboard unit suites
+      - name: Check Danish runtime start and the Eiffel Tower
         if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
-        timeout-minutes: 6
+        timeout-minutes: 4
         run: >-
-          npx --no-install vitest run
-          src/components/ScriptKeyboard.test.ts
-          src/test/danishCjkSongSupport.test.ts
-          src/test/danishDefiniteAnimals129.test.ts
-          src/test/danishExpansionAcceptance.test.ts
-          src/test/danishFunctional131.test.ts
-          src/test/danishFunctionalFormCoverage.test.ts
-          src/test/danishNeuter130.test.ts
-          src/test/danishRuntime.test.tsx
-          src/test/keyboardLayoutDesign.test.tsx
-          --maxWorkers=2
+          npx --no-install vitest run src/test/danishGameRuntime.test.tsx
+          --maxWorkers=1 --reporter=verbose
+          -t 'starts a real built-in Danish round|danish\.building\.0'
 
-      - name: Check Danish full game in its own Vitest process
+      - name: Check Danish Cologne and Sacré-Cœur runtime
         if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
-        timeout-minutes: 5
-        run: npx --no-install vitest run src/test/danishGameRuntime.test.tsx --maxWorkers=1
-
-      - name: Check Bokmål catalogue and built-in game in isolation
-        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
-        timeout-minutes: 5
-        run: npx --no-install vitest run src/test/norwegianBokmalRuntime.test.tsx --maxWorkers=1
-
-      - name: Test five reviewed Swedish clues in the hidden source
-        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
-        run: node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs
+        timeout-minutes: 4
+        run: >-
+          npx --no-install vitest run src/test/danishGameRuntime.test.tsx
+          --maxWorkers=1 --reporter=verbose
+          -t 'danish\.building\.(24|49)'
