@@ -4,6 +4,8 @@ import {germanSentenceSource,germanSyllableSource,germanModes} from "../content/
 import {serbianSentenceSource,serbianSyllableSource,serbianModes} from "../content/serbianListeningPath";
 import {chineseSentenceSource,chineseSyllableSource} from "../content/chineseListeningPath";
 import {createSoundPlayDeck,soundRoundIdentity,soundRoundStage} from "../content/soundRoundQueue";
+import type { PracticeMode } from "../content/swedishListeningPath";
+import type { ContentLanguage } from "../content/validation";
 import { languageOptions } from "../content/languages";
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import { localRounds, localSoundPlay } from "../content/localSoundPlay";
@@ -13,11 +15,48 @@ import { soundPlayPictures, soundPlayRounds, soundPlayRoundMode, type SoundPlayR
 function key([question, answer, options]: SoundPlayRound) {
   return JSON.stringify([question, answer, [...options].sort()]);
 }
+// Explicit curriculum membership: do not infer allowed stages from the mixed bank.
+const mixedStages: Partial<Record<ContentLanguage, readonly PracticeMode[]>> = {
+  en: ["listen","rhyme","sentence","syllables","compounds","removePart","onset","oddOnset","ending"],
+  fi: ["listen","rhyme","sentence","syllables","quantity","blend","removePart","onset","oddOnset"],
+  nb: ["listen","rhyme","sentence","syllables","blend","removePart","onset","oddOnset"],
+  da: ["listen","rhyme","sentence","syllables","blend","removePart","onset","oddOnset"],
+  es: ["listen","rhyme","sentence","syllables","blend","removePart","onset","oddOnset"],
+  fr: ["listen","rhyme","sentence","syllables","blend","removePart","onset","oddOnset"],
+  de: ["listen","rhyme","sentence","syllables","blend","removePart","onset","oddOnset"],
+  sr: ["listen","rhyme","sentence","syllables","blend","removePart","onset","oddOnset"],
+  "zh-Hans": ["listen","rhyme","sentence","syllables","blend","removePart","onset","oddOnset"],
+  ja: ["listen","rhyme","syllables","blend","removePart","onset","oddOnset"],
+  ko: ["listen","rhyme","sentence","syllables","blend","removePart","onset","oddOnset","ending"],
+};
+const allowedClips = ["phone","piano","drum","clock","flute","siren","engine","guitar","dog"];
+function expectMixedCurriculum(code: ContentLanguage) {
+  const stages = mixedStages[code]!;
+  const expected = stages.flatMap(stage => playableSoundRounds(code, stage));
+  for (const stage of stages) expect(playableSoundRounds(code, stage).length).toBeGreaterThan(0);
+  for (const mode of ["all","course"] as const)
+    expect(playableSoundRounds(code,mode).map(key)).toEqual(expected.map(key));
+  const memory = (["first","middle","last"] as const).flatMap(stage=>playableSoundRounds(code,stage));
+  expect(playableSoundRounds(code,"memory").map(key)).toEqual(memory.map(key));
+  expect(expected.every(round=>soundRoundStage(round)!=="memory")).toBe(true);
+  const deck = createSoundPlayDeck(expected,"all",()=>0.39);
+  expect(deck.map(soundRoundIdentity).sort()).toEqual([...new Set(expected.map(soundRoundIdentity))].sort());
+  expect(deck.every(round=>soundRoundStage(round)!=="memory")).toBe(true);
+}
 describe("the playable sound game", () => {
   for (const { code } of languageOptions) {
     it(`preserves every base round and adds 1000 distinct variants per category in ${code}`, () => {
       const pictures = localSoundPlay(code)?.pictures ?? (code === "en" ? englishPictures : soundPlayPictures);
-      const combined: string[] = [];
+      // All twelve locales must retain exactly the nine approved object clips, as both targets and distractors.
+      const soundBank = objectSoundRounds(code);
+      expect(soundBank.map(round => round[3]?.clip)).toEqual(allowedClips);
+      for (const [,answer,options,activity] of soundBank) {
+        expect(objectSound(code,answer)?.clip).toBe(activity?.clip);
+        expect(new Set(options).size).toBe(3);
+        expect(options).toContain(answer);
+        expect(options.every(word => allowedClips.includes(objectSound(code,word)?.clip ?? ""))).toBe(true);
+        expect(options.map(word => objectSound(code,word)?.clip).filter(clip=>["phone","clock","siren"].includes(clip ?? "")).length).toBeLessThanOrEqual(1);
+      }
       for (const mode of ["rhyme", "onset", "blend", "first", "middle", "last"] as const) {
         const base = code === "sv" ? soundPlayRounds.filter(round => soundPlayRoundMode(round[0]) === mode)
           : code === "en" ? englishRounds(mode) : localRounds(code, mode);
@@ -31,7 +70,7 @@ describe("the playable sound game", () => {
         expect(rounds.every(([, answer, options]) =>
           options.length === 3 && new Set(options).size === 3 && options.includes(answer)
           && options.every(word => Boolean(pictures[word])))).toBe(true);
-        combined.push(...keys);
+
       }
       if (code === "sv") {
         const path = playableSoundRounds(code, "all");
@@ -43,7 +82,7 @@ describe("the playable sound game", () => {
           if (stage === "sentence" || stage === "syllables") {
             expect(bank.every(([, answer, choices, activity]) => activity?.taps === Number(answer) && choices.length === 0)).toBe(true);
           } else {
-            expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(stage === "listen" ? 10 : stage === "removePart" ? 18 : stage === "oddOnset" ? 16 : 1000);
+            expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(stage === "listen" ? allowedClips.length : stage === "removePart" ? 18 : stage === "oddOnset" ? 16 : 1000);
             expect(bank.every(([, answer, choices]) => choices.includes(answer) && choices.every(word => pictures[word] || (stage === "listen" && objectSound(code, word))))).toBe(true);
           }
           expect(path.filter((_, i) => i % stages.length === index)).toEqual(Array.from({length: path.length / stages.length}, (_, i) => bank[i % bank.length]));
@@ -51,40 +90,7 @@ describe("the playable sound game", () => {
         expect(playableSoundRounds(code, "memory").map(key).sort()).toEqual((["first", "middle", "last"] as const).flatMap(stage => playableSoundRounds(code, stage).map(key)).sort());
         return;
       }
-      if (code === "en") {
-        const path = (["listen","rhyme","sentence","syllables","compounds","onset","ending"] as const).flatMap(stage => playableSoundRounds(code, stage));
-        expect(playableSoundRounds(code, "all").map(key)).toEqual(path.map(key));
-        return;
-      }
-      if(code === "nb" || code === "da" || code === "es" || code === "fr" || code === "de" || code === "sr") {
-        const main=(["listen","rhyme","sentence","syllables","blend","onset"] as const).flatMap(stage=>playableSoundRounds(code,stage));
-        expect(playableSoundRounds(code,"all").map(key)).toEqual(main.map(key));
-        expect(playableSoundRounds(code,"memory").map(key)).toEqual((["first","middle","last"] as const).flatMap(stage=>playableSoundRounds(code,stage)).map(key));
-        return;
-      }
-      if(code === "zh-Hans") {
-        const main=(["listen","rhyme","sentence","syllables","blend","onset"] as const)
-          .flatMap(stage=>playableSoundRounds(code,stage));
-        const memory=(["first","middle","last"] as const)
-          .flatMap(stage=>playableSoundRounds(code,stage));
-        expect(main).toHaveLength(3400);
-        expect(memory).toHaveLength(5306);
-        expect(playableSoundRounds(code,"all").map(key)).toEqual(main.map(key));
-        expect(playableSoundRounds(code,"course").map(key)).toEqual(main.map(key));
-        expect(playableSoundRounds(code,"memory").map(key)).toEqual(memory.map(key));
-        const deck=createSoundPlayDeck(main,"all",()=>0.39);
-        expect(deck).toHaveLength(400);
-        expect(new Set(deck.map(soundRoundIdentity)).size).toBe(400);
-        expect(deck.every(round=>soundRoundStage(round)!=="memory")).toBe(true);
-        return;
-      }
-      if(code === "fi") {
-        const path=(["listen","rhyme","sentence","syllables","quantity","blend","onset"]as const).flatMap(stage=>playableSoundRounds(code,stage));
-        expect(playableSoundRounds(code,"all").map(key)).toEqual(path.map(key));
-        expect(playableSoundRounds(code,"memory").map(key)).toEqual((["first","middle","last"]as const).flatMap(stage=>playableSoundRounds(code,stage)).map(key));
-        return;
-      }
-      expect(playableSoundRounds(code, "all").map(key).sort()).toEqual([...combined, ...objectSoundRounds(code).map(key)].sort());
+      expectMixedCurriculum(code);
     });
   }
 });
@@ -110,11 +116,12 @@ it("preserves explicit German word and syllable oral facit and de-DE mode select
   expect(germanModes.some(mode=>mode.value==="memory")).toBe(true);
   const mixed=playableSoundRounds("de","all");
   const memory=playableSoundRounds("de","memory");
-  expect(mixed).toHaveLength(3418);
+  expect(mixed).toHaveLength(3460);
+  expectMixedCurriculum("de");
   expect(memory).toHaveLength(5306);
   const deck=createSoundPlayDeck(mixed,"all",()=>0.39);
-  expect(deck).toHaveLength(418);
-  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(418);
+  expect(deck.map(soundRoundIdentity).sort()).toEqual([...new Set(mixed.map(soundRoundIdentity))].sort());
+  expect(deck.length).toBeGreaterThanOrEqual(417);
   expect(deck.every(row=>soundRoundStage(row)!=="memory")).toBe(true);
   for (const mode of ["sentence","syllables"] as const) {
     const bank=playableSoundRounds("de",mode);
@@ -127,7 +134,7 @@ it("checks explicit Serbian Cyrillic speech counts and distinct memory vs main t
   expect(serbianSentenceSource).toHaveLength(48);
   expect(serbianSyllableSource).toHaveLength(64);
   expect(new Set(serbianSentenceSource.map(row=>row.text)).size).toBe(48);
-  expect(new Set(serbianSyllableSource.map(row=>row.word)).size).toBe(36);
+  expect(new Set(serbianSyllableSource.map(row=>row.word)).size).toBe(64);
   for(const row of serbianSentenceSource){
     expect(row.words.join(" ")).toBe(row.text);
     expect(row.words).toHaveLength(row.count);
@@ -153,11 +160,12 @@ it("checks explicit Serbian Cyrillic speech counts and distinct memory vs main t
   expect(serbianModes.some(mode=>mode.value==="memory")).toBe(true);
   const main=playableSoundRounds("sr","all");
   const memory=playableSoundRounds("sr","memory");
-  expect(main).toHaveLength(3434);
+  expect(main).toHaveLength(3471);
+  expectMixedCurriculum("sr");
   expect(memory).toHaveLength(5306);
   const deck=createSoundPlayDeck(main,"all",()=>0.39);
-  expect(deck).toHaveLength(434);
-  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(434);
+  expect(deck.map(soundRoundIdentity).sort()).toEqual([...new Set(main.map(soundRoundIdentity))].sort());
+  expect(deck.length).toBeGreaterThanOrEqual(433);
   expect(deck.every(round=>soundRoundStage(round)!=="memory")).toBe(true);
   for(const mode of ["sentence","syllables"] as const){
     const rows=playableSoundRounds("sr",mode);
@@ -256,7 +264,8 @@ it("checks Mandarin explicit word tokens and pinyin syllables",()=>{
   expect(bank).toHaveLength(mode==="sentence"?36:42);
   expect(bank.every(r=>r[2].length===0&&r[3]?.taps===Number(r[1])&&r[3]?.stage===mode)).toBe(true);
  }
- expect(playableSoundRounds("zh-Hans","all")).toHaveLength(3400);
- expect(createSoundPlayDeck(playableSoundRounds("zh-Hans","all"),"all",()=>0.39)).toHaveLength(400);
+ expect(playableSoundRounds("zh-Hans","all")).toHaveLength(3463);
+ expectMixedCurriculum("zh-Hans");
+ expect(createSoundPlayDeck(playableSoundRounds("zh-Hans","all"),"all",()=>0.39).length).toBeGreaterThanOrEqual(399);
  expect(playableSoundRounds("zh-Hans","memory")).toHaveLength(5306);
 });
