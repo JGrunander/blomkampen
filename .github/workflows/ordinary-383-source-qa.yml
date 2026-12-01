@@ -1,0 +1,45 @@
+name: Ordinary Icelandic source bank QA
+on:
+  push:
+    branches:
+      - draft/ordinary-383-source-qa-20261201-0216
+permissions:
+  contents: read
+jobs:
+  source-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: 'effdc9c78cfb962330881ec8c1bf1361df97f5ae'
+          persist-credentials: false
+      - name: Verify the tested commit and keep the release gate closed
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'effdc9c78cfb962330881ec8c1bf1361df97f5ae'
+          test ! -e content/reviews/icelandic-ordinary-release.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check source coverage and content hashes
+        run: |
+          node scripts/icelandic-activation-readiness-20261126.cjs
+          node scripts/icelandic-startbank-selection-20261126.cjs
+          node scripts/icelandic-startbank-review-batch-01-20261126.cjs
+      - name: Check the twelve source test suites for PR 383
+        run: >-
+          node --test
+          scripts/icelandic-306.test.cjs
+          scripts/icelandic-307.test.cjs
+          scripts/icelandic-308.test.cjs
+          scripts/icelandic-309.test.cjs
+          scripts/icelandic-310.test.cjs
+          scripts/icelandic-311.test.cjs
+          scripts/icelandic-312.test.cjs
+          scripts/icelandic-313-314.test.cjs
+          scripts/icelandic-315-320.test.cjs
+          scripts/icelandic-321-326.test.cjs
+          scripts/icelandic-327-332.test.cjs
+          scripts/icelandic-338-342.test.cjs
