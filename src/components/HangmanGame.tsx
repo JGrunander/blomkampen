@@ -168,9 +168,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const signFilter: WordFilter | undefined = sharedEdition === 'sign-alphabet' ? signAlphabet
     : sharedEdition === 'sign-common' ? signCommon
     : sharedEdition === 'sign-mixed' ? { type: 'multi', selections: [signAlphabet, signCommon] } : undefined;
-  const reducedWords = sharedEdition === 'words';
+  const reducedWords = sharedEdition === 'words' || sharedEdition === 'sound';
   const availableWords = reducedWords ? sharedEditionWords : publishedWords;
-  const isSharedCategory = (!sharedEdition || reducedWords) && !hasCustomWords && new URLSearchParams(window.location.search).has("category");
+  const canOpenCategoryLink = !sharedEdition || sharedEdition === 'words';
+  const isSharedCategory = canOpenCategoryLink && !hasCustomWords && new URLSearchParams(window.location.search).has("category");
 
   const shuffledPicker = useRef(createShuffledWordPicker<WordData>());
 
@@ -976,7 +977,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const sharedSelectionApplied = useRef(false);
   const [invalidSharedSelection, setInvalidSharedSelection] = useState(false);
   useEffect(() => {
-    if ((sharedEdition && !reducedWords) || hasCustomWords || sharedSelectionApplied.current) return;
+    if (!canOpenCategoryLink || hasCustomWords || sharedSelectionApplied.current) return;
     sharedSelectionApplied.current = true;
     try {
       const groups = buildCategoryMenu(language, reducedWords);
@@ -985,7 +986,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     } catch {
       setInvalidSharedSelection(true);
     }
-  }, [sharedEdition, reducedWords, hasCustomWords, language, handleWordFilterChange]);
+  }, [canOpenCategoryLink, reducedWords, hasCustomWords, language, handleWordFilterChange]);
 
   // Word class info stays until manually closed
 
@@ -1019,7 +1020,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setUserSetRowCount(true);
   };
 
-  if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
+  const sharedCategoryHome = `${reducedWords ? '/dela' : '/'}?lang=${language}&support=${hintLanguage}`;
+  if (invalidSharedSelection) {
+    return <main className="min-h-screen grid place-items-center p-6">
+      <div className="max-w-lg space-y-4 text-center">
+        <p role="alert">{language === 'sv' ? 'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.' : 'This shared category is unavailable. Choose categories in the menu to start playing.'}</p>
+        <Button asChild><a href={sharedCategoryHome}>{language === 'sv' ? 'Tillbaka till ordspelet' : 'Back to the word game'}</a></Button>
+      </div>
+    </main>;
+  }
 
   const sizePanel = (
     <div id={sizePanelId} ref={sizePanelRef} data-visible={sizeMenuOpen}
@@ -1347,7 +1356,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               <div className="relative min-w-0 max-w-full">{<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
 <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
 {!signFilter && <GameCategorySelector
-                signPracticePath={sharedEdition ? "/dela/teckensprak" : undefined}
+                reduced={reducedWords}
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
@@ -1428,7 +1437,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               className="min-h-[4.5rem] w-[4.75rem] shrink-0 rounded-2xl border-2 bg-background/95 px-1 py-1 shadow-sm sm:min-h-12 sm:w-auto sm:max-w-48 sm:px-3"
               title={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}>
               <Link
-                to={`/?lang=${language}`}
+                to={isSharedCategory ? sharedCategoryHome : `/?lang=${language}`}
                 reloadDocument={isSharedCategory}
                 className="flex flex-col items-center justify-center gap-0.5 text-center sm:flex-row sm:gap-1.5"
                 aria-label={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
@@ -1699,7 +1708,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           const wordClass = partOfSpeechLabel(displayedPartOfSpeech, language);
           if (reducedWords) {
             return <div data-testid="flower-word-class" className="relative z-10 mx-auto">
-              <GameCategorySelector signPracticePath="/dela/teckensprak" triggerLabel={wordClass || undefined}
+              <GameCategorySelector reduced triggerLabel={wordClass || undefined}
                 language={language} hintLanguage={hintLanguage} wordFilter={wordFilter}
                 onWordFilterChange={handleWordFilterChange} />
             </div>;
