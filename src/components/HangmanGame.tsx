@@ -169,7 +169,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     : sharedEdition === 'sign-common' ? signCommon
     : sharedEdition === 'sign-mixed' ? { type: 'multi', selections: [signAlphabet, signCommon] } : undefined;
   const reducedWords = sharedEdition === 'words';
-  const availableWords = reducedWords ? sharedEditionWords : publishedWords;
+  const availableWords = reducedWords || sharedEdition === 'sound' ? sharedEditionWords : publishedWords;
   const isSharedCategory = (!sharedEdition || reducedWords) && !hasCustomWords && new URLSearchParams(window.location.search).has("category");
 
   const shuffledPicker = useRef(createShuffledWordPicker<WordData>());
