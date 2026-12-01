@@ -2,7 +2,7 @@ import {useEffect, useId, useRef, useState} from 'react';
 import QRCode from 'qrcode';
 import {Share2, Copy, QrCode} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
-import {categoryShareUrl} from '@/utils/categorySharing';
+import {categoryShareUrl, type SharedSignSettings} from '@/utils/categorySharing';
 
 const copy = {
  da: ['Del valgte kategorier','Kopiér link','Linket er kopieret!','Kopiér linket i feltet nedenfor.','Gæt ord, øv stavning, og lær sprog med ledetråde. Spil disse kategorier:'],
@@ -17,11 +17,31 @@ const copy = {
  ko: ['선택한 카테고리 공유', '링크 복사', '링크가 복사되었어요!', '아래 칸의 링크를 복사해 주세요.', '힌트로 단어를 맞히고 철자와 언어를 배워요. 이 카테고리로 함께 해요:'],
 } satisfies Partial<Record<ContentLanguage, string[]>>;
 
-export default function ShareCategories({language, support, ids, label, disabled, destinationPath}: {
- language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean; destinationPath?: string;
+export default function ShareCategories({language, support, ids, label, disabled, destinationPath, signDefaults}: {
+ language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean; destinationPath?: string; signDefaults?: SharedSignSettings;
 }) {
- const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids, destinationPath) : '';
- return <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>;
+ const [signSettings, setSignSettings] = useState(signDefaults);
+ const settings = signDefaults ? signSettings ?? signDefaults : undefined;
+ const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids, destinationPath, settings) : '';
+ const sv = language === 'sv';
+ return <>
+  {settings && <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
+   <legend className="px-1 font-semibold">{sv ? 'Inställningar för delad teckenspråksövning' : 'Shared sign-language practice settings'}</legend>
+   <label className="flex items-center gap-2">
+    <input type="checkbox" checked={!settings.withoutFailure}
+      onChange={event => setSignSettings({...settings, withoutFailure: !event.target.checked})} />
+    {sv ? 'Räkna fel' : 'Count mistakes'}
+   </label>
+   <label className="flex items-center justify-between gap-2">
+    {sv ? 'Antal tillåtna fel' : 'Allowed mistakes'}
+    <select className="rounded-md border bg-background px-2 py-1" value={settings.maxWrong} disabled={settings.withoutFailure}
+      onChange={event => setSignSettings({...settings, maxWrong: Number(event.target.value)})}>
+     {Array.from({length: 12}, (_, index) => index + 1).map(count => <option key={count} value={count}>{count}</option>)}
+    </select>
+   </label>
+  </fieldset>}
+  <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
+ </>;
 }
 
 function ShareCategoryLink({language, url, label, disabled}: {

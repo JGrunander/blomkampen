@@ -2,7 +2,7 @@ import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { localSoundPlay } from "@/content/localSoundPlay";
 import CategoryLabel from './CategoryLabel';
 import ShareCategories from './ShareCategories';
-import {selectionIds} from '@/utils/categorySharing';
+import {selectionIds, type SharedSignSettings} from '@/utils/categorySharing';
 import {Fragment, useMemo, useState} from 'react';
 import {ArrowDown, ArrowRight, Check, ChevronDown, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
@@ -11,14 +11,14 @@ import type {WordFilter} from '@/utils/wordClassHelper';
 import * as Dialog from '@radix-ui/react-dialog';
 import './GameCategorySelector.css';
 
-type Props={reduced?:boolean;soundPlay?:boolean;onSoundPlay?:()=>void;language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
+type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;soundPlay?:boolean;onSoundPlay?:()=>void;language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
 export default function GameCategorySelector(props:Props){
  // Remount only the picker on a language change, clearing unconfirmed choices.
  return <CategoryPicker key={props.language} {...props}/>;
 }
 const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
-function CategoryPicker({reduced = false,soundPlay,onSoundPlay,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
+function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const local = localSoundPlay(language);
  const soundPlayName = soundPlayDisplayName(language);
@@ -91,7 +91,7 @@ function CategoryPicker({reduced = false,soundPlay,onSoundPlay,language,hintLang
    <div className="category-picker-footer" style={{maxHeight:"45dvh",overflowY:"auto"}}>
     <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&<span className="category-picker-chip">{soundPlayName}</span>}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
     <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?soundPlayName:custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
-    {!draftSoundPlay&&<ShareCategories key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={reduced ? '/dela' : undefined} label={label(draft)} disabled={custom&&draft.type==='all'}/>}
+    {!draftSoundPlay&&<ShareCategories signDefaults={groups.signs.some(option => selected(option.filter)) ? signShareDefaults : undefined} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={reduced ? '/dela' : undefined} label={label(draft)} disabled={custom&&draft.type==='all'}/>}
    </div>
    </Dialog.Content>
   </Dialog.Portal>

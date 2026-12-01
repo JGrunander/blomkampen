@@ -26,11 +26,27 @@ export function sharedSelection(search: string, options: MenuOption[], reduced =
   return filters.length === 1 ? filters[0] : {type: 'multi', selections: filters};
 }
 
-export function categoryShareUrl(origin: string, language: string, support: string, ids: string[], path = '/'): string {
+export type SharedSignSettings = { withoutFailure: boolean; maxWrong: number };
+
+export function readSharedSignSettings(search: string): Partial<SharedSignSettings> {
+  const params = new URLSearchParams(search);
+  const mode = params.get('signMistakes');
+  const rawMax = params.get('signMaxWrong') ?? '';
+  const settings: Partial<SharedSignSettings> = {};
+  if (mode === 'on' || mode === 'off') settings.withoutFailure = mode === 'off';
+  if (/^(?:[1-9]|1[0-2])$/.test(rawMax)) settings.maxWrong = Number(rawMax);
+  return settings;
+}
+
+export function categoryShareUrl(origin: string, language: string, support: string, ids: string[], path = '/', signSettings?: SharedSignSettings): string {
   if (!ids.length) throw new Error('Empty selection');
   const url = new URL(path, origin);
   url.searchParams.set('lang', language);
   url.searchParams.set('support', support);
   for (const id of ids) url.searchParams.append('category', id);
+  if (signSettings) {
+    url.searchParams.set('signMistakes', signSettings.withoutFailure ? 'off' : 'on');
+    url.searchParams.set('signMaxWrong', String(signSettings.maxWrong));
+  }
   return url.toString();
 }

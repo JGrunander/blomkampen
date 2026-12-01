@@ -9,8 +9,8 @@ import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia } from '@/content/media';
 import { WORD_LEVELS, selectedWordLevels, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
-import {sharedSelection} from '@/utils/categorySharing';
-import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
+import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
+import {buildCategoryMenu,menuGroupOrder,sameMenuFilter,sharedEditionWords} from '@/content/categoryMenu';
 import { TeacherModeEntry } from './TeacherModeEntry';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
@@ -982,7 +982,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     try {
       const groups = buildCategoryMenu(language, reducedWords);
       const filter = sharedSelection(window.location.search, menuGroupOrder.flatMap(group => groups[group]), reducedWords);
-      if (filter) handleWordFilterChange(filter);
+      if (filter) {
+        handleWordFilterChange(filter);
+        const selections = filter.type === 'multi' ? filter.selections : [filter];
+        if (selections.every(selection => groups.signs.some(option => sameMenuFilter(option.filter, selection)))) {
+          const settings = readSharedSignSettings(window.location.search);
+          if (settings.withoutFailure !== undefined) setSignWithoutFailure(settings.withoutFailure);
+          if (settings.maxWrong !== undefined) setMaxWrongGuesses(settings.maxWrong);
+        }
+      }
     } catch {
       setInvalidSharedSelection(true);
     }
@@ -1349,6 +1357,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
 <GameCategorySelector
                 reduced={!!sharedEdition}
+                signShareDefaults={{ withoutFailure: signWithoutFailure, maxWrong: maxWrongGuesses }}
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
