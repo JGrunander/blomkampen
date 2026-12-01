@@ -49,7 +49,7 @@ function SignPractice() {
       </div>
       <button type="button" className="category-picker-apply disabled:opacity-50" disabled={!destination}
         onClick={() => navigate(`${sign}/${destination}`)}>
-        {text.start}<ArrowRight size={20} aria-hidden="true" />
+        Starta övningen<ArrowRight size={20} aria-hidden="true" />
       </button>
       <Link to={`${sign}/referens`} className="mt-4 block underline">Visa handalfabetet A–Ö</Link>
     </main>
