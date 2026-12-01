@@ -28,6 +28,13 @@ describe("existing Swedish Easy bank and non-replacing queue", () => {
       expect(seen.size).toBe(50);
     }
   });
+  it("swaps a forced boundary collision rather than dropping a target", () => {
+    const order = [...Array.from({ length: 50 }, (_, i) => i).filter(i => i !== 1), 1];
+    const next = advanceBeginnerEasyDeck({ order, next: 49 }, () => 0);
+    expect(next.order[0]).not.toBe(1);
+    expect(next.order[1]).toBe(1);
+    expect(new Set(next.order).size).toBe(50);
+  });
   it("does not mutate the undo snapshot and keeps empty banks closed", () => {
     const deck = initialBeginnerEasyDeck(50, () => 0);
     const saved = JSON.stringify(deck);
