@@ -1,4 +1,4 @@
-name: Spraklekar targeted regression QA
+name: Spraklekar shared entry browser diagnostic
 
 on:
   push:
@@ -9,30 +9,39 @@ permissions:
   contents: read
 
 jobs:
-  sound-regressions:
+  shared-sound-entry:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 18
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - name: Check out the exact candidate
+      - name: Check out the exact saved browser candidate
         uses: actions/checkout@v4
         with:
-          ref: 'b2541be5b6e1228413f691c2b2dedf0dac189e4e'
+          ref: '300893d5e651b55704ae76a40f7062976d0756c9'
           persist-credentials: false
-      - name: Verify the tested commit and keep test banks isolated
+      - name: Verify actual app SHA and test blob
         run: |
           set -eu
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = 'b2541be5b6e1228413f691c2b2dedf0dac189e4e'
+          test "$(git rev-parse HEAD)" = '300893d5e651b55704ae76a40f7062976d0756c9'
+          test "$(git rev-parse HEAD:e2e/sharedSoundEntry.spec.ts)" = '340aaf2c060d90983f1a818f73d52b5692da4c0c'
           test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run content:build
-      - name: Check actual candidate types
-        run: npx tsc --noEmit -p tsconfig.app.json
-      - name: Retest changed runtime regression after type repair
-        run: npx vitest run src/test/swedishSoundPlayRuntime.test.tsx --maxWorkers=2
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      # Diagnostic only: this older app is not a final integration candidate.
+      - name: Play all four real shared and full-site sound entry paths
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx playwright test e2e/sharedSoundEntry.spec.ts --reporter=list --trace=retain-on-failure
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: shared-sound-entry-diagnostic
+          path: test-results/
+          retention-days: 7
