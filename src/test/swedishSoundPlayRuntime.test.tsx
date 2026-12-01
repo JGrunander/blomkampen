@@ -2,6 +2,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { speakText, cancelSpeech } from "../utils/speechHelper";
+import { playableSoundRounds } from "../content/playableSoundRounds";
+import { shortSoundPrompt } from "../content/soundPlayAdaptive";
 import { soundChallengeVoiceCopy } from "../content/soundChallengeVoiceCopy";
 
 function hear(name = "Hör orden") { fireEvent.click(screen.getByRole("button",{name,exact:true})); }
@@ -121,12 +123,12 @@ it.each(challengeLanguages)("shows the local oral voice failure for %s", async l
   vi.mocked(speakText).mockResolvedValue("unavailable");
   render(<SwedishSoundPlay language={language} trainingMode="removePart" />);
   hear(challengeReplayNames[language]);
-  await waitFor(() => expect(challengeIssue(language,"failed")).toBeTruthy());
+  const failedStatus = await waitFor(() => challengeIssue(language,"failed"));
   expect(speakText).toHaveBeenLastCalledWith(expect.any(String),language);
   vi.mocked(speakText).mockResolvedValue("spoken");
   await act(async()=>{hear(challengeReplayNames[language]);});
   expect(speakText).toHaveBeenLastCalledWith(expect.any(String),language);
-  expect(screen.queryByText(`(${soundChallengeVoiceCopy[language].failed})`,{exact:true})).toBeNull();
+  expect(document.body.contains(failedStatus)).toBe(false);
 });
 
   
@@ -166,7 +168,9 @@ it("announces a new rhyme while keeping its target word out of the heading", asy
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
   await waitFor(() => expect(vi.mocked(speakText).mock.calls.length).toBeGreaterThan(calls));
   expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toMatch(/^Vad rimmar på\?/);
-  expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toBe("sol");
+  const nextCue = shortSoundPrompt(playableSoundRounds("sv","rhyme")[1],"sv");
+  expect(nextCue).toBeTruthy();
+  expect(vi.mocked(speakText).mock.lastCall?.[0]).toBe(nextCue);
   expect(screen.getByRole("heading", { name: "Vad rimmar på?" })).toBeTruthy();
 });
 
