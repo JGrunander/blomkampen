@@ -1,0 +1,72 @@
+name: Spraklekar reviewed-bank real loader QA 2246
+on:
+  push:
+    branches:
+      - draft/spraklekar-qa-bank-20261201-2246
+permissions:
+  contents: read
+jobs:
+  bank-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'dec563b7ba5e2cf97d4ad671d4d9bcfb18a86dd4'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact candidate and pending provenance
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = 'dec563b7ba5e2cf97d4ad671d4d9bcfb18a86dd4'
+          test "$(git rev-parse HEAD^)" = '365b197739997c11b8da3ae4afaa5f222091cfae'
+          test "$(git rev-parse HEAD:scripts/probe-clean-spraklekar-20261127.cjs)" = '52650dbd2148a4f5ce350af4ce9dc06b05d33adf'
+          test "$(git rev-parse HEAD:docs/content-review/sound-play-pending/sv-memory-three-word-registry-prep-20261126.json)" = 'b9ef475a4291b7f7bf2d9d136a52d60aea061448'
+          test "$(git rev-parse HEAD:src/content/soundPlay/pending-review/fi-oddOnset-registry-prep-20261126.json)" = 'fb627e3d77445d79b792886b8873c396f3c068c5'
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
+          git diff-tree --no-commit-id --name-only -r HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Create isolated exact worktree
+        env:
+          QA_CHECKOUT: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}
+        run: git worktree add --detach "$QA_CHECKOUT" 'dec563b7ba5e2cf97d4ad671d4d9bcfb18a86dd4'
+      - name: Install
+        run: npm ci
+        working-directory: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}
+      - name: Content build
+        run: npm run content:build
+        working-directory: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}
+      - name: TypeScript exact candidate
+        run: npx tsc --noEmit -p tsconfig.app.json
+        working-directory: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}
+      - name: Targeted pending-bank regressions
+        run: npx vitest run src/test/soundMemoryTwoWordRegistry.test.ts src/test/fiRegistryPrep20261126.test.ts src/test/svCountRegistryPrep20261127.test.ts src/test/approvedSoundPlayBanks.test.ts --maxWorkers=1
+        working-directory: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}
+      - name: Actual loader, menus, facit and Chromium in disposable worktree
+        run: node scripts/probe-clean-spraklekar-20261127.cjs 'dec563b7ba5e2cf97d4ad671d4d9bcfb18a86dd4' --reuse-clean-worktree
+        working-directory: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewed-bank-browser-results-2246
+          path: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}/test-results/
+          if-no-files-found: ignore
+      - name: Remove isolated worktree
+        if: always()
+        env:
+          QA_CHECKOUT: ${{ runner.temp }}/spraklekar-bank-${{ github.run_id }}
+        run: |
+          if [ -d "$QA_CHECKOUT" ]; then git worktree remove --force "$QA_CHECKOUT"; fi
+      - name: Verify original checkout unchanged and no approved banks left
+        if: always()
+        run: |
+          git diff --exit-code HEAD
+          test -z "$(git status --porcelain --untracked-files=all -- src/content/soundPlay/approved-banks)"
