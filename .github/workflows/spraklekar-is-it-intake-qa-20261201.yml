@@ -1,0 +1,40 @@
+name: Sound play Icelandic and Italian intake QA
+on:
+  push:
+    branches:
+      - 'draft/spraklekar-is-it-intake-qa-20261201-0546'
+permissions:
+  contents: read
+jobs:
+  source-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'd7f2a2ce3703b608311368a235a622dcc59dd7a4'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assert source version and closed bank gate
+        run: |
+          test "$(git rev-parse HEAD)" = 'd7f2a2ce3703b608311368a235a622dcc59dd7a4'
+          echo "Exact source SHA $(git rev-parse HEAD)"
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
+      - name: Italian source and rehearsal
+        run: |
+          node scripts/audit-italian-oral-source.cjs
+          node scripts/rehearse-italian-oral-flow.cjs
+          node --test scripts/test-italian-oral-flow.cjs
+      - name: Install existing project dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Icelandic and Italian intake and rehearsal tests
+        run: |
+          npx --no-install vitest run src/test/icelandicListeningPath.test.ts src/test/icelandicOralIntake.test.ts src/test/icelandicOralRehearsal.test.ts src/test/icelandicReviewLedger.test.ts src/test/italianOralIntake.test.ts src/test/italianOralChallenges.test.ts src/test/italianOralSource.test.ts
+      - name: Verify unchanged checkout
+        if: always()
+        run: |
+          test "$(git rev-parse HEAD)" = 'd7f2a2ce3703b608311368a235a622dcc59dd7a4'
+          git diff --exit-code
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
