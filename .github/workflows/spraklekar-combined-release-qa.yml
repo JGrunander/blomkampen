@@ -1,92 +1,44 @@
-name: Spraklekar targeted QA 2246
+name: Spraklekar count retry targeted QA 0046
 on:
   push:
-    branches:
-      - draft/spraklekar-qa-20261201-1846
+    branches: ['draft/spraklekar-qa-20261201-1846']
 permissions:
   contents: read
 jobs:
-  targeted:
+  count-retry:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 18
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '093700e820aee1587dfc145cba82194185a194b7'
+          ref: '78b6c61bbb2d4b8e299d3c2556aea71628b9cfde'
           fetch-depth: 2
           persist-credentials: false
-      - name: Verify reviewed pending source (325 existing IDs; not approval)
+      - name: Confirm exact application candidate and own blobs
         run: |
           set -eu
-          test "$(git rev-parse HEAD)" = '093700e820aee1587dfc145cba82194185a194b7'
-          test "$(git rev-parse HEAD:docs/content-review/sound-play-pending/sv-memory-two-word-registry-prep-20261126.json)" = '75393fe2fbd4cc66474b070e0206709bc82cbc44'
-          test "$(git rev-parse HEAD:docs/content-review/sound-play-pending/sv-memory-three-word-registry-prep-20261126.json)" = 'b9ef475a4291b7f7bf2d9d136a52d60aea061448'
-          test "$(git rev-parse HEAD:src/content/soundPlay/pending-review/fi-oddOnset-registry-prep-20261126.json)" = 'fb627e3d77445d79b792886b8873c396f3c068c5'
-          test "$(git rev-parse HEAD:src/content/soundPlay/pending-review/fi-removePart-registry-prep-20261126.json)" = '6d784d5e0c0bdc4a8b88c7dca6d17b0a9de2002a'
-          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
-          node scripts/check-sv-memory-review-20261201.cjs
-          node scripts/check-fi-picture-review-20261201.cjs
-      - uses: actions/checkout@v4
-        if: ${{ !cancelled() }}
-        with:
-          ref: '657d33c2b3a4895c1cd689fcd6d4948266a47e88'
-          fetch-depth: 4
-          persist-credentials: false
-      - name: Verify exact saved sound regression candidate
-        id: pin
-        if: ${{ !cancelled() }}
-        run: |
-          set -eu
-          test "$(git rev-parse HEAD)" = '657d33c2b3a4895c1cd689fcd6d4948266a47e88'
-          test "$(git rev-parse HEAD~3)" = '3a4fa7816d86a537bc75695159da3c15178bf286'
-          test "$(git rev-parse HEAD:src/test/playableSoundRounds.test.ts)" = 'f77eb02e9d4751438837e194cdb7751eed0712b5'
-          test "$(git rev-parse HEAD:src/test/swedishSoundPlayRuntime.test.tsx)" = '3381f20167cef7202b4ef61ca68e806458c266aa'
-          test "$(git rev-parse HEAD:src/test/soundRoundAutoplay.test.tsx)" = 'dd0e75f5e7932ab2c81477773b7d1ce9d71311f1'
-          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
-          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '78b6c61bbb2d4b8e299d3c2556aea71628b9cfde'
+          test "$(git rev-parse HEAD^)" = '68ad92a9e759e71c05f687481a33bb5d407008d4'
+          test "$(git rev-parse HEAD:src/pages/SwedishSoundPlay.tsx)" = 'f0d17ee49a62a96ba0fd618de3d0abf138a4a961'
+          test "$(git rev-parse HEAD:src/test/soundRoundAutoplay.test.tsx)" = 'e2f2d490d7f0c12e8e2e35b965a973f1c9d7a1c6'
+          test "$(git rev-parse HEAD:src/test/swedishSoundPlayRuntime.test.tsx)" = '76d5ec13c15979932cf17b1efb4d272f6b845064'
+          test "$(git rev-parse HEAD:src/test/soundTapUndo.test.tsx)" = '0fc7aee56f294478e4632b55d978fcb516467a6c'
+          test "$(git rev-parse HEAD:src/test/soundTapAnswerReveal.test.tsx)" = '073474238c1c6f898b59c47ec909c222b6d8c3af'
+          test -z "$(git diff --name-only HEAD^ HEAD -- src/content/soundPlay/approved-banks)"
       - uses: actions/setup-node@v4
-        if: ${{ !cancelled() && steps.pin.outcome == 'success' }}
         with:
           node-version: '22'
           cache: npm
-      - name: Install dependencies
-        id: deps
-        if: ${{ !cancelled() && steps.pin.outcome == 'success' }}
-        run: npm ci
-      - name: Build and validate content
-        id: content
-        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+      - run: npm ci
+      - name: Build content
         run: npm run content:build
       - name: TypeScript exact candidate
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npx tsc --noEmit -p tsconfig.app.json
-      - name: Sound bank regression
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npx vitest run src/test/playableSoundRounds.test.ts --reporter=verbose --maxWorkers=1
-      - name: Sound runtime regression
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npx vitest run src/test/swedishSoundPlayRuntime.test.tsx --reporter=verbose --maxWorkers=1
-      - name: Autoplay regression
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npx vitest run src/test/soundRoundAutoplay.test.tsx --reporter=verbose --maxWorkers=1
-      - name: Build exact app
-        id: production
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npm run build
-      - name: Install Chromium
-        id: chromium
-        if: ${{ !cancelled() && steps.production.outcome == 'success' }}
-        run: npx playwright install --with-deps chromium
-      - name: Both sound entry surfaces
-        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        run: E2E_PRODUCTION=1 npx playwright test --reporter=list e2e/sharedSoundEntry.spec.ts e2e/sharedBeginnerEntry.spec.ts
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: sound-targeted-browser-results-2246
-          path: |
-            test-results/
-            playwright-report/
-          if-no-files-found: ignore
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Count retries, hints, correct facit and undo
+        if: success() || failure()
+        run: npx --no-install vitest run src/test/soundTapUndo.test.tsx src/test/soundTapAnswerReveal.test.tsx --maxWorkers=1
+      - name: Introduction and runtime regressions
+        if: success() || failure()
+        run: npx --no-install vitest run src/test/soundRoundAutoplay.test.tsx src/test/swedishSoundPlayRuntime.test.tsx --maxWorkers=1
