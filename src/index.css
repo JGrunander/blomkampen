@@ -1785,29 +1785,24 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 
 /* Compact shared listening controls: override the legacy full-size picture grid rules. */
 .game-content [data-sound-play] > .sound-play-compact-actions {
-  width: min(100%, 29rem);
+  width: min(100%, 36rem);
   margin-inline: auto;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 1fr) !important;
-  --sound-play-action-gap: clamp(4px, 1vw, 10px);
-  gap: var(--sound-play-action-gap);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(4px, 1vw, 10px);
 }
-.game-content [data-sound-play] > .sound-play-compact-actions > .sound-play-round-undo {
-  position: relative;
-  inset-inline-start: calc(0px - var(--sound-play-action-gap));
-}
-.game-content [data-sound-play] > .sound-play-compact-actions > button {
+.sound-play-compact-actions > button {
   min-height: 48px;
-  height: auto;
-  padding: 8px 10px;
-  font-size: 1rem;
+  padding-inline: clamp(6px, 2vw, 20px);
 }
-.game-content [data-sound-play] > .sound-play-compact-actions > div > :is(button,p) {
-  min-height: 36px;
-  height: auto;
-  padding: 4px;
-  font-size: .85rem;
-  line-height: 1.15;
+.sound-play-next-pair > button {
+  height: calc(var(--hear-height) * .9);
+  min-height: 0;
+  padding-inline: 3px;
+  font-size: clamp(11px, 1.8vw, 14px);
+}
+.sound-play-next-pair > button > svg {
+  width: clamp(13px, 2vw, 20px);
+  height: clamp(13px, 2vw, 20px);
 }
 
 /* Undo lights the button face while the current round can be restored. */
