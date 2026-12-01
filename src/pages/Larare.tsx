@@ -73,6 +73,7 @@ export default function Larare() {
     [maxWrongGuesses, setMaxWrongGuesses] = useState(6),
     [withoutFailure, setWithoutFailure] = useState(false),
     [mistakeSettingsLocked, setMistakeSettingsLocked] = useState(true),
+    [allowDifficultyChange, setAllowDifficultyChange] = useState(false),
     [created, setCreated] = useState(Date.now());
   const [entries, setEntries] = useState<WordlistEntry[]>([]),
     [pasted, setPasted] = useState(""),
@@ -150,6 +151,7 @@ export default function Larare() {
     setMaxWrongGuesses(l?.maxWrongGuesses ?? 6);
     setWithoutFailure(l?.withoutFailure ?? false);
     setMistakeSettingsLocked(l?.mistakeSettingsLocked ?? true);
+    setAllowDifficultyChange(l?.allowDifficultyChange ?? false);
     setHintDifficulty(l?.hintDifficulty ?? "easy");
     setCreated(l?.createdAt ?? Date.now());
     setEntries(
@@ -183,6 +185,7 @@ export default function Larare() {
       maxWrongGuesses,
       withoutFailure,
       mistakeSettingsLocked,
+      allowDifficultyChange,
       hintDifficulty,
       words: entries,
       createdAt: created,
@@ -461,6 +464,10 @@ export default function Larare() {
               <label className="flex items-center gap-2">
                 <input type="checkbox" checked={mistakeSettingsLocked} onChange={event => setMistakeSettingsLocked(event.target.checked)} />
                 {ui === "sv" ? "Lås felläget för eleven" : "Lock mistake settings for the pupil"}
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={allowDifficultyChange} onChange={event => setAllowDifficultyChange(event.target.checked)} />
+                {ui === "sv" ? "Låt eleven ändra svårighetsnivå" : "Let the pupil change the difficulty"}
               </label>
               <label className="block space-y-1 font-bold">
                 <span>{t("wrongGuesses")}</span>

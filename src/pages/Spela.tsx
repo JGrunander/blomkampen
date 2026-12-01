@@ -65,6 +65,7 @@ export default function Spela() {
         initialMaxWrongGuesses={list.maxWrongGuesses}
         initialWithoutFailure={list.withoutFailure}
         initialMistakeSettingsLocked={list.mistakeSettingsLocked}
+        initialAllowDifficultyChange={list.allowDifficultyChange}
         initialHintDifficulty={list.hintDifficulty ?? "easy"}
         forcedLanguage={list.lang}
         forcedHintLanguage={list.hintLang ?? list.lang}

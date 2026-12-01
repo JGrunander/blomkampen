@@ -23,6 +23,7 @@ export interface Wordlist {
   maxWrongGuesses?: number;
   withoutFailure?: boolean;
   mistakeSettingsLocked?: boolean;
+  allowDifficultyChange?: boolean;
   hintDifficulty?: "easy" | "hard";
   words: WordlistEntry[];
   createdAt: number;
@@ -74,6 +75,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
     return null;
   if (v.hintLang !== undefined && !isContentLanguage(v.hintLang)) return null;
   if (v.withoutFailure !== undefined && typeof v.withoutFailure !== "boolean") return null;
+  if (v.allowDifficultyChange !== undefined && typeof v.allowDifficultyChange !== "boolean") return null;
   if (v.mistakeSettingsLocked !== undefined && typeof v.mistakeSettingsLocked !== "boolean") return null;
   if (v.maxWrongGuesses !== undefined && (!Number.isInteger(v.maxWrongGuesses) || v.maxWrongGuesses < 1 || v.maxWrongGuesses > 12)) return null;
   if (v.hintDifficulty !== undefined && v.hintDifficulty !== "easy" && v.hintDifficulty !== "hard") return null;
@@ -106,6 +108,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
     maxWrongGuesses: v.maxWrongGuesses ?? 6,
     withoutFailure: v.withoutFailure,
     mistakeSettingsLocked: v.mistakeSettingsLocked,
+    allowDifficultyChange: v.allowDifficultyChange,
     hintDifficulty: v.hintDifficulty ?? "easy",
     words,
     createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now(),
@@ -204,6 +207,7 @@ export const encodeWordlist = (list: Wordlist): string => {
       m: list.maxWrongGuesses ?? 6,
       f: list.withoutFailure,
       k: list.mistakeSettingsLocked,
+      a: list.allowDifficultyChange,
       d: list.hintDifficulty ?? "easy",
       w: list.words.map((w) => [
         w.word,
@@ -247,6 +251,7 @@ export const decodeWordlist = (payload: string): Wordlist | null => {
       maxWrongGuesses: raw.m,
       withoutFailure: raw.f,
       mistakeSettingsLocked: raw.k,
+      allowDifficultyChange: raw.a,
       hintDifficulty: raw.d,
       words,
       createdAt: Date.now(),

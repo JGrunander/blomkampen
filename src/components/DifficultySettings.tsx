@@ -21,6 +21,7 @@ interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
   withoutFailure?: boolean;
+  mistakesLocked?: boolean;
   hintsOnly?: boolean;
   onPanelOpenChange?: (open: boolean) => void;
   wordLevelDisabled?: boolean;
@@ -64,6 +65,7 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 const DifficultySettings = ({
   locked = false,
   withoutFailure = false,
+  mistakesLocked = false,
   hintsOnly = false,
   onPanelOpenChange,
   wordLevelDisabled = false,
@@ -309,7 +311,7 @@ const DifficultySettings = ({
                 <span>✨ {t.easy} (12)</span>
               </div>
               
-              <Slider disabled={withoutFailure} value={[maxWrongGuesses]} onValueChange={handleSliderChange} min={1} max={12} step={1} className="w-full" />
+              <Slider disabled={withoutFailure || mistakesLocked} value={[maxWrongGuesses]} onValueChange={handleSliderChange} min={1} max={12} step={1} className="w-full" />
               
               <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-2 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
                 <span className="text-xl">{currentLabel.emoji}</span>

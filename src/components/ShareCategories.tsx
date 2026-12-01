@@ -43,6 +43,11 @@ export default function ShareCategories({language, support, ids, label, disabled
     <input type="checkbox" checked={!!settings.locked} onChange={event => setSignSettings({...settings, locked: event.target.checked})} />
     {sv ? 'Lås felläget för den som spelar' : 'Lock mistake settings for the player'}
    </label>
+   <label className="flex items-center gap-2">
+    <input type="checkbox" checked={!!settings.allowDifficultyChange}
+      onChange={event => setSignSettings({...settings, allowDifficultyChange: event.target.checked})} />
+    {sv ? 'Låt spelaren ändra svårighetsnivå' : 'Let the player change the difficulty'}
+   </label>
   </fieldset>}
   <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
  </>;
