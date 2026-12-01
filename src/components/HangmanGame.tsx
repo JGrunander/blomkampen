@@ -680,7 +680,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const handleGuess = useCallback((letter: string) => {
     const variants=guessLetters(letter,inputLanguage);
     if (gameOver || (dragEligible && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
-    if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) return;
+    if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) {
+      setGuessedLetters(prev => new Set([...prev, ...variants]));
+      return;
+    }
     // Continuing to guess declines the visible offer for this word.
     if (showHintOffer) {
       setShowHintOffer(false);
