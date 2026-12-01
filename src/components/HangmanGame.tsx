@@ -1,4 +1,5 @@
 import RoundWordActions from "@/components/RoundWordActions";
+import SignRoundBack from "./SignRoundBack";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { cancelSpeech } from "@/utils/speechHelper";
 import GameStartChoice from './GameStartChoice';
@@ -1710,8 +1711,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         {/* Game Area */}
         <div className="word-game-play-area flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
-          <div className="game-area flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
+          <div className="game-area relative flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
             {((isGeographyQuestion && !isCityQuestion && geographyViewMode === null) || (dragEligible && toddlerInputMode === null)) && newWordControl}
+            {isSignAlphabet && toddlerInputMode && (
+              <SignRoundBack key={toddlerInputMode} label={gameText(language, "Tillbaka", "Back", "Назад")}
+                onBack={() => setToddlerInputMode(null)} />
+            )}
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
             {isGeographyQuestion && !isCityQuestion && geographyViewMode === null ? (
               <div className="flex flex-col items-center gap-4 py-8">
@@ -1780,12 +1785,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 rowCount={keyboardRowCount}
                 onRowCountChange={setKeyboardRowCount}
                 userSetRowCount={userSetRowCount}
-                onBackToModePicker={() => setToddlerInputMode(null)}
+                onBackToModePicker={isSignAlphabet ? undefined : () => setToddlerInputMode(null)}
               />
             ) : dragEligible && toddlerInputMode === "keyboard" ? (
               /* Special category keyboard mode with a back button. */
               <>
-                <WordDisplay language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                <div data-sign-round-answer="">
+                  <WordDisplay language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                </div>
                 <Keyboard newWordControl={newWordControl} key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                   extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                   guessedLetters={guessedLetters} 
@@ -1797,7 +1804,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   rowCount={keyboardRowCount}
                   onRowCountChange={setKeyboardRowCount}
                   userSetRowCount={userSetRowCount}
-                  onBackToModePicker={() => setToddlerInputMode(null)}
+                  onBackToModePicker={isSignAlphabet ? undefined : () => setToddlerInputMode(null)}
                 />
               </>
             ) : (

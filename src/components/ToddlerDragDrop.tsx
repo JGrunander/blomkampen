@@ -215,7 +215,7 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
     <div className={`flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
          style={dragState ? { cursor: 'none' } : undefined}>
       {/* Word Slots */}
-      <div className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
+      <div data-sign-round-answer="" className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
         {word.split("").map((letter, index) => {
           const isFilled = filledSlots.has(index);
           const isHighlighted = dragState?.letter === letter && !isFilled;
