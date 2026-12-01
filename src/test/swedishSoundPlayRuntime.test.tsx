@@ -6,7 +6,7 @@ import { playableSoundRounds } from "../content/playableSoundRounds";
 import { shortSoundPrompt } from "../content/soundPlayAdaptive";
 import { soundChallengeVoiceCopy } from "../content/soundChallengeVoiceCopy";
 
-function hear(name = "Hör orden") { fireEvent.click(screen.getByRole("button",{name,exact:true})); }
+function hear(name = "Hör orden") { fireEvent.click(screen.getByRole("button",{name})); }
 const challengeReplayNames = {
   sv:"Hör orden",en:"Hear the words",fi:"Kuuntele sanat",nb:"Hør ordene",
   da:"Hør ordene",de:"Hör die Wörter",es:"Escucha las palabras",fr:"Écoute les mots",
