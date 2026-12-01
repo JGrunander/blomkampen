@@ -1697,13 +1697,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             ? 'noun'
             : currentWord.partOfSpeech;
           const wordClass = partOfSpeechLabel(displayedPartOfSpeech, language);
-          if (reducedWords) {
-            return <div data-testid="flower-word-class" className="relative z-10 mx-auto">
-              <GameCategorySelector signPracticePath="/dela/teckensprak" triggerLabel={wordClass || undefined}
-                language={language} hintLanguage={hintLanguage} wordFilter={wordFilter}
-                onWordFilterChange={handleWordFilterChange} />
-            </div>;
-          }
           return wordClass ? (
             <div data-testid="flower-word-class" className="relative z-10 mx-auto mt-0 mb-0 max-w-[min(90vw,36rem)] px-2 text-center"
                  lang={language} aria-label={wordClass}>
