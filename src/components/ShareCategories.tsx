@@ -26,7 +26,7 @@ export default function ShareCategories({language, support, ids, label, disabled
  const sv = language === 'sv';
  return <>
   {settings && <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
-   <legend className="px-1 font-semibold">{sv ? 'Inställningar för delad teckenspråksövning' : 'Shared sign-language practice settings'}</legend>
+   <legend className="px-1 font-semibold">{sv ? 'Felläge för delad övning' : 'Mistake settings for shared practice'}</legend>
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={settings.withoutFailure}
       onChange={event => setSignSettings({...settings, withoutFailure: event.target.checked})} />
@@ -38,6 +38,10 @@ export default function ShareCategories({language, support, ids, label, disabled
       onChange={event => setSignSettings({...settings, maxWrong: Number(event.target.value)})}>
      {Array.from({length: 12}, (_, index) => index + 1).map(count => <option key={count} value={count}>{count}</option>)}
     </select>
+   </label>
+   <label className="flex items-center gap-2">
+    <input type="checkbox" checked={!!settings.locked} onChange={event => setSignSettings({...settings, locked: event.target.checked})} />
+    {sv ? 'Lås felläget för den som spelar' : 'Lock mistake settings for the player'}
    </label>
   </fieldset>}
   <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>

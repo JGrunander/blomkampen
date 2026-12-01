@@ -71,6 +71,8 @@ export default function Larare() {
     [hintLang, setHintLang] = useState<ContentLanguage>(ui),
     [hintDifficulty, setHintDifficulty] = useState<"easy" | "hard">("easy"),
     [maxWrongGuesses, setMaxWrongGuesses] = useState(6),
+    [withoutFailure, setWithoutFailure] = useState(false),
+    [mistakeSettingsLocked, setMistakeSettingsLocked] = useState(true),
     [created, setCreated] = useState(Date.now());
   const [entries, setEntries] = useState<WordlistEntry[]>([]),
     [pasted, setPasted] = useState(""),
@@ -146,6 +148,8 @@ export default function Larare() {
     setLang(l?.lang ?? ui);
     setHintLang(l?.hintLang ?? l?.lang ?? ui);
     setMaxWrongGuesses(l?.maxWrongGuesses ?? 6);
+    setWithoutFailure(l?.withoutFailure ?? false);
+    setMistakeSettingsLocked(l?.mistakeSettingsLocked ?? true);
     setHintDifficulty(l?.hintDifficulty ?? "easy");
     setCreated(l?.createdAt ?? Date.now());
     setEntries(
@@ -177,6 +181,8 @@ export default function Larare() {
       lang,
       hintLang,
       maxWrongGuesses,
+      withoutFailure,
+      mistakeSettingsLocked,
       hintDifficulty,
       words: entries,
       createdAt: created,
@@ -448,9 +454,17 @@ export default function Larare() {
                   aria-invalid={attempted && !name.trim()}
                 />
               </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={withoutFailure} onChange={event => setWithoutFailure(event.target.checked)} />
+                {ui === "sv" ? "Spela utan att kunna få fel" : "Play without counting mistakes"}
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={mistakeSettingsLocked} onChange={event => setMistakeSettingsLocked(event.target.checked)} />
+                {ui === "sv" ? "Lås felläget för eleven" : "Lock mistake settings for the pupil"}
+              </label>
               <label className="block space-y-1 font-bold">
                 <span>{t("wrongGuesses")}</span>
-                <select className="block rounded-md border bg-background p-2" value={maxWrongGuesses} onChange={(e) => setMaxWrongGuesses(Number(e.target.value))}>
+                <select className="block rounded-md border bg-background p-2" value={maxWrongGuesses} disabled={withoutFailure} onChange={(e) => setMaxWrongGuesses(Number(e.target.value))}>
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
                 </select>
               </label>

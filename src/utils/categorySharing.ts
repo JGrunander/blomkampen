@@ -26,7 +26,7 @@ export function sharedSelection(search: string, options: MenuOption[], reduced =
   return filters.length === 1 ? filters[0] : {type: 'multi', selections: filters};
 }
 
-export type SharedSignSettings = { withoutFailure: boolean; maxWrong: number };
+export type SharedSignSettings = { withoutFailure: boolean; maxWrong: number; locked?: boolean };
 
 export function readSharedSignSettings(search: string): Partial<SharedSignSettings> {
   const params = new URLSearchParams(search);
@@ -35,6 +35,7 @@ export function readSharedSignSettings(search: string): Partial<SharedSignSettin
   const settings: Partial<SharedSignSettings> = {};
   if (mode === 'on' || mode === 'off') settings.withoutFailure = mode === 'off';
   if (/^(?:[1-9]|1[0-2])$/.test(rawMax)) settings.maxWrong = Number(rawMax);
+  if (params.get('lockMistakes') === '1') settings.locked = true;
   return settings;
 }
 
@@ -47,6 +48,7 @@ export function categoryShareUrl(origin: string, language: string, support: stri
   if (signSettings) {
     url.searchParams.set('signMistakes', signSettings.withoutFailure ? 'off' : 'on');
     url.searchParams.set('signMaxWrong', String(signSettings.maxWrong));
+    if (signSettings.locked) url.searchParams.set('lockMistakes', '1');
   }
   return url.toString();
 }

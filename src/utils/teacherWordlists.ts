@@ -21,6 +21,8 @@ export interface Wordlist {
   hintLang?: ContentLanguage;
   game?: GameMode;
   maxWrongGuesses?: number;
+  withoutFailure?: boolean;
+  mistakeSettingsLocked?: boolean;
   hintDifficulty?: "easy" | "hard";
   words: WordlistEntry[];
   createdAt: number;
@@ -71,6 +73,8 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
   )
     return null;
   if (v.hintLang !== undefined && !isContentLanguage(v.hintLang)) return null;
+  if (v.withoutFailure !== undefined && typeof v.withoutFailure !== "boolean") return null;
+  if (v.mistakeSettingsLocked !== undefined && typeof v.mistakeSettingsLocked !== "boolean") return null;
   if (v.maxWrongGuesses !== undefined && (!Number.isInteger(v.maxWrongGuesses) || v.maxWrongGuesses < 1 || v.maxWrongGuesses > 12)) return null;
   if (v.hintDifficulty !== undefined && v.hintDifficulty !== "easy" && v.hintDifficulty !== "hard") return null;
   const words: WordlistEntry[] = [];
@@ -100,6 +104,8 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
     lang: v.lang,
     hintLang: v.hintLang ?? v.lang,
     maxWrongGuesses: v.maxWrongGuesses ?? 6,
+    withoutFailure: v.withoutFailure,
+    mistakeSettingsLocked: v.mistakeSettingsLocked,
     hintDifficulty: v.hintDifficulty ?? "easy",
     words,
     createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now(),
@@ -196,6 +202,8 @@ export const encodeWordlist = (list: Wordlist): string => {
       l: list.lang,
       h: list.hintLang ?? list.lang,
       m: list.maxWrongGuesses ?? 6,
+      f: list.withoutFailure,
+      k: list.mistakeSettingsLocked,
       d: list.hintDifficulty ?? "easy",
       w: list.words.map((w) => [
         w.word,
@@ -237,6 +245,8 @@ export const decodeWordlist = (payload: string): Wordlist | null => {
       lang: raw.l,
       hintLang: raw.h ?? raw.l,
       maxWrongGuesses: raw.m,
+      withoutFailure: raw.f,
+      mistakeSettingsLocked: raw.k,
       hintDifficulty: raw.d,
       words,
       createdAt: Date.now(),

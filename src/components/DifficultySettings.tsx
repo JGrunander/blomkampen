@@ -20,6 +20,7 @@ const gameTextForHints: Record<import('@/content/validation').ContentLanguage, s
 interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
+  withoutFailure?: boolean;
   hintsOnly?: boolean;
   onPanelOpenChange?: (open: boolean) => void;
   wordLevelDisabled?: boolean;
@@ -62,6 +63,7 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 
 const DifficultySettings = ({
   locked = false,
+  withoutFailure = false,
   hintsOnly = false,
   onPanelOpenChange,
   wordLevelDisabled = false,
@@ -200,7 +202,7 @@ const DifficultySettings = ({
         <div className="min-w-0 text-left leading-tight">
           <span className="block text-sm font-semibold">{teacherLockedLabel}</span>
           <span className="block text-xs text-muted-foreground">
-            {wordEmoji} {selectedLevelLabel} · {hintDifficulty === "hard" ? t.vague : t.clear} · {maxWrongGuesses} {t.wrongAllowed}
+            {wordEmoji} {selectedLevelLabel} · {hintDifficulty === "hard" ? t.vague : t.clear} · {withoutFailure ? (language === 'sv' ? 'Utan fel' : 'No mistakes counted') : `${maxWrongGuesses} ${t.wrongAllowed}`}
           </span>
         </div>
         <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -307,7 +309,7 @@ const DifficultySettings = ({
                 <span>✨ {t.easy} (12)</span>
               </div>
               
-              <Slider value={[maxWrongGuesses]} onValueChange={handleSliderChange} min={1} max={12} step={1} className="w-full" />
+              <Slider disabled={withoutFailure} value={[maxWrongGuesses]} onValueChange={handleSliderChange} min={1} max={12} step={1} className="w-full" />
               
               <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-2 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
                 <span className="text-xl">{currentLabel.emoji}</span>
