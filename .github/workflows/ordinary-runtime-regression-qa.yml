@@ -9,23 +9,25 @@ permissions:
   contents: read
 
 jobs:
-  ordinary-runtime:
+  ordinary-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 36
     env:
-      CANDIDATE_SHA: d35cadfb6cb07720f5444d7cea107431d2df5e5b
+      CANDIDATE_SHA: 153fda9686c0d89b80fff0d535e75834f69c49dc
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Check out the exact application candidate
         uses: actions/checkout@v4
         with:
-          ref: 'd35cadfb6cb07720f5444d7cea107431d2df5e5b'
+          ref: '153fda9686c0d89b80fff0d535e75834f69c49dc'
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Confirm the tested application SHA and keep Icelandic gated
+      - name: Confirm exact application, main base and closed Icelandic gate
         run: |
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD^)" = 'f65a9b6ab0ad14c11ce04e8922288ea9c8fb09ee'
           test ! -e content/reviews/icelandic-ordinary-release.json
 
       - uses: actions/setup-node@v4
@@ -33,12 +35,17 @@ jobs:
           node-version: '22'
           cache: npm
 
+      - run: node scripts/check-progress-history.cjs
+
       - run: npm ci
 
       - name: Build and validate published content
+        id: content
         run: npm run content:build
 
-      - name: Check the #387 Danish and keyboard unit suites
+      - name: Check the #387 Danish and keyboard unit suites first
+        id: danish
+        timeout-minutes: 7
         run: >-
           npx --no-install vitest run
           src/components/ScriptKeyboard.test.ts
@@ -52,39 +59,32 @@ jobs:
           src/test/keyboardLayoutDesign.test.tsx
           --maxWorkers=2
 
-  shared-word-entry:
-    runs-on: ubuntu-latest
-    timeout-minutes: 16
-    env:
-      CANDIDATE_SHA: f2c6f37f92cd68cd7127db4b8c0d206d04d8b104
-      NODE_OPTIONS: --max-old-space-size=4096
-    steps:
-      - name: Check out the exact application candidate
-        uses: actions/checkout@v4
-        with:
-          ref: 'f2c6f37f92cd68cd7127db4b8c0d206d04d8b104'
-          persist-credentials: false
+      - name: Check country-specific exam vocabulary
+        id: exam
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: node scripts/check-exam-vocabulary.mjs
 
-      - name: Confirm the tested application SHA and keep Icelandic gated
-        run: |
-          git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          test ! -e content/reviews/icelandic-ordinary-release.json
+      - name: Check workstream reviews and geographic coverage
+        id: workstream
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: node scripts/check-workstream-content.cjs
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
+      - name: Check multilingual word links
+        id: links
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: npm run content:test-sync
 
-      - run: npm ci
-
-      - name: Build and validate published content
-        run: npm run content:build
-
-      - name: Check the application types
+      - name: Check full application types
+        id: types
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         run: npx --no-install tsc --noEmit -p tsconfig.app.json
 
-      - name: Check category sharing and layout units
+      - name: Test progress history and commit activity
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+
+      - name: Check category sharing and responsive layout units
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         run: >-
           npx --no-install vitest run
           src/test/categoryPickerInteraction.test.tsx
@@ -93,22 +93,58 @@ jobs:
           src/test/gameScreenFit.test.tsx
           --maxWorkers=2
 
-      - name: Build the candidate
+      - name: Build the production candidate
+        id: app
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         run: npm run build
 
       - name: Install Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         run: npx playwright install --with-deps chromium
 
-      - name: Verify the saved category and QR player journeys
+      - name: Check both Alla ord player journeys and responsive layout
+        id: focused_browser
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 6
         env:
           E2E_PRODUCTION: '1'
-        run: npx playwright test e2e/sharedWordEntry.spec.ts
+        run: >-
+          npx playwright test
+          e2e/sharedWordEntry.spec.ts
+          e2e/screenFit.spec.ts
+          e2e/mobilePortrait.spec.ts
+          e2e/startChoice.spec.ts
+
+      - name: Run remaining unit tests
+        if: ${{ !cancelled() && steps.danish.outcome == 'success' && steps.exam.outcome == 'success' && steps.workstream.outcome == 'success' && steps.links.outcome == 'success' && steps.types.outcome == 'success' }}
+        timeout-minutes: 12
+        run: >-
+          npm --ignore-scripts test --
+          --maxWorkers=2
+          --exclude src/components/ScriptKeyboard.test.ts
+          --exclude 'src/test/danish{CjkSongSupport,DefiniteAnimals129,ExpansionAcceptance,Functional131,FunctionalFormCoverage,Neuter130,Runtime}.test.*'
+          --exclude src/test/keyboardLayoutDesign.test.tsx
+          --exclude 'src/test/{categoryPickerInteraction,shareCategoriesRuntime,categorySharing,gameScreenFit}.test.*'
+
+      - name: Run remaining browser end-to-end tests
+        if: ${{ !cancelled() && steps.focused_browser.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          E2E_PRODUCTION: '1'
+        shell: bash
+        run: |
+          set -o pipefail
+          mapfile -t remaining < <(find e2e -type f -name '*.spec.ts' ! -name sharedWordEntry.spec.ts ! -name screenFit.spec.ts ! -name mobilePortrait.spec.ts ! -name startChoice.spec.ts | sort)
+          if (("${#remaining[@]}")); then
+            npx playwright test "${remaining[@]}"
+          fi
 
       - name: Preserve browser failure reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: shared-word-entry-diagnostics
+          name: ordinary-release-diagnostics
           path: |
             playwright-report/
             test-results/
