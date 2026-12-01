@@ -31,7 +31,7 @@ async function setLanguage(page: Page, locale: Locale) {
   await expect(section).toHaveAttribute('lang', locale);
 }
 async function selectListening(page: Page) {
-  const settings = page.locator('button[aria-expanded]').filter({ has: page.locator('svg.lucide-settings') });
+  const settings = page.locator('[data-game-settings-overlay]').locator('..').locator('button[aria-expanded]').first();
   // The full and shared profiles both use the same settings toggle.
   await settings.click();
   await page.locator('[data-game-settings-overlay] .bornholm-mode-trigger').click();
@@ -61,7 +61,7 @@ async function playAndSolve(page: Page, locale: Locale) {
   }
   const wrong = round![2].find(label => label !== round![1])!;
   await section.getByRole('button', { name: wrong, exact: true }).click();
-  await expect(section.getByText(locale === 'sv' ? 'Försök igen' : 'Try again', { exact: false })).toBeVisible();
+  await expect(section.getByText(locale === 'sv' ? 'Försök igen' : 'Try again', { exact: true })).toBeVisible();
   await section.getByRole('button', { name: round![1], exact: true }).click();
   await expect(answers.filter({ has: page.locator('svg.lucide-check') })).toHaveCount(1);
   await expect(answers.filter({ has: page.locator('svg.lucide-check') })).toContainText(round![1]);
