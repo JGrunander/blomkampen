@@ -1,0 +1,67 @@
+name: Ukrainian sound play pinned source QA
+on:
+  push:
+    branches:
+      - draft/spraklekar-374-source-qa-20261201-0346
+permissions:
+  contents: read
+jobs:
+  source-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'b2c5c411528f998baf08e21df4bdfdae0f6470b6'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify checkout and reconstruct only pinned source dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'b2c5c411528f998baf08e21df4bdfdae0f6470b6'
+          node <<'NODE'
+          const fs=require('node:fs'), crypto=require('node:crypto'), assert=require('node:assert/strict');
+          const root='src/content/soundPlay/';
+          const modes={sentence:['f13e44d3eabbaff09cdbd86611120b12ad047359',3],syllable:['84a72567364dc5ea751b607ccd69c7f42aaadd58',40],memory:['f8d482c0d6b68e7a5afd8dff134613279eb00c8a',50],final:['35b9420a6535142888fc18d4ae3eeee735e53baa',50],phonemes:['5c9c6df42e4d508131bb8d6b2c121f96119808b8',50]};
+          const hash=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+          (async()=>{
+            const deps=new Map(), ids=new Set();
+            for(const [m,[sha,count]] of Object.entries(modes)){
+              const p=root+'uk-UA-'+m+'-source-20261126-1946.json';
+              const b=fs.readFileSync(p); assert.equal(hash(b),sha);
+              const d=JSON.parse(b); assert.equal(d.rows.length,count);
+              for(const row of d.rows){assert(!ids.has(row.id)); ids.add(row.id);}
+              for(const dep of d.priorSources||d.priorSource){
+                assert(/^src\/content\/soundPlay\/uk-UA-[a-zA-Z0-9-]+\.json$/.test(dep.path));
+                const pin=dep.sha||dep.blob; assert(/^[0-9a-f]{40}$/.test(pin));
+                if(deps.has(dep.path))assert.equal(deps.get(dep.path),pin);
+                deps.set(dep.path,pin);
+              }
+            }
+            assert.equal(ids.size,193);
+            let restored=0;
+            for(const [p,sha] of deps){
+              if(!fs.existsSync(p)){
+                const resp=await fetch('https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/git/blobs/'+sha,{headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json'}});
+                assert(resp.ok,'dependency read '+resp.status+' '+p);
+                const obj=await resp.json(); assert.equal(obj.sha,sha); assert.equal(obj.encoding,'base64');
+                const b=Buffer.from(obj.content,'base64'); assert.equal(hash(b),sha);
+                fs.writeFileSync(p,b,{flag:'wx'}); restored++;
+              }
+              assert.equal(hash(fs.readFileSync(p)),sha,p);
+            }
+            console.log('Pinned source IDs:',ids.size,'dependencies:',deps.size,'restored:',restored);
+            assert.equal(deps.size,42); assert.equal(restored,22);
+            assert.equal(hash(fs.readFileSync('scripts/uk-UA-20261126-1946-source-audit.cjs')),'413ec7f742a03b6716a8f3f349f5e114a7a9eb9a');
+          })().catch(e=>{console.error(e.message);process.exitCode=1;});
+          NODE
+      - name: Run existing source audit without changing approval gates
+        run: |
+          node scripts/uk-UA-20261126-1946-source-audit.cjs
+          git diff --exit-code
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
