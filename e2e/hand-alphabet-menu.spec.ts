@@ -18,3 +18,37 @@ for(const [i,word] of ['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA'].entries()
  expect(await picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
  await page.getByRole('button',{name:'Förstora teckenbild'}).click();await expect(page.getByRole('dialog').getByRole('img',{name:'Svenskt ordtecken i förstoring'})).toBeVisible();
 });
+
+for (const [url, imageId] of [
+  ['/dela/teckensprak/alfabet?lang=sv', 'hand-alphabet-letter'],
+  ['/dela/teckensprak/vanliga-tecken?lang=sv', 'word-sign-image'],
+  ['/teckensprak', 'hand-alphabet-letter'],
+  ['/dela/teckensprak/referens', 'hand-alphabet-letter'],
+] as const) test('sign zoom preserves the current image: '+url, async ({page}) => {
+  await page.setViewportSize({width:1024,height:768});
+  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+  await page.goto(url);
+  const image=page.getByTestId(imageId).first();
+  await expect(image).toBeVisible();
+  const source=await image.getAttribute('src');
+  await image.click();
+  const dialog=page.getByTestId('sign-image-zoom');
+  await expect(dialog).toBeVisible();
+  const large=dialog.getByRole('img');
+  await expect(large).toHaveAttribute('src', source!);
+  await expect.poll(()=>large.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+  const geometry=await large.evaluate((el:HTMLImageElement)=>{
+    const r=el.getBoundingClientRect();
+    return {inside:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight, ratioError:Math.abs(r.width/r.height-el.naturalWidth/el.naturalHeight)};
+  });
+  expect(geometry.inside).toBe(true);
+  expect(geometry.ratioError).toBeLessThan(0.03);
+  await dialog.getByRole('button',{name:'Stäng förstoring'}).click();
+  await expect(dialog).toBeHidden();
+  await expect(image).toHaveAttribute('src',source!);
+  await image.click();
+  await expect(dialog).toBeVisible();
+  await page.getByTestId('sign-image-zoom-overlay').click({position:{x:4,y:4}});
+  await expect(dialog).toBeHidden();
+  await expect(image).toHaveAttribute('src',source!);
+});
