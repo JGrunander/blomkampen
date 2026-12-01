@@ -11,7 +11,7 @@ permissions:
 jobs:
   ordinary-runtime:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 14
     env:
       CANDIDATE_SHA: d35cadfb6cb07720f5444d7cea107431d2df5e5b
       NODE_OPTIONS: --max-old-space-size=4096
@@ -36,97 +36,80 @@ jobs:
       - run: npm ci
 
       - name: Build and validate published content
-        id: content
         run: npm run content:build
 
-      - name: Run the repaired layout unit suite
-        run: npx --no-install vitest run src/test/gameScreenFit.test.tsx --maxWorkers=1
+      - name: Check the #387 Danish and keyboard unit suites
+        run: >-
+          npx --no-install vitest run
+          src/components/ScriptKeyboard.test.ts
+          src/test/danishCjkSongSupport.test.ts
+          src/test/danishDefiniteAnimals129.test.ts
+          src/test/danishExpansionAcceptance.test.ts
+          src/test/danishFunctional131.test.ts
+          src/test/danishFunctionalFormCoverage.test.ts
+          src/test/danishNeuter130.test.ts
+          src/test/danishRuntime.test.tsx
+          src/test/keyboardLayoutDesign.test.tsx
+          --maxWorkers=2
 
-      - name: Run the repaired Undo contract
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npx --no-install vitest run src/test/swedishSoundPlayRuntime.test.tsx --testNamePattern "keeps Next visible and restores the previous count" --maxWorkers=1
+  shared-word-entry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      CANDIDATE_SHA: f2c6f37f92cd68cd7127db4b8c0d206d04d8b104
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Check out the exact application candidate
+        uses: actions/checkout@v4
+        with:
+          ref: 'f2c6f37f92cd68cd7127db4b8c0d206d04d8b104'
+          persist-credentials: false
+
+      - name: Confirm the tested application SHA and keep Icelandic gated
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build and validate published content
+        run: npm run content:build
 
       - name: Check the application types
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         run: npx --no-install tsc --noEmit -p tsconfig.app.json
 
-      - name: Check saved reviews and geographical coverage
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: node scripts/check-workstream-content.cjs
+      - name: Check category sharing and layout units
+        run: >-
+          npx --no-install vitest run
+          src/test/categoryPickerInteraction.test.tsx
+          src/test/shareCategoriesRuntime.test.tsx
+          src/test/categorySharing.test.ts
+          src/test/gameScreenFit.test.tsx
+          --maxWorkers=2
 
-      - name: Check exam vocabulary and source boundaries
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: node scripts/check-exam-vocabulary.mjs
-
-      - name: Check multilingual word links
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npm run content:test-sync
-
-      - name: Build the candidate for preview
-        id: browser_build
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+      - name: Build the candidate
         run: npm run build
 
-      - name: Install Chromium for the focused browser cases
-        id: chromium
-        if: ${{ !cancelled() && steps.browser_build.outcome == 'success' }}
+      - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Check ordinary start and the two reported layout symptoms in Chromium
-        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+      - name: Verify the saved category and QR player journeys
         env:
           E2E_PRODUCTION: '1'
-        run: >-
-          npx playwright test
-          e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
-          --grep 'original portrait layout.*390px|first-visit help|word game starts without an age answer|manual size, automatic return'
+        run: npx playwright test e2e/sharedWordEntry.spec.ts
 
       - name: Preserve browser failure reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: ordinary-browser-diagnostics
+          name: shared-word-entry-diagnostics
           path: |
             playwright-report/
             test-results/
           if-no-files-found: ignore
-
-  icelandic-source-bank:
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    steps:
-      - name: Check out the exact Icelandic source candidate
-        uses: actions/checkout@v4
-        with:
-          ref: '9fd7e34d9b71ab77183f456adf80f992b357090e'
-          fetch-depth: 2
-          persist-credentials: false
-
-      - name: Confirm candidate, parent and hidden source-only scope
-        run: |
-          git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = '9fd7e34d9b71ab77183f456adf80f992b357090e'
-          test "$(git rev-parse HEAD^)" = 'd7f2a2ce3703b608311368a235a622dcc59dd7a4'
-          test ! -e content/reviews/icelandic-ordinary-release.json
-          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 44
-          ! git diff --name-only HEAD^ HEAD | grep -Ev '^(content/source/icelandic-3[0-9][0-9]\.json|scripts/icelandic-3[0-9-]+\.test\.cjs)$'
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Run the twelve existing Icelandic source suites
-        run: >-
-          node --test
-          scripts/icelandic-306.test.cjs
-          scripts/icelandic-307.test.cjs
-          scripts/icelandic-308.test.cjs
-          scripts/icelandic-309.test.cjs
-          scripts/icelandic-310.test.cjs
-          scripts/icelandic-311.test.cjs
-          scripts/icelandic-312.test.cjs
-          scripts/icelandic-313-314.test.cjs
-          scripts/icelandic-315-320.test.cjs
-          scripts/icelandic-321-326.test.cjs
-          scripts/icelandic-327-332.test.cjs
-          scripts/icelandic-338-342.test.cjs
