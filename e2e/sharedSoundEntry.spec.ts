@@ -48,7 +48,7 @@ async function selectListening(page: Page) {
   }
   await mode.click();
   await expect(section(page)).toHaveAttribute('data-answer-kind', 'pictures');
-  await expect(section(page).locator('.sound-play-task')).toHaveText(/Vad hör du\?|What can you hear\?/);
+  await expect(section(page).locator('.sound-play-task')).toHaveText(/^(?:Vad är det som låter\?|What is making that sound\?)$/);
 }
 async function selectCategory(page: Page, game: 'word' | 'sound') {
   await openSettings(page);
