@@ -1411,12 +1411,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   handleWordFilterChange(mainGameWordFilter());
                 }}>{gameText(language, "Till huvudmenyn", "Main menu", "Главни мени")}</button>
               )}
-              {isSignAlphabet && toddlerInputMode && (
-                <button type="button" className="category-picker-trigger" onClick={() => {
-                  setToddlerInputMode(null);
-                  setMobileGameSettingsOpen(false);
-                }}>{gameText(language, "Byt inmatningsläge", "Change input mode", "Промени начин уноса")}</button>
-              )}
               {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={mode => {
                 setMobileGameSettingsOpen(false);
                 setSoundPlayMode(mode);
