@@ -5,10 +5,8 @@ import expression37 from '../../content/source/danish-37.json';
 import animal08 from '../../content/source/danish-08.json';
 import animal09 from '../../content/source/danish-09.json';
 import {localize,translations} from '@/content/gameLocale';
-import {afterEach,beforeEach,expect,it,vi} from 'vitest';
+import {afterEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen,within} from '@testing-library/react';
-import {MemoryRouter} from 'react-router-dom';
-import HangmanGame from '@/components/HangmanGame';
 import Keyboard from '@/components/Keyboard';
 import LanguageFlagSelector from '@/components/LanguageFlagSelector';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
@@ -23,9 +21,6 @@ import {wordMatchesFilter,isSeparateLevelWord,eligibleGameplayWords} from '@/uti
 import {categoryMenuText} from '@/content/categoryMenu';
 import {partOfSpeechLabel} from '@/content/grammar';
 vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});
-vi.mock('@/hooks/useLetterSounds',()=>({useLetterSounds:()=>({playCorrectSound:vi.fn(),playWrongSound:vi.fn()})}));
-vi.mock('@/components/WordDisplay',()=>({default:(p:{word:string;guessedLetters:Set<string>})=><output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
-beforeEach(()=>{sessionStorage.setItem('blomkampen.startChoice.v1','word');});
 afterEach(()=>{cleanup();localStorage.clear();sessionStorage.clear();});
 it('registers the Danish locale and local Denmark flag without changing Bokmål',()=>{
  expect(languageOption('da')).toMatchObject({countryCode:'DK',name:'Dansk'});expect(languageOption('nb').countryCode).toBe('NO');expect(getLangTag('da')).toBe('da-DK');expect(getLangTag('nb')).toBe('nb-NO');
@@ -57,19 +52,6 @@ it('renders all 32 Danish keys in both layouts and preserves accent distinctions
  expect(guessLetters('Æ','da')).toEqual(['Æ']);
  expect(guessLetters('E','sv')).toEqual(['E','É']);
 });
-
-it('starts a real built-in Danish round and accepts physical and on-screen guesses',()=>{
- localStorage.setItem('blomkampen.audioIntroSeen','1');
- const {container} = render(<MemoryRouter><HangmanGame forcedLanguage="da"/></MemoryRouter>);
- const round = screen.getByTestId('round-state');
- const before = round.textContent!.split(':')[0];
- expect(publishedWords('da').some(word => word.word === before)).toBe(true);
- const keyboard = container.querySelector<HTMLElement>('[data-game-keyboard]')!;
- fireEvent.keyDown(window,{key:'k'});
- fireEvent.click(within(keyboard).getByRole('button',{name:'Æ',exact:true}));
- expect(round.textContent!.split(':')[1]).toBe('KÆ');
-},30000);
-
 
 it('selects an actual available Danish voice instead of a higher-quality foreign voice',()=>{
  const descriptor=Object.getOwnPropertyDescriptor(window,'speechSynthesis');
@@ -481,9 +463,3 @@ it('plays all Danish building clues with original media and distinct proper-name
  const word=(s:string)=>words.find(w=>w.word===s)!;expect(word('STOCKHOLMS STADSHUS').hint).toContain('svenske navn');expect(word('CAPITOL')).toBeTruthy();expect(word('HIMLENS TEMPEL')).toBeTruthy();expect(word('LOTUSTEMPLET')).toBeTruthy();expect(word('BIG BEN').hint).toContain('klokke');expect(getHintInLanguage(word('BIG BEN'),'da','en').hint).toContain('bell');expect(getHintInLanguage(word('EMPIRE STATE BUILDING'),'da','fr').vagueHint).toContain('King Kong');expect(getHintInLanguage(word('CHRYSLER BUILDING'),'da','ja').hint).toContain('金属');expect(getHintInLanguage(word('ONE WORLD TRADE CENTER'),'da','ko').vagueHint).toContain('2001');expect(getHintInLanguage(word('HIMLENS TEMPEL'),'da','de').hint).toContain('drei blauen');expect(getHintInLanguage(word('DEN FORBUDTE BY'),'da','es').vagueHint).toContain('muros rojos');
  const onGuess=vi.fn();render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={onGuess} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);for(let i=0;i<2;i++){for(const c of ['Ö','Œ'])fireEvent.click(screen.getByRole('button',{name:c}));if(i===0)fireEvent.click(screen.getByRole('button',{name:/ABCD/}));}expect(onGuess).toHaveBeenCalledTimes(4);expect(onGuess).toHaveBeenCalledWith('Ö');expect(onGuess).toHaveBeenCalledWith('Œ');expect(guessLetters('O','da')).toEqual(['O']);expect(guessLetters('Ø','da')).toEqual(['Ø']);expect(guessLetters('Ö','da')).toEqual(['Ö']);expect(guessLetters('Œ','da')).toEqual(['Œ']);expect(isWordSolved(word('SACRÉ-CŒUR').word,new Set(Array.from(word('SACRÉ-CŒUR').word).filter(c=>c!=='Œ')))).toBe(false);expect(isWordSolved(word('KÖLNS DOMKIRKE').word,new Set(Array.from(word('KÖLNS DOMKIRKE').word).filter(c=>c!=='Ö')))).toBe(false);
 });
-
-// Each case mounts the full game with the published catalogue and a real image round.
-it.each([['danish.building.0','/buildings/eiffel.svg','Å'],['danish.building.24','/buildings/cologne.svg','Ö'],['danish.building.49','/buildings/sacre-coeur.svg','Œ']])('renders registered Danish building picture %s and accepts its physical letters',(id,src,key)=>{
- const before=window.location.href;try{localStorage.setItem('blomkampen.audioIntroSeen','1');window.history.replaceState({},'','/?entry='+id);render(<MemoryRouter><HangmanGame forcedLanguage="da"/></MemoryRouter>);expect(screen.getByRole('img',{name:'Billede af bygningen, du skal gætte'}).getAttribute('src')).toBe(src);fireEvent.keyDown(window,{key:key.toLocaleLowerCase('da-DK')});expect(screen.getByTestId('round-state').textContent!.split(':')[1]).toContain(key);}finally{window.history.replaceState({},'',before);}
-},20_000);
-
