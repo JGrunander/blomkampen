@@ -1,4 +1,3 @@
-import { RotateCcw } from "lucide-react";
 import RoundUndoButton from "./RoundUndoButton";
 
 interface RoundWordActionsProps {
@@ -15,7 +14,7 @@ export default function RoundWordActions({ label, undoLabel, onNewWord, canUndo,
       <button type="button" onClick={onNewWord} aria-label={label} title={label}
         className="inline-flex w-full min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
         <span aria-hidden="true" className="new-word-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-400 shadow-sm sm:h-8 sm:w-8">
-          <RotateCcw className="h-4 w-4 text-white" strokeWidth={3} />
+          <span className="text-base leading-none sm:text-xl">👉</span>
         </span>
         <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
       </button>
