@@ -18,13 +18,13 @@ jobs:
       - name: Check out the exact candidate
         uses: actions/checkout@v4
         with:
-          ref: 'f71d56ba8dbcfa8b03604efbf44ef889017f9f4e'
+          ref: '33a4a38cc7170e437a401722635bfcfc63c9f7dc'
           persist-credentials: false
       - name: Verify the tested commit and keep test banks isolated
         run: |
           set -eu
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = 'f71d56ba8dbcfa8b03604efbf44ef889017f9f4e'
+          test "$(git rev-parse HEAD)" = '33a4a38cc7170e437a401722635bfcfc63c9f7dc'
           test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
       - uses: actions/setup-node@v4
         with:
@@ -34,5 +34,5 @@ jobs:
       - run: npm run content:build
       - name: Check actual candidate types
         run: npx tsc --noEmit -p tsconfig.app.json
-      - name: Run changed sound regressions and Finnish source bank
-        run: npx vitest run src/test/objectSoundPlay.test.ts src/test/soundChallengeModeRouting.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/soundTapAnswerReveal.test.tsx src/test/finnishWholeBankSoundQA.test.ts --maxWorkers=2
+      - name: Run six repaired sound regression contracts
+        run: npx vitest run src/test/soundTapAnswerReveal.test.tsx src/test/soundTapUndo.test.tsx src/test/finnishWholeBankSoundQA.test.ts src/test/icelandicOralRehearsal.test.ts src/test/swedishSoundPlayRuntime.test.tsx src/test/swedishSoundPlayModes.test.tsx --maxWorkers=2
