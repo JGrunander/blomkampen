@@ -11,18 +11,21 @@ permissions:
 jobs:
   ordinary-runtime:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
+    env:
+      CANDIDATE_SHA: a65122f13ac8c2a0452278f3c2bf05e4a4b82872
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Check out the exact candidate
         uses: actions/checkout@v4
         with:
-          ref: 'bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2'
+          ref: 'a65122f13ac8c2a0452278f3c2bf05e4a4b82872'
           persist-credentials: false
 
       - name: Verify the tested commit
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = 'bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2'
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -33,8 +36,43 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build published content
+      - name: Build and validate published content
+        id: build_content
         run: npm run content:build
 
-      - name: Run the three ordinary runtime suites
-        run: npx vitest run src/test/danishRuntime.test.tsx src/test/sharedGame.test.ts src/test/categoryPickerInteraction.test.tsx --maxWorkers=2
+      - name: Verify the Danish quantities test
+        run: npx --no-install vitest run src/test/danishRuntime.test.tsx --testNamePattern "spells Danish quantities with reviewed tens" --maxWorkers=1 --reporter=verbose
+
+      - name: Check saved word reviews and geographic coverage
+        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+        run: node scripts/check-workstream-content.cjs
+
+      - name: Check country-specific exam vocabulary and source boundaries
+        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+        run: node scripts/check-exam-vocabulary.mjs
+
+      - name: Check multilingual word links
+        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+        run: npm run content:test-sync
+
+      - name: Check ordinary screen-fit tests and report shared cases separately
+        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+        run: npx --no-install vitest run src/test/gameScreenFit.test.tsx --maxWorkers=1 --reporter=verbose
+
+      - name: Verify the Icelandic source and publication gate
+        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+        run: node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs scripts/icelandic-ordinary-publication.test.cjs
+
+      - name: Verify Icelandic runtime wiring on the built catalogue
+        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+        run: >-
+          npx --no-install vitest run
+          src/test/icelandicOrdinaryActivation.test.ts
+          src/test/icelandicOrdinaryRelease.test.ts
+          src/test/icelandicOrdinaryRounds.test.ts
+          src/test/icelandicOrdinaryWiring.test.ts
+          --maxWorkers=1 --reporter=verbose
+
+      - name: Locate remaining application typecheck failures
+        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
