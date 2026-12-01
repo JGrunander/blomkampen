@@ -1,0 +1,179 @@
+name: Ordinary release QA 0016
+on:
+  push:
+    branches: ['draft/ordinary-release-qa-20261202-0016']
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c7eff3dce3fa3cc28c92bba25860e536ad616a2e'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application, main base, and release boundaries
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'c7eff3dce3fa3cc28c92bba25860e536ad616a2e'
+          test "$(git rev-parse HEAD^)" = '68ad92a9e759e71c05f687481a33bb5d407008d4'
+          test -z "$(git diff --name-only HEAD^ HEAD -- src/content/soundPlay/approved-banks)"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+          test "$(git rev-parse 'HEAD:content/source/icelandic-06.json')" = '2a7009e050f967b49c4a15d4650bbc50c53ab8a0'
+          test "$(git rev-parse 'HEAD:e2e/sharedWordEntry.spec.ts')" = 'b914552bf6ed4c85234ba5fb43aaef62fa59b241'
+          test "$(git rev-parse 'HEAD:scripts/build-content.cjs')" = 'c2451ac0d86a1d1748211031b280a76d58acb3c4'
+          test "$(git rev-parse 'HEAD:scripts/check-exam-vocabulary.mjs')" = 'b7a4387d20d52803cf2f2757658bfbe953b94b65'
+          test "$(git rev-parse 'HEAD:src/components/HangmanGame.tsx')" = 'fbc395546f84e8b04cf58b1eba12fe5978586cc0'
+          test "$(git rev-parse 'HEAD:src/pages/SwedishSoundPlay.tsx')" = 'f0d17ee49a62a96ba0fd618de3d0abf138a4a961'
+          test "$(git rev-parse 'HEAD:src/test/soundRoundAutoplay.test.tsx')" = 'e2f2d490d7f0c12e8e2e35b965a973f1c9d7a1c6'
+          test "$(git rev-parse 'HEAD:src/test/swedishSoundPlayRuntime.test.tsx')" = '76d5ec13c15979932cf17b1efb4d272f6b845064'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate content
+        id: catalog
+        run: npm run content:build
+      - name: Prioritized Danish and Bokmal runtime units
+        timeout-minutes: 7
+        run: |
+          npx --no-install vitest run src/test/danishGameRuntime.test.tsx --maxWorkers=1 -t 'starts a real built-in Danish round|danish\.building\.0'
+          npx --no-install vitest run src/test/danishGameRuntime.test.tsx --maxWorkers=1 -t 'danish\.building\.(24|49)'
+          npx --no-install vitest run src/test/norwegianBokmalRuntime.test.tsx --maxWorkers=1
+      - name: TypeScript exact candidate
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Exam vocabulary and source boundaries
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: node scripts/check-exam-vocabulary.mjs
+      - name: Workstream and multilingual links
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: |
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+      - name: Progress history and commit provenance
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: |
+          node scripts/check-progress-history.cjs
+          node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+      - name: Five reviewed hidden Icelandic clues
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs
+      - name: Layout unit tests
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: npx --no-install vitest run src/test/gameScreenFit.test.tsx --maxWorkers=1
+  units:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['1/2', '2/2']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c7eff3dce3fa3cc28c92bba25860e536ad616a2e'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application, main base, and release boundaries
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'c7eff3dce3fa3cc28c92bba25860e536ad616a2e'
+          test "$(git rev-parse HEAD^)" = '68ad92a9e759e71c05f687481a33bb5d407008d4'
+          test -z "$(git diff --name-only HEAD^ HEAD -- src/content/soundPlay/approved-banks)"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+          test "$(git rev-parse 'HEAD:content/source/icelandic-06.json')" = '2a7009e050f967b49c4a15d4650bbc50c53ab8a0'
+          test "$(git rev-parse 'HEAD:e2e/sharedWordEntry.spec.ts')" = 'b914552bf6ed4c85234ba5fb43aaef62fa59b241'
+          test "$(git rev-parse 'HEAD:scripts/build-content.cjs')" = 'c2451ac0d86a1d1748211031b280a76d58acb3c4'
+          test "$(git rev-parse 'HEAD:scripts/check-exam-vocabulary.mjs')" = 'b7a4387d20d52803cf2f2757658bfbe953b94b65'
+          test "$(git rev-parse 'HEAD:src/components/HangmanGame.tsx')" = 'fbc395546f84e8b04cf58b1eba12fe5978586cc0'
+          test "$(git rev-parse 'HEAD:src/pages/SwedishSoundPlay.tsx')" = 'f0d17ee49a62a96ba0fd618de3d0abf138a4a961'
+          test "$(git rev-parse 'HEAD:src/test/soundRoundAutoplay.test.tsx')" = 'e2f2d490d7f0c12e8e2e35b965a973f1c9d7a1c6'
+          test "$(git rev-parse 'HEAD:src/test/swedishSoundPlayRuntime.test.tsx')" = '76d5ec13c15979932cf17b1efb4d272f6b845064'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate content
+        id: catalog
+        run: npm run content:build
+      - name: Remaining repository unit tests
+        run: >-
+          npx --no-install vitest run --maxWorkers=2
+          --exclude src/test/danishGameRuntime.test.tsx
+          --exclude src/test/norwegianBokmalRuntime.test.tsx
+          --exclude src/test/gameScreenFit.test.tsx
+          --shard=${{ matrix.shard }}
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c7eff3dce3fa3cc28c92bba25860e536ad616a2e'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application, main base, and release boundaries
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'c7eff3dce3fa3cc28c92bba25860e536ad616a2e'
+          test "$(git rev-parse HEAD^)" = '68ad92a9e759e71c05f687481a33bb5d407008d4'
+          test -z "$(git diff --name-only HEAD^ HEAD -- src/content/soundPlay/approved-banks)"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+          test "$(git rev-parse 'HEAD:content/source/icelandic-06.json')" = '2a7009e050f967b49c4a15d4650bbc50c53ab8a0'
+          test "$(git rev-parse 'HEAD:e2e/sharedWordEntry.spec.ts')" = 'b914552bf6ed4c85234ba5fb43aaef62fa59b241'
+          test "$(git rev-parse 'HEAD:scripts/build-content.cjs')" = 'c2451ac0d86a1d1748211031b280a76d58acb3c4'
+          test "$(git rev-parse 'HEAD:scripts/check-exam-vocabulary.mjs')" = 'b7a4387d20d52803cf2f2757658bfbe953b94b65'
+          test "$(git rev-parse 'HEAD:src/components/HangmanGame.tsx')" = 'fbc395546f84e8b04cf58b1eba12fe5978586cc0'
+          test "$(git rev-parse 'HEAD:src/pages/SwedishSoundPlay.tsx')" = 'f0d17ee49a62a96ba0fd618de3d0abf138a4a961'
+          test "$(git rev-parse 'HEAD:src/test/soundRoundAutoplay.test.tsx')" = 'e2f2d490d7f0c12e8e2e35b965a973f1c9d7a1c6'
+          test "$(git rev-parse 'HEAD:src/test/swedishSoundPlayRuntime.test.tsx')" = '76d5ec13c15979932cf17b1efb4d272f6b845064'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate content
+        id: catalog
+        run: npm run content:build
+      - name: Build application for production browser tests
+        id: production
+        run: npm run build
+      - name: Install Chromium
+        id: chromium
+        run: npx playwright install --with-deps chromium
+      - name: Layout, Alla ord, and pupil links in both profiles
+        timeout-minutes: 19
+        env:
+          E2E_PRODUCTION: '1'
+        run: >-
+          npx playwright test --workers=2 --reporter=list
+          e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+          e2e/sharedWordEntry.spec.ts e2e/sharedWordLevels.spec.ts
+          e2e/teacher.spec.ts e2e/characterImages.spec.ts
+          e2e/feelingCoreReview.spec.ts e2e/feelingNextReview.spec.ts e2e/jobReview.spec.ts
+      - name: Remaining repository browser tests
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 17
+        env:
+          E2E_PRODUCTION: '1'
+        run: >-
+          npx playwright test --workers=2 --reporter=list
+          'e2e/(?!screenFit\.spec|mobilePortrait\.spec|startChoice\.spec|sharedWordEntry\.spec|sharedWordLevels\.spec|teacher\.spec|characterImages\.spec|feelingCoreReview\.spec|feelingNextReview\.spec|jobReview\.spec)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ordinary-release-browser-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
