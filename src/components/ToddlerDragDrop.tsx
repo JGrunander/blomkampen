@@ -61,14 +61,17 @@ const sizeClasses = {
 const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
+  const ghostRef = useRef<HTMLDivElement>(null);
+  const activePointer = useRef<number | null>(null);
   const [filledSlots, setFilledSlots] = useState<Set<number>>(new Set());
   const [shakeLetters, setShakeLetters] = useState<Set<string>>(new Set());
   const slotRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const keyboardRef = useRef<HTMLDivElement>(null);
   const { playCorrectSound } = useLetterSounds();
 
-  // Reset filled slots when word changes
-  useEffect(() => { setFilledSlots(new Set()); }, [word]);
+  // Reset filled slots and active drag when word changes.
+  useEffect(() => { setFilledSlots(new Set()); activePointer.current = null; setDragState(null); }, [word]);
+  useEffect(() => { if (gameOver) { activePointer.current = null; setDragState(null); } }, [gameOver]);
 
   // Sync with guessedLetters
   useEffect(() => {
@@ -127,9 +130,15 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
     if (!dragState || gameOver) return;
     const handleMove = (e: PointerEvent) => {
       e.preventDefault();
-      setDragState(prev => prev ? { ...prev, x: e.clientX, y: e.clientY } : null);
+      if (e.pointerId !== activePointer.current) return;
+      if (ghostRef.current) {
+        ghostRef.current.style.left = `${e.clientX}px`;
+        ghostRef.current.style.top = `${e.clientY}px`;
+      }
     };
     const handleUp = (e: PointerEvent) => {
+      if (e.pointerId !== activePointer.current) return;
+      activePointer.current = null;
       e.preventDefault();
       let matchedSlotIndex = -1;
 
@@ -137,7 +146,7 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
         if (matchedSlotIndex >= 0 || filledSlots.has(slotIndex)) return;
         if (word[slotIndex] !== dragState.letter) return;
         const r = slotEl.getBoundingClientRect();
-        const expand = 24;
+        const expand = 0;
         const ghostY = e.clientY;
         if (e.clientX >= r.left - expand && e.clientX <= r.right + expand && ghostY >= r.top - expand && ghostY <= r.bottom + expand) {
           matchedSlotIndex = slotIndex;
@@ -155,7 +164,7 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
           onGuess(ch);
         }
       } else {
-        const droppedOnSlot = [...slotRefs.current.values()].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 24 && e.clientX <= r.right + 24 && e.clientY >= r.top - 24 && e.clientY <= r.bottom + 24; });
+        const droppedOnSlot = [...slotRefs.current.values()].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
         if (droppedOnSlot) {
           if (onWrongDrop) onWrongDrop();
           else if (!word.includes(dragState.letter)) onGuess(dragState.letter);
@@ -165,7 +174,7 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
       }
       setDragState(null);
     };
-    const handleCancel = () => setDragState(null);
+    const handleCancel = (e: PointerEvent) => { if (e.pointerId === activePointer.current) { activePointer.current = null; setDragState(null); } };
     window.addEventListener("pointermove", handleMove, { passive: false });
     window.addEventListener("pointerup", handleUp);
     window.addEventListener("pointercancel", handleCancel);
@@ -177,11 +186,13 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
   }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent, letter: string) => {
-    if (gameOver) return;
+    if (gameOver || activePointer.current !== null) return;
     const hasUnfilledSlot = word.split("").some((ch, i) => ch === letter && !filledSlots.has(i));
     if (!hasUnfilledSlot && (word.includes(letter) || guessedLetters.has(letter))) return;
     e.preventDefault();
     e.stopPropagation();
+    activePointer.current = e.pointerId;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     setDragState({ letter, x: e.clientX, y: e.clientY });
   }, [gameOver, word, filledSlots, guessedLetters]);
 
@@ -374,6 +385,7 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
       {/* Floating drag ghost */}
       {dragState && createPortal(
         <div
+          ref={ghostRef}
           className="fixed pointer-events-none z-[9999]"
           style={{ left: dragState.x, top: dragState.y, transform: "translate(-50%, -50%)", cursor: "none" }}
         >
