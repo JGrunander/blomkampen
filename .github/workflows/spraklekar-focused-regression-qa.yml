@@ -1,4 +1,4 @@
-name: Spraklekar targeted regression QA
+name: Spraklekar diagnostic Vitest only (type gate remains red)
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run content:build
-      - name: Check actual candidate types
-        run: npx tsc --noEmit -p tsconfig.app.json
+      # Diagnostic continuation of run 46619400012: type check failed on exact SHA.
+      # No release approval; run only the previously skipped Vitest checks.
       - name: Run six repaired sound regression contracts
         run: npx vitest run src/test/soundTapAnswerReveal.test.tsx src/test/soundTapUndo.test.tsx src/test/finnishWholeBankSoundQA.test.ts src/test/icelandicOralRehearsal.test.ts src/test/swedishSoundPlayRuntime.test.tsx src/test/swedishSoundPlayModes.test.tsx --maxWorkers=2
