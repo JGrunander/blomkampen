@@ -1,0 +1,117 @@
+name: Spraklekar combined release QA 1846
+on:
+  push:
+    branches:
+      - draft/spraklekar-qa-20261201-1846
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3a4fa7816d86a537bc75695159da3c15178bf286'
+          persist-credentials: false
+      - name: Confirm exact application candidate and own blobs
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = '3a4fa7816d86a537bc75695159da3c15178bf286'
+          test "$(git rev-parse HEAD^)" = '881f120bbba40a10816d40f4b397b05afa4b4d20'
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD:src/content/beginnerEasyDeck.ts)" = '841357745dc7f26379203036e69ea4962b29d944'
+          test "$(git rev-parse HEAD:src/pages/BeginnerSoundPlay.tsx)" = '944e9167920ca3e89163a695031248ad3e15b64e'
+          test "$(git rev-parse HEAD:src/test/beginnerEasyDeck.test.ts)" = 'e60f26d02d64fad17f245fdf0722630a8ed76744'
+          test "$(git rev-parse HEAD:src/test/beginnerKeyboardPhysical.test.tsx)" = '45de4d37377cb6adca01cf921a716f4d0f2ce19e'
+          test "$(git rev-parse HEAD:src/test/newWordUndo.test.tsx)" = 'eb145bf3235e4b6aa84e269b147b8b64bb4f5f02'
+          test "$(git rev-parse HEAD:e2e/sharedSoundEntry.spec.ts)" = '340aaf2c060d90983f1a818f73d52b5692da4c0c'
+          test "$(git rev-parse HEAD:e2e/sharedBeginnerEntry.spec.ts)" = '6e6a924224308d22f3fcb5005d637cafd63cfdbc'
+          test "$(git rev-parse HEAD:src/content/beginnerWords.ts)" = '05d7b4738a781c7eb3187c195be1463a7cf6cb5d'
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate progress history
+        timeout-minutes: 6
+        run: node scripts/check-progress-history.cjs
+      - name: History and provenance tests
+        timeout-minutes: 6
+        run: node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+      - name: Install dependencies
+        timeout-minutes: 6
+        run: npm ci
+      - name: Build and validate content
+        timeout-minutes: 6
+        run: npm run content:build
+      - name: TypeScript
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Beginner deck and keyboard
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npx vitest run src/test/beginnerEasyDeck.test.ts src/test/beginnerKeyboardPhysical.test.tsx --maxWorkers=1
+      - name: Shared undo
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npx vitest run src/test/newWordUndo.test.tsx --maxWorkers=1
+      - name: Sound bank regression diagnostic
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npx vitest run src/test/playableSoundRounds.test.ts --reporter=verbose --maxWorkers=1
+      - name: Responsive and sound entry unit tests
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npx vitest run src/test/gameScreenFit.test.tsx src/test/swedishSoundPlayRuntime.test.tsx --maxWorkers=1
+      - name: Country-specific exam vocabulary
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: node scripts/check-exam-vocabulary.mjs
+      - name: Saved word reviews and geography
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: node scripts/check-workstream-content.cjs
+      - name: Multilingual word links
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npm run content:test-sync
+      - name: Build production app
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npm run build
+      - name: Install Chromium
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npx playwright install --with-deps chromium
+      - name: Discover full browser tests
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        run: npx playwright test --list
+      - name: Both sound entry surfaces
+        if: ${{ !cancelled() }}
+        timeout-minutes: 7
+        run: E2E_PRODUCTION=1 npx playwright test --reporter=list e2e/sharedSoundEntry.spec.ts e2e/sharedBeginnerEntry.spec.ts
+      - name: Responsive browser checks
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: E2E_PRODUCTION=1 npx playwright test --reporter=list e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+      - name: Full unit test gate
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: npm test -- --reporter=default
+      - name: Full end-to-end gate
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: E2E_PRODUCTION=1 npm run test:e2e -- --reporter=list
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-browser-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
