@@ -571,7 +571,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       </div>
       <>
         <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
-      <div className="sound-play-compact-actions mx-auto grid w-fit max-w-full items-center gap-1 [--hear-height:3rem] sm:[--hear-height:3.5rem]" style={{gridTemplateColumns:"minmax(0, 198px) minmax(0, max-content) minmax(0, 198px)"}}>
+      <div className="sound-play-compact-actions mx-auto grid w-fit max-w-full items-center gap-1 [--hear-height:3rem] sm:[--hear-height:3.5rem]" style={{gridTemplateColumns:"minmax(0, 216px) minmax(0, max-content) minmax(0, 216px)"}}>
         <div className="min-w-0 w-full flex justify-end">
           <p role="status" aria-live="polite" aria-atomic="true" className={`flex min-h-[calc(var(--hear-height)*0.9)] w-full max-w-[108px] min-w-0 items-center justify-center gap-1 rounded-xl border-2 px-1 text-xs font-extrabold leading-tight [overflow-wrap:anywhere] ${feedback ? solved ? "border-[#68b876] bg-gradient-to-br from-[#ecfccb] to-[#bbf7d0] text-[#14532d]" : "border-[#f59e0b] bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] text-[#92400e]" : "invisible"}`}>
             {feedback && <>
@@ -586,7 +586,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
         </button>
-        <div className="grid min-w-0 grid-cols-[minmax(0,108px)_max-content] items-center">
+        <div className="grid min-w-0 grid-cols-2 items-center">
           <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative mx-auto flex h-[calc(var(--hear-height)*0.9)] min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
             <span ref={nextTextRef} aria-hidden="true" className="text-xs font-black sm:text-sm" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{nextLabel}</span>
             <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-base leading-none sm:h-5 sm:w-5 sm:text-xl" aria-hidden="true">
