@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 const LanguagePractice=lazyWithReload(()=>import("./pages/LanguagePractice"));
 import Index from "./pages/Index";
+const SharedEdition = lazyWithReload(() => import("./pages/SharedEdition"));
 const DevPanel=lazyWithReload(()=>import("./pages/dev/DevPanel"));
 const Docs=lazyWithReload(()=>import("./pages/Docs"));
 const Teckensprak=lazyWithReload(()=>import("./pages/Teckensprak"));
@@ -27,6 +28,7 @@ const App = () => (
       <BrowserRouter>
         <Suspense fallback={<p className="p-6" role="status">Laddar…</p>}><Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/dela/*" element={<SharedEdition />} />
           <Route path="/oversikt" element={<DevPanel />} />
           <Route path="/docs/*" element={<Docs />} />
           <Route path="/teckensprak" element={<Teckensprak />} />
