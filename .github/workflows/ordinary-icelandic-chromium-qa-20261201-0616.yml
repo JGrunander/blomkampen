@@ -1,0 +1,191 @@
+name: Ordinary Icelandic two-way Chromium QA
+
+on:
+  push:
+    branches:
+      - draft/ordinary-icelandic-chromium-qa-20261201-0616
+
+permissions:
+  contents: read
+
+jobs:
+  ordinary-icelandic-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Check out the exact application candidate
+        uses: actions/checkout@v4
+        with:
+          ref: bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2
+          persist-credentials: false
+
+      - name: Confirm checkout and absence of a release approval
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "bf813cd8306b2e3cd5d877a347e4f24ce6ba58e2"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Build the unchanged candidate with its release gate closed
+        run: npm run build
+
+      - name: Make a disposable fixture using the existing source and simulated test review
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const load = require('./scripts/load-content-module.cjs');
+          const {buildIcelandicStartBank} = require('./scripts/icelandic-startbank-catalog.cjs');
+          const {icelandicOrdinaryReleaseDigests, prepareIcelandicOrdinaryPublication} = require('./scripts/icelandic-ordinary-publication.cjs');
+          const {review} = load('src/test/fixtures/icelandicLaunch.ts');
+          const {resolveBuiltIcelandicOrdinaryLaunch} = load('src/content/icelandicOrdinaryRelease.ts');
+          const {createIcelandicOrdinaryRoundPicker} = load('src/content/icelandicOrdinaryRounds.ts');
+          const bankPath = './src/content/published.json';
+          const ordinary = require(bankPath);
+          assert.equal(ordinary.icelandicOrdinaryRelease, undefined);
+          assert(!ordinary.entries.some(row => row.language === 'is'));
+          const draft = buildIcelandicStartBank(ordinary);
+          const release = prepareIcelandicOrdinaryPublication(ordinary, draft, {
+            schemaVersion: 1, ...icelandicOrdinaryReleaseDigests(ordinary, draft), review,
+          });
+          const launch = resolveBuiltIcelandicOrdinaryLaunch(ordinary, release);
+          assert(launch);
+          const picker = createIcelandicOrdinaryRoundPicker(launch.bank, launch.review, launch.levels, () => 0);
+          const expected = {};
+          for (const [words, clues] of [['is','sv'], ['sv','is']]) {
+            const count = picker.countWords(words, 'easy');
+            assert(count > 1);
+            expected[words] = Array.from({length: count}, () => picker(words, clues, 'easy'));
+            assert.equal(new Set(expected[words].map(round => round.entryId)).size, count);
+            console.log(words, clues, 'distinct easy fixture rounds:', count);
+          }
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'icelandic-expected.json'), JSON.stringify(expected));
+          fs.writeFileSync(bankPath, JSON.stringify({...ordinary, icelandicOrdinaryRelease: release}));
+          assert(!fs.existsSync('content/reviews/icelandic-ordinary-release.json'));
+          console.log('Simulated review is confined to generated browser fixture data.');
+          JS
+          npx vite build --outDir "$RUNNER_TEMP/icelandic-fixture-dist"
+
+      - name: Follow the player path with the gate closed and with the fixture
+        shell: bash
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 8080 --strictPort > "$RUNNER_TEMP/ordinary-preview.log" 2>&1 &
+          normal_server=$!
+          npm run preview -- --host 127.0.0.1 --port 8081 --strictPort --outDir "$RUNNER_TEMP/icelandic-fixture-dist" > "$RUNNER_TEMP/fixture-preview.log" 2>&1 &
+          fixture_server=$!
+          trap 'cat "$RUNNER_TEMP/ordinary-preview.log" "$RUNNER_TEMP/fixture-preview.log"; kill "$normal_server" "$fixture_server" 2>/dev/null || true' EXIT
+          timeout 45 bash -c 'until curl --fail --silent --output /dev/null http://127.0.0.1:8080/ && curl --fail --silent --output /dev/null http://127.0.0.1:8081/; do sleep 1; done'
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { chromium, expect } from '@playwright/test';
+
+          const expected = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/icelandic-expected.json','utf8'));
+          const normalize = s => s.normalize('NFC').replace(/\s+/gu, ' ').trim();
+          const browser = await chromium.launch();
+          const keyboard = page => page.locator('[data-game-keyboard]');
+          async function visit(port, query = '') {
+            const page = await browser.newPage({ viewport: { width: 1180, height: 820 }, reducedMotion: 'reduce' });
+            page.setDefaultTimeout(15000);
+            page.on('pageerror', error => console.error('Browser error:', error.message));
+            await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
+            await page.goto('http://127.0.0.1:' + port + '/?mode=words&lang=sv' + query, {
+              waitUntil: 'domcontentloaded', timeout: 50000,
+            });
+            await keyboard(page).waitFor({state: 'visible', timeout: 35000});
+            return page;
+          }
+          const toggle = (page, prefix, language) => page.getByRole('button', {name: prefix + ': ' + language, exact: true});
+          const icelandicMenu = page => page.getByRole('button', {name: 'Íslenska', exact: true});
+          const clue = page => page.locator('.game-hint-card .hint-clue-text');
+
+          async function chooseVague(page) {
+            const settings = page.getByRole('button', {name: 'Spelinställningar', exact: true});
+            await settings.click();
+            const panel = page.locator('[data-game-settings-overlay]');
+            await panel.getByRole('button', {name: /^Ändra svårighetsgrad/}).click();
+            await page.getByRole('button', {name: 'Vaga', exact: true}).click();
+            await page.keyboard.press('Escape');
+            if (await panel.isVisible()) await settings.click();
+          }
+
+          const errors = [];
+          async function check(name, run) {
+            try { await run(); console.log(name, 'passed'); }
+            catch (err) { console.error(name, err); errors.push(err); }
+          }
+
+          try {
+            await check('Closed release gate in both menus', async () => {
+              const page = await visit(8080, '&preview=1&icelandicOrdinaryRelease=approved');
+              try {
+                for (const label of ['Ord på','Ledtråd på']) {
+                  const menu = toggle(page,label,'Svenska');
+                  await menu.click();
+                  await expect(page.getByRole('button', {name:'English',exact:true})).toBeVisible();
+                  await expect(icelandicMenu(page)).toHaveCount(0);
+                  await menu.click();
+                }
+              } finally { await page.close(); }
+            });
+
+            for (const [words, clues, menuName] of [['is','sv','Ord på'],['sv','is','Ledtråd på']]) {
+              await check(words + ' words / ' + clues + ' clues', async () => {
+                const page = await visit(8081);
+                try {
+                  await toggle(page,menuName,'Svenska').click();
+                  const option = icelandicMenu(page);
+                  await expect(option.getByText('Íslenska',{exact:true})).toBeVisible();
+                  await expect(option.locator('image')).toHaveAttribute('href','/flags/is.svg');
+                  await option.click();
+                  const wordName = words === 'is' ? 'Íslenska' : 'Svenska';
+                  const clueName = clues === 'is' ? 'Íslenska' : 'Svenska';
+                  await expect(toggle(page,'Ord på',wordName)).toBeVisible();
+                  await expect(toggle(page,'Ledtråd på',clueName)).toBeVisible();
+                  await expect(toggle(page,menuName,'Íslenska').locator('image')).toHaveAttribute('href','/flags/is.svg');
+                  await expect(clue(page)).toHaveAttribute('lang',clues);
+                  await expect(keyboard(page).getByRole('button',{name:'Þ',exact:true})).toHaveCount(words === 'is' ? 1 : 0);
+
+                  const direct = normalize(await clue(page).innerText());
+                  await chooseVague(page);
+                  const vague = normalize(await clue(page).innerText());
+                  const matches = expected[words].filter(row => normalize(row.hint) === direct && normalize(row.vagueHint) === vague);
+                  assert.equal(matches.length,1, 'Expected exactly one reviewed-source round for both shown clues');
+                  const round = matches[0];
+                  console.log('Actual round ID:', round.entryId, 'direct and vague verified');
+                  for (const key of new Set([...round.word].filter(c => /\p{L}/u.test(c)))) {
+                    await keyboard(page).getByRole('button',{name:key,exact:true}).click();
+                  }
+                  const result = page.getByRole('dialog');
+                  const facit = result.getByText(round.word,{exact:true});
+                  await expect(facit).toBeVisible();
+                  await expect(facit).toHaveAttribute('lang',words);
+                  await result.getByRole('button',{name:'Nästa',exact:true}).click();
+                  await expect(result).toHaveCount(0);
+                  await expect(toggle(page,'Ord på',wordName)).toBeVisible();
+                  await expect(toggle(page,'Ledtråd på',clueName)).toBeVisible();
+                  await expect(clue(page)).toHaveAttribute('lang',clues);
+                  const next = normalize(await clue(page).innerText());
+                  assert(expected[words].some(row => row.entryId !== round.entryId && normalize(row.vagueHint) === next),
+                    'Next did not select another round from the same deck');
+                  console.log('Verified facit and next round:', round.entryId);
+                } finally { await page.close(); }
+              });
+            }
+          } finally {
+            await browser.close();
+          }
+          if (errors.length) throw new AggregateError(errors, 'Icelandic browser probes');
+          JS
+          test ! -e content/reviews/icelandic-ordinary-release.json
