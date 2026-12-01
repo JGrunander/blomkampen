@@ -3,7 +3,7 @@ import { localSoundPlay } from "@/content/localSoundPlay";
 import CategoryLabel from './CategoryLabel';
 import ShareCategories from './ShareCategories';
 import {selectionIds, type SharedSignSettings} from '@/utils/categorySharing';
-import {Fragment, useMemo, useState} from 'react';
+import {Fragment, useId, useMemo, useState} from 'react';
 import {ArrowDown, ArrowRight, Check, ChevronDown, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
@@ -20,6 +20,7 @@ const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
 function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
+ const shareHeadingId = useId();
  const local = localSoundPlay(language);
  const soundPlayName = soundPlayDisplayName(language);
  const soundIcon = local?.icon ?? (language === 'en' ? '🎧' : '');
@@ -90,8 +91,11 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
    </div>
    <div className="category-picker-footer" style={{maxHeight:"45dvh",overflowY:"auto"}}>
     <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&<span className="category-picker-chip">{soundPlayName}</span>}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
-    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?soundPlayName:custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
-    {!draftSoundPlay&&<ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={reduced ? '/dela' : undefined} label={label(draft)} disabled={custom&&draft.type==='all'}/>}
+    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{background:"#00796b",color:"#fff",minHeight:60,fontSize:"1.2em",fontWeight:700,opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?soundPlayName:custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
+    {!draftSoundPlay&&<section aria-labelledby={shareHeadingId} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
+     <h3 id={shareHeadingId} className="text-xl font-bold text-[#4c186c] dark:text-purple-100">{language === 'sv' ? 'Dela övningen' : 'Share the exercise'}</h3>
+     <ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={reduced ? '/dela' : undefined} label={label(draft)} disabled={custom&&draft.type==='all'}/>
+    </section>}
    </div>
    </Dialog.Content>
   </Dialog.Portal>
