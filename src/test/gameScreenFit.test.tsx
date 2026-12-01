@@ -15,11 +15,9 @@ describe('landscape canvas width', () => {
   it.each([[390,844],[844,390],[740,600]])('preserves the phone canvas at %s × %s', (width,height) => {
     expect(gameCanvasWidth(width,height,'word')).toBe(width);
   });
-  it('caps the ordinary portrait canvas', () => {
+  it('retains portrait and Bornholmslek width limits', () => {
     expect(gameCanvasWidth(1200,1600,'word')).toBe(1000);
-  });
-  it('retains the Bornholmslek width limit', () => {
-    expect(gameCanvasWidth(1920,1080,'sound')).toBe(1100);
+    expect(gameCanvasWidth(1920,1080,'sound')).toBe(1000);
   });
 });
 
@@ -36,11 +34,12 @@ describe('screen-fit bounds', () => {
   it('caps enlargement on very large monitors', () => {
     expect(gameFitScale({ ...metrics, width: 3840, availableHeight: 2160 })).toBe(150);
   });
-  it('allows overflow rather than shrinking readable controls', () => {
+  it('keeps the readability floor when the screen is too short', () => {
     expect(gameFitScale({ ...metrics, availableHeight: 300 })).toBe(80);
   });
-  it('does not replace the established phone scale', () => {
+  it('caps phone scale and preserves its readability floor', () => {
     expect(gameFitScale({ ...metrics, large: false })).toBe(100);
+    expect(gameFitScale({ ...metrics, large: false, availableHeight: 300 })).toBe(85);
   });
   it('handles an unmeasured canvas', () => {
     expect(gameFitScale({ ...metrics, contentHeight: 0 })).toBe(100);
@@ -137,10 +136,10 @@ describe('live layout measurement', () => {
 
 
 describe('Bornholmslek fit profile', () => {
-  it('fits a tall exercise by reducing scale while leaving the ordinary game unchanged', () => {
+  it('fits tall exercises in both profiles', () => {
     const tall = { ...metrics, availableHeight: 720, contentHeight: 850 };
     expect(gameFitScale({ ...tall, profile: 'sound' })).toBe(84);
-    expect(gameFitScale({ ...tall, profile: 'word' })).toBe(100);
+    expect(gameFitScale({ ...tall, profile: 'word' })).toBe(84);
     expect(850 * .84).toBeLessThanOrEqual(720);
   });
   it('keeps the sound profile within its readable lower bound', () => {
