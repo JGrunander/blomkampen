@@ -154,7 +154,7 @@
   gap: var(--control-gap);
   display: grid;
   grid-auto-flow: column;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, auto));
   grid-auto-columns: max-content;
   padding-block: clamp(12px, 2dvh, 20px);
 }
@@ -168,7 +168,6 @@
 .main-keyboard-controls > .keyboard-layout-switch,
 .main-keyboard-controls > .drag-keyboard-layout-switch,
 .main-keyboard-controls > .round-word-actions > button:first-child {
-  width: 100%;
   min-width: 0;
 }
 .main-keyboard-controls > .round-word-actions > button:first-child > span:last-child {
@@ -183,6 +182,10 @@
   order: 2;
   margin-inline-start: var(--control-gap);
   justify-self: start;
+}
+/* Center the visible controls when there is no return arrow. */
+.main-keyboard-controls:not(:has(> [data-round-back])) > .round-word-actions > button[aria-hidden="true"] {
+  display: none;
 }
 /* Keep the grid width fixed and move the hidden undo button past the arrow. */
 .main-keyboard-controls:has(> [data-round-back]) > .round-word-actions > button[aria-hidden="true"] {

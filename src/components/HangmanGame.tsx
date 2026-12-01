@@ -1,4 +1,4 @@
-import RoundUndoButton from "@/components/RoundUndoButton";
+import RoundWordActions from "@/components/RoundWordActions";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { cancelSpeech } from "@/utils/speechHelper";
 import GameStartChoice from './GameStartChoice';
@@ -20,7 +20,7 @@ const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef, useId } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
-import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, RotateCcw, Volume2, VolumeOff, Settings, ChevronDown } from "lucide-react";
+import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, Volume2, VolumeOff, Settings, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
@@ -1174,16 +1174,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const newWordLabel = gameText(language, "Nytt ord", "New word", "Нова реч");
   const undoNewWordLabel = gameText(language, "Ångra", "Undo", "Поништи");
   const newWordControl = (
-    <div className="round-word-actions inline-flex min-w-0 items-center">
-      <button type="button" onClick={handleNewWord} aria-label={newWordLabel} title={newWordLabel}
-        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
-        <span aria-hidden="true" className="new-word-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-400 shadow-sm sm:h-8 sm:w-8">
-          <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
-        </span>
-        <span className="whitespace-nowrap">{newWordLabel}</span>
-      </button>
-      <RoundUndoButton available={newWordUndo.canUndo} label={undoNewWordLabel} onClick={handleUndoNewWord} />
-    </div>
+    <RoundWordActions label={newWordLabel} undoLabel={undoNewWordLabel}
+      onNewWord={handleNewWord} canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
   );
 
   return (
@@ -1884,25 +1876,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
                 {/* Sign alphabet drag mode toggle + Keyboard/DragDrop */}
                 {currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode ? (
-                  <>
-                    <div className="flex items-center justify-center mb-2">
-                      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={startNewGame}
-                          className="h-10 sm:h-11 px-3.5 rounded-full bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-1.5 transition-all duration-200"
-                        >
-                          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
-                            <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
-                          </div>
-                          <span className="font-bold text-amber-700 text-xs sm:text-sm">
-                            {gameText(language, "Ny", "New", "Ново")}
-                          </span>
-                        </Button>
-                      </motion.div>
-                    </div>
                     <ToddlerDragDrop
+                      newWordControl={newWordControl}
                       key={currentWord.word}
                       onWrongDrop={withoutFailure ? undefined : () => { if (!gameOver) { playWrongSound(); setWrongGuesses(n => n + 1); } }}
                       showSignToggle={true}
@@ -1917,7 +1892,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                       onRowCountChange={setKeyboardRowCount}
                       userSetRowCount={userSetRowCount}
                     />
-                  </>
                 ) : (
                   <Keyboard newWordControl={newWordControl} key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                     extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}

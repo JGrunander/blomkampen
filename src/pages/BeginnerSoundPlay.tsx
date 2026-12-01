@@ -1,7 +1,7 @@
-import RoundUndoButton from "@/components/RoundUndoButton";
+import RoundWordActions from "@/components/RoundWordActions";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw, Volume2 } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
 import { shuffled } from "@/content/soundRoundQueue";
@@ -220,9 +220,11 @@ export default function BeginnerSoundPlay({
         wrongGuesses={wrongGuesses} maxWrong={6} gameWon={won} sad={!won && wrongGuesses > 0} scale={1} />
     </div></div>
 
-    <div className="beginner-answer answer-and-mistakes flex flex-wrap items-end justify-center gap-4">
-      <WordDisplay language={language} word={answer} guessedLetters={guessedLetters} gameOver={won} />
-      <div className="flex flex-col items-center gap-1 text-xs font-bold text-red-500">
+    <div className="beginner-answer answer-and-mistakes grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-x-2 sm:gap-x-4">
+      <div className="col-start-2">
+        <WordDisplay language={language} word={answer} guessedLetters={guessedLetters} gameOver={won} />
+      </div>
+      <div className="flex flex-col items-center justify-self-start gap-1 text-xs font-bold text-red-500">
         <span className="rounded-full bg-red-500 px-3 py-1 text-white">FEL</span>
         <span aria-label={wrongGuesses + " fel av två möjliga"}>{Array.from({length:2}, (_,i) => i < wrongGuesses ? "🔴" : "◯").join(" ")}</span>
       </div>
@@ -243,14 +245,8 @@ export default function BeginnerSoundPlay({
 
     <div className="beginner-keyboard w-full">
       <Keyboard newWordControl={
-        <div className="round-word-actions inline-flex min-w-0 items-center">
-          <button type="button" onClick={handleNewWord}
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
-            <RotateCcw aria-hidden="true" className="h-6 w-6 rounded-full bg-amber-500 p-1" strokeWidth={3} />
-            <span className="whitespace-nowrap">Nytt ord</span>
-          </button>
-          <RoundUndoButton available={newWordUndo.canUndo} label="Ångra" onClick={handleUndoNewWord} />
-        </div>
+        <RoundWordActions label="Nytt ord" undoLabel="Ångra" onNewWord={handleNewWord}
+          canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
       } language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
         onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
         userSetRowCount={true} visibleLetters={choices} />

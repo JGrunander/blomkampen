@@ -1,3 +1,8 @@
+# Originalspelet och delningssidan
+
+- Gör spel- och gränssnittsändringar i de gemensamma komponenter som huvudspelet och `/dela` använder. Delningssidan begränsar ingångar och synliga spelval och återanvänder funktionerna för de lägen som visas.
+- Kontrollera berörda flöden från både huvudspelet och delningssidan när gemensam spelkod ändras.
+
 # Framtida utvecklingssynk för /oversikt – beslut 2026-11-20
 
 - Rapportera utvecklingsframsteg på två **separata** sätt: (1) Git-commits som kodändringar med spårbar SHA, och (2) verifierade arbetsrapporter med mått för publicerade ord, granskade ledtrådar, Bornholmslek-grunduppgifter, ljudfiler och tester. Att kod har sparats är inte bevis för att den testats eller publicerats.
