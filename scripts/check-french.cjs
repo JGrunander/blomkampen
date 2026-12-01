@@ -1,20 +1,8 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
-const {root,readReviewedBank,assertValid}=require('./content-tools.cjs');
+const assert=require('node:assert/strict');
+const {assertValid}=require('./content-tools.cjs');
 const examProfiles=require('../src/content/examProfiles.json');
-const cache=new Map();
-function load(file){
- if(cache.has(file))return cache.get(file);
- if(file.endsWith('.json'))return JSON.parse(fs.readFileSync(file,'utf8'));
- const exports={};cache.set(file,exports);
- const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX}}).outputText;
- vm.runInNewContext(code,{exports,Intl,TextEncoder,TextDecoder,btoa,atob,require:(name)=>{
-  if(!name.startsWith('.')&&!name.startsWith('@/'))return require(name);
-  let target=name.startsWith('@/')?path.join(root,'src',name.slice(2)):path.resolve(path.dirname(file),name);
-  if(!path.extname(target))target+='.ts';return load(target);
- }},{timeout:5000});return exports;
-}
-const moduleTS=(file)=>load(path.join(root,file));
-const bank=readReviewedBank();assertValid(bank);
+const moduleTS = require('./load-content-module.cjs');
+const bank=moduleTS('src/content/runtime.ts').publishedCatalog;assertValid({...bank,packageId:require('../src/content/catalog/meta.json').packageId});
 const {equivalentEntry,exerciseHint}=moduleTS('src/content/exercises.ts');
 const {practiceText}=moduleTS('src/content/practiceLocale.ts');
 assert.equal(practiceText('fr','Rätt!'),'Correct !');
@@ -45,8 +33,11 @@ for(const e of french){
   const hint=exerciseHint(bank,e,lang);assert.ok(hint?.hint,e.entryId+' '+lang);
   if(e.exerciseType==='vocabulary'){
    assert.ok(hint.vagueHint);assert.notEqual(hint.vagueHint,hint.hint);
-   if(!e.entryId.startsWith('extension.')){const peer=equivalentEntry(bank,e,lang);assert.ok(peer);
-   assert.equal(exerciseHint(bank,peer,'fr').hint,e.hint);}
+   if(e.hintTranslations?.[lang]){
+    assert.equal(hint.hint,e.hintTranslations[lang].hint);
+    assert.equal(hint.vagueHint,e.hintTranslations[lang].vagueHint);
+   }else if(!e.entryId.startsWith('extension.')){const peer=equivalentEntry(bank,e,lang);assert.ok(peer);
+   assert.equal(exerciseHint(bank,peer,'fr').hint,peer.language !== 'fr' && peer.hintTranslations?.fr ? peer.hintTranslations.fr.hint : e.hint);}
   }else if(e.exerciseType==='grammar-completion'&&lang!=='fr')assert.equal(equivalentEntry(bank,e,lang),null);
  }
 }
@@ -70,4 +61,5 @@ for(const row of Object.values(translations))assert.ok(row.fr?.trim());
 const list={id:'test',name:'Français',lang:'fr',game:'hangman',words:[{word:'cœur',hint:'Organe'}],createdAt:0};
 const decoded=decodeWordlist(encodeWordlist(list));assert.equal(decoded.lang,'fr');assert.equal(toWordData(decoded)[0].word,'CŒUR');assert.equal(toWordData(decoded)[0].inputAlphabetId,'fr');
 console.log(`French: ${vocabulary.length} vocabulary entries, 47 native grammar exercises and shared Swedish sign support; accents, independent hints, filters and teacher QR round-trip passed.`);
+
 

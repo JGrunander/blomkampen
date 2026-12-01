@@ -1,7 +1,7 @@
 import { isContentLanguage } from "@/content/languages";
 import type { ContentLanguage } from "@/content/validation";
 import { normalizeLetter, isWordSeparator } from "./letterInput";
-import { alphabetFor } from "./gameLanguageRules";
+import { alphabetFor } from "./gameAlphabet";
 import type { WordData } from "@/data/swedishWords";
 
 export type GameMode =
