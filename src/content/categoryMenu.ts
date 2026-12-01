@@ -78,8 +78,11 @@ const sharedHiddenCategoryIds = new Set(publishedCatalog.categories
  })
  .map(category => category.id));
 
+const characterNames: WordFilter = {type:'category',categoryKey:'person-names'};
+
 export function sharedEditionWords(language: ContentLanguage) {
  return publishedWords(language).filter(word => !word.geoEntityId && word.exerciseType !== 'nursery-lyric'
+  && !wordMatchesFilter(word,characterNames)
   && !word.categoryIds?.some(id => sharedHiddenCategoryIds.has(id)));
 }
 
@@ -87,8 +90,7 @@ export function buildCategoryMenu(language: ContentLanguage, reduced = false) {
  const words = reduced ? sharedEditionWords(language) : publishedWords(language);
  const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],gymnasium:[],early:[],signs:[]};
  const examples=(filter:WordFilter)=>[...new Set(words.filter(w=>wordMatchesFilter(w,filter)).map(w=>w.word.toLocaleLowerCase(publishedCatalog.languageVariants[language].locale)))].slice(0,2).join(' · ');
- const names: WordFilter = {type:'category',categoryKey:'person-names'};
- if(words.some(word=>wordMatchesFilter(word,names))) groups.themes.push({id:'person-names',label:categoryMenuText(language).names,filter:names});
+ if(!reduced && words.some(word=>wordMatchesFilter(word,characterNames))) groups.themes.push({id:'person-names',label:categoryMenuText(language).names,filter:characterNames});
  const classes=grammarProfiles[language].classes;
  for(const wordClass of classes){
   const filter:WordFilter={type:'wordclass',wordClass};
