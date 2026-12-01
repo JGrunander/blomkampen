@@ -87,7 +87,7 @@ interface HangmanGameProps {
   forcedHintLanguage?: HintLanguage;
   /** Localized return label supplied by the teacher-sharing route. */
   teacherBackLabel?: string;
-  sharedEdition?: 'words' | 'sound' | 'sign-alphabet' | 'sign-common';
+  sharedEdition?: 'words' | 'sound' | 'sign-alphabet' | 'sign-common' | 'sign-mixed';
 }
 
 function PageScaleSlider({ value, commit, label, onActivity }: {
@@ -163,8 +163,11 @@ function PageScaleSlider({ value, commit, label, onActivity }: {
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel, sharedEdition }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
-  const signCategory = sharedEdition === 'sign-alphabet' ? 'Teckenspråk Alfabet'
-    : sharedEdition === 'sign-common' ? 'Teckenspråk Vanliga' : undefined;
+  const signAlphabet = { type: 'category', categoryKey: 'Teckenspråk Alfabet' } as const;
+  const signCommon = { type: 'category', categoryKey: 'Teckenspråk Vanliga' } as const;
+  const signFilter: WordFilter | undefined = sharedEdition === 'sign-alphabet' ? signAlphabet
+    : sharedEdition === 'sign-common' ? signCommon
+    : sharedEdition === 'sign-mixed' ? { type: 'multi', selections: [signAlphabet, signCommon] } : undefined;
   const isSharedCategory = !sharedEdition && !hasCustomWords && new URLSearchParams(window.location.search).has("category");
 
   const shuffledPicker = useRef(createShuffledWordPicker<WordData>());
@@ -384,15 +387,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
 
 
-  const [wordFilter, setWordFilter] = useState<WordFilter>(() => signCategory
-    ? { type: 'category', categoryKey: signCategory }
-    : mainGameWordFilter());
-  const requestedEntry = !customWords && (!sharedEdition || signCategory)
+  const [wordFilter, setWordFilter] = useState<WordFilter>(() => signFilter ?? mainGameWordFilter());
+  const requestedEntry = !customWords && (!sharedEdition || signFilter)
     ? publishedWords(language).find(entry => entry.entryId === new URLSearchParams(window.location.search).get('entry')
-      && (!signCategory || wordMatchesFilter(entry, wordFilter)))
+      && (!signFilter || wordMatchesFilter(entry, wordFilter)))
     : undefined;
   const [difficulty, setDifficulty] = useState<WordLevelSelection>(() => {
-    if (signCategory) {
+    if (signFilter) {
       return requestedEntry?.difficulty ?? WORD_LEVELS.find(level => eligibleGameplayWords(publishedWords(language), level, language, wordFilter).length) ?? DEFAULT_DIFFICULTY;
     }
     return requestedEntry?.difficulty ?? (customWords?.length && !customWords.some(w => w.difficulty === 'easy') ? 'hard' : DEFAULT_DIFFICULTY);
@@ -1187,7 +1188,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   return (
     <div data-screen-layout={screenFit.large ? "large" : "mobile"} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
-      {!signCategory && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && <GameStartChoice
+      {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && <GameStartChoice
         language={language}
         onOpenChange={setStartDialogOpen}
         onChoose={game => {
@@ -1342,7 +1343,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           {!hasCustomWords && (
             <>
-              {!signCategory && !soundPlay && <LanguageSelector language={language} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
+              {!signFilter && !soundPlay && <LanguageSelector language={language} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
               {soundPlay && <LanguageSelector language={language} onLanguageChange={value => {
                 setMobileGameSettingsOpen(false);
                 if (value === language) return;
@@ -1351,7 +1352,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               }} />}
               <div className="relative min-w-0 max-w-full">{<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
 <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
-{!signCategory && <GameCategorySelector
+{!signFilter && <GameCategorySelector
                 signPracticePath={sharedEdition ? "/dela/teckensprak" : undefined}
                 language={language}
                 hintLanguage={hintLanguage}

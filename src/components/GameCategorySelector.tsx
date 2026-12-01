@@ -43,7 +43,7 @@ function CategoryPicker({signPracticePath,soundPlay,onSoundPlay,language,hintLan
   const next=selected(filter)?current.filter(f=>!sameMenuFilter(f,filter)):[...current,filter];
   setDraft(next.length===0?{type:'all'}:next.length===1?next[0]:{type:'multi',selections:next});
  };
- const card=(option:MenuOption)=><button type="button" key={option.id} className="category-choice" aria-pressed={selected(option.filter)} onClick={()=>choose(option.filter)}><span className="category-choice-copy"><span><CategoryLabel label={option.label} categoryKey={option.filter.type==='category'?option.filter.categoryKey:undefined}/></span>{option.example&&<small>{option.example}</small>}</span>{selected(option.filter)&&<Check size={17} aria-hidden="true"/>}</button>;
+ const card=(option:MenuOption)=><CategoryChoice key={option.id} option={option} selected={selected(option.filter)} onChoose={()=>choose(option.filter)} />;
  return <Dialog.Root open={open} onOpenChange={changeOpen}>
   <Dialog.Trigger asChild><button type="button" className="category-picker-trigger"><span>{soundPlay && soundIcon && <span className="bornholm-category-icon" aria-hidden="true">{soundIcon}</span>}<CategoryLabel label={soundPlay ? soundPlayName : label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
   <Dialog.Portal>
@@ -87,3 +87,17 @@ function CategoryPicker({signPracticePath,soundPlay,onSoundPlay,language,hintLan
 
 
 
+
+export function CategoryChoice({ option, selected, onChoose }: {
+ option: MenuOption;
+ selected: boolean;
+ onChoose: () => void;
+}) {
+ return <button type="button" className="category-choice" aria-pressed={selected} onClick={onChoose}>
+  <span className="category-choice-copy">
+   <span><CategoryLabel label={option.label} categoryKey={option.filter.type==='category'?option.filter.categoryKey:undefined}/></span>
+   {option.example && <small>{option.example}</small>}
+  </span>
+  {selected && <Check size={17} aria-hidden="true"/>}
+ </button>;
+}

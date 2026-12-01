@@ -1,13 +1,17 @@
-import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import HangmanGame from "@/components/HangmanGame";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { CategoryChoice } from "@/components/GameCategorySelector";
+import { buildCategoryMenu, categoryMenuText } from "@/content/categoryMenu";
 import Teckensprak from "./Teckensprak";
 
 const root = "/dela";
 const sign = `${root}/teckensprak`;
 
-function SharedGame({ mode }: { mode: "words" | "sound" | "sign-alphabet" | "sign-common" }) {
+function SharedGame({ mode }: { mode: "words" | "sound" | "sign-alphabet" | "sign-common" | "sign-mixed" }) {
   const { search } = useLocation();
-  const isSign = mode === "sign-alphabet" || mode === "sign-common";
+  const isSign = mode.startsWith("sign-");
 
   return (
     <>
@@ -22,14 +26,33 @@ function SharedGame({ mode }: { mode: "words" | "sound" | "sign-alphabet" | "sig
 }
 
 function SignPractice() {
+  const navigate = useNavigate();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [options] = useState(() => buildCategoryMenu("sv").signs.map(option => ({
+    ...option,
+    path: option.filter.type === "category" && option.filter.categoryKey === "Teckenspråk Alfabet" ? "alfabet" : "vanliga-tecken",
+  })));
+  const text = categoryMenuText("sv");
+  const destination = selected.length === 2 ? "blandat" : selected[0];
+
   return (
-    <>
-      <nav className="mx-auto flex max-w-5xl flex-wrap gap-3 p-4" aria-label="Teckenspråksövningar">
-        <Link className="rounded-full bg-primary px-4 py-3 font-semibold text-primary-foreground" to={`${sign}/vanliga-tecken`}>Öva vanliga tecken</Link>
-        <Link className="rounded-full bg-primary px-4 py-3 font-semibold text-primary-foreground" to={`${sign}/alfabet`}>Öva handalfabetet</Link>
-      </nav>
-      <Teckensprak backTo={root} practicePath={`${sign}/alfabet`} />
-    </>
+    <main className="sign-practice-picker mx-auto max-w-xl px-4 py-8">
+      <Link to={root} className="underline">Tillbaka till Blomkampen</Link>
+      <h1 className="mt-4 text-2xl font-bold">{text.signs}</h1>
+      <p className="mt-2">Välj en eller båda kategorierna.</p>
+      <div className="category-picker-grid my-4" role="group" aria-label="Teckenspråksövningar">
+        {options.map(option => (
+          <CategoryChoice key={option.id} option={option} selected={selected.includes(option.path)}
+            onChoose={() => setSelected(current => current.includes(option.path)
+              ? current.filter(path => path !== option.path) : [...current, option.path])} />
+        ))}
+      </div>
+      <button type="button" className="category-picker-apply disabled:opacity-50" disabled={!destination}
+        onClick={() => navigate(`${sign}/${destination}`)}>
+        {text.start}<ArrowRight size={20} aria-hidden="true" />
+      </button>
+      <Link to={`${sign}/referens`} className="mt-4 block underline">Visa handalfabetet A–Ö</Link>
+    </main>
   );
 }
 
@@ -41,6 +64,8 @@ export default function SharedEdition() {
       <Route path="spraklekar" element={<SharedGame mode="sound" />} />
       <Route path="teckensprak" element={<SignPractice />} />
       <Route path="teckensprak/vanliga-tecken" element={<SharedGame mode="sign-common" />} />
+      <Route path="teckensprak/blandat" element={<SharedGame mode="sign-mixed" />} />
+      <Route path="teckensprak/referens" element={<Teckensprak backTo={sign} practicePath={`${sign}/alfabet`} />} />
       <Route path="teckensprak/alfabet" element={<SharedGame mode="sign-alphabet" />} />
       <Route path="*" element={<Navigate to={root} replace />} />
     </Routes>
