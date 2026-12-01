@@ -443,6 +443,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
           {onBackToModePicker && (
             <motion.button
               type="button"
+              data-round-back={!geographyModePicker || undefined}
               onClick={onBackToModePicker}
               className={geographyModePicker
                 ? "shrink-0 w-9 h-9 sm:w-10 sm:h-10 p-0 rounded-full border-0 text-[#593878] bg-transparent hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503579] transition-all"

@@ -1716,7 +1716,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         <div className="word-game-play-area flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
           <div className="game-area flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
-            {((isGeographyQuestion && !isCityQuestion && geographyViewMode === null) || (dragEligible && toddlerInputMode !== "keyboard")) && newWordControl}
+            {((isGeographyQuestion && !isCityQuestion && geographyViewMode === null) || (dragEligible && toddlerInputMode === null)) && newWordControl}
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
             {isGeographyQuestion && !isCityQuestion && geographyViewMode === null ? (
               <div className="flex flex-col items-center gap-4 py-8">
@@ -1774,6 +1774,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             ) : dragEligible && toddlerInputMode === "drag" ? (
               /* Special category drag mode; Babblarna counts incorrect drops. */
               <ToddlerDragDrop
+                newWordControl={newWordControl}
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
                 onGuess={handleGuess}

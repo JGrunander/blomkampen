@@ -1,4 +1,6 @@
 import {gameText} from '@/content/gameLocale';
+import './KeyboardLayoutToggle.css';
+import type { ReactNode } from 'react';
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,6 +10,7 @@ import { useLetterSounds } from "@/hooks/useLetterSounds";
 import type { LetterSize, RowCount, KeyboardLayout } from "./Keyboard";
 
 interface ToddlerDragDropProps {
+  newWordControl?: ReactNode;
   word: string;
   guessedLetters: Set<string>;
   onGuess: (letter: string) => void;
@@ -54,7 +57,7 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const [filledSlots, setFilledSlots] = useState<Set<number>>(new Set());
@@ -260,7 +263,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, onWrongDrop, language,
       </p>
 
       {/* Keyboard - identical layout to Keyboard.tsx */}
-      {!allSlotsFilled && (
+      {(!allSlotsFilled || newWordControl) && (
         <div className="relative w-full">
           <motion.div
             className="flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full -mt-4"
@@ -269,17 +272,20 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, onWrongDrop, language,
             transition={{ duration: 0.4 }}
           >
             {/* Layout toggle + Sign toggle */}
-            <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
+            <div className={`${newWordControl ? "main-keyboard-controls drag-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5 mb-0.5 sm:mb-2`}>
               <motion.button
                 onClick={toggleLayout}
-                className="flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+                className="drag-keyboard-layout-switch flex items-center justify-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
                 {getToggleText()}
               </motion.button>
+              {newWordControl}
               {onBackToModePicker && (
                 <motion.button
+                  type="button"
+                  data-round-back
                   onClick={onBackToModePicker}
                   className="p-1.5 sm:p-2 rounded-full text-white shadow-md hover:shadow-lg transition-all"
                   style={{ background: '#FF6B6B' }}
@@ -304,47 +310,48 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, onWrongDrop, language,
               )}
             </div>
 
-            {/* Keyboard rows */}
-            <div
-              ref={keyboardRef}
-              className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
-                isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
-              }`}
-            >
-              {rows.map((row, rowIndex) => {
-                const startIndex = cumulativeIndex;
-                cumulativeIndex += row.length;
-                return (
-                  <div key={rowIndex} className={`flex ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
-                    {row.map((letter, index) => {
-                      const isShaking = shakeLetters.has(letter);
-                      return (
-                        <motion.div
-                          key={letter}
-                          onPointerDown={(e) => handlePointerDown(e, letter)}
-                          className={`
-                            ${isQwerty && hasLongRows
-                              ? `${sizes.buttonQwerty} ${sizes.textQwerty}`
-                              : `${sizes.button} ${sizes.text}`
-                            }
-                            rounded-lg sm:rounded-xl md:rounded-2xl font-bold
-                            transition-all duration-300 ease-out
-                            flex items-center justify-center
-                            ${getButtonStyle(letter)}
-                            ${gameOver ? "cursor-not-allowed" : ""}
-                          `}
-                          initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
-                          animate={isShaking ? { opacity: 1, scale: 1, rotate: 0, x: [0, -8, 8, -8, 8, 0] } : { opacity: 1, scale: 1, rotate: 0 }}
-                          transition={isShaking ? { duration: 0.4 } : { delay: (startIndex + index) * 0.02, type: "spring", stiffness: 400, damping: 15 }}
-                        >
-                          {letter}
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </div>
+            {!allSlotsFilled && (
+              <div
+                ref={keyboardRef}
+                className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
+                  isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
+                }`}
+              >
+                {rows.map((row, rowIndex) => {
+                  const startIndex = cumulativeIndex;
+                  cumulativeIndex += row.length;
+                  return (
+                    <div key={rowIndex} className={`flex ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
+                      {row.map((letter, index) => {
+                        const isShaking = shakeLetters.has(letter);
+                        return (
+                          <motion.div
+                            key={letter}
+                            onPointerDown={(e) => handlePointerDown(e, letter)}
+                            className={`
+                              ${isQwerty && hasLongRows
+                                ? `${sizes.buttonQwerty} ${sizes.textQwerty}`
+                                : `${sizes.button} ${sizes.text}`
+                              }
+                              rounded-lg sm:rounded-xl md:rounded-2xl font-bold
+                              transition-all duration-300 ease-out
+                              flex items-center justify-center
+                              ${getButtonStyle(letter)}
+                              ${gameOver ? "cursor-not-allowed" : ""}
+                            `}
+                            initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
+                            animate={isShaking ? { opacity: 1, scale: 1, rotate: 0, x: [0, -8, 8, -8, 8, 0] } : { opacity: 1, scale: 1, rotate: 0 }}
+                            transition={isShaking ? { duration: 0.4 } : { delay: (startIndex + index) * 0.02, type: "spring", stiffness: 400, damping: 15 }}
+                          >
+                            {letter}
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </motion.div>
         </div>
       )}
