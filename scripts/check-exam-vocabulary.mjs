@@ -48,7 +48,9 @@ const exam=loadPure('src/content/examCategories.ts',{profiles},['examCategories'
 const helper=loadPure('src/utils/wordClassHelper.ts',{categoryIndex:bank.categories},['matchesFilter']);
 const selection=loadPure('src/utils/wordSelection.ts',{...exam,categories:bank.categories,matchesFilter:helper.matchesFilter},['wordMatchesFilter','eligibleWords']);
 const orthography=loadPure('src/content/hintOrthography.ts',{},['formatCatalogHints']);
-const runtime=loadPure('src/content/runtime.ts',{...exam,data:bank,geographyEntityForEntry:()=>undefined,...orthography},['publishedCatalog','publishedWords']);
+const source=JSON.parse(read('content/source/popculture-image-questions-2026-10-31.json'));
+const characterClues=loadPure('src/content/characterClues.ts',{source},['applyCharacterClues']);
+const runtime=loadPure('src/content/runtime.ts',{...exam,...characterClues,data:bank,geographyEntityForEntry:()=>undefined,...orthography},['publishedCatalog','publishedWords']);
 const menu=loadPure('src/content/categoryMenu.ts',{...exam,...runtime,...selection,isLegacyLanguage:l=>['sv','en','sr'].includes(l),grammarProfiles:Object.fromEntries(languages.map(l=>[l,{classes:[]}]))},['buildCategoryMenu','categoryGroup','categoryMenuText']);
 const {exerciseHint}=loadPure('src/content/exercises.ts',{},['exerciseHint']);
 const sharing=loadPure('src/utils/categorySharing.ts',{},['sharedSelection','selectionIds','categoryShareUrl']);
