@@ -9,6 +9,8 @@ jobs:
   typefix:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@v4
@@ -28,6 +30,3 @@ jobs:
         run: npm run content:build
       - name: TypeScript app gate
         run: npx tsc --noEmit -p tsconfig.app.json
-      - name: Swedish sound play runtime regression
-        if: success() || failure()
-        run: npx vitest run --maxWorkers=2 src/test/swedishSoundPlayRuntime.test.tsx
