@@ -11,15 +11,15 @@ permissions:
 jobs:
   ordinary-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 36
+    timeout-minutes: 49
     env:
-      CANDIDATE_SHA: 153fda9686c0d89b80fff0d535e75834f69c49dc
+      CANDIDATE_SHA: d4f3563a5087486478034e6ac8fbf6afb9b63b78
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Check out the exact application candidate
         uses: actions/checkout@v4
         with:
-          ref: '153fda9686c0d89b80fff0d535e75834f69c49dc'
+          ref: 'd4f3563a5087486478034e6ac8fbf6afb9b63b78'
           fetch-depth: 0
           persist-credentials: false
 
@@ -27,7 +27,7 @@ jobs:
         run: |
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          test "$(git rev-parse HEAD^)" = 'f65a9b6ab0ad14c11ce04e8922288ea9c8fb09ee'
+          test "$(git rev-parse HEAD^)" = 'aaa8355057f0ee8681693db7b1b150719ff5e8d3'
           test ! -e content/reviews/icelandic-ordinary-release.json
 
       - uses: actions/setup-node@v4
@@ -43,7 +43,7 @@ jobs:
         id: content
         run: npm run content:build
 
-      - name: Check the #387 Danish and keyboard unit suites first
+      - name: Check Danish catalogue and keyboard unit suites
         id: danish
         timeout-minutes: 7
         run: >-
@@ -58,6 +58,12 @@ jobs:
           src/test/danishRuntime.test.tsx
           src/test/keyboardLayoutDesign.test.tsx
           --maxWorkers=2
+
+      - name: Check Danish full game in an isolated Vitest process
+        id: danish_game
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        timeout-minutes: 7
+        run: npx --no-install vitest run src/test/danishGameRuntime.test.tsx --maxWorkers=1
 
       - name: Check country-specific exam vocabulary
         id: exam
@@ -103,21 +109,28 @@ jobs:
         if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         run: npx playwright install --with-deps chromium
 
-      - name: Check both Alla ord player journeys and responsive layout
+      - name: Play both Alla ord player journeys
         id: focused_browser
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        timeout-minutes: 6
+        timeout-minutes: 7
         env:
           E2E_PRODUCTION: '1'
-        run: >-
-          npx playwright test
-          e2e/sharedWordEntry.spec.ts
-          e2e/screenFit.spec.ts
-          e2e/mobilePortrait.spec.ts
-          e2e/startChoice.spec.ts
+        run: npx playwright test --reporter=list e2e/sharedWordEntry.spec.ts e2e/sharedWordLevels.spec.ts
+
+      - name: Check responsive layout and start choice
+        id: browser_layout
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 13
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx playwright test --reporter=list e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+
+      - name: Test five reviewed Swedish clues in the hidden source
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs
 
       - name: Run remaining unit tests
-        if: ${{ !cancelled() && steps.danish.outcome == 'success' && steps.exam.outcome == 'success' && steps.workstream.outcome == 'success' && steps.links.outcome == 'success' && steps.types.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.danish.outcome == 'success' && steps.danish_game.outcome == 'success' && steps.exam.outcome == 'success' && steps.workstream.outcome == 'success' && steps.links.outcome == 'success' && steps.types.outcome == 'success' }}
         timeout-minutes: 12
         run: >-
           npm --ignore-scripts test --
@@ -125,19 +138,20 @@ jobs:
           --exclude src/components/ScriptKeyboard.test.ts
           --exclude 'src/test/danish{CjkSongSupport,DefiniteAnimals129,ExpansionAcceptance,Functional131,FunctionalFormCoverage,Neuter130,Runtime}.test.*'
           --exclude src/test/keyboardLayoutDesign.test.tsx
+          --exclude src/test/danishGameRuntime.test.tsx
           --exclude 'src/test/{categoryPickerInteraction,shareCategoriesRuntime,categorySharing,gameScreenFit}.test.*'
 
       - name: Run remaining browser end-to-end tests
-        if: ${{ !cancelled() && steps.focused_browser.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.focused_browser.outcome == 'success' && steps.browser_layout.outcome == 'success' }}
         timeout-minutes: 8
         env:
           E2E_PRODUCTION: '1'
         shell: bash
         run: |
           set -o pipefail
-          mapfile -t remaining < <(find e2e -type f -name '*.spec.ts' ! -name sharedWordEntry.spec.ts ! -name screenFit.spec.ts ! -name mobilePortrait.spec.ts ! -name startChoice.spec.ts | sort)
+          mapfile -t remaining < <(find e2e -type f -name '*.spec.ts' ! -name sharedWordEntry.spec.ts ! -name sharedWordLevels.spec.ts ! -name screenFit.spec.ts ! -name mobilePortrait.spec.ts ! -name startChoice.spec.ts | sort)
           if (("${#remaining[@]}")); then
-            npx playwright test "${remaining[@]}"
+            npx playwright test --reporter=list "${remaining[@]}"
           fi
 
       - name: Preserve browser failure reports
