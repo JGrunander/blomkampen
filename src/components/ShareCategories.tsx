@@ -28,9 +28,9 @@ export default function ShareCategories({language, support, ids, label, disabled
   {settings && <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
    <legend className="px-1 font-semibold">{sv ? 'Inställningar för delad teckenspråksövning' : 'Shared sign-language practice settings'}</legend>
    <label className="flex items-center gap-2">
-    <input type="checkbox" checked={!settings.withoutFailure}
-      onChange={event => setSignSettings({...settings, withoutFailure: !event.target.checked})} />
-    {sv ? 'Räkna fel' : 'Count mistakes'}
+    <input type="checkbox" checked={settings.withoutFailure}
+      onChange={event => setSignSettings({...settings, withoutFailure: event.target.checked})} />
+    {sv ? 'Spela utan att kunna få fel' : 'Play without counting mistakes'}
    </label>
    <label className="flex items-center justify-between gap-2">
     {sv ? 'Antal tillåtna fel' : 'Allowed mistakes'}
