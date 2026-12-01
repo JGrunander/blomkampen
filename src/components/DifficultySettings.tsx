@@ -236,7 +236,7 @@ const DifficultySettings = ({
           <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Button>
       </DialogTrigger>
-      <DialogContent aria-describedby={undefined} className="w-[calc(100vw-2rem)] max-w-sm max-h-[min(80dvh,36rem)] overflow-y-auto overscroll-contain rounded-2xl p-4 md:top-[50dvh] md:max-h-[calc(100dvh-48px)] md:max-w-[440px] md:p-5 lg:max-h-[calc(80dvh-38.4px)] lg:[zoom:1.25]">
+      <DialogContent aria-describedby={undefined} style={{ inset: 0, margin: "auto", height: "fit-content", transform: "none" }} className="w-[calc(100vw-2rem)] max-w-sm max-h-[min(80dvh,36rem)] overflow-y-auto overscroll-contain rounded-2xl p-4 md:max-h-[calc(100dvh-48px)] md:max-w-[440px] md:p-5 lg:max-h-[calc(80dvh-38.4px)] lg:[zoom:1.25]">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
           <DialogTitle className="pr-6 font-bold text-base md:text-xl text-foreground flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-foreground" />
