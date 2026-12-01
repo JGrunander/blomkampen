@@ -1,47 +1,44 @@
-name: Spraklekar shared entry browser diagnostic
-
+name: Spraklekar beginner Easy diagnostic
 on:
   push:
     branches:
       - draft/spraklekar-focused-vitest-20261130-2346
-
 permissions:
   contents: read
-
 jobs:
-  shared-sound-entry:
+  beginner-easy:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - name: Check out the exact saved browser candidate
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: '300893d5e651b55704ae76a40f7062976d0756c9'
+          ref: '2557e6d43300da75dc03936b922261b462951f1c'
           persist-credentials: false
-      - name: Verify actual app SHA and test blob
+      - name: Verify actual app and preserved bank blobs
         run: |
           set -eu
+          test "$(git rev-parse HEAD)" = '2557e6d43300da75dc03936b922261b462951f1c'
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = '300893d5e651b55704ae76a40f7062976d0756c9'
-          test "$(git rev-parse HEAD:e2e/sharedSoundEntry.spec.ts)" = '340aaf2c060d90983f1a818f73d52b5692da4c0c'
+          test "$(git rev-parse HEAD:src/content/beginnerEasyDeck.ts)" = '841357745dc7f26379203036e69ea4962b29d944'
+          test "$(git rev-parse HEAD:src/pages/BeginnerSoundPlay.tsx)" = '944e9167920ca3e89163a695031248ad3e15b64e'
+          test "$(git rev-parse HEAD:src/test/beginnerEasyDeck.test.ts)" = 'e60f26d02d64fad17f245fdf0722630a8ed76744'
+          test "$(git rev-parse HEAD:src/test/beginnerKeyboardPhysical.test.tsx)" = '45de4d37377cb6adca01cf921a716f4d0f2ce19e'
+          test "$(git rev-parse HEAD:src/test/newWordUndo.test.tsx)" = 'eb145bf3235e4b6aa84e269b147b8b64bb4f5f02'
+          test "$(git rev-parse HEAD:src/content/beginnerWords.ts)" = '05d7b4738a781c7eb3187c195be1463a7cf6cb5d'
           test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*.json')"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      # Diagnostic only: this older app is not a final integration candidate.
-      - name: Play all four real shared and full-site sound entry paths
-        env:
-          E2E_PRODUCTION: '1'
-        run: npx playwright test e2e/sharedSoundEntry.spec.ts --reporter=list --trace=retain-on-failure
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: shared-sound-entry-diagnostic
-          path: test-results/
-          retention-days: 7
+      - run: npm run content:build
+      - name: Beginner deck and keyboard real component tests
+        run: npx vitest run src/test/beginnerEasyDeck.test.ts src/test/beginnerKeyboardPhysical.test.tsx --maxWorkers=1
+      - name: Shared undo contract
+        if: ${{ !cancelled() }}
+        run: npx vitest run src/test/newWordUndo.test.tsx --maxWorkers=1
+      - name: TypeScript exact diagnostic (known older common base)
+        if: ${{ !cancelled() }}
+        run: npx tsc --noEmit -p tsconfig.app.json
