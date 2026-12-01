@@ -518,6 +518,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
   // Fullscreen state
   const [isFullscreen, setIsFullscreen] = useState(fullscreenActive);
+  const [confirmFullscreenExit, setConfirmFullscreenExit] = useState(false);
   
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -550,6 +551,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   useEffect(() => {
     const handleFullscreenChange = () => {
       setIsFullscreen(fullscreenActive());
+      setConfirmFullscreenExit(false);
       // Refit Bornholmslek on entry AND exit, even after a manual zoom choice.
       // Keep the ordinary game and stored manual scale untouched.
       if (soundPlay && window.innerWidth >= 768 && window.innerHeight >= 500) setSoundAuto(true);
@@ -1257,7 +1259,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       </div>}
       {/* Fullscreen toggle button - fixed top right */}
       <button
-        onClick={toggleFullscreen}
+        onClick={() => fullscreenActive() ? setConfirmFullscreenExit(v => !v) : void toggleFullscreen()}
+        aria-expanded={isFullscreen ? confirmFullscreenExit : undefined}
         className="game-fullscreen-corner fixed top-1 right-1 z-[9999] p-1 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
         title={isFullscreen ? (gameText(language, "Avsluta helskärm", "Exit fullscreen", "Изађи из целог екрана")) : (gameText(language, "Helskärm", "Fullscreen", "Цео екран"))}
       >
@@ -1267,6 +1270,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           <Maximize2 className="w-3.5 h-3.5 text-foreground" />
         )}
       </button>
+      {isFullscreen && confirmFullscreenExit && (
+        <div role="group" aria-label={gameText(language, "Lämna helskärm?", "Leave fullscreen?", "Изаћи из целог екрана?")} className="fixed top-16 right-2 z-[10000] max-w-[calc(100vw-1rem)] w-72 rounded-xl border border-border bg-card text-card-foreground shadow-lg p-3">
+          <p className="text-sm font-semibold mb-3">{gameText(language, "Är du säker på att du vill lämna helskärmsläget?", "Are you sure you want to leave fullscreen?", "Да ли желиш да изађеш из целог екрана?")}</p>
+          <div className="flex gap-2">
+            <button type="button" className="flex-1 rounded-lg border border-border px-3 py-2" onClick={() => setConfirmFullscreenExit(false)}>{gameText(language, "Nej", "No", "Не")}</button>
+            <button type="button" className="flex-1 rounded-lg bg-primary text-primary-foreground px-3 py-2" onClick={() => { setConfirmFullscreenExit(false); if (fullscreenActive()) void toggleFullscreen(); }}>{gameText(language, "Ja", "Yes", "Да")}</button>
+          </div>
+        </div>
+      )}
       {/* A measured frame reserves the transformed height, avoiding phantom scrolling. */}
       <div ref={gameFrameRef} className="game-scale-frame" style={{
         minWidth: Math.ceil(screenFit.logicalWidth * activeViewScale / 100),
