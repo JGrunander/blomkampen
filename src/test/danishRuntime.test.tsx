@@ -262,14 +262,33 @@ it('handles four mixed action scopes without narrowing broad source questions or
 
 it('spells Danish quantities with reviewed tens and reuses hundred and thousand across categories',()=>{
  const words=publishedWords('da').filter(e=>e.entryId?.startsWith('danish.number.'));expect(words).toHaveLength(30);
- const entry=(id:string)=>publishedCatalog.entries.find(e=>e.entryId===id)!;
+ const entriesById = new Map(publishedCatalog.entries.map(item => [item.entryId, item]));
+ const entry = (id: string) => entriesById.get(id)!;
+ const bokmalByConcept = new Map<string, (typeof words)[number]>();
+ for (const candidate of publishedWords('nb')) {
+   const { conceptId } = entry(candidate.entryId!);
+   if (!bokmalByConcept.has(conceptId)) bokmalByConcept.set(conceptId, candidate);
+ }
  const word=(value:number)=>words.find(w=>w.entryId==='danish.number.'+value)!;
  expect(partOfSpeechLabel('numeral','da')).toBe('Talord');
  for(const [value,answer]of [[1,'EN'],[3,'TRE'],[7,'SYV'],[8,'OTTE'],[14,'FJORTEN'],[20,'TYVE'],[30,'TREDIVE'],[40,'FYRRE'],[50,'HALVTREDS'],[60,'TRES'],[70,'HALVFJERDS'],[80,'FIRS'],[90,'HALVFEMS'],[100,'HUNDREDE'],[1000,'TUSIND'],[1000000,'EN MILLION']]as const)expect(word(value).word).toBe(answer);
  expect(entry('danish.number.1').acceptedAnswers).toEqual(['EN','ET']);expect(entry('danish.number.100').acceptedAnswers).toContain('HUNDRED');expect(entry('danish.number.1000').acceptedAnswers).toContain('TUSINDE');expect(word(1000).word).toBe('TUSIND');
  for(const [level,count]of [['easy',10],['medium',14],['hard',6]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
  for(const value of [100,1000]){const w=word(value);expect(words.filter(e=>e.word===w.word)).toHaveLength(1);expect(wordMatchesFilter(w,{type:'category',categoryKey:'id:math-cardinals'})).toBe(true);expect(wordMatchesFilter(w,{type:'category',categoryKey:'id:math-large'})).toBe(true);expect(equivalentEntry(publishedCatalog,entry('math.large.'+value+'.en'),'da')?.entryId).toBe(w.entryId);}
- for(const w of words){expect(w.partOfSpeech).toBe('numeral');expect(isWordSolved(w.word,new Set(alphabetFor('da')))).toBe(true);expect(entry(w.entryId!).grammaticalGender).toBeUndefined();expect(getHintInLanguage(w,'da','zh-Hans').hint).toContain('丹麦语');expect(getHintInLanguage(w,'da','ja').hint).toContain('デンマーク語');expect(getHintInLanguage(w,'da','ko').hint).toContain('덴마크어');const source=publishedWords('nb').find(e=>entry(e.entryId!).conceptId===entry(w.entryId!).conceptId)!;for(const f of [{type:'all'},{type:'all',includeThemes:true}]as const)expect(wordMatchesFilter(w,f)).toBe(wordMatchesFilter(source,f));}
+ const letters = new Set(alphabetFor('da'));
+ for (const w of words) {
+   const danishEntry = entry(w.entryId!);
+   expect(w.partOfSpeech).toBe('numeral');
+   expect(isWordSolved(w.word, letters)).toBe(true);
+   expect(danishEntry.grammaticalGender).toBeUndefined();
+   expect(getHintInLanguage(w, 'da', 'zh-Hans').hint).toContain('丹麦语');
+   expect(getHintInLanguage(w, 'da', 'ja').hint).toContain('デンマーク語');
+   expect(getHintInLanguage(w, 'da', 'ko').hint).toContain('덴마크어');
+   const source = bokmalByConcept.get(danishEntry.conceptId)!;
+   for (const filter of [{ type: 'all' }, { type: 'all', includeThemes: true }] as const) {
+     expect(wordMatchesFilter(w, filter)).toBe(wordMatchesFilter(source, filter));
+   }
+ }
  expect(word(3).word).not.toBe('TRÆ');expect(words.some(w=>w.categoryIds?.includes('math-ordinals'))).toBe(false);expect(getHintInLanguage(word(1000000),'da','en').vagueHint).toContain('thousand times a thousand');
 });
 
