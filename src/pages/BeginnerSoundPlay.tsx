@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
-import { shuffled } from "@/content/soundRoundQueue";
+import { initialBeginnerEasyDeck, advanceBeginnerEasyDeck, type BeginnerEasyDeck } from "@/content/beginnerEasyDeck";
 import { alphabetFor } from "@/utils/gameLanguageRules";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
@@ -19,18 +19,26 @@ import Keyboard, { type RowCount } from "@/components/Keyboard";
  * round. It differs ONLY by its editorial three-letter bank and by exposing
  * 3 answer keys + 2 distractors at their existing alphabetical key positions.
  */
-export default function BeginnerSoundPlay({
-  language,
-  flowerType,
-  potType,
-  muted,
-}: {
+type BeginnerProps = {
   language: ContentLanguage;
   flowerType?: FlowerType;
   potType?: PotType;
   muted?: boolean;
-}) {
-  const bank = useMemo(() => shuffled(beginnerWords[language] ?? []), [language]);
+};
+
+// A language change creates a fresh session and invalidates its undo snapshot.
+export default function BeginnerSoundPlay(props: BeginnerProps) {
+  return <BeginnerRoundSession key={props.language} {...props} />;
+}
+
+function BeginnerRoundSession({
+  language,
+  flowerType,
+  potType,
+  muted,
+}: BeginnerProps) {
+  const bank = beginnerWords[language] ?? [];
+  const [deck, setDeck] = useState(() => initialBeginnerEasyDeck(bank.length));
   const [roundIndex, setRoundIndex] = useState(0);
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
@@ -39,16 +47,19 @@ export default function BeginnerSoundPlay({
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const newWordUndo = useNewWordUndo<{
-    roundIndex: number; guessedLetters: Set<string>; wrongGuesses: number;
+    deck: BeginnerEasyDeck; roundIndex: number; guessedLetters: Set<string>; wrongGuesses: number;
     guessHistory: string[]; audioIssue: string;
   }>(language);
-  const current = bank.length ? bank[roundIndex % bank.length] : undefined;
+  const current = bank[deck.order[deck.next]];
   const answer = current?.word ?? "";
+  // The Easy starting letter is displayed but is not a player guess or undo history.
+  const prefilled = Array.from(answer)[0];
+  const displayedLetters = useMemo(() => prefilled ? new Set([prefilled, ...guessedLetters]) : guessedLetters, [prefilled, guessedLetters]);
   const correctLetters = useMemo(
-    () => new Set([...guessedLetters].filter(letter => answer.includes(letter))),
-    [guessedLetters, answer],
+    () => new Set([...displayedLetters].filter(letter => answer.includes(letter))),
+    [displayedLetters, answer],
   );
-  const won = Boolean(answer) && [...answer].every(letter => guessedLetters.has(letter));
+  const won = Boolean(answer) && [...answer].every(letter => displayedLetters.has(letter));
   const choices = useMemo(
     () => current ? beginnerChoices(current.word, Array.from(language === 'sv' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' : alphabetFor(language)), roundIndex) : new Set<string>(),
     [current, language, roundIndex],
@@ -71,6 +82,7 @@ export default function BeginnerSoundPlay({
     cancelSpeech();
     stopBornholmslekSuccessTone();
     setAudioIssue("");
+    setDeck(advanceBeginnerEasyDeck(deck));
     setRoundIndex(index => index + 1);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -83,6 +95,7 @@ export default function BeginnerSoundPlay({
       playbackToken.current++;
       cancelSpeech();
       stopBornholmslekSuccessTone();
+      setDeck(previous.deck);
       setRoundIndex(previous.roundIndex);
       setGuessedLetters(previous.guessedLetters);
       setWrongGuesses(previous.wrongGuesses);
@@ -93,16 +106,16 @@ export default function BeginnerSoundPlay({
   };
 
   const handleNewWord = () => {
-    newWordUndo.remember({ roundIndex, guessedLetters: new Set(guessedLetters),
+    newWordUndo.remember({ deck, roundIndex, guessedLetters: new Set(guessedLetters),
       wrongGuesses, guessHistory: [...guessHistory], audioIssue });
     next();
   };
 
   const guess = useCallback((letter: string) => {
-    if (!answer || won || guessedLetters.has(letter) || !choices.has(letter)) return;
+    if (!answer || won || displayedLetters.has(letter) || !choices.has(letter)) return;
     // Play the shared gentle Bornholmslek success chime only for the final
     // correct letter, directly inside the child’s key/click gesture.
-    if (answer.includes(letter) && [...answer].every(key => key === letter || guessedLetters.has(key))) {
+    if (answer.includes(letter) && [...answer].every(key => key === letter || displayedLetters.has(key))) {
       playbackToken.current++;
       cancelSpeech();
       setAudioIssue("");
@@ -111,7 +124,7 @@ export default function BeginnerSoundPlay({
     setGuessedLetters(old => new Set(old).add(letter));
     setGuessHistory(old => [...old, letter]);
     if (!answer.includes(letter)) setWrongGuesses(count => count + 1);
-  }, [answer, won, guessedLetters, choices, muted]);
+  }, [answer, won, displayedLetters, choices, muted]);
 
   const undo = useCallback(() => {
     if (won || guessHistory.length === 0) return;
@@ -137,13 +150,13 @@ export default function BeginnerSoundPlay({
         return;
       }
       const letter = event.key.normalize("NFC").toUpperCase();
-      if (letter.length !== 1 || !choices.has(letter) || guessedLetters.has(letter) || won) return;
+      if (letter.length !== 1 || !choices.has(letter) || displayedLetters.has(letter) || won) return;
       event.preventDefault();
       guess(letter);
     };
     window.addEventListener("keydown", onPhysicalKey);
     return () => window.removeEventListener("keydown", onPhysicalKey);
-  }, [choices, guessedLetters, guessHistory, won, guess, undo]);
+  }, [choices, displayedLetters, guessHistory, won, guess, undo]);
 
   const playText = useCallback((text: string, failure: string) => {
     if (!current) return;
@@ -222,7 +235,7 @@ export default function BeginnerSoundPlay({
 
     <div className="beginner-answer answer-and-mistakes grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-x-2 sm:gap-x-4">
       <div className="col-start-2">
-        <WordDisplay language={language} word={answer} guessedLetters={guessedLetters} gameOver={won} />
+        <WordDisplay language={language} word={answer} guessedLetters={displayedLetters} gameOver={won} />
       </div>
       <div className="flex flex-col items-center justify-self-start gap-1 text-xs font-bold text-red-500">
         <span className="rounded-full bg-red-500 px-3 py-1 text-white">FEL</span>
@@ -236,7 +249,7 @@ export default function BeginnerSoundPlay({
         gameLost={false}
         word={answer}
         language={language}
-        onNewGame={next}
+        onNewGame={() => { newWordUndo.clear(); next(); }}
         fullPage
         onReplayWord={hearAnswer}
         replayIssue={audioIssue}
@@ -247,7 +260,7 @@ export default function BeginnerSoundPlay({
       <Keyboard newWordControl={
         <RoundWordActions label="Nytt ord" undoLabel="Ångra" onNewWord={handleNewWord}
           canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
-      } language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
+      } language={language} guessedLetters={displayedLetters} correctLetters={correctLetters}
         onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
         userSetRowCount={true} visibleLetters={choices} />
     </div>
