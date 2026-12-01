@@ -1,0 +1,33 @@
+name: Sign image zoom QA
+on:
+  pull_request:
+    paths:
+      - 'src/components/SignImageZoom.tsx'
+      - 'src/components/SignLanguageCharacter.tsx'
+      - 'src/components/HandAlphabetLetter.tsx'
+      - 'e2e/sign-image-zoom.spec.ts'
+      - '.github/workflows/sign-image-zoom-qa.yml'
+permissions:
+  contents: read
+jobs:
+  zoom-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: E2E_PRODUCTION=1 npx playwright test e2e/sign-image-zoom.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: sign-image-zoom-report
+          path: test-results/
+          if-no-files-found: ignore
