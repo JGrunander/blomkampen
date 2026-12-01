@@ -1,5 +1,6 @@
 import {useEffect, useId, useRef, useState} from 'react';
-import {Share2, Copy} from 'lucide-react';
+import QRCode from 'qrcode';
+import {Share2, Copy, QrCode} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {categoryShareUrl} from '@/utils/categorySharing';
 
@@ -19,15 +20,15 @@ const copy = {
 export default function ShareCategories({language, support, ids, label, disabled, destinationPath}: {
  language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean; destinationPath?: string;
 }) {
- const url = destinationPath
-  ? new URL(destinationPath + '?' + new URLSearchParams({lang: language, support}), window.location.origin).href
-  : ids.length ? categoryShareUrl(window.location.origin, language, support, ids) : '';
+ const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids, destinationPath) : '';
  return <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>;
 }
 
 function ShareCategoryLink({language, url, label, disabled}: {
  language: ContentLanguage; url: string; label: string; disabled?: boolean;
 }) {
+ const [qr, setQr] = useState('');
+ const [qrError, setQrError] = useState(false);
  const [expanded, setExpanded] = useState(false);
  const [status, setStatus] = useState('');
  const panelId = useId();
@@ -44,6 +45,16 @@ function ShareCategoryLink({language, url, label, disabled}: {
    if (request.current === current && !cancelled) setStatus(t[3]);
   }
  };
+ const qrLabel = language === 'sv' ? 'Visa QR-kod' : 'Show QR code';
+ const showQr = async () => {
+  setExpanded(true);
+  setQrError(false);
+  try {
+   setQr(await QRCode.toDataURL(url, { width: 360, margin: 4, errorCorrectionLevel: 'M' }));
+  } catch {
+   setQrError(true);
+  }
+ };
  const copyLink = async () => {
   const current = ++request.current;
   setStatus('');
@@ -52,9 +63,15 @@ function ShareCategoryLink({language, url, label, disabled}: {
  };
  return <div className="w-full min-w-0 space-y-2">
   <button type="button" aria-expanded={expanded && !disabled} aria-controls={expanded && !disabled ? panelId : undefined} className="category-choice w-full justify-center gap-2" disabled={disabled || !url} onClick={share}><Share2 size={18} aria-hidden="true"/>{t[0]}</button>
+  <button type="button" className="category-choice w-full justify-center gap-2" disabled={disabled || !url} onClick={showQr}><QrCode size={18} aria-hidden="true"/>{qrLabel}</button>
   {expanded && !disabled && <div id={panelId} className="space-y-2">
    <input aria-label={t[1]} readOnly value={url} onFocus={e => e.target.select()} className="w-full min-w-0 rounded-lg border bg-background p-2 text-sm"/>
    <button type="button" onClick={copyLink} className="category-choice w-full justify-center gap-2"><Copy size={16} aria-hidden="true"/>{t[1]}</button>
+   {qr && <figure className="text-center">
+    <img src={qr} alt={qrLabel + ' · ' + label} className="mx-auto w-full max-w-[220px]" />
+    <a href={qr} download="blomkampen-kategori.png" className="underline">{language === 'sv' ? 'Spara QR-kod' : 'Save QR code'}</a>
+   </figure>}
+   {qrError && <p role="alert">{language === 'sv' ? 'QR-koden kunde inte skapas. Du kan kopiera länken.' : 'The QR code could not be created. You can copy the link.'}</p>}
    <p role="status" className="text-sm">{status}</p>
   </div>}
  </div>;

@@ -11,11 +11,12 @@ export function selectionIds(filter: WordFilter, options: MenuOption[]): string[
   )).map(o => o.id).slice(0, 1);
 }
 
-export function sharedSelection(search: string, options: MenuOption[]): WordFilter | null {
+export function sharedSelection(search: string, options: MenuOption[], reduced = false): WordFilter | null {
   const params = new URLSearchParams(search);
   if (!params.has('category')) return null;
   const ids = [...new Set(params.getAll('category'))];
   if (!ids.length || ids.length > 100 || (ids.includes('all') || ids.includes('all-themes') || ids.includes('shuffle-themes')) && ids.length !== 1) throw new Error('Invalid selection');
+  if (reduced && (ids[0] === 'all-themes' || ids[0] === 'shuffle-themes')) throw new Error('Unavailable category');
   if (ids[0] === 'all-themes') return {type:'all',includeThemes:true};
   if (ids[0] === 'shuffle-themes') return {type:'category',categoryKey:'shuffle-themes'};
   if (ids[0] === 'all') return {type: 'all'};
@@ -25,9 +26,9 @@ export function sharedSelection(search: string, options: MenuOption[]): WordFilt
   return filters.length === 1 ? filters[0] : {type: 'multi', selections: filters};
 }
 
-export function categoryShareUrl(origin: string, language: string, support: string, ids: string[]): string {
+export function categoryShareUrl(origin: string, language: string, support: string, ids: string[], path = '/'): string {
   if (!ids.length) throw new Error('Empty selection');
-  const url = new URL('/', origin);
+  const url = new URL(path, origin);
   url.searchParams.set('lang', language);
   url.searchParams.set('support', support);
   for (const id of ids) url.searchParams.append('category', id);

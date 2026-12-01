@@ -9,7 +9,7 @@ import { buildingMedia } from '@/content/media';
 import { WORD_LEVELS, selectedWordLevels, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {sharedSelection} from '@/utils/categorySharing';
-import {buildCategoryMenu,menuGroupOrder} from '@/content/categoryMenu';
+import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
 import { TeacherModeEntry } from './TeacherModeEntry';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
@@ -168,7 +168,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const signFilter: WordFilter | undefined = sharedEdition === 'sign-alphabet' ? signAlphabet
     : sharedEdition === 'sign-common' ? signCommon
     : sharedEdition === 'sign-mixed' ? { type: 'multi', selections: [signAlphabet, signCommon] } : undefined;
-  const isSharedCategory = !sharedEdition && !hasCustomWords && new URLSearchParams(window.location.search).has("category");
+  const reducedWords = sharedEdition === 'words';
+  const availableWords = reducedWords ? sharedEditionWords : publishedWords;
+  const isSharedCategory = (!sharedEdition || reducedWords) && !hasCustomWords && new URLSearchParams(window.location.search).has("category");
 
   const shuffledPicker = useRef(createShuffledWordPicker<WordData>());
 
@@ -178,13 +180,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       if (customWords && customWords.length > 0) {
         return shuffledPicker.current(customWords, 'teacher:' + lang, lastWord) ?? emptyWord(lang, selectedWordLevels(diff).includes('hard') ? 'hard' : 'easy');
       }
-      const allWords = publishedWords(lang);
+      const allWords = availableWords(lang);
       const pool = (isSharedCategory && filter) || usesCategoryWordLevels(filter)
         ? allWords.filter(word => wordMatchesFilter(word, filter!))
         : eligibleGameplayWords(allWords, diff, lang, filter);
       return shuffledPicker.current(pool, 'built-in:' + lang, lastWord) ?? emptyWord(lang, selectedWordLevels(diff).includes('hard') ? 'hard' : 'easy');
     },
-    [customWords, isSharedCategory],
+    [customWords, isSharedCategory, availableWords],
   );
 
   const [language, setLanguage] = useState<Language>(() => {
@@ -389,12 +391,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   const [wordFilter, setWordFilter] = useState<WordFilter>(() => signFilter ?? mainGameWordFilter());
   const requestedEntry = !customWords && (!sharedEdition || signFilter)
-    ? publishedWords(language).find(entry => entry.entryId === new URLSearchParams(window.location.search).get('entry')
+    ? availableWords(language).find(entry => entry.entryId === new URLSearchParams(window.location.search).get('entry')
       && (!signFilter || wordMatchesFilter(entry, wordFilter)))
     : undefined;
   const [difficulty, setDifficulty] = useState<WordLevelSelection>(() => {
     if (signFilter) {
-      return requestedEntry?.difficulty ?? WORD_LEVELS.find(level => eligibleGameplayWords(publishedWords(language), level, language, wordFilter).length) ?? DEFAULT_DIFFICULTY;
+      return requestedEntry?.difficulty ?? WORD_LEVELS.find(level => eligibleGameplayWords(availableWords(language), level, language, wordFilter).length) ?? DEFAULT_DIFFICULTY;
     }
     return requestedEntry?.difficulty ?? (customWords?.length && !customWords.some(w => w.difficulty === 'easy') ? 'hard' : DEFAULT_DIFFICULTY);
   });
@@ -902,8 +904,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setHintLanguage(newLanguage);
     // A language selection starts a fresh round. Preserve filters only when playable.
     let nextFilter=wordFilter, nextDifficulty=difficulty;
-    if(!isSharedCategory && !publishedWords(newLanguage).some(word => wordMatchesFilter(word, nextFilter)))nextFilter=mainGameWordFilter();
-    if(!eligibleGameplayWords(publishedWords(newLanguage),nextDifficulty,newLanguage,nextFilter).length)nextDifficulty=WORD_LEVELS.find(level=>eligibleGameplayWords(publishedWords(newLanguage),level,newLanguage,nextFilter).length)??'easy';
+    if(!isSharedCategory && !availableWords(newLanguage).some(word => wordMatchesFilter(word, nextFilter)))nextFilter=mainGameWordFilter();
+    if(!eligibleGameplayWords(availableWords(newLanguage),nextDifficulty,newLanguage,nextFilter).length)nextDifficulty=WORD_LEVELS.find(level=>eligibleGameplayWords(availableWords(newLanguage),level,newLanguage,nextFilter).length)??'easy';
     setWordFilter(nextFilter);setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(newLanguage,nextDifficulty,undefined,nextFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
@@ -930,7 +932,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const handleWordFilterChange = useCallback((selection: WordFilter) => {
     const newFilter = mainGameWordFilter(selection);
     setWordFilter(newFilter);
-    const nextDifficulty: WordLevelSelection = eligibleGameplayWords(publishedWords(language),difficulty,language,newFilter).length ? difficulty : WORD_LEVELS.find(level=>eligibleGameplayWords(publishedWords(language),level,language,newFilter).length)??difficulty;
+    const nextDifficulty: WordLevelSelection = eligibleGameplayWords(availableWords(language),difficulty,language,newFilter).length ? difficulty : WORD_LEVELS.find(level=>eligibleGameplayWords(availableWords(language),level,language,newFilter).length)??difficulty;
     setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
@@ -974,16 +976,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const sharedSelectionApplied = useRef(false);
   const [invalidSharedSelection, setInvalidSharedSelection] = useState(false);
   useEffect(() => {
-    if (sharedEdition || hasCustomWords || sharedSelectionApplied.current) return;
+    if ((sharedEdition && !reducedWords) || hasCustomWords || sharedSelectionApplied.current) return;
     sharedSelectionApplied.current = true;
     try {
-      const groups = buildCategoryMenu(language);
-      const filter = sharedSelection(window.location.search, menuGroupOrder.flatMap(group => groups[group]));
+      const groups = buildCategoryMenu(language, reducedWords);
+      const filter = sharedSelection(window.location.search, menuGroupOrder.flatMap(group => reducedWords && group === 'signs' ? [] : groups[group]), reducedWords);
       if (filter) handleWordFilterChange(filter);
     } catch {
       setInvalidSharedSelection(true);
     }
-  }, [sharedEdition, hasCustomWords, language, handleWordFilterChange]);
+  }, [sharedEdition, reducedWords, hasCustomWords, language, handleWordFilterChange]);
 
   // Word class info stays until manually closed
 
@@ -1366,9 +1368,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
             wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
-            hasEasyWords={eligibleGameplayWords(publishedWords(language), "easy", language, wordFilter).length > 0}
-            hasMediumWords={eligibleGameplayWords(publishedWords(language), "medium", language, wordFilter).length > 0}
-            hasHardWords={eligibleGameplayWords(publishedWords(language), "hard", language, wordFilter).length > 0}
+            hasEasyWords={eligibleGameplayWords(availableWords(language), "easy", language, wordFilter).length > 0}
+            hasMediumWords={eligibleGameplayWords(availableWords(language), "medium", language, wordFilter).length > 0}
+            hasHardWords={eligibleGameplayWords(availableWords(language), "hard", language, wordFilter).length > 0}
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty}
             currentWordLevel={currentWord.difficulty}
             maxWrongGuesses={maxWrongGuesses} 
@@ -1444,9 +1446,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
             wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
-            hasEasyWords={eligibleGameplayWords(publishedWords(language), "easy", language, wordFilter).length > 0}
-            hasMediumWords={eligibleGameplayWords(publishedWords(language), "medium", language, wordFilter).length > 0}
-            hasHardWords={eligibleGameplayWords(publishedWords(language), "hard", language, wordFilter).length > 0}
+            hasEasyWords={eligibleGameplayWords(availableWords(language), "easy", language, wordFilter).length > 0}
+            hasMediumWords={eligibleGameplayWords(availableWords(language), "medium", language, wordFilter).length > 0}
+            hasHardWords={eligibleGameplayWords(availableWords(language), "hard", language, wordFilter).length > 0}
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty}
             currentWordLevel={currentWord.difficulty}
             maxWrongGuesses={maxWrongGuesses} 
@@ -1695,6 +1697,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             ? 'noun'
             : currentWord.partOfSpeech;
           const wordClass = partOfSpeechLabel(displayedPartOfSpeech, language);
+          if (reducedWords) {
+            return <div data-testid="flower-word-class" className="relative z-10 mx-auto">
+              <GameCategorySelector signPracticePath="/dela/teckensprak" triggerLabel={wordClass || undefined}
+                language={language} hintLanguage={hintLanguage} wordFilter={wordFilter}
+                onWordFilterChange={handleWordFilterChange} />
+            </div>;
+          }
           return wordClass ? (
             <div data-testid="flower-word-class" className="relative z-10 mx-auto mt-0 mb-0 max-w-[min(90vw,36rem)] px-2 text-center"
                  lang={language} aria-label={wordClass}>
