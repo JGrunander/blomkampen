@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: '3a4fa7816d86a537bc75695159da3c15178bf286'
+          fetch-depth: 2
           persist-credentials: false
       - name: Confirm exact application candidate and own blobs
         run: |
@@ -45,66 +46,69 @@ jobs:
         timeout-minutes: 6
         run: npm ci
       - name: Build and validate content
+        id: content
         timeout-minutes: 6
         run: npm run content:build
       - name: TypeScript
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: npx tsc --noEmit -p tsconfig.app.json
       - name: Beginner deck and keyboard
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: npx vitest run src/test/beginnerEasyDeck.test.ts src/test/beginnerKeyboardPhysical.test.tsx --maxWorkers=1
       - name: Shared undo
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: npx vitest run src/test/newWordUndo.test.tsx --maxWorkers=1
       - name: Sound bank regression diagnostic
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: npx vitest run src/test/playableSoundRounds.test.ts --reporter=verbose --maxWorkers=1
       - name: Responsive and sound entry unit tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: npx vitest run src/test/gameScreenFit.test.tsx src/test/swedishSoundPlayRuntime.test.tsx --maxWorkers=1
       - name: Country-specific exam vocabulary
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: node scripts/check-exam-vocabulary.mjs
       - name: Saved word reviews and geography
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: node scripts/check-workstream-content.cjs
       - name: Multilingual word links
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: npm run content:test-sync
       - name: Build production app
-        if: ${{ !cancelled() }}
+        id: production
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 6
         run: npm run build
       - name: Install Chromium
-        if: ${{ !cancelled() }}
+        id: chromium
+        if: ${{ !cancelled() && steps.production.outcome == 'success' }}
         timeout-minutes: 6
         run: npx playwright install --with-deps chromium
       - name: Discover full browser tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         timeout-minutes: 6
         run: npx playwright test --list
       - name: Both sound entry surfaces
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         timeout-minutes: 7
         run: E2E_PRODUCTION=1 npx playwright test --reporter=list e2e/sharedSoundEntry.spec.ts e2e/sharedBeginnerEntry.spec.ts
       - name: Responsive browser checks
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         timeout-minutes: 10
         run: E2E_PRODUCTION=1 npx playwright test --reporter=list e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
       - name: Full unit test gate
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         timeout-minutes: 15
         run: npm test -- --reporter=default
       - name: Full end-to-end gate
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         timeout-minutes: 15
         run: E2E_PRODUCTION=1 npm run test:e2e -- --reporter=list
       - uses: actions/upload-artifact@v4
