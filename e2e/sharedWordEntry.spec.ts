@@ -23,7 +23,10 @@ for (const profile of [
     await expect(categories.getByRole('img', { name: /^Visa QR-kod/ })).toHaveAttribute('src', /^data:image\/png/);
     const url = new URL(await categories.getByRole('textbox', { name: 'Kopiera länk' }).inputValue());
     expect(url.pathname).toBe(profile.path);
-    expect([...url.searchParams]).toEqual([['lang', 'sv'], ['support', 'en'], ['category', 'class:verb']]);
+    expect([...url.searchParams]).toEqual([
+      ['lang', 'sv'], ['support', 'en'], ['category', 'class:verb'],
+      ['signMistakes', 'on'], ['signMaxWrong', '6'],
+    ]);
 
     await page.goto(url.href);
     await expect(page.getByTestId('flower-word-class')).toContainText('Verb', { timeout: 20_000 });
