@@ -1,28 +1,10 @@
-import {test,expect,type Page} from '@playwright/test';
-import {readFileSync} from 'node:fs';
-const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
-const pairs=[['sv','lonely'],['en','proud'],['sr','nervous'],['de','excited'],['es','excited'],['fr','proud'],['zh-Hans','excited'],['ja','proud'],['ko','lonely']];
-async function guess(page:Page,c:string){
- const keyboard=page.getByTestId('character-input'),nav=keyboard.getByTestId('character-pages');
- if(await nav.count()){
-  const previous=nav.getByRole('button').first(),next=nav.getByRole('button').last();
-  while(await previous.isEnabled())await previous.click();
-  while(!await keyboard.getByRole('button',{name:c,exact:true}).count()&&await next.isEnabled())await next.click();
- }
- await page.getByRole('button',{name:c,exact:true}).click();
+import { test } from '@playwright/test';
+import { playReviewedWord } from './ordinaryReview';
+
+const pairs=[['sv','lonely'],['en','proud'],['sr','nervous'],['de','excited'],['es','excited'],['fr','proud'],['zh-Hans','excited'],['ja','proud'],['ko','lonely']] as const;
+
+for (const [language, key] of pairs) {
+  test('feeling has both Swedish clue levels and a solvable native answer: ' + language, async ({ page }) => {
+    await playReviewedWord(page, language, 'shared.feeling.' + key, true);
+  });
 }
-for(const [language,key] of pairs)test('feeling has both Swedish clue levels and a solvable native answer: '+language,async({page})=>{
- const entry=bank.entries.find((e:any)=>e.language===language&&e.conceptId==='shared.feeling.'+key);
- const support=bank.entries.find((e:any)=>e.language==='sv'&&e.conceptId===entry.conceptId);
- await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
- await page.goto('/?lang='+language+'&entry='+encodeURIComponent(entry.entryId)+'&support=sv');
- await expect(page.getByText(support.hint,{exact:true})).toBeVisible();
- await page.locator('button:has(svg.lucide-sparkles)').first().click();
- await page.locator('[role=dialog] button:has(svg.lucide-brain)').click();
- await page.keyboard.press('Escape');
- await expect(page.getByText(support.vagueHint,{exact:true})).toBeVisible();
- const answer=entry.acceptedAnswers[0];
- for(const c of new Set<string>(answer))if(/\p{L}/u.test(c))await guess(page,c);
- await expect(page.getByRole('heading',{level:2})).toBeVisible();
- await expect(page.getByRole('paragraph').filter({hasText:new RegExp('^'+answer+'$')})).toBeVisible();
-});

@@ -1053,7 +1053,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     setUserSetRowCount(true);
   };
 
-  if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
+  const sharedCategoryHome = `${reducedWords ? '/dela' : '/'}?${new URLSearchParams({ lang: language, support: hintLanguage })}`;
+  if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={sharedCategoryHome} reloadDocument>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
   const sizePanel = (
     <div id={sizePanelId} ref={sizePanelRef} data-visible={sizeMenuOpen}
@@ -1415,7 +1416,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                     "Är du säker på att du vill lämna? Du lämnar den delade övningen och behöver öppna länken eller skanna QR-koden igen för att återgå.",
                     "Are you sure you want to leave? Open the link or scan the QR code again to return to this exercise.",
                     "Желиш ли да изађеш? Поново отвори линк или скенирај QR код за повратак."));
-                  if (confirmed) window.location.replace(`/?lang=${language}`);
+                  if (confirmed) window.location.replace(isSharedCategory ? sharedCategoryHome : `/?lang=${language}`);
                 }}>
                   <ArrowLeft size={18} aria-hidden="true" />
                   {teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
