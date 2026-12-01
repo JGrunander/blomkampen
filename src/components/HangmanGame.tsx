@@ -1686,8 +1686,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           <div className="game-area relative flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
             {((isGeographyQuestion && !isCityQuestion && geographyViewMode === null) || (dragEligible && !isSignAlphabet && toddlerInputMode === null)) && newWordControl}
             {isSignAlphabet && toddlerInputMode && (
-              <SignRoundBack key={toddlerInputMode} label={gameText(language, "Tillbaka", "Back", "Назад")}
-                onBack={() => setToddlerInputMode(null)} />
+              <SignRoundBack key={toddlerInputMode} drag={toddlerInputMode === "drag"} label={toddlerInputMode === "drag" ? gameText(language, "Byt till tangentbord", "Switch to keyboard", "Пређи на тастатуру") : gameText(language, "Byt till dra och släpp", "Switch to drag and drop", "Пређи на превлачење")}
+                onBack={() => setToddlerInputMode(mode => mode === "drag" ? "keyboard" : "drag")} />
             )}
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
             {isGeographyQuestion && !isCityQuestion && geographyViewMode === null ? (
