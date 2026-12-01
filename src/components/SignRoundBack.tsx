@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
-import { ArrowLeft } from "lucide-react";
+import { Hand, Keyboard } from "lucide-react";
 
-export default function SignRoundBack({ label, onBack }: { label: string; onBack: () => void }) {
+export default function SignRoundBack({ label, onBack, drag = true }: { label: string; onBack: () => void; drag?: boolean }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
@@ -36,11 +36,14 @@ export default function SignRoundBack({ label, onBack }: { label: string; onBack
     };
   });
 
+  const Front = drag ? Hand : Keyboard;
+  const Rear = drag ? Keyboard : Hand;
   return (
     <button ref={buttonRef} type="button" onClick={onBack} aria-label={label} title={label}
-      className="absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6B6B] p-1.5 text-white shadow-md hover:bg-[#e05555] sm:p-2"
+      className="absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#475569] w-11 h-11 text-white shadow-md hover:bg-[#334155] transition-colors"
       style={{ visibility: "hidden" }}>
-      <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={3} />
+      <Rear aria-hidden="true" className="absolute right-1.5 top-1.5 h-4 w-4 opacity-65" strokeWidth={2} />
+      <Front aria-hidden="true" className="absolute left-1.5 bottom-1.5 h-6 w-6 rounded-sm bg-[#475569]" strokeWidth={2} />
     </button>
   );
 }
