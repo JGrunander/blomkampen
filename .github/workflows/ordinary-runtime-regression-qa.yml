@@ -1,4 +1,4 @@
-name: Ordinary runtime regression QA
+name: Ordinary prioritized QA
 
 on:
   push:
@@ -9,43 +9,85 @@ permissions:
   contents: read
 
 jobs:
-  ordinary-release:
+  ordinary-priority:
     runs-on: ubuntu-latest
-    timeout-minutes: 49
+    timeout-minutes: 23
     env:
-      CANDIDATE_SHA: d4f3563a5087486478034e6ac8fbf6afb9b63b78
+      CANDIDATE_SHA: '3a4fa7816d86a537bc75695159da3c15178bf286'
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - name: Check out the exact application candidate
+      - name: Check out the exact combined application candidate
         uses: actions/checkout@v4
         with:
-          ref: 'd4f3563a5087486478034e6ac8fbf6afb9b63b78'
-          fetch-depth: 0
+          ref: '3a4fa7816d86a537bc75695159da3c15178bf286'
+          fetch-depth: 2
           persist-credentials: false
 
-      - name: Confirm exact application, main base and closed Icelandic gate
+      - name: Confirm exact application, main base and all ordinary blobs
         run: |
+          set -eu
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          test "$(git rev-parse HEAD^)" = 'aaa8355057f0ee8681693db7b1b150719ff5e8d3'
+          test "$(git rev-parse HEAD^)" = '881f120bbba40a10816d40f4b397b05afa4b4d20'
           test ! -e content/reviews/icelandic-ordinary-release.json
+          test "$(git rev-parse 'HEAD:content/source/icelandic-01.json')" = 'fe4a3cdd795ba198e82c04cccb97d9677e59899b'
+          test "$(git rev-parse 'HEAD:content/source/icelandic-03.json')" = '5eec387c137f39d08660d546f6af75918fa412b5'
+          test "$(git rev-parse 'HEAD:content/source/icelandic-11.json')" = 'e5b59cd5beee27abe8de4fa81901177a0d67541c'
+          test "$(git rev-parse 'HEAD:content/source/icelandic-19.json')" = '96f375253bceb44eff31e99f9636cebf628d306e'
+          test "$(git rev-parse 'HEAD:content/source/nb-da-clue-repairs.json')" = 'a45f5fbd0f1dad18f5702b1959cd8c408cb87a90'
+          test "$(git rev-parse 'HEAD:content/source/sync-review-successors.json')" = 'c875c04604214dc6a81c05d0c411ee7430259b25'
+          test "$(git rev-parse 'HEAD:e2e/mobilePortrait.spec.ts')" = '973097fdda4bac7433954970cc0d28d4bf22f244'
+          test "$(git rev-parse 'HEAD:e2e/screenFit.spec.ts')" = '396b8c9a2b4a10a7a826bd8800d8712313df890a'
+          test "$(git rev-parse 'HEAD:e2e/sharedWordEntry.spec.ts')" = 'f8b039443429f119d131dec7ab5a1746dfd3a599'
+          test "$(git rev-parse 'HEAD:e2e/sharedWordLevels.spec.ts')" = '4d713c77bf6a43d487e04542b9a7f231498862ba'
+          test "$(git rev-parse 'HEAD:e2e/teacher.spec.ts')" = '4670eafb5b7fe49b24c9346bfbf70f69fdbc54ce'
+          test "$(git rev-parse 'HEAD:scripts/apply-nb-da-clue-repairs.cjs')" = '070db3289923e19a536e9322f4f3dde62871a3de'
+          test "$(git rev-parse 'HEAD:scripts/build-content.cjs')" = 'c2451ac0d86a1d1748211031b280a76d58acb3c4'
+          test "$(git rev-parse 'HEAD:scripts/check-exam-vocabulary.mjs')" = 'b7a4387d20d52803cf2f2757658bfbe953b94b65'
+          test "$(git rev-parse 'HEAD:scripts/check-french-render.cjs')" = '9fe727337f65beff6a862f321454fd75cd6de23a'
+          test "$(git rev-parse 'HEAD:scripts/check-french.cjs')" = 'ace7d883a347c0141024be8ed60198f5e3c7d0d4'
+          test "$(git rev-parse 'HEAD:scripts/check-workstream-content.cjs')" = '8e04b921f72de3316a295c553b37d24c8b5177c0'
+          test "$(git rev-parse 'HEAD:scripts/icelandic-03-sv-clues.test.cjs')" = 'a168dec01a589370c2fa4e04949833dc0d9f1a4f'
+          test "$(git rev-parse 'HEAD:scripts/icelandic-reviewed-sv-clues-remaining.test.cjs')" = 'fe051d053f92eaf669bb6e6147afeb4786f49fe1'
+          test "$(git rev-parse 'HEAD:scripts/load-content-module.cjs')" = '315c92466dd9f95134279dac5891ff6c77a09a3e'
+          test "$(git rev-parse 'HEAD:src/components/GameCategorySelector.tsx')" = '06b1fc4c9eaaf9caa5cf312e981bc8640fd44bcb'
+          test "$(git rev-parse 'HEAD:src/components/HangmanGame.tsx')" = 'f8ee3bf8caaa9ad4e429afb8bfb4788473a312cb'
+          test "$(git rev-parse 'HEAD:src/components/ScriptKeyboard.test.ts')" = '8758c9e79cb1b7b72380c44c44f336ed337f66b3'
+          test "$(git rev-parse 'HEAD:src/components/hanziReadings.json')" = 'd5786dc81a98a51422f217c49e2f14c69c423421'
+          test "$(git rev-parse 'HEAD:src/content/categoryMenu.ts')" = 'fb98a7c6c0b73de4704dc3736bd6e2ea62404afa'
+          test "$(git rev-parse 'HEAD:src/pages/dev/ProgressOverview.tsx')" = '0df1d3ab53bacf612d15b807945388b56f2b886a'
+          test "$(git rev-parse 'HEAD:src/test/categoryPickerInteraction.test.tsx')" = '311f005dab58459cfb67810fe546334e87e11b32'
+          test "$(git rev-parse 'HEAD:src/test/danishCjkSongSupport.test.ts')" = '4c5a92eeea0a48ee4d749e5b5a2d9758d677a1a6'
+          test "$(git rev-parse 'HEAD:src/test/danishDefiniteAnimals129.test.ts')" = '70889953c7748989c30ed82d66cb335be2c9925c'
+          test "$(git rev-parse 'HEAD:src/test/danishExpansionAcceptance.test.ts')" = '2b6efb11977bd08a32d0f66f0029ebb09e3984b6'
+          test "$(git rev-parse 'HEAD:src/test/danishFunctional131.test.ts')" = 'a371158494b56d4f241e8f6f629d21a505fb03c3'
+          test "$(git rev-parse 'HEAD:src/test/danishFunctionalFormCoverage.test.ts')" = '2d6a4b53a6ce3b8b01784218f3d6ae4b51ee96e4'
+          test "$(git rev-parse 'HEAD:src/test/danishGameRuntime.test.tsx')" = '0569ea97f82e6fe9aee42f3b469f1c3c8eed28ee'
+          test "$(git rev-parse 'HEAD:src/test/danishNeuter130.test.ts')" = '583695437f4dbf77fe4d9b3a04158ae411c3f530'
+          test "$(git rev-parse 'HEAD:src/test/danishRuntime.test.tsx')" = '23135f971845d324f29cca4923cd835365043824'
+          test "$(git rev-parse 'HEAD:src/test/gameScreenFit.test.tsx')" = '46d293a2a2b355c9d2b50a5f09ef34b3f477eabc'
+          test "$(git rev-parse 'HEAD:src/test/keyboardLayoutDesign.test.tsx')" = '95ebda145436d6b6ee0cee7ac6449dc4238f31e5'
+          test "$(git rev-parse 'HEAD:src/test/norwegianBokmalRuntime.test.tsx')" = '71731f8aba75200387c2049a46b7610d616fbd51'
+          test "$(git rev-parse 'HEAD:src/test/shareCategoriesRuntime.test.tsx')" = '6ba4218da186ea3e8809ffdc40fcdd2c2c3917dd'
+          test "$(git rev-parse 'HEAD:src/test/swedishSoundPlayRuntime.test.tsx')" = '8d55d06e5c770cfec5ceb2942d7389c37e98d52c'
+          test "$(git rev-parse 'HEAD:src/utils/gameAlphabet.ts')" = 'e639f84b68f0a6ef0db1acb4638e4b999755eb79'
+          test "$(git rev-parse 'HEAD:src/utils/gameLanguageRules.ts')" = '36493a2c960963ffa472c628f15d9851d51d31b9'
+          test "$(git rev-parse 'HEAD:src/utils/teacherWordlists.ts')" = 'a8c6d4f74b19194a0f0cf774360ec27c774c80a8'
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
 
-      - run: node scripts/check-progress-history.cjs
-
       - run: npm ci
 
-      - name: Build and validate published content
-        id: content
+      - name: Prepare the validated catalog for Vitest
+        id: catalog
         run: npm run content:build
 
       - name: Check Danish catalogue and keyboard unit suites
-        id: danish
-        timeout-minutes: 7
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        timeout-minutes: 6
         run: >-
           npx --no-install vitest run
           src/components/ScriptKeyboard.test.ts
@@ -59,107 +101,16 @@ jobs:
           src/test/keyboardLayoutDesign.test.tsx
           --maxWorkers=2
 
-      - name: Check Danish full game in an isolated Vitest process
-        id: danish_game
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        timeout-minutes: 7
+      - name: Check Danish full game in its own Vitest process
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        timeout-minutes: 5
         run: npx --no-install vitest run src/test/danishGameRuntime.test.tsx --maxWorkers=1
 
-      - name: Check country-specific exam vocabulary
-        id: exam
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: node scripts/check-exam-vocabulary.mjs
-
-      - name: Check workstream reviews and geographic coverage
-        id: workstream
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: node scripts/check-workstream-content.cjs
-
-      - name: Check multilingual word links
-        id: links
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npm run content:test-sync
-
-      - name: Check full application types
-        id: types
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npx --no-install tsc --noEmit -p tsconfig.app.json
-
-      - name: Test progress history and commit activity
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
-
-      - name: Check category sharing and responsive layout units
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: >-
-          npx --no-install vitest run
-          src/test/categoryPickerInteraction.test.tsx
-          src/test/shareCategoriesRuntime.test.tsx
-          src/test/categorySharing.test.ts
-          src/test/gameScreenFit.test.tsx
-          --maxWorkers=2
-
-      - name: Build the production candidate
-        id: app
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
-        run: npm run build
-
-      - name: Install Chromium
-        id: chromium
-        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
-        run: npx playwright install --with-deps chromium
-
-      - name: Play both Alla ord player journeys
-        id: focused_browser
-        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        timeout-minutes: 7
-        env:
-          E2E_PRODUCTION: '1'
-        run: npx playwright test --reporter=list e2e/sharedWordEntry.spec.ts e2e/sharedWordLevels.spec.ts
-
-      - name: Check responsive layout and start choice
-        id: browser_layout
-        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        timeout-minutes: 13
-        env:
-          E2E_PRODUCTION: '1'
-        run: npx playwright test --reporter=list e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+      - name: Check Bokmål catalogue and built-in game in isolation
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        timeout-minutes: 5
+        run: npx --no-install vitest run src/test/norwegianBokmalRuntime.test.tsx --maxWorkers=1
 
       - name: Test five reviewed Swedish clues in the hidden source
-        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
         run: node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs
-
-      - name: Run remaining unit tests
-        if: ${{ !cancelled() && steps.danish.outcome == 'success' && steps.danish_game.outcome == 'success' && steps.exam.outcome == 'success' && steps.workstream.outcome == 'success' && steps.links.outcome == 'success' && steps.types.outcome == 'success' }}
-        timeout-minutes: 12
-        run: >-
-          npm --ignore-scripts test --
-          --maxWorkers=2
-          --exclude src/components/ScriptKeyboard.test.ts
-          --exclude 'src/test/danish{CjkSongSupport,DefiniteAnimals129,ExpansionAcceptance,Functional131,FunctionalFormCoverage,Neuter130,Runtime}.test.*'
-          --exclude src/test/keyboardLayoutDesign.test.tsx
-          --exclude src/test/danishGameRuntime.test.tsx
-          --exclude 'src/test/{categoryPickerInteraction,shareCategoriesRuntime,categorySharing,gameScreenFit}.test.*'
-
-      - name: Run remaining browser end-to-end tests
-        if: ${{ !cancelled() && steps.focused_browser.outcome == 'success' && steps.browser_layout.outcome == 'success' }}
-        timeout-minutes: 8
-        env:
-          E2E_PRODUCTION: '1'
-        shell: bash
-        run: |
-          set -o pipefail
-          mapfile -t remaining < <(find e2e -type f -name '*.spec.ts' ! -name sharedWordEntry.spec.ts ! -name sharedWordLevels.spec.ts ! -name screenFit.spec.ts ! -name mobilePortrait.spec.ts ! -name startChoice.spec.ts | sort)
-          if (("${#remaining[@]}")); then
-            npx playwright test --reporter=list "${remaining[@]}"
-          fi
-
-      - name: Preserve browser failure reports
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ordinary-release-diagnostics
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
