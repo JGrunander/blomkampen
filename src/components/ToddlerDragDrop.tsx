@@ -1,6 +1,7 @@
 import {gameText} from '@/content/gameLocale';
 import './KeyboardLayoutToggle.css';
 import type { ReactNode } from 'react';
+import { createPortal } from "react-dom";
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -155,7 +156,10 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
         }
       } else {
         const droppedOnSlot = [...slotRefs.current.values()].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 24 && e.clientX <= r.right + 24 && e.clientY >= r.top - 24 && e.clientY <= r.bottom + 24; });
-        if (droppedOnSlot) onWrongDrop?.();
+        if (droppedOnSlot) {
+          if (onWrongDrop) onWrongDrop();
+          else if (!word.includes(dragState.letter)) onGuess(dragState.letter);
+        }
         setShakeLetters(prev => new Set([...prev, dragState.letter]));
         setTimeout(() => setShakeLetters(prev => { const n = new Set(prev); n.delete(dragState!.letter); return n; }), 500);
       }
@@ -175,17 +179,18 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
   const handlePointerDown = useCallback((e: React.PointerEvent, letter: string) => {
     if (gameOver) return;
     const hasUnfilledSlot = word.split("").some((ch, i) => ch === letter && !filledSlots.has(i));
-    if (!hasUnfilledSlot && (word.includes(letter) || !onWrongDrop)) return;
+    if (!hasUnfilledSlot && (word.includes(letter) || guessedLetters.has(letter))) return;
     e.preventDefault();
     e.stopPropagation();
     setDragState({ letter, x: e.clientX, y: e.clientY });
-  }, [gameOver, word, filledSlots, onWrongDrop]);
+  }, [gameOver, word, filledSlots, guessedLetters]);
 
   const getButtonStyle = (letter: string) => {
     const hasUnfilled = word.split("").some((ch, i) => ch === letter && !filledSlots.has(i));
     const isInWord = word.includes(letter);
     const allFilled = isInWord && !hasUnfilled;
 
+    if (!isInWord && guessedLetters.has(letter)) return "bg-muted text-muted-foreground opacity-40 border border-border cursor-not-allowed";
     if (allFilled) {
       return "bg-gradient-to-br from-success via-success/90 to-emerald-400 text-white shadow-lg shadow-success/30 border border-success/50 ring-2 ring-success/20";
     }
@@ -367,7 +372,7 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
       )}
 
       {/* Floating drag ghost */}
-      {dragState && (
+      {dragState && createPortal(
         <div
           className="fixed pointer-events-none z-[9999]"
           style={{ left: dragState.x, top: dragState.y, transform: "translate(-50%, -50%)", cursor: "none" }}
@@ -375,7 +380,7 @@ const ToddlerDragDrop = ({ newWordControl, word, guessedLetters, onGuess, onWron
           <div className={`${sizes.ghost} rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center shadow-2xl border-2 border-primary scale-110`}>
             {dragState.letter}
           </div>
-        </div>
+        </div>, document.fullscreenElement || (document as Document & { webkitFullscreenElement?: Element }).webkitFullscreenElement || document.body
       )}
     </div>
   );
