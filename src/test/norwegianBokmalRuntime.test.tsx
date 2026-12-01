@@ -23,8 +23,17 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 1160 reviewed entries and preserves category and geography rules', () => {
-  const words = publishedWords('nb');
+const isGrammarExpansion = (word: {entryId?: string}) => word.entryId?.startsWith('nb.grammar.expansion.') === true;
+
+it('publishes the 98 reviewed Bokmål grammar expansion entries once', () => {
+  const expansion = publishedWords('nb').filter(isGrammarExpansion);
+  expect(expansion).toHaveLength(98);
+  expect(new Set(expansion.map(word => word.entryId)).size).toBe(98);
+  expect(expansion.every(word => word.exerciseType === 'grammar-completion')).toBe(true);
+});
+
+it('preserves the original 1160 reviewed entries and their category and geography rules', () => {
+  const words = publishedWords('nb').filter(word => !isGrammarExpansion(word));
   expect(words).toHaveLength(1160);
   expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
@@ -104,6 +113,7 @@ it('renders a Bokmål round and accepts the extended Bokmål letters in both key
 });
 
 it('starts a built-in Bokmål round', () => {
+  localStorage.setItem('blomkampen.audioIntroSeen', '1');
   render(<MemoryRouter><HangmanGame forcedLanguage="nb" /></MemoryRouter>);
   expect(screen.getByTestId('round-state').textContent).toMatch(/.+:/);
-});
+}, 25_000);

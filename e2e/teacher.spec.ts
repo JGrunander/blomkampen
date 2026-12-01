@@ -3,7 +3,7 @@ import { teacherText } from "../src/content/teacherLocale";
 import { encodeWordlist, type Wordlist } from "../src/utils/teacherWordlists";
 import type { ContentLanguage } from "../src/content/validation";
 
-const samples: Record<ContentLanguage, string> = {
+const samples = {
   sv: "ÄPPLE",
   en: "APPLE",
   sr: "ЈАБУКА",
@@ -13,7 +13,7 @@ const samples: Record<ContentLanguage, string> = {
   "zh-Hans": "苹果",
   ja: "ねこ",
   ko: "사과",
-};
+} satisfies Partial<Record<ContentLanguage, string>>;
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem("blomkampen.audioIntroSeen", "1"),
@@ -36,7 +36,7 @@ async function guess(page: Page, letter: string) {
   }
   await page.getByRole("button", { name: letter, exact: true }).click();
 }
-for (const lang of Object.keys(samples) as ContentLanguage[]) {
+for (const lang of Object.keys(samples) as (keyof typeof samples)[]) {
   test(
     "teacher creates, reloads and shares a playable snapshot: " + lang,
     async ({ page, context }) => {

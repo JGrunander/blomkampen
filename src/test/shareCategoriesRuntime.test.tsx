@@ -1,5 +1,6 @@
 import {fireEvent,render,screen,act} from '@testing-library/react';
 import {afterEach,expect,it,vi} from 'vitest';
+import QRCode from 'qrcode';
 import ShareCategories from '@/components/ShareCategories';
 const originalClipboard=Object.getOwnPropertyDescriptor(navigator,'clipboard');
 const originalShare=Object.getOwnPropertyDescriptor(navigator,'share');
@@ -67,6 +68,23 @@ it('keeps native share cancellation quiet and shares the correct independent lan
 });
 it('does not offer sharing for an empty or disabled selection',()=>{
  const {rerender}=render(<ShareCategories {...props} ids={[]}/>);
- expect(screen.getByRole('button')).toBeDisabled();
- rerender(<ShareCategories {...props} disabled/>);expect(screen.getByRole('button')).toBeDisabled();
+ const expectDisabled = () => {
+  expect(screen.getByRole('button',{name:'Dela valda kategorier'})).toBeDisabled();
+  expect(screen.getByRole('button',{name:'Visa QR-kod'})).toBeDisabled();
+ };
+ expectDisabled();
+ rerender(<ShareCategories {...props} disabled/>);
+ expectDisabled();
+});
+
+it('encodes the same reduced-edition URL that can be copied',async()=>{
+ const png = 'data:image/png;base64,abc';
+ const toDataURL = vi.spyOn(QRCode,'toDataURL').mockImplementation(async()=>png);
+ render(<ShareCategories {...props} destinationPath="/dela"/>);
+ fireEvent.click(screen.getByRole('button',{name:'Visa QR-kod'}));
+ expect(await screen.findByRole('img')).toHaveAttribute('src',png);
+ const url = screen.getByRole<HTMLInputElement>('textbox',{name:'Kopiera länk'}).value;
+ expect(new URL(url).pathname).toBe('/dela');
+ expect(toDataURL).toHaveBeenCalledWith(url, expect.objectContaining({margin:4}));
+ expect(screen.getByRole('link',{name:'Spara QR-kod'})).toHaveAttribute('href',png);
 });
