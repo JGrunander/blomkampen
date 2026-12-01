@@ -1047,7 +1047,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     setUserSetRowCount(true);
   };
 
-  if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
+  const sharedCategoryHome = `${reducedWords ? '/dela' : '/'}?${new URLSearchParams({ lang: language, support: hintLanguage })}`;
+  if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={sharedCategoryHome} reloadDocument>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
   const sizePanel = (
     <div id={sizePanelId} ref={sizePanelRef} data-visible={sizeMenuOpen}
@@ -1477,7 +1478,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               className="min-h-[4.5rem] w-[4.75rem] shrink-0 rounded-2xl border-2 bg-background/95 px-1 py-1 shadow-sm sm:min-h-12 sm:w-auto sm:max-w-48 sm:px-3"
               title={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}>
               <Link
-                to={`/?lang=${language}`}
+                to={isSharedCategory ? sharedCategoryHome : `/?lang=${language}`}
                 reloadDocument={isSharedCategory}
                 className="flex flex-col items-center justify-center gap-0.5 text-center sm:flex-row sm:gap-1.5"
                 aria-label={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}

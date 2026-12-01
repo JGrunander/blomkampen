@@ -83,7 +83,7 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
     {custom&&menuGroupOrder.filter(group=>groups[group].length>0 && group!=='signs').map(group=><details className="category-picker-group" key={group} open={group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
      <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}</>:<div className="category-picker-grid">{groups[group].map(card)}</div>}
     </details>)}
-    {groups.signs.length > 0 && <section className="category-picker-all mt-3" aria-label={text.signs}>
+    {!reduced && groups.signs.length > 0 && <section className="category-picker-all mt-3" aria-label={text.signs}>
       <h3 className="mb-1 text-sm font-semibold">{text.signs}</h3>
       <div className="category-picker-grid">{groups.signs.map(card)}</div>
     </section>}
