@@ -47,3 +47,41 @@
   accent-color: hsl(var(--category-accent));
 }
 .category-picker-include-themes:focus-within { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+
+
+/* Compact category dialog on phones, including landscape. Keep desktop/tablet sizing. */
+@media (max-width: 599px), (max-height: 500px) and (max-width: 1000px) {
+  .category-picker-panel.category-picker-panel {
+    zoom: 1;
+    width: min(470px, calc(100vw - 24px));
+    max-height: min(80dvh, var(--radix-popover-content-available-height, 80dvh));
+    border-radius: 16px;
+  }
+  .category-picker-head { padding: 10px 12px 6px; }
+  .category-picker-head h2 { font-size: 1.05rem; }
+  .category-picker-head p { font-size: .75rem; }
+  .category-picker-all { padding: 0 12px 8px; }
+  .category-picker-group { padding: 0 12px; }
+  .category-picker-group summary { padding: 8px 0; min-height: 44px; font-size: .95rem; }
+  .category-picker-grid { gap: 6px; padding-bottom: 10px; }
+  .category-picker-panel .category-choice { min-height: 48px; padding: 8px; font-size: .875rem; }
+  .category-picker-panel .category-choice svg, .category-picker-group summary svg { width: 18px; height: 18px; }
+  .category-picker-footer { padding: 8px 12px; gap: 6px; }
+  .category-picker-selection { max-height: 64px; gap: 5px; }
+  .category-picker-apply { min-height: 44px; padding: 7px 12px; font-size: .9rem; }
+  .category-picker-guidance { margin-top: 8px; padding: 8px; gap: 6px; }
+  .category-picker-include-themes { margin: 6px 0 4px; padding: 6px 8px; min-height: 44px; font-size: .875rem; }
+}
+@media (max-width: 399px), (max-height: 420px) and (max-width: 1000px) {
+  .category-picker-panel.category-picker-panel {
+    zoom: .9375;
+    width: min(470px, calc((100vw - 24px) / .9375));
+    max-height: calc(min(80dvh, var(--radix-popover-content-available-height, 80dvh)) / .9375);
+  }
+  .category-picker-panel .category-choice,
+  .category-picker-group summary, .category-picker-close,
+  .category-picker-apply, .category-picker-multiple,
+  .category-picker-include-themes, .category-picker-chip { min-height: 47px; }
+  .category-picker-close { min-width: 47px; }
+  .category-picker-selection { max-height: 48px; }
+}
