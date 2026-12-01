@@ -48,7 +48,7 @@ describe('Finnish Bornholmslek: all retained source tasks', () => {
       expect(phrase.split(/\s+/u)).toHaveLength(count);
       expect(count).toBeGreaterThanOrEqual(2);
       expect(count).toBeLessThanOrEqual(6);
-      expect(playable[i]).toEqual([phrase+'.',String(count),[],{taps:count,unit:'words',stage:'sentence'}]);
+      expect(playable[i]).toEqual([phrase+'.',String(count),[],{taps:count,unit:'words',stage:'sentence',answerUnits:[...words]}]);
     }
   });
 
@@ -66,7 +66,7 @@ describe('Finnish Bornholmslek: all retained source tasks', () => {
       expect(units.every(unit => /[aeiouyäö]/iu.test(unit)),word).toBe(true);
       expect(count).toBeGreaterThanOrEqual(1);
       expect(count).toBeLessThanOrEqual(4);
-      expect(playable[i]).toEqual([word,String(count),[],{taps:count,unit:'syllables',stage:'syllables'}]);
+      expect(playable[i]).toEqual([word,String(count),[],{taps:count,unit:'syllables',stage:'syllables',answerUnits:[...units]}]);
     }
   });
 
@@ -100,21 +100,37 @@ describe('Finnish Bornholmslek: all retained source tasks', () => {
     expect(finnishQuantityRounds()).toHaveLength(16);
   });
 
-  it('selects 833 unique main tasks without losing any of the seven Finnish practice stages', () => {
+  it('retains the nine Finnish main stages, all 859 task identities and separate listening memory', () => {
+    // The existing 16 odd-onset + 14 removal challenges and 9 (not 13)
+    // environmental clips account for the +26 change since the old snapshot.
     const stages = {
-      listen:13,rhyme:24,sentence:256,syllables:236,
-      quantity:16,compounds:24,onset:264,
+      listen:9,rhyme:24,sentence:256,syllables:236,
+      quantity:16,compounds:24,removePart:14,onset:264,oddOnset:16,
     } as const;
+    const direct = (Object.keys(stages) as (keyof typeof stages)[])
+      .flatMap(stage=>playableSoundRounds('fi',stage));
+    const directIds = [...new Set(direct.map(soundRoundIdentity))].sort();
+    expect(direct).toHaveLength(3859);
+    expect(directIds).toHaveLength(859);
     for (const mode of ['all','course'] as const) {
       const rounds=playableSoundRounds('fi',mode);
-      expect(rounds).toHaveLength(3833);
+      expect(rounds).toHaveLength(3859);
+      expect(rounds).toEqual(direct);
       const deck=createSoundPlayDeck(rounds,mode,()=>0.4);
-      expect(deck).toHaveLength(833);
-      expect(new Set(deck.map(soundRoundIdentity)).size).toBe(833);
+      expect(deck).toHaveLength(859);
+      expect([...new Set(deck.map(soundRoundIdentity))].sort()).toEqual(directIds);
       for (const [stage,count] of Object.entries(stages)) {
         expect(deck.filter(row=>soundRoundStage(row)===stage),stage).toHaveLength(count);
       }
+      expect(deck.every(row=>soundRoundStage(row)!=='memory')).toBe(true);
     }
-    expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
+    const memory=playableSoundRounds('fi','memory');
+    expect(memory).toHaveLength(5306);
+    expect(memory).toEqual((['first','middle','last'] as const)
+      .flatMap(stage=>playableSoundRounds('fi',stage)));
+    expect(memory.every(row=>soundRoundStage(row)==='memory')).toBe(true);
+    const memoryDeck=createSoundPlayDeck(memory,'memory',()=>0.4);
+    expect(memoryDeck).toHaveLength(new Set(memory.map(soundRoundIdentity)).size);
+    expect(memoryDeck.every(row=>!directIds.includes(soundRoundIdentity(row)))).toBe(true);
   });
 });

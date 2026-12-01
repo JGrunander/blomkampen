@@ -22,7 +22,13 @@ it('undo works after a wrong answer, clears retry feedback, and locks after a co
  const copy=tapControlsFor('sv','ord'),tap=screen.getByRole('button',{name:copy.action}),undo=screen.getByRole('button',{name:copy.undo}),check=screen.getByRole('button',{name:'Kolla svaret'});
  // First real Swedish sentence is Hunden sover: two spoken words.
  fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(check);
- expect(screen.getByText('Försök igen')).toBeTruthy();expect(undo.hasAttribute('disabled')).toBe(false);
+ expect(screen.getByText('Försök igen')).toBeTruthy();
+ expect(view.container.querySelector('output')!.textContent).toContain('0');
+ expect(undo.hasAttribute('disabled')).toBe(true);expect(check.hasAttribute('disabled')).toBe(true);
+ fireEvent.click(undo);expect(view.container.querySelector('output')!.textContent).toContain('0');
+ // After the reset the learner can count again and undo exactly one new tap.
+ fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(tap);
+ expect(undo.hasAttribute('disabled')).toBe(false);
  fireEvent.click(undo);expect(view.container.querySelector('output')!.textContent).toContain('2');expect(screen.queryByText('Försök igen')).toBeNull();
  fireEvent.click(check);expect(screen.getByText('Rätt!')).toBeTruthy();expect(undo.hasAttribute('disabled')).toBe(true);fireEvent.click(undo);expect(view.container.querySelector('output')!.textContent).toContain('2');
  fireEvent.click(screen.getByRole('button',{name:'Nästa'}));expect(view.container.querySelector('output')!.textContent).toContain('0');expect(undo.hasAttribute('disabled')).toBe(true);
