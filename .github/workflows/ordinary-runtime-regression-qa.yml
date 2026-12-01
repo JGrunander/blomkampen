@@ -13,66 +13,120 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
-      CANDIDATE_SHA: a65122f13ac8c2a0452278f3c2bf05e4a4b82872
+      CANDIDATE_SHA: d35cadfb6cb07720f5444d7cea107431d2df5e5b
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - name: Check out the exact candidate
+      - name: Check out the exact application candidate
         uses: actions/checkout@v4
         with:
-          ref: 'a65122f13ac8c2a0452278f3c2bf05e4a4b82872'
+          ref: 'd35cadfb6cb07720f5444d7cea107431d2df5e5b'
           persist-credentials: false
 
-      - name: Verify the tested commit
+      - name: Confirm the tested application SHA and keep Icelandic gated
         run: |
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test ! -e content/reviews/icelandic-ordinary-release.json
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci
 
       - name: Build and validate published content
-        id: build_content
+        id: content
         run: npm run content:build
 
-      - name: Verify the Danish quantities test
-        run: npx --no-install vitest run src/test/danishRuntime.test.tsx --testNamePattern "spells Danish quantities with reviewed tens" --maxWorkers=1 --reporter=verbose
+      - name: Run the repaired layout unit suite
+        run: npx --no-install vitest run src/test/gameScreenFit.test.tsx --maxWorkers=1
 
-      - name: Check saved word reviews and geographic coverage
-        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+      - name: Run the repaired Undo contract
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: npx --no-install vitest run src/test/swedishSoundPlayRuntime.test.tsx --testNamePattern "keeps Next visible and restores the previous count" --maxWorkers=1
+
+      - name: Check the application types
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+
+      - name: Check saved reviews and geographical coverage
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         run: node scripts/check-workstream-content.cjs
 
-      - name: Check country-specific exam vocabulary and source boundaries
-        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+      - name: Check exam vocabulary and source boundaries
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         run: node scripts/check-exam-vocabulary.mjs
 
       - name: Check multilingual word links
-        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
         run: npm run content:test-sync
 
-      - name: Check ordinary screen-fit tests and report shared cases separately
-        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
-        run: npx --no-install vitest run src/test/gameScreenFit.test.tsx --maxWorkers=1 --reporter=verbose
+      - name: Build the candidate for preview
+        id: browser_build
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: npm run build
 
-      - name: Verify the Icelandic source and publication gate
-        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
-        run: node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs scripts/icelandic-ordinary-publication.test.cjs
+      - name: Install Chromium for the focused browser cases
+        id: chromium
+        if: ${{ !cancelled() && steps.browser_build.outcome == 'success' }}
+        run: npx playwright install --with-deps chromium
 
-      - name: Verify Icelandic runtime wiring on the built catalogue
-        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
+      - name: Check ordinary start and the two reported layout symptoms in Chromium
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
         run: >-
-          npx --no-install vitest run
-          src/test/icelandicOrdinaryActivation.test.ts
-          src/test/icelandicOrdinaryRelease.test.ts
-          src/test/icelandicOrdinaryRounds.test.ts
-          src/test/icelandicOrdinaryWiring.test.ts
-          --maxWorkers=1 --reporter=verbose
+          npx playwright test
+          e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+          --grep 'original portrait layout.*390px|first-visit help|word game starts without an age answer|manual size, automatic return'
 
-      - name: Locate remaining application typecheck failures
-        if: ${{ !cancelled() && steps.build_content.outcome == 'success' }}
-        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Preserve browser failure reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ordinary-browser-diagnostics
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+
+  icelandic-source-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check out the exact Icelandic source candidate
+        uses: actions/checkout@v4
+        with:
+          ref: '9fd7e34d9b71ab77183f456adf80f992b357090e'
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Confirm candidate, parent and hidden source-only scope
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '9fd7e34d9b71ab77183f456adf80f992b357090e'
+          test "$(git rev-parse HEAD^)" = 'd7f2a2ce3703b608311368a235a622dcc59dd7a4'
+          test ! -e content/reviews/icelandic-ordinary-release.json
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 44
+          ! git diff --name-only HEAD^ HEAD | grep -Ev '^(content/source/icelandic-3[0-9][0-9]\.json|scripts/icelandic-3[0-9-]+\.test\.cjs)$'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run the twelve existing Icelandic source suites
+        run: >-
+          node --test
+          scripts/icelandic-306.test.cjs
+          scripts/icelandic-307.test.cjs
+          scripts/icelandic-308.test.cjs
+          scripts/icelandic-309.test.cjs
+          scripts/icelandic-310.test.cjs
+          scripts/icelandic-311.test.cjs
+          scripts/icelandic-312.test.cjs
+          scripts/icelandic-313-314.test.cjs
+          scripts/icelandic-315-320.test.cjs
+          scripts/icelandic-321-326.test.cjs
+          scripts/icelandic-327-332.test.cjs
+          scripts/icelandic-338-342.test.cjs
