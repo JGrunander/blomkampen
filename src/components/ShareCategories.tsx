@@ -26,19 +26,21 @@ export default function ShareCategories({language, support, ids, label, disabled
  const sv = language === 'sv';
  return <>
   {settings && <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
-   <legend className="px-1 font-semibold">{sv ? 'Felläge för delad övning' : 'Mistake settings for shared practice'}</legend>
+   <legend className="px-1 font-semibold">{sv ? 'Inställningar som följer med vid delning' : 'Settings included when sharing'}</legend>
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={settings.withoutFailure}
       onChange={event => setSignSettings({...settings, withoutFailure: event.target.checked})} />
     {sv ? 'Spela utan att kunna få fel' : 'Play without counting mistakes'}
    </label>
-   <label className="flex items-center justify-between gap-2">
+   {settings.withoutFailure ? (
+    <p className="text-muted-foreground">{sv ? 'Blomman behåller alla sex blad.' : 'The flower keeps all six petals.'}</p>
+   ) : <label className="flex items-center justify-between gap-2">
     {sv ? 'Antal tillåtna fel' : 'Allowed mistakes'}
     <select className="rounded-md border bg-background px-2 py-1" value={settings.maxWrong} disabled={settings.withoutFailure}
       onChange={event => setSignSettings({...settings, maxWrong: Number(event.target.value)})}>
      {Array.from({length: 12}, (_, index) => index + 1).map(count => <option key={count} value={count}>{count}</option>)}
     </select>
-   </label>
+   </label>}
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={!!settings.locked} onChange={event => setSignSettings({...settings, locked: event.target.checked})} />
     {sv ? 'Lås felläget för den som spelar' : 'Lock mistake settings for the player'}
@@ -46,8 +48,11 @@ export default function ShareCategories({language, support, ids, label, disabled
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={!!settings.allowDifficultyChange}
       onChange={event => setSignSettings({...settings, allowDifficultyChange: event.target.checked})} />
-    {sv ? 'Låt spelaren ändra svårighetsnivå' : 'Let the player change the difficulty'}
+    {sv ? 'Låt spelaren öppna svårighetsinställningarna' : 'Let the player open difficulty settings'}
    </label>
+   <p className="text-muted-foreground">{sv
+    ? 'Övning, språk och de här inställningarna följer med i både länken och QR-koden.'
+    : 'The exercise, languages and these settings are included in both the link and QR code.'}</p>
   </fieldset>}
   <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
  </>;

@@ -13,16 +13,7 @@ function SharedGame({ mode }: { mode: "words" | "sound" | "sign-alphabet" | "sig
   const { search } = useLocation();
   const isSign = mode.startsWith("sign-");
 
-  return (
-    <>
-      {isSign && <nav className="flex justify-center bg-background px-12 py-2" aria-label="Blomkampen">
-        <Link className="inline-flex min-h-11 items-center rounded-full px-4 font-semibold underline" to={root}>
-          Till huvudmenyn
-        </Link>
-      </nav>}
-      <HangmanGame key={mode + search} sharedEdition={mode} forcedLanguage={isSign ? "sv" : undefined} />
-    </>
-  );
+  return <HangmanGame key={mode + search} sharedEdition={mode} forcedLanguage={isSign ? "sv" : undefined} />;
 }
 
 function SignPractice() {

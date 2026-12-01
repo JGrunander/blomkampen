@@ -20,6 +20,8 @@ const gameTextForHints: Record<import('@/content/validation').ContentLanguage, s
 interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
+  lockLabel?: string;
+  onWithoutFailureChange?: (value: boolean) => void;
   withoutFailure?: boolean;
   mistakesLocked?: boolean;
   hintsOnly?: boolean;
@@ -64,6 +66,8 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 
 const DifficultySettings = ({
   locked = false,
+  lockLabel,
+  onWithoutFailureChange,
   withoutFailure = false,
   mistakesLocked = false,
   hintsOnly = false,
@@ -190,7 +194,7 @@ const DifficultySettings = ({
     de:"Von der Lehrkraft gesperrt",es:"Bloqueado por el docente",
     "zh-Hans":"由教师锁定",ja:"先生が設定を固定",ko:"선생님이 설정을 잠갔어요",fr:"Verrouillé par l'enseignant",
   };
-  const teacherLockedLabel=teacherLockedText[language];
+  const teacherLockedLabel=lockLabel ?? teacherLockedText[language];
   if (locked) {
     // No Popover or event handlers in pupil mode: the entire setting is teacher-owned.
     return (
@@ -246,6 +250,15 @@ const DifficultySettings = ({
             <Sparkles className="w-3.5 h-3.5 text-foreground" />
             {t.title}
           </DialogTitle>
+
+          {onWithoutFailureChange && (
+            <label className="flex items-center gap-3 rounded-xl border border-primary/25 p-3 font-semibold">
+              <input type="checkbox" className="h-5 w-5 shrink-0 accent-primary"
+                checked={withoutFailure} disabled={mistakesLocked}
+                onChange={event => onWithoutFailureChange(event.target.checked)} />
+              {language === "sv" ? "Spela utan att kunna få fel" : "Play without counting mistakes"}
+            </label>
+          )}
 
           {currentWordLevel && <p className="text-sm md:text-base font-semibold text-muted-foreground" data-testid="current-word-level">
             {selectedLevelLabel}
