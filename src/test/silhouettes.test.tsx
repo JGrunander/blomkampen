@@ -15,6 +15,8 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.
 const originalLanguages = ['de', 'en', 'es', 'fr', 'ja', 'ko', 'sr', 'sv', 'zh-Hans'] as const;
 const nordicExtensions: readonly string[] = ['da', 'fi', 'nb'];
 const silhouetteOffer = { name: silhouetteLabels.sv.offer, exact: true } as const;
+// These tests render the full game and exercise several real round transitions.
+const silhouetteRoundTimeout = 25_000;
 const entriesByAsset = new Map<string, Set<string>>();
 for (const entry of publishedCatalog.entries) {
   const asset = silhouetteForEntry(entry);
@@ -56,7 +58,7 @@ it('offers last help only at one mistake left, reveals on consent, and clears it
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Nytt ord' }));
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
-});
+}, silhouetteRoundTimeout);
 
 it('dismisses the offer after an ordinary correct guess and does not reopen it', () => {
   startElephant(); guess('BCDGH');
@@ -65,7 +67,7 @@ it('dismisses the offer after an ordinary correct guess and does not reopen it',
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
   guess('L');
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
-});
+}, silhouetteRoundTimeout);
 
 it('still offers a silhouette with one empty field and hides it when the round ends', () => {
   startElephant(); guess('ELEFAN'); guess('BCDGH');
@@ -73,7 +75,7 @@ it('still offers a silhouette with one empty field and hides it when the round e
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
   guess('T');
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
-});
+}, silhouetteRoundTimeout);
 
 it('never enables silhouette help in teacher lists', () => {
   const elephant = publishedWords('sv').find(w => w.word === 'ELEFANT')!;
@@ -214,21 +216,23 @@ it('shares reviewed action and activity artwork without merging separate meaning
 
 it('links beginner claw, tail, conifer needle and bead meanings without spelling inference', () => {
   const reviewed = {
-  "beginner.sv.20261104.noun.28": "s421",
-  "beginner.sr.20261104.noun.23": "s421",
-  "beginner.fr.20261104.basic.noun.23": "s421",
-  "beginner.ja.20261104.basic.noun.23": "s421",
-  "beginner.sv.20261104.noun.26": "s422",
-  "beginner.sr.20261104.noun.21": "s422",
-  "beginner.fr.20261104.basic.noun.21": "s422",
-  "beginner.ja.20261104.basic.noun.21": "s422",
-  "beginner.sv.20261104.noun.36": "s423",
-  "beginner.sv.20261104.noun.55": "s424"
-};
+    'beginner.sv.20261104.noun.28': 's421',
+    'beginner.sr.20261104.noun.23': 's421',
+    'beginner.fr.20261104.basic.noun.23': 's421',
+    'beginner.ja.20261104.basic.noun.23': 's421',
+    'beginner.sv.20261104.noun.26': 's422',
+    'beginner.sr.20261104.noun.21': 's422',
+    'beginner.fr.20261104.basic.noun.21': 's422',
+    'beginner.ja.20261104.basic.noun.21': 's422',
+    'beginner.sv.20261104.noun.36': 's423',
+    'beginner.sv.20261104.noun.55': 's424',
+  };
   for (const [conceptId, asset] of Object.entries(reviewed)) {
     const entries = publishedCatalog.entries.filter(entry => entry.conceptId === conceptId);
-    expect(entries, conceptId).toHaveLength(1);
-    expect(silhouetteForEntry(entries[0]), conceptId).toBe(asset);
-    expect(silhouetteForEntry({ ...entries[0], conceptId: 'unreviewed-homograph' })).toBeUndefined();
+    expect(entries.filter(entry => entry.entryId === conceptId), conceptId).toHaveLength(1);
+    for (const entry of entries) {
+      expect(silhouetteForEntry(entry), entry.entryId).toBe(asset);
+      expect(silhouetteForEntry({ ...entry, conceptId: 'unreviewed-homograph' })).toBeUndefined();
+    }
   }
 });

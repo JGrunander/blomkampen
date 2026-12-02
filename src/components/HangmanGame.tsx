@@ -427,6 +427,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const [toddlerMode, setToddlerMode] = useState(false);
   const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard" | null>(null);
   const [signAlphabetDragMode, setSignAlphabetDragMode] = useState(true);
+  const [wordWithoutFailure, setWordWithoutFailure] = useState(false);
   const [signWithoutFailure, setSignWithoutFailure] = useState(initialWithoutFailure ?? false);
   const [hasSharedMistakeSettings, setHasSharedMistakeSettings] = useState(false);
   const [sharedMistakesLocked, setSharedMistakesLocked] = useState(false);
@@ -671,13 +672,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const babblarnaWithoutFailure = canonicalCategory === "Babblarna" && !babblarnaMistakes;
   const useSharedMistakeMode = initialWithoutFailure !== undefined || initialMistakeSettingsLocked !== undefined || hasSharedMistakeSettings;
   const useNoMistakesToggle = isSignCategory || useSharedMistakeMode;
-  const withoutFailure = useNoMistakesToggle ? signWithoutFailure : babblarnaWithoutFailure;
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
   const buildingId = currentWord.exerciseType === 'building-image' ? (currentWord.requiredMediaId ?? currentWord.entryId?.replace(/\.[^.]+$/, '')) : undefined;
   const buildingImage = buildingId ? buildingMedia[buildingId] : undefined;
   const characterId = portraitIdForMedia(currentWord.requiredMediaId) ?? (currentWord.exerciseType === "character-image" ? portraitIdForEntry(currentWord.entryId) : undefined);
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
+  const useWordMistakeMode = !isCurrentWordSpecial && !useSharedMistakeMode;
+  const withoutFailure = useNoMistakesToggle ? signWithoutFailure
+    : useWordMistakeMode ? wordWithoutFailure : babblarnaWithoutFailure;
   // Babblarna only counts mistakes when explicitly enabled.
   const gameLost = !isEmptyWord && (!withoutFailure && (isSignCategory || canonicalCategory === "Babblarna" || !isCurrentWordSpecial)) && wrongGuesses >= maxWrongGuesses;
   const gameOver = isEmptyWord || gameWon || gameLost;
@@ -719,7 +722,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const newWordUndo = useNewWordUndo<ReturnType<typeof captureRound>>(JSON.stringify([
     language, difficulty, wordFilter, soundPlay, soundPlayMode, hintLanguage,
     maxWrongGuesses, toddlerMode, toddlerInputMode, signAlphabetDragMode,
-    signWithoutFailure, babblarnaMistakes, isSuperHard, customWords,
+    signWithoutFailure, babblarnaMistakes, wordWithoutFailure, isSuperHard, customWords,
   ]));
   const skipRestoredOutcome = useRef(false);
   const startNewGame = useCallback(() => {
@@ -1218,10 +1221,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     </div>
   );
 
-  const newWordLabel = gameText(language, "Nytt ord", "New word", "Нова реч");
+  const newWordLabel = isSignAlphabet ? gameText(language, "Nästa", "Next game", "Следећа игра") : gameText(language, "Nytt ord", "New word", "Нова реч");
   const undoNewWordLabel = gameText(language, "Ångra", "Undo", "Поништи");
   const newWordControl = (
-    <RoundWordActions label={newWordLabel} undoLabel={undoNewWordLabel}
+    <RoundWordActions alphabetButton={isSignAlphabet} label={newWordLabel} undoLabel={undoNewWordLabel}
       onNewWord={handleNewWord} canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
   );
 
@@ -1296,11 +1299,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         )}
       </button>
       {isFullscreen && confirmFullscreenExit && (
-        <div role="group" aria-label={gameText(language, "Lämna helskärm?", "Leave fullscreen?", "Изаћи из целог екрана?")} className="fixed top-16 right-2 z-[10000] max-w-[calc(100vw-1rem)] w-72 rounded-xl border border-border bg-card text-card-foreground shadow-lg p-3">
-          <p className="text-sm font-semibold mb-3">{gameText(language, "Är du säker på att du vill lämna helskärmsläget?", "Are you sure you want to leave fullscreen?", "Да ли желиш да изађеш из целог екрана?")}</p>
+        <div role="group" aria-label={gameText(language, "Lämna helskärm?", "Leave fullscreen?", "Изаћи из целог екрана?")} className="fixed top-16 right-3 z-[10000] max-w-[calc(100vw-1.5rem)] w-72 rounded-xl border border-border bg-card text-card-foreground shadow-lg p-3 md:w-[22rem] md:p-4">
+          <p className="mb-3 text-base font-extrabold leading-snug md:text-lg">{gameText(language, "Är du säker på att du vill lämna helskärmsläget?", "Are you sure you want to leave fullscreen?", "Да ли желиш да изађеш из целог екрана?")}</p>
           <div className="flex gap-2">
-            <button type="button" className="flex-1 rounded-lg border border-border px-3 py-2" onClick={() => setConfirmFullscreenExit(false)}>{gameText(language, "Nej", "No", "Не")}</button>
-            <button type="button" className="flex-1 rounded-lg bg-primary text-primary-foreground px-3 py-2" onClick={() => { setConfirmFullscreenExit(false); if (fullscreenActive()) void toggleFullscreen(); }}>{gameText(language, "Ja", "Yes", "Да")}</button>
+            <button type="button" className="min-h-11 flex-1 rounded-lg border border-border px-3 py-2" onClick={() => setConfirmFullscreenExit(false)}>{gameText(language, "Nej", "No", "Не")}</button>
+            <button type="button" className="min-h-11 flex-1 rounded-lg bg-primary text-primary-foreground px-3 py-2" onClick={() => { setConfirmFullscreenExit(false); if (fullscreenActive()) void toggleFullscreen(); }}>{gameText(language, "Ja", "Yes", "Да")}</button>
           </div>
         </div>
       )}
@@ -1469,8 +1472,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             maxWrongGuesses={maxWrongGuesses}
             withoutFailure={withoutFailure}
             mistakesLocked={mistakeSettingsLocked}
-            onWithoutFailureChange={useNoMistakesToggle || canonicalCategory === "Babblarna" ? value => {
+            onWithoutFailureChange={useNoMistakesToggle || useWordMistakeMode || canonicalCategory === "Babblarna" ? value => {
               if (mistakeSettingsLocked) return;
+              if (useWordMistakeMode) {
+                setWordWithoutFailure(value);
+                setGuessedLetters(previous => new Set([...previous].filter(letter => currentWord.word.includes(letter))));
+                setWrongGuesses(0);
+                return;
+              }
               if (useNoMistakesToggle) setSignWithoutFailure(value);
               else setBabblarnaMistakes(!value);
               setGuessedLetters(new Set());
@@ -1769,6 +1778,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             ) : dragEligible && toddlerInputMode === "drag" ? (
               /* Special category drag mode; Babblarna counts incorrect drops. */
               <ToddlerDragDrop
+                alphabetRound={isSignAlphabet}
                 newWordControl={newWordControl}
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
@@ -1811,7 +1821,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   <WordDisplay language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
                   {/* Wrong guesses counter - hidden for special categories */}
-                  {(isSignCategory ? !withoutFailure : !isCurrentWordSpecial) && (
+                  {(!withoutFailure && (isSignCategory || !isCurrentWordSpecial)) && (
                   <motion.div 
                     className="flex shrink-0 flex-col items-center gap-1 sm:gap-1.5 sm:-translate-x-4"
                     role="img"

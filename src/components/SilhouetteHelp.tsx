@@ -1,5 +1,6 @@
 import { silhouetteAssets, type SilhouetteId } from '@/content/silhouettes';
 import type { ContentLanguage } from '@/content/validation';
+import { ZoomableSignImage } from './HandAlphabetLetter';
 import './SilhouetteHelp.css';
 
 export const silhouetteLabels: Record<ContentLanguage, { offer: string; image: string }> = {
@@ -30,8 +31,9 @@ export default function SilhouetteHelp({ id, revealed, language, onAccept, onUna
   return <div className="silhouette-help" data-testid="silhouette-help">
     {revealed
       ? <div className="silhouette-help__picture" role="status">
-          <img src={silhouetteAssets[id]} alt={labels.image} width={104} height={104}
-            style={id === 's47' ? { transform: 'scale(1.2)' } : undefined}
+          <ZoomableSignImage src={silhouetteAssets[id]} alt={labels.image} title={labels.image} zoomAlt={labels.image}
+            triggerClassName="h-full w-full" width={104} height={104}
+            style={id === 's143' ? { transform: 'scale(1.25)' } : id === 's47' ? { transform: 'scale(1.2)' } : undefined}
             draggable={false} onError={onUnavailable} />
         </div>
       : <button type="button" className="silhouette-help__offer" aria-label={labels.offer} onClick={onAccept}>
