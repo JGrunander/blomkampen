@@ -1921,3 +1921,15 @@ button[data-undo-glow="true"] > svg {
 .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has(> .hint-flower-group.text-word-layout):has([data-game-keyboard]) > .word-game-play-area {
   flex-shrink: 0;
 }
+
+/* Enlarge only the feedback lettering, keeping the existing action slot. */
+.sound-play-signs.sound-play-signs .sound-play-feedback {
+  font-size: clamp(1.40625rem, 3.875vw, 2.1875rem);
+  height: var(--sound-play-action-height);
+  min-height: var(--sound-play-action-height);
+  padding: 2px 3px;
+  gap: 2px;
+  line-height: 1;
+  align-content: center;
+  box-sizing: border-box;
+}
