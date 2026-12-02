@@ -76,11 +76,12 @@
       "tests": [
         "scripts/plan-sv-count-import.test.cjs",
         "src/test/swedishListeningExpansion20261112.test.ts",
-        "e2e/svFiveSentenceActivation.spec.ts (syllables pilot on both surfaces)"
+        "e2e/svFiveSentenceActivation.spec.ts (syllables pilot on both surfaces)",
+        "src/test/swedishTapCompleteCoverage.test.ts"
       ],
-      "status": "Five existing one-syllable Swedish source rows .001–005 individually reviewed; deterministic import +5, 0 rejections, idempotent. Exact project and production tests pending.",
-      "runtimeCountAtBase": 138,
-      "baseSha": "9fc1f610d3157c4af3c3568dae2393176ea2c5dc"
+      "status": "First five source IDs .001–005 published, exact SHA 50482185248f7f1e64d91caadd69c27f51e29c8b and live 46979632597/143816735644 on both surfaces. Next ten existing source IDs .006–015 individually reviewed and deterministic import planned (+10, zero rejections, idempotent). Project QA and production pending.",
+      "runtimeCountAtBase": 143,
+      "baseSha": "50482185248f7f1e64d91caadd69c27f51e29c8b"
     }
   ]
 }

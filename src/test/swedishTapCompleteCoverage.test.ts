@@ -18,9 +18,9 @@ function makeRound(text: string, taps: number, mode: "sentence" | "syllables"): 
 }
 
 describe("Swedish Bornholmslek: exact source segmentation across the entire active bank", () => {
-  it("shows the actual authored 132 word boundaries, never a one-color fallback", () => {
-    expect(sentences).toHaveLength(132);
-    expect(new Set(sentences.map(([text]) => text)).size).toBe(132);
+  it("shows the actual authored 222 sentence word boundaries, never a one-color fallback", () => {
+    expect(sentences).toHaveLength(222);
+    expect(new Set(sentences.map(([text]) => text)).size).toBe(222);
     for (const [text, count] of sentences) {
       const shown = soundTapReveal(makeRound(text, count, "sentence"), "sv");
       expect(shown?.exactBreaks, text).toBe(true);
@@ -32,9 +32,9 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
     }
   });
 
-  it("shows exact authored segments for all 138 active clap words", () => {
-    expect(syllables).toHaveLength(138);
-    expect(new Set(syllables.map(([text]) => text)).size).toBe(138);
+  it("shows exact authored segments for all 153 active clap words", () => {
+    expect(syllables).toHaveLength(153);
+    expect(new Set(syllables.map(([text]) => text)).size).toBe(153);
     for (const [text, count] of syllables) {
       const shown = soundTapReveal(makeRound(text, count, "syllables"), "sv");
       expect(shown?.exactBreaks, text).toBe(true);

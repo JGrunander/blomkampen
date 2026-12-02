@@ -719,4 +719,24 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
   ["mynt",1,"mynt"],
   // Reviewed source soundplay.sv.syllables.candidate.005
   ["puss",1,"puss"],
+  // Reviewed source soundplay.sv.syllables.candidate.006
+  ["spik",1,"spik"],
+  // Reviewed source soundplay.sv.syllables.candidate.007
+  ["kex",1,"kex"],
+  // Reviewed source soundplay.sv.syllables.candidate.008
+  ["duk",1,"duk"],
+  // Reviewed source soundplay.sv.syllables.candidate.009
+  ["knapp",1,"knapp"],
+  // Reviewed source soundplay.sv.syllables.candidate.010
+  ["skruv",1,"skruv"],
+  // Reviewed source soundplay.sv.syllables.candidate.011
+  ["tulpan",2,"tul|pan"],
+  // Reviewed source soundplay.sv.syllables.candidate.012
+  ["tavla",2,"tav|la"],
+  // Reviewed source soundplay.sv.syllables.candidate.013
+  ["krona",2,"kro|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.014
+  ["sängar",2,"säng|ar"],
+  // Reviewed source soundplay.sv.syllables.candidate.015
+  ["nalle",2,"nal|le"],
 ];

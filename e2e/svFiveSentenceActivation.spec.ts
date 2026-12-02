@@ -11,7 +11,7 @@ const readBank = (mode:'sentence'|'syllables',start:number,end:number): Task[] =
   id:row.id, spokenPrompt:row.spokenText, answer:row.correctCount, answerUnits:row.spokenUnits,
 }));
 
-for (const group of [{label:'first five',mode:'sentence',start:0,end:5,random:0.0073},{label:'next ten',mode:'sentence',start:5,end:15,random:0.007},{label:'next twenty-five',mode:'sentence',start:15,end:40,random:0.0059},{label:'next fifty',mode:'sentence',start:40,end:90,random:0.005},{label:'first five syllables',mode:'syllables',start:0,end:5,random:0.0071}] as const) {
+for (const group of [{label:'first five',mode:'sentence',start:0,end:5,random:0.0073},{label:'next ten',mode:'sentence',start:5,end:15,random:0.007},{label:'next twenty-five',mode:'sentence',start:15,end:40,random:0.0059},{label:'next fifty',mode:'sentence',start:40,end:90,random:0.005},{label:'first five syllables',mode:'syllables',start:0,end:5,random:0.007093},{label:'next ten syllables',mode:'syllables',start:5,end:15,random:0.006623}] as const) {
 const mode = group.mode;
 for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
   test(group.label+' activated Swedish '+(mode==='sentence'?'sentences':'syllables')+': Hear, facit and Next on '+route, async ({page}) => {
