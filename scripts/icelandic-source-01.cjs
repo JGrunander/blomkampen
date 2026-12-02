@@ -4,6 +4,40 @@ const {root,loadTS,validation}=require('./content-tools.cjs');
 const {exerciseHint}=loadTS('src/content/exercises.ts');
 const {formatHintText}=loadTS('src/content/hintOrthography.ts');
 const {normalizeAnswer}=loadTS('src/content/validation.ts');
+// Decisions from #70 (answer leaks) and #398 (Swedish clue quality).
+// A revision must match both the current reference and the reviewed wording.
+const reviewedSupportRevisions = new Map([
+ ['is.ordinary.03.25/es/vagueHint', {
+  referenceId: 'legacy.en.0365',
+  reference: "No tienes flauta, pero con los labios fruncidos consigues las notas de la melodía.",
+  reviewed: "Sin ningún instrumento, con los labios fruncidos consigues las notas de la melodía.",
+ }],
+ ['is.ordinary.03.27/sv/vagueHint', {
+  referenceId: 'beginner.en.20261104.verb.talk',
+  reference: "Ett samtal.",
+  reviewed: "Två vänner turas om att berätta om sin dag.",
+ }],
+ ['is.ordinary.03.32/sv/vagueHint', {
+  referenceId: 'beginner.en.20261104.verb.give',
+  reference: "En present.",
+  reviewed: "På födelsedagen räcker du över ett paket som någon annan får behålla.",
+ }],
+ ['is.ordinary.07.01/fi/vagueHint', {
+  referenceId: 'legacy.en.0297',
+  reference: "Hänen lapsensa voi kutsua häntä myös sanalla mamma.",
+  reviewed: "Lapsi voi kutsua äitiään tällä tutulla nimellä.",
+ }],
+ ['is.ordinary.11.28/sv/hint', {
+  referenceId: 'legacy.en.0041',
+  reference: "Simmar i kallt vatten.",
+  reviewed: "Ett havsdjur med simfötter som ofta vilar på klippor eller is.",
+ }],
+ ['is.ordinary.19.12/sv/hint', {
+  referenceId: 'legacy.en.0507',
+  reference: "En finare halsprydnad av tyg, som en äldre typ av slips.",
+  reviewed: "En lång, smal tygremsa som knyts runt halsen över en skjorta.",
+ }],
+]);
 function compile(source,bank){
  assert.equal(source.stage,'ordinary-source-candidate-not-runtime');
  assert.equal(source.wordLanguage,'is');assert.equal(source.locale,'is-IS');
@@ -54,7 +88,24 @@ function compile(source,bank){
    assert.deepEqual(Object.keys(row.hintTranslations),locales);
    // The runtime adapter applies the established hint orthography rules. Raw
    // source and adapted bank must agree after that same punctuation formatting.
-   for(const locale of locales){const actual=exerciseHint(bank,reference,locale),saved=row.hintTranslations[locale];assert(actual&&saved);assert.equal(formatHintText(actual.hint,locale),formatHintText(saved.hint,locale));assert.equal(formatHintText(actual.vagueHint,locale),formatHintText(saved.vagueHint,locale));assert(saved.hint.trim()&&saved.vagueHint.trim()&&saved.hint!==saved.vagueHint);}
+   for (const locale of locales) {
+    const actual = exerciseHint(bank, reference, locale), saved = row.hintTranslations[locale];
+    assert(actual && saved);
+    assert(saved.hint.trim() && saved.vagueHint.trim() && saved.hint !== saved.vagueHint);
+    for (const field of ['hint', 'vagueHint']) {
+     const key = `${row.entryId}/${locale}/${field}`;
+     const revision = reviewedSupportRevisions.get(key);
+     const referenceText = formatHintText(actual[field], locale);
+     const savedText = formatHintText(saved[field], locale);
+     if (revision) {
+      assert.equal(reference.entryId, revision.referenceId, key);
+      assert.equal(referenceText, revision.reference, key + ' reference changed');
+      assert.equal(savedText, revision.reviewed, key + ' reviewed clue changed');
+     } else {
+      assert.equal(referenceText, savedText, key);
+     }
+    }
+   }
   }
   levels[row.entryId]={word:row.displayWord,level:row.level};
   const grammar=row.partOfSpeech==='noun'?{grammaticalGender:row.grammaticalGender,grammaticalNumber:row.grammaticalNumber??'singular'}:row.partOfSpeech==='verb'?{verbForm:'infinitive',answerFormInstruction:row.answerFormInstruction}:{grammaticalGender:row.grammaticalGender,grammaticalNumber:row.grammaticalNumber,grammaticalCase:row.grammaticalCase,adjectiveDegree:row.adjectiveDegree,adjectiveInflection:row.adjectiveInflection,answerFormInstruction:row.answerFormInstruction};

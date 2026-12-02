@@ -11,6 +11,7 @@ function loader(layout){
   const exports={};cache.set(file,exports);
   const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   vm.runInNewContext(code,{exports,Intl,require:(name)=>{
+   if(name.endsWith('.css'))return {};
    if(name==='react')return {...React,useState:(initial)=>[initial==='alphabetical'?layout:initial,()=>{}],useLayoutEffect:()=>{},useRef:()=>({current:null})};
    if(name==='framer-motion')return {motion:new Proxy({},{get:(_,tag)=>(props)=>{const clean={...props};for(const k of ['initial','animate','transition','whileTap','whileHover'])delete clean[k];return React.createElement(tag,clean);}})};
    if(name==='./CharacterInput')return {__esModule:true,default:()=>null};
@@ -40,4 +41,5 @@ for(const layout of ['alphabetical','qwerty']){
  assert.ok(revealed.includes('>Œ<'));
 }
 console.log('Real French keyboard and word display server-rendered: complete alphabet, AZERTY order, visible apostrophe and hidden/revealed ligature passed.');
+
 

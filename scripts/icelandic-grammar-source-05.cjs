@@ -20,13 +20,13 @@ function compileGrammar(source,vocabulary,bank){
   else if(row.kind==='verb-past'){assert.equal(row.partOfSpeech,'verb');assert.deepEqual(row.target,{tense:'past',mood:'indicative',person:3,grammaticalNumber:'singular'});}
   else {assert(['adjective-neuter','adjective-feminine'].includes(row.kind));assert.equal(row.partOfSpeech,'adjective');assert.deepEqual(row.target,{adjectiveDegree:'positive',adjectiveInflection:'strong',grammaticalGender:row.kind==='adjective-neuter'?'neuter':'feminine',grammaticalCase:'nominative',grammaticalNumber:'singular'});}
   assert.deepEqual(Object.keys(row.pairs),source.clueLocales);
-  const invariantPlural=row.kind==='noun-plural'&&row.parentLemma===row.displayWord;
+  const invariantForm=row.parentLemma===row.displayWord;
   for(const pair of Object.values(row.pairs)){
    assert(pair.hint.trim()&&pair.vagueHint.trim()&&pair.hint!==pair.vagueHint);
-   if(invariantPlural){
+   if(invariantForm){
     for(const text of [pair.hint,pair.vagueHint]){
      const words=text.normalize('NFC').toLocaleUpperCase('is-IS').match(/[\p{L}\p{M}]+/gu)??[];
-     assert(!words.includes(row.displayWord),'Invariant plural clue reveals the answer');
+     assert(!words.includes(row.displayWord),'Invariant form clue reveals the answer');
     }
    }else assert(pair.hint.includes(row.parentLemma));
    assert(pair.hint.includes(row.context)&&pair.vagueHint.includes(row.context));
@@ -34,7 +34,16 @@ function compileGrammar(source,vocabulary,bank){
   assert.deepEqual(Object.keys(row.reusedSemanticFragments),source.clueLocales);
   for(const locale of source.clueLocales){
    const fragment=locale==='is'?parent.vagueHint:parent.hintTranslations[locale].vagueHint;
-   assert.equal(row.reusedSemanticFragments[locale],fragment);assert(row.pairs[locale].vagueHint.includes(fragment),'Missing meaning anchor');
+   // The Swedish GEFA vocabulary clue now describes a birthday parcel.
+   // Preserve the reviewed anchor for the distinct exercise about giving a book.
+   const swedishBookGift = locale === 'sv' && row.entryId === 'is.grammar.16.11';
+   if (swedishBookGift) {
+    assert.equal(parent.entryId, 'is.ordinary.03.32');
+    assert.equal(fragment, "På födelsedagen räcker du över ett paket som någon annan får behålla.");
+   }
+   const expectedAnchor = swedishBookGift ? 'En present.' : fragment;
+   assert.equal(row.reusedSemanticFragments[locale], expectedAnchor);
+   assert(row.pairs[locale].vagueHint.includes(expectedAnchor),'Missing meaning anchor');
   }
   const translations=Object.fromEntries(Object.entries(row.pairs).filter(([locale])=>locale!=='is'));
   const entry={entryId:row.entryId,conceptId:parent.conceptId,language:'is',categoryIds:[...parent.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],partOfSpeech:row.partOfSpeech,...row.target,...(row.partOfSpeech==='noun'?{grammaticalGender:parent.grammaticalGender}:{}),exerciseType:'grammar-completion',exerciseKey:row.entryId,exercisePrompt:row.context,hint:row.pairs.is.hint,vagueHint:row.pairs.is.vagueHint,hintTranslations:translations,inputAlphabetId:'is',difficulty:row.level,reviewStatus:'draft',learningGoals:[]};
