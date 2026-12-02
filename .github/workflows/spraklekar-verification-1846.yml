@@ -1,73 +1,58 @@
-name: Spraklekar production and importer verification
+name: Spraklekar targeted candidate verification
 on:
   push:
     branches: ['draft/spraklekar-verification-runner-20261202-1846']
 permissions:
   contents: read
 jobs:
-  published-next-ten-proof:
+  intro-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '36f03216886512f9eb40103ec08a58d7c593319e'
+          ref: 'f08f4f36f493586bb8c169a6b7c92984df138b1e'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - run: test "$(git rev-parse HEAD)" = 'f08f4f36f493586bb8c169a6b7c92984df138b1e'
+      - run: node scripts/check-progress-history.cjs
       - run: npm ci
+      - run: npm run content:build
+      - run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - run: npx --no-install vitest run src/test/playableSoundRounds.test.ts src/test/soundRoundAutoplay.test.tsx src/test/swedishSoundPlayRuntime.test.tsx src/test/swedishListeningExpansion20261112.test.ts src/test/gameScreenFit.test.tsx --maxWorkers=1 --testTimeout=30000
+      - run: npm run build
       - run: npx --no-install playwright install --with-deps chromium
-      - name: Confirm production version and play old and next ten bank on both routes
-        run: |
-          set -eu
-          for i in $(seq 1 12); do
-            curl -fsS --max-time 15 'https://blomkampen.joakimgrunander.workers.dev/build-info.json' -o /tmp/blomkampen-before.json || true
-            if node -e "try{const v=require('/tmp/blomkampen-before.json');if(v.commit!=='36f03216886512f9eb40103ec08a58d7c593319e')process.exit(1)}catch{process.exit(1)}"; then break; fi
-            sleep 5
-          done
-          cat /tmp/blomkampen-before.json
-          node -e "const v=require('/tmp/blomkampen-before.json');if(v.commit!=='36f03216886512f9eb40103ec08a58d7c593319e')process.exit(1)"
-          cat > playwright.live-count-proof.config.ts <<'EOF'
-          import { defineConfig } from '@playwright/test';
-          export default defineConfig({testDir:'./e2e',workers:1,fullyParallel:false,timeout:65000,use:{baseURL:'https://blomkampen.joakimgrunander.workers.dev',viewport:{width:1180,height:820},headless:true,launchOptions:{args:['--no-sandbox','--disable-dev-shm-usage']}}});
-          EOF
-          npx --no-install playwright test --config=playwright.live-count-proof.config.ts e2e/svFiveSentenceActivation.spec.ts
-          curl -fsS --max-time 25 'https://blomkampen.joakimgrunander.workers.dev/build-info.json' -o /tmp/blomkampen-after.json
-          cat /tmp/blomkampen-after.json
-          node -e "const a=require('/tmp/blomkampen-before.json'),b=require('/tmp/blomkampen-after.json');if(a.commit!==b.commit)process.exit(1);console.log('Verified stable production SHA:',b.commit)"
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: published-next-ten-errors
-          path: test-results/
-          if-no-files-found: ignore
-  existing-importer-node-proof:
+      - run: npx --no-install playwright test e2e/svFiveSentenceActivation.spec.ts e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
+  sentence-25:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '882dc60df8a84949dc6684ebabe08b480b35f8ea'
+          ref: '589690484ac66dc75be217408d6d521a5883c4b2'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact existing importer on original bank
+          cache: npm
+      - run: test "$(git rev-parse HEAD)" = '589690484ac66dc75be217408d6d521a5883c4b2'
+      - run: node --test scripts/plan-sv-count-import.test.cjs
+      - name: Verify the exact existing importer on candidate bank
         run: |
-          test "$(git rev-parse HEAD)" = '882dc60df8a84949dc6684ebabe08b480b35f8ea'
-          node --test scripts/plan-sv-count-import.test.cjs
-      - uses: actions/checkout@v4
-        with:
-          ref: '36f03216886512f9eb40103ec08a58d7c593319e'
-          path: current-app
-          persist-credentials: false
-      - name: Verify same importer blobs on 147-sentence bank
-        run: |
-          test "$(git -C current-app rev-parse HEAD)" = '36f03216886512f9eb40103ec08a58d7c593319e'
-          cp scripts/plan-sv-count-import.cjs scripts/plan-sv-count-import.test.cjs current-app/scripts/
-          cd current-app
-          node --test scripts/plan-sv-count-import.test.cjs
-          node scripts/plan-sv-count-import.cjs --source src/content/soundPlay/sv-oral-20261119-111-draft.json --approved src/content/soundPlay/sv-sentence-reviewed.json
+          node scripts/plan-sv-count-import.cjs --source src/content/soundPlay/sv-oral-20261119-111-draft.json --approved src/content/soundPlay/sv-sentence-reviewed.json > /tmp/plan.json
+          node -e "const p=require('/tmp/plan.json');if(p.before.sentence!==172||p.after.sentence!==172||p.before.syllables!==138||p.rows.length!==40||p.rejected.length||p.changed||p.rows.some(r=>r.status!=='already-present'))process.exit(1);console.log(JSON.stringify({before:p.before,after:p.after,already:p.rows.length,changed:p.changed}))"
           git diff --exit-code -- src/content
+      - run: node scripts/check-progress-history.cjs
+      - run: npm ci
+      - run: npm run content:build
+      - run: npx --no-install vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/soundTapAnswerReveal.test.tsx --maxWorkers=1 --testTimeout=30000
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npx --no-install playwright test e2e/svFiveSentenceActivation.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
