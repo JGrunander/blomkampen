@@ -1295,11 +1295,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         )}
       </button>
       {isFullscreen && confirmFullscreenExit && (
-        <div role="group" aria-label={gameText(language, "Lämna helskärm?", "Leave fullscreen?", "Изаћи из целог екрана?")} className="fixed top-16 right-2 z-[10000] max-w-[calc(100vw-1rem)] w-72 rounded-xl border border-border bg-card text-card-foreground shadow-lg p-3">
-          <p className="text-sm font-semibold mb-3">{gameText(language, "Är du säker på att du vill lämna helskärmsläget?", "Are you sure you want to leave fullscreen?", "Да ли желиш да изађеш из целог екрана?")}</p>
+        <div role="group" aria-label={gameText(language, "Lämna helskärm?", "Leave fullscreen?", "Изаћи из целог екрана?")} className="fixed top-16 right-3 z-[10000] max-w-[calc(100vw-1.5rem)] w-72 rounded-xl border border-border bg-card text-card-foreground shadow-lg p-3 md:w-[22rem] md:p-4">
+          <p className="mb-3 text-base font-extrabold leading-snug md:text-lg">{gameText(language, "Är du säker på att du vill lämna helskärmsläget?", "Are you sure you want to leave fullscreen?", "Да ли желиш да изађеш из целог екрана?")}</p>
           <div className="flex gap-2">
-            <button type="button" className="flex-1 rounded-lg border border-border px-3 py-2" onClick={() => setConfirmFullscreenExit(false)}>{gameText(language, "Nej", "No", "Не")}</button>
-            <button type="button" className="flex-1 rounded-lg bg-primary text-primary-foreground px-3 py-2" onClick={() => { setConfirmFullscreenExit(false); if (fullscreenActive()) void toggleFullscreen(); }}>{gameText(language, "Ja", "Yes", "Да")}</button>
+            <button type="button" className="min-h-11 flex-1 rounded-lg border border-border px-3 py-2" onClick={() => setConfirmFullscreenExit(false)}>{gameText(language, "Nej", "No", "Не")}</button>
+            <button type="button" className="min-h-11 flex-1 rounded-lg bg-primary text-primary-foreground px-3 py-2" onClick={() => { setConfirmFullscreenExit(false); if (fullscreenActive()) void toggleFullscreen(); }}>{gameText(language, "Ja", "Yes", "Да")}</button>
           </div>
         </div>
       )}
