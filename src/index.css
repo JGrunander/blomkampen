@@ -1933,3 +1933,21 @@ button[data-undo-glow="true"] > svg {
   align-content: center;
   box-sizing: border-box;
 }
+
+/* Sound play: keep the complete answer area (including replay controls) at
+   the bottom of the auto-fit canvas; share spare space around the focus. */
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content.game-content:has(> [data-sound-play]) {
+  min-height: calc(100dvh - 16px);
+  justify-content: flex-start;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play] {
+  flex: 1 0 auto;
+  justify-content: flex-start;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > [data-testid="sound-play-focus"] {
+  margin-block: auto;
+  flex-shrink: 0;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > :not([data-testid="sound-play-focus"]) {
+  flex-shrink: 0;
+}
