@@ -17,6 +17,12 @@ on:
       - '.github/workflows/blomkampen-qa.yml'
   pull_request:
     paths:
+      - 'src/**'
+      - 'content/**'
+      - 'e2e/**'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - 'vite.config.ts'
       - 'scripts/**'
       - 'docs/content-review/overview-runs.json'
       - 'docs/content-review/current-workstream.json'
