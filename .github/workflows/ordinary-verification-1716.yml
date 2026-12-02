@@ -1,0 +1,122 @@
+name: Ordinary release verification 1716
+on:
+  push:
+    branches: ['draft/ordinary-release-verification-runner-20261202-1716']
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+jobs:
+  ordinary-catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '5fcb53f3d1a5defdf8a1214aea5bc994281aff80'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = '5fcb53f3d1a5defdf8a1214aea5bc994281aff80'
+          test "$(git rev-parse HEAD^1)" = 'a076b1f7f7ec3122b6b4923efc249ede55834943'
+          git log -1 --oneline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build catalogue and validate history
+        run: |
+          npm run content:build
+          node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+      - name: Verify ordinary catalogue, signed reviews and multilingual links
+        run: |
+          node scripts/check-exam-vocabulary.mjs
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+      - name: Verify source ledgers and hidden Icelandic corrections
+        run: node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs scripts/icelandic-294.test.cjs
+      - name: Run existing ordinary catalogue unit suites
+        run: >-
+          npx --no-install vitest run --maxWorkers=2 src/test/norwegianScopeAndClueReview.test.ts
+          src/test/danishRuntime.test.tsx src/test/icelandicSource15.test.ts src/test/icelandicSource18.test.ts
+  ordinary-application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    env:
+      E2E_PRODUCTION: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '6e0b14cbebcde4f39f0fa27283398ab6286f72e8'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = '6e0b14cbebcde4f39f0fa27283398ab6286f72e8'
+          test "$(git rev-parse HEAD^1)" = '5fcb53f3d1a5defdf8a1214aea5bc994281aff80'
+          git log -1 --oneline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build app and validate history
+        id: app
+        run: npm run build
+      - name: Verify TypeScript
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Verify existing ordinary layout, levels and review unit suites
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: >-
+          npx --no-install vitest run --maxWorkers=2
+          src/test/gameScreenFit.test.tsx src/test/categoryPickerInteraction.test.tsx src/test/shareCategoriesRuntime.test.tsx
+          src/test/silhouettes.test.tsx src/test/wordLevelControls.test.tsx src/test/wordLevels.test.ts
+          src/test/norwegianScopeAndClueReview.test.ts src/test/danishRuntime.test.tsx src/test/danishGameRuntime.test.tsx
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        id: chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Verify full site, sharing profile and editor through existing Playwright specs
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: >-
+          npx --no-install playwright test --workers=2 --reporter=list --output=test-results/ordinary
+          e2e/content.spec.ts e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+          e2e/sharedWordEntry.spec.ts e2e/sharedWordLevels.spec.ts e2e/hand-alphabet-drag.spec.ts
+          e2e/difficultyAvailability.spec.ts e2e/french.spec.ts e2e/hand-alphabet-menu.spec.ts
+      - name: Run independent full browser regression and capture the first error
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:e2e -- --workers=2 --reporter=list --max-failures=1 --output=test-results/full-browser
+  full-unit-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '6e0b14cbebcde4f39f0fa27283398ab6286f72e8'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = '6e0b14cbebcde4f39f0fa27283398ab6286f72e8'
+          test "$(git rev-parse HEAD^1)" = '5fcb53f3d1a5defdf8a1214aea5bc994281aff80'
+          git log -1 --oneline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and verify catalogue on the final app SHA
+        id: content
+        run: npm run content:build
+      - name: Check final app catalogue and source boundaries
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: |
+          node scripts/check-exam-vocabulary.mjs
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+      - name: Run full unit regression and capture the first error
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: npx --no-install vitest run --maxWorkers=2 --bail=1
