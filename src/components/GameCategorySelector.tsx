@@ -4,7 +4,7 @@ import CategoryLabel from './CategoryLabel';
 import ShareCategories from './ShareCategories';
 import {selectionIds, type SharedSignSettings} from '@/utils/categorySharing';
 import {Fragment, useId, useMemo, useState} from 'react';
-import {ArrowDown, ArrowRight, Check, ChevronDown, X} from 'lucide-react';
+import {ArrowDown, ArrowRight, Check, ChevronDown, Search, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
 import type {WordFilter} from '@/utils/wordClassHelper';
@@ -20,6 +20,8 @@ const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
 function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
+ const [query,setQuery]=useState('');
+ const [shareOpen,setShareOpen]=useState(false);
  const shareHeadingId = useId();
  const local = localSoundPlay(language);
  const soundPlayName = soundPlayDisplayName(language);
@@ -29,12 +31,15 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
  const [custom,setCustom]=useState(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));
  const groups=useMemo(()=>buildCategoryMenu(language,reduced),[language,reduced]);
  const text=categoryMenuText(language);
+ const normalize=(s:string)=>s.normalize('NFKC').toLocaleLowerCase().trim();
+ const matches=(o:MenuOption)=>!query.trim()||normalize(o.label+' '+(o.example??'')).includes(normalize(query));
+ const searchLabel=language==='sv'?'Sök kategori…':'Search categories…';
  const all:MenuOption={id:'all',label:text.all,example:text.allNotice,filter:{type:'all'}};
  const shuffle= sameMenuFilter(draft,shuffleThemes);
  const options=[all,...menuGroupOrder.flatMap(group=>groups[group])];
  const selected=(filter:WordFilter,value:WordFilter=draft)=>value.type==='multi'?value.selections.some(f=>sameMenuFilter(f,filter)):sameMenuFilter(value,filter);
  const label=(filter:WordFilter):string=>sameMenuFilter(filter,shuffleThemes)?text.themeMode:filter.type==='multi'?filter.selections.map(f=>label(f)).join(', '):options.find(o=>sameMenuFilter(o.filter,filter))?.label??text.all;
- const changeOpen=(value:boolean)=>{if(value){setDraftSoundPlay(!!soundPlay);setDraft(wordFilter);setCustom(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
+ const changeOpen=(value:boolean)=>{if(value){setQuery('');setShareOpen(false);setDraftSoundPlay(!!soundPlay);setDraft(wordFilter);setCustom(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
  const choose=(filter:MenuOption['filter'])=>{
   const isSign = (value: WordFilter) => groups.signs.some(option => sameMenuFilter(option.filter,value));
   if (isSign(filter)) {
@@ -81,20 +86,22 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
       {groups.gymnasium.map(option=><li key={option.id}>{option.label} ({text.gymnasium})</li>)}
      </ul>
     </aside>}
-    {custom&&menuGroupOrder.filter(group=>groups[group].length>0 && group!=='signs').map(group=><details className="category-picker-group" key={group} open={group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
-     <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}</>:<div className="category-picker-grid">{groups[group].map(card)}</div>}
+    {custom&&<label className="category-picker-search"><Search size={18} aria-hidden="true"/><input type="search" aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={e=>setQuery(e.target.value)}/></label>}
+    {custom&&query.trim()&&!menuGroupOrder.some(group=>groups[group].some(matches))&&<p className="category-picker-empty">{language==='sv'?'Inga kategorier hittades.':'No categories found.'}</p>}
+    {custom&&menuGroupOrder.filter(group=>groups[group].some(matches) && group!=='signs').map(group=><details className="category-picker-group" key={group} open={!!query.trim()||group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
+     <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section&&matches(o)).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}</>:<div className="category-picker-grid">{groups[group].filter(matches).map(card)}</div>}
     </details>)}
-    {groups.signs.length > 0 && <section className="category-picker-all mt-3" aria-label={text.signs}>
+    {groups.signs.some(matches) && <section className="category-picker-all mt-3" aria-label={text.signs}>
       <h3 className="mb-1 text-sm font-semibold">{text.signs}</h3>
-      <div className="category-picker-grid">{groups.signs.map(card)}</div>
+      <div className="category-picker-grid">{groups.signs.filter(matches).map(card)}</div>
     </section>}
    </div>
-   <div className="category-picker-footer" style={{maxHeight:"45dvh",overflowY:"auto"}}>
+   <div className="category-picker-footer" data-share-open={shareOpen}>
     <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&<span className="category-picker-chip">{soundPlayName}</span>}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
-    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{background:"#00796b",color:"#fff",minHeight:60,fontSize:"1.2em",fontWeight:700,opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?soundPlayName:custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
+    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{background:"#00796b",color:"#fff",fontWeight:700,opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?soundPlayName:custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
     {!draftSoundPlay&&<section aria-labelledby={shareHeadingId} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
-     <h3 id={shareHeadingId} className="text-xl font-bold text-[#4c186c] dark:text-purple-100">{language === 'sv' ? 'Dela övningen' : 'Share the exercise'}</h3>
-     <ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={reduced ? '/dela' : undefined} label={label(draft)} disabled={custom&&draft.type==='all'}/>
+     <button type="button" id={shareHeadingId} className="category-share-toggle" aria-expanded={shareOpen} onClick={()=>setShareOpen(v=>!v)}>{language === 'sv' ? 'Dela övningen' : 'Share the exercise'}<ChevronDown size={18}/></button><div hidden={!shareOpen}>
+     <ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={reduced ? '/dela' : undefined} label={label(draft)} disabled={custom&&draft.type==='all'}/></div>
     </section>}
    </div>
    </Dialog.Content>
