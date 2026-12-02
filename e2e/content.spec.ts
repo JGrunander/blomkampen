@@ -134,10 +134,14 @@ test('control panel fits a phone without page-level horizontal overflow',async({
 test('control panel fits a landscape iPad',async({page})=>{await page.setViewportSize({width:1024,height:768});const editor=await panel(page);await expect(editor.getByRole('heading',{name:'Ord, kategorier och språk'})).toBeVisible();expect(await editor.locator('body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);await page.screenshot({path:'test-results/panel-ipad.png',fullPage:true});});
 
 test('old draft warning survives saving and reconciliation requires explicit choices',async({page})=>{
+ const bank=singleEntryPackage(readShards(),'Min gamla lokala ledtråd');
+ await page.addInitScript(bank=>{
+   const seeded='test:editor-legacy-fixture-seeded';
+   if(sessionStorage.getItem(seeded))return;
+   localStorage.setItem('blomkampen.content.draft.v1',JSON.stringify({baseRevision:1,bank}));
+   sessionStorage.setItem(seeded,'true');
+ },bank);
  const editor=await panel(page);
- const bank=singleEntryPackage(await exportBank(editor),'Min gamla lokala ledtråd');
- await page.evaluate(bank=>localStorage.setItem('blomkampen.content.draft.v1',JSON.stringify({baseRevision:1,bank})),bank);
- await panel(page);
  const warning=editor.getByText('Ditt lokala utkast bygger på en äldre ordbank.',{exact:false});
  await expect(warning).toBeVisible();
  await editor.getByLabel('Sök ord och ledtrådar').fill('legacy.sv.0000');
