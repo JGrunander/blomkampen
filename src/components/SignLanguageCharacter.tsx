@@ -12,7 +12,7 @@ export default function SignLanguageCharacter({word,category,visible}:Props) {
  if(visible&&category.includes('Teckenspråk Vanliga')){
  const image=wordImages[word.toUpperCase()];
  if(!image)return null;
- return <ZoomableSignImage key={word} triggerClassName="sign-character mx-2 rounded-xl border-2 border-primary/30 bg-white p-2" data-testid="word-sign-image" src={image} alt="Svenskt ordtecken" className="h-36 w-36 sm:h-48 sm:w-48 object-contain" title="Svenskt ordtecken" zoomAlt="Svenskt ordtecken i förstoring"/>;
+ return <ZoomableSignImage key={word} zoomProfile="word-sign" triggerClassName="sign-character mx-2 rounded-xl border-2 border-primary/30 bg-white p-2" data-testid="word-sign-image" src={image} alt="Svenskt ordtecken" className="size-[11.25rem] max-w-full sm:size-60 object-contain" title="Svenskt ordtecken" zoomAlt="Svenskt ordtecken i förstoring"/>;
  }
  if(!visible||!handAlphabetCell(word)||!category.includes('Teckenspråk Alfabet'))return null;
  return <div className="sign-character pointer-events-auto mx-2 w-44 rounded-xl border-2 border-primary/30 bg-white p-2 sm:w-56"><HandAlphabetLetter letter={word} className="h-44 w-full sm:h-52"/></div>;

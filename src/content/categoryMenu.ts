@@ -78,7 +78,7 @@ const sharedHiddenCategoryIds = new Set(publishedCatalog.categories
  })
  .map(category => category.id));
 
-const characterNames: WordFilter = {type:'category',categoryKey:'person-names'};
+const characterNames = {type:'category',categoryKey:'person-names'} as const;
 
 export function sharedEditionWords(language: ContentLanguage) {
  return publishedWords(language).filter(word => !word.geoEntityId && word.exerciseType !== 'nursery-lyric'

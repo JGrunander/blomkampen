@@ -53,10 +53,8 @@ for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'z
   });
   test(`Bornholmslek has the same structural layout marker in ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 1180, height: 720 });
-    await prepare(page, language);
-    await page.locator('.category-picker-trigger').click();
-    await page.locator('.category-picker-all [role="radio"]').nth(1).click();
-    await page.locator('.category-picker-apply').click();
+    await page.goto(`/?lang=${language}`);
+    await page.locator('[data-start-game="sound"]').click();
     await expect(page.locator('[data-sound-play]')).toBeVisible();
     await expect(page.locator('.word-game-shell')).toHaveAttribute('data-game-mode', 'sound');
     await expect(page.locator('.game-content')).toHaveCSS('min-height', '0px');
@@ -64,11 +62,12 @@ for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'z
   });
 }
 
-test('first-visit help and all normal controls fit on a landscape tablet', async ({ page }) => {
+test('first-visit size controls are reachable on a landscape tablet', async ({ page }) => {
   await page.setViewportSize({ width: 1180, height: 720 });
   await prepare(page, 'sv', false);
-  await expect(page.locator('.size-help-note')).toBeVisible();
   await expectReachable(page, true);
+  await page.locator('.size-magnifier').click();
+  await expect(page.locator('.size-panel')).toBeVisible();
 });
 
 test('manual size, automatic return, keyboard choice and guesses survive resizing', async ({ page }) => {
@@ -99,7 +98,14 @@ test('actual fullscreen transition preserves the round when supported', async ({
   await page.getByRole('button', { name: 'Helskärm', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
   await expect(page.getByRole('button', { name: 'A', exact: true })).toBeDisabled();
-  await page.getByRole('button', { name: 'Avsluta helskärm', exact: true }).click();
+  const exit = page.getByRole('button', { name: 'Avsluta helskärm', exact: true });
+  const confirmation = page.getByRole('group', { name: 'Lämna helskärm?' });
+  await exit.click();
+  await confirmation.getByRole('button', { name: 'Nej', exact: true }).click();
+  await expect(confirmation).toBeHidden();
+  await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
+  await exit.click();
+  await confirmation.getByRole('button', { name: 'Ja', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
   await expect(page.getByRole('button', { name: 'A', exact: true })).toBeDisabled();
 });

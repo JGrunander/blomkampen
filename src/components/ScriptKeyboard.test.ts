@@ -31,5 +31,9 @@ describe('in-game East Asian keyboards',()=>{
   const reachable=new Set('abcdefghijklmnopqrstuvwxyz'.split('').flatMap(q=>pinyinCandidates(q,chars)));
   for(const c of chars)expect(reachable.has(c),'Add pinyin reading for '+c).toBe(true);
   expect(pinyinCandidates('mao',chars)).toContain('猫');
+  expect(pinyinCandidates('yùn',chars)).toContain('熨'); // 熨斗大厦
+  expect(pinyinCandidates('shà',chars)).toContain('厦'); // 帝国大厦
+  expect(pinyinCandidates('dàn',chars)).toContain('弹'); // 防弹少年团
+  expect(pinyinCandidates('jiàng',chars)).toContain('降'); // 降世神通
  });
 });

@@ -5,7 +5,10 @@ import HangmanGame from '@/components/HangmanGame';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 
 function game() {
   return render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[
@@ -65,13 +68,16 @@ describe('actual game size settings', () => {
     expect(panel()).toHaveAttribute('data-visible', 'false');
   });
 
-  it('keeps the flower opener usable after hiding the reminder', () => {
+  it('keeps the flower opener usable after the size control times out', () => {
     game();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Visa inte denna text igen' }));
-    expect(openers()).toHaveLength(1);
-    fireEvent.click(openers()[0]);
+    const opener = openers()[0];
+    act(() => { vi.advanceTimersByTime(31000); });
+    expect(openers()).toEqual([opener]);
+    expect(opener).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(opener);
+    expect(opener).toHaveAttribute('aria-expanded', 'true');
     expect(panel()).toHaveAttribute('data-visible', 'true');
-    expect(localStorage.getItem('blomkampen.hideSizeText')).toBe('1');
+    expect(document.getElementById(opener.getAttribute('aria-controls')!)).toContainElement(pageButton());
   });
 
   it.each(['pointer', 'keyboard', 'focus'])('extends the idle period after %s activity on row controls', interaction => {
