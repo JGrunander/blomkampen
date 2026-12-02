@@ -33,6 +33,24 @@ jobs:
       - run: npm run content:build
       - run: npx tsc --noEmit -p tsconfig.app.json
       - run: npx vitest run src/test/gameScreenFit.test.tsx
+      - name: Swedish count banks - real glob before and after temporary fixtures
+        run: |
+          set -eu
+          npx vitest run src/test/svCountRegistryLive20261202.test.ts
+          d=src/content/soundPlay/approved-banks
+          for m in sentence syllables; do test ! -e "$d/qa-only-$m.json"; done
+          trap 'rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"' EXIT
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          for (const mode of ["sentence","syllables"]) {
+            const src=JSON.parse(fs.readFileSync("docs/content-review/sound-play-pending/sv-"+mode+"-registry-prep-20261126.json","utf8"));
+            if(src.status!=="pending-review" || src.tasks.length!==500) throw new Error("Unexpected test source");
+            fs.writeFileSync("src/content/soundPlay/approved-banks/qa-only-"+mode+".json",JSON.stringify({...src,status:"approved",tasks:src.tasks.slice(0,10)}),{flag:"wx"});
+          }
+          NODE
+          BLOMKAMPEN_TEST_COUNT_FIXTURES=1 npx vitest run src/test/svCountRegistryLive20261202.test.ts
+          rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"
+          trap - EXIT
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
