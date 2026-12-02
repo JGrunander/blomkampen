@@ -50,6 +50,7 @@ it("activates each explicitly reviewed Swedish sentence once in every relevant r
     "soundplay.sv.sentence.candidate.003", "soundplay.sv.sentence.candidate.004",
     "soundplay.sv.sentence.candidate.005",
   ]);
+  expect(pilot.slice(15, 40).map(t => t.id)).toEqual(Array.from({length:25}, (_,i) => `soundplay.sv.sentence.candidate.${String(i+16).padStart(3,"0")}`));
   expect(new Set(pilot.map(t => t.id)).size).toBe(pilot.length);
   const sourceRows = source.sentence.filter(t => pilot.some(p => p.id === t.id))
     .map(({id, spokenText, correctCount, spokenUnits}) => ({id, spokenText, correctCount, spokenUnits}));

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "scope": "Initial verified source-format coverage; other language/mode records remain to be inventoried, not implicitly approved.",
+  "entries": [
+    {
+      "language": "sv",
+      "mode": "sentence",
+      "goal": 500,
+      "sourceFormat": "draft JSON arrays with id, language, variant, spokenText, correctCount, spokenUnits",
+      "referenceId": "soundplay.sv.sentence.candidate.001",
+      "referenceRow": {
+        "id": "soundplay.sv.sentence.candidate.001",
+        "language": "sv",
+        "variant": "sentence",
+        "spokenText": "Mormor vinkar",
+        "correctCount": 2,
+        "spokenUnits": [
+          "Mormor",
+          "vinkar"
+        ],
+        "authorReview": "source-checked",
+        "nativeSpeechApproved": false,
+        "playable": false,
+        "newAudioClips": 0,
+        "newPictureAssets": 0
+      },
+      "sourcePath": "src/content/soundPlay/sv-oral-20261119-111-draft.json",
+      "bankPath": "src/content/swedishListeningExpansion20261112.ts",
+      "baseBank": "src/content/swedishListeningPath.ts",
+      "answerRule": "Explicit spoken word units; reversible with one space. No new audio asset.",
+      "answerOptions": "Count taps, no distractor pictures",
+      "assets": "Existing Swedish TTS and shared controls; actual voice acceptance separate.",
+      "menuQueue": "swedishPracticeModes, tapRounds, playableSoundRounds, direct/all/course, both routes",
+      "facit": "src/content/soundTapSegments.ts / soundTapReveal.ts",
+      "tests": [
+        "scripts/plan-sv-count-import.test.cjs",
+        "src/test/swedishListeningExpansion20261112.test.ts",
+        "e2e/svFiveSentenceActivation.spec.ts (sentence pilot; syllable-specific project E2E pending)"
+      ],
+      "status": "Existing supported mode; #427 and #441 merged; #427 production proof complete; #441 production proof pending at register update",
+      "runtimeCountAtBase": 147,
+      "baseSha": "36f03216886512f9eb40103ec08a58d7c593319e"
+    },
+    {
+      "language": "sv",
+      "mode": "syllables",
+      "goal": 500,
+      "sourceFormat": "draft JSON arrays with id, language, variant, spokenText, correctCount, spokenUnits",
+      "referenceId": "soundplay.sv.syllables.candidate.001",
+      "referenceRow": {
+        "id": "soundplay.sv.syllables.candidate.001",
+        "language": "sv",
+        "variant": "syllables",
+        "spokenText": "tand",
+        "correctCount": 1,
+        "spokenUnits": [
+          "tand"
+        ],
+        "authorReview": "source-checked",
+        "nativeSpeechApproved": false,
+        "playable": false,
+        "newAudioClips": 0,
+        "newPictureAssets": 0
+      },
+      "sourcePath": "src/content/soundPlay/sv-oral-20261119-111-draft.json",
+      "bankPath": "src/content/swedishListeningExpansion20261112.ts",
+      "baseBank": "src/content/swedishListeningPath.ts",
+      "answerRule": "Explicit Swedish spoken syllable segments; reversible without separator, stored with |.",
+      "answerOptions": "Count taps, no distractor pictures",
+      "assets": "Existing Swedish TTS and shared controls; actual voice acceptance separate.",
+      "menuQueue": "swedishPracticeModes, tapRounds, playableSoundRounds, direct/all/course, both routes",
+      "facit": "src/content/soundTapSegments.ts / soundTapReveal.ts",
+      "tests": [
+        "scripts/plan-sv-count-import.test.cjs",
+        "src/test/swedishListeningExpansion20261112.test.ts",
+        "e2e/svFiveSentenceActivation.spec.ts (sentence pilot; syllable-specific project E2E pending)"
+      ],
+      "status": "Existing supported mode; adapter Node tests passed on actual banks; syllable-specific project E2E pending",
+      "runtimeCountAtBase": 138,
+      "baseSha": "36f03216886512f9eb40103ec08a58d7c593319e"
+    }
+  ]
+}

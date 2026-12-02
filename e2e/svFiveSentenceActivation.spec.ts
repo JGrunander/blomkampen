@@ -12,7 +12,7 @@ const readBank = (start:number,end:number): Task[] => JSON.parse(readFileSync(
   id:row.id, spokenPrompt:row.spokenText, answer:row.correctCount, answerUnits:row.spokenUnits,
 }));
 
-for (const group of [{label:'first five',start:0,end:5,random:0.0073},{label:'next ten',start:5,end:15,random:0.007}]) {
+for (const group of [{label:'first five',start:0,end:5,random:0.0073},{label:'next ten',start:5,end:15,random:0.007},{label:'next twenty-five',start:15,end:40,random:0.0059}]) {
 for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
   test(group.label+' activated Swedish sentences: Hear, facit and Next on '+route, async ({page}) => {
       test.setTimeout(65000);
