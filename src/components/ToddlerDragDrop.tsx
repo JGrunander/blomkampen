@@ -168,8 +168,12 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
       } else {
         const droppedOnSlot = [...slotRefs.current.values()].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
         if (droppedOnSlot) {
-          if (onWrongDrop) onWrongDrop();
-          else if (!word.includes(dragState.letter)) onGuess(dragState.letter);
+          const wrongLetter = !word.includes(dragState.letter);
+          if (wrongLetter && (keepWrongKeysVisible || !onWrongDrop)) {
+            onGuess(dragState.letter);
+          } else {
+            onWrongDrop?.();
+          }
         }
         setShakeLetters(prev => new Set([...prev, dragState.letter]));
         setTimeout(() => setShakeLetters(prev => { const n = new Set(prev); n.delete(dragState!.letter); return n; }), 500);
@@ -185,7 +189,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
       window.removeEventListener("pointerup", handleUp);
       window.removeEventListener("pointercancel", handleCancel);
     };
-  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound]);
+  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound, keepWrongKeysVisible]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent, letter: string) => {
     if (gameOver || activePointer.current !== null || !e.isPrimary || e.button !== 0) return;
