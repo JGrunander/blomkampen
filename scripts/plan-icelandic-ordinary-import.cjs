@@ -16,7 +16,9 @@ const plainText = value => typeof value === 'string' && value.trim().length > 0;
 const normalized = text => text.normalize('NFC').trim().toLocaleUpperCase('is');
 
 function planIcelandicOrdinaryImport(catalogue, sources, selection) {
-  const rows = groupBy(sources.flatMap(({ sourcePath, rows }) => rows.map(row => ({ sourcePath, row }))), item => item.row.entryId);
+  const sourceRows = sources.flatMap(({ sourcePath, rows }) => rows.map(row => ({ sourcePath, row })));
+  const rows = groupBy(sourceRows.filter(({ row }) => !Object.hasOwn(row, 'translations')), item => item.row.entryId);
+  const sidecars = groupBy(sourceRows.filter(({ row }) => Object.hasOwn(row, 'translations')), item => item.row.entryId);
   const entryIds = groupBy(catalogue.entries, entry => entry.entryId);
   const swedishByConcept = groupBy(catalogue.entries.filter(entry => entry.language === 'sv' && entry.reviewStatus === 'published' && entry.exerciseType === 'vocabulary' && !entry.exerciseKey), entry => entry.conceptId);
   const byAnswer = groupBy(catalogue.entries.filter(entry => entry.language === 'is' && entry.exerciseType === 'vocabulary'), entry => normalized(entry.acceptedAnswers[0]));
@@ -45,7 +47,24 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Invalid Icelandic vocabulary, answer, level, word class or clue pair', { sourcePath });
       continue;
     }
-    const hintTranslations = row.hintTranslations ?? {};
+    const hintTranslations = { ...row.hintTranslations };
+    const supportSources = [];
+    for (const support of [...(sidecars.get(entryId) ?? [])].sort((a, b) => a.sourcePath.localeCompare(b.sourcePath, 'en'))) {
+      const { sourcePath: supportPath, row: patch } = support;
+      if (patch.conceptId !== row.conceptId || patch.displayWord !== row.displayWord || !patch.translations || typeof patch.translations !== 'object' || Array.isArray(patch.translations)
+          || Object.keys(patch.translations).some(lang => !Object.hasOwn(catalogue.languageVariants, lang))) {
+        reject('Support clues do not match the stable ID, concept and answer', { sourcePath: supportPath });
+        break;
+      }
+      const conflictingLanguage = Object.keys(patch.translations).sort().find(lang => Object.hasOwn(hintTranslations, lang) && !isDeepStrictEqual(hintTranslations[lang], patch.translations[lang]));
+      if (conflictingLanguage) {
+        reject('Conflicting support clue pairs need review', { sourcePath: supportPath, language: conflictingLanguage });
+        break;
+      }
+      Object.assign(hintTranslations, patch.translations);
+      supportSources.push({ sourcePath: supportPath, sourceRowSha256: digest(patch) });
+    }
+    if (supportSources.length !== (sidecars.get(entryId)?.length ?? 0)) continue;
     if (!validPair(hintTranslations.sv) || Object.entries(hintTranslations).some(([lang, pair]) => !Object.hasOwn(catalogue.languageVariants, lang) || !validPair(pair))) {
       reject('Missing or invalid Swedish or other target clue pair', { sourcePath });
       continue;
@@ -75,17 +94,17 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Stable ID already has different catalogue content', { sourcePath });
       continue;
     }
-    proposed.push({ entryId, sourcePath, sourceRowSha256, candidate, clueBefore, peer, existing });
+    proposed.push({ entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing });
   }
   const proposalsByAnswer = groupBy(proposed, item => normalized(item.candidate.acceptedAnswers[0]));
   const proposalsByPeer = groupBy(proposed, item => item.peer.entryId);
   for (const entry of proposed) {
-    const { entryId, sourcePath, sourceRowSha256, candidate, clueBefore, peer, existing } = entry;
+    const { entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing } = entry;
     const answerKey = normalized(candidate.acceptedAnswers[0]);
     const conflicts = [...new Set([...(proposalsByAnswer.get(answerKey) ?? []), ...(byAnswer.get(answerKey) ?? []), ...(proposalsByPeer.get(peer.entryId) ?? [])].map(item => item.entryId))].filter(id => id !== entryId).sort();
     if (conflicts.length) { report.rejected.push({ entryId, sourcePath, reason: 'Primary answer or Swedish link needs deduplication', matches: conflicts }); continue; }
     if (existing.length) report.unchanged.push(entryId);
-    else report.additions.push({ entryId, sourcePath, sourceRowSha256, before: null, after: candidate });
+    else report.additions.push({ entryId, sourcePath, sourceRowSha256, supportSources, before: null, after: candidate });
     if (!clueBefore) report.clueChanges.push({ entryId: peer.entryId, sourceEntryId: entryId, before: null, after: { hint: candidate.hint, vagueHint: candidate.vagueHint } });
   }
   report.rejected.sort((a, b) => a.entryId < b.entryId ? -1 : a.entryId > b.entryId ? 1 : 0);

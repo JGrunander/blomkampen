@@ -58,3 +58,19 @@ test('rejects a normalized primary-answer collision, even across composed unicod
   const result = plan({base:{...catalogue,entries:[peer,prior]},sources:[{...source,rows:[accentRow]}]});
   assert.deepEqual(result.rejected[0].matches,['other-is-id']);
 });
+
+test('joins separate support files without duplicating the word or overwriting different clues', () => {
+  const base = {...catalogue, languageVariants: {...catalogue.languageVariants, en: {locale:'en-GB'}}};
+  const en = {hint:'Fruit from a tree.', vagueHint:'Often seen in a pie or lunch box.'};
+  const extra = {entryId:row.entryId, conceptId:row.conceptId, displayWord:row.displayWord, translations:{en}};
+  const sidecar = {sourcePath:'content/source/icelandic-01-support-en.json', rows:[extra]};
+  const result = plan({base, sources:[sidecar, source]});
+  assert.deepEqual(result, plan({base, sources:[source, sidecar]}));
+  assert.equal(result.additions.length, 1);
+  assert.deepEqual(result.additions[0].after.hintTranslations.en, en);
+  assert.equal(result.additions[0].supportSources[0].sourcePath, sidecar.sourcePath);
+  const changed = {...sidecar, sourcePath:'conflicting.json', rows:[{...extra, translations:{en:{...en, hint:'Different.'}}}]};
+  assert.match(plan({base, sources:[source, sidecar, changed]}).rejected[0].reason,/Conflicting support clue pairs/);
+  const wrongMeaning = {...sidecar, rows:[{...extra, conceptId:'other'}]};
+  assert.match(plan({base, sources:[source, wrongMeaning]}).rejected[0].reason,/concept and answer/);
+});
