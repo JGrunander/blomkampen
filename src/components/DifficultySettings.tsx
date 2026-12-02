@@ -17,6 +17,11 @@ const gameTextForHints: Record<import('@/content/validation').ContentLanguage, s
 };
 
 
+const playLabels: Record<import('@/content/validation').ContentLanguage, string> = {
+  sv: "Spela", en: "Play", sr: "Играј", fi: "Pelaa", nb: "Spill", da: "Spil",
+  de: "Spielen", es: "Jugar", fr: "Jouer", "zh-Hans": "开始游戏", ja: "プレイ", ko: "시작",
+};
+
 interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
@@ -97,7 +102,7 @@ const DifficultySettings = ({
   onToddlerInputModeChange,
 }: DifficultySettingsProps) => {
   const [open, setPanelOpen] = useState(false);
-  const setOpen = (value: boolean) => { setPanelOpen(value); onPanelOpenChange?.(value); };
+  const [settingsAtOpen, setSettingsAtOpen] = useState<string | null>(null);
   const currentLabel = getLabel(maxWrongGuesses, language);
 
   const text = {
@@ -168,6 +173,18 @@ const DifficultySettings = ({
   const t = isLegacyLanguage(language)?text[language]:localizeFields(language,text.en);
 
   const selected = selectedWordLevels(difficulty);
+  const currentSettings = JSON.stringify([
+    WORD_LEVELS.filter(level => selected.includes(level)),
+    maxWrongGuesses, isSuperHard, withoutFailure, showHint, hintDifficulty,
+    toddlerMode, toddlerInputMode,
+  ]);
+  const settingsChanged = settingsAtOpen !== null && settingsAtOpen !== currentSettings;
+  const setOpen = (value: boolean) => {
+    setSettingsAtOpen(value ? currentSettings : null);
+    setPanelOpen(value);
+    onPanelOpenChange?.(value);
+  };
+  const playLabel = playLabels[language];
   const levelLabels = wordLevelLabels[language];
   const available = { easy: hasEasyWords, medium: hasMediumWords, hard: hasHardWords };
   const selectedLevelLabel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? (language === 'sv' ? 'Alla' : levelLabels.all) : selected.map(level => levelLabels[level]).join(' + ');
@@ -336,6 +353,18 @@ const DifficultySettings = ({
             </div>
           </div>
         </motion.div>
+        <div className="sticky bottom-0 bg-background pt-3">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setOpen(false)}
+            className={`min-h-11 w-full rounded-xl border-2 border-purple-700 font-bold ${settingsChanged
+              ? "bg-purple-700 text-white hover:bg-purple-800 hover:text-white"
+              : "bg-transparent text-purple-800 hover:bg-purple-50 hover:text-purple-900"}`}
+          >
+            {playLabel}
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   );
