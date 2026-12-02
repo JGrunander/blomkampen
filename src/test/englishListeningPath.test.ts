@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {englishCountSource as source} from '@/content/englishListeningPath';
+import {englishOddOnsetRounds,englishRemovePartRounds} from '@/content/englishOralChallenges';
 import {objectSound} from '@/content/objectSoundPlay';
 import {englishPictures, englishModes} from '@/content/englishSoundPlay';
 import {playableSoundRounds} from '@/content/playableSoundRounds';
@@ -71,8 +72,14 @@ it('separates English memory and preserves explicit sequence positions',()=>{
   for(const [,answer,choices,activity] of memory){expect(activity?.sequence).toHaveLength(3);expect(activity!.sequence![activity!.position!]).toBe(answer);expect(choices).toContain(answer);}
   const main=playableSoundRounds('en','all');
   expect(main.every(r=>!r[3]?.sequence)).toBe(true);
-  expect(new Set(main.map(soundRoundIdentity)).size).toBe(716);
-  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(716);
+  expect(new Set(main.map(soundRoundIdentity)).size).toBe(746);
+  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(746);
+  expect(main.filter(r=>soundRoundStage(r)==='listen').map(r=>r[3]?.clip).sort()).toEqual(['clock','dog','drum','engine','flute','guitar','phone','piano','siren']);
+  const challengeIds=main.filter(r=>['oddOnset','removePart'].includes(soundRoundStage(r))).map(r=>r[3]?.oralTaskId);
+  expect(challengeIds).toHaveLength(34);
+  expect(new Set(challengeIds)).toEqual(new Set([...englishOddOnsetRounds,...englishRemovePartRounds].map(r=>r[3]?.oralTaskId)));
+  const directModes=['listen','rhyme','sentence','syllables','compounds','removePart','onset','oddOnset','ending'] as const;
+  expect(new Set(main.map(soundRoundIdentity))).toEqual(new Set(directModes.flatMap(mode=>playableSoundRounds('en',mode)).map(soundRoundIdentity)));
   expect(new Set(englishModes.map(m=>m.value))).toContain('memory');
 });
 
@@ -83,6 +90,6 @@ it('exhausts English base identities once and orders the course by oral counts',
     expect(deck.length).toBe(new Set(bank.map(soundRoundIdentity)).size);
   }
   const course=createSoundPlayDeck(playableSoundRounds('en','course'),'course',()=>0.37);
-  expect(course.map(soundRoundStage).filter((s,i,a)=>!i||s!==a[i-1])).toEqual(['listen','rhyme','sentence','syllables','compounds','onset','ending']);
+  expect(course.map(soundRoundStage).filter((s,i,a)=>!i||s!==a[i-1])).toEqual(['listen','rhyme','sentence','syllables','compounds','removePart','onset','oddOnset','ending']);
   for(const unit of ['words','syllables']) {const counts=course.filter(r=>r[3]?.unit===unit).map(r=>r[3]!.taps!);expect(counts).toEqual([...counts].sort((a,b)=>a-b));}
 });

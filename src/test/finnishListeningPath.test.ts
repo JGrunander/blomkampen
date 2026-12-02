@@ -22,11 +22,11 @@ it('provides sixteen exact duration-contrast answers, explicit pronunciations an
   expect(row.options.includes('tuli')&&row.options.includes('palo')).toBe(false);
  }
 });
-it('exhausts779 main tasks without replacement and keeps5306 memory sequences separate with explicit positions',()=>{
+it('exhausts859 main tasks without replacement and keeps5306 memory sequences separate with explicit positions',()=>{
  const bank=playableSoundRounds('fi','all'),deck=createSoundPlayDeck(bank,'all',()=>0);
- expect(bank).toHaveLength(3833);expect(deck).toHaveLength(833);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(833);
+ expect(bank).toHaveLength(3859);expect(deck).toHaveLength(859);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(859);
  expect(deck.every(r=>soundRoundStage(r)!=='memory')).toBe(true);
- const course=createSoundPlayDeck(bank,'course',()=>0);expect(course.slice(0,13).every(r=>soundRoundStage(r)==='listen')).toBe(true);
+ const course=createSoundPlayDeck(bank,'course',()=>0);expect(course.slice(0,9).every(r=>soundRoundStage(r)==='listen')).toBe(true);
  for (const stage of ['sentence','syllables']) { const counts=course.filter(r=>r[3]?.stage===stage).map(r=>r[3]!.taps!);expect(counts).toEqual([...counts].sort((a,b)=>a-b)); }
  const memory=playableSoundRounds('fi','memory');expect(memory).toHaveLength(5306);
  for(const [,a,o,m]of memory){expect(m?.sequence?.[m!.position!]).toBe(a);expect(o).toContain(a);expect(new Set(o.map(w=>finnishPictures[w].replace(/\uFE0F/g,''))).size).toBe(3);}

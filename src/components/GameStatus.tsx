@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Volume2 } from "lucide-react";
+import { ArrowRight, Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -103,7 +103,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
     'zh-Hans': "新词", ja: "新しい単語", ko: "새 단어",
     fi: "Seuraava sana", nb: "Nytt ord", da: "Nyt ord",
   };
-  const actionButtonClass = "w-full h-14 min-h-14 lg:h-16 lg:min-h-16 gap-3 rounded-2xl border-2 px-4 py-2 text-lg lg:text-xl font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 motion-reduce:!transform-none motion-reduce:!transition-none focus-visible:ring-offset-2 [&_svg]:size-7";
+  const actionButtonClass = "game-result-next !flex mx-auto gap-3 rounded-2xl border-2 px-4 py-2 text-lg lg:text-xl font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 motion-reduce:!transform-none motion-reduce:!transition-none focus-visible:ring-offset-2 [&_svg]:size-7";
 
 
   return (
@@ -176,22 +176,10 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             <Button
               ref={nextActionRef}
               onClick={handleNewGame}
-              className={`${actionButtonClass} game-result-next mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
+              className={`${actionButtonClass} mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
             >
               <span className="min-w-0">{newWordLabels[language]}</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 32 28"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="shrink-0 !h-8 !w-10"
-              >
-                <path d="M4 11H2v12h4c2 2 5 3 9 3h5a3 3 0 0 0 0-6h2a3 3 0 0 0 0-6h5a3 3 0 0 0 0-6H14l2-2a3 3 0 0 0-4-4L4 11Z" />
-                <path d="M17 14h5M17 20h3" />
-              </svg>
+              <ArrowRight aria-hidden="true" className="shrink-0" strokeWidth={3} />
             </Button>
           </motion.div>
           </Dialog.Content>

@@ -43,8 +43,8 @@ describe('English sound-play oral expansion, separate from Swedish and the pictu
     ] as const;
     const mixed = playableSoundRounds('en','all');
     const course = playableSoundRounds('en','course');
-    expect(createSoundPlayDeck(mixed,'all',()=>0)).toHaveLength(716);
-    expect(createSoundPlayDeck(course,'course',()=>0)).toHaveLength(716);
+    expect(createSoundPlayDeck(mixed,'all',()=>0)).toHaveLength(746);
+    expect(createSoundPlayDeck(course,'course',()=>0)).toHaveLength(746);
     for (const [mode, added, unit] of modes) {
       const direct = playableSoundRounds('en',mode);
       expect(new Set(direct.map(soundRoundIdentity)).size).toBe(direct.length);
@@ -66,7 +66,7 @@ describe('English sound-play oral expansion, separate from Swedish and the pictu
       expect(counts).toEqual([...counts].sort((a,b)=>a-b));
     }
     expect(ordered.map(soundRoundStage).filter((s,i,a)=>i===0||s!==a[i-1]))
-      .toEqual(['listen','rhyme','sentence','syllables','compounds','onset','ending']);
+      .toEqual(['listen','rhyme','sentence','syllables','compounds','removePart','onset','oddOnset','ending']);
   });
   it('keeps spoken count units distinct from written letters and verifies explicit answer metadata', () => {
     for (const [mode, unit] of [['sentence','words'], ['syllables','syllables']] as const) {

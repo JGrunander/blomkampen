@@ -8,6 +8,7 @@ import { finnishExtraSentences, finnishExtraSyllables } from '../content/finnish
 import { finnishReviewSentences, finnishReviewSyllables } from '../content/finnishListeningReview20261112';
 import { finnishAuditSentences, finnishAuditSyllables } from '../content/finnishListeningAudit20261112';
 import { finnishPictures, finnishSentenceRounds, finnishTapRounds, finnishQuantityRounds } from '../content/finnishListeningPath';
+import { finnishOddOnsetRounds, finnishRemovePartRounds } from '../content/finnishOralChallenges';
 import { playableSoundRounds } from '../content/playableSoundRounds';
 import { createSoundPlayDeck, soundRoundIdentity, soundRoundStage } from '../content/soundRoundQueue';
 
@@ -100,17 +101,20 @@ describe('Finnish Bornholmslek: all retained source tasks', () => {
     expect(finnishQuantityRounds()).toHaveLength(16);
   });
 
-  it('selects 833 unique main tasks without losing any of the seven Finnish practice stages', () => {
+  it('selects 859 unique main tasks without losing any of the nine Finnish practice stages', () => {
     const stages = {
-      listen:13,rhyme:24,sentence:256,syllables:236,
-      quantity:16,compounds:24,onset:264,
+      listen:9,rhyme:24,sentence:256,syllables:236,
+      quantity:16,compounds:24,removePart:14,onset:264,oddOnset:16,
     } as const;
     for (const mode of ['all','course'] as const) {
       const rounds=playableSoundRounds('fi',mode);
-      expect(rounds).toHaveLength(3833);
+      expect(rounds).toHaveLength(3859);
       const deck=createSoundPlayDeck(rounds,mode,()=>0.4);
-      expect(deck).toHaveLength(833);
-      expect(new Set(deck.map(soundRoundIdentity)).size).toBe(833);
+      expect(deck).toHaveLength(859);
+      expect(new Set(deck.map(soundRoundIdentity)).size).toBe(859);
+      expect(new Set(deck.map(soundRoundIdentity))).toEqual(new Set(rounds.map(soundRoundIdentity)));
+      expect(deck.filter(r=>soundRoundStage(r)==='listen').map(r=>r[3]?.clip).sort()).toEqual(['clock','dog','drum','engine','flute','guitar','phone','piano','siren']);
+      expect(new Set(deck.filter(r=>['oddOnset','removePart'].includes(soundRoundStage(r))).map(r=>r[3]?.oralTaskId))).toEqual(new Set([...finnishOddOnsetRounds,...finnishRemovePartRounds].map(r=>r[3]?.oralTaskId)));
       for (const [stage,count] of Object.entries(stages)) {
         expect(deck.filter(row=>soundRoundStage(row)===stage),stage).toHaveLength(count);
       }

@@ -31,6 +31,6 @@ it('Fi08 includes two short-long sound pairs with non-colliding and justified im
  }
 });
 it('Fi08 deck counts fundamental tasks separately from derived variants and memory',()=>{
- for(const mode of ['all','course'] as const){const bank=playableSoundRounds('fi',mode);expect(bank).toHaveLength(3833);const deck=createSoundPlayDeck(bank,mode,()=>0.4);expect(deck).toHaveLength(833);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(833);expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(256);expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(236);expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);}
+ for(const mode of ['all','course'] as const){const bank=playableSoundRounds('fi',mode);expect(bank).toHaveLength(3859);const deck=createSoundPlayDeck(bank,mode,()=>0.4);expect(deck).toHaveLength(859);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(859);expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(256);expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(236);expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);}
  expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
 });
