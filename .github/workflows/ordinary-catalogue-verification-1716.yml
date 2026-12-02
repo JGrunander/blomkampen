@@ -82,7 +82,13 @@ jobs:
             assert.equal(first.clueChanges.length,8);
             assert(first.additions.every(row=>row.after.reviewStatus==='draft'));
             assert(first.blockers.some(text=>text.includes('not registered')));
-            assert.deepEqual(run('scripts/plan-ordinary-import.cjs', existing, '--candidate'), base);
+            const exportedPath = path.join(dir,'catalogue.json');
+            const out = fs.openSync(exportedPath, 'w');
+            try {
+              const exported = spawnSync(process.execPath,['scripts/plan-ordinary-import.cjs',existing,'--candidate'],{encoding:'utf8',stdio:['ignore',out,'pipe']});
+              assert.equal(exported.status,0,exported.stderr ?? exported.error?.message);
+            } finally { fs.closeSync(out); }
+            assert.deepEqual(JSON.parse(fs.readFileSync(exportedPath,'utf8')), base);
             const techPath = 'content/source/icelandic-23.json';
             const tech = JSON.parse(fs.readFileSync(techPath,'utf8')).rows;
             const sidecars = fs.readdirSync('content/source').filter(file=>file.startsWith('icelandic-23-support-')).sort().map(file=>'content/source/'+file);
