@@ -1,0 +1,38 @@
+name: Ordinary screen assertions 0616
+on:
+  push:
+    branches: ['draft/ordinary-screen-verification-runner-20261202-0616']
+permissions:
+  contents: read
+jobs:
+  screen-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '1d33458b4553759112e90a39a767b2674d755634'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact test-only candidate
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '1d33458b4553759112e90a39a767b2674d755634'
+          test "$(git rev-parse HEAD^)" = '86ce557be0fb6faeadd2eff4b8d155aad6f9bbd7'
+          printf '%s\n' src/test/mistakeCounter.test.tsx src/test/ordinaryMotionScope.test.tsx src/test/sizeSettingsGame.test.tsx > /tmp/ordinary-screen-expected
+          git diff --name-only HEAD^ HEAD | diff -u /tmp/ordinary-screen-expected -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Generate the exact content catalogue
+        run: npm run content:build
+      - name: Check mistake markers, motion and size controls
+        run: >-
+          npx --no-install vitest run --maxWorkers=1
+          src/test/mistakeCounter.test.tsx src/test/ordinaryMotionScope.test.tsx
+          src/test/sizeSettingsGame.test.tsx
