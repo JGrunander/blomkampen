@@ -7,14 +7,16 @@ vi.mock('@/content/categoryMenu', async importOriginal => {
  return {...actual, buildCategoryMenu: () => ({classes:[
   {id:'noun',label:'Substantiv',filter:{type:'wordclass',wordClass:'substantiv'}},
   {id:'verb',label:'Verb',filter:{type:'wordclass',wordClass:'verb'}},
- ],grammar:[],themes:[],stories:[],music:[],world:[],early:[],signs:[]})};
+ ],grammar:[],themes:[],stories:[],music:[],world:[],early:[],gymnasium:[],signs:[
+  {id:'sign-alphabet',label:'Handalfabetet',filter:{type:'category',categoryKey:'Teckenspråk Alfabet'}},
+ ]})};
 });
 afterEach(cleanup);
 it('selects multiple categories directly and applies only on confirmation', () => {
  const onChange=vi.fn();
  render(<GameCategorySelector language="sv" wordFilter={{type:'all'}} onWordFilterChange={onChange}/>);
  fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
- fireEvent.click(screen.getByRole('radio',{name:/Välj kategorier själv/}));
+ fireEvent.click(screen.getByRole('radio',{name:/Välj en eller flera kategorier/}));
  fireEvent.click(screen.getByRole('button',{name:'Substantiv'}));
  fireEvent.click(screen.getByRole('button',{name:'Verb'}));
  expect(onChange).not.toHaveBeenCalled();
@@ -27,7 +29,7 @@ it('removes selections using chips and lets closing discard a draft', () => {
  const onChange=vi.fn();
  render(<GameCategorySelector language="sv" wordFilter={{type:'all'}} onWordFilterChange={onChange}/>);
  fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
- fireEvent.click(screen.getByRole('radio',{name:/Välj kategorier själv/}));
+ fireEvent.click(screen.getByRole('radio',{name:/Välj en eller flera kategorier/}));
  fireEvent.click(screen.getByRole('button',{name:'Substantiv'}));
  fireEvent.click(screen.getByRole('button',{name:'Verb'}));
  fireEvent.click(screen.getByRole('button',{name:'Ta bort: Substantiv'}));
@@ -38,3 +40,17 @@ it('removes selections using chips and lets closing discard a draft', () => {
  expect(screen.getByRole('button',{name:'Träna på Alla ord'})).toBeVisible();
 });
 
+
+it.each([false,true])('shows the sign-language group only on the full site (reduced=%s)', reduced => {
+ render(<GameCategorySelector reduced={reduced} language="sv" wordFilter={{type:'all'}} onWordFilterChange={vi.fn()}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ if (!reduced) {
+  expect(screen.getByRole('heading',{name:'Teckenspråk'})).toBeVisible();
+  expect(screen.getByRole('button',{name:'Handalfabetet'})).toBeVisible();
+ } else {
+  expect(screen.queryByRole('heading',{name:'Teckenspråk'})).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('radio',{name:/Välj en kategori/}));
+  fireEvent.change(screen.getByRole('searchbox',{name:/Sök kategori/}),{target:{value:'Handalfabetet'}});
+  expect(screen.getByText('Inga kategorier hittades.')).toBeVisible();
+ }
+});
