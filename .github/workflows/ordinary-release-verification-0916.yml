@@ -1,0 +1,114 @@
+name: Ordinary editor and Icelandic gates 0916
+on:
+  push:
+    branches: ['draft/ordinary-release-verification-runner-20261202-0916']
+permissions:
+  contents: read
+jobs:
+  editor-and-sharing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '29a782f0299a67057d7a345d6da78cb3babc976b'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application candidate and retained parent changes
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '29a782f0299a67057d7a345d6da78cb3babc976b'
+          test "$(git rev-parse HEAD^1)" = '770fad487e18f1822257f4c5504cf6e0c7207775'
+          test "$(git rev-parse HEAD^2)" = 'd988859fbe799565074a4347ed146de49a59dbbf'
+          test "$(git rev-parse HEAD:src/test/englishListeningRuntime.test.tsx)" = '7f8b8368f556489667c43d4dfae691e1d4b04d57'
+          test "$(git rev-parse HEAD:src/test/soundRoundQueueRuntime.test.tsx)" = '4039dc68e727a100873dffbcfa39e4ca31dbe52f'
+          test "$(git rev-parse HEAD:src/content/editorDraftStorage.ts)" = '2f018facea84d5049494c71eccd7f9eaa0267008'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Check published workstream history
+        run: |
+          node scripts/check-progress-history.cjs
+          node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+      - run: npm ci
+      - name: Build and verify the published catalogue
+        id: catalog
+        run: npm run content:build
+      - name: Exam vocabulary and review signatures
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: |
+          node scripts/check-exam-vocabulary.mjs
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+      - name: Full application TypeScript
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Verify the affected menu and listening test files
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: >-
+          npx --no-install vitest run --maxWorkers=1
+          src/test/gameScreenFit.test.tsx src/test/categoryPickerInteraction.test.tsx
+          src/test/shareCategoriesRuntime.test.tsx src/test/mistakeCounter.test.tsx
+          src/test/ordinaryMotionScope.test.tsx src/test/sizeSettingsGame.test.tsx
+          src/test/englishListeningRuntime.test.tsx src/test/soundRoundQueueRuntime.test.tsx
+      - name: Build production app for browser tests
+        id: app
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: npm run build
+      - name: Install Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Existing editor Playwright suite
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx --no-install playwright test --workers=1 --reporter=list --output=test-results/editor e2e/content.spec.ts
+      - name: Existing responsive layout and both sharing profiles
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: >-
+          npx --no-install playwright test --workers=1 --reporter=list --output=test-results/sharing
+          e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+          e2e/sharedWordEntry.spec.ts e2e/sharedWordLevels.spec.ts e2e/soundMenuRoute.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ordinary-release-playwright
+          path: test-results/
+          if-no-files-found: ignore
+  icelandic-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '109d8b354af5146464dafa60d44aceaf03b305cc'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact inactive language candidate
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '109d8b354af5146464dafa60d44aceaf03b305cc'
+          test "$(git rev-parse HEAD^)" = 'c1c98191fd0a904572f49def0dc7c8fd06c0d92b'
+          test ! -e content/reviews/icelandic-ordinary-release.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Existing pinned source and start bank checks
+        run: |
+          node scripts/icelandic-activation-readiness-20261126.cjs
+          node scripts/icelandic-startbank-selection-20261126.cjs
+      - run: npm ci
+      - run: npm run content:build
+      - name: Full application TypeScript
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Existing Icelandic gate unit tests
+        run: npx --no-install vitest run --maxWorkers=1 src/test/icelandicOrdinary*.test.ts
