@@ -83,6 +83,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
     if (newFilled.size !== filledSlots.size) setFilledSlots(newFilled);
   }, [guessedLetters, word]);
 
+  const rejectWrongDragEarly = alphabetRound || showSignToggle;
   const allSlotsFilled = word.split("").every((_, i) => filledSlots.has(i));
 
   // Auto-adjust rows (same as Keyboard)
@@ -132,6 +133,13 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
     const handleMove = (e: PointerEvent) => {
       e.preventDefault();
       if (e.pointerId !== activePointer.current) return;
+      if (rejectWrongDragEarly && !word.includes(dragState.letter) &&
+          Math.hypot(e.clientX - dragState.x, e.clientY - dragState.y) >= 6) {
+        activePointer.current = null;
+        setDragState(null);
+        onGuess(dragState.letter);
+        return;
+      }
       if (ghostRef.current) {
         ghostRef.current.style.left = `${e.clientX}px`;
         ghostRef.current.style.top = `${e.clientY}px`;
@@ -184,7 +192,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
       window.removeEventListener("pointerup", handleUp);
       window.removeEventListener("pointercancel", handleCancel);
     };
-  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound]);
+  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound, rejectWrongDragEarly]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent, letter: string) => {
     if (gameOver || activePointer.current !== null) return;
@@ -202,7 +210,9 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
     const isInWord = word.includes(letter);
     const allFilled = isInWord && !hasUnfilled;
 
-    if (!isInWord && guessedLetters.has(letter)) return "bg-muted text-muted-foreground opacity-40 border border-border cursor-not-allowed";
+    if (!isInWord && guessedLetters.has(letter)) return rejectWrongDragEarly
+      ? "invisible"
+      : "bg-muted text-muted-foreground opacity-40 border border-border cursor-not-allowed";
     if (allFilled) {
       return "bg-gradient-to-br from-success via-success/90 to-emerald-400 text-white shadow-lg shadow-success/30 border border-success/50 ring-2 ring-success/20";
     }
