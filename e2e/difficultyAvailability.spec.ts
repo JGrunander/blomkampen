@@ -52,9 +52,9 @@ for (const { path, viewport } of [
     await expect(levels).toHaveAccessibleDescription(fixedLevelAdvice);
     await difficulty.getByRole('button', { name: 'Spela', exact: true }).click();
 
-    const mainMenu = settingsOverlay.getByRole('button', { name: 'Till huvudmenyn' });
-    if (!await mainMenu.isVisible()) await gameSettings.click();
-    await mainMenu.click();
+    await openSetting('.category-picker-trigger[aria-haspopup="dialog"]');
+    await categories.getByRole('radio', { name: /^Alla ord/ }).click();
+    await categories.locator('.category-picker-apply').click();
     await openDifficulty();
     await expect(hard).toBeEnabled();
     await expect(advice).toHaveCount(0);
