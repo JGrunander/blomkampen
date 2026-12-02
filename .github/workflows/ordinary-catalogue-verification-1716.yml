@@ -13,13 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '242a81db09959784c44cb488b75085378d70350e'
+          ref: '85057777915c4d8afa41ea463bee3944f8f8b82b'
           fetch-depth: 2
           persist-credentials: false
       - name: Confirm exact application candidate and parent
         run: |
-          test "$(git rev-parse HEAD)" = '242a81db09959784c44cb488b75085378d70350e'
-          test "$(git rev-parse HEAD^1)" = '3fabe0a86b60a48f216d2448addfa0f65fe063f6'
+          test "$(git rev-parse HEAD)" = '85057777915c4d8afa41ea463bee3944f8f8b82b'
+          test "$(git rev-parse HEAD^1)" = '4829f8a914a628b74454651fb9543a8cd8ffd43c'
           git log -1 --oneline
       - uses: actions/setup-node@v4
         with:
