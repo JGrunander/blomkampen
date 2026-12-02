@@ -201,10 +201,8 @@ export default function BeginnerSoundPlay({
   }
 
   return <section data-beginner-play="" lang={language} aria-label="Blomkampen nybörjare" className="mx-auto w-full max-w-4xl flex flex-col items-center gap-3 px-2 text-center">
-    <h2 className="text-xl sm:text-2xl font-black text-foreground">Blomkampen nybörjare</h2>
-
     <div className="beginner-hint hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
-      <div className="text-left font-bold text-foreground">💡 Superlätt ledtråd</div>
+      <h2 className="text-left text-xl font-black text-foreground sm:text-2xl">Blomkampen nybörjare</h2>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
         <p className="flex-1 text-lg sm:text-xl text-foreground">{current.clue}</p>
         <button type="button" aria-label="Hör ledtråden" onClick={hear}
