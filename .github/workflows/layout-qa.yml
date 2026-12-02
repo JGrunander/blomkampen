@@ -40,19 +40,22 @@ jobs:
           d=src/content/soundPlay/approved-banks
           for m in sentence syllables; do test ! -e "$d/qa-only-$m.json"; done
           trap 'rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"' EXIT
-          node --input-type=module <<'NODE'
-          import fs from "node:fs";
-          for (const mode of ["sentence","syllables"]) {
-            const src=JSON.parse(fs.readFileSync("docs/content-review/sound-play-pending/sv-"+mode+"-registry-prep-20261126.json","utf8"));
-            if(src.status!=="pending-review" || src.tasks.length!==500) throw new Error("Unexpected test source");
-            fs.writeFileSync("src/content/soundPlay/approved-banks/qa-only-"+mode+".json",JSON.stringify({...src,status:"approved",tasks:src.tasks.slice(0,10)}),{flag:"wx"});
-          }
-          NODE
+          node scripts/qa-sv-count-fixtures.mjs
           BLOMKAMPEN_TEST_COUNT_FIXTURES=1 npx vitest run src/test/svCountRegistryLive20261202.test.ts
           rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"
           trap - EXIT
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - name: Swedish count bank fixture browser on full and shared routes
+        run: |
+          set -eu
+          d=src/content/soundPlay/approved-banks
+          for m in sentence syllables; do test ! -e "$d/qa-only-$m.json"; done
+          trap 'rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"' EXIT
+          node scripts/qa-sv-count-fixtures.mjs
+          E2E_PRODUCTION=0 npx playwright test --config=playwright.count-fixtures.config.ts
+          rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"
+          trap - EXIT
       - run: npx playwright test e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
         env:
           E2E_PRODUCTION: '1'
