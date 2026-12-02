@@ -1,0 +1,132 @@
+name: Spraklekar English ending and memory QA 1146
+on:
+  push:
+    branches: ['draft/spraklekar-ending-memory-runner-20261202-1146']
+permissions:
+  contents: read
+jobs:
+  affected-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ca4a9b207202a8849a7cad06a0ac456b47aad2ac'
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Confirm exact application and six-file scoped delta
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = 'ca4a9b207202a8849a7cad06a0ac456b47aad2ac'
+          test "$(git rev-parse HEAD^1)" = '2308c639b5ab17c8dde4a052d948575e6dc6ca63'
+          printf '%s\n' src/content/englishListeningPath.json src/content/soundMemoryPosition.ts src/content/soundPlayAdaptive.ts src/content/soundPlayQuestionCopy.ts src/test/englishEndingShellRegression.test.ts src/test/soundMemoryPositionRegression.test.ts > /tmp/expected-files
+          git diff --name-only HEAD^1 HEAD | diff -u /tmp/expected-files -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: History and provenance
+        run: |
+          node scripts/check-progress-history.cjs
+          node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+      - run: npm ci
+      - name: Content and language checks
+        run: |
+          npm run content:build
+          node scripts/check-exam-vocabulary.mjs
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+      - name: TypeScript
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Affected English ending, memory and Swedish runtime regressions
+        id: targeted
+        run: npx --no-install vitest run --maxWorkers=2 src/test/englishEndingShellRegression.test.ts src/test/soundMemoryPositionRegression.test.ts src/test/englishListeningPath.test.ts src/test/swedishSoundPlayRuntime.test.tsx
+      - name: Production build
+        id: app
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - name: Install Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Both profiles existing sound route test (pinned test-only overlay)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: |
+          test "$(git rev-parse HEAD)" = 'ca4a9b207202a8849a7cad06a0ac456b47aad2ac'
+          cat > e2e/soundMenuRoute.spec.ts <<'QA_TEST_EOF'
+          import {test, expect} from '@playwright/test';
+          
+          const labels: Record<string,string> = {phone:'Telefon',piano:'Piano',drum:'Trumma',clock:'Väckarklocka',flute:'Flöjt',siren:'Ambulans',engine:'Motorcykel',guitar:'Gitarr',dog:'Hund'};
+          
+          for (const path of ['/?lang=sv','/dela?lang=sv']) {
+            test('Språklekar: menu, sound request, answer, next '+path, async ({page})=>{
+              test.setTimeout(65000);
+              await page.setViewportSize({width:1024,height:768});
+              await page.addInitScript(()=>{
+                localStorage.removeItem('blomkampen.startChoice.v1');
+                sessionStorage.removeItem('blomkampen.startChoice.v1');
+                localStorage.setItem('blomkampen.audioMuted','0');
+                const clips:string[]=[];
+                Object.defineProperty(window,'__qaClips',{value:clips});
+                HTMLMediaElement.prototype.play=function(){clips.push(this.src);return Promise.resolve();};
+                HTMLMediaElement.prototype.pause=function(){};
+              });
+              await page.goto(path);
+              // Both fresh profiles use GameStartChoice. Wait for lazy route hydration;
+              // an immediate isVisible() is not evidence that the chooser is absent.
+              const start=page.locator('[data-start-game="sound"]');
+              await expect(start).toBeVisible({timeout:20000});
+              await start.click();
+              const game=page.locator('[data-sound-play]');
+              await expect(game).toBeVisible();
+              const dialog=page.locator('.sound-mode-dialog');
+              if(!await dialog.isVisible()){
+                if(!await page.locator('.bornholm-mode-trigger').isVisible()) await page.getByRole('button',{name:'Spelinställningar'}).click();
+                await page.locator('.bornholm-mode-trigger').click();
+              }
+              await dialog.locator('[data-practice-mode="listen"]').click();
+              await expect(game).toHaveAttribute('lang','sv');
+              await expect(game).toHaveAttribute('data-answer-kind','pictures');
+              await expect(game.locator('.sound-play-picture-card')).toHaveCount(3);
+              const clips=()=>page.evaluate(()=>(window as unknown as {__qaClips:string[]}).__qaClips);
+              const hear=game.getByRole('button',{name:'Hör ljudet',exact:true});
+              await hear.click();
+              await expect.poll(async()=> (await clips()).length,{timeout:15000}).toBeGreaterThan(0);
+              const first=(await clips()).at(-1)!;
+              const id=Object.keys(labels).find(key=>new RegExp('/'+key+'(?:[-.]|$)').test(first));
+              expect(id).toBeTruthy();
+              expect((await page.request.get(first)).ok()).toBe(true);
+              await game.getByRole('button',{name:labels[id!],exact:true}).click();
+              await expect(game.getByText('Rätt!',{exact:true})).toBeVisible();
+              const before=(await clips()).length;
+              await game.getByRole('button',{name:'Nästa',exact:true}).click();
+              await expect(game.getByText('Rätt!',{exact:true})).toHaveCount(0);
+              await expect(game.locator('.sound-play-picture-card')).toHaveCount(3);
+              await hear.click();
+              await expect.poll(async()=> (await clips()).length,{timeout:15000}).toBeGreaterThan(before);
+              expect((await clips()).at(-1)).not.toBe(first);
+            });
+          }
+          QA_TEST_EOF
+          test "$(git hash-object e2e/soundMenuRoute.spec.ts)" = 'eba4ac18a1b8dbe0919a1df49cc8cdef5cbd2002'
+          npx --no-install playwright test --workers=1 --reporter=list e2e/soundMenuRoute.spec.ts
+      - name: Existing broad unit gate
+        if: ${{ !cancelled() && steps.targeted.outcome == 'success' }}
+        run: npm test -- --maxWorkers=2
+      - name: Existing broad browser gate
+        if: ${{ success() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: npm run test:e2e -- --workers=2
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ending-memory-qa-failures
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
