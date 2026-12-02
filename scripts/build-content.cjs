@@ -149,7 +149,9 @@ require('./danish-167.cjs').apply(bank);
 require('./danish-168.cjs').apply(bank);
 require('./danish-170.cjs').apply(bank);
 require('./danish-171.cjs').apply(bank);
-require('./danish-172.cjs').apply(bank);assertValid(bank);
+require('./danish-172.cjs').apply(bank);
+require('./apply-nb-da-clue-repairs.cjs').apply(bank);
+assertValid(bank);
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
@@ -198,3 +200,4 @@ console.log(`Content: ${entries.length} published, ${bank.entries.length-entries
 
 
 require('./build-progress.cjs').writeProgress(root, published);
+
