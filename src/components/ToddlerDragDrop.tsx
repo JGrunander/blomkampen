@@ -283,13 +283,13 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
       {(!allSlotsFilled || newWordControl) && (
         <div className="relative w-full">
           <motion.div
-            className={`flex flex-col items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full ${alphabetRound ? "-mt-2 sm:-mt-3" : "-mt-4 gap-1 sm:gap-1.5 md:gap-2"}`}
+            className={`flex flex-col items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full ${alphabetRound ? "-mt-2 gap-4 sm:-mt-3 sm:gap-6" : "-mt-4 gap-1 sm:gap-1.5 md:gap-2"}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
             {/* Layout toggle + Sign toggle */}
-            <div className={`${newWordControl ? "main-keyboard-controls drag-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5 ${alphabetRound ? "mb-4 sm:mb-6" : "mb-0.5 sm:mb-2"}`}>
+            <div className={`${newWordControl ? "main-keyboard-controls drag-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5 ${alphabetRound ? "" : "mb-0.5 sm:mb-2"}`}>
               <motion.button
                 onClick={toggleLayout}
                 className="drag-keyboard-layout-switch flex items-center justify-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
