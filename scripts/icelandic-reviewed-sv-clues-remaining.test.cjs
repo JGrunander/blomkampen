@@ -6,7 +6,7 @@ const expected = [
     require('../content/source/icelandic-01.json').rows,
     'is.ordinary.01.07',
     'vagueHint',
-    'En varm tröja kan börja sin resa när djurets päls klipps.',
+    'En varm tröja kan börja sin resa när ullen klipps på ängen.',
   ],
   [
     require('../content/source/icelandic-11.json').rows,
