@@ -80,8 +80,11 @@ test('sorts additions by stable ID regardless of incoming order', () => {
 
 test('validates against reviewed clue sets without adding build metadata to the raw catalogue', () => {
   const meaning = Object.fromEntries(languages.map(language => [language, { hint: 'Direct', vagueHint: 'Indirect' }]));
-  const existing = row('legacy.sv.mapped', 'ELEFANT', { supportClueKey: 'reviewed' });
-  const raw = bank([existing]);
+  const grammar = row('grammar.sv.reviewed', 'OCH', {
+    supportClueKey: 'reviewed', exerciseType: 'grammar-completion', exercisePrompt: 'Jag läser ___ skriver.',
+  });
+  const existing = base.entries[0];
+  const raw = bank([existing, grammar]);
   const input = bank([existing]);
   assert.ok(planOrdinaryImport(raw, input).rejected.some(issue => issue.field === 'supportClueKey'));
   const context = { reviewedClueSets: { reviewed: meaning } };
