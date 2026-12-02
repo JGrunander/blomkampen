@@ -1,4 +1,4 @@
-name: Ordinary catalogue verification after ordinal test fix
+name: Ordinary catalogue final verification
 on:
   push:
     branches: ['draft/ordinary-catalogue-verification-runner-20261202-1716']
@@ -9,17 +9,17 @@ env:
 jobs:
   ordinary-catalogue:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'd3eb15a0da1138eb1724cb473a3cccd6b1d71913'
+          ref: '242a81db09959784c44cb488b75085378d70350e'
           fetch-depth: 2
           persist-credentials: false
       - name: Confirm exact application candidate and parent
         run: |
-          test "$(git rev-parse HEAD)" = 'd3eb15a0da1138eb1724cb473a3cccd6b1d71913'
-          test "$(git rev-parse HEAD^1)" = '5fcb53f3d1a5defdf8a1214aea5bc994281aff80'
+          test "$(git rev-parse HEAD)" = '242a81db09959784c44cb488b75085378d70350e'
+          test "$(git rev-parse HEAD^1)" = '3fabe0a86b60a48f216d2448addfa0f65fe063f6'
           git log -1 --oneline
       - uses: actions/setup-node@v4
         with:
@@ -41,3 +41,6 @@ jobs:
         run: >-
           npx --no-install vitest run --maxWorkers=2 src/test/norwegianScopeAndClueReview.test.ts
           src/test/danishRuntime.test.tsx src/test/icelandicSource15.test.ts src/test/icelandicSource18.test.ts
+
+      - name: Build production app on exact candidate
+        run: npm run build
