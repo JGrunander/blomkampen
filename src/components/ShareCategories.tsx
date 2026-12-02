@@ -25,7 +25,7 @@ export default function ShareCategories({language, support, ids, label, disabled
  const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids, destinationPath, settings) : '';
  const sv = language === 'sv';
  return <>
-  {settings && <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
+  {settings && <fieldset className="category-picker-share-settings w-full rounded-lg border text-sm">
    <legend className="px-1 font-semibold">{sv ? 'Inställningar som följer med vid delning' : 'Settings included when sharing'}</legend>
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={settings.withoutFailure}
@@ -96,8 +96,10 @@ function ShareCategoryLink({language, url, label, disabled}: {
   catch { if (request.current === current) setStatus(t[3]); }
  };
  return <div className="w-full min-w-0 space-y-2">
+  <div className="category-picker-share-actions">
   <button type="button" aria-expanded={expanded && !disabled} aria-controls={expanded && !disabled ? panelId : undefined} className="category-choice w-full justify-center gap-2" disabled={disabled || !url} onClick={share}><Share2 size={18} aria-hidden="true"/>{t[0]}</button>
   <button type="button" className="category-choice w-full justify-center gap-2" disabled={disabled || !url} onClick={showQr}><QrCode size={18} aria-hidden="true"/>{qrLabel}</button>
+  </div>
   {expanded && !disabled && <div id={panelId} className="space-y-2">
    <input aria-label={t[1]} readOnly value={url} onFocus={e => e.target.select()} className="w-full min-w-0 rounded-lg border bg-background p-2 text-sm"/>
    <button type="button" onClick={copyLink} className="category-choice w-full justify-center gap-2"><Copy size={16} aria-hidden="true"/>{t[1]}</button>
