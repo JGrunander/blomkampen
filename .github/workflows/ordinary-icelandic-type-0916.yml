@@ -1,0 +1,33 @@
+name: Ordinary Icelandic type and unit retry 0916
+on:
+  push:
+    branches: ['draft/ordinary-icelandic-type-runner-20261202-0916']
+permissions:
+  contents: read
+jobs:
+  type-and-units:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '109d8b354af5146464dafa60d44aceaf03b305cc'
+          fetch-depth: 2
+          persist-credentials: false
+      - run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '109d8b354af5146464dafa60d44aceaf03b305cc'
+          test ! -e content/reviews/icelandic-ordinary-release.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run content:build
+      - name: Full application TypeScript
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Existing Icelandic gate unit tests
+        if: ${{ !cancelled() }}
+        run: npx --no-install vitest run --maxWorkers=1 src/test/icelandicOrdinary*.test.ts
