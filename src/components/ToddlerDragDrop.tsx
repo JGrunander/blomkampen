@@ -283,7 +283,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
       {(!allSlotsFilled || newWordControl) && (
         <div className="relative w-full">
           <motion.div
-            className={`flex flex-col items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full ${alphabetRound ? "-mt-2 gap-4 sm:-mt-3 sm:gap-6" : "-mt-4 gap-1 sm:gap-1.5 md:gap-2"}`}
+            className={`flex flex-col items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full ${alphabetRound ? "-mt-2 sm:-mt-3" : "-mt-4 gap-1 sm:gap-1.5 md:gap-2"}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
@@ -330,7 +330,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
             {!allSlotsFilled && (
               <div
                 ref={keyboardRef}
-                className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
+                className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${alphabetRound ? "!pt-4 sm:!pt-6 " : ""}${
                   isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
                 }`}
               >
