@@ -1,0 +1,66 @@
+name: Ordinary release QA 0216
+on:
+  push:
+    branches: ['draft/ordinary-release-qa-20261202-0216']
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+jobs:
+  ordinary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c16fa390c136c87e3ea277f5875e561e5024fc05'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application and hidden language boundary
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'c16fa390c136c87e3ea277f5875e561e5024fc05'
+          test "$(git rev-parse HEAD^)" = '68ad92a9e759e71c05f687481a33bb5d407008d4'
+          test ! -e content/reviews/icelandic-ordinary-release.json
+          test -z "$(git diff --name-only HEAD^ HEAD -- src/content/soundPlay/approved-banks)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Content, history, and production build
+        id: build
+        run: npm run build
+      - name: TypeScript exact candidate
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Exam, language sync, and source boundaries
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          node scripts/check-exam-vocabulary.mjs
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+          node --test scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs
+      - name: Icelandic source and ordinary menu units
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          npx --no-install vitest run src/test/icelandicSource --maxWorkers=1
+          npx --no-install vitest run src/test/categoryPickerInteraction.test.tsx src/test/shareCategoriesRuntime.test.tsx src/test/gameScreenFit.test.tsx --maxWorkers=1
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        id: chromium
+        run: npx playwright install --with-deps chromium
+      - name: Playwright portraits, QR, and levels in both profiles
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: >-
+          npx playwright test --workers=1 --reporter=list --trace=retain-on-failure
+          e2e/characterImages.spec.ts e2e/sharedWordEntry.spec.ts e2e/sharedWordLevels.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ordinary-release-0216-diagnostics
+          path: test-results/
+          if-no-files-found: ignore
