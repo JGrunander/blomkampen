@@ -427,9 +427,45 @@ it('uses individually assessed Danish country/capital names and stable map ident
 });
 
 it('uses native Danish ordinal forms with common-gender second and distinct cardinal/ordinal100 contexts',()=>{
- const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.ordinal.'));expect(words).toHaveLength(15);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(5);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(10);
- for(const w of words){expect(isWordSolved(w.word,new Set(alphabetFor('da')))).toBe(true);expect(w.partOfSpeech).toBe('numeral');expect(w.category).toBe('Ordenstal');expect(wordMatchesFilter(w,{type:'category',categoryKey:'id:math-ordinals'})).toBe(true);const e=publishedCatalog.entries.find(e=>e.entryId===w.entryId)!,nb=publishedCatalog.entries.find(e=>e.language==='nb'&&e.conceptId===publishedCatalog.entries.find(x=>x.entryId===w.entryId)!.conceptId)!;expect(wordMatchesFilter(w,{type:'all'})).toBe(wordMatchesFilter(publishedWords('nb').find(x=>x.entryId===nb.entryId)!,{type:'all'}));expect(e.grammaticalGender).toBeUndefined();expect(e.grammaticalNumber).toBeUndefined();for(const l of Object.keys(publishedCatalog.languageVariants)as (keyof typeof publishedCatalog.languageVariants)[]){const p=getHintInLanguage(w,'da',l);expect(p.translationAvailable).toBe(true);expect(p.hint).not.toBe(p.vagueHint);if(w.word==='ANDEN'){expect(p.hint).toContain('den ___ plads');expect(p.vagueHint).toContain('den ___ plads');}}}
- const word=(s:string)=>words.find(w=>w.word===s)!;for(const s of ['ANDEN','SYVENDE','OTTENDE','TYVENDE','TUSINDE'])expect(word(s)).toBeTruthy();for(const s of ['ANDRE','SJUENDE','ÅTTENDE','TJUENDE','TUSENDE'])expect(words.some(w=>w.word===s)).toBe(false);expect(word('ANDEN').hint).toContain('placeringen er 2');expect(getHintInLanguage(word('ANDEN'),'da','en').vagueHint).toContain('Danish form');expect(word('TUSINDE').hint).toContain('ordenstallet');expect(publishedWords('da').find(w=>w.entryId==='danish.number.1000')?.word).toBe('TUSIND');expect(publishedWords('da').filter(w=>w.word==='HUNDREDE')).toHaveLength(2);expect(publishedCatalog.entries.some(e=>e.language==='da'&&e.conceptId==='math.ordinal.100')).toBe(true);
+ const danishWords = publishedWords('da');
+ const bokmalWordsById = new Map(publishedWords('nb').map(word => [word.entryId, word]));
+ const words = danishWords.filter(word => word.entryId?.startsWith('danish.ordinal.'));
+ expect(words).toHaveLength(15);
+ expect(words.filter(word => gameplayWordLevel(word, 'da') === 'medium')).toHaveLength(5);
+ expect(words.filter(word => gameplayWordLevel(word, 'da') === 'hard')).toHaveLength(10);
+
+ const alphabet = new Set(alphabetFor('da'));
+ const clueLanguages = Object.keys(publishedCatalog.languageVariants) as (keyof typeof publishedCatalog.languageVariants)[];
+ for (const word of words) {
+  expect(isWordSolved(word.word, alphabet)).toBe(true);
+  expect(word.partOfSpeech).toBe('numeral');
+  expect(word.category).toBe('Ordenstal');
+  expect(wordMatchesFilter(word, { type: 'category', categoryKey: 'id:math-ordinals' })).toBe(true);
+  const entry = publishedCatalog.entries.find(entry => entry.entryId === word.entryId)!;
+  const bokmalEntry = publishedCatalog.entries.find(peer => peer.language === 'nb' && peer.conceptId === entry.conceptId)!;
+  expect(wordMatchesFilter(word, { type: 'all' })).toBe(wordMatchesFilter(bokmalWordsById.get(bokmalEntry.entryId)!, { type: 'all' }));
+  expect(entry.grammaticalGender).toBeUndefined();
+  expect(entry.grammaticalNumber).toBeUndefined();
+  for (const language of clueLanguages) {
+   const clue = getHintInLanguage(word, 'da', language);
+   expect(clue.translationAvailable).toBe(true);
+   expect(clue.hint).not.toBe(clue.vagueHint);
+   if (word.word === 'ANDEN') {
+    expect(clue.hint).toContain('den ___ plads');
+    expect(clue.vagueHint).toContain('den ___ plads');
+   }
+  }
+ }
+
+ const word = (answer: string) => words.find(word => word.word === answer)!;
+ for (const answer of ['ANDEN', 'SYVENDE', 'OTTENDE', 'TYVENDE', 'TUSINDE']) expect(word(answer)).toBeTruthy();
+ for (const answer of ['ANDRE', 'SJUENDE', 'ÅTTENDE', 'TJUENDE', 'TUSENDE']) expect(words.some(word => word.word === answer)).toBe(false);
+ expect(word('ANDEN').hint).toContain('placeringen er 2');
+ expect(getHintInLanguage(word('ANDEN'), 'da', 'en').vagueHint).toContain('Danish form');
+ expect(word('TUSINDE').hint).toContain('ordenstallet');
+ expect(danishWords.find(word => word.entryId === 'danish.number.1000')?.word).toBe('TUSIND');
+ expect(danishWords.filter(word => word.word === 'HUNDREDE')).toHaveLength(2);
+ expect(publishedCatalog.entries.some(entry => entry.language === 'da' && entry.conceptId === 'math.ordinal.100')).toBe(true);
 });
 
 it('adds Danish clues for existing Babblarna names while retaining separate category and level exceptions',()=>{
