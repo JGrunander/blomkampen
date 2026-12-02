@@ -24,7 +24,7 @@ export function soundTapReveal(round: SoundPlayRound, language: ContentLanguage)
   const words = round[3]?.unit === "ord" || round[3]?.unit === "words";
   const text = round[0].normalize("NFC").replace(/[.!?。！？]+\s*$/u, "").trim();
   const locale = copy[language];
-  let parts = [...(tapSegmentsFromSource(language,round) ?? [])];
+  let parts = [...(round[3]?.answerUnits ?? tapSegmentsFromSource(language, round) ?? [])];
   if (parts.length === 0 && words && language === "sv") {
     const segments = round[3]?.spokenSegments;
     if (segments?.length === count && segments.every(part => part.trim()) &&

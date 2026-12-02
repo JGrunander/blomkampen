@@ -1,3 +1,4 @@
+import { soundMemoryPosition } from "./soundMemoryPosition";
 import type { ContentLanguage } from "./validation";
 import type { SoundPlayRound } from "./swedishSoundPlayWords";
 import { soundRoundStage } from "./soundRoundQueue";
@@ -291,6 +292,8 @@ function visibleStage(round: SoundPlayRound, trainingMode: string): Stage {
   const stage = soundRoundStage(round);
   if (stage === "memory" || stage === "first" || stage === "middle" || stage === "last") {
     const position = round[3]?.position ?? (trainingMode === "first" ? 0 : trainingMode === "middle" ? 1 : trainingMode === "last" ? 2 : undefined);
+    const sequencePosition = soundMemoryPosition(round[3]?.sequence?.length ?? 0, position);
+    if (sequencePosition) return sequencePosition;
     if (position === 0) return "first";
     if (position === 1) return "middle";
     if (position === 2) return "last";
