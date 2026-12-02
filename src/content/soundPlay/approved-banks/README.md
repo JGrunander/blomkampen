@@ -1,0 +1,27 @@
+# Godkända banker för Språklekar
+
+Lägg en språkgranskad och provspelad bank i den här katalogen när den ska aktiveras. En JSON-fil innehåller ett språk och ett spelläge från den befintliga menyn. Vite hittar filen automatiskt. Samma spelväg laddar den i det egna läget, i blandad och stegvis träning och, för minnesbanken, i den separata minnesleken.
+
+```json
+{
+  "schemaVersion": 1,
+  "status": "approved",
+  "id": "sv-sentence-example",
+  "language": "sv",
+  "mode": "sentence",
+  "tasks": [
+    {
+      "id": "sv-sentence-example-001",
+      "spokenPrompt": "Räven springer fort.",
+      "answer": 3,
+      "answerUnits": ["Räven", "springer", "fort"]
+    }
+  ]
+}
+```
+
+Exemplet visar formatet. Använd beständiga ID:n som är unika mellan bankerna. Räkne- och klappövningar behöver `spokenPrompt`, numeriskt `answer` och de granskade `answerUnits`. Enheten följer läget och språket, inklusive mora i japanska. Bildövningar behöver tre distinkta `options` med befintliga bilder, rätt `answer` och en uppläsningsbar `spokenPrompt` eller ett giltigt ljudklipp i de lägen som använder klipp. Minnesövningar anger `sequence` och `position` (0–2). Övningar med avvikande första ljud eller borttagen orddel behöver `answerExplanation`. Borttagning av orddel anger även `compoundWord` och `removedPart`.
+
+Utkast ligger utanför katalogen. Format- och byggkontroller kompletterar språkgranskning, ljudprov och provspelning. Testa på kandidatens SHA och använd ordinarie synk till `main`. En ny bank till ett redan aktiverat språk och läge kräver bara den godkända JSON-filen. Ett nytt språk eller läge behöver först sin egen spelprofil med meny, instruktioner, ljud och eventuella språkregler. Blomkampen Nybörjare använder sin befintliga ordlista.
+
+Kontrollera laddningen med `npx vitest run src/test/approvedSoundPlayBanks.test.ts` och med projektets vanliga bygge för integrationskandidaten.

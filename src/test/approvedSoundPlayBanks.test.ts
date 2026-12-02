@@ -1,0 +1,75 @@
+import { describe, expect, it, vi } from "vitest";
+import { soundPlayModesFor } from "../content/soundPlayModes";
+import { languageOptions } from "../content/languages";
+import { readApprovedSoundPlayBanks } from "../content/soundPlayBankRegistry";
+import { playableSoundRounds } from "../content/playableSoundRounds";
+import { createSoundPlayDeck } from "../content/soundRoundQueue";
+import { soundTapReveal } from "../content/soundTapReveal";
+
+const fixtures = vi.hoisted(() => {
+  const task = { id: "sv-registry-test-001", spokenPrompt: "Räven springer fort.",
+    answer: 3, answerUnits: ["Räven", "springer", "fort"] };
+  const swedish = { schemaVersion: 1, status: "approved", id: "sv-registry-test",
+    language: "sv", mode: "sentence", tasks: [task] };
+  const finnish = { ...swedish, id: "fi-registry-test", language: "fi",
+    tasks: [{ id: "fi-registry-test-001", spokenPrompt: "Kettu juoksee nopeasti.",
+      answer: 3, answerUnits: ["Kettu", "juoksee", "nopeasti"] }] };
+  const memory = { ...swedish, id: "sv-registry-memory-test", mode: "memory",
+    tasks: [{ id: "sv-registry-memory-test-001", options: ["katt", "ros", "bil"],
+      answer: "ros", sequence: ["katt", "ros", "bil"], position: 1 }] };
+  return { task, swedish, finnish, memory };
+});
+
+vi.mock("../content/approvedSoundPlayBanks", async () => {
+  const { readApprovedSoundPlayBanks } = await import("../content/soundPlayBankRegistry");
+  return { approvedSoundPlayBankEntries: readApprovedSoundPlayBanks(
+    { "sv.json": fixtures.swedish, "fi.json": fixtures.finnish, "memory.json": fixtures.memory }, () => false) };
+});
+
+describe("approved sound play banks", () => {
+  const has = (id: string) => (round: ReturnType<typeof playableSoundRounds>[number]) => round[3]?.oralTaskId === id;
+  const read = (bank: unknown) => readApprovedSoundPlayBanks({ "candidate.json": bank }, () => false);
+
+  it("adds Swedish and Finnish to each real deck without another locale-specific import", () => {
+    for (const language of ["sv", "fi"] as const) {
+      const find = has(`${language}-registry-test-001`);
+      expect(soundPlayModesFor(language).some(item => item.value === "sentence")).toBe(true);
+      for (const mode of ["sentence", "all", "course"] as const) {
+        const deck = createSoundPlayDeck(playableSoundRounds(language, mode), mode, () => 0.5);
+        expect(deck.filter(find)).toHaveLength(1);
+      }
+      const round = playableSoundRounds(language, "sentence").find(find)!;
+      expect(round[3]?.oralPrompt).toBe(fixtures[language === "sv" ? "swedish" : "finnish"].tasks[0].spokenPrompt);
+      expect(soundTapReveal(round, language)).toMatchObject({ exactBreaks: true, parts: round[3]?.answerUnits });
+      for (const { code } of languageOptions.filter(option => option.code !== language)) {
+        expect(playableSoundRounds(code, "all").some(find)).toBe(false);
+      }
+    }
+  });
+
+  it("keeps positional memory out of mixed and step-by-step decks", () => {
+    const find = has("sv-registry-memory-test-001");
+    const deck = createSoundPlayDeck(playableSoundRounds("sv", "memory"), "memory", () => 0.25);
+    expect(deck.find(find)).toMatchObject({ 3: { sequence: ["katt", "ros", "bil"], position: 1 } });
+    expect(playableSoundRounds("sv", "middle").some(find)).toBe(true);
+    for (const mode of ["all", "course", "sentence", "first", "last"] as const) {
+      expect(playableSoundRounds("sv", mode).some(find)).toBe(false);
+    }
+  });
+
+  it.each([
+    [{ ...fixtures.swedish, status: "draft" }, /approved status/],
+    [{ ...fixtures.swedish, language: "is" }, /no activated game profile/],
+    [{ ...fixtures.swedish, language: "ja" }, /Mode is unavailable/],
+    [{ ...fixtures.swedish, tasks: [{ ...fixtures.task, answer: 4 }] }, /Invalid count/],
+    [{ ...fixtures.swedish, tasks: [{ ...fixtures.task, answerUnits: ["Räven", "sover", "nu"] }] }, /Invalid count/],
+    [{ ...fixtures.swedish, tasks: [fixtures.task, fixtures.task] }, /duplicate task ID/],
+    [{ ...fixtures.swedish, tasks: [fixtures.task, { ...fixtures.task, id: "different-id" }] }, /Duplicate exercise/],
+    [{ ...fixtures.memory, tasks: [{ ...fixtures.memory.tasks[0], position: 0 }] }, /Invalid memory/],
+    [{ ...fixtures.memory, tasks: [{ ...fixtures.memory.tasks[0], options: ["katt", "ros", "ineligible"] }] }, /option images/],
+    [{ ...fixtures.swedish, mode: "phonemes",
+      tasks: [{ id: "clip", answer: "katt", options: ["katt", "ros", "bil"], clip: "missing-clip" }] }, /audio clip/],
+  ])("rejects a bank that cannot be connected safely", (bank, reason) => {
+    expect(() => read(bank)).toThrow(reason);
+  });
+});
