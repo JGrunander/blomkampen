@@ -5,7 +5,10 @@ import { MemoryRouter } from 'react-router-dom';
 import HangmanGame from '@/components/HangmanGame';
 import type { ContentLanguage } from '@/content/validation';
 
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('framer-motion', () => {

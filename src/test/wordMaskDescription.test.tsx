@@ -5,7 +5,10 @@ import WordDisplay from '@/components/WordDisplay';
 import HangmanGame from '@/components/HangmanGame';
 import type { ContentLanguage } from '@/content/validation';
 
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 afterEach(() => { cleanup(); localStorage.clear(); });

@@ -6,7 +6,10 @@ import { isAudioMuted, setAudioMuted } from '@/utils/audioMute';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 const parentWindow = {} as Window;
 function game(intro = false) {
   if (!intro) localStorage.setItem('blomkampen.audioIntroSeen', '1');

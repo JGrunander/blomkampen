@@ -14,7 +14,10 @@ import { languageOptions } from '@/content/languages';
 import type { ContentLanguage } from '@/content/validation';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 afterEach(() => { cleanup(); localStorage.clear(); });
 function About({ language }: { language: ContentLanguage }) {

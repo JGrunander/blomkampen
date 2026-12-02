@@ -1,6 +1,19 @@
 import {test,expect,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
+const roundNextLabels: Record<string, string> = {
+ sv:'Nästa', en:'New word', sr:'Нова реч', de:'Neues Wort', es:'Nueva palabra',
+ 'zh-Hans':'新词', ja:'新しい単語', ko:'새 단어',
+};
+
+async function expectWonAndAdvance(page: Page, language: string, word: string) {
+ const result = page.getByRole('dialog');
+ await expect(result.getByRole('heading', { name: /^(🎉|⭐|🌟|🏆)/u })).toBeVisible();
+ await expect(result.getByText(word, { exact: true })).toBeVisible();
+ await result.getByRole('button', { name: roundNextLabels[language], exact: true }).click();
+ await expect(result).toHaveCount(0);
+}
+
 const languages=[
  {lang:'sv',name:'Svenska',title:'BLOMKAMPEN',entry:'legacy.sv.0000',answer:'KATT',next:'Nytt ord',word:'Ord på:',hint:'Ledtråd på:'},
  {lang:'en',name:'English',title:'BLOOMBATTLE',entry:'legacy.en.0000',answer:'CAT',next:'New word',word:'Word in:',hint:'Hint in:'},
@@ -38,13 +51,13 @@ async function allKeys(page:Page){
 }
 async function flag(page:Page,label:string,name:string){await page.getByRole('button',{name:new RegExp('^'+label)}).click();await page.getByRole('dialog').getByRole('button',{name,exact:true}).click();}
 for(const l of languages)test('same game starts and wins in '+l.lang,async({page})=>{
- await page.goto('/?lang='+l.lang+'&entry='+l.entry);
+ await page.goto('/?lang='+l.lang+'&entry='+l.entry, {waitUntil:'domcontentloaded'});
  await expect(page.getByRole('heading',{name:l.title,exact:true})).toBeVisible();
  await expect(page.locator('html')).toHaveAttribute('lang',l.lang);
  await expect(page.getByRole('button',{name:l.next,exact:true})).toBeVisible();
  await expect(page.getByText('Motsvarande granskade övning saknas.',{exact:false})).toHaveCount(0);
  for(const c of new Set(l.answer))await guess(page,c);
- await expect(page.getByRole('button',{name:/Spela igen|Play again|Играј поново|Noch einmal|Jugar otra vez|再玩一次|もう一度遊ぶ|다시 하기/})).toBeVisible();
+ await expectWonAndAdvance(page,l.lang,l.answer);
 });
 test('language flags change the existing game directly, including legacy links with missing concepts',async({page})=>{
  await page.goto('/?mode=words&lang=en&concept=nonexistent');
@@ -80,9 +93,9 @@ for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:102
 
 for(const [lang,entry] of [['de','shared.action.laugh.de'],['es','shared.action.laugh.es'],['zh-Hans','shared.action.think.zh-Hans'],['ja','core.cheese.ja'],['ko','shared.action.paint.ko']])test('expanded vocabulary can be solved in '+lang,async({page})=>{
  const word=bank.entries.find((e:any)=>e.entryId===entry).acceptedAnswers[0];
- await page.goto('/?lang='+lang+'&entry='+entry);
+ await page.goto('/?lang='+lang+'&entry='+entry, {waitUntil:'domcontentloaded'});
  for(const c of new Set<string>(word))if(c!==' '&&c!=='-')await guess(page,c);
- await expect(page.getByRole('button',{name:/Noch einmal|Jugar otra vez|再玩一次|もう一度遊ぶ|다시 하기/})).toBeVisible();
+ await expectWonAndAdvance(page,lang,word);
 });
 test('German verb filter selects a playable verb and supports Swedish clues',async({page})=>{
  await page.goto('/?lang=de&entry=core.cat.de');
