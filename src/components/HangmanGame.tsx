@@ -1482,6 +1482,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             isSuperHard={isSuperHard} 
             showHint={showHint} 
             onShowHintChange={setShowHint} 
+            hintLevelDisabled={isSignAlphabet}
             hintDifficulty={hintDifficulty} 
             onHintDifficultyChange={level => { if (isSharedCategory) setShowHint(true); handleHintDifficultyChange(level); }}
             language={language}
