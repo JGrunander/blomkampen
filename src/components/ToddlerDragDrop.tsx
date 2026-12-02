@@ -233,7 +233,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
   let cumulativeIndex = 0;
 
   return (
-    <div className={`flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
+    <div data-drag-keyboard="" className={`flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
          style={dragState ? { cursor: 'none' } : undefined}>
       {/* Word Slots */}
       <div data-sign-round-answer="" className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
@@ -334,6 +334,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
             {!allSlotsFilled && (
               <div
                 ref={keyboardRef}
+                data-drag-keys=""
                 className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${alphabetRound ? "!pt-4 sm:!pt-6 " : ""}${
                   isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
                 }`}
