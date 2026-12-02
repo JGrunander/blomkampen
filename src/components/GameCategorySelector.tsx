@@ -37,6 +37,7 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
  const all:MenuOption={id:'all',label:text.all,example:text.allNotice,filter:{type:'all'}};
  const shuffle= sameMenuFilter(draft,shuffleThemes);
  const options=[all,...menuGroupOrder.flatMap(group=>groups[group])];
+ const showSignGroup = !reduced && groups.signs.some(matches);
  const selected=(filter:WordFilter,value:WordFilter=draft)=>value.type==='multi'?value.selections.some(f=>sameMenuFilter(f,filter)):sameMenuFilter(value,filter);
  const label=(filter:WordFilter):string=>sameMenuFilter(filter,shuffleThemes)?text.themeMode:filter.type==='multi'?filter.selections.map(f=>label(f)).join(', '):options.find(o=>sameMenuFilter(o.filter,filter))?.label??text.all;
  const changeOpen=(value:boolean)=>{if(value){setQuery('');setShareOpen(false);setDraftSoundPlay(!!soundPlay);setDraft(wordFilter);setCustom(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
@@ -87,11 +88,11 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
      </ul>
     </aside>}
     {custom&&<label className="category-picker-search"><Search size={18} aria-hidden="true"/><input type="search" aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={e=>setQuery(e.target.value)}/></label>}
-    {custom&&query.trim()&&!menuGroupOrder.some(group=>groups[group].some(matches))&&<p className="category-picker-empty">{language==='sv'?'Inga kategorier hittades.':'No categories found.'}</p>}
+    {custom&&query.trim()&&!showSignGroup&&!menuGroupOrder.some(group=>group!=='signs'&&groups[group].some(matches))&&<p className="category-picker-empty">{language==='sv'?'Inga kategorier hittades.':'No categories found.'}</p>}
     {custom&&menuGroupOrder.filter(group=>groups[group].some(matches) && group!=='signs').map(group=><details className="category-picker-group" key={group} open={!!query.trim()||group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
      <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section&&matches(o)).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}</>:<div className="category-picker-grid">{groups[group].filter(matches).map(card)}</div>}
     </details>)}
-    {groups.signs.some(matches) && <section className="category-picker-all mt-3" aria-label={text.signs}>
+    {showSignGroup && <section className="category-picker-all mt-3" aria-label={text.signs}>
       <h3 className="mb-1 text-sm font-semibold">{text.signs}</h3>
       <div className="category-picker-grid">{groups.signs.filter(matches).map(card)}</div>
     </section>}
