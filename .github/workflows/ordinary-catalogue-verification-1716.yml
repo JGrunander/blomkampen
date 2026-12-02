@@ -1,28 +1,27 @@
-name: Ordinary shared view retest
+name: Sharing category scope verification
 on:
   push:
     branches: ['draft/ordinary-catalogue-verification-runner-20261202-1716']
 permissions:
   contents: read
 jobs:
-  ordinary-shared-view:
+  shared-category-scope:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '4a088ca4c8a591f370c41c76b8b2c47da950bd0b'
-          fetch-depth: 3
+          ref: 'd7ee37ea907b728f6083646cb57884b7dba7a415'
+          fetch-depth: 2
           persist-credentials: false
-      - name: Confirm exact application candidate and base
-        run: |
-          test "$(git rev-parse HEAD)" = '4a088ca4c8a591f370c41c76b8b2c47da950bd0b'
-          test "$(git rev-parse HEAD~2)" = '36f03216886512f9eb40103ec08a58d7c593319e'
+      - run: |
+          test "$(git rev-parse HEAD)" = 'd7ee37ea907b728f6083646cb57884b7dba7a415'
+          test "$(git rev-parse HEAD^1)" = '4a088ca4c8a591f370c41c76b8b2c47da950bd0b'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run content:build
-      - name: Run existing category and progress tests sequentially
-        run: npx --no-install vitest run --maxWorkers=1 --testTimeout=30000 src/test/categoryMenu.test.ts src/test/progressOverview.test.tsx
+      - run: npm run build
+      - name: Verify grouping, shared links and category interaction sequentially
+        run: npx --no-install vitest run --maxWorkers=1 --testTimeout=30000 src/test/categoryMenu.test.ts src/test/categoryPickerInteraction.test.tsx src/test/categorySharing.test.ts src/test/sharedGame.test.ts
