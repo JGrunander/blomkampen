@@ -1,43 +1,73 @@
-name: Spraklekar next ten verification
+name: Spraklekar production and importer verification
 on:
   push:
     branches: ['draft/spraklekar-verification-runner-20261202-1846']
 permissions:
   contents: read
-env:
-  NODE_OPTIONS: --max-old-space-size=4096
 jobs:
-  sound-play-candidate:
+  published-next-ten-proof:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           ref: '36f03216886512f9eb40103ec08a58d7c593319e'
-          fetch-depth: 2
           persist-credentials: false
-      - name: Confirm exact candidate and base
-        run: |
-          test "$(git rev-parse HEAD)" = '36f03216886512f9eb40103ec08a58d7c593319e'
-          test "$(git rev-parse HEAD^1)" = 'c9d1c8e1accb9f45bf283d286a752b68b066d11c'
-          git log -1 --oneline
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run content:build
-      - name: Verify actual reviewed sentence bank, facit and queue
-        run: npx --no-install vitest run --maxWorkers=2 src/test/swedishListeningExpansion20261112.test.ts src/test/soundTapSourceSegmentation.test.ts src/test/soundRoundQueue.test.ts
-      - run: npm run build
       - run: npx --no-install playwright install --with-deps chromium
-      - name: Verify old and next ten game flow on both routes
-        run: npx --no-install playwright test e2e/svFiveSentenceActivation.spec.ts
-        env:
-          E2E_PRODUCTION: '1'
+      - name: Confirm production version and play old and next ten bank on both routes
+        run: |
+          set -eu
+          for i in $(seq 1 12); do
+            curl -fsS --max-time 15 'https://blomkampen.joakimgrunander.workers.dev/build-info.json' -o /tmp/blomkampen-before.json || true
+            if node -e "try{const v=require('/tmp/blomkampen-before.json');if(v.commit!=='36f03216886512f9eb40103ec08a58d7c593319e')process.exit(1)}catch{process.exit(1)}"; then break; fi
+            sleep 5
+          done
+          cat /tmp/blomkampen-before.json
+          node -e "const v=require('/tmp/blomkampen-before.json');if(v.commit!=='36f03216886512f9eb40103ec08a58d7c593319e')process.exit(1)"
+          cat > playwright.live-count-proof.config.ts <<'EOF'
+          import { defineConfig } from '@playwright/test';
+          export default defineConfig({testDir:'./e2e',workers:1,fullyParallel:false,timeout:65000,use:{baseURL:'https://blomkampen.joakimgrunander.workers.dev',viewport:{width:1180,height:820},headless:true,launchOptions:{args:['--no-sandbox','--disable-dev-shm-usage']}}});
+          EOF
+          npx --no-install playwright test --config=playwright.live-count-proof.config.ts e2e/svFiveSentenceActivation.spec.ts
+          curl -fsS --max-time 25 'https://blomkampen.joakimgrunander.workers.dev/build-info.json' -o /tmp/blomkampen-after.json
+          cat /tmp/blomkampen-after.json
+          node -e "const a=require('/tmp/blomkampen-before.json'),b=require('/tmp/blomkampen-after.json');if(a.commit!==b.commit)process.exit(1);console.log('Verified stable production SHA:',b.commit)"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: sound-play-next-ten-errors
+          name: published-next-ten-errors
           path: test-results/
           if-no-files-found: ignore
+  existing-importer-node-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '882dc60df8a84949dc6684ebabe08b480b35f8ea'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact existing importer on original bank
+        run: |
+          test "$(git rev-parse HEAD)" = '882dc60df8a84949dc6684ebabe08b480b35f8ea'
+          node --test scripts/plan-sv-count-import.test.cjs
+      - uses: actions/checkout@v4
+        with:
+          ref: '36f03216886512f9eb40103ec08a58d7c593319e'
+          path: current-app
+          persist-credentials: false
+      - name: Verify same importer blobs on 147-sentence bank
+        run: |
+          test "$(git -C current-app rev-parse HEAD)" = '36f03216886512f9eb40103ec08a58d7c593319e'
+          cp scripts/plan-sv-count-import.cjs scripts/plan-sv-count-import.test.cjs current-app/scripts/
+          cd current-app
+          node --test scripts/plan-sv-count-import.test.cjs
+          node scripts/plan-sv-count-import.cjs --source src/content/soundPlay/sv-oral-20261119-111-draft.json --approved src/content/soundPlay/sv-sentence-reviewed.json
+          git diff --exit-code -- src/content
