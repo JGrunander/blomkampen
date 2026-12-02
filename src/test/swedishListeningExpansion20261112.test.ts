@@ -112,12 +112,12 @@ it("reimports all reviewed Swedish sentence source IDs idempotently using the ac
   expect(plan.nextExpansion).toBe(expansion);
 });
 
-it("activates all fifteen individually reviewed Swedish syllable tasks once in the actual queues and reveals the explicit spoken segments", () => {
-  expect(reviewedSyllables.map(t => t.id)).toEqual(Array.from({length:15}, (_,i) => `soundplay.sv.syllables.candidate.${String(i+1).padStart(3,"0")}`));
+it("activates all fifty-one individually reviewed Swedish syllable tasks once in the actual queues and reveals the explicit spoken segments", () => {
+  expect(reviewedSyllables.map(t => t.id)).toEqual(Array.from({length:51}, (_,i) => `soundplay.sv.syllables.candidate.${String(i+1).padStart(3,"0")}`));
   expect(source.syllables.filter(t => reviewedSyllables.some(p => p.id === t.id))
     .map(({id, spokenText, correctCount, spokenUnits}) => ({id, spokenText, correctCount, spokenUnits}))).toEqual(reviewedSyllables);
   const direct = playableSoundRounds("sv", "syllables");
-  expect(direct).toHaveLength(153);
+  expect(direct).toHaveLength(189);
   const baseline = [...swedishSyllableCounts, ...additionalSwedishSyllables.slice(0,58)];
   expect(direct.filter(r => !reviewedSyllables.some(t => t.spokenText + "." === r[0])).map(r => [r[0], Number(r[1])]))
     .toEqual(baseline.map(([word,count]) => [word+".",count]));
@@ -132,7 +132,7 @@ it("activates all fifteen individually reviewed Swedish syllable tasks once in t
     expect(soundTapReveal(round,"sv")).toMatchObject({exactBreaks:true,countLabel:`${task.correctCount} ${task.correctCount===1?"stavelse":"stavelser"}`,parts:task.spokenUnits});
     keys.add(soundRoundIdentity(round));
   }
-  expect(keys.size).toBe(15);
+  expect(keys.size).toBe(51);
   for (const mode of ["syllables","all","course"] as const) {
     const deck = createSoundPlayDeck(playableSoundRounds("sv", mode),mode,()=>0.0071);
     expect(deck.map(soundRoundIdentity).filter(k=>keys.has(k)).sort()).toEqual([...keys].sort());
@@ -145,10 +145,10 @@ it("activates all fifteen individually reviewed Swedish syllable tasks once in t
   const plan = planSwedishCountImport({core:readFileSync("src/content/swedishListeningPath.ts","utf8"),expansion,
     segments:readFileSync("src/content/soundTapSegments.ts","utf8"),approvals:reviewedSyllables,
     documents:[{path:"src/content/soundPlay/sv-oral-20261119-111-draft.json",data:source}]});
-  expect(plan.before).toEqual({sentence:222,syllables:153});
+  expect(plan.before).toEqual({sentence:222,syllables:189});
   expect(plan.after).toEqual(plan.before);
   expect(plan.rejected).toEqual([]);
-  expect(plan.rows).toHaveLength(15);
+  expect(plan.rows).toHaveLength(51);
   expect(plan.rows.every((row:{status:string;id:string;existingId:string})=>row.status==="already-present"&&row.id===row.existingId)).toBe(true);
   expect(plan.nextExpansion).toBe(expansion);
 });

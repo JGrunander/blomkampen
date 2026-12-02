@@ -32,9 +32,9 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
     }
   });
 
-  it("shows exact authored segments for all 153 active clap words", () => {
-    expect(syllables).toHaveLength(153);
-    expect(new Set(syllables.map(([text]) => text)).size).toBe(153);
+  it("shows exact authored segments for all 189 active clap words", () => {
+    expect(syllables).toHaveLength(189);
+    expect(new Set(syllables.map(([text]) => text)).size).toBe(189);
     for (const [text, count] of syllables) {
       const shown = soundTapReveal(makeRound(text, count, "syllables"), "sv");
       expect(shown?.exactBreaks, text).toBe(true);

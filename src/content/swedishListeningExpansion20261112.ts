@@ -739,4 +739,76 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
   ["sängar",2,"säng|ar"],
   // Reviewed source soundplay.sv.syllables.candidate.015
   ["nalle",2,"nal|le"],
+  // Reviewed source soundplay.sv.syllables.candidate.016
+  ["vagga",2,"vag|ga"],
+  // Reviewed source soundplay.sv.syllables.candidate.017
+  ["spegel",2,"spe|gel"],
+  // Reviewed source soundplay.sv.syllables.candidate.018
+  ["tiger",2,"ti|ger"],
+  // Reviewed source soundplay.sv.syllables.candidate.019
+  ["bälte",2,"bäl|te"],
+  // Reviewed source soundplay.sv.syllables.candidate.020
+  ["lejon",2,"le|jon"],
+  // Reviewed source soundplay.sv.syllables.candidate.021
+  ["snöre",2,"snö|re"],
+  // Reviewed source soundplay.sv.syllables.candidate.022
+  ["kassa",2,"kas|sa"],
+  // Reviewed source soundplay.sv.syllables.candidate.023
+  ["saga",2,"sa|ga"],
+  // Reviewed source soundplay.sv.syllables.candidate.024
+  ["väska",2,"väs|ka"],
+  // Reviewed source soundplay.sv.syllables.candidate.025
+  ["kruka",2,"kru|ka"],
+  // Reviewed source soundplay.sv.syllables.candidate.026
+  ["raketer",3,"ra|ke|ter"],
+  // Reviewed source soundplay.sv.syllables.candidate.027
+  ["kameran",3,"ka|me|ran"],
+  // Reviewed source soundplay.sv.syllables.candidate.028
+  ["bananen",3,"ba|na|nen"],
+  // Reviewed source soundplay.sv.syllables.candidate.029
+  ["skedarna",3,"ske|dar|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.030
+  ["färgerna",3,"fär|ger|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.031
+  ["kikaren",3,"ki|ka|ren"],
+  // Reviewed source soundplay.sv.syllables.candidate.032
+  ["mössorna",3,"mös|sor|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.033
+  ["pussarna",3,"pus|sar|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.034
+  ["tallrikar",3,"tall|ri|kar"],
+  // Reviewed source soundplay.sv.syllables.candidate.035
+  ["sandlåda",3,"sand|lå|da"],
+  // Reviewed source soundplay.sv.syllables.candidate.036
+  ["gosedjur",3,"go|se|djur"],
+  // Reviewed source soundplay.sv.syllables.candidate.037
+  ["cykelhjul",3,"cy|kel|hjul"],
+  // Reviewed source soundplay.sv.syllables.candidate.038
+  ["pärlorna",3,"pär|lor|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.039
+  ["skolboken",3,"skol|bo|ken"],
+  // Reviewed source soundplay.sv.syllables.candidate.040
+  ["kompisar",3,"kom|pi|sar"],
+  // Reviewed source soundplay.sv.syllables.candidate.041
+  ["äppelmos",3,"äp|pel|mos"],
+  // Reviewed source soundplay.sv.syllables.candidate.042
+  ["bokhyllan",3,"bok|hyl|lan"],
+  // Reviewed source soundplay.sv.syllables.candidate.043
+  ["vattenflaska",4,"vat|ten|flas|ka"],
+  // Reviewed source soundplay.sv.syllables.candidate.044
+  ["gräsklipparen",4,"gräs|klip|pa|ren"],
+  // Reviewed source soundplay.sv.syllables.candidate.045
+  ["färgpennorna",4,"färg|pen|nor|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.046
+  ["gosedjuret",4,"go|se|dju|ret"],
+  // Reviewed source soundplay.sv.syllables.candidate.047
+  ["papperskorgen",4,"pap|pers|kor|gen"],
+  // Reviewed source soundplay.sv.syllables.candidate.048
+  ["banankaka",4,"ba|nan|ka|ka"],
+  // Reviewed source soundplay.sv.syllables.candidate.049
+  ["legobitar",4,"le|go|bi|tar"],
+  // Reviewed source soundplay.sv.syllables.candidate.050
+  ["lastbilarna",4,"last|bi|lar|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.051
+  ["bokhyllorna",4,"bok|hyl|lor|na"],
 ];
