@@ -1,7 +1,7 @@
 import { WORD_LEVELS, selectedWordLevels, toggleWordLevel, wordLevelLabels, type WordLevelSelection } from '@/utils/wordLevels';
 import {isLegacyLanguage,localizeFields} from '@/content/gameLocale';
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby, Lock, ChevronDown } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { Button } from "./ui/button";
@@ -10,6 +10,36 @@ import { Switch } from "./ui/switch";
 import { HintDifficulty } from "@/utils/hintTransformer";
 
 export type ToddlerInputMode = "drag" | "keyboard" | null;
+
+const noHardWordsText: Record<import('@/content/validation').ContentLanguage, string> = {
+  sv: 'Byt eller utöka kategorierna för att kunna få svåra ord.',
+  en: 'Change or add categories to get hard words.',
+  sr: 'Промени или додај категорије да би добио тешке речи.',
+  de: 'Wechsle die Kategorien oder füge weitere hinzu, um schwierige Wörter zu erhalten.',
+  es: 'Cambia o añade categorías para obtener palabras difíciles.',
+  'zh-Hans': '更换或添加类别，即可获得较难的词语。',
+  ja: '難しい単語を出すには、カテゴリーを変えるか追加してください。',
+  ko: '어려운 낱말을 받으려면 카테고리를 바꾸거나 더 선택하세요.',
+  fr: 'Change de catégories ou ajoute-en pour obtenir des mots difficiles.',
+  fi: 'Saat vaikeita sanoja, kun vaihdat tai lisäät kategorioita.',
+  nb: 'Bytt eller legg til kategorier for å få vanskelige ord.',
+  da: 'Skift eller tilføj kategorier for at få svære ord.',
+};
+
+const fixedCategoryLevelsText: Record<import('@/content/validation').ContentLanguage, string> = {
+  sv: 'Den här kategorin har fasta nivåer. Välj Alla ord för att ändra ordsvårighet.',
+  en: 'This category has fixed levels. Choose All words to change word difficulty.',
+  sr: 'Ова категорија има фиксне нивое. Изабери Све речи да промениш тежину речи.',
+  de: 'Diese Kategorie hat feste Stufen. Wähle Alle Wörter, um die Wortschwierigkeit zu ändern.',
+  es: 'Esta categoría tiene niveles fijos. Elige Todas las palabras para cambiar la dificultad.',
+  'zh-Hans': '这个类别的难度是固定的。选择“所有词语”可调整词语难度。',
+  ja: 'このカテゴリーの難しさは固定です。「すべての単語」を選ぶと難しさを変えられます。',
+  ko: '이 분류의 난이도는 정해져 있어요. 낱말 난이도를 바꾸려면 모든 낱말을 선택하세요.',
+  fr: 'Cette catégorie a des niveaux fixes. Choisis Tous les mots pour changer la difficulté.',
+  fi: 'Tämän kategorian tasot ovat kiinteät. Valitse Kaikki sanat, jos haluat vaihtaa vaikeustasoa.',
+  nb: 'Denne kategorien har faste nivåer. Velg Alle ord for å endre ordvanskelighet.',
+  da: 'Denne kategori har faste niveauer. Vælg Alle ord for at ændre ordenes sværhedsgrad.',
+};
 
 const gameTextForHints: Record<import('@/content/validation').ContentLanguage, string> = {
  da: "Ledetråd", fi: "Vihje", nb: "Hint", sv: "Ledtråd", en: "Hint", sr: "Наговештај", de: "Hinweis", es: "Pista",
@@ -103,6 +133,7 @@ const DifficultySettings = ({
 }: DifficultySettingsProps) => {
   const [open, setPanelOpen] = useState(false);
   const [settingsAtOpen, setSettingsAtOpen] = useState<string | null>(null);
+  const availabilityId = useId();
   const currentLabel = getLabel(maxWrongGuesses, language);
 
   const text = {
@@ -187,6 +218,9 @@ const DifficultySettings = ({
   const playLabel = playLabels[language];
   const levelLabels = wordLevelLabels[language];
   const available = { easy: hasEasyWords, medium: hasMediumWords, hard: hasHardWords };
+  const levelAvailability = wordLevelDisabled
+    ? fixedCategoryLevelsText[language]
+    : !available.hard ? noHardWordsText[language] : undefined;
   const selectedLevelLabel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? (language === 'sv' ? 'Alla' : levelLabels.all) : selected.map(level => levelLabels[level]).join(' + ');
   const levelBadgeClasses = {
     easy: "bg-transparent text-foreground",
@@ -286,7 +320,8 @@ const DifficultySettings = ({
           {/* Anpassa ordsvårighet - överst */}
           {(!isSuperHard || wordLevelDisabled) && <div className="space-y-2">
               <p className="text-sm md:text-base font-semibold text-foreground">{t.wordDifficulty}</p>
-              <div className="grid grid-cols-3 gap-2" role="group" aria-label={t.wordDifficulty}>
+              <div className="grid grid-cols-3 gap-2" role="group" aria-label={t.wordDifficulty}
+                aria-describedby={levelAvailability ? availabilityId : undefined}>
                 {WORD_LEVELS.map(level => <Button key={level} size="sm"
                   disabled={wordLevelDisabled || !available[level]}
                   aria-pressed={!wordLevelDisabled && selected.includes(level)}
@@ -302,6 +337,9 @@ const DifficultySettings = ({
                 onClick={() => onDifficultyChange([...WORD_LEVELS])} className={`w-full rounded-xl bg-transparent md:min-h-10 md:text-[15px] ${!wordLevelDisabled && selected.length === 3 ? "border-foreground/60 ring-1 ring-foreground/30" : ""}`}>
                 {levelLabels.all}
               </Button>
+              {levelAvailability && <p id={availabilityId} className="text-sm text-muted-foreground" role="status">
+                {levelAvailability}
+              </p>}
             </div>}
 
           {/* Visa ledtråd - med grön färg */}

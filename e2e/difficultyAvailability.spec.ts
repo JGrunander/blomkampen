@@ -1,33 +1,62 @@
-import {test,expect} from '@playwright/test';
-test('easy-only categories clear hard selection and explain how to get hard words',async({page})=>{
- await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
- await page.goto('/?lang=sv&entry=legacy.sv.0000');
- const settings=()=>page.getByRole('button',{name:/Ändra svårighetsgrad/});
- await settings().click();await page.getByRole('button',{name:/🔥 Svåra ord/}).click();await page.keyboard.press('Escape');
- await page.locator('.category-picker-trigger').click();
- await page.getByRole('radio',{name:/Välj kategorier själv/}).click();
- await page.getByText('Populärkultur',{exact:true}).click();
- await page.getByRole('button',{name:'📺 Babblarna',exact:true}).click();
- await page.locator('.category-picker-apply').click();
- await settings().click();
- await expect(page.getByRole('button',{name:/🔥 Svåra ord/})).toBeDisabled();
- await expect(page.getByRole('status')).toHaveText('Byt eller utöka kategorierna för att kunna få svåra ord.');
- await page.keyboard.press('Escape');
- await page.locator('.category-picker-trigger').click();
- await page.getByText('Teckenspråk',{exact:true}).click();
- await page.getByRole('button',{name:'🤟 Vanliga tecken',exact:true}).click();
- await page.locator('.category-picker-apply').click();
- await settings().click();
- await expect(page.getByRole('button',{name:/🔥 Svåra ord/})).toBeDisabled();
- await expect(page.getByRole('status')).toHaveText('Byt eller utöka kategorierna för att kunna få svåra ord.');
- await page.setViewportSize({width:390,height:844});
- await page.screenshot({path:'test-results/easy-only-advice-mobile.png',fullPage:true});
- await page.keyboard.press('Escape');
- await page.locator('.category-picker-trigger').click();
- await page.getByText('Teman',{exact:true}).click();
- await page.locator('.category-choice').filter({hasText:/^🐾 Djur$/}).click();
- await page.locator('.category-picker-apply').click();
- await settings().click();
- await expect(page.getByRole('button',{name:/🔥 Svåra ord/})).toBeEnabled();
- await expect(page.getByText('Byt eller utöka kategorierna för att kunna få svåra ord.',{exact:true})).toHaveCount(0);
-});
+import { expect, test } from '@playwright/test';
+
+const fixedLevelAdvice = 'Den här kategorin har fasta nivåer. Välj Alla ord för att ändra ordsvårighet.';
+
+for (const { path, viewport } of [
+  { path: '/', viewport: { width: 1024, height: 768 } },
+  { path: '/dela', viewport: { width: 390, height: 844 } },
+]) {
+  test(`word difficulty is available in Alla ord on ${path}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen', '1'));
+    await page.goto(`${path}?lang=sv`);
+    await page.locator('[data-start-game="word"]').click();
+
+    const gameSettings = page.getByRole('button', { name: 'Spelinställningar', exact: true });
+    const settingsOverlay = page.locator('[data-game-settings-overlay]');
+    const openSetting = async (selector: string) => {
+      const trigger = settingsOverlay.locator(selector);
+      if (!await trigger.isVisible()) await gameSettings.click();
+      await trigger.click();
+    };
+    const openDifficulty = () => openSetting('.difficulty-settings-trigger');
+    const difficulty = page.getByRole('dialog', { name: 'Ändra svårighetsgrad' });
+    const levels = difficulty.getByRole('group', { name: 'Anpassa ordsvårighet' });
+    const hard = levels.getByRole('button', { name: 'Svår', exact: true });
+    const advice = difficulty.getByRole('status');
+
+    await openDifficulty();
+    await expect(hard).toBeEnabled();
+    await hard.click();
+    await levels.getByRole('button', { name: 'Lätt', exact: true }).click();
+    await expect(hard).toHaveAttribute('aria-pressed', 'true');
+    await expect(advice).toHaveCount(0);
+    await difficulty.getByRole('button', { name: 'Spela', exact: true }).click();
+
+    await openSetting('.category-picker-trigger');
+    const categories = page.getByRole('dialog');
+    if (path === '/dela') {
+      await expect(categories.getByText('Teckenspråk', { exact: true })).toHaveCount(0);
+      return;
+    }
+
+    await categories.getByRole('radio', { name: /Välj en eller flera kategorier/ }).click();
+    await categories.getByText('Teckenspråk', { exact: true }).click();
+    await categories.getByRole('button', { name: /Vanliga tecken/ }).click();
+    await categories.locator('.category-picker-apply').click();
+
+    await openDifficulty();
+    await expect(hard).toBeDisabled();
+    await expect(hard).toHaveAttribute('aria-pressed', 'false');
+    await expect(advice).toHaveText(fixedLevelAdvice);
+    await expect(levels).toHaveAccessibleDescription(fixedLevelAdvice);
+    await difficulty.getByRole('button', { name: 'Spela', exact: true }).click();
+
+    const mainMenu = settingsOverlay.getByRole('button', { name: 'Till huvudmenyn' });
+    if (!await mainMenu.isVisible()) await gameSettings.click();
+    await mainMenu.click();
+    await openDifficulty();
+    await expect(hard).toBeEnabled();
+    await expect(advice).toHaveCount(0);
+  });
+}
