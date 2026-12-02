@@ -32,7 +32,7 @@ export default function SilhouetteHelp({ id, revealed, language, onAccept, onUna
     {revealed
       ? <div className="silhouette-help__picture" role="status">
           <ZoomableSignImage src={silhouetteAssets[id]} alt={labels.image} title={labels.image} zoomAlt={labels.image}
-            triggerClassName="h-full w-full" width={104} height={104}
+            zoomProfile="silhouette" triggerClassName="h-full w-full" width={104} height={104}
             style={id === 's143' ? { transform: 'scale(1.25)' } : id === 's47' ? { transform: 'scale(1.2)' } : undefined}
             draggable={false} onError={onUnavailable} />
         </div>

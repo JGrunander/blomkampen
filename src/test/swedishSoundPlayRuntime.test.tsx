@@ -58,7 +58,7 @@ it("lets a child hear a whole sentence, count, retry and move to the next one", 
   tap();
   expect(screen.getByText("1 gång")).toBeTruthy();
   check();
-  expect(screen.getByText("Försök igen")).toBeTruthy();
+  expect(screen.getByText("Försök igen!")).toBeTruthy();
   expect(screen.getByText("0 gånger")).toBeTruthy();
   tap(); tap(); check();
   expect(screen.getByText("Rätt!")).toBeTruthy();
