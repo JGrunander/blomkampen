@@ -162,7 +162,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={reduceMotion ? { duration: 0 } : { delay: 0.3 }}
     >
-      {(onNewGame || (showHint && !hideWordClass && classLabel) || (!portraitLayout && showHint && hint && languageControl)) && (
+      {(onNewGame || (showHint && !hideWordClass && classLabel) || (!portraitLayout && !compactLandscape && showHint && hint)) && (
       <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
         {/* Left: word class */}
@@ -229,9 +229,8 @@ const HintCard = ({
           >
             {category && <span className="hint-category-prefix">{categoryControl}{showHint && hint ? " – " : ""}</span>}
             {showHint && hint && <span className="hint-clue-text" lang={hintLanguage || language}>{hint}</span>}
-            {!compactLandscape && audioControl && <> {audioControl}</>}
+            {audioControl && <> {audioControl}</>}
           </p>
-          {compactLandscape && audioControl}
         </div>
       )}
     </motion.div>
