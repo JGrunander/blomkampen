@@ -1,0 +1,56 @@
+name: Spraklekar Japanese stage and Swedish clip QA 0646
+on:
+  push:
+    branches: ['draft/spraklekar-mora-clip-runner-20261202-0646']
+permissions:
+  contents: read
+jobs:
+  affected-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '734c0e8347830c17bb0d02e403808a142affce0e'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application and test-only delta
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '734c0e8347830c17bb0d02e403808a142affce0e'
+          test "$(git rev-parse HEAD^)" = '1d33458b4553759112e90a39a767b2674d755634'
+          printf '%s\n' src/test/japaneseMoraListening.test.ts src/test/swedishListeningIntegrity.test.tsx > /tmp/expected-files
+          git diff --name-only HEAD^ HEAD | diff -u /tmp/expected-files -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate content
+        run: npm run content:build
+      - name: TypeScript
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Japanese stage and Swedish replay integrity
+        if: ${{ !cancelled() }}
+        run: >-
+          npx --no-install vitest run --maxWorkers=1
+          src/test/japaneseMoraListening.test.ts
+          src/test/japaneseOralChallenges.test.ts
+          src/test/swedishListeningIntegrity.test.tsx
+          src/test/objectSoundPlayRuntime.test.tsx
+      - name: Build production app
+        id: app
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - name: Install Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Menu to sound answer and next on both profiles
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx --no-install playwright test --workers=1 --reporter=list e2e/soundMenuRoute.spec.ts
