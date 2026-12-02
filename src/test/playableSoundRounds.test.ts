@@ -43,7 +43,16 @@ describe("the playable sound game", () => {
           if (stage === "sentence" || stage === "syllables") {
             expect(bank.every(([, answer, choices, activity]) => activity?.taps === Number(answer) && choices.length === 0)).toBe(true);
           } else {
-            expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(stage === "listen" ? 10 : stage === "removePart" ? 18 : stage === "oddOnset" ? 16 : 1000);
+            if (stage === "listen") {
+              // User-approved exclusion of door, rain, snowstorm and ticking;
+              // do not restore an ambiguous clip to satisfy an obsolete count.
+              const activeClips = ["phone","piano","drum","clock","flute","siren","engine","guitar","dog"];
+              expect(bank.map(round => round[3]?.clip).sort()).toEqual([...activeClips].sort());
+              expect(new Set(bank.map(key)).size).toBe(activeClips.length);
+              expect(bank.every(round => round[2].every(word => Boolean(objectSound(code, word))))).toBe(true);
+            } else {
+              expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(stage === "removePart" ? 18 : stage === "oddOnset" ? 16 : 1000);
+            }
             expect(bank.every(([, answer, choices]) => choices.includes(answer) && choices.every(word => pictures[word] || (stage === "listen" && objectSound(code, word))))).toBe(true);
           }
           expect(path.filter((_, i) => i % stages.length === index)).toEqual(Array.from({length: path.length / stages.length}, (_, i) => bank[i % bank.length]));
