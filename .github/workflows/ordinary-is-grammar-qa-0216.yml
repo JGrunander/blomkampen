@@ -1,0 +1,49 @@
+name: Ordinary grammar and menu follow-up 0216
+on:
+  push:
+    branches: ['draft/ordinary-is-grammar-qa-20261202-0216']
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'd0c7d50ec5a2b13922bb2e298fe8d14502145af7'
+          fetch-depth: 4
+          persist-credentials: false
+      - name: Confirm exact application and hidden-bank boundary
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'd0c7d50ec5a2b13922bb2e298fe8d14502145af7'
+          git merge-base --is-ancestor '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD
+          test ! -e content/reviews/icelandic-ordinary-release.json
+          test -z "$(git diff --name-only '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD -- src/content/soundPlay/approved-banks)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate the content read by the tests
+        id: bank
+        run: npm run content:build
+      - name: Recheck the eight affected Icelandic suites
+        if: ${{ !cancelled() && steps.bank.outcome == 'success' }}
+        run: >-
+          npx --no-install vitest run --maxWorkers=1
+          src/test/icelandicSource10.test.ts src/test/icelandicSource16.test.ts
+          src/test/icelandicSource17.test.ts src/test/icelandicSource18.test.ts
+          src/test/icelandicSource19.test.ts src/test/icelandicSource20.test.ts
+          src/test/icelandicSource21.test.ts src/test/icelandicSource22.test.ts
+      - name: Independent ordinary menu and share regression
+        if: ${{ !cancelled() && steps.bank.outcome == 'success' }}
+        run: >-
+          npx --no-install vitest run --maxWorkers=1
+          src/test/categoryPickerInteraction.test.tsx
+          src/test/shareCategoriesRuntime.test.tsx
+          src/test/gameScreenFit.test.tsx
