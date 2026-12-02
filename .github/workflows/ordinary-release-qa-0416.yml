@@ -1,0 +1,89 @@
+name: Ordinary release QA 0416
+on:
+  push:
+    branches: ['draft/ordinary-release-qa-20261202-0416']
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+jobs:
+  units:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3a7451a1fd7ccd24b7dd388f376a92c7a7fcd1d9'
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Confirm exact application, main base, and release boundaries
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '3a7451a1fd7ccd24b7dd388f376a92c7a7fcd1d9'
+          git merge-base --is-ancestor '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD
+          test -z "$(git diff --name-only '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD -- src/content/soundPlay/approved-banks)"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate content
+        run: npm run content:build
+      - name: Existing history, exam, review and multilingual gates
+        if: ${{ matrix.shard == 1 }}
+        run: |
+          node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+          node scripts/check-exam-vocabulary.mjs
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+      - name: Repository unit tests
+        if: ${{ !cancelled() }}
+        run: npx --no-install vitest run --maxWorkers=2 --shard=${{ matrix.shard }}/2
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3a7451a1fd7ccd24b7dd388f376a92c7a7fcd1d9'
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Confirm exact application, main base, and release boundaries
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '3a7451a1fd7ccd24b7dd388f376a92c7a7fcd1d9'
+          git merge-base --is-ancestor '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD
+          test -z "$(git diff --name-only '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD -- src/content/soundPlay/approved-banks)"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build production app
+        run: npm run build
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Repository Chromium tests
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx --no-install playwright test --workers=2 --reporter=list --shard=${{ matrix.shard }}/2
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ordinary-release-browser-results-${{ matrix.shard }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
