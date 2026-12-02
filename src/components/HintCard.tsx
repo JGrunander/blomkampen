@@ -41,6 +41,7 @@ interface HintCardProps {
   canUndoNewWord?: boolean;
   showHint?: boolean;
   hideWordClass?: boolean;
+  compactLandscape?: boolean;
 }
 
 const HintCard = ({ 
@@ -52,6 +53,7 @@ const HintCard = ({
   onNewGame, canUndoNewWord = false, 
   showHint = true,
   hideWordClass = false,
+  compactLandscape = false,
 }: HintCardProps) => {
   const reduceMotion = useSystemReducedMotion();
   const [portraitLayout, setPortraitLayout] = useState(() =>
@@ -160,7 +162,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={reduceMotion ? { duration: 0 } : { delay: 0.3 }}
     >
-      {(onNewGame || (showHint && !hideWordClass && classLabel) || (!portraitLayout && showHint && hint)) && (
+      {(onNewGame || (showHint && !hideWordClass && classLabel) || (!portraitLayout && showHint && hint && languageControl)) && (
       <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
         {/* Left: word class */}
@@ -227,8 +229,9 @@ const HintCard = ({
           >
             {category && <span className="hint-category-prefix">{categoryControl}{showHint && hint ? " – " : ""}</span>}
             {showHint && hint && <span className="hint-clue-text" lang={hintLanguage || language}>{hint}</span>}
-            {audioControl && <> {audioControl}</>}
+            {!compactLandscape && audioControl && <> {audioControl}</>}
           </p>
+          {compactLandscape && audioControl}
         </div>
       )}
     </motion.div>
