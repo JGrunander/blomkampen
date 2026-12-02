@@ -86,7 +86,7 @@ describe("Bornholmslek: on-demand challenge picture replay", () => {
       name: soundChallengePictureLabel("sv", 0, "playPicture"),
     }));
     expect(speakText).toHaveBeenCalledTimes(2);
-    fireEvent.click(getByRole("button", { name: "Nästa", exact: true }));
+    fireEvent.click(getByRole("button", { name: /^Nästa$/ }));
     await waitFor(() => expect(speakText).toHaveBeenCalledTimes(3));
     await act(async () => {
       resolveSpeech("error");
