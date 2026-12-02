@@ -579,7 +579,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           <p role="status" aria-live="polite" aria-atomic="true" className={`flex min-h-[calc(var(--hear-height)*0.9)] w-full max-w-[108px] min-w-0 items-center justify-center gap-1 rounded-xl border-2 px-1 text-xs font-extrabold leading-tight [overflow-wrap:anywhere] ${feedback ? solved ? "border-[#68b876] bg-gradient-to-br from-[#ecfccb] to-[#bbf7d0] text-[#14532d]" : "border-[#f59e0b] bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] text-[#92400e]" : "invisible"}`}>
             {feedback && <>
               {solved && <Check size={16} strokeWidth={4} aria-hidden="true" />}
-              <span className={solved ? "font-black" : undefined}>{solved ? correctLabel : retryLabel}</span>
+              <span className="font-black">{solved ? correctLabel : retryLabel}</span>
               <span className="sr-only"> {solved ? feedback.slice(correctLabel.length).trim() : feedback}</span>
             </>}
           </p>
