@@ -1,0 +1,106 @@
+name: Ordinary shared and source verification 0616
+on:
+  push:
+    branches: ['draft/ordinary-shared-verification-runner-20261202-0616']
+permissions:
+  contents: read
+jobs:
+  shared:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '86ce557be0fb6faeadd2eff4b8d155aad6f9bbd7'
+          fetch-depth: 12
+          persist-credentials: false
+      - name: Confirm exact candidate, tested deltas and release boundaries
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '86ce557be0fb6faeadd2eff4b8d155aad6f9bbd7'
+          test "$(git rev-parse HEAD^1)" = 'dee8c2c35e54c4a251d8871de73e0fd245851414'
+          test "$(git rev-parse HEAD^2)" = '8305f31504422baa99d43e8501b3e0cea574d144'
+          git merge-base --is-ancestor '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD
+          test -z "$(git diff --name-only HEAD^1 HEAD -- . ':!src/test/*.test.ts' ':!src/test/*.test.tsx')"
+          test -z "$(git diff --name-only '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD -- src/content/soundPlay/approved-banks)"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build application and content
+        id: app
+        run: npm run build
+      - name: Exact candidate TypeScript
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Existing history, exam, review and multilingual gates
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: |
+          node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+          node scripts/check-exam-vocabulary.mjs
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+      - name: Re-test affected ordinary and shared menu units
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: >-
+          npx --no-install vitest run --maxWorkers=1
+          src/test/gameScreenFit.test.tsx src/test/categoryPickerInteraction.test.tsx
+          src/test/shareCategoriesRuntime.test.tsx src/test/mistakeCounter.test.tsx
+          src/test/ordinaryMotionScope.test.tsx src/test/sizeSettingsGame.test.tsx
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        id: chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Isolate previously timed-out rounds
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: >-
+          npx --no-install playwright test --workers=1 --reporter=list
+          e2e/shared-game.spec.ts -g 'same game starts and wins in (de|ko|zh-Hans)$'
+      - name: Existing responsive layout and both shared game profiles
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: >-
+          npx --no-install playwright test --workers=1 --reporter=list
+          e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+          e2e/sharedWordEntry.spec.ts e2e/sharedWordLevels.spec.ts e2e/soundMenuRoute.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ordinary-shared-chromium
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+  icelandic-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '09a4ec5a04f35c2eac49c1e3be1a93041f95aab9'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact source-only candidate
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '09a4ec5a04f35c2eac49c1e3be1a93041f95aab9'
+          test "$(git rev-parse HEAD^)" = '68ad92a9e759e71c05f687481a33bb5d407008d4'
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 44
+          test -z "$(git diff --name-only HEAD^ HEAD -- . ':!content/source/*' ':!scripts/icelandic-*.test.cjs')"
+          test ! -e content/reviews/icelandic-ordinary-release.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing source and history tests
+        run: |
+          node scripts/check-progress-history.cjs
+          node --test scripts/icelandic-306.test.cjs scripts/icelandic-307.test.cjs scripts/icelandic-308.test.cjs scripts/icelandic-309.test.cjs scripts/icelandic-310.test.cjs scripts/icelandic-311.test.cjs scripts/icelandic-312.test.cjs scripts/icelandic-313-314.test.cjs scripts/icelandic-315-320.test.cjs scripts/icelandic-321-326.test.cjs scripts/icelandic-327-332.test.cjs scripts/icelandic-338-342.test.cjs
