@@ -66,11 +66,13 @@ it('audits category/level/lexical coverage without granting acceptance or exposi
  expect(result.targetAccepted).toBe(false);expect(result.publishedIcelandicEntries).toBe(0);expect(result.runtimeCatalogueEntries).toBe(19450);
  expect(languageOptions.some(o=>String(o.code)==='is')).toBe(false);
 });
-it('rejects inaccurate primary/open metadata counters',()=>{
+it('rejects an inaccurate primary evidence counter',()=>{
  const bad=structuredClone(s18);bad.dictionaryReviewCounts.primaryLemmaGenderEvidenceRead++;
- expect(()=>audit(publishedCatalog,[s1,s2,s3,s4,s6,s7,s8,s9,s11,s14,s15,bad])).toThrow('primary evidence counter');
+ expect(()=>audit(publishedCatalog,sources.map(source=>source===s18?bad:source))).toThrow('primary evidence counter');
+});
+it('rejects an inaccurate open evidence counter',()=>{
  const open=structuredClone(s4);open.lexicalEvidenceCounts.primarySelectedFormConfirmationOpen--;
- expect(()=>audit(publishedCatalog,[s1,s2,s3,open,s6,s7,s8,s9,s11,s14,s15,s18])).toThrow('open evidence counter');
+ expect(()=>audit(publishedCatalog,sources.map(source=>source===s4?open:source))).toThrow('open evidence counter');
 });
 
 it('keeps bilberry distinct from generic or cultivated blueberry',()=>{

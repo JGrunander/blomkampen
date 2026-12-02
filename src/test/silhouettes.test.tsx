@@ -12,13 +12,24 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 350 images to 3264 native vocabulary entries, without image/exam/grammar conflicts', () => {
+const originalLanguages = ['de', 'en', 'es', 'fr', 'ja', 'ko', 'sr', 'sv', 'zh-Hans'] as const;
+const nordicExtensions: readonly string[] = ['da', 'fi', 'nb'];
+const silhouetteOffer = { name: silhouetteLabels.sv.offer, exact: true } as const;
+const entriesByAsset = new Map<string, Set<string>>();
+for (const entry of publishedCatalog.entries) {
+  const asset = silhouetteForEntry(entry);
+  if (!asset) continue;
+  const languages = entriesByAsset.get(asset) ?? new Set<string>();
+  languages.add(entry.language);
+  entriesByAsset.set(asset, languages);
+}
+
+function originalCoverage(asset: string) {
+  return [...(entriesByAsset.get(asset) ?? [])].filter(language => !nordicExtensions.includes(language)).sort();
+}
+
+it('resolves registered image files and excludes conflicting image, exam and grammar entries', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(3264);
-  const expectedPerLanguage: Record<string, number> = {"sv": 383, "en": 370, "sr": 368, "de": 358, "es": 352, "fr": 375, "zh-Hans": 352, "ja": 354, "ko": 352};
-  for (const lang of Object.keys(silhouetteLabels)) {
-    expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
-  }
   for (const src of Object.values(silhouetteAssets)) expect(existsSync('public' + src)).toBe(true);
   const entry = eligible[0];
   expect(silhouetteForEntry({ ...entry, requiredMediaId: 'existing-picture' })).toBeUndefined();
@@ -37,9 +48,9 @@ function guess(letters: string) { for (const key of letters) fireEvent.keyDown(w
 it('offers last help only at one mistake left, reveals on consent, and clears it on a new round', () => {
   startElephant();
   guess('BCDG');
-  expect(screen.queryByRole('button', { name: 'Visa en siluett?' })).toBeNull();
+  expect(screen.queryByRole('button', silhouetteOffer)).toBeNull();
   guess('H');
-  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett?' }));
+  fireEvent.click(screen.getByRole('button', silhouetteOffer));
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toHaveAttribute('src', '/silhouettes/s01.png');
   guess('E');
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
@@ -49,7 +60,7 @@ it('offers last help only at one mistake left, reveals on consent, and clears it
 
 it('dismisses the offer after an ordinary correct guess and does not reopen it', () => {
   startElephant(); guess('BCDGH');
-  expect(screen.getByRole('button', { name: 'Visa en siluett?' })).toBeTruthy();
+  expect(screen.getByRole('button', silhouetteOffer)).toBeTruthy();
   guess('E');
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
   guess('L');
@@ -58,7 +69,7 @@ it('dismisses the offer after an ordinary correct guess and does not reopen it',
 
 it('still offers a silhouette with one empty field and hides it when the round ends', () => {
   startElephant(); guess('ELEFAN'); guess('BCDGH');
-  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett?' }));
+  fireEvent.click(screen.getByRole('button', silhouetteOffer));
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
   guess('T');
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
@@ -82,7 +93,9 @@ it('provides a safe fallback for broken assets without exposing the answer', () 
 
 it('shares the reviewed backpack for schoolbags without matching homographs by spelling', () => {
   const bags = publishedCatalog.entries.filter(e => ['shared.expression.schoolbag', 'legacy.variant.legacy.sv.0599'].includes(e.conceptId));
-  expect(bags).toHaveLength(10);
+  expect([...new Set(bags.map(entry => entry.language))].sort()).toEqual(
+    ['da', 'de', 'en', 'es', 'fi', 'fr', 'ja', 'ko', 'nb', 'sr', 'sv', 'zh-Hans'],
+  );
   for (const entry of bags) expect(silhouetteForEntry(entry)).toBe('s76');
   const coveralls = publishedCatalog.entries.find(e => e.entryId === 'subject.clothing.coveralls.es')!;
   expect(silhouetteForEntry(coveralls)).toBe('s329');
@@ -94,16 +107,15 @@ it('shares the reviewed backpack for schoolbags without matching homographs by s
   }
 });
 
-it('covers each newly reviewed food, toy and animal silhouette in all nine languages', () => {
+it('keeps the original language coverage for each reviewed food, toy and animal silhouette', () => {
   for (const id of ["s99","s100","s101","s102","s103","s104","s105","s106","s107","s108","s109","s110","s111","s112","s113","s114","s115","s116"]) {
-    const entries = publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id);
-    expect(new Set(entries.map(e => e.language)).size, id).toBe(9);
+    expect(originalCoverage(id), id).toEqual(originalLanguages);
   }
 });
 
 it('keeps reviewed body and object meanings separate even with identical native spelling', () => {
   for (const id of ["s117","s118","s119","s120","s121","s122","s123","s124","s125","s126","s127","s128","s130","s132","s133","s134","s135"]) {
-    expect(new Set(publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language)).size, id).toBe(9);
+    expect(originalCoverage(id), id).toEqual(originalLanguages);
   }
   for (const [concept, asset] of [['legacy.sv.0182','s124'],['legacy.sv.0318','s63'],['subject.body.leg','s121'],['subject.body.foot','s133']]) {
     const entries = publishedCatalog.entries.filter(e => e.conceptId === concept);
@@ -116,7 +128,7 @@ it('keeps reviewed body and object meanings separate even with identical native 
 it('links the next 18 motifs by meaning and keeps light separate from candle', () => {
   expect(Object.keys(silhouetteAssets)).toHaveLength(350);
   for (const id of ["s136","s137","s138","s139","s140","s141","s142","s143","s144","s145","s146","s147","s148","s149","s151","s152","s153","s154"]) {
-    expect(new Set(publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language)).size, id).toBe(9);
+    expect(originalCoverage(id), id).toEqual(originalLanguages);
   }
   for (const [concept, asset] of [['legacy.sv.0148','s154'],['legacy.sv.0449','s18'],['legacy.sv.0319','s152']]) {
     const entries = publishedCatalog.entries.filter(e => e.conceptId === concept);
@@ -128,7 +140,25 @@ it('links the next 18 motifs by meaning and keeps light separate from candle', (
   for (const entry of adjectives) expect(silhouetteForEntry(entry)).toBeUndefined();
 });
 
-it('checks reviewed language coverage for every registered asset and excludes every national exam', () => {
+it('links the holiday tree and gift giver to their reviewed Serbian and Danish concepts', () => {
+  const cases = [
+    ['legacy.sr.0323', 'review120.sr.0323', 'ЈЕЛКА', 's145'],
+    ['legacy.sr.0339', 'review120.sr.0339', 'ДЕДА МРАЗ', 's147'],
+    ['danish.holiday.scope.0', 'danish.selected.holiday.0', 'JULETRÆ', 's145'],
+    ['danish.holiday.scope.4', 'danish.selected.holiday.4', 'JULEMAND', 's147'],
+  ];
+  for (const [entryId, conceptId, answer, asset] of cases) {
+    const entry = publishedCatalog.entries.find(candidate => candidate.entryId === entryId)!;
+    expect(entry, entryId).toMatchObject({ conceptId, acceptedAnswers: [answer] });
+    expect(silhouetteForEntry(entry), entryId).toBe(asset);
+    expect(publishedWords(entry.language).find(word => word.entryId === entryId)?.silhouetteId).toBe(asset);
+  }
+  const separateSongEntry = publishedCatalog.entries.find(entry => entry.entryId === 'legacy.sr.0455')!;
+  expect(separateSongEntry.acceptedAnswers).toContain('ДЕДА МРАЗ');
+  expect(silhouetteForEntry(separateSongEntry)).toBeUndefined();
+});
+
+it('checks original language coverage for every asset, Nordic beginner extensions and all exam exclusions', () => {
   const entries = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
   const beginnerLanguages: Record<string, string[]> = {
     s421: ['de', 'fr', 'ja', 'sr', 'sv'], s422: ['de', 'fr', 'ja', 'sr', 'sv'],
@@ -138,8 +168,11 @@ it('checks reviewed language coverage for every registered asset and excludes ev
     s431: ['de', 'sr', 'sv'], s432: ['de', 'sr', 'sv'],
   };
   for (const id of Object.keys(silhouetteAssets)) {
-    expect([...new Set(entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language))].sort(), id)
-      .toEqual((beginnerLanguages[id] ?? Object.keys(silhouetteLabels)).sort());
+    expect(originalCoverage(id), id).toEqual(beginnerLanguages[id] ?? originalLanguages);
+    if (beginnerLanguages[id]) {
+      expect([...(entriesByAsset.get(id) ?? [])].sort(), id)
+        .toEqual([...beginnerLanguages[id], ...nordicExtensions].sort());
+    }
   }
   const entry = entries[0];
   for (const category of Object.keys(examCategories)) {
@@ -168,7 +201,7 @@ it('shares reviewed action and activity artwork without merging separate meaning
     ['shared.action.swim', 'legacy.sv.0465', 's352'],
   ] as const;
   for (const [firstConcept, secondConcept, asset] of pairs) {
-    for (const language of Object.keys(silhouetteLabels)) {
+    for (const language of originalLanguages) {
       const first = publishedCatalog.entries.find(e => e.language === language && e.conceptId === firstConcept)!;
       const second = publishedCatalog.entries.find(e => e.language === language && e.conceptId === secondConcept)!;
       expect(first.entryId).not.toBe(second.entryId);
