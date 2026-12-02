@@ -1,6 +1,7 @@
 import meanings from '../../content/source/norwegian-bokmal-65.json';
 import {expect,it} from 'vitest';
 import formats from '../../content/source/norwegian-bokmal-58.json';
+import danishTv from '../../content/source/danish-41.json';
 import scope from '../../content/source/norwegian-bokmal-59.json';
 import repairs from '../../content/source/norwegian-bokmal-60.json';
 import block23 from '../../content/source/norwegian-bokmal-23.json';
@@ -16,7 +17,22 @@ it('resolves both Norwegian format names and preserves foreign-edition instructi
  for(const r of formats.items){const e=bank.entries.find(e=>e.entryId===r.entryId)!;const w=publishedWords('nb').find(w=>w.entryId===e.entryId)!;
   expect(e.acceptedAnswers).toEqual([r.word]);expect(e.requiredMediaId).toBeUndefined();expect(e.exerciseType).toBe('vocabulary');expect(gameplayWordLevel(w,'nb')).toBe('hard');
   expect(wordMatchesFilter(w,{type:'all'})).toBe(false);expect(wordMatchesFilter(w,{type:'all',includeThemes:true})).toBe(true);expect(wordMatchesFilter(w,{type:'category',categoryKey:'id:pop-tv-programs'})).toBe(true);
-  for(const l of Object.keys(bank.languageVariants) as ContentLanguage[]){const p=exerciseHint(bank,e,l)!;const expected=l==='nb'?r:(r.clues as Record<string,{hint:string;vagueHint:string}>)[l];expect(p).toEqual({hint:formatEntryHint(expected.hint,e,l),vagueHint:formatEntryHint(expected.vagueHint,e,l)});expect(p.hint).not.toBe(p.vagueHint);for(const t of [p.hint,p.vagueHint])expect(t.toUpperCase()).not.toContain(r.word);}
+  const expectedClues: Record<string, { hint: string; vagueHint: string }> = { ...r.clues, nb: r };
+  // The Danish TV review added these scoped pairs after the Bokmål source review.
+  const danishClue = danishTv.peerClueOverrides.find(row => row.entryId === r.entryId);
+  expect(danishClue?.expectedAnswer).toBe(r.word);
+  expectedClues.da = danishClue!.pair;
+  for (const language of Object.keys(bank.languageVariants) as ContentLanguage[]) {
+    const clue = exerciseHint(bank, e, language)!;
+    const expected = expectedClues[language];
+    expect(expected, `${r.entryId}/${language}`).toBeDefined();
+    expect(clue).toEqual({
+      hint: formatEntryHint(expected.hint, e, language),
+      vagueHint: formatEntryHint(expected.vagueHint, e, language),
+    });
+    expect(clue.hint).not.toBe(clue.vagueHint);
+    for (const text of [clue.hint, clue.vagueHint]) expect(text.toUpperCase()).not.toContain(r.word);
+  }
   for(const peer of bank.entries.filter(x=>x.language!=='nb'&&x.conceptId===e.conceptId)){peers++;expect(equivalentEntry(bank,peer,'nb')?.entryId).toBe(e.entryId);const original=exerciseHint(bank,peer,'nb')!;expect(original.hint).toBe(formatEntryHint(peer.hintTranslations!.nb!.hint,peer,'nb'));if(peer.entryId==='pop.tv.thevoice.de')expect(original.hint).toContain('tyske');}
  }
  expect(peers).toBe(18);

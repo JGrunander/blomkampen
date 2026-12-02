@@ -201,10 +201,8 @@ export default function BeginnerSoundPlay({
   }
 
   return <section data-beginner-play="" lang={language} aria-label="Blomkampen nybörjare" className="mx-auto w-full max-w-4xl flex flex-col items-center gap-3 px-2 text-center">
-    <h2 className="text-xl sm:text-2xl font-black text-foreground">Blomkampen nybörjare</h2>
-
     <div className="beginner-hint hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
-      <div className="text-left font-bold text-foreground">💡 Superlätt ledtråd</div>
+      <h2 className="text-left text-xl font-black text-foreground sm:text-2xl">Blomkampen nybörjare</h2>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
         <p className="flex-1 text-lg sm:text-xl text-foreground">{current.clue}</p>
         <button type="button" aria-label="Hör ledtråden" onClick={hear}
@@ -220,14 +218,23 @@ export default function BeginnerSoundPlay({
         wrongGuesses={wrongGuesses} maxWrong={6} gameWon={won} sad={!won && wrongGuesses > 0} scale={1} />
     </div></div>
 
-    <div className="beginner-answer answer-and-mistakes grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-x-2 sm:gap-x-4">
-      <div className="col-start-2">
-        <WordDisplay language={language} word={answer} guessedLetters={guessedLetters} gameOver={won} />
+    <div className="flex w-full flex-col items-center">
+      <div className="beginner-answer answer-and-mistakes grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-x-2 sm:gap-x-4">
+        <div className="col-start-2">
+          <WordDisplay language={language} word={answer} guessedLetters={guessedLetters} gameOver={won} />
+        </div>
+        <div className="flex flex-col items-center justify-self-start gap-1 text-xs font-bold text-red-500">
+          <span className="rounded-full bg-red-500 px-3 py-1 text-white">FEL</span>
+          <span aria-label={wrongGuesses + " fel av två möjliga"}>{Array.from({length:2}, (_,i) => i < wrongGuesses ? "🔴" : "◯").join(" ")}</span>
+        </div>
       </div>
-      <div className="flex flex-col items-center justify-self-start gap-1 text-xs font-bold text-red-500">
-        <span className="rounded-full bg-red-500 px-3 py-1 text-white">FEL</span>
-        <span aria-label={wrongGuesses + " fel av två möjliga"}>{Array.from({length:2}, (_,i) => i < wrongGuesses ? "🔴" : "◯").join(" ")}</span>
-      </div>
+
+      <Keyboard newWordControl={
+        <RoundWordActions label="Nytt ord" undoLabel="Ångra" onNewWord={handleNewWord}
+          canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
+      } language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
+        onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
+        userSetRowCount={true} visibleLetters={choices} />
     </div>
 
     {won && (
@@ -242,15 +249,6 @@ export default function BeginnerSoundPlay({
         replayIssue={audioIssue}
       />
     )}
-
-    <div className="beginner-keyboard w-full">
-      <Keyboard newWordControl={
-        <RoundWordActions label="Nytt ord" undoLabel="Ångra" onNewWord={handleNewWord}
-          canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
-      } language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
-        onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
-        userSetRowCount={true} visibleLetters={choices} />
-    </div>
 
   </section>;
 }
