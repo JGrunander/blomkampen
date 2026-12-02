@@ -27,6 +27,7 @@ interface DifficultySettingsProps {
   hintsOnly?: boolean;
   onPanelOpenChange?: (open: boolean) => void;
   wordLevelDisabled?: boolean;
+  hintLevelDisabled?: boolean;
   difficulty: WordLevelSelection;
   currentWordLevel?: (typeof WORD_LEVELS)[number];
   hasEasyWords?: boolean;
@@ -73,6 +74,7 @@ const DifficultySettings = ({
   hintsOnly = false,
   onPanelOpenChange,
   wordLevelDisabled = false,
+  hintLevelDisabled = false,
   difficulty,
   currentWordLevel,
   hasEasyWords = true,
@@ -298,18 +300,18 @@ const DifficultySettings = ({
             {showHint && <div className="space-y-2">
                 <p className="text-xs md:text-[15px] font-semibold text-muted-foreground">{t.hintDifficulty}</p>
                 <div className="flex gap-2">
-                  <Button size="sm" variant={hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${hintDifficulty === "easy" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
+                  <Button size="sm" disabled={hintLevelDisabled} aria-pressed={!hintLevelDisabled && hintDifficulty === "easy"} variant={!hintLevelDisabled && hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${!hintLevelDisabled && hintDifficulty === "easy" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
                     <Zap className="w-2.5 h-2.5 mr-1" />
                     {t.clear}
                   </Button>
-                  <Button size="sm" variant={hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${hintDifficulty === "hard" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
+                  <Button size="sm" disabled={hintLevelDisabled} aria-pressed={!hintLevelDisabled && hintDifficulty === "hard"} variant={!hintLevelDisabled && hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${!hintLevelDisabled && hintDifficulty === "hard" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
                     <Brain className="w-2.5 h-2.5 mr-1" />
                     {t.vague}
                   </Button>
                 </div>
-                <p className="text-xs md:text-[15px] font-semibold text-muted-foreground">
+                {!hintLevelDisabled && <p className="text-xs md:text-[15px] font-semibold text-muted-foreground">
                   {hintDifficulty === "easy" ? t.hintEasyDesc : t.hintHardDesc}
-                </p>
+                </p>}
               </div>}
           </div>
 

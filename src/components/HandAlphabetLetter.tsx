@@ -7,10 +7,11 @@ type ZoomableSignImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   title: string;
   zoomAlt: string;
   triggerClassName?: string;
+  zoomImageClassName?: string;
 };
 
 // Keep the game mounted. The portal avoids clipping by the scaled game frame.
-export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', ...imageProps}: ZoomableSignImageProps) {
+export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', zoomImageClassName = '', ...imageProps}: ZoomableSignImageProps) {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -27,7 +28,7 @@ export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', 
         <Dialog.Content data-testid="sign-image-zoom" aria-describedby={undefined}
           className="fixed left-1/2 top-1/2 z-[11001] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-2 shadow-xl outline-none">
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
-          <img src={imageProps.src} alt={zoomAlt} className="block h-auto w-auto max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-3rem)] object-contain rounded-lg"/>
+          <img src={imageProps.src} alt={zoomAlt} className={`block h-auto max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-3rem)] object-contain rounded-lg ${zoomImageClassName}`}/>
           <Dialog.Close asChild>
             <button type="button" aria-label="Stäng förstoring" className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-slate-900 text-white shadow focus-visible:ring-2 focus-visible:ring-blue-400">
               <X className="h-6 w-6"/>
@@ -44,5 +45,5 @@ export default function HandAlphabetLetter({letter,showLabel=false,className}:{l
  if(!cell)return null;
  const slug=({'Å':'aa','Ä':'ae','Ö':'oe'} as Record<string,string>)[cell.letter]??cell.letter.toLowerCase();
  const alt=showLabel?'Svenska handalfabetet: '+cell.letter:'Handform ur det svenska handalfabetet';
- return <ZoomableSignImage key={cell.letter} data-testid="hand-alphabet-letter" data-letter={cell.letter} className={className} src={'/sign-language/alphabet/'+slug+'.png'} width={512} height={512} style={{objectFit:'contain'}} alt={alt} title="Svenskt handalfabet" zoomAlt={alt+' i förstoring'}/>;
+ return <ZoomableSignImage key={cell.letter} data-testid="hand-alphabet-letter" data-letter={cell.letter} className={className} src={'/sign-language/alphabet/'+slug+'.png'} width={512} height={512} style={{objectFit:'contain'}} alt={alt} title="Svenskt handalfabet" zoomImageClassName="w-[min(calc(100vw-3rem),24rem)] contrast-[1.4]" zoomAlt={alt+' i förstoring'}/>;
 }
