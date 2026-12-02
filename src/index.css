@@ -1892,3 +1892,32 @@ button[data-undo-glow="true"] > svg {
     min-height: 62px;
   }
 }
+
+/* Stable bottom input area for ordinary text rounds. The two elastic spaces
+   around the flower absorb clue wrapping; long rounds can still scroll. */
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content.game-content:has(> .hint-flower-group.text-word-layout):has([data-game-keyboard]) {
+  min-height: calc(100dvh - 16px);
+  justify-content: flex-start;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout {
+  flex: 1 0 auto;
+  justify-content: flex-start;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout::after {
+  content: "";
+  display: block;
+  flex: 1 0 0px;
+  min-height: 0;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout > .hint-shell {
+  flex-shrink: 0;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout > .contents::before {
+  content: "";
+  display: block;
+  flex: 1 0 0px;
+  min-height: 0;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has(> .hint-flower-group.text-word-layout):has([data-game-keyboard]) > .word-game-play-area {
+  flex-shrink: 0;
+}
