@@ -28,6 +28,19 @@ export function gameCanvasWidth(width: number, height: number, profile: "word" |
   return Math.min(limit, width - 24);
 }
 
+/** Measure the natural content, excluding the elastic bottom anchor. */
+export function intrinsicGameHeight(element: HTMLElement): number {
+  const previous = element.style.getPropertyValue("min-height");
+  const priority = element.style.getPropertyPriority("min-height");
+  try {
+    element.style.setProperty("min-height", "0px", "important");
+    return element.offsetHeight;
+  } finally {
+    if (previous) element.style.setProperty("min-height", previous, priority);
+    else element.style.removeProperty("min-height");
+  }
+}
+
 interface ScreenFit {
   availableWidth: number;
   logicalWidth: number;
@@ -65,11 +78,12 @@ export function useGameScreenFit(
       const large = width >= 768 && window.innerHeight >= 500;
       const logicalWidth = gameCanvasWidth(width, window.innerHeight, profile);
       const contentHeight = element.offsetHeight;
+      const naturalHeight = intrinsicGameHeight(element);
       const key = `${logicalWidth}:${availableHeight}`;
       if (key !== viewportKey) { viewportKey = key; envelopeHeight = 0; }
       // Do not make controls grow/shrink with every short/long answer. Retain
       // the largest observed round until viewport or exercise profile changes.
-      if (!element.querySelector('.size-panel[data-visible="true"]')) envelopeHeight = Math.max(envelopeHeight, contentHeight);
+      if (!element.querySelector('.size-panel[data-visible="true"]')) envelopeHeight = Math.max(envelopeHeight, naturalHeight);
       const autoScale = gameFitScale({ width: Math.max(1, width - (large ? 24 : 0)), logicalWidth,
         availableHeight, contentHeight: envelopeHeight, large, profile });
       const next = { availableWidth: width, logicalWidth, contentHeight, availableHeight, large, autoScale };
@@ -80,6 +94,9 @@ export function useGameScreenFit(
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
     observer?.observe(host);
     observer?.observe(element);
+    // The anchored outer height can stay constant when a clue wraps.
+    const mutations = typeof MutationObserver === 'undefined' ? null : new MutationObserver(schedule);
+    mutations?.observe(element, { childList: true, subtree: true, characterData: true });
     window.addEventListener("resize", schedule);
     window.visualViewport?.addEventListener("resize", schedule);
     document.addEventListener("fullscreenchange", schedule);
@@ -93,6 +110,7 @@ export function useGameScreenFit(
       disposed = true;
       cancelAnimationFrame(raf);
       observer?.disconnect();
+      mutations?.disconnect();
       window.removeEventListener("resize", schedule);
       window.visualViewport?.removeEventListener("resize", schedule);
       document.removeEventListener("fullscreenchange", schedule);
