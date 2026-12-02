@@ -204,7 +204,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
     const isInWord = word.includes(letter);
     const allFilled = isInWord && !hasUnfilled;
 
-    if (!isInWord && guessedLetters.has(letter)) return keepWrongKeysVisible
+    if (!isInWord && guessedLetters.has(letter)) return hideWrongKeys
       ? "invisible"
       : "bg-muted text-muted-foreground opacity-40 border border-border cursor-not-allowed";
     if (allFilled) {
