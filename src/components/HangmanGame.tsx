@@ -1217,7 +1217,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     </div>
   );
 
-  const newWordLabel = gameText(language, "Nytt ord", "New word", "Нова реч");
+  const newWordLabel = gameText(language, isSignAlphabet ? "Nytt" : "Nytt ord", "New word", "Нова реч");
   const undoNewWordLabel = gameText(language, "Ångra", "Undo", "Поништи");
   const newWordControl = (
     <RoundWordActions label={newWordLabel} undoLabel={undoNewWordLabel}
@@ -1768,6 +1768,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             ) : dragEligible && toddlerInputMode === "drag" ? (
               /* Special category drag mode; Babblarna counts incorrect drops. */
               <ToddlerDragDrop
+                alphabetRound={isSignAlphabet}
                 newWordControl={newWordControl}
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
