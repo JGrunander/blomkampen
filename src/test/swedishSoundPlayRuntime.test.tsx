@@ -6,11 +6,11 @@ import { soundChallengeVoiceCopy } from "../content/soundChallengeVoiceCopy";
 import { replayLabelForSoundRound } from "../content/soundPlayQuestionCopy";
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import type { ContentLanguage } from "../content/validation";
+import type { PracticeMode } from "../content/swedishListeningPath";
 
-function hear(language: ContentLanguage = "sv", mode?: "oddOnset" | "removePart") {
-  const name = mode ? replayLabelForSoundRound(language, playableSoundRounds(language,mode)[0],mode) : undefined;
-  const button = name ? screen.getByRole("button",{name}) : document.querySelector<HTMLButtonElement>("button[title]")!;
-  fireEvent.click(button);
+function hear(mode: PracticeMode, language: ContentLanguage = "sv") {
+  const name = replayLabelForSoundRound(language, playableSoundRounds(language, mode)[0], mode);
+  fireEvent.click(screen.getByRole("button", { name, exact: true }));
 }
 function expectVoiceStatus(message: string, language: ContentLanguage, mode: "oddOnset" | "removePart") {
   const replay = replayLabelForSoundRound(language,playableSoundRounds(language,mode)[0],mode);
@@ -34,9 +34,9 @@ it("plays a sound file, replays it and stops it before feedback or a mode change
   });
   const view = render(<SwedishSoundPlay trainingMode="listen" />);
   expect(clips).toHaveLength(0);
-  hear();
+  hear("listen");
   await waitFor(() => expect(clips).toHaveLength(1));
-  hear();
+  hear("listen");
   await waitFor(() => expect(clips).toHaveLength(2));
   expect(clips[0]).toBe(clips[1]);
   expect(clips[0]).toContain("phone.mp3");
@@ -47,18 +47,19 @@ it("plays a sound file, replays it and stops it before feedback or a mode change
   expect(pause).toHaveBeenCalled();
 });
 
-it("lets a child hear a whole sentence, count, retry and move to the next one", () => {
+it("lets a child hear a whole sentence, count, retry and move to the next one", async () => {
   render(<SwedishSoundPlay trainingMode="sentence" />);
   expect(screen.queryByText("Hunden sover.")).toBeNull();
   expect(speakText).toHaveBeenCalledTimes(1);
-  hear();
+  await waitFor(() => expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Hunden sover."), "sv"));
+  hear("sentence");
   expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Hunden sover."), "sv");
   const tap = () => fireEvent.click(screen.getByRole("button", { name: /Tryck här/ }));
   const check = () => fireEvent.click(screen.getByRole("button", { name: "Kolla svaret" }));
   tap();
   expect(screen.getByText("1 gång")).toBeTruthy();
   check();
-  expect(screen.getByText("Försök igen")).toBeTruthy();
+  expect(screen.getByText("Försök igen!")).toBeTruthy();
   expect(screen.getByText("0 gånger")).toBeTruthy();
   tap(); tap(); check();
   expect(screen.getByText("Rätt!")).toBeTruthy();
@@ -83,7 +84,7 @@ it("keeps a muted listening round silent and shows how to enable playback", () =
   const audio = vi.fn();
   vi.stubGlobal("Audio", audio);
   render(<SwedishSoundPlay muted trainingMode="listen" />);
-  hear();
+  hear("listen");
   expect(audio).not.toHaveBeenCalled();
   expect(speakText).not.toHaveBeenCalled();
   expect(screen.getByText(/Slå på ljudet/)).toBeTruthy();
@@ -95,7 +96,7 @@ vi.mock("@/content/soundRoundQueue",async(importOriginal)=>({...await importOrig
 // Oral games must stop the old utterance before Next changes the round.
 it("cancels oral playback synchronously when the child presses Next", () => {
   render(<SwedishSoundPlay trainingMode="oddOnset" />);
-  hear();
+  hear("oddOnset");
   expect(speakText).toHaveBeenCalled();
   const priorCalls = vi.mocked(cancelSpeech).mock.calls.length;
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
@@ -105,7 +106,7 @@ it("cancels oral playback synchronously when the child presses Next", () => {
 it.each(["unavailable", "error"] as const)("shows Serbian TTS failures in Serbian (%s)", async result => {
   vi.mocked(speakText).mockResolvedValue(result);
   render(<SwedishSoundPlay language="sr" trainingMode="oddOnset" />);
-  hear("sr","oddOnset");
+  hear("oddOnset", "sr");
   await waitFor(() => expectVoiceStatus(soundChallengeVoiceCopy.sr.failed,"sr","oddOnset"));
   expect(screen.queryByText(/Frågan kunde inte läsas upp/)).toBeNull();
 });
@@ -113,14 +114,14 @@ it.each(["unavailable", "error"] as const)("shows Serbian TTS failures in Serbia
 const challengeLanguages = ["sv","en","fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"] as const;
 it.each(challengeLanguages)("shows the local oral mute hint for %s", language => {
   render(<SwedishSoundPlay language={language} trainingMode="oddOnset" muted />);
-  hear(language,"oddOnset");
+  hear("oddOnset", language);
   expectVoiceStatus(soundChallengeVoiceCopy[language].muted,language,"oddOnset");
   expect(speakText).not.toHaveBeenCalled();
 });
 it.each(challengeLanguages)("shows the local oral voice failure for %s", async language => {
   vi.mocked(speakText).mockResolvedValue("unavailable");
   render(<SwedishSoundPlay language={language} trainingMode="removePart" />);
-  hear(language,"removePart");
+  hear("removePart", language);
   await waitFor(() => expectVoiceStatus(soundChallengeVoiceCopy[language].failed,language,"removePart"));
 });
 
@@ -129,7 +130,7 @@ it.each(challengeLanguages)("shows the local oral voice failure for %s", async l
 // These are component-level regression cases; real-device acceptance is separate.
 it.each(["oddOnset","removePart"] as const)("cuts off pending Hör speech on wrong and right answers in %s", mode => {
   render(<SwedishSoundPlay trainingMode={mode} />);
-  hear();
+  hear(mode);
   const prior = vi.mocked(cancelSpeech).mock.calls.length;
   const wrong = mode === "oddOnset" ? 0 : 1;
   const right = mode === "oddOnset" ? 2 : 0;
@@ -142,7 +143,7 @@ it.each(["oddOnset","removePart"] as const)("cuts off pending Hör speech on wro
 });
 it.each(["sentence","syllables"] as const)("stops the spoken %s task when the answer is checked", mode => {
   render(<SwedishSoundPlay trainingMode={mode} />);
-  hear();
+  hear(mode);
   const prior = vi.mocked(cancelSpeech).mock.calls.length;
   fireEvent.click(screen.getByRole("button", {name: mode === "sentence" ? "Tryck här" : "Klappa här"}));
   fireEvent.click(screen.getByRole("button", {name: "Kolla svaret"}));
@@ -155,7 +156,7 @@ it("announces a new rhyme while keeping its target word out of the heading", asy
   await waitFor(() => expect(speakText).toHaveBeenCalled());
   expect(vi.mocked(speakText).mock.calls[0][0]).toMatch(/^Vad rimmar på\? … \S/);
   await waitFor(() => expect(vi.mocked(speakText).mock.calls[0][0]).toContain("sol"));
-  hear();
+  hear("rhyme");
   expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toMatch(/^Vad rimmar på\?/);
   const calls = vi.mocked(speakText).mock.calls.length;
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));

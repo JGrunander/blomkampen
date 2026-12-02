@@ -34,6 +34,17 @@ function playPicture() {
   if (!button) throw new Error("No object-sound picture replay control");
   fireEvent.click(button);
 }
+// Match the complete child-visible error, including the accessible status wrapper.
+// Swedish intentionally uses an inline speaker icon and the short Hör label.
+function hasClipError(language: ContentLanguage) {
+  const copy = objectSoundCopy[language];
+  const expected = language === "sv"
+    ? "(Ljudet kunde inte spelas – tryck på ” Hör” igen)"
+    : "(" + copy.error.replace(copy.play, label => '"' + label + '"') + ")";
+  const normalize = (text: string) => text.replace(/\s+/gu, " ").trim();
+  return screen.getAllByRole("status").some(status =>
+    normalize(status.textContent ?? "") === normalize(expected));
+}
 describe("Bornholmslek: recorded audio error lifecycle", () => {
   for (const language of languages) for (const entry of ["primary", "picture"] as const) {
     it(`${language}/${entry}: rejects late errors after global mute without an event`, async () => {
@@ -49,7 +60,7 @@ describe("Bornholmslek: recorded audio error lifecycle", () => {
         await Promise.resolve();
       });
       act(() => pending[0].clip.onerror?.());
-      expect(screen.queryByText(objectSoundCopy[language].error)).toBeNull();
+      expect(hasClipError(language)).toBe(false);
     });
   }
   it("keeps useful errors when the clip actually fails while audio is on", async () => {
@@ -57,16 +68,16 @@ describe("Bornholmslek: recorded audio error lifecycle", () => {
     playPicture();
     await waitFor(() => expect(pending).toHaveLength(1));
     act(() => pending[0].clip.onerror?.());
-    expect(screen.queryByText(objectSoundCopy.sv.error)).not.toBeNull();
+    expect(hasClipError("sv")).toBe(true);
   });
   it("clears an existing error after component mute becomes true", async () => {
     const view = render(<SwedishSoundPlay language="sv" trainingMode="listen" />);
     playPicture();
     await waitFor(() => expect(pending).toHaveLength(1));
     act(() => pending[0].clip.onerror?.());
-    expect(screen.queryByText(objectSoundCopy.sv.error)).not.toBeNull();
+    expect(hasClipError("sv")).toBe(true);
     view.rerender(<SwedishSoundPlay language="sv" trainingMode="listen" muted />);
-    expect(screen.queryByText(objectSoundCopy.sv.error)).toBeNull();
+    expect(hasClipError("sv")).toBe(false);
     expect(pending[0].clip.pause).toHaveBeenCalled();
   });
   it("stops the pending clip and clears errors when exercise mode changes", async () => {
@@ -74,9 +85,9 @@ describe("Bornholmslek: recorded audio error lifecycle", () => {
     playPicture();
     await waitFor(() => expect(pending).toHaveLength(1));
     act(() => pending[0].clip.onerror?.());
-    expect(screen.queryByText(objectSoundCopy.sv.error)).not.toBeNull();
+    expect(hasClipError("sv")).toBe(true);
     view.rerender(<SwedishSoundPlay language="sv" trainingMode="oddOnset" />);
-    expect(screen.queryByText(objectSoundCopy.sv.error)).toBeNull();
+    expect(hasClipError("sv")).toBe(false);
     expect(pending[0].clip.pause).toHaveBeenCalled();
   });
 });
