@@ -1951,3 +1951,23 @@ button[data-undo-glow="true"] > svg {
 .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > :not([data-testid="sound-play-focus"]) {
   flex-shrink: 0;
 }
+
+/* Responsive layout phase 1: use viewport space for playable controls before
+   allocating elastic gaps. Scope to automatic large-screen layouts. */
+@media (min-width:768px) and (min-height:500px) {
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] {
+   --fit-gap: clamp(6px, .9vh, 12px);
+   --fit-flower-scale: clamp(.75, calc(.75 + (100vh - 500px) / 1600px), 1.15);
+ }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] .game-content.game-content { padding-inline: 12px; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] .hint-card-body p { font-size: clamp(18px, 2.2vh, 27px); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] .game-hint-card.game-hint-card { padding: 10px 16px; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] [data-game-keyboard] { width:100%; max-width:72rem; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] [data-testid="letter-row"] { width:100%; justify-content:center; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] [data-testid="letter-row"] button { min-width:0; width:clamp(44px, 7vw, 92px); min-height:clamp(48px, 6.8vh, 78px); font-size:clamp(20px, 3vh, 34px); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] { max-width:min(65rem,100%); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-answer-area { width:100%; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card { min-height:clamp(136px, 23vh, 260px); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-art { max-width:clamp(7.65rem, 17vh, 13rem); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-task { font-size:clamp(1.32rem,3.3vh,2.4rem); }
+}
