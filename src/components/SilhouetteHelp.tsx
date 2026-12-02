@@ -31,7 +31,7 @@ export default function SilhouetteHelp({ id, revealed, language, onAccept, onUna
     {revealed
       ? <div className="silhouette-help__picture" role="status">
           <img src={silhouetteAssets[id]} alt={labels.image} width={104} height={104}
-            style={id === 's47' ? { transform: 'scale(1.2)' } : undefined}
+            style={id === 's143' ? { transform: 'scale(1.25)' } : id === 's47' ? { transform: 'scale(1.2)' } : undefined}
             draggable={false} onError={onUnavailable} />
         </div>
       : <button type="button" className="silhouette-help__offer" aria-label={labels.offer} onClick={onAccept}>
