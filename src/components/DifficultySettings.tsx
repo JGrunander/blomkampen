@@ -358,9 +358,9 @@ const DifficultySettings = ({
             type="button"
             variant="outline"
             onClick={() => setOpen(false)}
-            className={`min-h-11 w-full rounded-xl border-2 border-purple-700 font-bold ${settingsChanged
-              ? "bg-purple-700 text-white hover:bg-purple-800 hover:text-white"
-              : "bg-transparent text-purple-800 hover:bg-purple-50 hover:text-purple-900"}`}
+            className={`min-h-11 w-full rounded-xl border font-bold ${settingsChanged
+              ? "border-purple-700 bg-purple-700 text-white hover:bg-purple-800 hover:text-white"
+              : "border-purple-500/45 bg-transparent shadow-none text-purple-800 hover:border-purple-700 hover:bg-transparent hover:text-purple-900"}`}
           >
             {playLabel}
           </Button>
