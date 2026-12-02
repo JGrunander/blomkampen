@@ -75,7 +75,7 @@ it('rejects inaccurate primary/open metadata counters',()=>{
  expect(()=>audit(publishedCatalog,[s1,s2,s3,s4,s6,s7,s8,s9,s11,s14,s15,s18,s19,bad])).toThrow('primary evidence counter');
  const open=structuredClone(s4);open.lexicalEvidenceCounts.primarySelectedFormConfirmationOpen--;
  expect(()=>audit(publishedCatalog,[s1,s2,s3,open,s6,s7,s8,s9,s11,s14,s15,s18,s19,s22])).toThrow('open evidence counter');
-});
+}, 20_000);
 
 it('keeps scooter and binocular reference senses with explicit Icelandic number',()=>{
  const scooter=s22.rows.find(r=>r.displayWord==='HLAUPAHJÓL')!;

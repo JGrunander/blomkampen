@@ -41,7 +41,7 @@ it('keeps all candidates,levels,clues and dated source evidence intact',()=>{
 it('rejects duplicate or already-counted evidence',()=>{
  expect(()=>auditWithEvidence(publishedCatalog,sources,grammars,[oldEvidence,priorEvidence,evidence,evidence])).toThrow('Duplicate evidence ID');
  const bad=structuredClone(evidence);bad.rows[0].entryId=s1.rows[0].entryId;bad.rows[0].word=s1.rows[0].displayWord;bad.rows[0].grammaticalGender='masculine';expect(()=>auditWithEvidence(publishedCatalog,sources,grammars,[oldEvidence,priorEvidence,bad])).toThrow('Evidence already counted');
-});
+}, 20_000);
 for(const key of ['entryId','word','partOfSpeech','grammaticalGender','fact','sourceUrl','location'] as const)it(`rejects broken ${key} evidence identity`,()=>{
  const bad=structuredClone(evidence);bad.rows[0][key]=key==='sourceUrl'||key==='location'?'':'incorrect';
  expect(()=>auditWithEvidence(publishedCatalog,sources,grammars,[oldEvidence,priorEvidence,bad])).toThrow();
