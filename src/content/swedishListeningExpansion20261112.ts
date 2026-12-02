@@ -240,7 +240,13 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   [
     "En liten spindel väver nät",
     5
-  ]
+  ],
+  // Five reviewed source candidates 001–005; actual speech acceptance pending.
+  ["Mormor vinkar",2],
+  ["Nallen sover",2],
+  ["Räven smyger",2],
+  ["Biet surrar",2],
+  ["Lejonet ryter",2]
 ];
 export const additionalSwedishSyllables: readonly (readonly [string, number, string])[] = [
   [
