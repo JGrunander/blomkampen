@@ -1,28 +1,28 @@
-name: Icelandic ordinary pilot verification
+name: Reviewed Icelandic clue verification
 on:
   push:
     branches: ['draft/ordinary-catalogue-verification-runner-20261202-1716']
 permissions:
   contents: read
 jobs:
-  icelandic-ordinary:
+  ordinary-clue:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'e14ad5bafa4f1e839559ec77ae44eabeb66d1ff4'
+          ref: '3778055850b2610fc7fa078a7f6b5bfd048ca591'
           fetch-depth: 3
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 'e14ad5bafa4f1e839559ec77ae44eabeb66d1ff4'
+      - run: test "$(git rev-parse HEAD)" = '3778055850b2610fc7fa078a7f6b5bfd048ca591'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Verify the Icelandic pilot against the built catalogue
-        run: node --test scripts/plan-icelandic-ordinary-import.test.cjs scripts/check-icelandic-ordinary-pilot.cjs
+      - name: Check both clue directions and full checkpoint history
+        run: node --test scripts/check-progress-history.test.cjs scripts/icelandic-03-sv-clues.test.cjs scripts/icelandic-reviewed-sv-clues-remaining.test.cjs scripts/plan-icelandic-ordinary-import.test.cjs scripts/check-icelandic-ordinary-pilot.cjs
       - name: Check shared catalogue integrity
         run: |
           node scripts/check-exam-vocabulary.mjs
