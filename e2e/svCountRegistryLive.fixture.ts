@@ -49,8 +49,15 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       if (route.startsWith('/?')) await page.locator('[data-start-game="sound"]').click();
       const sound = page.locator('[data-sound-play]');
       await expect(sound).toBeVisible();
-      await page.getByRole('button',{name:'Välj träning',exact:true}).click();
-      await page.locator('[data-practice-mode="'+mode+'"]').click();
+      const settings = page.getByRole('button', {name:'Spelinställningar'});
+      await expect(settings).toBeVisible();
+      if (await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
+      const picker = page.locator('[data-game-settings-overlay]').getByRole('button',{name:'Välj träning',exact:true});
+      await expect(picker).toBeVisible();
+      await picker.click();
+      const exercise = page.getByRole('dialog').locator('[data-practice-mode="'+mode+'"]');
+      await expect(exercise).toBeVisible();
+      await exercise.click();
       await expect(sound).toHaveAttribute('lang','sv');
       await expect(sound).toHaveAttribute('data-answer-kind','count');
       const heading = mode === 'sentence' ? 'Hur många ord hör du?' : 'Hur många stavelser hör du?';
