@@ -1,0 +1,55 @@
+name: Spraklekar runtime and broad QA 0846
+on:
+  push:
+    branches: ['draft/spraklekar-runtime-runner-20261202-0846']
+permissions:
+  contents: read
+jobs:
+  affected-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'd988859fbe799565074a4347ed146de49a59dbbf'
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Confirm exact application and test-only delta
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'd988859fbe799565074a4347ed146de49a59dbbf'
+          test "$(git rev-parse HEAD^^)" = 'c1c98191fd0a904572f49def0dc7c8fd06c0d92b'
+          printf '%s\n' src/test/englishListeningRuntime.test.tsx src/test/soundRoundQueueRuntime.test.tsx > /tmp/expected-files
+          git diff --name-only HEAD^^ HEAD | diff -u /tmp/expected-files -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate content
+        run: npm run content:build
+      - name: TypeScript
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Re-test English and queue runtime
+        id: targeted
+        if: ${{ !cancelled() }}
+        run: npx --no-install vitest run --maxWorkers=1 src/test/englishListeningRuntime.test.tsx src/test/soundRoundQueueRuntime.test.tsx
+      - name: Broad Vitest on exact candidate
+        if: ${{ !cancelled() && steps.targeted.outcome == 'success' }}
+        run: npm test -- --maxWorkers=2
+      - name: Build production app
+        id: app
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        id: chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Menu to sound answer and next on both profiles
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx --no-install playwright test --workers=1 --reporter=list e2e/soundMenuRoute.spec.ts
