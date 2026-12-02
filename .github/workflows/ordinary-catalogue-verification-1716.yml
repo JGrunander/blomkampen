@@ -13,13 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'cc6bbbd3995a101b91b29de4ece7bdfcc1097037'
-          fetch-depth: 2
+          ref: '4a088ca4c8a591f370c41c76b8b2c47da950bd0b'
+          fetch-depth: 3
           persist-credentials: false
       - name: Confirm exact application candidate and parent
         run: |
-          test "$(git rev-parse HEAD)" = 'cc6bbbd3995a101b91b29de4ece7bdfcc1097037'
-          test "$(git rev-parse HEAD^1)" = '36f03216886512f9eb40103ec08a58d7c593319e'
+          test "$(git rev-parse HEAD)" = '4a088ca4c8a591f370c41c76b8b2c47da950bd0b'
+          test "$(git rev-parse HEAD^1)" = 'cc6bbbd3995a101b91b29de4ece7bdfcc1097037'
+          test "$(git rev-parse HEAD~2)" = '36f03216886512f9eb40103ec08a58d7c593319e'
           git log -1 --oneline
       - uses: actions/setup-node@v4
         with:
@@ -49,7 +50,15 @@ jobs:
             return file;
           }
           function run(script, ...args) {
-            return JSON.parse(execFileSync(process.execPath, [script, ...args], {encoding:'utf8'}));
+            const proc = spawnSync(process.execPath, [script, ...args], {encoding:'utf8',maxBuffer:24*1024*1024});
+            if (proc.status !== 0) {
+              if (proc.stdout) {
+                const report = JSON.parse(proc.stdout);
+                console.error(JSON.stringify({total:report.rejected?.length, reasons:[...new Set(report.rejected?.map(row=>row.reason))], sample:report.rejected?.slice(0,4)},null,2));
+              }
+              throw Error(proc.stderr || ('CLI failed: '+script));
+            }
+            return JSON.parse(proc.stdout);
           }
           try {
             const entry = base.entries.find(row => row.entryId === 'legacy.sv.0016');
