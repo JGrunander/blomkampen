@@ -1,8 +1,11 @@
 /** Exact spoken compound boundary, never a substring removed from the middle.
- * Keep language-specific orthographic adjustments in their own reviewers.
- * A valid source-only boundary is NOT evidence of real pronunciation approval.
+ * Australian English source candidates may use one literal space at the boundary.
+ * Existing callers and other locales keep the original closed-compound rule.
+ * This is a structural check only, not pronunciation or content approval.
  */
-export function hasExactPartRemovalBoundary(compound: string, removed: string, remaining: string): boolean {
+export function hasExactPartRemovalBoundary(compound: string, removed: string, remaining: string, locale?: string): boolean {
   if (!compound || !removed || !remaining) return false;
-  return compound === removed + remaining || compound === remaining + removed;
+  if (compound === removed + remaining || compound === remaining + removed) return true;
+  if (locale !== "en-AU" || /\s/u.test(removed) || /\s/u.test(remaining)) return false;
+  return compound === removed + " " + remaining || compound === remaining + " " + removed;
 }
