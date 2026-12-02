@@ -1335,9 +1335,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         <div className={`title-menu-group relative flex flex-col items-center w-full ${mobileGameSettingsOpen ? "z-[100]" : ""}`}>
         <style>{`
           .header-size-control { display: inline-flex; position: relative; align-items: center; flex-shrink: 0; gap: 8px; }
-          @media (min-width: 768px) and (max-width: 1279px) {
-            .word-game-shell .game-about-trigger.parklek-title span { font-size: clamp(24px, 4vw, 52px); }
-          }
           @media (max-width: 767px) {
             .header-size-control { width: 100%; justify-content: center; }
             .title-block:has(> .size-panel[data-visible="true"]) { position: relative; z-index: 110; }
@@ -1361,7 +1358,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             .title-block > .size-panel:not(:has(input)) { max-width: 7rem; }
           }
         `}</style>
-        {/* Header - compact on all screens */}
+        {/* Keep the automatic canvas scale from changing the title between modes. */}
         <motion.div className="title-block flex flex-col items-center text-center" initial={{
           opacity: 0,
           y: -20
@@ -1369,7 +1366,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           opacity: 1,
           y: 0
         }}>
-          <div className="game-title-row mb-0 flex items-center justify-center">
+          <div
+            className="game-title-row mb-0 flex items-center justify-center"
+            style={autoView ? { zoom: 100 / activeViewScale } : undefined}
+          >
             <span className="header-size-control">
               {/* The flower magnifier is the only entry point for size settings. */}
 <Button

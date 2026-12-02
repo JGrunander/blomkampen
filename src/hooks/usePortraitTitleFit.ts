@@ -14,13 +14,14 @@ export function usePortraitTitleFit<T extends HTMLElement = HTMLButtonElement>(t
    const letters = Array.from(heading.children).filter((node): node is HTMLSpanElement => node instanceof HTMLSpanElement);
    if (!letters.length || !heading.clientWidth) return;
    // Measure at a known size in layout pixels, unaffected by the game's zoom.
-   heading.style.setProperty('--portrait-title-size', '40px');
+   heading.style.removeProperty('--portrait-title-size');
+   const preferredSize = parseFloat(getComputedStyle(letters[0]).fontSize);
    const widths = letters.reduce((sum, letter) => sum + letter.offsetWidth, 0);
    const spacing = letters.reduce((sum, letter) => {
     const style = getComputedStyle(letter);
     return sum + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
    }, 0);
-   heading.style.setProperty('--portrait-title-size', `${Math.min(64, Math.max(12, 40 * (heading.clientWidth - spacing - 2) / widths))}px`);
+   heading.style.setProperty('--portrait-title-size', `${Math.min(preferredSize, Math.max(12, preferredSize * (heading.clientWidth - spacing - 2) / widths))}px`);
   };
   const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
   observer?.observe(heading);

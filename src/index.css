@@ -200,9 +200,40 @@
   color: hsl(var(--size-control-foreground));
 }
 
-.game-title-row {
-  gap: 2px;
+/* A single set of proportions for the heading and both flower controls. */
+.word-game-shell .game-title-row {
+  --title-scale: 1.2;
+  --title-font-size: clamp(20px, 4vw, 52px);
+  --title-flower-size: clamp(38px, 8vw, 56px);
+  --title-gap: 8px;
+  --title-info-size: clamp(15px, 2.25vw, 23.4px);
+  gap: calc(var(--title-gap) * var(--title-scale));
   line-height: 1;
+  max-width: 100%;
+}
+.word-game-shell .game-title-row .game-about-trigger.parklek-title { margin: 0; }
+.word-game-shell .game-title-row .parklek-title span {
+  font-size: calc(var(--title-font-size) * var(--title-scale));
+}
+.word-game-shell .game-title-row .title-size-trigger,
+.word-game-shell .game-title-row .title-size-trigger > svg,
+.word-game-shell .game-title-row > svg {
+  width: calc(var(--title-flower-size) * var(--title-scale));
+  height: calc(var(--title-flower-size) * var(--title-scale));
+  flex-shrink: 0;
+}
+.word-game-shell .game-title-row .size-magnifier svg {
+  width: calc(var(--title-flower-size) * .5 * var(--title-scale));
+  height: calc(var(--title-flower-size) * .5 * var(--title-scale));
+}
+.word-game-shell .game-title-row .teacher-flower-letter {
+  font-size: calc(var(--title-flower-size) * .36 * var(--title-scale));
+}
+.word-game-shell .game-title-row .game-info-badge {
+  width: calc(var(--title-info-size) * var(--title-scale));
+  height: calc(var(--title-info-size) * var(--title-scale));
+  top: calc(-12px * var(--title-scale));
+  right: calc(-12px * var(--title-scale));
 }
 
 /* Title + settings menu as one group: gap stays small and positive even
@@ -423,7 +454,6 @@ button.game-about-trigger:hover { text-decoration: underline; text-decoration-co
 /* The badge can overlap the neighboring flower's button on compact layouts. */
 button.game-info-badge { z-index: 1; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; }
 button.game-info-badge svg { display: block; width: 100%; height: 100%; }
-.word-game-shell .game-title-row .game-about-trigger { margin-inline: 0; }
 /* Desktop title: a smaller info badge just beyond the final letter. */
 @media (min-width: 1024px) and (orientation: landscape) {
   .game-info-badge { width: 23.4px; height: 23.4px; right: -12px; }
@@ -482,18 +512,30 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
  .teacher-entry-choices > button, .teacher-entry-choices > a { gap: .35rem; padding: .65rem .5rem; font-size: .9rem; }
 }
 
-/* Approved portrait header: scale the entire row together, not separate icons. */
 @media (max-width: 767px) and (orientation: portrait) {
  .word-game-shell .title-block { width: 100%; }
- .word-game-shell .game-title-row { display: grid; grid-template-columns: 16% minmax(0, 1fr) 16%; width: 100%; max-width: 100%; gap: 4px; padding-top: 18px; align-items: center; }
- .word-game-shell .title-size-trigger { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; min-height: 44px; aspect-ratio: 1; }
- .word-game-shell .title-size-trigger.title-size-trigger > svg { width: 125%; height: auto; max-width: none; flex-shrink: 0; }
- .word-game-shell .game-title-row > svg { width: 125%; height: auto; max-width: none; justify-self: center; }
- .word-game-shell .size-magnifier svg { width: clamp(16px, 4.5vw, 24px); height: clamp(16px, 4.5vw, 24px); }
- .word-game-shell .teacher-flower-letter { font-size: clamp(18px, 5vw, 26px); }
- .word-game-shell .game-about-trigger { width: 100%; min-width: 0; margin: 0; line-height: 1; letter-spacing: 0; }
- .word-game-shell .game-about-trigger.parklek-title span { font-size: var(--portrait-title-size, 8vw); margin-inline: 0; animation: none; }
- .word-game-shell .game-info-badge { width: clamp(12.6px, 3.42vw, 18px); height: clamp(12.6px, 3.42vw, 18px); top: auto; bottom: calc(100% + 1px); right: 0; transform: translateX(50%); box-shadow: 0 0 4px 1px rgb(35 158 255 / .4), 0 0 8px 2px rgb(35 158 255 / .18); }
+ .word-game-shell .game-title-row {
+  --title-font-size: clamp(20px, 7vw, 50px);
+  --title-flower-size: clamp(37px, 15vw, 62px);
+  --title-gap: 3px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  width: calc(100vw - 24px);
+  max-width: none;
+  padding-top: 18px;
+ }
+ .word-game-shell .game-title-row .game-about-trigger { width: 100%; min-width: 0; letter-spacing: 0; }
+ .word-game-shell .game-title-row .parklek-title span {
+  font-size: var(--portrait-title-size, calc(var(--title-font-size) * var(--title-scale)));
+  margin-inline: 0;
+  animation: none;
+ }
+ .word-game-shell .game-title-row .game-info-badge {
+  top: auto;
+  bottom: calc(100% + 1px);
+  right: 0;
+  transform: translateX(50%);
+ }
 }
 
 /* Landscape: use the card width and share remaining space equally between items.
@@ -1301,35 +1343,9 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 .word-game-shell[data-screen-layout="large"] .title-menu-group { row-gap: 6px; }
 .word-game-shell[data-screen-layout="large"] .title-block { top: 0; max-width: 100%; }
 .word-game-shell[data-screen-layout="large"] .game-title-row {
-  --title-scale: 1.2;
   --title-font-size: clamp(30px, 4.2vw, 58px);
   --title-flower-size: 56px;
-  gap: calc(8px * var(--title-scale));
-  max-width: 100%;
-}
-.word-game-shell[data-screen-layout="large"] .game-about-trigger.parklek-title { margin-top: 0; }
-.word-game-shell[data-screen-layout="large"] .game-about-trigger.parklek-title span {
-  font-size: calc(var(--title-font-size) * var(--title-scale));
-}
-.word-game-shell[data-screen-layout="large"] .game-title-row .title-size-trigger,
-.word-game-shell[data-screen-layout="large"] .game-title-row .title-size-trigger > svg,
-.word-game-shell[data-screen-layout="large"] .game-title-row > svg {
-  width: calc(var(--title-flower-size) * var(--title-scale));
-  height: calc(var(--title-flower-size) * var(--title-scale));
-  flex-shrink: 0;
-}
-.word-game-shell[data-screen-layout="large"] .game-title-row .size-magnifier svg {
-  width: calc(clamp(23px, 3vw, 34px) * var(--title-scale));
-  height: calc(clamp(23px, 3vw, 34px) * var(--title-scale));
-}
-.word-game-shell[data-screen-layout="large"] .game-title-row .teacher-flower-letter {
-  font-size: calc(1.25rem * var(--title-scale));
-}
-.word-game-shell[data-screen-layout="large"] .game-title-row .game-info-badge {
-  width: calc(23.4px * var(--title-scale));
-  height: calc(23.4px * var(--title-scale));
-  top: calc(-12px * var(--title-scale));
-  right: calc(-12px * var(--title-scale));
+  --title-info-size: 23.4px;
 }
 .word-game-shell[data-screen-layout="large"] .menu-row.menu-row { zoom: 1 !important; margin-bottom: 0; gap: 8px 12px; }
 .word-game-shell[data-screen-layout="large"] .hint-flower-group { gap: var(--fit-gap); margin-bottom: 0; }
@@ -1456,14 +1472,10 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 .word-game-shell[data-screen-layout="large"] [data-beginner-play] .beginner-flower > div {
   top: calc(-72px * var(--fit-flower-scale)); transform: scale(var(--fit-flower-scale));
 }
-/* Bornholmslek: give the question/flower more weight than the answer area.
-   Every override is scoped to sound play; the ordinary game is unchanged. */
-.word-game-shell[data-game-mode="sound"] .title-size-trigger-right {
-  display: flex; align-items: center; justify-content: center; vertical-align: middle;
-}
 .word-game-shell .game-title-row .teacher-flower-letter {
   inset: 0; transform: none; line-height: 1;
 }
+/* Give the Språklekar question and flower more room. */
 .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] {
   gap: clamp(8px, 1vh, 12px);
 }
