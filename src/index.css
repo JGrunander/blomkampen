@@ -1892,3 +1892,29 @@ button[data-undo-glow="true"] > svg {
     min-height: 62px;
   }
 }
+
+/* Let keyboard-free rounds use extra height while keeping short screens compact. */
+.word-game-shell[data-game-mode="sound"] [data-sound-play][data-answer-kind] {
+  --sound-round-row-gap: clamp(.75rem, calc(3.2dvh - .55rem), 1.75rem);
+  row-gap: var(--sound-round-row-gap);
+}
+
+.word-game-shell[data-game-mode="sound"] [data-sound-play][data-answer-kind="count"] {
+  --sound-round-row-gap: clamp(.75rem, calc(4.5dvh - .85rem), 2.5rem);
+}
+
+.word-game-shell[data-game-mode="sound"] [data-sound-play] .sound-play-count-check {
+  margin-block-start: var(--sound-round-row-gap);
+}
+
+@media (min-height: 641px) {
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] > .sound-play-picture-grid {
+    row-gap: clamp(.375rem, calc(var(--sound-round-row-gap) * .65), 1.25rem);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="sound"] [data-sound-play][data-answer-kind] {
+    --sound-round-row-gap: .5rem;
+  }
+}
