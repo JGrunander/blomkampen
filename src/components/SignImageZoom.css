@@ -1,0 +1,15 @@
+.sign-image-zoom__image {
+  --sign-image-zoom: 1;
+  /* The enlarged image and its close button must fit inside the viewport. */
+  max-width: calc((100vw - 3rem) / max(1, var(--sign-image-zoom)));
+  max-height: calc((100dvh - 3rem) / max(1, var(--sign-image-zoom)));
+  zoom: var(--sign-image-zoom);
+}
+
+:is(:fullscreen, :-webkit-full-screen) [data-zoom-profile="silhouette"] .sign-image-zoom__image {
+  --sign-image-zoom: .5;
+}
+
+:is(:fullscreen, :-webkit-full-screen) [data-zoom-profile="word-sign"] .sign-image-zoom__image {
+  --sign-image-zoom: 1.25;
+}
