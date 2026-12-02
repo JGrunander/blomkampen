@@ -27,3 +27,9 @@ test("source ID must be a safe stable identifier",()=>{
  const p=planSwedishCountImport({...input,documents:[{path:"fixture",data:{sentence:[row]}}],approvals:[approved(row)]});
  assert.equal(p.rejected[0].reason,"language/mode/ID mismatch");assert.equal(p.nextExpansion,input.expansion);
 });
+
+test("duplicate selected targets are rejected even when the first row is already active",()=>{
+ const row=data.sentence[0],alias={...row,id:"soundplay.sv.sentence.candidate.999"};
+ const p=planSwedishCountImport({...input,approvals:[row,alias].map(approved),documents:[{path:"fixture",data:{sentence:[row,alias]}}]});
+ assert.equal(p.rejected.length,1);assert.equal(p.rejected[0].reason,"duplicate target within selected block");assert.equal(p.nextExpansion,input.expansion);
+});

@@ -91,6 +91,7 @@ function planSwedishCountImport({core,expansion,segments,documents,approvals}){
  const before={sentence:active.sentence.size,syllables:active.syllables.size};
  const manifestCounts=new Map();for(const a of approvals){if(!a||typeof a.id!=="string"||!a.id)throw Error("Untraceable approval");manifestCounts.set(a.id,(manifestCounts.get(a.id)||0)+1);}
  const sameParts=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>v===b[i]);
+ const selectedTargets=new Set();
  const reject=(id,reason,sources=[])=>rejected.push({id,reason,sources});
  for(const a of [...approvals].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)){
   const id=a.id,matches=sourceIndex.get(id)||[],sources=matches.map(m=>m.path);
@@ -104,6 +105,9 @@ function planSwedishCountImport({core,expansion,segments,documents,approvals}){
   if(a.spokenText!==text||a.correctCount!==count||!sameParts(a.spokenUnits,parts)){reject(id,"review snapshot does not match source",sources);continue;}
   const key=normalizeTarget(text),existing=active[mode].get(key),existingIdentity=activeIds.get(id);
   if(existingIdentity&&(existingIdentity.mode!==mode||existingIdentity.key!==key)){reject(id,"source ID already assigned to different active target",sources);continue;}
+  const selectedKey=mode+":"+key;
+  if(selectedTargets.has(selectedKey)){reject(id,"duplicate target within selected block",sources);continue;}
+  selectedTargets.add(selectedKey);
   if(existing){
    if(existing.count===count&&existing.text===text&&sameParts(existing.parts,parts)&&!existing.addedId){resultRows.push({id,mode,source:path,status:"already-present",text,count,existingId:existing.id??null});continue;}
    reject(id,existing.addedId?"duplicate target within selected block":"existing target has different source spelling/facit/segments",sources);continue;
