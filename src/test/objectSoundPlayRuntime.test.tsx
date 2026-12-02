@@ -11,6 +11,11 @@ vi.mock("@/components/SoundPlayModePicker", () => ({soundPracticeLabel: () => ""
 vi.mock("@/utils/speechHelper", () => ({speakText:vi.fn(),cancelSpeech:vi.fn()}));
 vi.mock("@/utils/audioMute", () => ({isAudioMuted:vi.fn(() => false)}));
 vi.mock("@/content/soundRoundQueue", async (importOriginal) => ({...await importOriginal<typeof import("../content/soundRoundQueue")>(),createSoundPlayDeck:(rounds:unknown[])=>rounds}));
+function hasObjectStatus(language: ContentLanguage, kind: "muted" | "error") {
+  const copy = objectSoundCopy[language];
+  const expected = "(" + copy[kind].replace(copy.play, label => '"' + label + '"') + ")";
+  return screen.queryAllByRole("status").some(status => status.textContent?.trim() === expected);
+}
 let sources:string[];
 let pause:ReturnType<typeof vi.fn>;
 beforeEach(() => {
@@ -70,7 +75,7 @@ describe("picture buttons play object sounds", () => {
     it(language + ": shows the matching primary playback action when muted", () => {
       render(<SwedishSoundPlay language={language} trainingMode="listen" muted/>);
       fireEvent.click(screen.getByRole("button",{name:objectSoundCopy[language].play}));
-      expect(screen.getByText(objectSoundCopy[language].muted)).toBeTruthy();
+      expect(hasObjectStatus(language, "muted")).toBe(true);
       expect(sources).toHaveLength(0);
     });
   }
@@ -82,17 +87,18 @@ describe("picture buttons play object sounds", () => {
     });
     render(<SwedishSoundPlay language="fi" trainingMode="listen"/>);
     fireEvent.click(screen.getByRole("button",{name:objectSoundCopy.fi.play}));
-    await waitFor(()=>expect(screen.getByText(objectSoundCopy.fi.error)).toBeTruthy());
+    await waitFor(()=>expect(hasObjectStatus("fi", "error")).toBe(true));
   });
   for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
     it(language + ": plays the selected picture's clip without reading its name", async () => {
       render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
-      expect(sources).toHaveLength(0);
-      const soundButton = screen.getByRole("button", {name: objectSoundCopy[language].play});
-      expect(soundButton.textContent).toBe(objectSoundCopy[language].play);
-      fireEvent.click(soundButton);
-      await waitFor(()=>expect(sources).toHaveLength(1));
+      await waitFor(() => expect(sources).toHaveLength(1));
       expect(sources[0]).toContain("phone.mp3");
+      const soundButton = screen.getByRole("button", {name: objectSoundCopy[language].play});
+      expect(soundButton.textContent).toBe(language === "sv" ? "Hör" : objectSoundCopy[language].play);
+      fireEvent.click(soundButton);
+      await waitFor(()=>expect(sources).toHaveLength(2));
+      expect(sources[1]).toContain("phone.mp3");
       const round=objectSoundRounds(language)[0];
       const expected=["phone","drum","engine"];
       for (const [index,word] of round[2].entries()) {

@@ -9,19 +9,20 @@ import {playableSoundRounds} from "../content/playableSoundRounds";
 const locales:readonly ContentLanguage[]=[
  "sv","en","fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"
 ];
-const removed=new Set(["rain","snowstorm","ticking"]);
+const removed=new Set(["rain","snowstorm","ticking","knock"]);
 
 describe("Bornholmslek: no legacy nature/clock sound routes",()=>{
  it("keeps the Swedish and English historical helper APIs on the filtered active bank",()=>{
   expect(guidedRounds("listen")).toEqual(objectSoundRounds("sv"));
   expect(englishGuidedRounds("listen")).toEqual(objectSoundRounds("en"));
  });
- it("keeps 10 distinct allowed sounds and 3 unmistakable source pictures in all 12 languages",()=>{
+ it("keeps 9 distinct allowed sounds and 3 unmistakable source pictures in all 12 languages",()=>{
   for(const language of locales){
    const bank=playableSoundRounds(language,"listen");
    expect(bank).toEqual(objectSoundRounds(language));
-   expect(bank).toHaveLength(10);
-   expect(new Set(bank.map(r=>r[3]?.clip)).size).toBe(10);
+   expect(bank).toHaveLength(9);
+   expect(new Set(bank.map(r=>r[3]?.clip)).size).toBe(9);
+   expect(bank.map(r=>r[3]?.clip).sort()).toEqual(["clock","dog","drum","engine","flute","guitar","phone","piano","siren"]);
    for(const [,answer,choices,meta] of bank){
     expect(meta?.stage).toBe("listen");
     expect(removed.has(meta?.clip??"")).toBe(false);
