@@ -1217,7 +1217,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     </div>
   );
 
-  const newWordLabel = gameText(language, isSignAlphabet ? "Nytt" : "Nytt ord", "New word", "Нова реч");
+  const newWordLabel = isSignAlphabet ? gameText(language, "Nästa", "Next game", "Следећа игра") : gameText(language, "Nytt ord", "New word", "Нова реч");
   const undoNewWordLabel = gameText(language, "Ångra", "Undo", "Поништи");
   const newWordControl = (
     <RoundWordActions alphabetButton={isSignAlphabet} label={newWordLabel} undoLabel={undoNewWordLabel}
