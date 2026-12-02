@@ -6,6 +6,9 @@ import {createSoundPlayDeck, soundRoundIdentity} from "../content/soundRoundQueu
 import {soundTapReveal} from "../content/soundTapReveal";
 import source from "../content/soundPlay/sv-oral-20261119-111-draft.json";
 import reviewed from "../content/soundPlay/sv-sentence-reviewed.json";
+import next40Source from "../content/soundPlay/sv-oral-sentences-next40-20261119-draft.json";
+import {createRequire} from "node:module";
+import {readFileSync} from "node:fs";
 
 describe("Swedish Bornholmslek oral expansion", () => {
   it("has the baseline and explicitly reviewed sentence tasks with individually correct spoken word counts", () => {
@@ -52,7 +55,8 @@ it("activates each explicitly reviewed Swedish sentence once in every relevant r
   ]);
   expect(pilot.slice(15, 40).map(t => t.id)).toEqual(Array.from({length:25}, (_,i) => `soundplay.sv.sentence.candidate.${String(i+16).padStart(3,"0")}`));
   expect(new Set(pilot.map(t => t.id)).size).toBe(pilot.length);
-  const sourceRows = source.sentence.filter(t => pilot.some(p => p.id === t.id))
+  expect(pilot.slice(40, 90).map(t => t.id)).toEqual(Array.from({length:50}, (_,i) => `soundplay.sv.sentence.candidate.${String(i+41).padStart(3,"0")}`));
+  const sourceRows = [...source.sentence, ...next40Source.sentence].filter(t => pilot.some(p => p.id === t.id))
     .map(({id, spokenText, correctCount, spokenUnits}) => ({id, spokenText, correctCount, spokenUnits}));
   expect(sourceRows).toEqual(pilot);
   const direct = playableSoundRounds("sv", "sentence");
@@ -87,4 +91,22 @@ it("activates each explicitly reviewed Swedish sentence once in every relevant r
   for (const [language, mode] of [["sv", "syllables"], ["sv", "memory"], ["en", "sentence"], ["fi", "sentence"]] as const) {
     expect(playableSoundRounds(language, mode).some(r => pilotKeys.has(soundRoundIdentity(r)))).toBe(false);
   }
+});
+
+it("reimports all reviewed Swedish sentence source IDs idempotently using the actual adapter", () => {
+  const require = createRequire(import.meta.url);
+  const {planSwedishCountImport} = require("../../scripts/plan-sv-count-import.cjs");
+  const core = readFileSync("src/content/swedishListeningPath.ts", "utf8");
+  const expansion = readFileSync("src/content/swedishListeningExpansion20261112.ts", "utf8");
+  const segments = readFileSync("src/content/soundTapSegments.ts", "utf8");
+  const plan = planSwedishCountImport({core, expansion, segments, approvals: reviewed, documents: [
+    {path:"src/content/soundPlay/sv-oral-20261119-111-draft.json", data:source},
+    {path:"src/content/soundPlay/sv-oral-sentences-next40-20261119-draft.json", data:next40Source},
+  ]});
+  expect(plan.before).toEqual({sentence:222, syllables:138});
+  expect(plan.after).toEqual(plan.before);
+  expect(plan.rejected).toEqual([]);
+  expect(plan.rows).toHaveLength(90);
+  expect(plan.rows.every((row: {status:string; id:string; existingId:string}) => row.status === "already-present" && row.id === row.existingId)).toBe(true);
+  expect(plan.nextExpansion).toBe(expansion);
 });

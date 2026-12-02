@@ -317,6 +317,106 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   ["Den vita hunden sover",4],
   // Reviewed source soundplay.sv.sentence.candidate.040
   ["Vi ser en segelbåt",4],
+  // Reviewed source soundplay.sv.sentence.candidate.041
+  ["Min syster spelar piano",4],
+  // Reviewed source soundplay.sv.sentence.candidate.042
+  ["En fjäril vilar stilla",4],
+  // Reviewed source soundplay.sv.sentence.candidate.043
+  ["Alla barnen tvättar händerna",4],
+  // Reviewed source soundplay.sv.sentence.candidate.044
+  ["En kanin hoppar högt",4],
+  // Reviewed source soundplay.sv.sentence.candidate.045
+  ["Vi bygger med klossar",4],
+  // Reviewed source soundplay.sv.sentence.candidate.046
+  ["Den lilla räven lyssnar",4],
+  // Reviewed source soundplay.sv.sentence.candidate.047
+  ["Min gröna tröja torkar",4],
+  // Reviewed source soundplay.sv.sentence.candidate.048
+  ["Tre barn leker tillsammans",4],
+  // Reviewed source soundplay.sv.sentence.candidate.049
+  ["En hund nosar nyfiket",4],
+  // Reviewed source soundplay.sv.sentence.candidate.050
+  ["Nallen vill ha saft",4],
+  // Reviewed source soundplay.sv.sentence.candidate.051
+  ["Vi läser en rolig bok",5],
+  // Reviewed source soundplay.sv.sentence.candidate.052
+  ["Den lilla katten slickar tassen",5],
+  // Reviewed source soundplay.sv.sentence.candidate.053
+  ["Min kompis hämtar en stol",5],
+  // Reviewed source soundplay.sv.sentence.candidate.054
+  ["En liten skata bygger bo",5],
+  // Reviewed source soundplay.sv.sentence.candidate.055
+  ["Jag lägger en sten här",5],
+  // Reviewed source soundplay.sv.sentence.candidate.056
+  ["Mamma hittar den blå hinken",5],
+  // Reviewed source soundplay.sv.sentence.candidate.057
+  ["Vi lägger leksakerna i lådan",5],
+  // Reviewed source soundplay.sv.sentence.candidate.058
+  ["Den lilla björnen är trött",5],
+  // Reviewed source soundplay.sv.sentence.candidate.059
+  ["Min vän stänger sitt fönster",5],
+  // Reviewed source soundplay.sv.sentence.candidate.060
+  ["En röd fjäder faller sakta",5],
+  // Reviewed source soundplay.sv.sentence.candidate.061
+  ["Flickan hoppar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.062
+  ["Pojken dansar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.063
+  ["Hunden skäller",2],
+  // Reviewed source soundplay.sv.sentence.candidate.064
+  ["Katten spinner",2],
+  // Reviewed source soundplay.sv.sentence.candidate.065
+  ["Läraren pekar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.066
+  ["Fisken sprattlar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.067
+  ["Pappa diskar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.068
+  ["Mamma läser",2],
+  // Reviewed source soundplay.sv.sentence.candidate.069
+  ["Fåren betar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.070
+  ["Båten flyter",2],
+  // Reviewed source soundplay.sv.sentence.candidate.071
+  ["Katten jagar garn",3],
+  // Reviewed source soundplay.sv.sentence.candidate.072
+  ["Solen värmer oss",3],
+  // Reviewed source soundplay.sv.sentence.candidate.073
+  ["Jag viker papper",3],
+  // Reviewed source soundplay.sv.sentence.candidate.074
+  ["Vi matar fåglar",3],
+  // Reviewed source soundplay.sv.sentence.candidate.075
+  ["Mormor planterar blommor",3],
+  // Reviewed source soundplay.sv.sentence.candidate.076
+  ["Kaninen äter morot",3],
+  // Reviewed source soundplay.sv.sentence.candidate.077
+  ["Bussen stannar här",3],
+  // Reviewed source soundplay.sv.sentence.candidate.078
+  ["Barnen rullar bollen",3],
+  // Reviewed source soundplay.sv.sentence.candidate.079
+  ["Räven nosar försiktigt",3],
+  // Reviewed source soundplay.sv.sentence.candidate.080
+  ["Farfar lagar cykeln",3],
+  // Reviewed source soundplay.sv.sentence.candidate.081
+  ["Vi rullar en boll",4],
+  // Reviewed source soundplay.sv.sentence.candidate.082
+  ["Min vän vinkar glatt",4],
+  // Reviewed source soundplay.sv.sentence.candidate.083
+  ["Hunden dricker ur skålen",4],
+  // Reviewed source soundplay.sv.sentence.candidate.084
+  ["Katten ligger på mattan",4],
+  // Reviewed source soundplay.sv.sentence.candidate.085
+  ["Mormor öppnar ett fönster",4],
+  // Reviewed source soundplay.sv.sentence.candidate.086
+  ["Jag ställer undan skorna",4],
+  // Reviewed source soundplay.sv.sentence.candidate.087
+  ["En liten mus piper",4],
+  // Reviewed source soundplay.sv.sentence.candidate.088
+  ["Vi bygger ett torn",4],
+  // Reviewed source soundplay.sv.sentence.candidate.089
+  ["Pappa läser en saga",4],
+  // Reviewed source soundplay.sv.sentence.candidate.090
+  ["Barnet ritar en sol",4],
 ];
 export const additionalSwedishSyllables: readonly (readonly [string, number, string])[] = [
   [
