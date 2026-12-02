@@ -1866,3 +1866,29 @@ button[data-undo-glow="true"] > svg {
   text-wrap: wrap;
   overflow-wrap: anywhere;
 }
+
+/* Give the alphabet rows the extra width without changing any control gaps. */
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"]
+  [data-game-keyboard] > div > div:has(> [data-testid="letter-row"][style]) {
+    max-width: 37.5rem;
+  }
+}
+@media (min-width: 1024px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"]
+  [data-game-keyboard] > div > div:has(> [data-testid="letter-row"][style]) {
+    max-width: 49.5rem;
+  }
+}
+@media (min-width: 768px) and (min-height: 800px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"]
+  [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"][style] button {
+    min-height: 53px;
+  }
+}
+@media (min-width: 1024px) and (min-height: 800px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"]
+  [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"][style] button {
+    min-height: 62px;
+  }
+}
