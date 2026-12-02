@@ -267,6 +267,56 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   ["Grodan äter flugor",3],
   // Reviewed source soundplay.sv.sentence.candidate.015
   ["Vi dricker mjölk",3],
+  // Reviewed source soundplay.sv.sentence.candidate.016
+  ["Ett barn ritar",3],
+  // Reviewed source soundplay.sv.sentence.candidate.017
+  ["Mormor bakar bröd",3],
+  // Reviewed source soundplay.sv.sentence.candidate.018
+  ["Pappa skalar potatis",3],
+  // Reviewed source soundplay.sv.sentence.candidate.019
+  ["Sköldpaddan äter sallad",3],
+  // Reviewed source soundplay.sv.sentence.candidate.020
+  ["Ugglan jagar möss",3],
+  // Reviewed source soundplay.sv.sentence.candidate.021
+  ["Nallen sitter fint",3],
+  // Reviewed source soundplay.sv.sentence.candidate.022
+  ["Bilen kör långsamt",3],
+  // Reviewed source soundplay.sv.sentence.candidate.023
+  ["Jag öppnar dörren",3],
+  // Reviewed source soundplay.sv.sentence.candidate.024
+  ["Hon vädrar rummet",3],
+  // Reviewed source soundplay.sv.sentence.candidate.025
+  ["Vanten ligger här",3],
+  // Reviewed source soundplay.sv.sentence.candidate.026
+  ["Fröet börjar gro",3],
+  // Reviewed source soundplay.sv.sentence.candidate.027
+  ["Skatan hittar mat",3],
+  // Reviewed source soundplay.sv.sentence.candidate.028
+  ["Du kastar bollen",3],
+  // Reviewed source soundplay.sv.sentence.candidate.029
+  ["Vi dukar bordet",3],
+  // Reviewed source soundplay.sv.sentence.candidate.030
+  ["En uggla hoar",3],
+  // Reviewed source soundplay.sv.sentence.candidate.031
+  ["Nallen sitter på stolen",4],
+  // Reviewed source soundplay.sv.sentence.candidate.032
+  ["Jag hittar min vante",4],
+  // Reviewed source soundplay.sv.sentence.candidate.033
+  ["Vi ritar ett hus",4],
+  // Reviewed source soundplay.sv.sentence.candidate.034
+  ["Mormor vattnar sina blommor",4],
+  // Reviewed source soundplay.sv.sentence.candidate.035
+  ["Pappa stänger den stora grinden",5],
+  // Reviewed source soundplay.sv.sentence.candidate.036
+  ["En mus springer fort",4],
+  // Reviewed source soundplay.sv.sentence.candidate.037
+  ["Mitt glas står här",4],
+  // Reviewed source soundplay.sv.sentence.candidate.038
+  ["Min lillebror kan simma",4],
+  // Reviewed source soundplay.sv.sentence.candidate.039
+  ["Den vita hunden sover",4],
+  // Reviewed source soundplay.sv.sentence.candidate.040
+  ["Vi ser en segelbåt",4],
 ];
 export const additionalSwedishSyllables: readonly (readonly [string, number, string])[] = [
   [
