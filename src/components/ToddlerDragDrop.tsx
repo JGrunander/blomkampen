@@ -83,7 +83,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
     if (newFilled.size !== filledSlots.size) setFilledSlots(newFilled);
   }, [guessedLetters, word]);
 
-  const rejectWrongDragEarly = alphabetRound || showSignToggle;
+  const keepWrongKeysVisible = alphabetRound || showSignToggle;
   const allSlotsFilled = word.split("").every((_, i) => filledSlots.has(i));
 
   // Auto-adjust rows (same as Keyboard)
@@ -131,15 +131,8 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
   useEffect(() => {
     if (!dragState || gameOver) return;
     const handleMove = (e: PointerEvent) => {
-      e.preventDefault();
       if (e.pointerId !== activePointer.current) return;
-      if (rejectWrongDragEarly && !word.includes(dragState.letter) &&
-          Math.hypot(e.clientX - dragState.x, e.clientY - dragState.y) >= 6) {
-        activePointer.current = null;
-        setDragState(null);
-        onGuess(dragState.letter);
-        return;
-      }
+      e.preventDefault();
       if (ghostRef.current) {
         ghostRef.current.style.left = `${e.clientX}px`;
         ghostRef.current.style.top = `${e.clientY}px`;
@@ -192,10 +185,10 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
       window.removeEventListener("pointerup", handleUp);
       window.removeEventListener("pointercancel", handleCancel);
     };
-  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound, rejectWrongDragEarly]);
+  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent, letter: string) => {
-    if (gameOver || activePointer.current !== null) return;
+    if (gameOver || activePointer.current !== null || !e.isPrimary || e.button !== 0) return;
     const hasUnfilledSlot = word.split("").some((ch, i) => ch === letter && !filledSlots.has(i));
     if (!hasUnfilledSlot && (word.includes(letter) || guessedLetters.has(letter))) return;
     e.preventDefault();
@@ -210,8 +203,8 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
     const isInWord = word.includes(letter);
     const allFilled = isInWord && !hasUnfilled;
 
-    if (!isInWord && guessedLetters.has(letter)) return rejectWrongDragEarly
-      ? "invisible"
+    if (!isInWord && guessedLetters.has(letter)) return keepWrongKeysVisible
+      ? "bg-muted text-muted-foreground opacity-50 border border-border cursor-not-allowed"
       : "bg-muted text-muted-foreground opacity-40 border border-border cursor-not-allowed";
     if (allFilled) {
       return "bg-gradient-to-br from-success via-success/90 to-emerald-400 text-white shadow-lg shadow-success/30 border border-success/50 ring-2 ring-success/20";
@@ -245,11 +238,11 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
       <div data-sign-round-answer="" className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
         {word.split("").map((letter, index) => {
           const isFilled = filledSlots.has(index);
-          const isHighlighted = dragState?.letter === letter && !isFilled;
+          const isHighlighted = !!dragState && !isFilled && (alphabetRound || dragState.letter === letter);
           return (
             <motion.div
               key={index}
-              ref={(el) => { if (el) slotRefs.current.set(index, el); }}
+              ref={(el) => { if (el) slotRefs.current.set(index, el); else slotRefs.current.delete(index); }}
               className={`
                 w-10 h-12 sm:w-12 sm:h-14 md:w-14 md:h-16
                 flex items-center justify-center
