@@ -5,16 +5,16 @@ on:
 permissions:
   contents: read
 env:
-  EXPECTED_COMMIT: '50482185248f7f1e64d91caadd69c27f51e29c8b'
+  EXPECTED_COMMIT: 'f4713ca2bf52b191998711bf332874b0644ea839'
   NODE_OPTIONS: --max-old-space-size=4096
 jobs:
-  live-syllables-5:
+  live-syllables-10:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '50482185248f7f1e64d91caadd69c27f51e29c8b'
+          ref: 'f4713ca2bf52b191998711bf332874b0644ea839'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -36,7 +36,7 @@ jobs:
           import { defineConfig } from '@playwright/test';
           export default defineConfig({testDir:'./e2e',fullyParallel:false,workers:1,timeout:65000,use:{baseURL:'https://blomkampen.joakimgrunander.workers.dev',viewport:{width:1180,height:820},headless:true,launchOptions:{args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-zygote']}}});
           EOF
-          npx --no-install playwright test --config playwright.live.config.ts e2e/svFiveSentenceActivation.spec.ts --grep 'syllables'
+          npx --no-install playwright test --config playwright.live.config.ts e2e/svFiveSentenceActivation.spec.ts --grep 'next ten syllables'
       - name: Confirm unchanged deployed commit after playback
         run: |
           curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "https://blomkampen.joakimgrunander.workers.dev/build-info.json?qa=$EXPECTED_COMMIT-final" -o /tmp/build-info.json
