@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { playableSoundRounds } from "../content/playableSoundRounds";
-import { objectSoundRounds } from "../content/objectSoundPlay";
+import { objectSound, objectSoundRounds } from "../content/objectSoundPlay";
 import { createSoundPlayDeck, soundRoundStage } from "../content/soundRoundQueue";
 import type { ContentLanguage } from "../content/validation";
 import type { SoundPlayRound } from "../content/swedishSoundPlayWords";
@@ -59,14 +59,22 @@ describe("Bornholmslek challenge-mode routing and listening safety", () => {
       expect(ordered.filter(row => soundRoundStage(row) === "removePart")).toHaveLength(removal.length);
       expect(soundRoundStage(ordered[0])).toBe("removePart");
     });
-    it(`${language} excludes natural weather and ticking sounds`, () => {
+    it(`${language} preserves the nine active sound identities and excludes weather, ticking and knocking`, () => {
       const soundRounds = objectSoundRounds(language);
-      expect(soundRounds).toHaveLength(10);
+      const active = ["phone", "piano", "drum", "clock", "flute", "siren", "engine", "guitar", "dog"];
+      expect(soundRounds).toHaveLength(active.length);
+      expect(soundRounds.map(round => round[3]?.clip)).toEqual(active);
+      expect(playableSoundRounds(language, "listen")).toEqual(soundRounds);
+      const alarmFamily = ["phone", "clock", "siren"];
       for (const round of soundRounds) {
-        expect(round[3]?.clip).toBeTruthy();
-        expect(["rain", "snowstorm", "ticking"]).not.toContain(round[3]!.clip);
+        expect(round[3]?.stage).toBe("listen");
+        expect(objectSound(language, round[1])?.clip).toBe(round[3]?.clip);
         expect(round[2]).toHaveLength(3);
         expect(new Set(round[2]).size).toBe(3);
+        expect(round[2]).toContain(round[1]);
+        const clips = round[2].map(word => objectSound(language, word)?.clip);
+        expect(clips.every(clip => clip !== undefined && active.includes(clip))).toBe(true);
+        expect(clips.filter(clip => clip !== undefined && alarmFamily.includes(clip)).length).toBeLessThanOrEqual(1);
       }
     });
   }

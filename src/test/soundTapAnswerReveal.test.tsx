@@ -26,6 +26,8 @@ it("shows a hint after two word-count mistakes and reveals the count only when s
   expect(hint()).toBeNull();
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
 
+  expect(check.hasAttribute('disabled')).toBe(true);
+  fireEvent.click(tap); // A second submitted attempt must have its own count.
   fireEvent.click(check);
   const replay = screen.getByRole("button", {name:"Hör meningen"});
   const offer = screen.getByRole("button", {name:"Visa ledtråd"});
@@ -42,7 +44,7 @@ it("shows a hint after two word-count mistakes and reveals the count only when s
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
   expect(screen.getByRole("button", {name:"Hör meningen"})).toBe(replay);
 
-  fireEvent.click(tap);
+  fireEvent.click(tap);fireEvent.click(tap);
   fireEvent.click(check);
   const reveal = screen.getByTestId("sound-play-revealed-answer");
   expect(reveal.textContent).toContain("Rätt!");
@@ -78,6 +80,8 @@ it("shows syllable colors on request and adds the count after a correct check", 
   fireEvent.click(tap);
   fireEvent.click(check);
   expect(screen.queryByRole("button", {name:"Visa ledtråd"})).toBeNull();
+  expect(check.hasAttribute('disabled')).toBe(true);
+  fireEvent.click(tap);
   fireEvent.click(check);
   expect(screen.getByTestId("flower")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", {name:"Visa ledtråd"}));
@@ -86,7 +90,7 @@ it("shows syllable colors on request and adds the count after a correct check", 
   expect(Array.from(hint.querySelectorAll(".sound-picture-syllable"), part => part.textContent)).toEqual(["ba", "nan"]);
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
 
-  fireEvent.click(tap);
+  fireEvent.click(tap);fireEvent.click(tap);
   fireEvent.click(check);
   const reveal = screen.getByTestId("sound-play-revealed-answer");
   expect(reveal.textContent).toContain("2 stavelser");
