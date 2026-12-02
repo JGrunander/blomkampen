@@ -13,14 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '9d7db58fed038918c569fa14caabfaa6c2162631'
+          ref: '3a7451a1fd7ccd24b7dd388f376a92c7a7fcd1d9'
           fetch-depth: 0
           persist-credentials: false
       - name: Confirm exact application candidate and no approved-bank changes
         run: |
           set -eu
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = '9d7db58fed038918c569fa14caabfaa6c2162631'
+          test "$(git rev-parse HEAD)" = '3a7451a1fd7ccd24b7dd388f376a92c7a7fcd1d9'
           git merge-base --is-ancestor '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD
           test -z "$(git diff --name-only '68ad92a9e759e71c05f687481a33bb5d407008d4' HEAD -- src/content/soundPlay/approved-banks)"
       - uses: actions/setup-node@v4
@@ -59,71 +59,11 @@ jobs:
         id: chromium
         if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         run: npx playwright install --with-deps chromium
-      - name: Existing start and sound layout regression
+      - name: Recheck persisted both-profile menu route
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         env:
           E2E_PRODUCTION: '1'
-        run: npx playwright test e2e/startChoice.spec.ts e2e/screenFit.spec.ts --grep 'younger suggestion|older suggestion|Bornholmslek has' --reporter=line
-      - name: Probe both actual menu paths with intercepted audio playback
-        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        env:
-          E2E_PRODUCTION: '1'
-        run: |
-          cat > e2e/sound-route-0246-probe.spec.ts <<'EOF'
-          import {test, expect} from '@playwright/test';
-          const labels: Record<string,string> = {phone:'Telefon',piano:'Piano',drum:'Trumma',clock:'Väckarklocka',flute:'Flöjt',siren:'Ambulans',engine:'Motorcykel',guitar:'Gitarr',dog:'Hund'};
-          for (const path of ['/?lang=sv','/dela?lang=sv']) {
-            test('Språklekar: menu, sound request, answer, next '+path, async ({page})=>{
-              test.setTimeout(65000);
-              await page.setViewportSize({width:1024,height:768});
-              await page.addInitScript(()=>{
-                localStorage.setItem('blomkampen.audioMuted','0');
-                const clips:string[]=[];
-                Object.defineProperty(window,'__qaClips',{value:clips});
-                HTMLMediaElement.prototype.play=function(){clips.push(this.src);return Promise.resolve();};
-                HTMLMediaElement.prototype.pause=function(){};
-              });
-              await page.goto(path);
-              const start=page.locator('[data-start-game="sound"]');
-              if(await start.isVisible()) await start.click();
-              else {
-                await page.getByRole('button',{name:'Spelinställningar'}).click();
-                await page.locator('.category-picker-trigger').click();
-                await page.getByRole('radio',{name:/Språklekar/}).click();
-                await page.locator('.category-picker-apply').click();
-              }
-              const dialog=page.locator('.sound-mode-dialog');
-              if(!await dialog.isVisible()){
-                if(!await page.locator('.bornholm-mode-trigger').isVisible()) await page.getByRole('button',{name:'Spelinställningar'}).click();
-                await page.locator('.bornholm-mode-trigger').click();
-              }
-              await dialog.locator('[data-practice-mode="listen"]').click();
-              const game=page.locator('[data-sound-play]');
-              await expect(game).toBeVisible();
-              await expect(game).toHaveAttribute('lang','sv');
-              await expect(game).toHaveAttribute('data-answer-kind','pictures');
-              await expect(game.locator('.sound-play-picture-card')).toHaveCount(3);
-              const clips=()=>page.evaluate(()=>(window as unknown as {__qaClips:string[]}).__qaClips);
-              const hear=game.getByRole('button',{name:'Hör ljudet',exact:true});
-              await hear.click();
-              await expect.poll(async()=> (await clips()).length,{timeout:15000}).toBeGreaterThan(0);
-              const first=(await clips()).at(-1)!;
-              const id=Object.keys(labels).find(key=>new RegExp('/'+key+'(?:[-.]|$)').test(first));
-              expect(id).toBeTruthy();
-              expect((await page.request.get(first)).ok()).toBe(true);
-              await game.getByRole('button',{name:labels[id!],exact:true}).click();
-              await expect(game.getByText('Rätt!',{exact:true})).toBeVisible();
-              const before=(await clips()).length;
-              await game.getByRole('button',{name:'Nästa',exact:true}).click();
-              await expect(game.getByText('Rätt!',{exact:true})).toHaveCount(0);
-              await expect(game.locator('.sound-play-picture-card')).toHaveCount(3);
-              await hear.click();
-              await expect.poll(async()=> (await clips()).length,{timeout:15000}).toBeGreaterThan(before);
-              expect((await clips()).at(-1)).not.toBe(first);
-            });
-          }
-          EOF
-          npx playwright test e2e/sound-route-0246-probe.spec.ts --reporter=line --trace=retain-on-failure
+        run: npx playwright test e2e/soundMenuRoute.spec.ts --reporter=line --trace=retain-on-failure
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
