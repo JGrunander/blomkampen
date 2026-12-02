@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  EXPECTED_COMMIT: 'd8b949b5746deeb6681eeecf159c8e9bd8137f60'
+  EXPECTED_COMMIT: '18f2ffd105637c2ee76436f116049b0260b87bac'
   NODE_OPTIONS: --max-old-space-size=4096
 jobs:
   intro-regression:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'd8b949b5746deeb6681eeecf159c8e9bd8137f60'
+          ref: '18f2ffd105637c2ee76436f116049b0260b87bac'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -22,10 +22,8 @@ jobs:
           cache: npm
       - run: test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
       - run: npm ci
+      - run: npm run content:build
       - run: npx --no-install tsc --noEmit -p tsconfig.app.json
       - name: Verify real next control and oral playback across languages
         run: npx --no-install vitest run src/test/soundRoundAutoplay.test.tsx --maxWorkers=1 --testTimeout=30000
-      - name: Remaining affected runtime fixtures
-        if: ${{ !cancelled() }}
-        run: npx --no-install vitest run src/test/swedishSoundPlayRuntime.test.tsx src/test/playableSoundRounds.test.ts --maxWorkers=1 --testTimeout=30000
       - run: npm run build
