@@ -708,5 +708,15 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
     "lokomotivet",
     5,
     "lo|ko|mo|ti|vet"
-  ]
+  ],
+  // Reviewed source soundplay.sv.syllables.candidate.001
+  ["tand",1,"tand"],
+  // Reviewed source soundplay.sv.syllables.candidate.002
+  ["sten",1,"sten"],
+  // Reviewed source soundplay.sv.syllables.candidate.003
+  ["ring",1,"ring"],
+  // Reviewed source soundplay.sv.syllables.candidate.004
+  ["mynt",1,"mynt"],
+  // Reviewed source soundplay.sv.syllables.candidate.005
+  ["puss",1,"puss"],
 ];

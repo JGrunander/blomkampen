@@ -3,20 +3,20 @@ import { readFileSync } from 'node:fs';
 
 type Task = { id: string; spokenPrompt: string; answer: number; answerUnits: string[] };
 type Spoken = { text: string; lang: string };
-const mode = 'sentence' as const;
 const normal = (text: string) => text.normalize('NFC').trim().replace(/[.!?]+$/u, '').trimEnd();
 const spokenCalls = (page: Page) => page.evaluate(() => (window as unknown as { __qaCountSpoken: Spoken[] }).__qaCountSpoken);
-const readBank = (start:number,end:number): Task[] => JSON.parse(readFileSync(
-  'src/content/soundPlay/sv-sentence-reviewed.json', 'utf8'
+const readBank = (mode:'sentence'|'syllables',start:number,end:number): Task[] => JSON.parse(readFileSync(
+  'src/content/soundPlay/sv-'+mode+'-reviewed.json', 'utf8'
 )).slice(start,end).map((row: {id:string; spokenText:string; correctCount:number; spokenUnits:string[]}) => ({
   id:row.id, spokenPrompt:row.spokenText, answer:row.correctCount, answerUnits:row.spokenUnits,
 }));
 
-for (const group of [{label:'first five',start:0,end:5,random:0.0073},{label:'next ten',start:5,end:15,random:0.007},{label:'next twenty-five',start:15,end:40,random:0.0059},{label:'next fifty',start:40,end:90,random:0.005}]) {
+for (const group of [{label:'first five',mode:'sentence',start:0,end:5,random:0.0073},{label:'next ten',mode:'sentence',start:5,end:15,random:0.007},{label:'next twenty-five',mode:'sentence',start:15,end:40,random:0.0059},{label:'next fifty',mode:'sentence',start:40,end:90,random:0.005},{label:'first five syllables',mode:'syllables',start:0,end:5,random:0.0071}] as const) {
+const mode = group.mode;
 for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
-  test(group.label+' activated Swedish sentences: Hear, facit and Next on '+route, async ({page}) => {
+  test(group.label+' activated Swedish '+(mode==='sentence'?'sentences':'syllables')+': Hear, facit and Next on '+route, async ({page}) => {
       test.setTimeout(65000);
-      const tasks = readBank(group.start,group.end);
+      const tasks = readBank(mode,group.start,group.end);
       await page.addInitScript((random) => {
         localStorage.setItem('blomkampen.audioIntroSeen','1');
         localStorage.setItem('blomkampen.audioMuted','0');
@@ -63,7 +63,7 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       await exercise.click();
       await expect(sound).toHaveAttribute('lang','sv');
       await expect(sound).toHaveAttribute('data-answer-kind','count');
-      const heading = 'Hur många ord hör du?';
+      const heading = mode==='sentence'?'Hur många ord hör du?':'Hur många stavelser hör du?';
       await expect(sound.getByRole('heading',{name:heading,exact:true})).toBeVisible();
       const identify = (speech?: Spoken) => tasks.find(t => speech?.lang === 'sv-SE' &&
         (normal(speech.text) === normal(t.spokenPrompt) || normal(speech.text).endsWith(' … '+normal(t.spokenPrompt))));
@@ -72,7 +72,7 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       const reveal = sound.getByTestId('sound-play-revealed-answer');
       await expect(reveal).toHaveCount(0);
       const beforeReplay = (await spokenCalls(page)).length;
-      await sound.getByRole('button',{name:'Hör meningen',exact:true}).click();
+      await sound.getByRole('button',{name:mode==='sentence'?'Hör meningen':'Hör ordet',exact:true}).click();
       await expect.poll(async () => (await spokenCalls(page)).length).toBeGreaterThan(beforeReplay);
       await expect.poll(async () => normal((await spokenCalls(page)).at(-1)?.text ?? '')).toBe(normal(task.spokenPrompt));
       const tap = sound.locator('.sound-play-count-tap');
@@ -86,7 +86,7 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       for(let i=0;i<task.answer;i++) await tap.click();
       await check.click();
       await expect(reveal).toBeVisible();
-      const unit = 'ord';
+      const unit = mode==='sentence'?'ord':task.answer===1?'stavelse':'stavelser';
       await expect(reveal.locator('strong')).toHaveText(task.answer+' '+unit);
       for(const part of task.answerUnits) await expect(reveal.getByText(part,{exact:true})).toBeVisible();
       const beforeNext = (await spokenCalls(page)).length;
