@@ -31,6 +31,10 @@ it('requires Norwegian number words on every foreign clue language and removes s
 it('keeps the tree article separate from the numeral and correctly separates German and Spanish sentences',()=>{
  const tree=entry('legacy.sv.0144.nb'),number=entry('math.cardinal.3.sv.nb');expect(tree.acceptedAnswers).toEqual(['ET TRE']);expect(number.acceptedAnswers).toEqual(['TRE']);expect(tree.conceptId).not.toBe(number.conceptId);
  expect(exerciseHint(publishedCatalog,tree,'de')?.hint).toContain('Ästen. Beginne');expect(exerciseHint(publishedCatalog,tree,'es')?.hint).toContain('ramas. Empieza');
+ const danishTree=exerciseHint(publishedCatalog,tree,'da')!;
+ expect(danishTree.hint).toContain('artiklen «et»');
+ expect(danishTree.vagueHint).toContain('artiklen «et»');
+ expect(exerciseHint(publishedCatalog,number,'da')?.hint).not.toContain('artiklen');
  for(const l of Object.keys(publishedCatalog.languageVariants)as (keyof typeof publishedCatalog.languageVariants)[]){const p=exerciseHint(publishedCatalog,tree,l)!;expect(p.hint).toContain('et');expect(p.vagueHint).toContain('et');}
 });
 
