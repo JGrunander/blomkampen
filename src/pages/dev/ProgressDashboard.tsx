@@ -24,7 +24,7 @@ type DayKey='ordinaryAdded'|'soundAdded';
 
 function TrendBars({days,kind,title}:{days:ProgressDay[];kind:DayKey;title:string}) {
  const max=Math.max(1,...days.map(row=>row[kind]??0));
- return <div className="space-y-2">
+ return <div className="min-w-0 space-y-2">
   <h4 className="font-semibold text-sm">{title}</h4>
   <div className="overflow-x-auto pb-1">
    <div className="flex w-max min-w-full items-end justify-between gap-2" role="img" aria-label={title+' per kalenderdag i Sverige; streck betyder att mätning saknas'}>
