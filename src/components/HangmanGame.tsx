@@ -38,6 +38,7 @@ import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
+import HintLanguageSelector from "./HintLanguageSelector";
 import CharacterPortrait, { portraitIdForEntry, portraitIdForMedia } from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
 import SilhouetteHelp from "./SilhouetteHelp";
@@ -471,6 +472,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Sound play keeps its own scale; ordinary word-game zoom is preserved.
   const [soundPlayScale, setSoundPlayScale] = useState(100);
   const smallScreenQuery = '(max-width: 767px)';
+  const landscapeClueQuery = '(min-width: 768px) and (min-height: 500px) and (orientation: landscape)';
+  const [landscapeClue, setLandscapeClue] = useState(() => window.matchMedia(landscapeClueQuery).matches);
+  useEffect(() => {
+    const media = window.matchMedia(landscapeClueQuery);
+    const update = () => setLandscapeClue(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, [landscapeClueQuery]);
   const [smallScreen, setSmallScreen] = useState(() => window.matchMedia(smallScreenQuery).matches);
   useEffect(() => {
     const media = window.matchMedia(smallScreenQuery);
@@ -1215,8 +1225,19 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       onNewWord={handleNewWord} canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
   );
 
+  const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
+  const transformed = showHint && !isSignAlphabet
+    ? translatedHint.translationAvailable
+      ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint)
+      : translatedHint
+    : null;
+  const displayedHint = isSignAlphabet ? translatedHint.hint : transformed?.hint;
+  const availableHintLanguages = soundPlay ? [] : languageOptions
+    .filter(option => getHintInLanguage(currentWord, language, option.code).translationAvailable)
+    .map(option => option.code);
+
   return (
-    <div data-screen-layout={screenFit.large ? "large" : "mobile"} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && <GameStartChoice
         language={language}
         onOpenChange={setStartDialogOpen}
@@ -1472,6 +1493,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             onToddlerInputModeChange={setToddlerInputMode}
           />}
           </div></div>
+          {landscapeClue && !soundPlay && showHint && displayedHint && (
+            <HintLanguageSelector
+              available={availableHintLanguages}
+              hintLanguage={hintLanguage}
+              uiLanguage={language}
+              onHintLanguageChange={setHintLanguage}
+            />
+          )}
 </motion.div>
         </div>
 
@@ -1479,29 +1508,21 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
-            {(() => {
-              // Get hint in the selected hint language
-              const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
-              
-              const transformed = showHint && !isSignAlphabet
-                ? translatedHint.translationAvailable ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint) : translatedHint
-                : null;
-              return (
-                <HintCard hideWordClass partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
-                  lyricPrompt={currentWord.exerciseType==='nursery-lyric'?renderLyricGap(currentWord.lyricPrompt,currentWord.word,guessedLetters,gameOver):undefined}
-                  lyricSongTitle={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricSongTitle:undefined}
-                  lyricLanguage={inputLanguage}
+            <HintCard hideWordClass partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
+              lyricPrompt={currentWord.exerciseType==='nursery-lyric'?renderLyricGap(currentWord.lyricPrompt,currentWord.word,guessedLetters,gameOver):undefined}
+              lyricSongTitle={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricSongTitle:undefined}
+              lyricLanguage={inputLanguage}
 
-                  hint={isSignAlphabet ? translatedHint.hint : transformed?.hint}
-                  category={transformed?.category || translatedHint.category}
-                  language={language} 
-                  availableHintLanguages={languageOptions.filter(l=>getHintInLanguage(currentWord,language,l.code).translationAvailable).map(l=>l.code)}
-                  hintLanguage={hintLanguage}
-                  onHintLanguageChange={setHintLanguage}
-                  showHint={showHint}
-                />
-              );
-            })()}
+              hint={displayedHint}
+              category={transformed?.category || translatedHint.category}
+              language={language} 
+              availableHintLanguages={availableHintLanguages}
+              hintLanguage={hintLanguage}
+              onHintLanguageChange={landscapeClue ? undefined : setHintLanguage}
+              compactLandscape={landscapeClue}
+              showHint={showHint}
+            />
+
             
           </div>
           <div className="contents">

@@ -1843,3 +1843,25 @@ button[data-undo-glow="true"] > svg {
     opacity: .65;
   }
 }
+
+/* Tablet landscape: language selection lives in the settings row. */
+.word-game-shell[data-compact-clue="true"] .hint-shell.hint-shell {
+  width: min(100%, 66rem);
+  max-width: 100% !important;
+}
+.word-game-shell[data-compact-clue="true"] .game-hint-card.game-hint-card[data-clue-design="3c"] {
+  width: 100%;
+  max-width: 100%;
+  padding: .5rem .75rem;
+}
+.word-game-shell[data-compact-clue="true"] .hint-card-body.hint-card-body {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.word-game-shell[data-compact-clue="true"] .hint-card-body.hint-card-body > p {
+  flex: 1 1 auto;
+  text-align: start;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
