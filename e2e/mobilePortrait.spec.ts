@@ -6,7 +6,8 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   await page.goto('/?lang=sv&entry=legacy.sv.0000');
   const card=page.locator('.game-hint-card');
   await expect(card).toBeVisible();
-  await expect(page.locator('.game-content')).toHaveCSS('transform','matrix(0.9, 0, 0, 0.9, 0, 0)');
+  await expect(page.locator('.word-game-shell')).toHaveAttribute('data-screen-layout','mobile');
+  await expect(page.locator('[data-game-keyboard]')).toBeVisible();
   const bounds=await card.boundingBox();
   expect(bounds!.x).toBeGreaterThanOrEqual(0);
   expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(viewport.width);

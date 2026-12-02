@@ -5,7 +5,9 @@ import ScriptKeyboard from '@/components/ScriptKeyboard';
 import HangmanGame from '@/components/HangmanGame';
 import { MemoryRouter } from 'react-router-dom';
 
-vi.mock('@/content/runtime', () => ({ publishedWords: (language: string) => [{
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: (language: string) => [{
   word: language === 'ko' ? '가나다' : '日月火', hint: 'Test', category: 'Natur', difficulty: 'easy',
 }] }));
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });

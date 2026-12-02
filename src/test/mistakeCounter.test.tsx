@@ -5,7 +5,10 @@ import { MemoryRouter } from 'react-router-dom';
 import HangmanGame from '@/components/HangmanGame';
 import type { ContentLanguage } from '@/content/validation';
 
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('framer-motion', () => {
@@ -53,7 +56,8 @@ describe('mistake counter accessibility and motion', () => {
     dots.forEach((dot, index) => {
       expect(motionOf(dot).animate).toEqual(value ? { scale: 1 } : index === 3 ? { scale: [1, 1.4, 1] } : {});
       expect(motionOf(dot).transition).toEqual({ duration: value ? 0 : 0.3 });
-      expect(dot.classList.contains('from-red-600')).toBe(index < 4);
+      expect(dot.classList.contains('bg-red-600')).toBe(index < 4);
+      expect(dot.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(index < 4 ? 1 : 0);
     });
     const counter = screen.getByRole('img', { name: 'Wrong: 4 / 6' });
     if (value) { expect(motionOf(counter).initial).toBe(false); expect(motionOf(counter).transition).toEqual({ duration: 0 }); }
@@ -79,7 +83,8 @@ describe('mistake counter accessibility and motion', () => {
     expect(screen.getByRole('img', { name: 'Wrong: 4 / 5' })).toBeInTheDocument();
     dots.forEach((dot, index) => {
       expect(motionOf(dot).animate).toEqual({ scale: 1 });
-      expect(dot.classList.contains('from-red-600')).toBe(index < 4);
+      expect(dot.classList.contains('bg-red-600')).toBe(index < 4);
+      expect(dot.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(index < 4 ? 1 : 0);
     });
   });
 });
