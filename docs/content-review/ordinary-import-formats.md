@@ -34,3 +34,13 @@ Planen visar källradens SHA-256, föreslagna före-/eftervärden, oförändrade
 Kör `node --test scripts/plan-icelandic-ordinary-import.test.cjs` för båda språkriktningarna, schemafält, idempotens och avvisningar. De åtta första befintliga orden i #378:s granskningsurval användes i en förhandskontroll med svenska referensposter ur byggd katalog. Språkaktivering och oberoende granskning är fortsatt öppna.
 
 Separata `translations`-filer kan anges efter källbanken. Planeraren matchar stabilt ID, begrepp och visningsord. En andra fil får inte skriva över en ledtråd med annan text. För `icelandic-23.json` hör fyra stödfiler till samma 16 ord. Källinventeringen matchade 160 par på tio språk. Förhandskontrollen placerade alla 16 ID:n `is.ordinary.23.01`–`is.ordinary.23.16` i rättningskön eftersom den byggda katalogen saknar verifierade svenska ordposter med exakt samma begrepps-ID. Nästa steg är att pröva varje svensk begreppskoppling före ett nytt importförsök.
+
+### Reproducera de åtta referensposterna
+
+```sh
+npm run content:build
+node scripts/plan-icelandic-ordinary-import.cjs docs/content-review/icelandic-ordinary-pilot-ids.json content/source/icelandic-01.json content/source/icelandic-02.json
+node --test scripts/check-icelandic-ordinary-pilot.cjs
+```
+
+Pilotprovet använder den byggda katalogen och spelets verkliga uppslag för både svensk ledtråd till isländskt svar och isländsk ledtråd till svenskt svar. Det verifierar åtta bestämda svenska ID, facit och att en andra import ger noll ändringar. De isländska posterna får publicerad status enbart i testets minne för att pröva den omvända uppslagningen. Den publika språkgrinden, källfilerna och den byggda katalogen påverkas inte av provet.
