@@ -1,0 +1,57 @@
+name: Ordinary focused fixture verification 0416
+on:
+  push:
+    branches: ['draft/ordinary-fixture-runner-20261202-0416']
+permissions:
+  contents: read
+jobs:
+  affected-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'dee8c2c35e54c4a251d8871de73e0fd245851414'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application and test-only delta
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 'dee8c2c35e54c4a251d8871de73e0fd245851414'
+          test "$(git rev-parse HEAD^)" = 'bb243a996812d487e41a3ca32c22cb2fc9aa1184'
+          test -z "$(git diff --name-only HEAD^ HEAD -- . ':!e2e/shared-game.spec.ts' ':!src/test/*.test.tsx')"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build production app and content
+        id: app
+        run: npm run build
+      - name: Re-test the changed ordinary game fixtures
+        run: >-
+          npx --no-install vitest run --maxWorkers=2
+          src/test/audioControlSync.test.tsx src/test/gameFullscreen.test.tsx
+          src/test/infoReadingRegion.test.tsx src/test/wordMaskDescription.test.tsx
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        id: chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Ordinary German and character keyboard paths
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: >-
+          npx --no-install playwright test --workers=2 --fully-parallel --reporter=list
+          e2e/shared-game.spec.ts -g 'same game starts and wins in (de|ja|ko|zh-Hans)$|expanded vocabulary can be solved in de$'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ordinary-fixture-followup-chromium
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
