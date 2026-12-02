@@ -1,0 +1,65 @@
+name: Spraklekar targeted broad regression QA 0446
+on:
+  push:
+    branches: ['draft/spraklekar-broad-regressions-runner-20261202-0446']
+permissions:
+  contents: read
+jobs:
+  affected-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '8305f31504422baa99d43e8501b3e0cea574d144'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application and test-only delta
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '8305f31504422baa99d43e8501b3e0cea574d144'
+          test "$(git rev-parse HEAD^)" = 'bb243a996812d487e41a3ca32c22cb2fc9aa1184'
+          test -z "$(git diff --name-only HEAD^ HEAD -- . ':!src/test/*.test.tsx' ':!src/test/*.test.ts')"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate content
+        run: npm run content:build
+      - name: TypeScript
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Re-test affected sound and beginner regressions
+        if: ${{ !cancelled() }}
+        run: >-
+          npx --no-install vitest run --maxWorkers=2
+          src/test/soundChallengeMutedVoiceRace.test.tsx
+          src/test/soundChallengePictureReplay.test.tsx
+          src/test/objectSoundPlay.test.ts
+          src/test/objectSoundLegacyEntrypoints.test.ts
+          src/test/objectSoundPlayRuntime.test.tsx
+          src/test/beginnerKeyboardPhysical.test.tsx
+      - name: Build production app
+        id: app
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        id: chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Menu to sound answer and next on both profiles
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx --no-install playwright test --workers=2 --reporter=list e2e/soundMenuRoute.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: spraklekar-broad-regressions-chromium
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
