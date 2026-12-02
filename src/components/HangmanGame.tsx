@@ -427,6 +427,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const [toddlerMode, setToddlerMode] = useState(false);
   const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard" | null>(null);
   const [signAlphabetDragMode, setSignAlphabetDragMode] = useState(true);
+  const [wordWithoutFailure, setWordWithoutFailure] = useState(false);
   const [signWithoutFailure, setSignWithoutFailure] = useState(initialWithoutFailure ?? false);
   const [hasSharedMistakeSettings, setHasSharedMistakeSettings] = useState(false);
   const [sharedMistakesLocked, setSharedMistakesLocked] = useState(false);
@@ -671,13 +672,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const babblarnaWithoutFailure = canonicalCategory === "Babblarna" && !babblarnaMistakes;
   const useSharedMistakeMode = initialWithoutFailure !== undefined || initialMistakeSettingsLocked !== undefined || hasSharedMistakeSettings;
   const useNoMistakesToggle = isSignCategory || useSharedMistakeMode;
-  const withoutFailure = useNoMistakesToggle ? signWithoutFailure : babblarnaWithoutFailure;
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
   const buildingId = currentWord.exerciseType === 'building-image' ? (currentWord.requiredMediaId ?? currentWord.entryId?.replace(/\.[^.]+$/, '')) : undefined;
   const buildingImage = buildingId ? buildingMedia[buildingId] : undefined;
   const characterId = portraitIdForMedia(currentWord.requiredMediaId) ?? (currentWord.exerciseType === "character-image" ? portraitIdForEntry(currentWord.entryId) : undefined);
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
+  const useWordMistakeMode = !isCurrentWordSpecial && !useSharedMistakeMode;
+  const withoutFailure = useNoMistakesToggle ? signWithoutFailure
+    : useWordMistakeMode ? wordWithoutFailure : babblarnaWithoutFailure;
   // Babblarna only counts mistakes when explicitly enabled.
   const gameLost = !isEmptyWord && (!withoutFailure && (isSignCategory || canonicalCategory === "Babblarna" || !isCurrentWordSpecial)) && wrongGuesses >= maxWrongGuesses;
   const gameOver = isEmptyWord || gameWon || gameLost;
@@ -719,7 +722,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const newWordUndo = useNewWordUndo<ReturnType<typeof captureRound>>(JSON.stringify([
     language, difficulty, wordFilter, soundPlay, soundPlayMode, hintLanguage,
     maxWrongGuesses, toddlerMode, toddlerInputMode, signAlphabetDragMode,
-    signWithoutFailure, babblarnaMistakes, isSuperHard, customWords,
+    signWithoutFailure, babblarnaMistakes, wordWithoutFailure, isSuperHard, customWords,
   ]));
   const skipRestoredOutcome = useRef(false);
   const startNewGame = useCallback(() => {
@@ -1468,8 +1471,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             maxWrongGuesses={maxWrongGuesses}
             withoutFailure={withoutFailure}
             mistakesLocked={mistakeSettingsLocked}
-            onWithoutFailureChange={useNoMistakesToggle || canonicalCategory === "Babblarna" ? value => {
+            onWithoutFailureChange={useNoMistakesToggle || useWordMistakeMode || canonicalCategory === "Babblarna" ? value => {
               if (mistakeSettingsLocked) return;
+              if (useWordMistakeMode) {
+                setWordWithoutFailure(value);
+                setGuessedLetters(previous => new Set([...previous].filter(letter => currentWord.word.includes(letter))));
+                setWrongGuesses(0);
+                return;
+              }
               if (useNoMistakesToggle) setSignWithoutFailure(value);
               else setBabblarnaMistakes(!value);
               setGuessedLetters(new Set());
@@ -1811,7 +1820,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   <WordDisplay language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
                   {/* Wrong guesses counter - hidden for special categories */}
-                  {(isSignCategory ? !withoutFailure : !isCurrentWordSpecial) && (
+                  {(!withoutFailure && (isSignCategory || !isCurrentWordSpecial)) && (
                   <motion.div 
                     className="flex shrink-0 flex-col items-center gap-1 sm:gap-1.5 sm:-translate-x-4"
                     role="img"
