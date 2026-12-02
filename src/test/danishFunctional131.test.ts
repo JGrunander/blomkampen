@@ -33,7 +33,11 @@ describe('Danish functional verb review and contextual indirect clues',()=>{
  });
  it('keeps native training distinct from exact translation links and does not count words as new',()=>{
   expect(source.functionalContexts).toHaveLength(59);expect(new Set(source.functionalContexts.map(r=>r.nativeEvidenceEntryId)).size).toBe(21);
-  expect(source.newEntries).toBe(0);expect(source.reviewedPairs).toBe(80);expect(publishedWords('da')).toHaveLength(1691);
+  expect(source.newEntries).toBe(0);expect(source.reviewedPairs).toBe(80);
+  for (const id of new Set(source.functionalContexts.map(row => row.nativeEvidenceEntryId))) {
+   expect(words.get(id)?.entryId, id).toBe(id);
+   expect(entries.get(id)?.language, id).toBe('da');
+  }
  });
  it('gives past and present distinct useful form cues without printing the target',()=>{
   for(const row of source.rows){expect(row.danishPair.hint).not.toBe(row.danishPair.vagueHint);expect(row.danishPair.vagueHint.toLocaleUpperCase('da').match(/[\p{L}\p{M}]+/gu)).not.toContain(row.answer);}

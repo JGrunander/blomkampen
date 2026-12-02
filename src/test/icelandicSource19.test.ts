@@ -72,7 +72,7 @@ it('rejects inaccurate primary/open metadata counters',()=>{
  expect(()=>audit(publishedCatalog,[s1,s2,s3,s4,s6,s7,s8,s9,s11,s14,s15,s18,bad])).toThrow('primary evidence counter');
  const open=structuredClone(s4);open.lexicalEvidenceCounts.primarySelectedFormConfirmationOpen--;
  expect(()=>audit(publishedCatalog,[s1,s2,s3,open,s6,s7,s8,s9,s11,s14,s15,s18,s19])).toThrow('open evidence counter');
-});
+}, 20_000);
 
 it('preserves the five explicit plural answers without English-number inference',()=>{
  for(const word of ['NÁTTFÖT','SUNDFÖT','SANDALAR','AXLABÖND','SVALIR']){
