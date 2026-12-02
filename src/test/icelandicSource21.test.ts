@@ -42,7 +42,13 @@ for(const row of s5.rows){
  for(const locale of s5.clueLocales)it(`uses the real ${locale} resolver for grammar ${row.displayWord}`,()=>{
   const e=grammar.entries.find((e:{entryId:string})=>e.entryId===row.entryId);
   const pair=exerciseHint(publishedCatalog,e,locale);expect(pair).toEqual(row.pairs[locale as keyof typeof row.pairs]);
-  expect(pair.hint).toContain(row.parentLemma);expect(pair.hint).toContain(row.context);expect(pair.vagueHint).toContain(row.context);expect(pair.hint).not.toBe(pair.vagueHint);
+  if (row.displayWord === row.parentLemma) {
+   expect(pair.hint.match(/[\p{L}\p{M}]+/gu)).not.toContain(row.displayWord);
+   expect(pair.vagueHint.match(/[\p{L}\p{M}]+/gu)).not.toContain(row.displayWord);
+  } else {
+   expect(pair.hint).toContain(row.parentLemma);
+  }
+  expect(pair.hint).toContain(row.context);expect(pair.vagueHint).toContain(row.context);expect(pair.hint).not.toBe(pair.vagueHint);
   expect(pair.vagueHint).toContain(row.reusedSemanticFragments[locale as keyof typeof row.reusedSemanticFragments]);
  });
 }
