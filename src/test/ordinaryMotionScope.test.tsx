@@ -14,7 +14,7 @@ vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrec
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); });
 
 describe('ordinary game reduced motion scope', () => {
-  it('updates the live page transition without resetting zoom', () => {
+  it('keeps the page zoom stable without animating geometry when the motion preference changes', () => {
     let matches = false;
     const listeners = new Set<() => void>();
     vi.spyOn(window, 'matchMedia').mockImplementation(() => ({ get matches() { return matches; }, media: '', onchange: null,
@@ -26,11 +26,11 @@ describe('ordinary game reduced motion scope', () => {
     ]} /></MemoryRouter>);
     const content = container.querySelector<HTMLElement>('.game-content')!;
     const zoom = content.style.transform;
-    expect(content.style.transition).toContain('transform');
+    expect(content.style.transition).toBe('none');
     act(() => { matches = true; listeners.forEach(fn => fn()); });
     expect(content.style.transition).toBe('none'); expect(content.style.transform).toBe(zoom);
     act(() => { matches = false; listeners.forEach(fn => fn()); });
-    expect(content.style.transition).toContain('transform'); expect(content.style.transform).toBe(zoom);
+    expect(content.style.transition).toBe('none'); expect(content.style.transform).toBe(zoom);
   });
 
   it('has scoped media rules stopping CSS animation and transition without resetting layout', () => {
