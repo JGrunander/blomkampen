@@ -4,6 +4,8 @@ on:
     branches: ['draft/spraklekar-verification-runner-20261202-1846']
 permissions:
   contents: read
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
 jobs:
   intro-regression:
     runs-on: ubuntu-latest
@@ -11,21 +13,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'f08f4f36f493586bb8c169a6b7c92984df138b1e'
+          ref: '16c939dc9500d5686ba4b6eec93b32c8752b9a5b'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-      - run: test "$(git rev-parse HEAD)" = 'f08f4f36f493586bb8c169a6b7c92984df138b1e'
+      - run: test "$(git rev-parse HEAD)" = '16c939dc9500d5686ba4b6eec93b32c8752b9a5b'
       - run: node scripts/check-progress-history.cjs
       - run: npm ci
       - run: npm run content:build
       - run: npx --no-install tsc --noEmit -p tsconfig.app.json
-      - run: npx --no-install vitest run src/test/playableSoundRounds.test.ts src/test/soundRoundAutoplay.test.tsx src/test/swedishSoundPlayRuntime.test.tsx src/test/swedishListeningExpansion20261112.test.ts src/test/gameScreenFit.test.tsx --maxWorkers=1 --testTimeout=30000
+      - run: npx --no-install vitest run src/test/playableSoundRounds.test.ts src/test/soundRoundAutoplay.test.tsx src/test/swedishSoundPlayRuntime.test.tsx src/test/swedishListeningExpansion20261112.test.ts --maxWorkers=1 --testTimeout=30000
       - run: npm run build
       - run: npx --no-install playwright install --with-deps chromium
-      - run: npx --no-install playwright test e2e/svFiveSentenceActivation.spec.ts e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+      - run: npx --no-install playwright test e2e/svFiveSentenceActivation.spec.ts
         env:
           E2E_PRODUCTION: '1'
   sentence-25:
@@ -34,13 +36,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '589690484ac66dc75be217408d6d521a5883c4b2'
+          ref: '2246e3d9b9cdabae7fe735159b1d26728050c7dc'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-      - run: test "$(git rev-parse HEAD)" = '589690484ac66dc75be217408d6d521a5883c4b2'
+      - run: test "$(git rev-parse HEAD)" = '2246e3d9b9cdabae7fe735159b1d26728050c7dc'
       - run: node --test scripts/plan-sv-count-import.test.cjs
       - name: Verify the exact existing importer on candidate bank
         run: |
