@@ -6,8 +6,9 @@ describe("environmental sound tasks", () => {
   for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
     it(language + ": every selectable picture can play its own sound", () => {
       const rounds = objectSoundRounds(language);
-      expect(rounds).toHaveLength(10);
-      expect(new Set(rounds.map(round => round[1])).size).toBe(10);
+      expect(rounds).toHaveLength(9);
+      expect(new Set(rounds.map(round => round[1])).size).toBe(9);
+      expect(rounds.map(round => round[3]?.clip).sort()).toEqual(["clock","dog","drum","engine","flute","guitar","phone","piano","siren"]);
       for (const [, answer, choices, activity] of rounds) {
         expect(choices.filter(choice => choice === answer)).toHaveLength(1);
         expect(new Set(choices).size).toBe(3);
@@ -15,7 +16,7 @@ describe("environmental sound tasks", () => {
         expect(objectSound(language, answer)?.clip).toBe(activity?.clip);
         for (const choice of choices) expect(objectSound(language, choice)?.clip).toBeTruthy();
       }
-      expect(rounds.some(round => ["rain", "snowstorm", "ticking"].includes(round[3]?.clip ?? ""))).toBe(false);
+      expect(rounds.some(round => ["rain", "snowstorm", "ticking", "knock"].includes(round[3]?.clip ?? ""))).toBe(false);
       expect(rounds.every(round => round[2].every(choice => objectSound(language, choice) !== undefined))).toBe(true);
       const similar = new Set(["phone", "clock", "siren"]);
       for (const round of rounds) expect(round[2].filter(choice => similar.has(objectSound(language, choice)?.clip ?? "")).length).toBeLessThanOrEqual(1);
@@ -32,6 +33,7 @@ describe("environmental sound tasks", () => {
   it("keeps ordinary snow and unrelated vocabulary outside the environmental bank", () => {
     expect(objectSound("sv", "Snö")).toBeUndefined();
     expect(objectSound("sv", "Regn")).toBeUndefined();
+    expect(objectSound("sv", "Dörr")).toBeUndefined();
     expect(objectSound("sv", "Snöstorm")).toBeUndefined();
     expect(objectSound("sv", "Klocka")).toBeUndefined();
     expect(objectSound("sv", "Väckarklocka")?.clip).toBe("clock");

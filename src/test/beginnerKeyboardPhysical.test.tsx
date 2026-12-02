@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
@@ -5,6 +6,10 @@ import { beginnerChoices } from "@/content/beginnerWords";
 import { playBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 
+vi.mock("@/content/soundRoundQueue", async original => ({
+  ...await original<typeof import("@/content/soundRoundQueue")>(),
+  shuffled: <T,>(items: readonly T[]) => [...items],
+}));
 vi.mock("@/utils/speechHelper", () => ({
   speakText: vi.fn(async () => "spoken"),
   cancelSpeech: vi.fn(),
@@ -24,8 +29,8 @@ vi.mock("@/components/WordDisplay", () => ({
     </div>,
 }));
 vi.mock("@/components/Keyboard", () => ({
-  default: ({ visibleLetters }: { visibleLetters: ReadonlySet<string> }) =>
-    <div data-testid="beginner-keys">{Array.from(visibleLetters).sort().join("")}</div>,
+  default: ({ visibleLetters, newWordControl }: { visibleLetters: ReadonlySet<string>; newWordControl?: ReactNode }) =>
+    <><div data-testid="beginner-keys">{Array.from(visibleLetters).sort().join("")}</div>{newWordControl}</>,
 }));
 
 describe("Blomkampen nybörjare – actual beginner page keyboard routing", () => {
