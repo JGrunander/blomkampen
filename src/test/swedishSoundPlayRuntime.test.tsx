@@ -44,8 +44,10 @@ it("lets a child hear a whole sentence, count, retry and move to the next one", 
   const tap = () => fireEvent.click(screen.getByRole("button", { name: /Tryck här/ }));
   const check = () => fireEvent.click(screen.getByRole("button", { name: "Kolla svaret" }));
   tap(); check();
-  expect(screen.getByText("1 gång")).toBeTruthy();
-  tap(); check();
+  expect(screen.getByText("Försök igen!")).toBeTruthy();
+  expect(screen.getByText("0 gånger")).toBeTruthy();
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  tap(); tap(); check();
   expect(screen.getByText("Rätt!")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
   expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Jag ser dig"), "sv");
@@ -59,9 +61,9 @@ it("keeps Next visible and restores the previous count through the separate undo
   fireEvent.click(next);
   expect(screen.getByRole("button", { name: "Nästa" })).toBe(next);
   expect(screen.getByText("0 gånger")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Ångra", exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: /^Ångra$/u }));
   expect(screen.getByText("1 gång")).toBeTruthy();
-  expect(screen.queryByRole("button", { name: "Ångra", exact: true })).toBeNull();
+  expect(screen.queryByRole("button", { name: /^Ångra$/u })).toBeNull();
 });
 
 it("keeps a muted listening round silent and shows how to enable playback", () => {
