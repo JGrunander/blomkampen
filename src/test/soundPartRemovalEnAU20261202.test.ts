@@ -14,6 +14,8 @@ describe("explicit en-AU open compound boundaries", () => {
     for (const compound of ["music  box", "music\tbox", "music-box"]) expect(hasExactPartRemovalBoundary(compound, "music", "box", "en-AU")).toBe(false);
     expect(hasExactPartRemovalBoundary("music box", "us", "mic box", "en-AU")).toBe(false);
     expect(hasExactPartRemovalBoundary("music box", "music", "cat", "en-AU")).toBe(false);
+    expect(hasExactPartRemovalBoundary("music box", "music ", "box", "en-AU")).toBe(false);
+    expect(hasExactPartRemovalBoundary("music box", "music", " box", "en-AU")).toBe(false);
     expect(hasExactPartRemovalBoundary("toy music box", "toy", "music box", "en-AU")).toBe(false);
     expect(hasExactPartRemovalBoundary("music box", "", "music box", "en-AU")).toBe(false);
   });
