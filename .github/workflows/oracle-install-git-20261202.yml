@@ -1,0 +1,45 @@
+name: Oracle · installera Git
+
+on:
+  push:
+    branches:
+      - maintenance/oracle-install-git-20261202
+    paths:
+      - '.github/workflows/oracle-install-git-20261202.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oracle-verifiering-git-install
+  cancel-in-progress: false
+
+jobs:
+  install-and-checkout:
+    runs-on: [self-hosted, Linux, X64, oracle-verifiering]
+    timeout-minutes: 10
+    steps:
+      - name: Installera git-core från serverns paketkällor
+        shell: bash
+        run: |
+          if ! command -v git >/dev/null; then
+            command -v dnf
+            if [ "$(id -u)" -eq 0 ]; then
+              dnf -y --setopt=install_weak_deps=False --setopt=max_parallel_downloads=1 --setopt=tsflags=nodocs install git-core
+            else
+              sudo -n dnf -y --setopt=install_weak_deps=False --setopt=max_parallel_downloads=1 --setopt=tsflags=nodocs install git-core
+            fi
+          fi
+          /usr/bin/git --version
+
+      - name: Hämta projektet från GitHub
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: oracle-git-verification
+
+      - name: Kontrollera att exakt commit hämtades med Git
+        shell: bash
+        run: |
+          test "$(git -C oracle-git-verification rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C oracle-git-verification log -1 --format='%h'
