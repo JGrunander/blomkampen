@@ -22,3 +22,13 @@ node --test scripts/plan-ordinary-import.test.cjs
 ```
 
 Standardläget visar ändringar, identiska ID och avvisningar. En godkänd plan kan exporteras till en separat kandidatfil. Nya rader får granskningsstatus `draft`. Ett befintligt ID med ändrad betydelse eller ledtråd kräver granskning av skillnaden. Samma normaliserade huvudsvar under två ID kräver beslut om dubblett eller skild betydelse. Befintliga kategorier, språkdefinitioner och ledtrådssamlingar skyddas mot tysta ersättningar. Granska ordnivå och faktisk spelväg separat före integration. Specialformaten i tabellen behöver egna adaptrar.
+
+## Isländsk källbank i två språkriktningar
+
+Kör `node scripts/plan-icelandic-ordinary-import.cjs selection.json content/source/icelandic-01.json content/source/icelandic-02.json`. `selection.json` är en JSON-lista med redan författade stabila ID:n. Standardläget läser katalogen och källorna och skriver enbart en granskningsrapport till stdout. Verktyget och testerna behöver samma `scripts/content-tools.cjs` och katalogstruktur som den vanliga importplaneraren.
+
+Referensraden `is.ordinary.01.11` från `content/source/icelandic-01.json` har facit EPLI, kategori `food`, ordklass substantiv och nivå Lätt. Den mappar till en ordrad med granskningsstatus `draft` och till den befintliga svenska ordposten `legacy.sv.0087` med samma begrepps-ID `core.apple`. Första språkriktningen läser svenska ledtrådar från den isländska källraden. Den andra redovisar en föreslagen ändring för isländska ledtrådar på den svenska posten. Det behövs ingen bild eller ljudfil för typen `vocabulary`. Ord- och ledtrådsval, tangentbord, röst och frågekö följer aktiveringskraven i #378 och #385. Den vanliga katalogens validering tillåter ännu inte `is` som språk eller tangentbord.
+
+Planen visar källradens SHA-256, föreslagna före-/eftervärden, oförändrade ID, avvisade ID med skäl och öppna krav. Samma ID eller normaliserade huvudsvar kan inte läggas till två gånger. Tvetydiga svenska begreppslänkar och befintliga isländska ledtrådar med annat innehåll avvisas för individuell granskning. Källraderna bevaras i sin ursprungliga form. Rapporten ändrar varken katalogfiler, spelmeny, granskningsbeslut eller aktivering.
+
+Kör `node --test scripts/plan-icelandic-ordinary-import.test.cjs` för båda språkriktningarna, schemafält, idempotens och avvisningar. De åtta första befintliga orden i #378:s granskningsurval användes i en förhandskontroll med svenska referensposter ur byggd katalog. Språkaktivering och oberoende granskning är fortsatt öppna.
