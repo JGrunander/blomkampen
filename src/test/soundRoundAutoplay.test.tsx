@@ -17,7 +17,7 @@ const languages:ContentLanguage[]=['sv','en','fi','nb','da','de','es','fr','sr',
 let clips:string[];
 beforeEach(()=>{clips=[];vi.mocked(speakText).mockResolvedValue('spoken');vi.mocked(isAudioMuted).mockReturnValue(false);vi.stubGlobal('Audio',class{onerror=null;pause=vi.fn();play=vi.fn().mockResolvedValue(undefined);constructor(src:string){clips.push(src);}});});
 afterEach(()=>{cleanup();vi.clearAllMocks();vi.unstubAllGlobals();});
-function next(language:ContentLanguage='sv'){const name=language==='sv'?'Nästa':localSoundPlay(language)?.ui[3]??(language==='en'?'Next game':'Nästa');const b=screen.getByRole('button',{name,exact:true});expect(b).toBeEnabled();fireEvent.click(b);}
+function next(language:ContentLanguage='sv'){const name=language==='sv'?'Nästa':localSoundPlay(language)?.ui[3]??(language==='en'?'Next game':'Nästa');const b=screen.getByRole('button',{name:accessibleName=>accessibleName===name});expect(b).toBeEnabled();fireEvent.click(b);}
 for(const language of languages)for(const mode of (['rhyme','sentence','syllables','onset','oddOnset','removePart','memory'] as PracticeMode[]).filter(mode=>!(language==='ja'&&mode==='sentence')))it(`${language}/${mode}: starts both rounds automatically, then uses the actual short cue`,async()=>{
  const rounds=playableSoundRounds(language,mode);expect(rounds.length).toBeGreaterThan(1);
  render(<SwedishSoundPlay language={language} trainingMode={mode}/>);
