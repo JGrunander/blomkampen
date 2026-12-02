@@ -1316,6 +1316,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         className="game-content flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full max-w-6xl origin-top"
         style={{ 
           width: screenFit.logicalWidth,
+          ...(autoView ? { '--game-anchor-height': `${Math.max(1, screenFit.availableHeight) / (activeViewScale / 100)}px` } : {}),
           maxWidth: 'none',
           position: 'absolute',
           left: 0,
