@@ -246,7 +246,27 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   ["Nallen sover",2],
   ["Räven smyger",2],
   ["Biet surrar",2],
-  ["Lejonet ryter",2]
+  ["Lejonet ryter",2],
+  // Reviewed source soundplay.sv.sentence.candidate.006
+  ["Barnet skrattar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.007
+  ["Bonden visslar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.008
+  ["Hissen stannar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.009
+  ["Hundvalpen gäspar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.010
+  ["Hästen gnäggar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.011
+  ["Dockan blundar",2],
+  // Reviewed source soundplay.sv.sentence.candidate.012
+  ["Måsen skriker",2],
+  // Reviewed source soundplay.sv.sentence.candidate.013
+  ["Min tröja kliar",3],
+  // Reviewed source soundplay.sv.sentence.candidate.014
+  ["Grodan äter flugor",3],
+  // Reviewed source soundplay.sv.sentence.candidate.015
+  ["Vi dricker mjölk",3],
 ];
 export const additionalSwedishSyllables: readonly (readonly [string, number, string])[] = [
   [

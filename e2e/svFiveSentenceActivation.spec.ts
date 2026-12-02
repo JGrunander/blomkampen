@@ -6,23 +6,24 @@ type Spoken = { text: string; lang: string };
 const mode = 'sentence' as const;
 const normal = (text: string) => text.normalize('NFC').trim().replace(/[.!?]+$/u, '').trimEnd();
 const spokenCalls = (page: Page) => page.evaluate(() => (window as unknown as { __qaCountSpoken: Spoken[] }).__qaCountSpoken);
-const readBank = (): Task[] => JSON.parse(readFileSync(
-  'src/content/soundPlay/sv-oral-20261119-111-draft.json', 'utf8'
-)).sentence.slice(0,5).map((row: {id:string; spokenText:string; correctCount:number; spokenUnits:string[]}) => ({
+const readBank = (start:number,end:number): Task[] => JSON.parse(readFileSync(
+  'src/content/soundPlay/sv-sentence-reviewed.json', 'utf8'
+)).slice(start,end).map((row: {id:string; spokenText:string; correctCount:number; spokenUnits:string[]}) => ({
   id:row.id, spokenPrompt:row.spokenText, answer:row.correctCount, answerUnits:row.spokenUnits,
 }));
 
+for (const group of [{label:'first five',start:0,end:5,random:0.0073},{label:'next ten',start:5,end:15,random:0.007}]) {
 for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
-  test('five activated Swedish sentences: Hear, facit and Next on '+route, async ({page}) => {
+  test(group.label+' activated Swedish sentences: Hear, facit and Next on '+route, async ({page}) => {
       test.setTimeout(65000);
-      const tasks = readBank();
-      await page.addInitScript(() => {
+      const tasks = readBank(group.start,group.end);
+      await page.addInitScript((random) => {
         localStorage.setItem('blomkampen.audioIntroSeen','1');
         localStorage.setItem('blomkampen.audioMuted','0');
         localStorage.setItem('blomkampen.hideSizeText','1');
-        // Deterministic shuffle of the actual 137-round existing sentence bank.
+        // Deterministic shuffle of the actual existing sentence bank; no queue injection.
         // No temporary bank, injected question, or mocked game queue.
-        Math.random = () => 0.0073;
+        Math.random = () => random;
         const calls: Spoken[] = [];
         Object.defineProperty(window, '__qaCountSpoken', {value:calls});
         const voice = {lang:'sv-SE', name:'QA Swedish voice', localService:true, default:true, voiceURI:'qa-sv'};
@@ -46,7 +47,7 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
         });
         Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:synth });
         Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:TestUtterance });
-      });
+      }, group.random);
       await page.goto(route);
       if (route.startsWith('/?')) await page.locator('[data-start-game="sound"]').click();
       const sound = page.locator('[data-sound-play]');
@@ -96,4 +97,6 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       await expect.poll(async () => normal((await spokenCalls(page)).at(-1)?.text ?? '')).not.toBe(normal(task.spokenPrompt));
       console.log('QA bank task '+task.id+' on '+route+' passed real UI with captured speech request');
   });
+}
+
 }
