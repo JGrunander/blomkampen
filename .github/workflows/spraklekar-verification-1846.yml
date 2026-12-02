@@ -1,43 +1,31 @@
-name: Spraklekar targeted production verification
+name: Spraklekar intro regression focused verification
 on:
   push:
     branches: ['draft/spraklekar-verification-runner-20261202-1846']
 permissions:
   contents: read
 env:
-  EXPECTED_COMMIT: '2246e3d9b9cdabae7fe735159b1d26728050c7dc'
+  EXPECTED_COMMIT: 'd8b949b5746deeb6681eeecf159c8e9bd8137f60'
   NODE_OPTIONS: --max-old-space-size=4096
 jobs:
-  live-sentence-25:
+  intro-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '2246e3d9b9cdabae7fe735159b1d26728050c7dc'
+          ref: 'd8b949b5746deeb6681eeecf159c8e9bd8137f60'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
-      - name: Confirm exact active Cloudflare commit
-        run: |
-          for i in $(seq 1 24); do
-            if curl -fsS --max-time 10 -H 'Cache-Control: no-cache' "https://blomkampen.joakimgrunander.workers.dev/build-info.json?qa=$EXPECTED_COMMIT-$i" -o /tmp/build-info.json && node -e "const p=require('/tmp/build-info.json');console.log(JSON.stringify(p));if(p.commit!==process.env.EXPECTED_COMMIT)process.exit(1)"; then exit 0; fi
-            sleep 10
-          done
-          exit 1
       - run: npm ci
-      - run: npx --no-install playwright install --with-deps chromium
-      - name: Play the deployed original and sharing surfaces
-        run: |
-          cat > playwright.live.config.ts <<'EOF'
-          import { defineConfig } from '@playwright/test';
-          export default defineConfig({testDir:'./e2e',fullyParallel:false,workers:1,timeout:65000,use:{baseURL:'https://blomkampen.joakimgrunander.workers.dev',viewport:{width:1180,height:820},headless:true,launchOptions:{args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-zygote']}}});
-          EOF
-          npx --no-install playwright test --config playwright.live.config.ts e2e/svFiveSentenceActivation.spec.ts
-      - name: Confirm unchanged deployed commit after playback
-        run: |
-          curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "https://blomkampen.joakimgrunander.workers.dev/build-info.json?qa=$EXPECTED_COMMIT-final" -o /tmp/build-info.json
-          node -e "const p=require('/tmp/build-info.json');console.log(JSON.stringify(p));if(p.commit!==process.env.EXPECTED_COMMIT)process.exit(1)"
+      - run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Verify real next control and oral playback across languages
+        run: npx --no-install vitest run src/test/soundRoundAutoplay.test.tsx --maxWorkers=1 --testTimeout=30000
+      - name: Remaining affected runtime fixtures
+        if: ${{ !cancelled() }}
+        run: npx --no-install vitest run src/test/swedishSoundPlayRuntime.test.tsx src/test/playableSoundRounds.test.ts --maxWorkers=1 --testTimeout=30000
+      - run: npm run build
