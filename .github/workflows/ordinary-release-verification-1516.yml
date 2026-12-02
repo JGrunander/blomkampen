@@ -1,0 +1,92 @@
+name: Ordinary release verification 1516
+on:
+  push:
+    branches: ['draft/ordinary-release-verification-runner-20261202-1516']
+permissions:
+  contents: read
+jobs:
+  ordinary-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '9c7c8f1d028f8f043f7bf397d234a09798287b79'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact application candidate and retained parent changes
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = '9c7c8f1d028f8f043f7bf397d234a09798287b79'
+          test "$(git rev-parse HEAD^1)" = 'e59d5c78173c0e87aa9289db62b4d3920481ae51'
+          test "$(git rev-parse HEAD^2)" = 'f719baa0b22cf445446c991471f59f2e9959e152'
+          test "$(git rev-parse HEAD:e2e/hand-alphabet-drag.spec.ts)" = '8432b9d4d6ffd2ec9882183798ead6652d0de3b9'
+          test "$(git rev-parse HEAD:src/components/ToddlerDragDrop.tsx)" = '1e494e9a6bf8d20e025679c21b688a2704d21420'
+          test "$(git rev-parse HEAD:src/components/GameCategorySelector.css)" = '25db5b4e15e80dd5328f88abe36687db33d64e9e'
+          test "$(git rev-parse HEAD:src/components/HandAlphabetLetter.tsx)" = 'ea9803b17b348761a5510ec3c088d21dbc515ef5'
+          test "$(git rev-parse HEAD:src/components/SignImageZoom.css)" = 'dcbe70c8cbee16da6935463febe016582350baad'
+          test "$(git rev-parse HEAD:src/components/SignLanguageCharacter.tsx)" = '0925315f916d06a43c6b34c8df85b65fed309aad'
+          test "$(git rev-parse HEAD:src/components/SilhouetteHelp.tsx)" = 'e9b4d257ea67c604079220a49d5b69d024748b00'
+          test "$(git rev-parse HEAD:src/test/swedishSoundPlayRuntime.test.tsx)" = '8783fef34962c0f2249a76e68c34ff90299cf497'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Check published workstream history
+        run: |
+          node scripts/check-progress-history.cjs
+          node --test scripts/check-progress-history.test.cjs scripts/commit-activity.test.cjs
+      - run: npm ci
+      - name: Build and verify the published catalogue
+        id: catalog
+        run: npm run content:build
+      - name: Exam vocabulary and review signatures
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: |
+          node scripts/check-exam-vocabulary.mjs
+          node scripts/check-workstream-content.cjs
+          npm run content:test-sync
+      - name: Full application TypeScript
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Targeted ordinary game and content Vitest
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: >-
+          npx --no-install vitest run --maxWorkers=2
+          src/test/gameScreenFit.test.tsx src/test/categoryPickerInteraction.test.tsx src/test/shareCategoriesRuntime.test.tsx
+          src/test/silhouettes.test.tsx src/test/norwegianScopeAndClueReview.test.ts
+          src/test/icelandicSource15.test.ts src/test/icelandicSource18.test.ts
+          src/test/wordLevelControls.test.tsx src/test/wordLevels.test.ts
+      - name: Build production app for browser tests
+        id: app
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: npm run build
+      - name: Install Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Existing editor Playwright suite
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx --no-install playwright test --workers=1 --reporter=list --output=test-results/editor e2e/content.spec.ts
+      - name: Existing responsive layout and both sharing profiles
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: >-
+          npx --no-install playwright test --workers=1 --reporter=list --output=test-results/sharing
+          e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+          e2e/sharedWordEntry.spec.ts e2e/sharedWordLevels.spec.ts e2e/soundMenuRoute.spec.ts
+          e2e/hand-alphabet-drag.spec.ts e2e/difficultyAvailability.spec.ts
+      - name: Existing full Vitest suite, stop on the first failure
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
+        run: npx --no-install vitest run --maxWorkers=2 --bail=1
+      - name: Existing full Playwright suite, stop on the first failure
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: npm run test:e2e -- --workers=1 --reporter=list --max-failures=1 --output=test-results/full
