@@ -1,0 +1,31 @@
+name: Spraklekar ending and memory targeted independent checks 1146
+on:
+  push:
+    branches: ['draft/spraklekar-ending-memory-targeted-20261202-1146']
+permissions:
+  contents: read
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ca4a9b207202a8849a7cad06a0ac456b47aad2ac'
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = 'ca4a9b207202a8849a7cad06a0ac456b47aad2ac'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Content preparation for independent tests
+        id: content
+        run: npm run content:build
+      - name: TypeScript
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Targeted English ending and memory and existing runtime tests
+        if: ${{ !cancelled() && steps.content.outcome == 'success' }}
+        run: npx --no-install vitest run --maxWorkers=2 src/test/englishEndingShellRegression.test.ts src/test/soundMemoryPositionRegression.test.ts src/test/englishListeningPath.test.ts src/test/swedishSoundPlayRuntime.test.tsx
