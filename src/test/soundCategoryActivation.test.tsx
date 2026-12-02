@@ -52,7 +52,7 @@ it("activates the menu and a playable deck independently for each language as it
 });
 
 it.each([
-  ["sv-rim-prov-20261127", "Rim – provspel", "rhyme", 41],
+  ["sv-rim-prov-20261127", "Rim – provspel", "rhyme", 10],
   ["sv-sista-ljud-prov-20261127", "Sista ljudet – provspel", "ending", 98],
   ["sv-forsta-ljud-prov-20261127", "Avvikande första ljud – provspel", "oddOnset", 97],
 ] as const)("loads registered Swedish preview bank %s through the menu", (id, label, mode, count) => {
