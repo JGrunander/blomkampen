@@ -17,22 +17,28 @@ function game(intro = false) {
     { word: 'SOL', hint: 'En stjärna nära oss.', category: 'Natur', difficulty: 'easy' },
   ]} /></MemoryRouter>);
 }
+function muteFromGame() {
+  fireEvent.click(screen.getByRole('button', { name: 'Stäng av ljud' }));
+  expect(isAudioMuted()).toBe(true);
+}
 function message(data: unknown, origin = window.location.origin, source: Window = parentWindow) {
   fireEvent(window, new MessageEvent('message', { origin, source, data }));
 }
 beforeEach(() => {
-  vi.useFakeTimers(); localStorage.clear(); setAudioMuted(true);
+  vi.useFakeTimers(); localStorage.clear();
   vi.spyOn(window, 'parent', 'get').mockReturnValue(parentWindow);
 });
 afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
 
 it('ignores a foreign-origin sound command even from the parent', () => {
-  game(); message({ type: 'set-muted', muted: false }, 'https://unrelated.invalid');
+  game(); muteFromGame();
+  message({ type: 'set-muted', muted: false }, 'https://unrelated.invalid');
   expect(isAudioMuted()).toBe(true);
   expect(screen.getByRole('button', { name: 'Sätt på ljud' })).toBeInTheDocument();
 });
 it('ignores an unrelated same-origin window', () => {
-  game(); message({ type: 'set-muted', muted: false }, window.location.origin, {} as Window);
+  game(); muteFromGame();
+  message({ type: 'set-muted', muted: false }, window.location.origin, {} as Window);
   expect(isAudioMuted()).toBe(true);
 });
 it.each(['false', 0, null])('rejects non-boolean mute payload %s', value => {
@@ -44,23 +50,27 @@ it.each(['false', 0, null])('rejects non-boolean mute payload %s', value => {
   expect(screen.getByRole('button', { name: 'Stäng av ljud' })).toBeInTheDocument();
 });
 it('accepts a same-origin parent boolean command', () => {
-  game(); message({ type: 'set-muted', muted: false });
+  game(); muteFromGame();
+  message({ type: 'set-muted', muted: false });
   expect(isAudioMuted()).toBe(false);
   expect(screen.getByRole('button', { name: 'Stäng av ljud' })).toBeInTheDocument();
 });
 it('ignores self-messages in the standalone game', () => {
   vi.spyOn(window, 'parent', 'get').mockReturnValue(window);
-  game(); message({ type: 'set-muted', muted: false }, window.location.origin, window);
+  game(); muteFromGame();
+  message({ type: 'set-muted', muted: false }, window.location.origin, window);
   expect(isAudioMuted()).toBe(true);
 });
 it('ignores unrelated commands', () => {
-  game(); message({ type: 'other', muted: false }); expect(isAudioMuted()).toBe(true);
+  game(); muteFromGame();
+  message({ type: 'other', muted: false });
+  expect(isAudioMuted()).toBe(true);
 });
 it('does not let the intro timer overwrite an accepted parent choice', () => {
-  game(true); message({ type: 'set-muted', muted: false });
+  game(true); message({ type: 'set-muted', muted: true });
   act(() => { vi.advanceTimersByTime(5100); });
-  expect(isAudioMuted()).toBe(false);
-  expect(screen.getByRole('button', { name: 'Stäng av ljud' })).toBeInTheDocument();
+  expect(isAudioMuted()).toBe(true);
+  expect(screen.getByRole('button', { name: 'Sätt på ljud' })).toBeInTheDocument();
 });
 it('does not let the intro timer overwrite a storage sound choice', () => {
   game(true); fireEvent(window, new StorageEvent('storage', { key: 'blomkampen.audioMuted', newValue: '0', storageArea: localStorage }));

@@ -45,10 +45,12 @@ describe('accessible word mask', () => {
   it('exposes each hidden position without exposing its answer', () => {
     const { container, rerender } = render(<WordDisplay word="SOL" guessedLetters={new Set()} gameOver={false} />);
     expect(screen.getByRole('img', { name: 'Ord: dolt tecken, dolt tecken, dolt tecken' })).toBeInTheDocument();
-    expect(container.textContent).toBe('');
+    expect(container.textContent).toBe('???');
+    expect(container.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(3);
     rerender(<WordDisplay word="SOL" guessedLetters={new Set(['S', 'B'])} gameOver={false} />);
     expect(screen.getByRole('img', { name: 'Ord: S, dolt tecken, dolt tecken' })).toBeInTheDocument();
-    expect(container.textContent).toBe('S');
+    expect(container.textContent).toBe('S??');
+    expect(container.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(2);
     rerender(<WordDisplay word="SOL" guessedLetters={new Set(['S'])} gameOver />);
     expect(screen.getByRole('img', { name: 'Ord: S, O, L' })).toBeInTheDocument();
   });
@@ -65,7 +67,8 @@ describe('accessible word mask', () => {
     rerender(<WordDisplay keepTogether word="MÅNSKEN" guessedLetters={new Set()} gameOver={false} />);
     expect(screen.getByRole('img')).toHaveAccessibleName(`Ord: ${Array(7).fill('dolt tecken').join(', ')}`);
     expect(container.querySelector('.answer-fit-container')).toHaveStyle('--answer-length: 7');
-    expect(container.textContent).toBe('');
+    expect(container.textContent).toBe('???????');
+    expect(container.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(7);
     expect(container.querySelectorAll('[aria-live]')).toHaveLength(0);
   });
 

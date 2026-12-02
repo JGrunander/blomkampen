@@ -25,17 +25,21 @@ const languages=[
  {lang:'ko',name:'한국어',title:'꽃 도전',entry:'core.cat.ko',answer:'고양이',next:'새 단어',word:'단어 언어:',hint:'힌트 언어:'},
 ];
 test.beforeEach(async({page})=>{await page.addInitScript(()=>{localStorage.setItem('blomkampen.audioIntroSeen','1');});});
-async function guess(page:Page,c:string){
- const keyboard=page.getByTestId('character-input');
- if(await keyboard.count()){
-  const nav=keyboard.getByTestId('character-pages');
-  if(await nav.count()){
-   const prev=nav.getByRole('button').first(),next=nav.getByRole('button').last();
-   while(await prev.isEnabled())await prev.click();
-   while(!await keyboard.getByRole('button',{name:c,exact:true}).count()&&await next.isEnabled())await next.click();
+const characterInputLanguages = new Set(['ja', 'ko', 'zh-Hans']);
+async function guess(page: Page, language: string, letter: string) {
+ const usesCharacterInput = characterInputLanguages.has(language);
+ const keyboard = usesCharacterInput ? page.getByTestId('character-input') : page.locator('[data-game-keyboard]');
+ const key = keyboard.getByRole('button', { name: letter, exact: true });
+ if (usesCharacterInput && !await key.count()) {
+  const pages = keyboard.getByTestId('character-pages');
+  if (await pages.count()) {
+   const previous = pages.getByRole('button').first();
+   const next = pages.getByRole('button').last();
+   while (!await key.count() && await previous.isEnabled()) await previous.click();
+   while (!await key.count() && await next.isEnabled()) await next.click();
   }
  }
- await page.getByRole('button',{name:c,exact:true}).click();
+ await key.click();
 }
 async function allKeys(page:Page){
  const keyboard=page.getByTestId('character-input'),nav=keyboard.getByTestId('character-pages');
@@ -56,7 +60,7 @@ for(const l of languages)test('same game starts and wins in '+l.lang,async({page
  await expect(page.locator('html')).toHaveAttribute('lang',l.lang);
  await expect(page.getByRole('button',{name:l.next,exact:true})).toBeVisible();
  await expect(page.getByText('Motsvarande granskade övning saknas.',{exact:false})).toHaveCount(0);
- for(const c of new Set(l.answer))await guess(page,c);
+ for(const c of new Set(l.answer))await guess(page,l.lang,c);
  await expectWonAndAdvance(page,l.lang,l.answer);
 });
 test('language flags change the existing game directly, including legacy links with missing concepts',async({page})=>{
@@ -94,7 +98,7 @@ for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:102
 for(const [lang,entry] of [['de','shared.action.laugh.de'],['es','shared.action.laugh.es'],['zh-Hans','shared.action.think.zh-Hans'],['ja','core.cheese.ja'],['ko','shared.action.paint.ko']])test('expanded vocabulary can be solved in '+lang,async({page})=>{
  const word=bank.entries.find((e:any)=>e.entryId===entry).acceptedAnswers[0];
  await page.goto('/?lang='+lang+'&entry='+entry, {waitUntil:'domcontentloaded'});
- for(const c of new Set<string>(word))if(c!==' '&&c!=='-')await guess(page,c);
+ for(const c of new Set<string>(word))if(c!==' '&&c!=='-')await guess(page,lang,c);
  await expectWonAndAdvance(page,lang,word);
 });
 test('German verb filter selects a playable verb and supports Swedish clues',async({page})=>{

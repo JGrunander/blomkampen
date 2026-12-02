@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import HangmanGame from '@/components/HangmanGame';
@@ -48,7 +48,11 @@ it('exits an existing MS fullscreen session instead of requesting entry again', 
   const exit = vi.fn().mockResolvedValue(undefined), enter = vi.fn().mockResolvedValue(undefined);
   Object.defineProperty(document, 'msExitFullscreen', { configurable: true, value: exit });
   Object.defineProperty(document.documentElement, 'msRequestFullscreen', { configurable: true, value: enter });
-  game(); fireEvent.click(screen.getByRole('button', { name: /Helskärm|Avsluta helskärm/ }));
+  game();
+  fireEvent.click(screen.getByRole('button', { name: 'Avsluta helskärm' }));
+  const confirmation = screen.getByRole('group', { name: 'Lämna helskärm?' });
+  expect(exit).not.toHaveBeenCalled();
+  fireEvent.click(within(confirmation).getByRole('button', { name: 'Ja' }));
   expect(exit).toHaveBeenCalledOnce(); expect(enter).not.toHaveBeenCalled();
 });
 it('keeps the enter label after a rejected request and follows the later real change event', async () => {

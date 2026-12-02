@@ -7,7 +7,7 @@ import { parse } from 'postcss';
 import { GameAbout } from '@/components/GameAbout';
 import { TeacherModeEntry } from '@/components/TeacherModeEntry';
 import HangmanGame from '@/components/HangmanGame';
-import { aboutGame } from '@/content/aboutGame';
+import { aboutGame, aboutSwedishWordGame } from '@/content/aboutGame';
 import { teacherInfo } from '@/content/aboutTeacher';
 import { teacherText } from '@/content/teacherLocale';
 import { languageOptions } from '@/content/languages';
@@ -27,7 +27,7 @@ function About({ language }: { language: ContentLanguage }) {
 function openInformation(kind: 'game' | 'teacher', language: ContentLanguage) {
   if (kind === 'game') {
     render(<About language={language} />);
-    const copy = aboutGame[language]; const opener = screen.getByRole('button', { name: copy.title });
+    const copy = language === 'sv' ? aboutSwedishWordGame : aboutGame[language]; const opener = screen.getByRole('button', { name: copy.title });
     fireEvent.click(opener); return { copy, opener };
   }
   render(<MemoryRouter><TeacherModeEntry language={language} colors={['pink', 'blue']} onInfoOpenChange={vi.fn()} /></MemoryRouter>);
