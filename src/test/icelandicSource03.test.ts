@@ -54,3 +54,10 @@ it('rejects conjugated aliases instead of silently broadening exact infinitive a
  const bad=structuredClone(s3);bad.rows[0].acceptedAnswers.push('HLEYPUR');
  expect(()=>compile(bad,publishedCatalog)).toThrow();
 });
+
+it('requires the exact reviewed Swedish clue when it diverges from its reference', () => {
+ const changed = structuredClone(s3);
+ const row = changed.rows.find(row => row.entryId === 'is.ordinary.03.27')!;
+ row.hintTranslations.sv.vagueHint = 'Ett samtal.';
+ expect(() => compile(changed, publishedCatalog)).toThrow('is.ordinary.03.27/sv/vagueHint reviewed clue changed');
+});

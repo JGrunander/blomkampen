@@ -3,8 +3,20 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { speakText, cancelSpeech } from "../utils/speechHelper";
 import { soundChallengeVoiceCopy } from "../content/soundChallengeVoiceCopy";
+import { replayLabelForSoundRound } from "../content/soundPlayQuestionCopy";
+import { playableSoundRounds } from "../content/playableSoundRounds";
+import type { ContentLanguage } from "../content/validation";
 
-function hear() { fireEvent.click(document.querySelector<HTMLButtonElement>("button[title]")!); }
+function hear(language: ContentLanguage = "sv", mode?: "oddOnset" | "removePart") {
+  const name = mode ? replayLabelForSoundRound(language, playableSoundRounds(language,mode)[0],mode) : undefined;
+  const button = name ? screen.getByRole("button",{name}) : document.querySelector<HTMLButtonElement>("button[title]")!;
+  fireEvent.click(button);
+}
+function expectVoiceStatus(message: string, language: ContentLanguage, mode: "oddOnset" | "removePart") {
+  const replay = replayLabelForSoundRound(language,playableSoundRounds(language,mode)[0],mode);
+  const expected = "(" + message.replace(replay, label => '"' + label + '"') + ")";
+  expect(screen.getAllByRole("status").some(status=>status.textContent?.trim()===expected)).toBe(true);
+}
 
 vi.mock("@/components/FlowerDisplay", () => ({ default: () => <div /> }));
 vi.mock("@/utils/speechHelper", () => ({ speakText: vi.fn(), cancelSpeech: vi.fn() }));
@@ -43,9 +55,12 @@ it("lets a child hear a whole sentence, count, retry and move to the next one", 
   expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Hunden sover."), "sv");
   const tap = () => fireEvent.click(screen.getByRole("button", { name: /Tryck här/ }));
   const check = () => fireEvent.click(screen.getByRole("button", { name: "Kolla svaret" }));
-  tap(); check();
+  tap();
   expect(screen.getByText("1 gång")).toBeTruthy();
-  tap(); check();
+  check();
+  expect(screen.getByText("Försök igen")).toBeTruthy();
+  expect(screen.getByText("0 gånger")).toBeTruthy();
+  tap(); tap(); check();
   expect(screen.getByText("Rätt!")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
   expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Jag ser dig"), "sv");
@@ -59,9 +74,9 @@ it("keeps Next visible and restores the previous count through the separate undo
   fireEvent.click(next);
   expect(screen.getByRole("button", { name: "Nästa" })).toBe(next);
   expect(screen.getByText("0 gånger")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Ångra", exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: "Ångra" }));
   expect(screen.getByText("1 gång")).toBeTruthy();
-  expect(screen.queryByRole("button", { name: "Ångra", exact: true })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Ångra" })).toBeNull();
 });
 
 it("keeps a muted listening round silent and shows how to enable playback", () => {
@@ -90,23 +105,23 @@ it("cancels oral playback synchronously when the child presses Next", () => {
 it.each(["unavailable", "error"] as const)("shows Serbian TTS failures in Serbian (%s)", async result => {
   vi.mocked(speakText).mockResolvedValue(result);
   render(<SwedishSoundPlay language="sr" trainingMode="oddOnset" />);
-  hear();
-  await waitFor(() => expect(screen.getByText(soundChallengeVoiceCopy.sr.failed)).toBeTruthy());
+  hear("sr","oddOnset");
+  await waitFor(() => expectVoiceStatus(soundChallengeVoiceCopy.sr.failed,"sr","oddOnset"));
   expect(screen.queryByText(/Frågan kunde inte läsas upp/)).toBeNull();
 });
 
 const challengeLanguages = ["sv","en","fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"] as const;
 it.each(challengeLanguages)("shows the local oral mute hint for %s", language => {
   render(<SwedishSoundPlay language={language} trainingMode="oddOnset" muted />);
-  hear();
-  expect(screen.getByText(soundChallengeVoiceCopy[language].muted)).toBeTruthy();
+  hear(language,"oddOnset");
+  expectVoiceStatus(soundChallengeVoiceCopy[language].muted,language,"oddOnset");
   expect(speakText).not.toHaveBeenCalled();
 });
 it.each(challengeLanguages)("shows the local oral voice failure for %s", async language => {
   vi.mocked(speakText).mockResolvedValue("unavailable");
   render(<SwedishSoundPlay language={language} trainingMode="removePart" />);
-  hear();
-  await waitFor(() => expect(screen.getByText(soundChallengeVoiceCopy[language].failed)).toBeTruthy());
+  hear(language,"removePart");
+  await waitFor(() => expectVoiceStatus(soundChallengeVoiceCopy[language].failed,language,"removePart"));
 });
 
   
@@ -138,13 +153,14 @@ it("announces a new rhyme while keeping its target word out of the heading", asy
   render(<SwedishSoundPlay trainingMode="rhyme" />);
   expect(screen.getByRole("heading", { name: "Vad rimmar på?" })).toBeTruthy();
   await waitFor(() => expect(speakText).toHaveBeenCalled());
-  expect(vi.mocked(speakText).mock.calls[0][0]).toMatch(/^Vad rimmar på /);
+  expect(vi.mocked(speakText).mock.calls[0][0]).toMatch(/^Vad rimmar på\? … \S/);
+  await waitFor(() => expect(vi.mocked(speakText).mock.calls[0][0]).toContain("sol"));
   hear();
-  expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toMatch(/^Vad rimmar på /);
+  expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toMatch(/^Vad rimmar på\?/);
   const calls = vi.mocked(speakText).mock.calls.length;
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
   await waitFor(() => expect(vi.mocked(speakText).mock.calls.length).toBeGreaterThan(calls));
-  expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toMatch(/^Vad rimmar på /);
+  expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toMatch(/^Vad rimmar på\?/);
   expect(screen.getByRole("heading", { name: "Vad rimmar på?" })).toBeTruthy();
 });
 
