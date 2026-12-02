@@ -1,0 +1,50 @@
+name: Spraklekar retained Finnish and English deck QA 0946
+on:
+  push:
+    branches: ['draft/spraklekar-deck-runner-20261202-0946']
+permissions:
+  contents: read
+jobs:
+  affected-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '70190d5c37fac96f958bc42df000397c3fe05e60'
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Confirm exact application, retained main and scoped test delta
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = '70190d5c37fac96f958bc42df000397c3fe05e60'
+          test "$(git rev-parse HEAD^2)" = '9a7701fb29fa088cf58ff98abe796230db6b6d53'
+          git diff --exit-code HEAD^2 HEAD -- src/components/GameStatus.tsx
+          printf '%s\n' src/components/GameStatus.tsx src/test/englishListeningExpansion20261112.test.ts src/test/englishListeningPath.test.ts src/test/finnishListeningExpansion20261112.test.ts src/test/finnishListeningPath.test.ts src/test/finnishListeningReview20261112.test.ts src/test/finnishWholeBankSoundQA.test.ts > /tmp/expected-files
+          git diff --name-only HEAD^1 HEAD | diff -u /tmp/expected-files -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and validate content
+        run: npm run content:build
+      - name: TypeScript
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Finnish and English retained source and deck tests
+        run: npx --no-install vitest run --maxWorkers=2 src/test/englishListeningExpansion20261112.test.ts src/test/englishListeningPath.test.ts src/test/finnishListeningExpansion20261112.test.ts src/test/finnishListeningPath.test.ts src/test/finnishListeningReview20261112.test.ts src/test/finnishWholeBankSoundQA.test.ts
+      - name: Production build
+        id: app
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        id: chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Both profiles existing sound route test
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx --no-install playwright test --workers=1 --reporter=list e2e/soundMenuRoute.spec.ts
