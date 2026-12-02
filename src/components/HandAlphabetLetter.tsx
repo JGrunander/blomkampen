@@ -1,4 +1,4 @@
-import type { ImgHTMLAttributes } from 'react';
+import type { CSSProperties, ImgHTMLAttributes } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Search, X } from 'lucide-react';
 import { handAlphabetCell } from '@/content/handAlphabet';
@@ -14,10 +14,11 @@ type ZoomableSignImageProps = ImgHTMLAttributes<HTMLImageElement> & {
 
 // Keep the game mounted. The portal avoids clipping by the scaled game frame.
 export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', zoomImageClassName = '', zoomProfile, ...imageProps}: ZoomableSignImageProps) {
+  const fullscreenZoom = zoomProfile === 'silhouette' ? 0.5 : zoomProfile === 'word-sign' ? 1.25 : undefined;
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <button type="button" aria-label="Förstora teckenbild"
+        <button type="button" aria-label="Förstora teckenbild" data-zoom-profile={zoomProfile}
           className={'relative block cursor-zoom-in pointer-events-auto ' + triggerClassName}>
           <img {...imageProps}/>
           <span aria-hidden="true" data-testid="sign-image-zoom-icon" className={`pointer-events-none absolute bottom-1 right-1 grid place-items-center rounded-full border border-slate-300 bg-white/95 text-slate-800 shadow ${zoomProfile === 'silhouette' ? 'size-4' : 'size-8'}`}>
@@ -28,6 +29,7 @@ export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', 
       <Dialog.Portal>
         <Dialog.Overlay data-testid="sign-image-zoom-overlay" className="fixed inset-0 z-[11000] bg-black/80"/>
         <Dialog.Content data-testid="sign-image-zoom" data-zoom-profile={zoomProfile} aria-describedby={undefined}
+          style={{'--sign-image-fullscreen-zoom': fullscreenZoom} as CSSProperties}
           className="fixed left-1/2 top-1/2 z-[11001] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-2 shadow-xl outline-none">
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
           <img src={imageProps.src} alt={zoomAlt} className={`sign-image-zoom__image block h-auto object-contain rounded-lg ${zoomImageClassName}`}/>
