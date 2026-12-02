@@ -33,8 +33,29 @@ jobs:
       - run: npm run content:build
       - run: npx tsc --noEmit -p tsconfig.app.json
       - run: npx vitest run src/test/gameScreenFit.test.tsx
+      - name: Swedish count banks - real glob before and after temporary fixtures
+        run: |
+          set -eu
+          npx vitest run src/test/svCountRegistryLive20261202.test.ts
+          d=src/content/soundPlay/approved-banks
+          for m in sentence syllables; do test ! -e "$d/qa-only-$m.json"; done
+          trap 'rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"' EXIT
+          node scripts/qa-sv-count-fixtures.mjs
+          BLOMKAMPEN_TEST_COUNT_FIXTURES=1 npx vitest run src/test/svCountRegistryLive20261202.test.ts
+          rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"
+          trap - EXIT
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - name: Swedish count bank fixture browser on full and shared routes
+        run: |
+          set -eu
+          d=src/content/soundPlay/approved-banks
+          for m in sentence syllables; do test ! -e "$d/qa-only-$m.json"; done
+          trap 'rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"' EXIT
+          node scripts/qa-sv-count-fixtures.mjs
+          E2E_PRODUCTION=0 npx playwright test --config=playwright.count-fixtures.config.ts
+          rm -f "$d/qa-only-sentence.json" "$d/qa-only-syllables.json"
+          trap - EXIT
       - run: npx playwright test e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
         env:
           E2E_PRODUCTION: '1'

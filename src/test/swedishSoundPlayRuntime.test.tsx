@@ -10,7 +10,7 @@ import type { PracticeMode } from "../content/swedishListeningPath";
 
 function hear(mode: PracticeMode, language: ContentLanguage = "sv") {
   const name = replayLabelForSoundRound(language, playableSoundRounds(language, mode)[0], mode);
-  fireEvent.click(screen.getByRole("button", { name, exact: true }));
+  fireEvent.click(screen.getByRole("button", { name }));
 }
 function expectVoiceStatus(message: string, language: ContentLanguage, mode: "oddOnset" | "removePart") {
   const replay = replayLabelForSoundRound(language,playableSoundRounds(language,mode)[0],mode);
