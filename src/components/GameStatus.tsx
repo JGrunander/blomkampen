@@ -14,7 +14,7 @@ interface GameStatusProps {
   gameLost: boolean;
   word: string;
   onNewGame: () => void;
-  speechLanguage?: import('@/content/validation').ContentLanguage;
+  speechLanguage?: import('@/content/validation').ContentLanguage | 'is';
   fullPage?: boolean;
   onReplayWord?: () => void;
   replayIssue?: string;

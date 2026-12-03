@@ -19,7 +19,7 @@ export function toggleWordLevel(selection: WordLevelSelection, level: WordLevel)
   return WORD_LEVELS.filter(value => current.includes(value) || value === level);
 }
 /** Independent of legacy editorial difficulty and direct/indirect clue choice. */
-export function gameplayWordLevel(word: WordData, language: ContentLanguage): WordLevel {
+export function gameplayWordLevel(word: WordData, language: ContentLanguage | 'is'): WordLevel {
   const languageLevels = wordLevelDecisions[language] as Record<string, { word: string; level: WordLevel }>;
   const decision = word.entryId ? languageLevels[word.entryId] : undefined;
   const answer = word.word.normalize('NFC').replace(/ß/g, 'ẞ').toUpperCase();

@@ -1,0 +1,103 @@
+import {expect, test} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+
+type PilotRow = {entryId:string;answer:string;swedishId:string;swedishAnswer:string;hints:Record<'is'|'sv',{hint:string;vagueHint:string}>};
+const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
+const probePilot = Boolean(process.env.E2E_DEPLOYED_URL || process.env.BLOMKAMPEN_ICELANDIC_PILOT);
+
+type Speech = {text:string;lang:string};
+const routes = ['/', '/dela/alla-ord'];
+const devices = [{width:1280,height:800}, {width:1024,height:768}, {width:390,height:844}];
+
+for (const route of routes) for (const viewport of devices) for (const wordsInIcelandic of [true,false]) {
+  test(`Icelandic pilot ${route} ${viewport.width} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
+    test.skip(!probePilot, 'Requires the explicit Icelandic pilot build');
+    test.setTimeout(60_000);
+    expect(bank).toHaveLength(8);
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      localStorage.setItem('blomkampen.audioIntroSeen','1');
+      localStorage.setItem('blomkampen.audioMuted','0');
+      localStorage.setItem('blomkampen.hideSizeText','1');
+      const calls:Speech[] = [];
+      Object.defineProperty(window,'pilotSpeech',{value:calls});
+      const voices = ['sv-SE','is-IS'].map(lang => ({lang,name:'QA '+lang,localService:true,voiceURI:'qa-'+lang}));
+      class Utterance {
+        lang = '';
+        onstart?: () => void;
+        onend?: () => void;
+        constructor(public text:string) {}
+      }
+      const synth = new EventTarget();
+      Object.assign(synth,{getVoices:()=>voices,cancel:()=>{},speak:(utterance:Utterance)=>{
+        calls.push({text:utterance.text,lang:utterance.lang});
+        utterance.onstart?.();
+        utterance.onend?.();
+      }});
+      Object.defineProperty(window,'speechSynthesis',{configurable:true,value:synth});
+      Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:Utterance});
+    });
+    const speech = () => page.evaluate(() => (window as unknown as {pilotSpeech:Speech[]}).pilotSpeech);
+    await page.goto(`${route}?lang=sv`);
+    await page.locator('[data-start-game="word"]').click();
+    const settings = page.getByRole('button',{name:'Spelinställningar',exact:true});
+    const clue = page.locator('.hint-clue-text');
+    const active = page.locator('[data-pilot-entry-id]');
+    const chosen = wordsInIcelandic ? 'Ord på:' : 'Ledtråd på:';
+    if (wordsInIcelandic) await settings.click();
+    await page.getByRole('button',{name:`${chosen} Svenska`,exact:true}).click();
+    const choice = page.getByRole('button',{name:'Íslenska',exact:true});
+    await expect(choice.locator('image')).toHaveAttribute('href',/\/is\.svg$/);
+    await choice.click();
+    if (wordsInIcelandic) {
+      await expect(page.getByRole('button',{name:'Ord på: Íslenska',exact:true})).toBeVisible();
+      if (await settings.getAttribute('aria-expanded') === 'true') await settings.click();
+    } else {
+      await expect(page.getByRole('button',{name:'Ledtråd på: Íslenska',exact:true})).toBeVisible();
+    }
+
+    const readId = () => active.getAttribute('data-pilot-entry-id');
+    const findRow = (id:string|null) => bank.find(row => (wordsInIcelandic ? row.entryId : row.swedishId) === id);
+    const stableIds = new Set<string>();
+    for (let round=0; round<bank.length; round++) {
+      const current = await readId();
+      const row = findRow(current);
+      expect(row).toBeTruthy();
+      stableIds.add(current!);
+      if (round !== bank.length-1) {
+        await page.getByRole('button',{name:'Nytt ord',exact:true}).click();
+        await expect.poll(readId).not.toBe(current);
+      }
+    }
+    expect([...stableIds].sort()).toEqual(bank.map(row => wordsInIcelandic ? row.entryId : row.swedishId).sort());
+
+    const row = findRow(await readId())!;
+    const pair = row.hints[wordsInIcelandic ? 'sv' : 'is'];
+    await expect(clue).toHaveText(pair.hint);
+    await page.getByRole('button',{name:'Hör ledtråden',exact:true}).click();
+    await expect.poll(async () => (await speech()).some(call =>
+      call.lang === (wordsInIcelandic ? 'sv-SE' : 'is-IS') && call.text.endsWith(pair.hint),
+    )).toBe(true);
+
+    const difficulty = page.getByRole('button',{name:/Ändra svårighetsgrad/});
+    if (!(await difficulty.isVisible())) await settings.click();
+    await difficulty.click();
+    await expect(page.getByRole('button',{name:'Lätt',exact:true})).toBeEnabled();
+    await expect(page.getByRole('button',{name:'Svår',exact:true})).toBeDisabled();
+    await page.getByRole('button',{name:'Vaga',exact:true}).click();
+    await page.keyboard.press('Escape');
+    await expect(clue).toHaveText(pair.vagueHint);
+
+    const answer = wordsInIcelandic ? row.answer : row.swedishAnswer;
+    for (const letter of new Set(answer)) await page.getByRole('button',{name:letter,exact:true}).click();
+    const result = page.getByRole('dialog');
+    await expect(result.getByText(answer,{exact:true})).toBeVisible();
+    await result.getByRole('button',{name:'Läs upp igen',exact:true}).click();
+    await expect.poll(speech).toContainEqual({lang:wordsInIcelandic?'is-IS':'sv-SE',text:answer});
+    const beforeNext = await readId();
+    await result.getByRole('button',{name:'Nästa',exact:true}).click();
+    await expect(result).toBeHidden();
+    await expect.poll(readId).not.toBe(beforeNext);
+    console.log(`Matched ${stableIds.size} stable IDs on ${route}, sample ${row.entryId}/${row.swedishId}.`);
+  });
+}

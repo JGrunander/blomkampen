@@ -1,0 +1,45 @@
+const assert = require('node:assert/strict');
+const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
+const levels = require('../src/content/word-levels.json');
+const entryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
+
+const sources = ['01', '02'].map(block => {
+  const sourcePath = `content/source/icelandic-${block}.json`;
+  return {sourcePath, rows: require('../' + sourcePath).rows};
+});
+
+function buildIcelandicOrdinaryPilot(catalogue) {
+  const proposals = planIcelandicOrdinaryImport(catalogue, sources, entryIds);
+  assert.deepEqual(proposals.rejected, []);
+  assert.equal(proposals.additions.length, entryIds.length);
+  assert.equal(proposals.clueChanges.length, entryIds.length);
+
+  const swedishEntries = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
+  const categories = new Map(catalogue.categories.map(category => [category.id, category]));
+  return proposals.additions.map(({after: entry}) => {
+    const peer = swedishEntries.get(entry.translationEntryIds.sv);
+    assert(peer?.reviewStatus === 'published' && peer.exerciseType === 'vocabulary', entry.entryId);
+    assert.equal(entry.difficulty, 'easy', entry.entryId);
+    assert.deepEqual(levels.is[entry.entryId], {word:entry.displayWord,level:entry.difficulty}, entry.entryId);
+    assert.deepEqual(levels.sv[peer.entryId], {word:peer.acceptedAnswers[0],level:'easy'}, peer.entryId);
+    assert.equal(entry.partOfSpeech, 'noun', entry.entryId);
+    assert.equal(entry.acceptedAnswers.length, 1, entry.entryId);
+    assert.equal(entry.displayWord, entry.acceptedAnswers[0], entry.entryId);
+    const category = categories.get(entry.categoryIds[0]);
+    assert(category?.labels.sv, entry.entryId);
+    return {
+      entryId: entry.entryId,
+      answer: entry.displayWord,
+      swedishId: peer.entryId,
+      swedishAnswer: peer.acceptedAnswers[0],
+      categoryIds: entry.categoryIds,
+      category: category.labels.sv,
+      hints: {
+        is: {hint: entry.hint, vagueHint: entry.vagueHint},
+        sv: entry.hintTranslations.sv,
+      },
+    };
+  });
+}
+
+module.exports = {buildIcelandicOrdinaryPilot};

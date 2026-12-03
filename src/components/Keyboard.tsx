@@ -1,3 +1,4 @@
+import {ICELANDIC_ORDINARY_ACTIVATION} from '@/content/icelandicOrdinaryActivation';
 import KeyboardLayoutToggle from './KeyboardLayoutToggle';
 import {gameText} from '@/content/gameLocale';
 import GeographyChoiceIcon from './GeographyChoiceIcon';
@@ -25,6 +26,7 @@ interface KeyboardProps {
   onGuess: (letter: string) => void;
   disabled: boolean;
   language: Language;
+  icelandicKeys?: boolean;
   letterSize: LetterSize;
   rowCount: RowCount;
   onRowCountChange: (count: RowCount) => void;
@@ -37,7 +39,7 @@ interface KeyboardProps {
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, icelandicKeys = false, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
@@ -60,7 +62,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const held = useRef(false);
   const clearHold = () => { if (holdTimer.current) clearTimeout(holdTimer.current); };
-  useEffect(() => { setVariants(null); clearHold(); return clearHold; }, [language, layout, guessedLetters, disabled]);
+  useEffect(() => { setVariants(null); clearHold(); return clearHold; }, [language, icelandicKeys, layout, guessedLetters, disabled]);
   const accents: Record<string, Record<string,string>> = {
     fr: { A:'ÀÂÆ', C:'Ç', E:'ÉÈÊË', I:'ÎÏ', O:'ÔŒ', U:'ÙÛÜ', Y:'Ÿ' },
     es: { A:'Á', E:'É', I:'Í', O:'Ó', U:'ÚÜ' },
@@ -104,7 +106,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
     };
-  }, [layout, language, rowCount, userSetRowCount, onRowCountChange]);
+  }, [layout, language, icelandicKeys, rowCount, userSetRowCount, onRowCountChange]);
 
   // Alphabetical layout - 3 rows
   const swedishAlpha3 = [
@@ -212,6 +214,13 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
 
 
   const getRows = () => {
+    if (icelandicKeys) {
+      // The onscreen QWERTY variant keeps every native Icelandic letter directly available.
+      if (layout === 'qwerty') return ['ERTYUIOPÐÚÍÓ', 'ASDFGHJKLÆÖ', 'ÞXVBNMÁÉÝ'].map(row => Array.from(row));
+      const letters = Array.from(ICELANDIC_ORDINARY_ACTIVATION.alphabet);
+      const width = Math.ceil(letters.length / rowCount);
+      return Array.from({length: rowCount}, (_, index) => letters.slice(index * width, (index + 1) * width));
+    }
     if(language==='de'||language==='es'||language==='ja'||language==='fr'||language==='nb'||language==='fi'||language==='da'){
       const letters=Array.from(alphabetFor(language));
       if(layout==='qwerty'&&language==='fr')return ['AZERTYUIOP','QSDFGHJKLM','WXCVBN'].map(row=>Array.from(row));
