@@ -30,7 +30,8 @@ export default function BeginnerSoundPlay({
   potType?: PotType;
   muted?: boolean;
 }) {
-  const bank = useMemo(() => shuffled(beginnerWords[language] ?? []), [language]);
+  const initialBank = useMemo(() => shuffled(beginnerWords[language] ?? []), [language]);
+  const [bank, setBank] = useState(initialBank);
   const [roundIndex, setRoundIndex] = useState(0);
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
@@ -39,7 +40,7 @@ export default function BeginnerSoundPlay({
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const newWordUndo = useNewWordUndo<{
-    roundIndex: number; guessedLetters: Set<string>; wrongGuesses: number;
+    bank: typeof bank; roundIndex: number; guessedLetters: Set<string>; wrongGuesses: number;
     guessHistory: string[]; audioIssue: string;
   }>(language);
   const current = bank.length ? bank[roundIndex % bank.length] : undefined;
@@ -55,6 +56,7 @@ export default function BeginnerSoundPlay({
   );
 
   useEffect(() => {
+    setBank(initialBank);
     setRoundIndex(0);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -64,14 +66,24 @@ export default function BeginnerSoundPlay({
     cancelSpeech();
     stopBornholmslekSuccessTone();
     return () => { cancelSpeech(); stopBornholmslekSuccessTone(); };
-  }, [language]);
+  }, [initialBank]);
 
   const next = () => {
     playbackToken.current++;
     cancelSpeech();
     stopBornholmslekSuccessTone();
     setAudioIssue("");
-    setRoundIndex(index => index + 1);
+    if (bank.length > 1 && (roundIndex + 1) % bank.length === 0) {
+      const nextBank = shuffled(bank);
+      if (nextBank[0].word === answer) {
+        const alternative = nextBank.findIndex(entry => entry.word !== answer);
+        if (alternative > 0) {
+          [nextBank[0], nextBank[alternative]] = [nextBank[alternative], nextBank[0]];
+        }
+      }
+      setBank(nextBank);
+    }
+    setRoundIndex(roundIndex + 1);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
@@ -83,6 +95,7 @@ export default function BeginnerSoundPlay({
       playbackToken.current++;
       cancelSpeech();
       stopBornholmslekSuccessTone();
+      setBank(previous.bank);
       setRoundIndex(previous.roundIndex);
       setGuessedLetters(previous.guessedLetters);
       setWrongGuesses(previous.wrongGuesses);
@@ -93,7 +106,7 @@ export default function BeginnerSoundPlay({
   };
 
   const handleNewWord = () => {
-    newWordUndo.remember({ roundIndex, guessedLetters: new Set(guessedLetters),
+    newWordUndo.remember({ bank, roundIndex, guessedLetters: new Set(guessedLetters),
       wrongGuesses, guessHistory: [...guessHistory], audioIssue });
     next();
   };
