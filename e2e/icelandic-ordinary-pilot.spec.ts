@@ -11,7 +11,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
   test(`Icelandic pilot ${route} ${viewport.width} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
     test.setTimeout(60_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
-    expect(bank).toHaveLength(21);
+    expect(bank).toHaveLength(29);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');

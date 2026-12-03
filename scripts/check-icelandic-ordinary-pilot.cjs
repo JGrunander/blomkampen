@@ -20,10 +20,12 @@ const swedishIds = [
   'legacy.sv.0185', 'legacy.sv.0188', 'legacy.sv.0088', 'legacy.sv.0195',
   'legacy.sv.0209', 'legacy.sv.0153', 'legacy.sv.0241', 'legacy.sv.0494',
   'legacy.sv.0100', 'legacy.sv.0010', 'legacy.sv.0019', 'legacy.sv.0021',
-  'legacy.sv.0035',
+  'legacy.sv.0035', 'legacy.sv.0154', 'legacy.sv.0149', 'legacy.sv.0297',
+  'legacy.sv.0298', 'legacy.sv.0104', 'legacy.sv.0105', 'legacy.sv.0111',
+  'legacy.sv.0113',
 ];
 
-test('the twenty-one Icelandic pilot IDs retain their Swedish peers and both clue directions', () => {
+test('the twenty-nine Icelandic pilot IDs retain their Swedish peers and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
