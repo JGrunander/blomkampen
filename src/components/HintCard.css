@@ -35,6 +35,13 @@
 .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-category-prefix .hint-category-label > span {
   font-size: inherit; line-height: inherit; font-weight: 700;
 }
+.hint-category-illustration {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: -.2em;
+}
 .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-clue-tools {
   display: flex; flex-direction: column; align-items: center;
   gap: .4rem; flex: 0 1 auto; min-width: 0; max-width: 42%;

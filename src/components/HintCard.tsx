@@ -1,5 +1,6 @@
 import './HintCard.css';
 import CategoryLabel from './CategoryLabel';
+import ClueCategoryIllustration, { clueCategoryIllustration } from './ClueCategoryIllustration';
 import {characterQuestionLabels} from '@/content/characterQuestionLabels';
 import {gameText} from '@/content/gameLocale';
 import { partOfSpeechLabel } from "@/content/grammar";
@@ -33,6 +34,7 @@ interface HintCardProps {
   geoEntityId?: string;
   hint?: string;
   category?: string;
+  categoryId?: string;
   language?: import('@/content/validation').ContentLanguage;
   hintLanguage?: HintLanguage;
   availableHintLanguages?: HintLanguage[];
@@ -46,7 +48,7 @@ interface HintCardProps {
 
 const HintCard = ({ 
   hint, partOfSpeech, geoEntityId, characterId, lyricPrompt, lyricSongTitle, lyricLanguage,
-  category, 
+  category, categoryId,
   language = "sv", 
   hintLanguage, availableHintLanguages,
   onHintLanguageChange,
@@ -115,13 +117,17 @@ const HintCard = ({
   };
 
 
+  const illustration = clueCategoryIllustration(categoryId);
   const categoryControl = (
         <span className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
           {category && (
             <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
               {(() => {
                 const cat = thematicCategories.find(c => c.key === category);
-                return <CategoryLabel categoryKey={cat?.key} label={cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category} />;
+                const label = cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category;
+                return illustration ? (
+                  <><ClueCategoryIllustration illustration={illustration} />{'\u00a0'}{label.replace(/^[^\p{L}\p{N}]+/u, '').trim()}</>
+                ) : <CategoryLabel categoryKey={cat?.key} label={label} />;
               })()}
             </span>
           )}

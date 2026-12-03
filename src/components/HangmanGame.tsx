@@ -1253,6 +1253,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       : translatedHint
     : null;
   const displayedHint = isSignAlphabet ? translatedHint.hint : transformed?.hint;
+  const clueCategory = transformed?.category || translatedHint.category;
+  // A vague category must not reveal the original theme through its art.
+  const clueCategoryId = clueCategory === translatedHint.category ? currentWord.categoryIds?.[0] : undefined;
   const availableHintLanguages = soundPlay ? [] : languageOptions
     .filter(option => getHintInLanguage(currentWord, language, option.code).translationAvailable)
     .map(option => option.code);
@@ -1544,7 +1547,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               lyricLanguage={inputLanguage}
 
               hint={displayedHint}
-              category={transformed?.category || translatedHint.category}
+              category={clueCategory}
+              categoryId={clueCategoryId}
               language={language} 
               availableHintLanguages={availableHintLanguages}
               hintLanguage={hintLanguage}
