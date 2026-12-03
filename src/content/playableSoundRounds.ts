@@ -1,3 +1,4 @@
+import {reviewedSwedishMemoryRounds} from "./swedishMemoryReviewed";
 import {reviewedSwedishRhymeRounds} from "./swedishRhymeReviewed";
 import {finnishMemoryWords,finnishTapRounds,finnishSentenceRounds,finnishQuantityRounds} from "./finnishListeningPath";
 import {norwegianSentenceRounds,norwegianSyllableRounds} from "./norwegianListeningPath";
@@ -123,7 +124,11 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
   }
   if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de" || language === "sr" || language === "zh-Hans" || language === "ja" || language === "ko") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
   // Keep the original variant generator and all legacy rounds unchanged.
-  return language === "sv" && mode === "rhyme" ? [...rounds,...reviewedSwedishRhymeRounds()] : rounds;
+  if(language==="sv"){
+    if(mode==="rhyme")return [...rounds,...reviewedSwedishRhymeRounds()];
+    if(mode==="first"||mode==="middle"||mode==="last")return [...rounds,...reviewedSwedishMemoryRounds(mode)];
+  }
+  return rounds;
 }
 
 export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
@@ -285,7 +290,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   }
   if (language === "sv" && mode === "memory") {
     const banks = (["first", "middle", "last"] as const).map(kind => buildMode(language, kind, pictures));
-    return banks[1].flatMap((_, index) => banks.flatMap(bank => bank[index] ? [bank[index]] : []));
+    return Array.from({length:Math.max(...banks.map(bank=>bank.length))},(_,index)=>banks.flatMap(bank=>bank[index]?[bank[index]]:[])).flat();
   }
   if (mode === "sentence" || mode === "syllables") {
     if (language === "sv") return tapRounds(mode);
