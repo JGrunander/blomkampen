@@ -156,6 +156,55 @@
         "sv-ending-20261122-197",
         "sv-ending-20261122-199"
       ]
+    },
+    {
+      "language": "sv",
+      "mode": "rhyme",
+      "goal": 500,
+      "sourceFormat": "original cue/answer/distractors and stable ID; explicitly selected phonetic keys",
+      "referenceId": "sv-rhyme-20261123-001",
+      "referenceRow": {
+        "id": "sv-rhyme-20261123-001",
+        "cue": "paket",
+        "answer": "raket",
+        "distractors": [
+          "hund",
+          "sol"
+        ]
+      },
+      "sourcePath": "src/content/soundPlay/sv-rhyme-20261123-draft.json",
+      "bankPath": "src/content/swedishRhymeReviewed.ts",
+      "baseBank": "src/content/playableSoundRounds.ts",
+      "answerRule": "explicit phonetic rime classes from stressed vowel, unique matching option",
+      "answerOptions": "three existing distinct pictures; no changed legacy variants",
+      "assets": "existing sv-SE speech and pictures; actual TTS and physical iPad remain open",
+      "menuQueue": "rhyme/all/course on both surfaces",
+      "facit": "existing SwedishSoundPlay choose",
+      "tests": [
+        "src/test/swedishRhymeReviewed.test.ts",
+        "src/test/soundPlayRhymeReplayAllLocales.test.ts",
+        "e2e/svRhymeActivation.spec.ts"
+      ],
+      "status": "35 of 50 existing source rows selected; 15 held; candidate QA and production pending",
+      "runtimeCountAtBase": 38,
+      "baseSha": "fd6e2c0d2ca1d40fb506e786cb8316de73669023",
+      "heldSourceIds": [
+        "sv-rhyme-20261123-009",
+        "sv-rhyme-20261123-011",
+        "sv-rhyme-20261123-016",
+        "sv-rhyme-20261123-017",
+        "sv-rhyme-20261123-022",
+        "sv-rhyme-20261123-026",
+        "sv-rhyme-20261123-036",
+        "sv-rhyme-20261123-037",
+        "sv-rhyme-20261123-038",
+        "sv-rhyme-20261123-039",
+        "sv-rhyme-20261123-041",
+        "sv-rhyme-20261123-043",
+        "sv-rhyme-20261123-044",
+        "sv-rhyme-20261123-046",
+        "sv-rhyme-20261123-048"
+      ]
     }
   ]
 }

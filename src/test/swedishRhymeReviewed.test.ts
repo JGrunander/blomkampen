@@ -1,0 +1,46 @@
+import {describe,it,expect} from "vitest";
+import {reviewedSwedishRhymeIds,reviewedSwedishRhymeKeys,reviewedSwedishRhymeRounds} from "../content/swedishRhymeReviewed";
+import {playableSoundRounds} from "../content/playableSoundRounds";
+import {createSoundPlayDeck,soundRoundIdentity,soundRoundStage} from "../content/soundRoundQueue";
+import {soundPlayPictures,soundPictureContrastKey,soundPlayRounds} from "../content/swedishSoundPlayWords";
+import {shortSoundPrompt} from "../content/soundPlayAdaptive";
+import {questionForSoundRound,replayLabelForSoundRound} from "../content/soundPlayQuestionCopy";
+import source from "../content/soundPlay/sv-rhyme-20261123-draft.json";
+describe("Reviewed Swedish rhyme source integration",()=>{
+  const selected=new Set(reviewedSwedishRhymeIds),added=reviewedSwedishRhymeRounds();
+  it("adds 35 unique source IDs and preserves legacy seeds and 1000 generated variants",()=>{
+    const bank=playableSoundRounds("sv","rhyme");
+    const legacy=bank.filter(r=>!r[3]?.oralTaskId);
+    const oldSeeds=soundPlayRounds.filter(r=>r[0].startsWith("Vad rimmar på "));
+    expect(added).toHaveLength(35);
+    expect(legacy).toHaveLength(oldSeeds.length+1000);
+    expect(new Set(legacy.map(soundRoundIdentity)).size).toBe(38);
+    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(73);
+    expect(new Set(bank.map(r=>JSON.stringify([r[0],r[1]]))).size).toBe(73);
+    expect(bank.slice(legacy.length)).toEqual(added);
+    expect(new Set(added.map(r=>r[3]?.oralTaskId))).toEqual(selected);
+    expect(source.tasks.filter(r=>!selected.has(r.id))).toHaveLength(15);
+  });
+  it("preserves source facit, spoken cues, pictures and only one correct phonetic option",()=>{
+    for(const round of added){
+      const row=source.tasks.find(r=>r.id===round[3]?.oralTaskId)!;
+      expect(round.slice(0,3)).toEqual([`Vad rimmar på ${row.cue}?`,row.answer,[row.answer,...row.distractors]]);
+      expect(round[2].filter(w=>reviewedSwedishRhymeKeys[w]===reviewedSwedishRhymeKeys[row.cue])).toEqual([row.answer]);
+      expect(round[2].every(w=>!!soundPlayPictures[w])).toBe(true);
+      expect(new Set(round[2].map(soundPictureContrastKey)).size).toBe(3);
+      expect(shortSoundPrompt(round,"sv")).toBe(row.cue);
+      expect(questionForSoundRound("sv",round,"rhyme")).toBe("Vad rimmar på?");
+      expect(replayLabelForSoundRound("sv",round,"rhyme")).toBe("Hör ordet");
+    }
+  });
+  it("reaches direct, mixed and course queues once per ID without leaking to English",()=>{
+    for(const mode of ["rhyme","all","course"] as const){
+      const deck=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.5);
+      const active=deck.filter(r=>selected.has(r[3]?.oralTaskId??""));
+      expect(active).toHaveLength(35);
+      expect(new Set(active.map(r=>r[3]?.oralTaskId))).toEqual(selected);
+      expect(active.every(r=>soundRoundStage(r)==="rhyme")).toBe(true);
+    }
+    expect(playableSoundRounds("en","rhyme").some(r=>selected.has(r[3]?.oralTaskId??""))).toBe(false);
+  });
+});
