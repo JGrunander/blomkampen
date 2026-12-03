@@ -63,7 +63,7 @@ jobs:
         run: npm run content:build
 
       - name: Run targeted Swedish sound-play exercise tests
-        run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/swedishRhymeReviewed.test.ts src/test/soundPlayRhymeReplayAllLocales.test.ts src/test/swedishPhonologyReview.test.ts
+        run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/swedishRhymeReviewed.test.ts src/test/soundPlayRhymeReplayAllLocales.test.ts src/test/swedishPhonologyReview.test.ts src/test/swedishOralChallenges.test.ts src/test/soundPartRemovalBoundaries.test.ts
 
       - name: Verify Swedish base rounds and unchanged variant count
         run: npx vitest run src/test/playableSoundRounds.test.ts -t 'preserves every base round and adds 1000 distinct variants per category in sv'
@@ -75,7 +75,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run targeted Swedish sound-play browser tests on both routes
-        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts
+        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts
 
       - name: Upload browser failure reports
         if: failure()

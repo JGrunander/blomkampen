@@ -205,6 +205,44 @@
         "sv-rhyme-20261123-046",
         "sv-rhyme-20261123-048"
       ]
+    },
+    {
+      "language": "sv",
+      "mode": "oddOnset",
+      "goal": 500,
+      "sourceFormat": "original 47 rows + 50 entries; explicit initial phoneme, answer, choices, stable IDs; reviewed correction overlay",
+      "referenceId": "sv-odd-20261123-001",
+      "referenceRow": {
+        "id": "sv-odd-20261123-001",
+        "answer": "sol",
+        "options": [
+          "sol",
+          "katt",
+          "korg"
+        ],
+        "sharedInitialSound": "k",
+        "oddInitialSound": "s"
+      },
+      "sourcePath": "src/content/soundPlay/sv-odd-onset-50-20261123-draft.json",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-odd-onset-third50-20261123-draft.json"
+      ],
+      "bankPath": "src/content/swedishOddOnsetReviewed.ts",
+      "baseBank": "src/content/swedishOralChallenges.ts",
+      "answerRule": "two distinct pictured words share explicit first spoken phoneme and one differs; no duplicate shared pair or trio",
+      "answerOptions": "three existing images, distinct contrast keys, displayed order spoken",
+      "assets": "existing sv-SE TTS and pictures; actual TTS and physical device open",
+      "menuQueue": "existing oddOnset/all/course on both surfaces",
+      "facit": "existing SwedishSoundPlay choose",
+      "tests": [
+        "src/test/swedishOralChallenges.test.ts",
+        "src/test/soundPartRemovalBoundaries.test.ts",
+        "e2e/svOddOnsetActivation.spec.ts"
+      ],
+      "status": "97 existing source IDs, 11 corrections; V8 source checks passed, candidate project QA and production pending",
+      "runtimeCountAtBase": 16,
+      "baseSha": "23a303921e6ca65fac4e37979c85ba2695cb4a6f",
+      "heldSourceIds": []
     }
   ]
 }
