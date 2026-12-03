@@ -10,7 +10,7 @@ import {tapControlsFor} from "@/content/soundTapControlCopy";
 import {soundTapReveal} from "@/content/soundTapReveal";
 import {helpForSoundRound, questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "@/content/validation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Check, Volume2 } from "lucide-react";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
@@ -466,6 +466,38 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const replayLabel = replayLabelForSoundRound(language, round, trainingMode);
   const retryLabel = oral && feedback ? (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen") : feedback;
 
+
+  const feedbackLabel = solved ? correctLabel : retryLabel === "Försök igen" ? "Försök igen!" : retryLabel;
+  const feedbackTextRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const label = feedbackTextRef.current;
+    const badge = label?.parentElement;
+    if (!label || !badge) return;
+    let active = true;
+    const fit = () => {
+      if (!active) return;
+      label.style.removeProperty("font-size");
+      const style = getComputedStyle(badge);
+      const icon = label.previousElementSibling as HTMLElement | null;
+      const iconSpace = icon ? icon.offsetWidth + parseFloat(style.columnGap) : 0;
+      const available = badge.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - iconSpace;
+      if (available > 0 && label.offsetWidth > available) {
+        const fontSize = parseFloat(getComputedStyle(label).fontSize);
+        label.style.fontSize = `${fontSize * (available - 1) / label.offsetWidth}px`;
+      }
+    };
+    fit();
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(fit);
+    observer?.observe(badge);
+    window.addEventListener("resize", fit);
+    void document.fonts?.ready.then(fit);
+    return () => {
+      active = false;
+      observer?.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, [feedback, feedbackLabel]);
+
   function checkTaps() {
     if (!activity?.taps) return;
     // End the spoken task before checking so the gentle correct tone cannot
@@ -590,8 +622,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         <div className="min-w-0 w-full flex justify-end">
           <p role="status" aria-live="polite" aria-atomic="true" className={`flex min-h-[calc(var(--hear-height)*0.9)] w-full max-w-[108px] min-w-0 items-center justify-center gap-1 rounded-xl border-2 px-1 text-xs font-extrabold leading-tight [overflow-wrap:anywhere] ${feedback ? solved ? "border-[#68b876] bg-gradient-to-br from-[#ecfccb] to-[#bbf7d0] text-[#14532d]" : "border-[#f59e0b] bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] text-[#92400e]" : "invisible"}`}>
             {feedback && <>
-              {solved && <Check size={16} strokeWidth={4} aria-hidden="true" />}
-              <span className="font-black">{solved ? correctLabel : retryLabel === "Försök igen" ? "Försök igen!" : retryLabel}</span>
+              {solved && <span aria-hidden="true" className="shrink-0"><Check size={16} strokeWidth={4} /></span>}
+              <span ref={feedbackTextRef} className="shrink-0 whitespace-nowrap font-black">{feedbackLabel}</span>
               <span className="sr-only"> {solved ? feedback.slice(correctLabel.length).trim() : feedback}</span>
             </>}
           </p>
