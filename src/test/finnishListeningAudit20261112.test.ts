@@ -32,12 +32,12 @@ it('Fi09: 24 unique Finnish syllable units, not derived from letter counts',()=>
  expect(units.get('linnunpesä')).toBe('lin|nun|pe|sä');expect(units.get('liukumäki')).toBe('liu|ku|mä|ki');
  expect(units.get('tyyny')).toBe('tyy|ny');expect(units.get('heinäsirkka')).toBe('hei|nä|sirk|ka');
 });
-it('Fi09 main deck keeps 833 independent tasks, 3833 variants, 5306 separate memories',()=>{
+it('Fi09 main deck keeps 1037 independent tasks, 4037 variants, 5306 separate memories',()=>{
  for(const mode of ['all','course'] as const){const bank=playableSoundRounds('fi',mode),deck=createSoundPlayDeck(bank,mode,()=>0.4);
-  expect(bank).toHaveLength(3833);expect(deck).toHaveLength(833);
-  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(833);
-  expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(256);
-  expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(236);
+  expect(bank).toHaveLength(4037);expect(deck).toHaveLength(1037);
+  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1037);
+  expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(384);
+  expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(286);
   expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);
  }
  expect(finnishQuantityRounds()).toHaveLength(16);
