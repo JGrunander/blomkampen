@@ -15,6 +15,10 @@ const groupBy = (items, key) => {
 };
 const plainText = value => typeof value === 'string' && value.trim().length > 0;
 const normalized = text => text.normalize('NFC').trim().toLocaleUpperCase('is');
+const answerFormFields = [
+  'verbForm', 'grammaticalCase', 'adjectiveDegree', 'adjectiveInflection',
+  'answerFormInstruction', 'answerFormInstructions',
+];
 
 function planIcelandicOrdinaryImport(catalogue, sources, selection) {
   const { entryIds: selected, swedishLinks = {} } = Array.isArray(selection) ? {entryIds: selection} : (selection ?? {});
@@ -31,7 +35,7 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
   const byAnswer = groupBy(catalogue.entries.filter(entry => entry.language === 'is' && entry.exerciseType === 'vocabulary'), entry => normalized(entry.acceptedAnswers[0]));
   const categories = new Map(catalogue.categories.map(category => [category.id, category]));
   const selectedIds = groupBy(selected, id => id);
-  const report = { additions: [], clueChanges: [], translationLinkChanges: [], unchanged: [], rejected: [], blockers: [] };
+  const report = { additions: [], clueChanges: [], translationLinkChanges: [], unchanged: [], rejected: [], pendingAnswerForms: [], blockers: [] };
   for (const entryId of Object.keys(swedishLinks).sort()) {
     if (!selectedIds.has(entryId)) report.rejected.push({entryId, reason: 'Swedish link decision is outside the selection'});
   }
@@ -113,6 +117,8 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
     const candidate = {
       entryId, conceptId: row.conceptId, language: 'is', inputAlphabetId: 'is', exerciseType: 'vocabulary', reviewStatus: 'draft',
       displayWord: row.displayWord, acceptedAnswers: row.acceptedAnswers, partOfSpeech: row.partOfSpeech, difficulty: row.level,
+      ...(row.grammaticalGender !== undefined && { grammaticalGender: row.grammaticalGender }),
+      ...(row.grammaticalNumber !== undefined && { grammaticalNumber: row.grammaticalNumber }),
       categoryIds: row.categoryIds, ...cluePair, hintTranslations, translationEntryIds: { sv: peer.entryId }, source: sourcePath,
     };
     const existing = entryIds.get(entryId) ?? [];
@@ -120,20 +126,23 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Stable ID already has different catalogue content', { sourcePath });
       continue;
     }
-    proposed.push({ entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink });
+    const answerForm = Object.fromEntries(answerFormFields.filter(field => Object.hasOwn(row, field)).map(field => [field, row[field]]));
+    proposed.push({ entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink, answerForm });
   }
   const proposalsByAnswer = groupBy(proposed, item => normalized(item.candidate.acceptedAnswers[0]));
   const proposalsByPeer = groupBy(proposed, item => item.peer.entryId);
   for (const entry of proposed) {
-    const { entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink } = entry;
+    const { entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink, answerForm } = entry;
     const answerKey = normalized(candidate.acceptedAnswers[0]);
     const conflicts = [...new Set([...(proposalsByAnswer.get(answerKey) ?? []), ...(byAnswer.get(answerKey) ?? []), ...(proposalsByPeer.get(peer.entryId) ?? [])].map(item => item.entryId))].filter(id => id !== entryId).sort();
     if (conflicts.length) { report.rejected.push({ entryId, sourcePath, reason: 'Primary answer or Swedish link needs deduplication', matches: conflicts }); continue; }
+    if (Object.keys(answerForm).length) report.pendingAnswerForms.push({entryId, sourcePath, fields: answerForm});
     if (existing.length) report.unchanged.push(entryId);
     else report.additions.push({ entryId, sourcePath, sourceRowSha256, supportSources, before: null, after: candidate });
     if (!clueBefore) report.clueChanges.push({ entryId: peer.entryId, sourceEntryId: entryId, before: null, after: { hint: candidate.hint, vagueHint: candidate.vagueHint } });
     if (decision && previousLink === null) report.translationLinkChanges.push({entryId: peer.entryId, language: 'is', before: null, after: entryId, reviewReference: decision.reviewReference});
   }
+  if (report.pendingAnswerForms.length) report.blockers.push('Map and verify the source answer-form instructions before activation');
   report.rejected.sort((a, b) => a.entryId < b.entryId ? -1 : a.entryId > b.entryId ? 1 : 0);
   return report;
 }
