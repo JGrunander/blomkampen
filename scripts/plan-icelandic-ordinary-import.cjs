@@ -56,6 +56,8 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
     const validPair = pair => plainText(pair?.hint) && plainText(pair?.vagueHint) && pair.hint.trim() !== pair.vagueHint.trim();
     if (row.language !== 'is' || row.exerciseType !== 'vocabulary' || !plainText(row.conceptId)
         || !plainText(row.partOfSpeech) || !['easy', 'medium', 'hard'].includes(row.level)
+        || (row.grammaticalGender !== undefined && !['masculine', 'feminine', 'common', 'neuter'].includes(row.grammaticalGender))
+        || (row.grammaticalNumber !== undefined && !['singular', 'plural'].includes(row.grammaticalNumber))
         || !Array.isArray(row.acceptedAnswers) || !row.acceptedAnswers.length || !row.acceptedAnswers.every(plainText) || !plainText(row.displayWord)
         || normalized(row.acceptedAnswers[0]) !== normalized(row.displayWord) || !validPair(cluePair)) {
       reject('Invalid Icelandic vocabulary, answer, level, word class or clue pair', { sourcePath });

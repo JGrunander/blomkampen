@@ -1987,17 +1987,21 @@ button[data-undo-glow="true"] > svg {
 
 /* Allocate the landscape word round's spare height above its bottom-anchored keyboard. */
 @media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="word"] {
+    --word-landscape-spacing-budget: max(0px, calc(100dvh - 642px));
+  }
+
   .word-game-shell[data-game-mode="word"] .game-title-row .game-info-badge {
     right: -5px;
   }
 
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout {
-    padding-block-start: clamp(6px, 1.2dvh, 12px);
+    padding-block-start: min(clamp(6px, 1.2dvh, 12px), calc(.18 * var(--word-landscape-spacing-budget)));
   }
 
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout > .contents::before {
     flex-grow: 0.6;
-    min-height: clamp(8px, 1.3dvh, 14px);
+    min-height: min(clamp(8px, 1.3dvh, 14px), calc(.20 * var(--word-landscape-spacing-budget)));
   }
 
   .word-game-shell[data-game-mode="word"][data-screen-layout="large"] .game-area.game-area:has(> .answer-and-mistakes):has(> [data-game-keyboard] .main-keyboard-controls) {
@@ -2005,7 +2009,7 @@ button[data-undo-glow="true"] > svg {
   }
 
   .word-game-shell[data-game-mode="word"] .game-area > .answer-and-mistakes ~ [data-game-keyboard] .main-keyboard-controls {
-    padding-block: clamp(18px, 2.8dvh, 28px);
+    padding-block: min(clamp(18px, 2.8dvh, 28px), calc(.35 * var(--word-landscape-spacing-budget)));
   }
 }
 
