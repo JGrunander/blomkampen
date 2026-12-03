@@ -89,7 +89,23 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     await expect(clue).toHaveText(pair.vagueHint);
 
     const answer = wordsInIcelandic ? row.answer : row.swedishAnswer;
-    for (const letter of new Set(answer)) await page.getByRole('button',{name:letter,exact:true}).click();
+    const unguessedLetters = Array.from(new Set(answer));
+    if (wordsInIcelandic) {
+      const firstLetter = page.getByRole('button',{name:unguessedLetters.shift()!,exact:true});
+      await firstLetter.click();
+      await expect(firstLetter).toBeDisabled();
+      await page.getByRole('button',{name:'Ledtråd på: Svenska',exact:true}).click();
+      await page.getByRole('button',{name:'Íslenska',exact:true}).click();
+      await expect.poll(readId).toBe(row.entryId);
+      await expect(clue).toHaveText(row.hints.is.vagueHint);
+      await expect(firstLetter).toBeDisabled();
+      await page.getByRole('button',{name:'Ledtråd på: Íslenska',exact:true}).click();
+      await page.getByRole('button',{name:'Svenska',exact:true}).click();
+      await expect.poll(readId).toBe(row.entryId);
+      await expect(clue).toHaveText(pair.vagueHint);
+      await expect(firstLetter).toBeDisabled();
+    }
+    for (const letter of unguessedLetters) await page.getByRole('button',{name:letter,exact:true}).click();
     const result = page.getByRole('dialog');
     await expect(result.getByText(answer,{exact:true})).toBeVisible();
     await result.getByRole('button',{name:'Läs upp igen',exact:true}).click();

@@ -875,7 +875,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 }
 
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
-  .word-game-shell[data-game-mode="word"] .game-info-badge {
+  .word-game-shell .game-title-row .game-info-badge {
     width: 18.954px;
     height: 18.954px;
     box-shadow: 0 0 5px 1px rgb(35 158 255 / .45), 0 0 9px 2px rgb(35 158 255 / .2);
@@ -1776,6 +1776,26 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   }
 }
 
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="sound"] [data-sound-play][data-answer-kind="pictures"],
+  [data-sound-play] > .sound-play-picture-grid {
+    max-width: 43.2rem;
+  }
+
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] > .sound-play-picture-grid {
+    width: 100%;
+  }
+
+  .word-game-shell[data-game-mode="sound"] .sound-play-picture-option > .sound-play-picture-card {
+    border-width: 1px;
+    border-radius: 1.75rem;
+  }
+
+  .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-option > .sound-play-picture-card {
+    min-height: clamp(136px, 20vh, 232px);
+  }
+}
+
 
 /* On phones and other compact displays, the sound toggle quietly recedes
    after its initial introduction, while remaining available to tap. */
@@ -1963,6 +1983,30 @@ button[data-undo-glow="true"] > svg {
 }
 .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has(> .hint-flower-group.text-word-layout):has([data-game-keyboard]) > .word-game-play-area {
   flex-shrink: 0;
+}
+
+/* Allocate the landscape word round's spare height above its bottom-anchored keyboard. */
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="word"] .game-title-row .game-info-badge {
+    right: -5px;
+  }
+
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout {
+    padding-block-start: clamp(6px, 1.2dvh, 12px);
+  }
+
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout > .contents::before {
+    flex-grow: 0.6;
+    min-height: clamp(8px, 1.3dvh, 14px);
+  }
+
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"] .game-area.game-area:has(> .answer-and-mistakes):has(> [data-game-keyboard] .main-keyboard-controls) {
+    row-gap: var(--keyboard-parent-gap);
+  }
+
+  .word-game-shell[data-game-mode="word"] .game-area > .answer-and-mistakes ~ [data-game-keyboard] .main-keyboard-controls {
+    padding-block: clamp(18px, 2.8dvh, 28px);
+  }
 }
 
 /* Enlarge only the feedback lettering, keeping the existing action slot. */

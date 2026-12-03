@@ -1010,14 +1010,29 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     selected: icelandicWord,
     onSelect: () => handleLanguageChange('sv', icelandicClue ? 'is-is' : 'is-sv'),
   } : undefined;
+  const changePilotClue = (nextMode: IcelandicPilotMode | null) => {
+    if (nextMode === pilotMode) return;
+    const queue = nextMode ? icelandicPilotRounds[nextMode] : availableWords('sv');
+    const sameRound = queue.find(word => word.entryId === currentWord.entryId);
+    if (!sameRound || !wordMatchesFilter(sameRound, wordFilter) ||
+        !selectedWordLevels(difficulty).includes(gameplayWordLevel(sameRound, icelandicWord ? 'is' : 'sv'))) {
+      handleLanguageChange('sv', nextMode);
+      return;
+    }
+
+    cancelSpeech();
+    newWordUndo.clear();
+    setPilotMode(nextMode);
+    setCurrentWord(sameRound);
+  };
   const pilotClueChoice = offerPilot && language === 'sv' ? {
     selected: icelandicClue,
-    onSelect: () => handleLanguageChange('sv', icelandicWord ? 'is-is' : 'sv-is'),
+    onlyAvailable: icelandicWord,
+    onSelect: () => changePilotClue(icelandicWord ? 'is-is' : 'sv-is'),
   } : undefined;
   const handleHintLanguageChange = (next: HintLanguage) => {
-    if (pilotMode && (next !== 'sv' || icelandicClue)) {
-      handleLanguageChange('sv', next === 'sv' && icelandicWord ? 'is-sv' : null);
-    }
+    if (icelandicWord && next !== 'sv') return;
+    if (icelandicClue) changePilotClue(icelandicWord ? 'is-sv' : null);
     setHintLanguage(next);
   };
 
