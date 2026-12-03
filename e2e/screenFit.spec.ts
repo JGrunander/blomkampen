@@ -45,6 +45,34 @@ for (const viewport of [
     await page.screenshot({ path: `test-results/screen-fit-${viewport.width}x${viewport.height}.png` });
   });
 }
+for (const viewport of [{ width: 1024, height: 650 }, { width: 1366, height: 680 }]) {
+  test(`shared word round with a long clue fits at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      let seed = 17341;
+      Math.random = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 2 ** 32;
+      };
+      localStorage.setItem('blomkampen.audioIntroSeen', '1');
+      localStorage.setItem('blomkampen.hideSizeText', '1');
+    });
+    await page.goto('/dela/alla-ord?lang=sv');
+    await page.locator('[data-start-game="word"]').click();
+    await expect(page.locator('[data-game-keyboard]')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const nextWord = page.getByRole('button', { name: 'Nytt ord', exact: true });
+    const clue = page.locator('.hint-clue-text');
+    for (let round = 0; round < 3; round++) {
+      const previousClue = await clue.textContent();
+      await nextWord.click();
+      await expect(clue).not.toHaveText(previousClue ?? '');
+    }
+    await expect(clue).toHaveText('En maskin som kan utföra uppgifter efter instruktioner.');
+    await expectReachable(page, true);
+  });
+}
+
 for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'zh-Hans', 'ja', 'ko']) {
   test(`layout remains reachable in ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 1180, height: 720 });
