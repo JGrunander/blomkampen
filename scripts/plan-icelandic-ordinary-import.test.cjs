@@ -52,7 +52,7 @@ test('requires a single matching published Swedish peer and preserves existing c
   }
 });
 
-const linkedPeer = {...peer, conceptId:'another-source-concept', translationEntryIds:{en:'legacy.en.apple'}};
+const linkedPeer = {...peer, conceptId:'another-source-concept', partOfSpeech:'noun', translationEntryIds:{en:'legacy.en.apple'}};
 const explicitSelection = {
   entryIds: [row.entryId],
   swedishLinks: {
@@ -82,7 +82,7 @@ test('exports a two-way explicit link without changing the source concept or exi
 });
 
 test('rejects explicit decisions with changed provenance, ineligible targets or an occupied reverse link', () => {
-  for (const change of [{conceptId:'stale'}, {acceptedAnswers:['PÄRON']}, {reviewStatus:'draft'}, {exerciseType:'grammar-completion'}, {translationEntryIds:{is:'different-is-id'}}]) {
+  for (const change of [{conceptId:'stale'}, {acceptedAnswers:['PÄRON']}, {reviewStatus:'draft'}, {exerciseType:'grammar-completion'}, {partOfSpeech:'verb'}, {translationEntryIds:{is:'different-is-id'}}]) {
     const result = plan({base:{...catalogue, entries:[{...linkedPeer, ...change}]}, ids:explicitSelection});
     assert.equal(result.rejected.length, 1);
     assert.deepEqual(result.additions, []);

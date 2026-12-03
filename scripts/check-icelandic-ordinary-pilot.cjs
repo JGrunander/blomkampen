@@ -60,3 +60,63 @@ test('the eight Icelandic pilot IDs retain their Swedish peers and both clue dir
     assert.deepEqual(exerciseHint(lookup, swedish, 'is'), { hint: source.hint, vagueHint: source.vagueHint }, id);
   }
 });
+
+test('the 21 existing Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
+  const links = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
+  const linkSources = ['03', '04', '06'].map(block => ({
+    sourcePath: `content/source/icelandic-${block}.json`,
+    rows: require(`../content/source/icelandic-${block}.json`).rows,
+  }));
+  const sourceById = new Map(linkSources.flatMap(source => source.rows).map(row => [row.entryId, row]));
+  const proposal = planIcelandicOrdinaryImport(catalogue, linkSources, links);
+  assert.deepEqual(proposal.rejected, []);
+  assert.equal(proposal.additions.length, links.entryIds.length);
+  assert.equal(proposal.clueChanges.length, links.entryIds.length);
+  assert.equal(proposal.translationLinkChanges.length, links.entryIds.length);
+
+  const additions = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
+  const reverseClues = new Map(proposal.clueChanges.map(({ entryId, after }) => [entryId, after]));
+  const reverseLinks = new Map(proposal.translationLinkChanges.map(({ entryId, after }) => [entryId, after]));
+  const lookup = {
+    ...catalogue,
+    entries: [
+      ...catalogue.entries.map(entry => reverseLinks.has(entry.entryId) ? {
+        ...entry,
+        hintTranslations: { ...entry.hintTranslations, is: reverseClues.get(entry.entryId) },
+        translationEntryIds: { ...entry.translationEntryIds, is: reverseLinks.get(entry.entryId) },
+      } : entry),
+      // Publication status is simulated only in the lookup fixture.
+      ...[...additions.values()].map(entry => ({ ...entry, reviewStatus: 'published' })),
+    ],
+  };
+  const lookupById = new Map(lookup.entries.map(entry => [entry.entryId, entry]));
+  const originalById = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
+  for (const id of links.entryIds) {
+    const source = sourceById.get(id);
+    const draft = additions.get(id);
+    const answer = lookupById.get(id);
+    const peer = lookupById.get(links.swedishLinks[id].targetEntryId);
+    assert.equal(draft.reviewStatus, 'draft', id);
+    assert.deepEqual(answer.acceptedAnswers, source.acceptedAnswers, id);
+    assert.deepEqual(answer.categoryIds, source.categoryIds, id);
+    assert.equal(answer.difficulty, source.level, id);
+    assert.equal(answer.partOfSpeech, peer.partOfSpeech, id);
+    assert.notEqual(answer.conceptId, peer.conceptId, id);
+    const { is, ...previousLinks } = peer.translationEntryIds;
+    assert.equal(is, id);
+    assert.deepEqual(previousLinks, originalById.get(peer.entryId).translationEntryIds ?? {}, id);
+    assert.equal(equivalentEntry(lookup, answer, 'sv')?.entryId, peer.entryId, id);
+    assert.equal(equivalentEntry(lookup, peer, 'is')?.entryId, answer.entryId, id);
+    assert.deepEqual(exerciseHint(lookup, answer, 'sv'), source.hintTranslations.sv, id);
+    assert.deepEqual(exerciseHint(lookup, peer, 'is'), { hint: source.hint, vagueHint: source.vagueHint }, id);
+  }
+
+  const repeat = planIcelandicOrdinaryImport(lookup, [...linkSources].reverse(), {
+    ...links, entryIds: [...links.entryIds].reverse(),
+  });
+  assert.deepEqual(repeat.rejected, []);
+  assert.deepEqual(repeat.additions, []);
+  assert.deepEqual(repeat.clueChanges, []);
+  assert.deepEqual(repeat.translationLinkChanges, []);
+  assert.deepEqual(repeat.unchanged, [...links.entryIds].sort());
+});

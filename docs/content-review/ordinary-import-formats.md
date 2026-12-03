@@ -31,9 +31,14 @@ Referensraden `is.ordinary.01.11` från `content/source/icelandic-01.json` har f
 
 Planen visar källradens SHA-256, föreslagna före-/eftervärden, oförändrade ID, avvisade ID med skäl och öppna krav. Samma ID eller normaliserade huvudsvar kan inte läggas till två gånger. Tvetydiga svenska begreppslänkar och befintliga isländska ledtrådar med annat innehåll avvisas för individuell granskning. Källraderna bevaras i sin ursprungliga form. Rapporten ändrar varken katalogfiler, spelmeny, granskningsbeslut eller aktivering.
 
-En urvalsfil med `entryIds` och `swedishLinks` kan också ange en uttryckligt vald svensk motpart för ett stabilt ID. Planeraren kontrollerar att källbegrepp, publicerat svenskt ord-ID, svenskt begrepp och primärsvar matchar beslutets referensvärden. Den föreslår länken i båda riktningarna med bibehållna begrepps-ID:n. `translationLinkChanges` anger språknyckeln som ska läggas till på den svenska posten. Övriga länkar bevaras. En befintlig isländsk länk till ett annat ID eller en ändrad referenspost avvisas.
+En urvalsfil med `entryIds` och `swedishLinks` kan också ange en uttryckligt vald svensk motpart för ett stabilt ID. Planeraren kontrollerar att källbegrepp, publicerat svenskt ord-ID, svenskt begrepp och primärsvar matchar beslutets referensvärden. Den svenska och isländska posten ska ha samma ordklass. Den föreslår länken i båda riktningarna med bibehållna begrepps-ID:n. `translationLinkChanges` anger språknyckeln som ska läggas till på den svenska posten. Övriga länkar bevaras. En befintlig isländsk länk till ett annat ID eller en ändrad referenspost avvisas.
 
-Det sparade granskningsurvalet för GEFA kan provas med `node scripts/plan-icelandic-ordinary-import.cjs docs/content-review/icelandic-ordinary-gefa-selection.json content/source/icelandic-03.json`. TALA kräver en egen svensk ordpost och har ingen länk i urvalsfilen.
+Det sparade urvalet återanvänder #403:s 21 granskade begreppslänkar. Det omfattar verb, adjektiv och ett substantiv. Kör förhandsprovet på byggd katalog enligt nedan. TALA väntar på en granskad svensk ordpost. Ingen språkaktivering görs av kommandot.
+
+```sh
+node scripts/plan-icelandic-ordinary-import.cjs docs/content-review/icelandic-ordinary-swedish-links.json content/source/icelandic-03.json content/source/icelandic-04.json content/source/icelandic-06.json
+node --test scripts/check-icelandic-ordinary-pilot.cjs
+```
 
 Kör `node --test scripts/plan-icelandic-ordinary-import.test.cjs` för båda språkriktningarna, schemafält, idempotens och avvisningar. De åtta första befintliga orden i #378:s granskningsurval användes i en förhandskontroll med svenska referensposter ur byggd katalog. Språkaktivering och oberoende granskning är fortsatt öppna.
 

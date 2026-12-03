@@ -89,7 +89,8 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
     if (hasDecision) {
       peers = swedishById.get(decision?.targetEntryId) ?? [];
       if (decision?.sourceConceptId !== row.conceptId || !plainText(decision.targetConceptId) || !plainText(decision.targetPrimaryAnswer) || !plainText(decision.reviewReference)
-          || peers.length !== 1 || peers[0].conceptId !== decision.targetConceptId || peers[0].acceptedAnswers[0] !== decision.targetPrimaryAnswer) {
+          || peers.length !== 1 || peers[0].conceptId !== decision.targetConceptId || peers[0].acceptedAnswers[0] !== decision.targetPrimaryAnswer
+          || peers[0].partOfSpeech !== row.partOfSpeech) {
         reject('Explicit Swedish word link no longer matches the reviewed source and published target', {sourcePath, targetEntryId: decision?.targetEntryId ?? null});
         continue;
       }
