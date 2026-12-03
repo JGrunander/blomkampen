@@ -17,15 +17,24 @@ const plainText = value => typeof value === 'string' && value.trim().length > 0;
 const normalized = text => text.normalize('NFC').trim().toLocaleUpperCase('is');
 
 function planIcelandicOrdinaryImport(catalogue, sources, selection) {
+  const { entryIds: selected, swedishLinks = {} } = Array.isArray(selection) ? {entryIds: selection} : (selection ?? {});
+  if (!Array.isArray(selected) || !swedishLinks || typeof swedishLinks !== 'object' || Array.isArray(swedishLinks)) {
+    throw new Error('Expected selected IDs and optional explicit Swedish word links');
+  }
   const sourceRows = sources.flatMap(({ sourcePath, rows }) => rows.map(row => ({ sourcePath, row })));
   const rows = groupBy(sourceRows.filter(({ row }) => !Object.hasOwn(row, 'translations')), item => item.row.entryId);
   const sidecars = groupBy(sourceRows.filter(({ row }) => Object.hasOwn(row, 'translations')), item => item.row.entryId);
   const entryIds = groupBy(catalogue.entries, entry => entry.entryId);
-  const swedishByConcept = groupBy(catalogue.entries.filter(entry => entry.language === 'sv' && entry.reviewStatus === 'published' && entry.exerciseType === 'vocabulary' && !entry.exerciseKey), entry => entry.conceptId);
+  const swedishWords = catalogue.entries.filter(entry => entry.language === 'sv' && entry.reviewStatus === 'published' && entry.exerciseType === 'vocabulary' && !entry.exerciseKey);
+  const swedishByConcept = groupBy(swedishWords, entry => entry.conceptId);
+  const swedishById = groupBy(swedishWords, entry => entry.entryId);
   const byAnswer = groupBy(catalogue.entries.filter(entry => entry.language === 'is' && entry.exerciseType === 'vocabulary'), entry => normalized(entry.acceptedAnswers[0]));
   const categories = new Map(catalogue.categories.map(category => [category.id, category]));
-  const selectedIds = groupBy(selection, id => id);
-  const report = { additions: [], clueChanges: [], unchanged: [], rejected: [], blockers: [] };
+  const selectedIds = groupBy(selected, id => id);
+  const report = { additions: [], clueChanges: [], translationLinkChanges: [], unchanged: [], rejected: [], blockers: [] };
+  for (const entryId of Object.keys(swedishLinks).sort()) {
+    if (!selectedIds.has(entryId)) report.rejected.push({entryId, reason: 'Swedish link decision is outside the selection'});
+  }
   if (!Object.hasOwn(catalogue.languageVariants, 'is')) report.blockers.push('Icelandic language and alphabet are not registered in the target catalogue');
   report.blockers.push('Publication requires the existing independent Icelandic activation review');
   const proposed = [];
@@ -74,12 +83,27 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Missing catalogue category', { sourcePath, categoryIds: row.categoryIds ?? null });
       continue;
     }
-    const peers = swedishByConcept.get(row.conceptId) ?? [];
+    const hasDecision = Object.hasOwn(swedishLinks, entryId);
+    const decision = swedishLinks[entryId];
+    let peers = swedishByConcept.get(row.conceptId) ?? [];
+    if (hasDecision) {
+      peers = swedishById.get(decision?.targetEntryId) ?? [];
+      if (decision?.sourceConceptId !== row.conceptId || !plainText(decision.targetConceptId) || !plainText(decision.targetPrimaryAnswer) || !plainText(decision.reviewReference)
+          || peers.length !== 1 || peers[0].conceptId !== decision.targetConceptId || peers[0].acceptedAnswers[0] !== decision.targetPrimaryAnswer) {
+        reject('Explicit Swedish word link no longer matches the reviewed source and published target', {sourcePath, targetEntryId: decision?.targetEntryId ?? null});
+        continue;
+      }
+    }
     if (peers.length !== 1) {
       reject('Swedish vocabulary link needs an explicit decision', { sourcePath, matches: peers.map(entry => entry.entryId).sort() });
       continue;
     }
     const [peer] = peers;
+    const previousLink = peer.translationEntryIds?.is ?? null;
+    if (previousLink !== null && previousLink !== entryId) {
+      reject('Swedish word already links to a different Icelandic entry', {sourcePath, peer: peer.entryId, before: previousLink});
+      continue;
+    }
     const clueBefore = peer.hintTranslations?.is ?? null;
     if (clueBefore && !isDeepStrictEqual(clueBefore, cluePair)) {
       reject('Existing Icelandic clue on the Swedish word needs review', { sourcePath, peer: peer.entryId, before: clueBefore, after: cluePair });
@@ -95,18 +119,19 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Stable ID already has different catalogue content', { sourcePath });
       continue;
     }
-    proposed.push({ entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing });
+    proposed.push({ entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink });
   }
   const proposalsByAnswer = groupBy(proposed, item => normalized(item.candidate.acceptedAnswers[0]));
   const proposalsByPeer = groupBy(proposed, item => item.peer.entryId);
   for (const entry of proposed) {
-    const { entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing } = entry;
+    const { entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink } = entry;
     const answerKey = normalized(candidate.acceptedAnswers[0]);
     const conflicts = [...new Set([...(proposalsByAnswer.get(answerKey) ?? []), ...(byAnswer.get(answerKey) ?? []), ...(proposalsByPeer.get(peer.entryId) ?? [])].map(item => item.entryId))].filter(id => id !== entryId).sort();
     if (conflicts.length) { report.rejected.push({ entryId, sourcePath, reason: 'Primary answer or Swedish link needs deduplication', matches: conflicts }); continue; }
     if (existing.length) report.unchanged.push(entryId);
     else report.additions.push({ entryId, sourcePath, sourceRowSha256, supportSources, before: null, after: candidate });
     if (!clueBefore) report.clueChanges.push({ entryId: peer.entryId, sourceEntryId: entryId, before: null, after: { hint: candidate.hint, vagueHint: candidate.vagueHint } });
+    if (decision && previousLink === null) report.translationLinkChanges.push({entryId: peer.entryId, language: 'is', before: null, after: entryId, reviewReference: decision.reviewReference});
   }
   report.rejected.sort((a, b) => a.entryId < b.entryId ? -1 : a.entryId > b.entryId ? 1 : 0);
   return report;

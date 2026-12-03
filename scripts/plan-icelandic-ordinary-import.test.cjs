@@ -52,6 +52,47 @@ test('requires a single matching published Swedish peer and preserves existing c
   }
 });
 
+const linkedPeer = {...peer, conceptId:'another-source-concept', translationEntryIds:{en:'legacy.en.apple'}};
+const explicitSelection = {
+  entryIds: [row.entryId],
+  swedishLinks: {
+    [row.entryId]: {
+      sourceConceptId: row.conceptId,
+      targetEntryId: linkedPeer.entryId,
+      targetConceptId: linkedPeer.conceptId,
+      targetPrimaryAnswer: linkedPeer.acceptedAnswers[0],
+      reviewReference: 'reviewed vocabulary pairing',
+    },
+  },
+};
+
+test('exports a two-way explicit link without changing the source concept or existing translations', () => {
+  const result = plan({base:{...catalogue, entries:[linkedPeer]}, ids:explicitSelection});
+  const mapped = result.additions[0].after;
+  assert.equal(mapped.conceptId, row.conceptId);
+  assert.deepEqual(mapped.translationEntryIds, {sv:linkedPeer.entryId});
+  assert.deepEqual(result.translationLinkChanges, [{entryId:linkedPeer.entryId, language:'is', before:null, after:row.entryId, reviewReference:'reviewed vocabulary pairing'}]);
+  assert.deepEqual(linkedPeer.translationEntryIds, {en:'legacy.en.apple'});
+  const linkedSwedish = {...linkedPeer, translationEntryIds:{...linkedPeer.translationEntryIds, is:row.entryId}, hintTranslations:{is:result.clueChanges[0].after}};
+  const repeat = plan({base:{...catalogue, entries:[mapped, linkedSwedish]}, ids:explicitSelection});
+  assert.deepEqual(repeat.rejected, []);
+  assert.deepEqual(repeat.unchanged, [row.entryId]);
+  assert.deepEqual(repeat.clueChanges, []);
+  assert.deepEqual(repeat.translationLinkChanges, []);
+});
+
+test('rejects explicit decisions with changed provenance, ineligible targets or an occupied reverse link', () => {
+  for (const change of [{conceptId:'stale'}, {acceptedAnswers:['PÄRON']}, {reviewStatus:'draft'}, {exerciseType:'grammar-completion'}, {translationEntryIds:{is:'different-is-id'}}]) {
+    const result = plan({base:{...catalogue, entries:[{...linkedPeer, ...change}]}, ids:explicitSelection});
+    assert.equal(result.rejected.length, 1);
+    assert.deepEqual(result.additions, []);
+    assert.deepEqual(result.translationLinkChanges, []);
+  }
+  const staleSource = {...source,rows:[{...row,conceptId:'stale-source'}]};
+  assert.match(plan({base:{...catalogue,entries:[linkedPeer]},sources:[staleSource],ids:explicitSelection}).rejected[0].reason,/no longer matches/);
+  assert.match(plan({ids:{...explicitSelection,entryIds:[]}}).rejected[0].reason,/outside the selection/);
+});
+
 test('rejects a normalized primary-answer collision, even across composed unicode', () => {
   const accentRow = {...row, displayWord:'MÚS', acceptedAnswers:['MÚS']};
   const prior = {entryId:'other-is-id', language:'is', exerciseType:'vocabulary', acceptedAnswers:[' MU\u0301S ']};
