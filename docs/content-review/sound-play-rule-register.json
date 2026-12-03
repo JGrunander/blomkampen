@@ -205,6 +205,121 @@
         "sv-rhyme-20261123-046",
         "sv-rhyme-20261123-048"
       ]
+    },
+    {
+      "language": "sv",
+      "mode": "oddOnset",
+      "goal": 500,
+      "sourceFormat": "original 47 rows + 50 entries; explicit initial phoneme, answer, choices, stable IDs; reviewed correction overlay",
+      "referenceId": "sv-odd-20261123-001",
+      "referenceRow": {
+        "id": "sv-odd-20261123-001",
+        "answer": "sol",
+        "options": [
+          "sol",
+          "katt",
+          "korg"
+        ],
+        "sharedInitialSound": "k",
+        "oddInitialSound": "s"
+      },
+      "sourcePath": "src/content/soundPlay/sv-odd-onset-50-20261123-draft.json",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-odd-onset-third50-20261123-draft.json"
+      ],
+      "bankPath": "src/content/swedishOddOnsetReviewed.ts",
+      "baseBank": "src/content/swedishOralChallenges.ts",
+      "answerRule": "two distinct pictured words share explicit first spoken phoneme and one differs; no duplicate shared pair or trio",
+      "answerOptions": "three existing images, distinct contrast keys, displayed order spoken",
+      "assets": "existing sv-SE TTS and pictures; actual TTS and physical device open",
+      "menuQueue": "existing oddOnset/all/course on both surfaces",
+      "facit": "existing SwedishSoundPlay choose",
+      "tests": [
+        "src/test/swedishOralChallenges.test.ts",
+        "src/test/soundPartRemovalBoundaries.test.ts",
+        "e2e/svOddOnsetActivation.spec.ts"
+      ],
+      "status": "97 existing source IDs, 11 corrections; V8 source checks passed, candidate project QA and production pending; combined candidate, previous individual targeted checks green; combined QA pending",
+      "runtimeCountAtBase": 16,
+      "baseSha": "9706ead240202163805060be54963a2dffb84c3d",
+      "heldSourceIds": []
+    },
+    {
+      "language": "sv",
+      "mode": "memory",
+      "goal": 500,
+      "sourceFormat": "bornholmslek-memory-source-v1; explicit two/three-word sequence, position, choices, picture keys",
+      "referenceId": "sv-memory-20261118-001",
+      "referenceRow": {
+        "id": "sv-memory-20261118-001",
+        "theme": "blandat",
+        "difficulty": "easy",
+        "visibleQuestion": "Vilket ord hörde du först?",
+        "spokenSequence": [
+          "katt",
+          "boll"
+        ],
+        "correctAnswer": "katt",
+        "correctPosition": 0,
+        "choices": [
+          "nyckel",
+          "katt",
+          "boll"
+        ],
+        "pictureChoices": [
+          {
+            "word": "nyckel",
+            "picture": "🔑"
+          },
+          {
+            "word": "katt",
+            "picture": "🐈"
+          },
+          {
+            "word": "boll",
+            "picture": "⚽"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "nyckel",
+            "reason": "Ingår inte i den upplästa sekvensen."
+          },
+          {
+            "word": "boll",
+            "reason": "Hörs på annan plats än den efterfrågade."
+          }
+        ],
+        "stage": "memory",
+        "clip": null,
+        "audiblePronunciationAccepted": false,
+        "childPictureAccepted": false,
+        "playable": false,
+        "spokenPrompt": "Vilket ord hörde du först? katt. boll."
+      },
+      "sourcePath": "src/content/soundPlay/sv-memory-next50-draft.json",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-memory-next50b-20261122-draft.json",
+        "src/content/soundPlay/sv-memory-next50c-20261122-draft.json",
+        "src/content/soundPlay/sv-memory-next50d-20261122-draft.json",
+        "src/content/soundPlay/sv-memory-next50e-20261122-draft.json"
+      ],
+      "bankPath": "src/content/swedishMemoryReviewed.ts",
+      "baseBank": "src/content/swedishSoundPlayWords.ts",
+      "answerRule": "Correct word at exact spoken position; index 1 is last for two words. No order permutations counted as new base IDs.",
+      "answerOptions": "Three distinct existing pictures; two-word rows have one outside-sequence distractor",
+      "assets": "Existing Swedish atlas and TTS, actual voice and physical device acceptance open.",
+      "menuQueue": "playableSoundRounds memory / first / middle / last; separate from all/course; both routes",
+      "facit": "position, correctAnswer, shortSoundPrompt, questionForSoundRound",
+      "tests": [
+        "src/test/swedishMemoryTwoWordDraft.test.ts",
+        "src/test/swedishMemoryInAllModesDraft.test.ts",
+        "src/test/playableSoundRounds.test.ts",
+        "e2e/svMemoryActivation.spec.ts (both surfaces, two and three spoken words)"
+      ],
+      "status": "246 explicit editorial source candidates (100 two-word, 146 three-word), four excluded pending semantic picture review; QA, physical voice and production pending; combined candidate, previous individual targeted checks green; combined QA pending",
+      "baseSha": "9706ead240202163805060be54963a2dffb84c3d",
+      "runtimeCountAtBase": 5309
     }
   ]
 }

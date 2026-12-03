@@ -40,19 +40,22 @@ it('corrects the observed feeding,moon,antenna and spelling examples in actual t
  expect(soundPlayPictures['person ammar spädbarn']).toBeUndefined();
 });
 
-it('keeps the whole main path unchanged and verifies actual memory answer/contrast mappings',()=>{
+it('keeps the historical main path unchanged',()=>{
  const main=playableSoundRounds('sv','all');
  const keys=main.map(r=>JSON.stringify([r[0],r[1],[...r[2]].sort()]));
  expect(main).toHaveLength(8456);
  expect(new Set(keys).size).toBe(6348);
  expect(digest(keys.join('\n'))).toBe(report.mainPath.identityDigest);
+});
+
+it('verifies actual memory answer/contrast mappings',()=>{
  const memory=playableSoundRounds('sv','memory');
- expect(memory).toHaveLength(5309);
+ expect(memory).toHaveLength(5555);
  const targets=new Set(memory.map(r=>r[1]));
  for(const e of report.entries)expect(targets.has(e.after)).toBe(true);
  for(const r of memory){
   expect(r[3]!.sequence![r[3]!.position!]).toBe(r[1]);
-  expect(new Set(r[2])).toEqual(new Set(r[3]!.sequence));
+  expect(r[2]).toHaveLength(3);expect(new Set(r[2]).size).toBe(3);expect(r[3]!.sequence!.every(w=>r[2].includes(w))).toBe(true);expect(r[2].filter(w=>!r[3]!.sequence!.includes(w))).toHaveLength(3-r[3]!.sequence!.length);
   for(const group of report.sampledContrastFamilies){
    expect(r[2].filter(n=>group.names.includes(n)).length).toBeLessThan(2);
   }
