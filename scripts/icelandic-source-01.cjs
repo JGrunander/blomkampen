@@ -226,6 +226,24 @@ function candidateAnswerInstruction(candidate,entryId,locale){
  assert(['verb','adjective'].includes(entry.partOfSpeech),'No special answer-form instruction');
  const text=entry.answerFormInstructions?.[locale];assert(text?.trim(),'Missing localized answer instruction');return text;
 }
+function compileIcelandicFoodPluralsDraft(bank) {
+ const parentSources = [
+  require('../content/source/icelandic-02.json'),
+  require('../content/source/icelandic-09.json'),
+  require('../content/source/icelandic-18.json'),
+  require('../content/source/icelandic-food-plurals-parent-20261203.json'),
+ ];
+ const parents = compileSources(parentSources,bank);
+ const source = require('../content/source/icelandic-food-plurals-grammar-20261203.json');
+ const parentIds = new Set(source.rows.map(row=>row.baseEntryId));
+ const vocabulary = {...parents,
+  entries:parents.entries.filter(entry=>parentIds.has(entry.entryId)),
+  levels:{is:Object.fromEntries(Object.entries(parents.levels.is).filter(([id])=>parentIds.has(id)))},
+ };
+ const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
+ return {vocabulary,grammar:compileGrammar(source,vocabulary,bank)};
+}
+
 // Check the saved sources during the build without adding a language or entries to the runtime bank.
 function validateIcelandicDraftCatalog(bank) {
  const vocabularyBlocks=[246,248,249,250,252,253,255,257,259];
@@ -234,7 +252,8 @@ function validateIcelandicDraftCatalog(bank) {
  const vocabulary=compileSources(vocabularyBlocks.map(readSource),bank);
  const {compileGrammar}=require('./icelandic-grammar-source-05.cjs');
  const grammar=grammarBlocks.flatMap(block=>compileGrammar(readSource(block),vocabulary,bank).entries);
- const entries=[...vocabulary.entries,...grammar];
+ const foodPlurals=compileIcelandicFoodPluralsDraft(bank);
+ const entries=[...vocabulary.entries,...grammar,...foodPlurals.vocabulary.entries,...foodPlurals.grammar.entries];
  const ids=new Set(bank.entries.map(e=>e.entryId));
  for(const entry of entries){
   assert(!ids.has(entry.entryId),`Duplicate Icelandic draft ID: ${entry.entryId}`);
@@ -242,6 +261,7 @@ function validateIcelandicDraftCatalog(bank) {
  }
  const icelandicLabels={
   nature:'Náttúra',
+  food:'Matur og eldhús',
   'legacy-53616b6572':'Hlutir',
   'legacy-53706f7274':'Íþróttir',
   'legacy-4b6cc3a4646572':'Fatnaður',
@@ -264,5 +284,5 @@ function validateIcelandicDraftCatalog(bank) {
  assert(result.valid,JSON.stringify(result.issues));
  return{vocabulary,grammar};
 }
-module.exports={compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction,validateIcelandicDraftCatalog};
+module.exports={compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction,compileIcelandicFoodPluralsDraft,validateIcelandicDraftCatalog};
 if(require.main===module){const s=JSON.parse(fs.readFileSync(path.join(root,'content/source/icelandic-01.json'),'utf8'));const b=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'),'utf8'));const c=compile(s,b);console.log(JSON.stringify({stagedEntries:c.entries.length,publishedEntries:0,sourcePairs:c.entries.length*c.clueLocales.length,visible:false,explicitLevelMappings:Object.keys(c.levels.is).length}));}

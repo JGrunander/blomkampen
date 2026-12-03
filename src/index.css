@@ -906,7 +906,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .game-content [data-sound-play] {
     max-width: 42rem;
     flex: 0 0 auto;
-    gap: clamp(12px, 1.8vh, 20px);
+    --sound-play-gap: clamp(12px, 1.8vh, 20px);
     padding-inline: 16px;
   }
   /* The flower's canvas includes unused space above its petals. */
@@ -943,7 +943,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .word-game-shell .game-content.game-content:has([data-sound-play]) {
     row-gap: 8px;
   }
-  .game-content [data-sound-play] { gap: 8px; }
+  .game-content [data-sound-play] { --sound-play-gap: 8px; }
   .game-content [data-sound-play] > .grid:where(:not(.sound-play-compact-actions)) > button {
     min-height: 88px;
     padding-block: 8px;
@@ -1402,7 +1402,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 /* Bornholmslek uses a stable structural marker across every language.
    Cards and count controls keep their own layout; only surrounding slack changes. */
 .word-game-shell[data-screen-layout="large"] [data-sound-play] {
-  max-width: 46rem; gap: var(--fit-gap); padding-inline: 12px;
+  --sound-play-gap: var(--fit-gap);
+  max-width: 46rem; padding-inline: 12px;
 }
 .word-game-shell[data-screen-layout="large"] [data-sound-play] > div:first-child { margin-top: 0; }
 .word-game-shell[data-screen-layout="large"] .sound-play-flower {
@@ -1477,7 +1478,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 }
 /* Give the Språklekar question and flower more room. */
 .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] {
-  gap: clamp(8px, 1vh, 12px);
+  --sound-play-gap: clamp(8px, 1vh, 12px);
 }
 .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-flower {
   width: 173.184px; height: 165.968px;
@@ -1667,7 +1668,11 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 
 /* Keep picture choices aligned even when one label uses both lines. */
 [data-sound-play] {
+  --sound-play-gap: 0.75rem;
   container: sound-play / inline-size;
+}
+[data-sound-play][data-sound-play] {
+  gap: var(--sound-play-gap);
 }
 [data-sound-play] > .sound-play-picture-grid {
   width: 100%;
@@ -1802,7 +1807,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 @media (min-width: 768px) and (min-height: 500px) and (max-height: 850px) {
   .word-game-shell[data-screen-layout="large"] { --fit-gap: clamp(4px, .8vh, 8px); }
   .word-game-shell[data-screen-layout="large"] .game-content.game-content { padding-block: 8px; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] { gap: var(--fit-gap); }
+  .word-game-shell[data-screen-layout="large"] [data-sound-play] { --sound-play-gap: var(--fit-gap); }
   .word-game-shell[data-screen-layout="large"] .title-menu-group { row-gap: 4px; }
 }
 
@@ -2021,4 +2026,19 @@ button[data-undo-glow="true"] > svg {
  .word-game-shell[data-size-mode="auto"] .sound-play-answer-area { width:100%; }
  .word-game-shell[data-size-mode="auto"] .sound-play-picture-grid { gap:5px; }
  .word-game-shell[data-size-mode="auto"] .sound-play-picture-replay { min-height:44px; }
+}
+
+/* In counting rounds, use the spare height around the question while
+   keeping the tap controls and check button anchored below it. */
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] > [data-testid="sound-play-focus"] {
+  margin-block: 0;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] > .sound-play-task {
+  margin-block: auto;
+}
+[data-sound-play][data-answer-kind="count"] > .sound-play-compact-actions {
+  margin-bottom: var(--sound-play-gap);
+}
+[data-sound-play][data-answer-kind="count"] .sound-play-count-row + .sound-play-count-check {
+  margin-block-start: 1.5rem;
 }

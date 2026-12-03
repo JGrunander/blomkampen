@@ -47,7 +47,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Välj träning",exact:true}).click();
   await page.getByRole("dialog").locator('[data-practice-mode="oddOnset"]').click();
   await expect(sound).toHaveAttribute("lang","sv");
-  await expect(sound.getByRole("heading",{name:"Vilket ord börjar annorlunda?",exact:true})).toBeVisible();
+  await expect(sound.getByRole("heading",{name:"Vilket börjar annorlunda?",exact:true})).toBeVisible();
   const hear=sound.getByRole("button",{name:"Hör orden",exact:true});
   const next=sound.getByRole("button",{name:"Nästa",exact:true});
   const cards=sound.locator(".sound-play-picture-card"),replays=sound.locator(".sound-play-picture-replay");
