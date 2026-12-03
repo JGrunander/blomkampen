@@ -19,7 +19,7 @@ const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false, lan
   const reduceMotion = useSystemReducedMotion();
   const description = wordMaskDescription(word, guessedLetters, gameOver, language);
   return (
-    <div className={keepTogether ? "answer-fit-container" : "contents"} style={keepTogether ? {"--answer-length": Array.from(word.normalize("NFC")).length} as CSSProperties : undefined}>
+    <div data-short-answer={Array.from(word).length <= 5 || undefined} className={keepTogether ? "answer-fit-container" : "contents"} style={keepTogether ? {"--answer-length": Array.from(word.normalize("NFC")).length} as CSSProperties : undefined}>
     <div role={description ? 'img' : undefined} aria-label={description} lang={icelandicWord ? 'is' : language} className={`${keepTogether ? "answer-fit-letters " : ""}flex gap-1.5 sm:gap-2 md:gap-3 justify-center flex-wrap px-2 sm:px-4`}>
       {Array.from(word.normalize("NFC")).map((letter, index) => {
         const isNonLetter = isWordSeparator(letter);
