@@ -15,3 +15,11 @@ Fruktpar: https://www.youtube.com/watch?v=9BHprT4quME. Grönsakspar: https://www
 4. Integrera bara med bevisat gemensamt livstidsbundet OS-lås, färsk main, expected-SHA och rätt ägarskap. Ingen force, blindmerge eller separat deploy. :46-bank och översikts-/historikfiler ändras inte i detta utkast.
 
 **Kort blockerarlista till 23/11:** BÍN, modersmål och röstprov saknas (kräver käll- och enhetsgranskning); samordning mot v59, full projektmiljö och gemensamt lås saknas för main (kräver dubblettkontroll, byggen, skyddad checkpoint); befintligt GitHub Actions-startfel följs separat i issue #78. Ingen ny behörighet uppdagad.
+
+## Förhandsimport av befintliga rader
+
+Kör `npm run content:build` och sedan `node scripts/plan-icelandic-food-plurals.cjs`. Kommandot skriver en JSON-rapport till standardutmatningen med förslag (`before` och `after`), oförändrade rader och avvisningar per käll-ID. Lägg till `--against <fil>` för att jämföra mot en JSON-array med redan sparade grammatikrader. Kör sedan `node --test scripts/plan-icelandic-food-plurals.test.cjs`.
+
+Referensuppgiften `is.grammar.05.01` använder `grammar-completion`, ett isländskt substantiv som grundord, ett explicit pluralfacit och en maskad mening. Förhandsimporten läser matpluralfilen, de tre språkfilerna, sparade BÍN-former och överlappsbeslut. Den föreslår en grammatikrad med det dokumenterade äldre ID:t och den matchande grundpostens kategori. Källbankens nivå bevaras. För oförändrad stavning används den redan maskade meningen. Befintliga källor och elevkatalogen läses utan skrivning.
+
+Varje `recoveryPath` anger var den äldre raden ska kontrolleras innan ett förslag sparas i den dolda grammatikbanken. Bekräfta det äldre ID:t och kontexten i återhämtningsutkastet. Schema, facit och ledtrådsuppslag kontrolleras tekniskt. En aktiveringskandidat kräver fortfarande självständig isländsk språkgranskning och spelprov, inklusive röst och enheter.
