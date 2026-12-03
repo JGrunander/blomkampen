@@ -48,8 +48,16 @@ it('combines72 draft candidates without changing the19450-entry bank or exposing
 it('rejects duplicated answers and IDs across independently valid source blocks',()=>{
  const repeated=structuredClone(source01);
  expect(()=>compileSources([source01,repeated],publishedCatalog)).toThrow('Duplicate candidate ID');
- repeated.rows.forEach(r=>{r.entryId+='-copy';});
- expect(()=>compileSources([source01,repeated],publishedCatalog)).toThrow('Duplicate candidate answer');
+ const [row]=repeated.rows;
+ const duplicateAnswer={
+  ...repeated,
+  rows:[{...row,entryId:`${row.entryId}-copy`}],
+  stagedEntries:1,
+  newNativePairs:1,
+  reusedSupportPairs:repeated.clueLocales.length-1,
+  sourcePairs:repeated.clueLocales.length,
+ };
+ expect(()=>compileSources([source01,duplicateAnswer],publishedCatalog)).toThrow('Duplicate candidate answer');
 });
 it('rejects false source counters, wrong locale and premature publication flags',()=>{
  for(const alter of [
