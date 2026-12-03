@@ -7,6 +7,11 @@ const {normalizeAnswer}=loadTS('src/content/validation.ts');
 // Decisions from #70 (answer leaks) and #398 (Swedish clue quality).
 // A revision must match both the current reference and the reviewed wording.
 const reviewedSupportRevisions = new Map([
+ ['is.ordinary.01.07/sv/vagueHint', {
+  referenceId: 'danish.vocabulary.0007',
+  reference: "En varm tröja kan börja sin resa när djurets päls klipps.",
+  reviewed: "En varm tröja kan börja sin resa när ullen klipps på ängen.",
+ }],
  ['is.ordinary.03.25/es/vagueHint', {
   referenceId: 'legacy.en.0365',
   reference: "No tienes flauta, pero con los labios fruncidos consigues las notas de la melodía.",

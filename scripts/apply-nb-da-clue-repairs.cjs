@@ -13,6 +13,24 @@ function apply(bank) {
     assert.ok(entry?.language === 'nb' && [previous, replacement].includes(entry[field]), id);
     entry[field] = replacement;
   }
+  // Apply the reviewed #82 wording after the historical Danish source snapshots.
+  const danishRepairs = [
+    ['danish.vocabulary.0096', 'de', 'hint',
+      'Süße Leckereien wie Bonbons oder Fruchtgummi.',
+      'Kleine Leckereien aus Zucker, oft einzeln verpackt.'],
+    ['danish.vocabulary.0106', 'en', 'vagueHint',
+      'Dry one of these and it can become a raisin.',
+      'It can be enjoyed fresh from a bunch or dried into a sweet snack.'],
+    ['danish.vocabulary.0273', 'fr', 'hint',
+      'Pause pendant laquelle les élèves peuvent jouer.',
+      'Court moment entre deux cours où les élèves peuvent se détendre ou jouer.'],
+  ];
+  for (const [id, language, field, previous, replacement] of danishRepairs) {
+    const entry = entries.get(id);
+    const pair = entry?.hintTranslations?.[language];
+    assert.ok(entry?.language === 'da' && pair && [previous, replacement].includes(pair[field]), id);
+    pair[field] = replacement;
+  }
   for (const {conceptId, language, hint, vagueHint, entryIds} of groups) {
     for (const id of entryIds) {
       const entry = entries.get(id);
