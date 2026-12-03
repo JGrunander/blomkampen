@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
@@ -5,6 +6,11 @@ import { beginnerChoices } from "@/content/beginnerWords";
 import { playBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 
+// These keyboard scenarios exercise SOL while the game normally shuffles its deck.
+vi.mock("@/content/soundRoundQueue", async importOriginal => ({
+  ...await importOriginal<typeof import("@/content/soundRoundQueue")>(),
+  shuffled: <T,>(items: readonly T[]) => [...items],
+}));
 vi.mock("@/utils/speechHelper", () => ({
   speakText: vi.fn(async () => "spoken"),
   cancelSpeech: vi.fn(),
@@ -24,8 +30,8 @@ vi.mock("@/components/WordDisplay", () => ({
     </div>,
 }));
 vi.mock("@/components/Keyboard", () => ({
-  default: ({ visibleLetters }: { visibleLetters: ReadonlySet<string> }) =>
-    <div data-testid="beginner-keys">{Array.from(visibleLetters).sort().join("")}</div>,
+  default: ({ visibleLetters, newWordControl }: { visibleLetters: ReadonlySet<string>; newWordControl: ReactNode }) =>
+    <><div data-testid="beginner-keys">{Array.from(visibleLetters).sort().join("")}</div>{newWordControl}</>,
 }));
 
 describe("Blomkampen nybörjare – actual beginner page keyboard routing", () => {
@@ -35,7 +41,7 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     for (const key of ["S", "O", "L"]) fireEvent.keyDown(window, { key });
     const result = within(screen.getByRole("dialog", { name: /BRA JOBBAT!/ }));
     expect(result.getByText("SOL")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Nytt ord" })).toBeNull();
+    expect(result.queryByRole("button", { name: "Nytt ord" })).toBeNull();
     const replay = result.getByRole("button", { name: "Läs upp igen" });
     vi.mocked(speakText).mockClear();
     fireEvent.click(replay);
