@@ -9,6 +9,7 @@ import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
 import type {WordFilter} from '@/utils/wordClassHelper';
 import * as Dialog from '@radix-ui/react-dialog';
+import {Link} from 'react-router-dom';
 import './GameCategorySelector.css';
 
 type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;soundPlay?:boolean;onSoundPlay?:()=>void;language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
@@ -80,6 +81,14 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
     </label>}
     </Fragment>;
     })}</div>
+    {reduced && (
+      <div className="category-picker-all">
+        <Link to="/dela/teckensprak" className="category-choice" onClick={() => changeOpen(false)}>
+          <strong>{text.signs}</strong>
+          <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </div>
+    )}
     {!reduced&&(groups.early.length>0||groups.gymnasium.length>0)&&<aside className="mx-4 mb-3 rounded-xl border border-border bg-card px-3 py-2 text-sm">
      <strong>{text.separateHeading}</strong>
      <ul className="mt-1 list-disc space-y-1 pl-5">
