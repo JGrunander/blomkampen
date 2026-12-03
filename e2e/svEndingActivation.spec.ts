@@ -1,9 +1,8 @@
 import {test,expect} from "@playwright/test";
 import {readFileSync} from "node:fs";
-import {reviewedSwedishEndingIds} from "../src/content/swedishEndingReviewed";
 type Row={id:string;cueWord:string;spokenPrompt:string;answer:string;choices:string[]};
 type Spoken={text:string;lang:string};
-const selected=new Set<string>(reviewedSwedishEndingIds);
+const selected=new Set<string>(JSON.parse(readFileSync("src/content/soundPlay/sv-ending-reviewed-selection.json","utf8")));
 const rows:Row[]=["101-150","151-200"].flatMap(part=>JSON.parse(readFileSync("src/content/soundPlay/sv-ending-"+part+"-20261122-draft.json","utf8")).entries).filter((row:Row)=>selected.has(row.id));
 const normal=(s:string)=>s.normalize("NFC").trim().replace(/[.!?]+$/u,"").toLocaleLowerCase("sv");
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
