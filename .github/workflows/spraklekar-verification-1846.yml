@@ -5,16 +5,16 @@ on:
 permissions:
   contents: read
 env:
-  EXPECTED_COMMIT: '32161d5c351124cb5d2944ee95d7f1ec843c1cf2'
+  EXPECTED_COMMIT: 'c06b62a976d0e4c0cb4d59084bdf47597d9ab2fb'
   NODE_OPTIONS: --max-old-space-size=4096
 jobs:
-  live-ending-79:
+  live-rhyme-35:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '32161d5c351124cb5d2944ee95d7f1ec843c1cf2'
+          ref: 'c06b62a976d0e4c0cb4d59084bdf47597d9ab2fb'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -36,7 +36,7 @@ jobs:
           import { defineConfig } from '@playwright/test';
           export default defineConfig({testDir:'./e2e',fullyParallel:false,workers:1,timeout:65000,use:{baseURL:'https://blomkampen.joakimgrunander.workers.dev',viewport:{width:1180,height:820},headless:true,launchOptions:{args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-zygote']}}});
           EOF
-          npx --no-install playwright test --config playwright.live.config.ts e2e/svEndingActivation.spec.ts
+          npx --no-install playwright test --config playwright.live.config.ts e2e/svRhymeActivation.spec.ts
       - name: Confirm unchanged deployed commit after playback
         run: |
           curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "https://blomkampen.joakimgrunander.workers.dev/build-info.json?qa=$EXPECTED_COMMIT-final" -o /tmp/build-info.json
