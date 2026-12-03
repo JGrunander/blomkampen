@@ -268,7 +268,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
 
       {/* Instruction */}
       <p className="text-base sm:text-xl md:text-2xl text-foreground font-extrabold text-center drop-shadow-[0_0_6px_rgba(251,191,36,0.4)]" style={{ fontFamily: "'Baloo 2', cursive" }}>
-        {gameText(language, "Håll inne och dra bokstaven till rätt ruta! 👆", "Hold and drag the letter to the right box! 👆", "Држи и превуци слово на право место! 👆")}
+        {gameText(language, "Håll inne och dra bokstaven till rutan!", "Hold and drag the letter to the box!", "Држи и превуци слово у поље!")}
       </p>
 
       {/* Keyboard - identical layout to Keyboard.tsx */}

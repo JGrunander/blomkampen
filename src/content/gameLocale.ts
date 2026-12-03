@@ -43,7 +43,7 @@ Back|Zurück|Volver|返回|戻る|뒤로|Retour
 Read category and hint aloud|Kategorie und Hinweis vorlesen|Leer categoría y pista|朗读类别和提示|カテゴリーとヒントを読み上げる|분류와 힌트 읽기|Lire la catégorie et l'indice à voix haute
 Listen|Anhören|Escuchar|听一听|聞く|듣기|Écouter
 The word was: |Das Wort war: |La palabra era: |答案是：|答えは：|정답은: |Le mot était : 
-Hold and drag the letter to the right box! 👆|Ziehe das Zeichen ins richtige Feld! 👆|¡Arrastra la letra a su casilla! 👆|把字符拖到正确的格子里！👆|文字を正しいマスに動かそう！👆|글자를 알맞은 칸으로 옮겨요! 👆|Fais glisser la lettre dans la bonne case ! 👆
+Hold and drag the letter to the box!|Ziehe das Zeichen ins Feld!|¡Arrastra la letra a la casilla!|把字符拖到格子里！|文字をマスに動かそう！|글자를 칸으로 옮겨요!|Fais glisser la lettre dans la case !
 Well done!|Gut gemacht!|¡Bien hecho!|做得好！|よくできたね！|잘했어요!|Bien joué !
 New word|Neues Wort|Nueva palabra|下一个词|次の言葉|새 단어|Nouveau mot
 Play again!|Noch einmal!|¡Jugar otra vez!|再玩一次！|もう一度遊ぶ！|다시 하기!|Rejouer !
@@ -133,7 +133,7 @@ const finnish: Record<string,string> = {
   "Read category and hint aloud": "Lue luokka ja vihje ääneen",
   "Listen": "Kuuntele",
   "The word was: ": "Sana oli: ",
-  "Hold and drag the letter to the right box! 👆": "Pidä kirjainta painettuna ja vedä se oikeaan ruutuun! 👆",
+  "Hold and drag the letter to the box!": "Pidä kirjainta painettuna ja vedä se ruutuun!",
   "Well done!": "Hyvin tehty!",
   "New word": "Uusi sana",
   "Play again!": "Pelaa uudelleen!",
@@ -222,7 +222,7 @@ const norwegian: Record<string,string> = {
   "Read category and hint aloud": "Les kategori og hint høyt",
   "Listen": "Lytt",
   "The word was: ": "Ordet var: ",
-  "Hold and drag the letter to the right box! 👆": "Hold og dra bokstaven til riktig rute! 👆",
+  "Hold and drag the letter to the box!": "Hold og dra bokstaven til ruta!",
   "Well done!": "Bra jobbet!",
   "New word": "Nytt ord",
   "Play again!": "Spill igjen!",
@@ -338,7 +338,7 @@ const danish:Record<string,string>={
   "Change in ⚙️ Difficulty": "Ændr det under ⚙️ Sværhedsgrad",
   "Got it!": "Forstået!",
   "GREAT JOB!": "FLOT KLARET!",
-  "Hold and drag the letter to the right box! 👆": "Hold og træk bogstavet til det rigtige felt! 👆",
+  "Hold and drag the letter to the box!": "Hold og træk bogstavet til feltet!",
   "Play again!": "Spil igen!",
   "All": "Alle",
   "Categories": "Kategorier",
