@@ -545,6 +545,9 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   margin-inline: 0;
   animation: none;
  }
+ .word-game-shell .game-title-row .game-info-badge {
+  transform: translate(15%, -105%);
+ }
 }
 
 /* Landscape: use the card width and share remaining space equally between items.
@@ -1110,7 +1113,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
     width: 192px;
     max-width: 192px;
     margin: 0;
-    z-index: 80;
+    z-index: 110;
   }
 }
 @media (min-width: 1024px) {
