@@ -1,3 +1,4 @@
+import {reviewedSwedishRhymeRounds} from "./swedishRhymeReviewed";
 import {finnishMemoryWords,finnishTapRounds,finnishSentenceRounds,finnishQuantityRounds} from "./finnishListeningPath";
 import {norwegianSentenceRounds,norwegianSyllableRounds} from "./norwegianListeningPath";
 import {danishSentenceRounds,danishSyllableRounds} from "./danishListeningPath";
@@ -121,7 +122,8 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < added.length) rounds.push(added[i]);
   }
   if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de" || language === "sr" || language === "zh-Hans" || language === "ja" || language === "ko") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
-  return rounds;
+  // Keep the original variant generator and all legacy rounds unchanged.
+  return language === "sv" && mode === "rhyme" ? [...rounds,...reviewedSwedishRhymeRounds()] : rounds;
 }
 
 export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
