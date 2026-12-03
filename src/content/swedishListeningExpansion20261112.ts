@@ -417,6 +417,24 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   ["Pappa läser en saga",4],
   // Reviewed source soundplay.sv.sentence.candidate.090
   ["Barnet ritar en sol",4],
+  // Reviewed source soundplay.sv.sentence.candidate.091
+  ["Min kompis cyklar till skolan",5],
+  // Reviewed source soundplay.sv.sentence.candidate.092
+  ["En liten hund jagar bollen",5],
+  // Reviewed source soundplay.sv.sentence.candidate.093
+  ["Jag lägger nyckeln på bordet",5],
+  // Reviewed source soundplay.sv.sentence.candidate.094
+  ["Den gamla katten sover länge",5],
+  // Reviewed source soundplay.sv.sentence.candidate.095
+  ["Vi målar blommor på papper",5],
+  // Reviewed source soundplay.sv.sentence.candidate.096
+  ["Min syster packar sin väska",5],
+  // Reviewed source soundplay.sv.sentence.candidate.097
+  ["Läraren skriver ord på tavlan",5],
+  // Reviewed source soundplay.sv.sentence.candidate.098
+  ["Två små barn hoppar högt",5],
+  // Reviewed source soundplay.sv.sentence.candidate.100
+  ["Jag hör fågeln utanför fönstret",5],
 ];
 export const additionalSwedishSyllables: readonly (readonly [string, number, string])[] = [
   [
@@ -811,4 +829,102 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
   ["lastbilarna",4,"last|bi|lar|na"],
   // Reviewed source soundplay.sv.syllables.candidate.051
   ["bokhyllorna",4,"bok|hyl|lor|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.052
+  ["mamma",2,"mam|ma"],
+  // Reviewed source soundplay.sv.syllables.candidate.053
+  ["pappa",2,"pap|pa"],
+  // Reviewed source soundplay.sv.syllables.candidate.054
+  ["farmor",2,"far|mor"],
+  // Reviewed source soundplay.sv.syllables.candidate.055
+  ["morfar",2,"mor|far"],
+  // Reviewed source soundplay.sv.syllables.candidate.056
+  ["borta",2,"bor|ta"],
+  // Reviewed source soundplay.sv.syllables.candidate.057
+  ["hemma",2,"hem|ma"],
+  // Reviewed source soundplay.sv.syllables.candidate.058
+  ["snurra",2,"snur|ra"],
+  // Reviewed source soundplay.sv.syllables.candidate.059
+  ["hoppa",2,"hop|pa"],
+  // Reviewed source soundplay.sv.syllables.candidate.060
+  ["laga",2,"la|ga"],
+  // Reviewed source soundplay.sv.syllables.candidate.061
+  ["rita",2,"ri|ta"],
+  // Reviewed source soundplay.sv.syllables.candidate.062
+  ["leka",2,"le|ka"],
+  // Reviewed source soundplay.sv.syllables.candidate.063
+  ["mata",2,"ma|ta"],
+  // Reviewed source soundplay.sv.syllables.candidate.064
+  ["sova",2,"so|va"],
+  // Reviewed source soundplay.sv.syllables.candidate.065
+  ["vinka",2,"vin|ka"],
+  // Reviewed source soundplay.sv.syllables.candidate.066
+  ["bada",2,"ba|da"],
+  // Reviewed source soundplay.sv.syllables.candidate.067
+  ["rulla",2,"rul|la"],
+  // Reviewed source soundplay.sv.syllables.candidate.068
+  ["fiska",2,"fis|ka"],
+  // Reviewed source soundplay.sv.syllables.candidate.069
+  ["fälla",2,"fäl|la"],
+  // Reviewed source soundplay.sv.syllables.candidate.070
+  ["simma",2,"sim|ma"],
+  // Reviewed source soundplay.sv.syllables.candidate.071
+  ["brygga",2,"bryg|ga"],
+  // Reviewed source soundplay.sv.syllables.candidate.072
+  ["lördagar",3,"lör|da|gar"],
+  // Reviewed source soundplay.sv.syllables.candidate.073
+  ["fredagar",3,"fre|da|gar"],
+  // Reviewed source soundplay.sv.syllables.candidate.074
+  ["måndagar",3,"mån|da|gar"],
+  // Reviewed source soundplay.sv.syllables.candidate.075
+  ["tisdagen",3,"tis|da|gen"],
+  // Reviewed source soundplay.sv.syllables.candidate.076
+  ["torsdagar",3,"tors|da|gar"],
+  // Reviewed source soundplay.sv.syllables.candidate.077
+  ["söndagar",3,"sön|da|gar"],
+  // Reviewed source soundplay.sv.syllables.candidate.078
+  ["smörgåsar",3,"smör|gå|sar"],
+  // Reviewed source soundplay.sv.syllables.candidate.079
+  ["skolvägen",3,"skol|vä|gen"],
+  // Reviewed source soundplay.sv.syllables.candidate.080
+  ["blomkruka",3,"blom|kru|ka"],
+  // Reviewed source soundplay.sv.syllables.candidate.081
+  ["solrosor",3,"sol|ro|sor"],
+  // Reviewed source soundplay.sv.syllables.candidate.082
+  ["sagobok",3,"sa|go|bok"],
+  // Reviewed source soundplay.sv.syllables.candidate.083
+  ["julgranen",3,"jul|gra|nen"],
+  // Reviewed source soundplay.sv.syllables.candidate.084
+  ["fåtöljen",3,"få|töl|jen"],
+  // Reviewed source soundplay.sv.syllables.candidate.085
+  ["leksaken",3,"lek|sa|ken"],
+  // Reviewed source soundplay.sv.syllables.candidate.086
+  ["jordgubbar",3,"jord|gub|bar"],
+  // Reviewed source soundplay.sv.syllables.candidate.087
+  ["skolväskan",3,"skol|väs|kan"],
+  // Reviewed source soundplay.sv.syllables.candidate.088
+  ["nallebjörn",3,"nal|le|björn"],
+  // Reviewed source soundplay.sv.syllables.candidate.089
+  ["fiskmåsar",3,"fisk|må|sar"],
+  // Reviewed source soundplay.sv.syllables.candidate.090
+  ["vindruvor",3,"vin|dru|vor"],
+  // Reviewed source soundplay.sv.syllables.candidate.091
+  ["julgranskulor",4,"jul|grans|ku|lor"],
+  // Reviewed source soundplay.sv.syllables.candidate.092
+  ["skolmatsalen",4,"skol|mat|sa|len"],
+  // Reviewed source soundplay.sv.syllables.candidate.093
+  ["datorväskan",4,"da|tor|väs|kan"],
+  // Reviewed source soundplay.sv.syllables.candidate.094
+  ["pennvässaren",4,"penn|väs|sa|ren"],
+  // Reviewed source soundplay.sv.syllables.candidate.095
+  ["glasspinnarna",4,"glass|pin|nar|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.096
+  ["tandborstarna",4,"tand|bors|tar|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.097
+  ["sommarlovet",4,"som|mar|lo|vet"],
+  // Reviewed source soundplay.sv.syllables.candidate.098
+  ["höstterminen",4,"höst|ter|mi|nen"],
+  // Reviewed source soundplay.sv.syllables.candidate.099
+  ["skolbussarna",4,"skol|bus|sar|na"],
+  // Reviewed source soundplay.sv.syllables.candidate.100
+  ["morgonsolen",4,"mor|gon|so|len"],
 ];
