@@ -22,9 +22,9 @@ it('provides sixteen exact duration-contrast answers, explicit pronunciations an
   expect(row.options.includes('tuli')&&row.options.includes('palo')).toBe(false);
  }
 });
-it('exhausts1037 main tasks without replacement and keeps5306 memory sequences separate with explicit positions',()=>{
+it('exhausts1090 main tasks without replacement and keeps5306 memory sequences separate with explicit positions',()=>{
  const bank=playableSoundRounds('fi','all'),deck=createSoundPlayDeck(bank,'all',()=>0);
- expect(bank).toHaveLength(4037);expect(deck).toHaveLength(1037);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1037);
+ expect(bank).toHaveLength(4090);expect(deck).toHaveLength(1090);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1090);
  expect(deck.every(r=>soundRoundStage(r)!=='memory')).toBe(true);
  const course=createSoundPlayDeck(bank,'course',()=>0);expect(course.slice(0,9).every(r=>soundRoundStage(r)==='listen')).toBe(true);
  for (const stage of ['sentence','syllables']) { const counts=course.filter(r=>r[3]?.stage===stage).map(r=>r[3]!.taps!);expect(counts).toEqual([...counts].sort((a,b)=>a-b)); }
