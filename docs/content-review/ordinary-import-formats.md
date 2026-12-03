@@ -53,3 +53,9 @@ node --test scripts/check-icelandic-ordinary-pilot.cjs
 ```
 
 Pilotprovet använder den byggda katalogen och spelets verkliga uppslag för både svensk ledtråd till isländskt svar och isländsk ledtråd till svenskt svar. Det verifierar åtta bestämda svenska ID, facit och att en andra import ger noll ändringar. De isländska posterna får publicerad status enbart i testets minne för att pröva den omvända uppslagningen. Den publika språkgrinden, källfilerna och den byggda katalogen påverkas inte av provet.
+
+### Betydelse och ordkoppling för SALAT och TALA
+
+SALAT (`is.ordinary.18.11`) är belagt som neutrum i nominativ singular. Ordboken skiljer växten *Lactuca sativa* från den beredda rätten. Den isländska och den svenska källans ledtrådar beskriver bladen på växten. Det motsvarar svenska SALLAD (`legacy.sv.0122`) i den byggda katalogen. Den svenska postens befintliga stavning, det gemensamma begrepps-ID:t och båda källparens ordalydelser bevaras. Förhandskontrollen på `c2562136383862363d112832fa444812953046ea` gav en föreslagen post, ett omvänt ledtrådspar och noll dubbletter. Ett minnesprov bekräftade båda betydelse- och ledtrådsuppslagen. En andra import gav noll ändringar. Källradens SHA-256 är `f13d8cf15e6aa324f45963c3a674c471a331bf4e32805e3330ea5a598ba2e2b8`. [Íslensk nútímamálsorðabók via Yrða](https://yrda.is/salat/no-hk) · [Árnastofnuns termbank](https://idord.arnastofnun.is/leit/salat/order/NOB)
+
+TALA (`is.ordinary.03.27`) avvisas fortfarande med `Swedish vocabulary link needs an explicit decision`. Det svenska svaret PRATA finns i grammatikkatalogen (`wordclass.20261101.sv.verb.010.0`). Nästa steg är att finna eller granska en svensk ordpost för samma samtalsbetydelse. SALAT:s ordboksbelägg och det tekniska provet lämnar #403:s oberoende språk-, röst- och enhetsprov öppna.
