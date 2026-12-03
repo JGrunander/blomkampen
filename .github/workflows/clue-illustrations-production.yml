@@ -6,7 +6,11 @@ on:
     paths:
       - 'public/category-icons/clue-bank-v1.webp'
       - 'src/components/ClueCategoryIllustration.tsx'
+      - 'src/components/HintCard.css'
+      - 'src/components/HintCard.tsx'
+      - 'src/index.css'
       - 'e2e/clue-category-art.spec.ts'
+      - '.github/workflows/clue-illustrations-production.yml'
   workflow_dispatch:
 
 permissions:

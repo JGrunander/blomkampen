@@ -14,12 +14,40 @@ for (const example of cases) {
       await page.goto(example.route);
 
       const card = page.locator('.game-hint-card');
+      const prefix = card.locator('.hint-category-prefix');
       const category = card.locator('.hint-category-label');
       const illustration = category.locator(`[data-clue-category-art="${example.id}"]`);
+      const divider = prefix.locator(':scope > [aria-hidden="true"]');
       await expect(category).toHaveText(example.category);
       await expect(illustration).toBeVisible();
+      await expect(divider).toHaveCount(1);
+      await expect(divider).toBeVisible();
       await expect(page.getByTestId('flower-word-class')).toHaveText(example.wordClass);
       await expect(card.getByRole('button', {name: 'Hör ledtråden'})).toBeVisible();
+
+      const presentation = await prefix.evaluate(node => {
+        const styledLabel = node.querySelector('.hint-category-label > span') as HTMLElement;
+        const dividerNode = node.querySelector(':scope > [aria-hidden="true"]') as HTMLElement;
+        const clue = node.parentElement!.querySelector('.hint-clue-text') as HTMLElement;
+        const style = getComputedStyle(styledLabel);
+        const dividerStyle = getComputedStyle(dividerNode);
+        return {
+          color: style.color,
+          fontWeight: style.fontWeight,
+          dividerBorder: dividerStyle.borderInlineStartWidth,
+          categoryBeforeDivider: Boolean(styledLabel.compareDocumentPosition(dividerNode) & Node.DOCUMENT_POSITION_FOLLOWING),
+          dividerBeforeClue: Boolean(dividerNode.compareDocumentPosition(clue) & Node.DOCUMENT_POSITION_FOLLOWING),
+        };
+      });
+      expect(presentation.color).toBe('rgb(23, 109, 105)');
+      expect(Number(presentation.fontWeight)).toBeGreaterThanOrEqual(800);
+      expect(parseFloat(presentation.dividerBorder)).toBeGreaterThan(0);
+      expect(presentation.categoryBeforeDivider).toBe(true);
+      expect(presentation.dividerBeforeClue).toBe(true);
+
+      if (viewport.width === 1024 && example.id === 'math-cardinals') {
+        expect((await card.boundingBox())!.width).toBeLessThan(720);
+      }
 
       const positions = await category.evaluate(node => {
         const art = node.querySelector('svg')!.getBoundingClientRect();
