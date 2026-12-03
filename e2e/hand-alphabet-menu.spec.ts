@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
-test('hand alphabet can be opened from the pupil category menu',async({page})=>{
+for (const path of ['/', '/dela/alla-ord']) test(`hand alphabet can be played from the pupil category menu on ${path}`,async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
- await page.goto('/?lang=sv');
+ await page.goto(`${path}?lang=sv`);
  await page.locator('[data-start-game="word"]').click();
  await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
  await page.getByRole('button',{name:'Alla ord',exact:true}).click();
@@ -16,7 +16,9 @@ test('hand alphabet can be opened from the pupil category menu',async({page})=>{
  await page.getByRole('button',{name:letter!,exact:true}).click();
  const result=page.getByRole('dialog');
  await expect(result.getByText(letter!,{exact:true})).toBeVisible();
- await expect(result.getByRole('button',{name:'Nästa',exact:true})).toBeVisible();
+ await result.getByRole('button',{name:'Nästa',exact:true}).click();
+ await expect(result).toBeHidden();
+ await expect(page.getByTestId('hand-alphabet-letter')).toBeVisible();
 });
 for(const [i,word] of ['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA'].entries())test('restored word sign '+word,async({page})=>{
  await page.goto('/?lang=sv&entry=legacy.sv.'+String(616+i).padStart(4,'0'));

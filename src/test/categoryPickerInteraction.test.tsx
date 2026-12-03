@@ -9,6 +9,7 @@ vi.mock('@/content/categoryMenu', async importOriginal => {
   {id:'verb',label:'Verb',filter:{type:'wordclass',wordClass:'verb'}},
  ],grammar:[],themes:[],stories:[],music:[],world:[],early:[],gymnasium:[],signs:[
   {id:'sign-alphabet',label:'Handalfabetet',filter:{type:'category',categoryKey:'Teckenspråk Alfabet'}},
+  {id:'sign-common',label:'Vanliga tecken',filter:{type:'category',categoryKey:'Teckenspråk Vanliga'}},
  ]})};
 });
 afterEach(cleanup);
@@ -41,16 +42,22 @@ it('removes selections using chips and lets closing discard a draft', () => {
 });
 
 
-it.each([false,true])('shows the sign-language group only on the full site (reduced=%s)', reduced => {
- render(<GameCategorySelector reduced={reduced} language="sv" wordFilter={{type:'all'}} onWordFilterChange={vi.fn()}/>);
+it.each([false,true])('selects either or both sign exercises directly in the category menu (reduced=%s)', reduced => {
+ const onChange=vi.fn();
+ render(<GameCategorySelector reduced={reduced} language="sv" wordFilter={{type:'all'}} onWordFilterChange={onChange}/>);
  fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
- if (!reduced) {
-  expect(screen.getByRole('heading',{name:'Teckenspråk'})).toBeVisible();
-  expect(screen.getByRole('button',{name:'Handalfabetet'})).toBeVisible();
- } else {
-  expect(screen.queryByRole('heading',{name:'Teckenspråk'})).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole('radio',{name:/Välj en kategori/}));
-  fireEvent.change(screen.getByRole('searchbox',{name:/Sök kategori/}),{target:{value:'Handalfabetet'}});
-  expect(screen.getByText('Inga kategorier hittades.')).toBeVisible();
- }
+ expect(screen.getByRole('heading',{name:'Teckenspråk'})).toBeVisible();
+ const alphabet=screen.getByRole('button',{name:'Handalfabetet',exact:true});
+ const commonSigns=screen.getByRole('button',{name:'Vanliga tecken',exact:true});
+ fireEvent.click(alphabet);
+ expect(screen.getByRole('button',{name:'Träna på Handalfabetet'})).toBeEnabled();
+ fireEvent.click(commonSigns);
+ expect(alphabet).toHaveAttribute('aria-pressed','true');
+ expect(commonSigns).toHaveAttribute('aria-pressed','true');
+ expect(onChange).not.toHaveBeenCalled();
+ fireEvent.click(screen.getByRole('button',{name:'Träna på valda kategorier'}));
+ expect(onChange).toHaveBeenCalledWith({type:'multi',selections:[
+  {type:'category',categoryKey:'Teckenspråk Alfabet'},
+  {type:'category',categoryKey:'Teckenspråk Vanliga'},
+ ]});
 });
