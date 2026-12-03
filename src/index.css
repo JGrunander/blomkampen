@@ -2044,10 +2044,16 @@ button[data-undo-glow="true"] > svg {
  .word-game-shell[data-size-mode="auto"] .sound-play-picture-replay { min-height:44px; }
 }
 
-/* In counting rounds, use the spare height around the question while
-   keeping the tap controls and check button anchored below it. */
+/* Counting rounds share spare height before the focus and on both sides
+   of the question. Use the same base gap above the focus as inside the round. */
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content.game-content:has(> [data-sound-play][data-answer-kind="count"]) {
+  row-gap: 0;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] {
+  padding-block-start: var(--sound-play-gap);
+}
 .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] > [data-testid="sound-play-focus"] {
-  margin-block: 0;
+  margin-block: auto 0;
 }
 .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] > .sound-play-task {
   margin-block: auto;
