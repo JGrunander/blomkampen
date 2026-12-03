@@ -2060,11 +2060,6 @@ button[data-undo-glow="true"] > svg {
   flex-shrink: 0;
 }
 
-/* Share the free space below the flower around the question and its controls. */
-.word-game-shell[data-fullscreen][data-size-mode="auto"] [data-object-sound] > .sound-play-picture-grid {
-  margin-block-start: auto;
-}
-
 /* Responsive layout phase 1: use viewport space for playable controls before
    allocating elastic gaps. Scope to automatic large-screen layouts. */
 @media (min-width:768px) and (min-height:500px) {
@@ -2140,4 +2135,45 @@ button[data-undo-glow="true"] > svg {
 }
 [data-sound-play][data-answer-kind="count"] .sound-play-count-row + .sound-play-count-check {
   margin-block-start: 1.5rem;
+}
+
+/* Fullscreen keeps the regular sound round together. Extra height belongs
+   outside the round, while the answer type determines its available width. */
+.word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] .game-content.game-content:has(> [data-sound-play]) {
+  row-gap: clamp(8px, 2dvh, 24px);
+}
+.word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play] {
+  --sound-play-gap: clamp(6px, 1.35dvh, 14px);
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: min(100%, clamp(35rem, 76dvh, 49rem));
+  padding-block-start: 0;
+  margin-block: auto;
+}
+.word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="count"] {
+  max-width: min(100%, 42rem);
+}
+.word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > :is([data-testid="sound-play-focus"], .sound-play-task, .sound-play-compact-actions) {
+  margin-block: 0;
+}
+.word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-picture-grid {
+  max-width: 100%;
+}
+.word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-answer-kind="count"] :is(.sound-play-count-row, .sound-play-count-check) {
+  width: 100%;
+}
+.word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-answer-kind="count"] .sound-play-count-row + .sound-play-count-check {
+  margin-block-start: var(--sound-play-gap);
+}
+@media (orientation: landscape) and (max-height: 780px) {
+  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] .sound-play-flower {
+    --fullscreen-flower-scale: .78;
+    width: calc(157.44px * var(--fullscreen-flower-scale));
+    height: calc(150.88px * var(--fullscreen-flower-scale));
+  }
+  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] .sound-play-flower > div {
+    top: calc(-59.04px * var(--fullscreen-flower-scale));
+    transform: scale(var(--fullscreen-flower-scale));
+    transform-origin: top left;
+  }
 }
