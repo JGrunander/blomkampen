@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar åtta befintliga substantiv på Lätt enligt [beslutet i #118](https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7373725191). Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De åtta svenska motsvarigheterna finns sedan tidigare.
+Piloten omfattar tretton befintliga substantiv på Lätt enligt [beslutet i #118](https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7373725191). Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De tretton svenska motsvarigheterna finns sedan tidigare. De fem tillagda orden 3 december återanvänder samma deterministiska import och båda spelvägarna som de första åtta.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -12,8 +12,13 @@ Piloten omfattar åtta befintliga substantiv på Lätt enligt [beslutet i #118](
 | `is.ordinary.01.15` SÓL | `legacy.sv.0142` SOL | Stjärnan ger jorden ljus och värme. Skuggor, moln och ritade strålar ger stöd utan ordet. [Yrða](https://yrda.is/stjarna/no-kvk) |
 | `is.ordinary.02.02` HÁR | `legacy.sv.0233` HÅR | Hårstrån, kamning och klippning avgränsar det isländska substantivet från adjektivet med samma stavning. [Málið](https://malid.is/leit/h%C3%A1r) |
 | `is.ordinary.02.05` NEF | `legacy.sv.0232` NÄSA | Ansiktsdel och luktsinne. Nysning och näsduk fungerar som indirekt stöd på isländska. [Yrða](https://yrda.is/nef/no-hk) |
+| `is.ordinary.02.15` RÚM | `legacy.sv.0185` SÄNG | Konkret sovmöbel; ledtrådarna skiljer betydelsen från ”utrymme”. Grundform neutrum singular. |
+| `is.ordinary.02.16` LAMPI | `legacy.sv.0188` LAMPA | Konkret ljuskälla; tändning och läsning ger barnnära avgränsning. Grundform maskulinum singular. |
+| `is.ordinary.02.25` BANANI | `legacy.sv.0088` BANAN | Avlång böjd frukt, gult skal och skalning avgränsar svaret. Grundform maskulinum singular. |
+| `is.ordinary.02.37` LEST | `legacy.sv.0195` TÅG | Sammankopplade vagnar, räls och perrong avgränsar tåg-betydelsen. Grundform femininum singular. |
+| `is.ordinary.02.45` SÍMI | `legacy.sv.0209` TELEFON | Apparat för samtal på avstånd; ringsignal ger indirekt stöd. Grundform maskulinum singular. |
 
-AI-språkgranskning 3 december enligt användarens beslut: åtta facit och sexton isländska ledtrådar bedömda för Lätt. Godkända efter förtydliganden i källan. Fysisk iPad och faktiskt uttal verifieras separat.
+AI-språkgranskning 3 december enligt användarens beslut: tretton facit och tjugosex isländska ledtrådar bedömda för Lätt. Godkända efter förtydliganden i källan. Fysisk iPad och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
