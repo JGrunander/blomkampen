@@ -184,6 +184,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const deckKey = JSON.stringify([sessionKey, cycle, blendLevel]);
   const [restoredDeck, setRestoredDeck] = useState<{key: string; rounds: SoundPlayRound[]} | null>(null);
   const rounds = restoredDeck?.key === deckKey ? restoredDeck.rounds : generatedRounds;
+  const deckTaskIds = useMemo(() => rounds.flatMap(item => item[3]?.oralTaskId ? [item[3].oralTaskId] : []).sort().join(" "), [rounds]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
@@ -561,7 +562,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }
 
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
-  return <section data-sound-play="" data-object-sound={environmental || undefined} data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={soundPlayDisplayName(language)} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
+  return <section data-sound-play="" data-object-sound={environmental || undefined} data-round-count={rounds.length} data-oral-task-ids={deckTaskIds} data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={soundPlayDisplayName(language)} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
       <div data-testid="sound-play-focus" className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
         {revealedAnswer ? (
           <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
