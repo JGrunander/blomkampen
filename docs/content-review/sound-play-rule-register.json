@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "scope": "Initial verified source-format coverage; other language/mode records remain to be inventoried, not implicitly approved.",
+  "entries": [
+    {
+      "language": "sv",
+      "mode": "sentence",
+      "goal": 500,
+      "sourceFormat": "draft JSON arrays with id, language, variant, spokenText, correctCount, spokenUnits",
+      "referenceId": "soundplay.sv.sentence.candidate.001",
+      "referenceRow": {
+        "id": "soundplay.sv.sentence.candidate.001",
+        "language": "sv",
+        "variant": "sentence",
+        "spokenText": "Mormor vinkar",
+        "correctCount": 2,
+        "spokenUnits": [
+          "Mormor",
+          "vinkar"
+        ],
+        "authorReview": "source-checked",
+        "nativeSpeechApproved": false,
+        "playable": false,
+        "newAudioClips": 0,
+        "newPictureAssets": 0
+      },
+      "sourcePath": "src/content/soundPlay/sv-oral-20261119-111-draft.json",
+      "bankPath": "src/content/swedishListeningExpansion20261112.ts",
+      "baseBank": "src/content/swedishListeningPath.ts",
+      "answerRule": "Explicit spoken word units; reversible with one space. No new audio asset.",
+      "answerOptions": "Count taps, no distractor pictures",
+      "assets": "Existing Swedish TTS and shared controls; actual voice acceptance separate.",
+      "menuQueue": "swedishPracticeModes, tapRounds, playableSoundRounds, direct/all/course, both routes",
+      "facit": "src/content/soundTapSegments.ts / soundTapReveal.ts",
+      "tests": [
+        "scripts/plan-sv-count-import.test.cjs",
+        "src/test/swedishListeningExpansion20261112.test.ts",
+        "e2e/svFiveSentenceActivation.spec.ts (both surfaces; sentence and syllable groups)"
+      ],
+      "status": "99 source IDs verified in production at base; 400 existing source IDs .101–500 in this candidate; .099 held for editorial correction. Candidate QA/production pending.",
+      "runtimeCountAtBase": 231,
+      "baseSha": "92064674294358cb8d14c1dc1a747ef75c98269e",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-oral-sentences-next40-20261119-draft.json",
+        "src/content/soundPlay/sv-oral-next100-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100b-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100c-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100d-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100e-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100f-20261120-draft.json"
+      ]
+    },
+    {
+      "language": "sv",
+      "mode": "syllables",
+      "goal": 500,
+      "sourceFormat": "draft JSON arrays with id, language, variant, spokenText, correctCount, spokenUnits",
+      "referenceId": "soundplay.sv.syllables.candidate.001",
+      "referenceRow": {
+        "id": "soundplay.sv.syllables.candidate.001",
+        "language": "sv",
+        "variant": "syllables",
+        "spokenText": "tand",
+        "correctCount": 1,
+        "spokenUnits": [
+          "tand"
+        ],
+        "authorReview": "source-checked",
+        "nativeSpeechApproved": false,
+        "playable": false,
+        "newAudioClips": 0,
+        "newPictureAssets": 0
+      },
+      "sourcePath": "src/content/soundPlay/sv-oral-20261119-111-draft.json",
+      "bankPath": "src/content/swedishListeningExpansion20261112.ts",
+      "baseBank": "src/content/swedishListeningPath.ts",
+      "answerRule": "Explicit Swedish spoken syllable segments; reversible without separator, stored with |.",
+      "answerOptions": "Count taps, no distractor pictures",
+      "assets": "Existing Swedish TTS and shared controls; actual voice acceptance separate.",
+      "menuQueue": "swedishPracticeModes, tapRounds, playableSoundRounds, direct/all/course, both routes",
+      "facit": "src/content/soundTapSegments.ts / soundTapReveal.ts",
+      "tests": [
+        "scripts/plan-sv-count-import.test.cjs",
+        "src/test/swedishListeningExpansion20261112.test.ts",
+        "e2e/svFiveSentenceActivation.spec.ts (syllables pilot on both surfaces)",
+        "src/test/swedishTapCompleteCoverage.test.ts"
+      ],
+      "status": "100 source IDs verified in production at base; 394 existing source IDs .101–500 in this candidate. Six held for speech/segment review (.148,.188,.292,.326,.337,.354). Candidate QA/production pending.",
+      "runtimeCountAtBase": 238,
+      "baseSha": "92064674294358cb8d14c1dc1a747ef75c98269e",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-oral-syllables-next49-20261119-draft.json",
+        "src/content/soundPlay/sv-oral-next100-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100b-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100c-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100d-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100e-20261120-draft.json",
+        "src/content/soundPlay/sv-oral-next100f-20261120-draft.json"
+      ]
+    },
+    {
+      "language": "sv",
+      "mode": "ending",
+      "goal": 500,
+      "sourceFormat": "Explicit final-sound cue, answer, choices and stable ID in original source entries",
+      "referenceId": "sv-ending-20261122-101",
+      "referenceRow": {
+        "id": "sv-ending-20261122-101",
+        "cueWord": "robot",
+        "answer": "katt",
+        "choices": [
+          "katt",
+          "sol",
+          "mus"
+        ]
+      },
+      "sourcePath": "src/content/soundPlay/sv-ending-101-150-20261122-draft.json",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-ending-151-200-20261122-draft.json"
+      ],
+      "bankPath": "src/content/swedishEndingReviewed.ts",
+      "baseBank": "src/content/swedishListeningPath.ts",
+      "answerRule": "Individually selected explicit Swedish final phoneme classes, not spelling; exactly one matching answer",
+      "answerOptions": "Three existing distinct picture options, stable on retry",
+      "assets": "Existing Swedish TTS and pictures; actual audio and child-device acceptance remain open",
+      "menuQueue": "guidedRounds ending; direct/all/course, both routes",
+      "facit": "swedishFinalSounds.ts; existing SwedishSoundPlay choose",
+      "tests": [
+        "src/test/swedishEndingReviewed.test.ts",
+        "src/test/soundPlayEndingShortReplay.test.ts",
+        "e2e/svEndingActivation.spec.ts"
+      ],
+      "status": "79 of 100 existing source rows selected for candidate; 21 held per #118. Candidate QA and production pending.",
+      "runtimeCountAtBase": 24,
+      "baseSha": "d9fa362ff6e3391be6421d6aeb04a3c33967e89e",
+      "heldSourceIds": [
+        "sv-ending-20261122-133",
+        "sv-ending-20261122-134",
+        "sv-ending-20261122-135",
+        "sv-ending-20261122-136",
+        "sv-ending-20261122-137",
+        "sv-ending-20261122-138",
+        "sv-ending-20261122-149",
+        "sv-ending-20261122-150",
+        "sv-ending-20261122-154",
+        "sv-ending-20261122-157",
+        "sv-ending-20261122-159",
+        "sv-ending-20261122-164",
+        "sv-ending-20261122-167",
+        "sv-ending-20261122-169",
+        "sv-ending-20261122-176",
+        "sv-ending-20261122-177",
+        "sv-ending-20261122-179",
+        "sv-ending-20261122-187",
+        "sv-ending-20261122-189",
+        "sv-ending-20261122-197",
+        "sv-ending-20261122-199"
+      ]
+    },
+    {
+      "language": "sv",
+      "mode": "rhyme",
+      "goal": 500,
+      "sourceFormat": "original cue/answer/distractors and stable ID; explicitly selected phonetic keys",
+      "referenceId": "sv-rhyme-20261123-001",
+      "referenceRow": {
+        "id": "sv-rhyme-20261123-001",
+        "cue": "paket",
+        "answer": "raket",
+        "distractors": [
+          "hund",
+          "sol"
+        ]
+      },
+      "sourcePath": "src/content/soundPlay/sv-rhyme-20261123-draft.json",
+      "bankPath": "src/content/swedishRhymeReviewed.ts",
+      "baseBank": "src/content/playableSoundRounds.ts",
+      "answerRule": "explicit phonetic rime classes from stressed vowel, unique matching option",
+      "answerOptions": "three existing distinct pictures; no changed legacy variants",
+      "assets": "existing sv-SE speech and pictures; actual TTS and physical iPad remain open",
+      "menuQueue": "rhyme/all/course on both surfaces",
+      "facit": "existing SwedishSoundPlay choose",
+      "tests": [
+        "src/test/swedishRhymeReviewed.test.ts",
+        "src/test/soundPlayRhymeReplayAllLocales.test.ts",
+        "e2e/svRhymeActivation.spec.ts"
+      ],
+      "status": "35 of 50 existing source rows selected; 15 held; candidate QA and production pending",
+      "runtimeCountAtBase": 38,
+      "baseSha": "00e4d37766f36d402d695b5a5d2c8bd8b29245f2",
+      "heldSourceIds": [
+        "sv-rhyme-20261123-009",
+        "sv-rhyme-20261123-011",
+        "sv-rhyme-20261123-016",
+        "sv-rhyme-20261123-017",
+        "sv-rhyme-20261123-022",
+        "sv-rhyme-20261123-026",
+        "sv-rhyme-20261123-036",
+        "sv-rhyme-20261123-037",
+        "sv-rhyme-20261123-038",
+        "sv-rhyme-20261123-039",
+        "sv-rhyme-20261123-041",
+        "sv-rhyme-20261123-043",
+        "sv-rhyme-20261123-044",
+        "sv-rhyme-20261123-046",
+        "sv-rhyme-20261123-048"
+      ]
+    },
+    {
+      "language": "sv",
+      "mode": "memory",
+      "goal": 500,
+      "sourceFormat": "bornholmslek-memory-source-v1; explicit two/three-word sequence, position, choices, picture keys",
+      "referenceId": "sv-memory-20261118-001",
+      "referenceRow": {
+        "id": "sv-memory-20261118-001",
+        "theme": "blandat",
+        "difficulty": "easy",
+        "visibleQuestion": "Vilket ord hörde du först?",
+        "spokenSequence": [
+          "katt",
+          "boll"
+        ],
+        "correctAnswer": "katt",
+        "correctPosition": 0,
+        "choices": [
+          "nyckel",
+          "katt",
+          "boll"
+        ],
+        "pictureChoices": [
+          {
+            "word": "nyckel",
+            "picture": "🔑"
+          },
+          {
+            "word": "katt",
+            "picture": "🐈"
+          },
+          {
+            "word": "boll",
+            "picture": "⚽"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "nyckel",
+            "reason": "Ingår inte i den upplästa sekvensen."
+          },
+          {
+            "word": "boll",
+            "reason": "Hörs på annan plats än den efterfrågade."
+          }
+        ],
+        "stage": "memory",
+        "clip": null,
+        "audiblePronunciationAccepted": false,
+        "childPictureAccepted": false,
+        "playable": false,
+        "spokenPrompt": "Vilket ord hörde du först? katt. boll."
+      },
+      "sourcePath": "src/content/soundPlay/sv-memory-next50-draft.json",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-memory-next50b-20261122-draft.json",
+        "src/content/soundPlay/sv-memory-next50c-20261122-draft.json",
+        "src/content/soundPlay/sv-memory-next50d-20261122-draft.json",
+        "src/content/soundPlay/sv-memory-next50e-20261122-draft.json"
+      ],
+      "bankPath": "src/content/swedishMemoryReviewed.ts",
+      "baseBank": "src/content/swedishSoundPlayWords.ts",
+      "answerRule": "Correct word at exact spoken position; index 1 is last for two words. No order permutations counted as new base IDs.",
+      "answerOptions": "Three distinct existing pictures; two-word rows have one outside-sequence distractor",
+      "assets": "Existing Swedish atlas and TTS, actual voice and physical device acceptance open.",
+      "menuQueue": "playableSoundRounds memory / first / middle / last; separate from all/course; both routes",
+      "facit": "position, correctAnswer, shortSoundPrompt, questionForSoundRound",
+      "tests": [
+        "src/test/swedishMemoryTwoWordDraft.test.ts",
+        "src/test/swedishMemoryInAllModesDraft.test.ts",
+        "src/test/playableSoundRounds.test.ts"
+      ],
+      "status": "246 explicit editorial source candidates (100 two-word, 146 three-word), four excluded pending semantic picture review; QA, physical voice and production pending",
+      "baseSha": "07902b7d3b142d95d88ce2f7b3ebb9f996764e4f",
+      "runtimeCountAtBase": 5309
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Volume2 } from "lucide-react";
+import { ArrowRight, Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -15,17 +15,20 @@ interface GameStatusProps {
   word: string;
   onNewGame: () => void;
   speechLanguage?: import('@/content/validation').ContentLanguage;
+  fullPage?: boolean;
+  onReplayWord?: () => void;
+  replayIssue?: string;
   language?: import('@/content/validation').ContentLanguage;
 }
 
-const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speechLanguage = language }: GameStatusProps) => {
+const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speechLanguage = language, fullPage = false, onReplayWord, replayIssue }: GameStatusProps) => {
   const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
   const nextActionRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useSystemReducedMotion();
 
   useEffect(() => {
-    if ((!gameWon && !gameLost) || !word.trim()) return;
+    if (onReplayWord || (!gameWon && !gameLost) || !word.trim()) return;
     let active = true;
     // Let the final key sound finish, then pronounce the answer before feedback.
     const timer = window.setTimeout(() => {
@@ -43,7 +46,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
       cancelSpeech();
       resetSoundState();
     };
-  }, [gameWon, gameLost, word, speechLanguage, playWinSound, playLoseSound, resetSoundState]);
+  }, [gameWon, gameLost, word, speechLanguage, onReplayWord, playWinSound, playLoseSound, resetSoundState]);
 
   const handleNewGame = () => {
     cancelSpeech();
@@ -100,7 +103,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
     'zh-Hans': "新词", ja: "新しい単語", ko: "새 단어",
     fi: "Seuraava sana", nb: "Nytt ord", da: "Nyt ord",
   };
-  const actionButtonClass = "w-full h-14 min-h-14 lg:h-16 lg:min-h-16 gap-3 rounded-2xl border-2 px-4 py-2 text-lg lg:text-xl font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 motion-reduce:!transform-none motion-reduce:!transition-none focus-visible:ring-offset-2 [&_svg]:size-7";
+  const actionButtonClass = "game-result-next !flex mx-auto gap-3 rounded-2xl border-2 px-4 py-2 text-lg lg:text-xl font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 motion-reduce:!transform-none motion-reduce:!transition-none focus-visible:ring-offset-2 [&_svg]:size-7";
 
 
   return (
@@ -109,7 +112,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
       {(gameWon || gameLost) && (
         <Dialog.Overlay asChild>
         <motion.div
-          className="fixed inset-0 bg-foreground/20 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          className={`fixed inset-0 flex items-center justify-center z-50 p-4 ${fullPage ? "bg-background" : "bg-foreground/20 backdrop-blur-sm"}`}
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -131,7 +134,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             onPointerDownOutside={event => event.preventDefault()}
           >
           <motion.div
-            className="bg-card rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-card max-w-sm lg:max-w-[32rem] w-full max-h-[calc(100dvh-2rem)] overflow-y-auto text-center"
+            className="bg-card rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-card max-w-sm lg:max-w-[32rem] w-full max-h-[calc(100dvh-2rem)] overflow-y-auto text-center [@media(min-width:768px)_and_(min-height:500px)]:[zoom:1.2] [@media(min-width:768px)_and_(min-height:500px)]:max-h-[calc((100dvh-2rem)/1.2)]"
             initial={reduceMotion ? false : { scale: 0, rotate: -10 }}
             animate={{ scale: 1, rotate: 0 }}
             exit={{ scale: 0, rotate: 10 }}
@@ -163,31 +166,20 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             </div></Dialog.Description>
             <Button
               variant="outline"
-              onClick={() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); }}
+              onClick={onReplayWord ?? (() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); })}
               className={`${actionButtonClass} border-sky-500 bg-sky-100 hover:bg-sky-200 hover:text-sky-950 focus-visible:ring-sky-600`}
             >
               <Volume2 aria-hidden="true" className="shrink-0" strokeWidth={3} />
               <span className="min-w-0">{gameText(language, "Läs upp igen", "Listen", "Слушај")}</span>
             </Button>
+            {replayIssue && <p role="alert" className="mt-2 text-sm">{replayIssue}</p>}
             <Button
               ref={nextActionRef}
               onClick={handleNewGame}
               className={`${actionButtonClass} mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
             >
               <span className="min-w-0">{newWordLabels[language]}</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 32 28"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="shrink-0 !h-8 !w-10"
-              >
-                <path d="M4 11H2v12h4c2 2 5 3 9 3h5a3 3 0 0 0 0-6h2a3 3 0 0 0 0-6h5a3 3 0 0 0 0-6H14l2-2a3 3 0 0 0-4-4L4 11Z" />
-                <path d="M17 14h5M17 20h3" />
-              </svg>
+              <ArrowRight aria-hidden="true" className="shrink-0" strokeWidth={3} />
             </Button>
           </motion.div>
           </Dialog.Content>

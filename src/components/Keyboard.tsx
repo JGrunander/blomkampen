@@ -16,6 +16,7 @@ export type RowCount = 3 | 4 | 5 | 6;
 export type LetterSize = 1 | 2 | 3 | 4 | 5;
 
 interface KeyboardProps {
+  newWordControl?: React.ReactNode;
   /** Beginner mode: preserve alphabetic key positions, but show only these five keys. */
   visibleLetters?: ReadonlySet<string>;
   extraScriptLetters?: string[];
@@ -36,7 +37,7 @@ interface KeyboardProps {
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
@@ -249,7 +250,7 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
     return englishAlpha3;
   };
 
-  if(language==='zh-Hans'||language==='ko'||language==='ja')return <CharacterInput extraLetters={extraScriptLetters} key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/>;
+  if(language==='zh-Hans'||language==='ko'||language==='ja')return <>{newWordControl}<CharacterInput extraLetters={extraScriptLetters} key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/></>;
   const rows = getRows().map(row => [...row]);
   const isQwerty = layout === "qwerty";
 
@@ -413,7 +414,7 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
   let cumulativeIndex = 0;
 
   return (
-    <div data-game-keyboard="" data-letter-size={letterSize} className="relative w-full">
+    <div data-game-keyboard="" data-letter-size={letterSize} className="relative mx-auto w-full">
       {feedback.descriptions}
 
       <motion.div
@@ -423,7 +424,7 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
         transition={{ duration: reduceMotion ? 0 : 0.4 }}>
 
         {/* Layout toggle + Sign toggle */}
-        <div className="flex max-w-full items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
+        <div className={`${newWordControl ? "main-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5 mb-0.5 sm:mb-2`}>
           <motion.button
             type="button"
             onClick={toggleLayout}
@@ -438,9 +439,11 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
               {getToggleText()}
             </span>
           </motion.button>
+          {newWordControl}
           {onBackToModePicker && (
             <motion.button
               type="button"
+              data-round-back={!geographyModePicker || undefined}
               onClick={onBackToModePicker}
               className={geographyModePicker
                 ? "shrink-0 w-9 h-9 sm:w-10 sm:h-10 p-0 rounded-full border-0 text-[#593878] bg-transparent hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503579] transition-all"

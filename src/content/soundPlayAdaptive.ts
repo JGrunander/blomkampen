@@ -102,8 +102,8 @@ export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):
  // shuffled picture buttons. Inconsistent target/position must not be guessed.
  if(activity?.sequence){
   const sequence=activity.sequence;
-  if((sequence.length!==2&&sequence.length!==3)||activity.position===undefined||
-    activity.position<0||activity.position>=sequence.length||
+  if((sequence.length!==3&&(language!=="sv"||sequence.length!==2))||activity.position===undefined||
+    !Number.isInteger(activity.position)||activity.position<0||activity.position>=sequence.length||
     sequence[activity.position]!==answer||new Set(sequence).size!==sequence.length)return undefined;
   return sequence.join(" … ");
  }
@@ -129,6 +129,13 @@ export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):
  if(language==="en"){
   const parts=question.match(/^What word do you get when you put (.+) and (.+) together\?$/u);
   if(parts)return parts[1]+" … "+parts[2];
+ }
+ if(language!=="sv" && language!=="en" && activity?.stage==="compounds"){
+  const [prefix,suffix]=localizedActivities[language].questions[2].split("%");
+  if(suffix!==undefined && question.startsWith(prefix) && question.endsWith(suffix)){
+   const parts=question.slice(prefix.length,question.length-suffix.length).trim();
+   if(parts)return parts.replace(/\s*\+\s*/gu," … ");
+  }
  }
  const plus=question.match(/[?？]\s*(.+\s\+\s.+)$/u);
  if(plus)return plus[1].replace(/\s\+\s/gu," … ");

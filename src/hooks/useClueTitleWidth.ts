@@ -9,7 +9,8 @@ export function useClueTitleWidth(content: RefObject<HTMLDivElement>, layoutKey:
     let disposed = false;
     const measure = () => {
       if (disposed) return;
-      if (title.offsetWidth > 0) canvas.style.setProperty('--clue-title-width', `${title.offsetWidth}px`);
+      const zoom = Number(title.style.zoom) || 1;
+      if (title.offsetWidth > 0) canvas.style.setProperty('--clue-title-width', `${title.offsetWidth * zoom}px`);
     };
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     observer?.observe(title);

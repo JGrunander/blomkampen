@@ -225,7 +225,7 @@
 | FILT | 🎯 Saker | easy | Håller dig varm | Du kan dra tyget över knäna när det känns kallt. |
 | SKATEBOARD | 🎯 Saker | hard | Bräda med hjul | Fyra små hjul under brädan låter dig rulla och göra trick. |
 | TRUMPET | 🎯 Saker | easy | Ett bleckblåsinstrument med munstycke och oftast tre ventiler. | Läpparna vibrerar mot munstycket och luften går genom ett böjt metallrör. |
-| TRUMMA | 🎯 Saker | easy | Ett instrument med spänt skinn eller membran som man slår på. | Den spända ytan vibrerar när händer eller stockar träffar den. |
+| TRUMMA | 🎯 Saker | easy | Ett instrument med spänt skinn eller membran som man slår på. | Den spända ytan vibrerar när händer eller trumpinnar träffar den. |
 | GITARR | 🎯 Saker | easy | Ett stränginstrument med lång hals och oftast sex strängar. | Ena handen greppar ackord på halsen medan den andra sätter strängarna i rörelse. |
 | FIOL | 🎯 Saker | easy | Ett litet instrument med fyra strängar, som hålls under hakan och spelas med stråke. | Instrumentet vilar vid axeln medan stråken rör sig över fyra strängar. |
 | PIANO | 🎯 Saker | easy | Ett tangentinstrument där hammare slår mot strängar inuti. | Du spelar melodin med höger hand och ackorden med vänster, sittande framför svarta och vita tangenter. |

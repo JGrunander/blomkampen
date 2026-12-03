@@ -70,12 +70,27 @@ export function categoryGroup(key: string): MenuGroup {
  if(key.startsWith('Teckenspråk')) return 'signs';
  return 'themes';
 }
-export function buildCategoryMenu(language: ContentLanguage) {
- const words=publishedWords(language);
+const sharedHiddenGroups = new Set<MenuGroup>(['world', 'stories', 'music', 'gymnasium', 'early']);
+const sharedHiddenCategoryIds = new Set(publishedCatalog.categories
+ .filter(category => {
+  const key = category.filterKey ?? category.id;
+  return key === 'famous-buildings' || sharedHiddenGroups.has(categoryGroup(key)) || !!examCategory(category.id);
+ })
+ .map(category => category.id));
+
+const characterNames = {type:'category',categoryKey:'person-names'} satisfies MenuOption['filter'];
+
+export function sharedEditionWords(language: ContentLanguage) {
+ return publishedWords(language).filter(word => !word.geoEntityId && word.exerciseType !== 'nursery-lyric'
+  && !wordMatchesFilter(word,characterNames)
+  && !word.categoryIds?.some(id => sharedHiddenCategoryIds.has(id)));
+}
+
+export function buildCategoryMenu(language: ContentLanguage, reduced = false) {
+ const words = reduced ? sharedEditionWords(language) : publishedWords(language);
  const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],gymnasium:[],early:[],signs:[]};
  const examples=(filter:WordFilter)=>[...new Set(words.filter(w=>wordMatchesFilter(w,filter)).map(w=>w.word.toLocaleLowerCase(publishedCatalog.languageVariants[language].locale)))].slice(0,2).join(' · ');
- const names: WordFilter = {type:'category',categoryKey:'person-names'};
- if(words.some(word=>wordMatchesFilter(word,names))) groups.themes.push({id:'person-names',label:categoryMenuText(language).names,filter:names});
+ if(!reduced && words.some(word=>wordMatchesFilter(word,characterNames))) groups.themes.push({id:'person-names',label:categoryMenuText(language).names,filter:characterNames});
  const classes=grammarProfiles[language].classes;
  for(const wordClass of classes){
   const filter:WordFilter={type:'wordclass',wordClass};
@@ -91,6 +106,7 @@ export function buildCategoryMenu(language: ContentLanguage) {
   const exam=examCategory(category.id)??examCategory(key);
   if(exam&&exam.language!==language)continue;
   const group=categoryGroup(key);
+  if (reduced && sharedHiddenCategoryIds.has(category.id)) continue;
   // Keep legacy keys for game modes that depend on them (signs, toddler and geography).
   const filter:WordFilter={type:'category',categoryKey:category.filterKey&&!exam&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&key!=='math-tens'&&key!=='pop-tv-programs'&&key!=='pop-tv-series'&&key!=='pop-music'&&key!=='pop-film'&&key!=='math-large'&&key!=='math-ordinals'&&key!=='famous-buildings'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
   let label=exam?.label??category.labels[language];

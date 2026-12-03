@@ -17,6 +17,12 @@ on:
       - '.github/workflows/blomkampen-qa.yml'
   pull_request:
     paths:
+      - 'src/**'
+      - 'content/**'
+      - 'e2e/**'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - 'vite.config.ts'
       - 'scripts/**'
       - 'docs/content-review/overview-runs.json'
       - 'docs/content-review/current-workstream.json'
@@ -47,6 +53,54 @@ jobs:
       - name: Test progress-history guard
         run: node --test scripts/check-progress-history.test.cjs
 
+      - name: Test Git commit activity and provenance
+        run: node --test scripts/commit-activity.test.cjs
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and validate published content
+        run: npm run content:build
+
+      - name: Run targeted Swedish sound-play exercise tests
+        run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/swedishRhymeReviewed.test.ts src/test/soundPlayRhymeReplayAllLocales.test.ts src/test/swedishPhonologyReview.test.ts src/test/swedishMemoryTwoWordDraft.test.ts src/test/swedishMemoryInAllModesDraft.test.ts
+
+      - name: Verify Swedish base rounds and unchanged variant count
+        run: npx vitest run src/test/playableSoundRounds.test.ts -t 'preserves every base round and adds 1000 distinct variants per category in sv'
+
+      - name: Build production app
+        run: npm run build
+
+      - name: Install Chromium for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run targeted Swedish sound-play browser tests on both routes
+        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts
+
+      - name: Upload browser failure reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-sentence-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+
+
+  word-bank-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
       - name: Install dependencies
         run: npm ci
 
@@ -61,6 +115,23 @@ jobs:
 
       - name: Check multilingual word links
         run: npm run content:test-sync
+
+
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Run unit tests
         run: npm test
@@ -78,7 +149,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: blomkampen-playwright-report
+          name: blomkampen-full-playwright-report
           path: |
             playwright-report/
             test-results/

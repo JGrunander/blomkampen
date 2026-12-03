@@ -41,6 +41,7 @@ interface HintCardProps {
   canUndoNewWord?: boolean;
   showHint?: boolean;
   hideWordClass?: boolean;
+  compactLandscape?: boolean;
 }
 
 const HintCard = ({ 
@@ -52,6 +53,7 @@ const HintCard = ({
   onNewGame, canUndoNewWord = false, 
   showHint = true,
   hideWordClass = false,
+  compactLandscape = false,
 }: HintCardProps) => {
   const reduceMotion = useSystemReducedMotion();
   const [portraitLayout, setPortraitLayout] = useState(() =>
@@ -160,6 +162,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={reduceMotion ? { duration: 0 } : { delay: 0.3 }}
     >
+      {(onNewGame || (showHint && !hideWordClass && classLabel) || (!portraitLayout && !compactLandscape && showHint && hint)) && (
       <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
         {/* Left: word class */}
@@ -177,7 +180,7 @@ const HintCard = ({
 
 
         {/* New word stays separate from the clue replay. */}
-        <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
+        {onNewGame && <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
           {onNewGame && (
             <motion.div className="hint-new-word" whileHover={reduceMotion ? undefined : { scale: 1.05 }} whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
               <Button
@@ -196,9 +199,10 @@ const HintCard = ({
               </Button>
             </motion.div>
           )}
-        </div>
+        </div>}
         {!portraitLayout && showHint && hint && languageControl}
       </div>
+      )}
       {portraitLayout && (
         <div className="hint-portrait-toolbar">
           {showHint && hint && languageControl}

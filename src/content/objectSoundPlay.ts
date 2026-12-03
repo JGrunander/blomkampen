@@ -32,9 +32,9 @@ export const objectSoundCopy: Record<ContentLanguage, {mode: string; play: strin
   es: {mode:"Reconoce el sonido",play:"Escucha el sonido",question:"¿Qué oyes?",error:"No se pudo reproducir el sonido. Pulsa Escucha el sonido otra vez.",muted:"El sonido está desactivado. Actívalo y pulsa Escucha el sonido otra vez."},
   fr: {mode:"Reconnaître les sons",play:"Écoute le son",question:"Qu’entends-tu ?",error:"Le son n’a pas pu être lu. Appuie à nouveau sur Écoute le son.",muted:"Le son est coupé. Active-le et appuie à nouveau sur Écoute le son."},
   sr: {mode:"Препознај звук",play:"Слушај звук",question:"Шта чујеш?",error:"Звук није могао да се пусти. Поново притисни Слушај звук.",muted:"Звук је искључен. Укључи звук и поново притисни Слушај звук."},
-  "zh-Hans": {mode:"辨认声音",play:"听声音",question:"你听到了什么？",error:"无法听声音声音。请再次按听声音。",muted:"声音已关闭。请打开声音，再按听声音。"},
-  ja: {mode:"音を聞き分けよう",play:"音を聞く",question:"何の音が聞こえる？",error:"音を音を聞くできませんでした。もう一度「音を聞く」を押してください。",muted:"音がオフです。音をオンにして、もう一度「音を聞く」を押してください。"},
-  ko: {mode:"소리 알아맞히기",play:"소리 듣기",question:"무슨 소리가 들리나요?",error:"소리를 소리 듣기할 수 없어요. 다시 소리 듣기을 눌러 주세요.",muted:"소리가 꺼져 있어요. 소리를 켜고 소리 듣기을 다시 눌러 주세요."},
+  "zh-Hans": {mode:"辨认声音",play:"听声音",question:"你听到了什么？",error:"声音无法播放。请再次点击“听声音”。",muted:"声音已关闭。请开启声音后再次点击“听声音”。"},
+  ja: {mode:"音を聞き分けよう",play:"音を聞く",question:"何の音が聞こえる？",error:"音声を再生できませんでした。もう一度「音を聞く」を押してください。",muted:"音がオフです。音をオンにして、もう一度「音を聞く」を押してください。"},
+  ko: {mode:"소리 알아맞히기",play:"소리 듣기",question:"무슨 소리가 들리나요?",error:"소리를 재생할 수 없어요. ‘소리 듣기’를 다시 눌러 주세요.",muted:"소리가 꺼져 있어요. 소리를 켠 뒤 ‘소리 듣기’를 다시 눌러 주세요."},
 };
 // Natural sounds lack a reliably recognisable source for young children.
 // Keep only one clock task; ticking and alarm-clock pictures are too easy to confuse.

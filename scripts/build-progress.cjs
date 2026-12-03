@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
+const {readGitActivity} = require('./commit-activity.cjs');
 function assertSoundRunCounters(history) {
  const errors = [];
  // Validate EVERY saved sound-play checkpoint, not just the currently active one.
@@ -108,10 +109,13 @@ function writeProgress(root, published) {
  const history = JSON.parse(fs.readFileSync(path.join(root, 'docs/content-review/overview-runs.json'), 'utf8'));
  const work = JSON.parse(source);
  assertRunMatches(work, history, published);
- const fingerprint = createHash('sha256').update(JSON.stringify(published)).update(source).update(JSON.stringify(history)).digest('hex').slice(0, 12);
- const progress = {...progressFor(JSON.parse(source), history), fingerprint, builtAt: new Date().toISOString(), commit: process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || null};
+ const gitActivity = readGitActivity(root);
+ const commit = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || gitActivity.head || null;
+ // A GUI-only commit must produce a new fingerprint even when the word bank is unchanged.
+ const fingerprint = createHash('sha256').update(JSON.stringify(published)).update(source).update(JSON.stringify(history)).update(commit || 'unknown').digest('hex').slice(0, 12);
+ const progress = {...progressFor(JSON.parse(source), history), gitActivity, fingerprint, builtAt: new Date().toISOString(), commit};
  fs.writeFileSync(path.join(root, 'src/content/progress.generated.json'), JSON.stringify(progress, null, 2)+'\n');
- fs.writeFileSync(path.join(root, 'public/build-info.json'), JSON.stringify({fingerprint, builtAt: progress.builtAt, commit: progress.commit})+'\n');
+ fs.writeFileSync(path.join(root, 'public/build-info.json'), JSON.stringify({fingerprint, builtAt: progress.builtAt, commit: progress.commit, gitCoverage: gitActivity.coverage})+'\n');
 }
 function assertRunMatches(work, history, published) {
  assertSoundRunCounters(history);

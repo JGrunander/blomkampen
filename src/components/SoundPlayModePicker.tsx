@@ -162,8 +162,10 @@ export function soundPracticeDescription(language: ContentLanguage, mode: SoundP
   } satisfies Record<Exclude<ContentLanguage,"sv" | "en">, Partial<Record<SoundPlayMode,string>>>;
   return byLocale[language]?.[mode] ?? "";
 }
-export default function SoundPlayModePicker({ language = "sv", value, onChange }: { language?: ContentLanguage; value: SoundPlayMode; onChange: (mode: SoundPlayMode) => void }) {
-  const [open, setOpen] = useState(false);
+export default function SoundPlayModePicker({ language = "sv", value, onChange, open: controlledOpen, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void; language?: ContentLanguage; value: SoundPlayMode; onChange: (mode: SoundPlayMode) => void }) {
+  const [localOpen, setLocalOpen] = useState(false);
+  const open = controlledOpen ?? localOpen;
+  const setOpen = onOpenChange ?? setLocalOpen;
   const local = localSoundPlay(language);
   const english = language === "en";
   const finnish = language === "fi";

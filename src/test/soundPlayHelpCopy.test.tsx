@@ -10,10 +10,11 @@ vi.mock('@/components/FlowerDisplay',()=>({default:()=>null}));
 vi.mock('@/utils/speechHelper',()=>({speakText:vi.fn(),cancelSpeech:vi.fn()}));
 vi.mock('@/content/soundRoundQueue',async(importOriginal)=>({...await importOriginal<typeof import('../content/soundRoundQueue')>(),createSoundPlayDeck:(r:unknown[])=>r}));
 afterEach(()=>cleanup());
-for(const language of Object.keys(soundPlayHelp) as ContentLanguage[])it(language+': explains the task visibly without revealing its spoken cue',()=>{
+for(const language of Object.keys(soundPlayHelp) as ContentLanguage[])it(language+': keeps the rhyme question without repeating its help copy',()=>{
  const round=playableSoundRounds(language,'rhyme')[0];const copy=helpForSoundRound(language,round,'rhyme');
  render(<SwedishSoundPlay language={language} trainingMode="rhyme" muted/>);
- expect(screen.getByText(copy)).toBeTruthy();expect(soundPlayHelp[language]).toHaveLength(14);
+ expect(screen.queryByText(copy)).toBeNull();
+ expect(screen.getByRole('heading', { level: 2 })).toBeTruthy();expect(soundPlayHelp[language]).toHaveLength(14);
  expect(soundPlayHelp[language].every(t=>t.trim().length>0)).toBe(true);
  // This unusual private listening cue must never leak into help text.
  const secret:SoundPlayRound=['Vad rimmar på hemligt-ledord?','hemligt-svar',['a','b','c'],{stage:'rhyme'}];

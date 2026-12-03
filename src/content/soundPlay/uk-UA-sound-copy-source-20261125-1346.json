@@ -1,0 +1,262 @@
+{
+  "locale": "uk-UA",
+  "date": "2026-11-25",
+  "scope": "inactive Bornholmslek :46 localization candidates",
+  "base": "e8771d9fabc615584ea8f6cefb6e5f211fd159f8",
+  "sourceBlob": "c31607d96d826c53ee9b30ca49ed821631a6f53e",
+  "modePickerBlob": "42849fb675f84261548838b8aaed83ae51eddf6d",
+  "acceptance": {
+    "playable": false,
+    "actualAudioVerified": false,
+    "picturesVerified": false,
+    "adapterVerified": false,
+    "nativeReviewVerified": false
+  },
+  "excluded": [
+    "knock",
+    "rain",
+    "snowstorm",
+    "ticking"
+  ],
+  "notIncluded": [
+    "cat"
+  ],
+  "soundCopy": {
+    "mode": "Упізнай звук",
+    "play": "Послухай звук",
+    "question": "Що ти чуєш?",
+    "error": "Не вдалося відтворити звук. Натисни «Послухай звук» ще раз.",
+    "muted": "Звук вимкнено. Увімкни його й натисни «Послухай звук» ще раз."
+  },
+  "uiCopy": {
+    "title": "МОВНІ ІГРИ",
+    "next": "Далі",
+    "correct": "Правильно!",
+    "retry": "Спробуй ще раз",
+    "showHint": "Показати підказку",
+    "beginnerLevels": {
+      "easy": "Легко",
+      "medium": "Середньо",
+      "hard": "Складно"
+    }
+  },
+  "notes": [
+    "Nine localized rounds reuse existing sound identities; no new source, clip, image or permutations. Blob identities read from pinned main; no actual listening. Cat #227 separate, not activated.",
+    "Mode keys match shared picker details, not 17 implemented Ukrainian modes. Position variants share the memory bank; quantity not newly activated. Keep internal IDs and validate local blend adapter.",
+    "Generic questions do not contain the current cue/facit. First-intro and replay/session logic and actual Ukrainian voice need separate testing."
+  ],
+  "clips": [
+    {
+      "id": "phone",
+      "label": "Телефон",
+      "picture": "☎️",
+      "blob": "c0688abff66d4cf7c8a4bd0ea0efea25ca478e9b",
+      "options": [
+        "phone",
+        "drum",
+        "engine"
+      ],
+      "review": "Check old telephone ring rather than modern notification."
+    },
+    {
+      "id": "piano",
+      "label": "Піаніно",
+      "picture": "🎹",
+      "blob": "b33c44910586aeec4a16a814a236b2498ac37eb8",
+      "options": [
+        "dog",
+        "piano",
+        "engine"
+      ],
+      "review": "Check piano timbre rather than keyboard synthesizer."
+    },
+    {
+      "id": "drum",
+      "label": "Барабан",
+      "picture": "🥁",
+      "blob": "8d3ef83909936c183e9086d54f054f1348855a88",
+      "options": [
+        "flute",
+        "guitar",
+        "drum"
+      ],
+      "review": "Check clearly audible drum."
+    },
+    {
+      "id": "clock",
+      "label": "Будильник",
+      "picture": "⏰",
+      "blob": "98187bb17604db7850e6ddb6e9ffad0300e49cc5",
+      "options": [
+        "clock",
+        "guitar",
+        "engine"
+      ],
+      "review": "Alarm clock only; never ticking."
+    },
+    {
+      "id": "flute",
+      "label": "Флейта",
+      "picture": "🪈",
+      "blob": "6a60c36115f8bfc894da74d48911348e1b885736",
+      "options": [
+        "engine",
+        "flute",
+        "dog"
+      ],
+      "review": "Confirm flute rather than generic whistle or recorder."
+    },
+    {
+      "id": "siren",
+      "label": "Машина швидкої допомоги",
+      "picture": "🚑",
+      "blob": "3dc0a19f66a45f3f6cf08d64a0b2fe5509b392ac",
+      "options": [
+        "piano",
+        "drum",
+        "siren"
+      ],
+      "review": "Provisional identity: siren alone may also indicate police or fire."
+    },
+    {
+      "id": "engine",
+      "label": "Мотоцикл",
+      "picture": "🏍️",
+      "blob": "7ca8d46e59c5a2b9e50c81c2d8c804d0b22020b0",
+      "options": [
+        "engine",
+        "flute",
+        "dog"
+      ],
+      "review": "Provisional identity: generic engine may not distinguish vehicle."
+    },
+    {
+      "id": "guitar",
+      "label": "Гітара",
+      "picture": "🎸",
+      "blob": "a44299150f78ec49c5c0c26d385ca4e861086d73",
+      "options": [
+        "dog",
+        "guitar",
+        "engine"
+      ],
+      "review": "Check guitar timbre and picture."
+    },
+    {
+      "id": "dog",
+      "label": "Собака",
+      "picture": "🐕",
+      "blob": "8a2ba5941536f544e3311793110c08a301b5b38f",
+      "options": [
+        "piano",
+        "engine",
+        "dog"
+      ],
+      "review": "Existing clip; preserve CC BY-SA 3.0 credit."
+    }
+  ],
+  "modes": [
+    {
+      "id": "beginner",
+      "title": "Бломкампен — для початківців",
+      "question": "Відгадай слово з трьох літер.",
+      "replay": "Послухай підказку."
+    },
+    {
+      "id": "course",
+      "title": "Крок за кроком",
+      "question": "Виконуй завдання по черзі.",
+      "replay": null
+    },
+    {
+      "id": "all",
+      "title": "Різні мовні ігри",
+      "question": "Спробуй різні завдання у випадковому порядку.",
+      "replay": null
+    },
+    {
+      "id": "listen",
+      "title": "Упізнай звук",
+      "question": "Що ти чуєш?",
+      "replay": "Послухай звук."
+    },
+    {
+      "id": "rhyme",
+      "title": "Знайди риму",
+      "question": "Що римується?",
+      "replay": "Послухай слово."
+    },
+    {
+      "id": "sentence",
+      "title": "Полічи слова",
+      "question": "Скільки слів ти чуєш?",
+      "replay": "Послухай речення."
+    },
+    {
+      "id": "syllables",
+      "title": "Плескай по складах",
+      "question": "Скільки складів ти чуєш?",
+      "replay": "Послухай слово."
+    },
+    {
+      "id": "compounds",
+      "title": "З'єднай частини слова",
+      "question": "Яке слово вийде?",
+      "replay": "Послухай частини слова."
+    },
+    {
+      "id": "removePart",
+      "title": "Забери частину слова",
+      "question": "Що залишиться?",
+      "replay": "Послухай завдання."
+    },
+    {
+      "id": "onset",
+      "title": "Перший звук",
+      "question": "Яке слово починається з такого самого звука?",
+      "replay": "Послухай слово."
+    },
+    {
+      "id": "oddOnset",
+      "title": "Знайди інший перший звук",
+      "question": "Яке слово починається з іншого звука?",
+      "replay": "Послухай три слова."
+    },
+    {
+      "id": "ending",
+      "title": "Останній звук",
+      "question": "Яке слово закінчується таким самим звуком?",
+      "replay": "Послухай слово."
+    },
+    {
+      "id": "phonemes",
+      "title": "З'єднай звуки",
+      "question": "Яке слово утворюють ці звуки?",
+      "replay": "Послухай звуки."
+    },
+    {
+      "id": "memory",
+      "title": "Запам'ятай на слух",
+      "question": "Запам'ятай слова та їхній порядок.",
+      "replay": "Послухай слова."
+    },
+    {
+      "id": "first",
+      "title": "Послухай — перше",
+      "question": "Яке слово ти почув спочатку?",
+      "replay": "Послухай слова."
+    },
+    {
+      "id": "middle",
+      "title": "Послухай — посередині",
+      "question": "Яке слово було посередині?",
+      "replay": "Послухай слова."
+    },
+    {
+      "id": "last",
+      "title": "Послухай — останнє",
+      "question": "Яке слово ти почув останнім?",
+      "replay": "Послухай слова."
+    }
+  ]
+}

@@ -1,53 +1,55 @@
-import {describe, it, expect} from "vitest";
-import source from "../content/soundPlay/sv-memory-next50-draft.json";
+import {describe,it,expect} from "vitest";
+import {reviewedSwedishMemoryRounds,reviewedSwedishMemoryIds} from "../content/swedishMemoryReviewed";
+import selection from "../content/soundPlay/sv-memory-reviewed-selection.json";
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 import {questionForSoundRound} from "../content/soundPlayQuestionCopy";
-import {soundPlayPictures, type SoundPlayRound} from "../content/swedishSoundPlayWords";
-
-describe("Swedish memory draft, 50 independent base tasks", () => {
-  it("keeps 20 two-word, 20 three-word medium and 10 three-word harder source tasks unactivated", () => {
-    expect(source.entries).toHaveLength(50);
-    const counts: Record<"easy"|"medium"|"hard",number> = {easy:0, medium:0, hard:0};
-    const independentSets = new Set<string>();
-    for (const item of source.entries) {
-      counts[item.difficulty as "easy"|"medium"|"hard"]++;
-      expect(item.playable).toBe(false);
-      expect(item.spokenSequence).toHaveLength(item.difficulty==="easy" ? 2 : 3);
-      expect(item.choices).toHaveLength(3);
-      expect(new Set(item.choices).size).toBe(3);
-      expect(item.spokenSequence[item.correctPosition]).toBe(item.correctAnswer);
-      expect(item.choices.filter(w => w===item.correctAnswer)).toHaveLength(1);
-      expect(new Set(item.pictureChoices.map(p => p.picture)).size).toBe(3);
-      for (const choice of item.pictureChoices) {
-        expect(soundPlayPictures[choice.word]).toBe(choice.picture);
-      }
-      expect(item.visibleQuestion).not.toContain(item.correctAnswer);
-      expect(item.spokenPrompt).toContain(item.spokenSequence.join(". "));
-      const contentIdentity=[...item.spokenSequence].sort().join("|");
-      expect(independentSets.has(contentIdentity)).toBe(false);
-      independentSets.add(contentIdentity);
-    }
-    expect(counts).toEqual({easy:20,medium:20,hard:10});
-    expect(independentSets.size).toBe(50);
-  });
-
-  it("replays exactly what was heard, even if the visual answer options are shuffled", () => {
-    for (const item of source.entries) {
-      const round: SoundPlayRound=[
-        item.spokenPrompt,item.correctAnswer,[...item.choices],
-        {stage:"memory",sequence:[...item.spokenSequence],position:item.correctPosition as 0|1|2}
-      ];
-      expect(shortSoundPrompt(round,"sv")).toBe(item.spokenSequence.join(" … "));
-      expect(questionForSoundRound("sv",round,"memory")).toBe(item.visibleQuestion);
-      const incorrectPosition=(item.correctPosition+1)%item.spokenSequence.length as 0|1|2;
-      expect(shortSoundPrompt([round[0],round[1],round[2],{stage:"memory",sequence:[...item.spokenSequence],position:incorrectPosition}],"sv")).toBeUndefined();
-    }
-  });
-
-  it("rejects repeated, empty or overlong auditory sequences", () => {
-    const answer="katt",choices=["katt","hund","bil"];
-    for (const sequence of [["katt"],["katt","katt"],["katt","hund","bil","sol"]] as string[][]) {
-      expect(shortSoundPrompt(["Vilket ord hörde du först?",answer,choices,{stage:"memory",sequence,position:0}],"sv")).toBeUndefined();
-    }
-  });
+import {playableSoundRounds} from "../content/playableSoundRounds";
+import {createSoundPlayDeck,soundRoundIdentity} from "../content/soundRoundQueue";
+import type {SoundPlayRound} from "../content/swedishSoundPlayWords";
+const key=(seq:readonly string[])=>JSON.stringify([...seq].sort());
+describe("Reviewed Swedish two/three-word memory",()=>{
+ it("selects only the 246 reviewed source IDs, 100 two-word and 146 three-word",()=>{
+  const rows=reviewedSwedishMemoryRounds();
+  expect(rows).toHaveLength(246);
+  expect(new Set(rows.map(r=>r[3]?.oralTaskId))).toEqual(new Set(reviewedSwedishMemoryIds));
+  expect(rows.filter(r=>r[3]?.sequence?.length===2)).toHaveLength(100);
+  expect(rows.filter(r=>r[3]?.sequence?.length===3)).toHaveLength(146);
+  expect(new Set(rows.map(r=>key(r[3]!.sequence!))).size).toBe(246);
+  expect(selection.excluded).toHaveLength(4);
+  expect(rows.some(r=>selection.excluded.some(x=>x.id===r[3]?.oralTaskId))).toBe(false);
+ });
+ it("plays the original order, correct position and short question regardless of picture shuffle",()=>{
+  for(const row of reviewedSwedishMemoryRounds()){
+   const a=row[3]!,seq=a.sequence!,pos=a.position!;
+   const stage=pos===0?"först":pos===seq.length-1?"sist":"i mitten";
+   const shuffled:SoundPlayRound=[row[0],row[1],[...row[2]].reverse(),a];
+   expect(shortSoundPrompt(shuffled,"sv")).toBe(seq.join(" … "));
+   expect(questionForSoundRound("sv",row,"memory")).toBe("Vilket ord hörde du "+stage+"?");
+   expect(seq[pos]).toBe(row[1]);
+   const bad:SoundPlayRound=[row[0],row[1],row[2],{...a,position:((pos+1)%seq.length) as 0|1|2}];
+   expect(shortSoundPrompt(bad,"sv")).toBeUndefined();
+  }
+ });
+ it("rejects malformed or out-of-range sequences and leaves other locales unchanged",()=>{
+  for(const seq of [["katt"],["katt","katt"],["katt","hund","bil","sol"]]){
+   expect(shortSoundPrompt(["?", "katt",["katt","hund","bil"],{stage:"memory",sequence:seq,position:0}],"sv")).toBeUndefined();
+  }
+  expect(shortSoundPrompt(["?","katt",["katt","hund","bil"],{stage:"memory",sequence:["hund","katt"],position:2}],"sv")).toBeUndefined();
+  expect(shortSoundPrompt(["?","cat",["cat","dog","car"],{stage:"memory",sequence:["dog","cat"],position:1}],"en")).toBeUndefined();
+ });
+ it("reaches the actual memory queue exactly once per ID, with no semantic overlap against the existing generator",()=>{
+  const all=playableSoundRounds("sv","memory");
+  const reviewed=new Set(reviewedSwedishMemoryIds);
+  const added=all.filter(r=>reviewed.has(r[3]?.oralTaskId??""));
+  const old=all.filter(r=>!reviewed.has(r[3]?.oralTaskId??""));
+  expect(old).toHaveLength(5309);
+  expect(added).toHaveLength(246);
+  const existing=new Set(old.filter(r=>r[3]?.sequence).map(r=>key(r[3]!.sequence!)));
+  expect(existing.size).toBe(3309);
+  expect(added.every(r=>!existing.has(key(r[3]!.sequence!)))).toBe(true);
+  const deck=createSoundPlayDeck(all,"memory",()=>0.437);
+  expect(deck.filter(r=>reviewed.has(r[3]?.oralTaskId??""))).toHaveLength(246);
+  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(deck.length);
+  for(const mode of ["all","course"] as const)expect(playableSoundRounds("sv",mode).some(r=>reviewed.has(r[3]?.oralTaskId??""))).toBe(false);
+ });
 });

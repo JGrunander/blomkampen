@@ -200,9 +200,56 @@
   color: hsl(var(--size-control-foreground));
 }
 
-.game-title-row {
-  gap: 2px;
+/* A single set of proportions for the heading and both flower controls. */
+.word-game-shell .game-title-row {
+  --title-scale: 1.2;
+  --title-font-size: clamp(20px, 4vw, 52px);
+  --title-flower-size: clamp(38px, 8vw, 56px);
+  --title-gap: 8px;
+  --title-info-size: clamp(15px, 2.25vw, 23.4px);
+  gap: calc(var(--title-gap) * var(--title-scale));
   line-height: 1;
+  max-width: 100%;
+}
+.word-game-shell .game-title-row .game-about-trigger.parklek-title { margin: 0; }
+.word-game-shell .game-title-row .parklek-title span {
+  font-size: calc(var(--title-font-size) * var(--title-scale));
+}
+.word-game-shell .game-title-row .title-size-trigger,
+.word-game-shell .game-title-row .title-size-trigger > svg,
+.word-game-shell .game-title-row > svg {
+  width: calc(var(--title-flower-size) * var(--title-scale));
+  height: calc(var(--title-flower-size) * var(--title-scale));
+  flex-shrink: 0;
+}
+.word-game-shell .game-title-row .size-magnifier svg {
+  width: calc(var(--title-flower-size) * .5 * var(--title-scale));
+  height: calc(var(--title-flower-size) * .5 * var(--title-scale));
+}
+.word-game-shell .game-title-row .teacher-flower-letter {
+  font-size: calc(var(--title-flower-size) * .36 * var(--title-scale));
+}
+.word-game-shell .game-title-row .game-info-badge {
+  width: calc(var(--title-info-size) * var(--title-scale));
+  height: calc(var(--title-info-size) * var(--title-scale));
+  top: calc(-12px * var(--title-scale));
+  right: calc(-12px * var(--title-scale));
+}
+
+/* Enlarge the heading and both flower controls on tablet and desktop layouts. */
+@media (min-width: 768px) {
+  .word-game-shell .game-title-row {
+    --title-gap: 9px;
+  }
+  .word-game-shell .game-title-row .parklek-title span {
+    font-size: calc(var(--title-font-size) * var(--title-scale) * 1.15);
+  }
+  .word-game-shell .game-title-row .title-size-trigger,
+  .word-game-shell .game-title-row .title-size-trigger > svg,
+  .word-game-shell .game-title-row > svg {
+    width: calc(var(--title-flower-size) * var(--title-scale) * 1.28);
+    height: calc(var(--title-flower-size) * var(--title-scale) * 1.28);
+  }
 }
 
 /* Title + settings menu as one group: gap stays small and positive even
@@ -305,7 +352,7 @@
    Kept purely presentational — game logic and manual zoom are untouched. */
 @media (min-width: 1024px) and (orientation: landscape) and (min-height: 600px) {
   .game-content.game-content {
-    min-height: calc(100dvh - 16px);
+    min-height: var(--game-anchor-height, calc(100dvh - 16px));
     justify-content: space-evenly;
     row-gap: clamp(4px, 1.5vh, 20px);
   }
@@ -415,10 +462,14 @@
 
 /* Approved title and help controls. The existing game size control is retained. */
 .game-about-trigger { position: relative; display: inline-block; white-space: nowrap; border: 0; padding: 0; margin-top: 12px; margin-right: 5px; background: transparent; cursor: pointer; border-radius: .35rem; }
-.game-about-trigger:focus-visible, .title-size-trigger:focus-visible { outline: 3px solid #27613a; outline-offset: 5px; }
-.game-about-trigger:hover { text-decoration: underline; text-decoration-color: #46734d; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.game-about-trigger:focus-visible, button.game-info-badge:focus-visible, .title-size-trigger:focus-visible { outline: 3px solid #27613a; outline-offset: 5px; }
+button.game-about-trigger:hover { text-decoration: underline; text-decoration-color: #46734d; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .game-info-badge { position: absolute; width: clamp(18px, 2.25vw, 28.8px); height: clamp(18px, 2.25vw, 28.8px); top: -12px; right: -5px; color: #0669df; border-radius: 50%; box-shadow: 0 0 6px 2px rgb(35 158 255 / .5), 0 0 14px 4px rgb(35 158 255 / .25); pointer-events: none; }
-.word-game-shell[data-game-mode="sound"] .game-info-badge { scale: 0.8; }
+.game-about-title.game-about-title { cursor: default; }
+.game-about-title h1 { margin: 0; font: inherit; }
+/* The badge can overlap the neighboring flower's button on compact layouts. */
+button.game-info-badge { z-index: 1; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; }
+button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 /* Desktop title: a smaller info badge just beyond the final letter. */
 @media (min-width: 1024px) and (orientation: landscape) {
   .game-info-badge { width: 23.4px; height: 23.4px; right: -12px; }
@@ -477,18 +528,30 @@
  .teacher-entry-choices > button, .teacher-entry-choices > a { gap: .35rem; padding: .65rem .5rem; font-size: .9rem; }
 }
 
-/* Approved portrait header: scale the entire row together, not separate icons. */
 @media (max-width: 767px) and (orientation: portrait) {
  .word-game-shell .title-block { width: 100%; }
- .word-game-shell .game-title-row { display: grid; grid-template-columns: 16% minmax(0, 1fr) 16%; width: 100%; max-width: 100%; gap: 4px; padding-top: 18px; align-items: center; }
- .word-game-shell .title-size-trigger { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; min-height: 44px; aspect-ratio: 1; }
- .word-game-shell .title-size-trigger.title-size-trigger > svg { width: 125%; height: auto; max-width: none; flex-shrink: 0; }
- .word-game-shell .game-title-row > svg { width: 125%; height: auto; max-width: none; justify-self: center; }
- .word-game-shell .size-magnifier svg { width: clamp(16px, 4.5vw, 24px); height: clamp(16px, 4.5vw, 24px); }
- .word-game-shell .teacher-flower-letter { font-size: clamp(18px, 5vw, 26px); }
- .word-game-shell .game-about-trigger { width: 100%; min-width: 0; margin: 0; line-height: 1; letter-spacing: 0; }
- .word-game-shell .game-about-trigger.parklek-title span { font-size: var(--portrait-title-size, 8vw); margin-inline: 0; animation: none; }
- .word-game-shell .game-info-badge { width: clamp(12.6px, 3.42vw, 18px); height: clamp(12.6px, 3.42vw, 18px); top: auto; bottom: calc(100% + 1px); right: 0; transform: translateX(50%); box-shadow: 0 0 4px 1px rgb(35 158 255 / .4), 0 0 8px 2px rgb(35 158 255 / .18); }
+ .word-game-shell .game-title-row {
+  --title-font-size: clamp(20px, 7vw, 50px);
+  --title-flower-size: clamp(37px, 15vw, 62px);
+  --title-gap: 3px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  width: calc(100vw - 24px);
+  max-width: none;
+  padding-top: 18px;
+ }
+ .word-game-shell .game-title-row .game-about-trigger { width: 100%; min-width: 0; letter-spacing: 0; }
+ .word-game-shell .game-title-row .parklek-title span {
+  font-size: var(--portrait-title-size, calc(var(--title-font-size) * var(--title-scale)));
+  margin-inline: 0;
+  animation: none;
+ }
+ .word-game-shell .game-title-row .game-info-badge {
+  top: auto;
+  bottom: calc(100% + 1px);
+  right: 0;
+  transform: translateX(50%);
+ }
 }
 
 /* Landscape: use the card width and share remaining space equally between items.
@@ -781,42 +844,41 @@
   .game-audio-corner .audio-off-badge-desktop { display: flex; }
 }
 
-/* Matching corner controls on tablets in either orientation and computers.
-   Both dimensions grow 10% from the previous size in each orientation. */
-@media (min-width: 768px) and (min-height: 600px) {
-  .game-audio-corner.game-audio-corner { scale: 1.1; transform-origin: top left; }
-  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.1; transform-origin: top right; }
-  .game-audio-corner.game-audio-corner > button,
-  .game-fullscreen-corner.game-fullscreen-corner {
-    box-sizing: border-box;
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    min-height: 24px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .game-audio-corner.game-audio-corner > button > svg,
-  .game-fullscreen-corner.game-fullscreen-corner > svg { width: 12px; height: 12px; }
-}
-@media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
-  .game-audio-corner.game-audio-corner,
-  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.32; }
+/* Corner controls follow the viewport independently of the game scale. */
+.word-game-shell {
+  --corner-control-size: clamp(32px, 3.6vmin, 40px);
+  --corner-icon-size: clamp(16px, 1.8vmin, 20px);
 }
 
-/* Keep the title badge compact and give the corner controls more room on desktop. */
+@media (any-pointer: coarse) {
+  .word-game-shell {
+    --corner-control-size: 44px;
+    --corner-icon-size: 20px;
+  }
+}
+
+.game-audio-corner.game-audio-corner > button,
+.game-fullscreen-corner.game-fullscreen-corner {
+  box-sizing: border-box;
+  width: var(--corner-control-size);
+  height: var(--corner-control-size);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-audio-corner.game-audio-corner > button > svg,
+.game-fullscreen-corner.game-fullscreen-corner > svg {
+  width: var(--corner-icon-size);
+  height: var(--corner-icon-size);
+}
+
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .word-game-shell[data-game-mode="word"] .game-info-badge {
     width: 18.954px;
     height: 18.954px;
     box-shadow: 0 0 5px 1px rgb(35 158 255 / .45), 0 0 9px 2px rgb(35 158 255 / .2);
-  }
-
-  .word-game-shell[data-game-mode="word"] .game-audio-corner,
-  .word-game-shell[data-game-mode="word"] .game-fullscreen-corner {
-    scale: 2.046;
   }
 }
 
@@ -860,7 +922,7 @@
   .game-content [data-sound-play] {
     max-width: 42rem;
     flex: 0 0 auto;
-    gap: clamp(12px, 1.8vh, 20px);
+    --sound-play-gap: clamp(12px, 1.8vh, 20px);
     padding-inline: 16px;
   }
   /* The flower's canvas includes unused space above its petals. */
@@ -877,7 +939,10 @@
   .game-content [data-sound-play] > .grid {
     gap: clamp(12px, 2vw, 24px);
   }
-  .game-content [data-sound-play] > .grid > button {
+  .game-content [data-sound-play] > .sound-play-picture-grid {
+    row-gap: clamp(6px, 1vw, 12px);
+  }
+  .game-content [data-sound-play] > .grid:where(:not(.sound-play-compact-actions)) > button {
     min-width: 0;
     min-height: 112px;
     padding: 16px 8px;
@@ -885,7 +950,7 @@
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
-  .game-content [data-sound-play] > .grid > button > span:first-child {
+  .game-content [data-sound-play] > .grid:where(:not(.sound-play-compact-actions)) > button > span:first-child {
     font-size: clamp(2.75rem, 4vw, 3.5rem);
     margin-bottom: 8px;
   }
@@ -894,8 +959,8 @@
   .word-game-shell .game-content.game-content:has([data-sound-play]) {
     row-gap: 8px;
   }
-  .game-content [data-sound-play] { gap: 8px; }
-  .game-content [data-sound-play] > .grid > button {
+  .game-content [data-sound-play] { --sound-play-gap: 8px; }
+  .game-content [data-sound-play] > .grid:where(:not(.sound-play-compact-actions)) > button {
     min-height: 88px;
     padding-block: 8px;
   }
@@ -904,6 +969,35 @@
 /* Child-friendly feedback and forward action, with a stable centered flower. */
 .sound-play-signs.sound-play-signs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(4px, 1.5vw, 18px); }
 .sound-play-signs > h2 { text-align: center; }
+
+.sound-play-count-hint-offer > div {
+  width: 5rem;
+  max-width: 100%;
+}
+.sound-play-count-hint-offer button {
+  min-height: 3.5rem;
+  gap: .25rem;
+  padding: .375rem;
+}
+.sound-play-count-hint-offer button > [aria-hidden="true"] {
+  width: 1rem;
+  height: 1rem;
+}
+.sound-play-count-hint-offer svg {
+  width: .71875rem;
+  height: .71875rem;
+}
+.sound-play-count-hint-offer button > span:last-child {
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  .sound-play-count-hint-offer > div { width: 5.5rem; }
+  .sound-play-count-hint-offer button > [aria-hidden="true"] {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
 .sound-play-signs .sound-play-correct, .sound-play-signs .sound-play-forward { width: 100%; height: 100%; min-height: clamp(52px, 8vw, 76px); }
 .sound-play-signs .sound-play-sign-slot { align-self: stretch; display: flex; align-items: stretch; }
 @media (max-width: 480px) {
@@ -1078,15 +1172,48 @@
   .size-help-note { position: relative; right: auto; top: auto; width: min(300px, calc(100vw - 32px)); margin: 0 auto 8px; }
 }
 
-/* Compact matching side signs give the instruction the most space. */
+/* Match the round feedback and forward controls to the same reference size. */
+:root {
+  --round-action-width: 13rem;
+  --round-action-height: 4.86rem;
+}
+
+.game-result-next.game-result-next {
+  --result-action-width: 16rem;
+  width: min(100%, var(--result-action-width));
+  height: auto;
+  min-height: var(--round-action-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) and (min-height: 500px) {
+  .game-result-next.game-result-next {
+    width: min(100%, calc(var(--result-action-width) / 1.2));
+    min-height: calc(var(--round-action-height) / 1.2);
+  }
+}
+
+/* Keep the side signs equal while reserving space for the instruction. */
 .sound-play-signs.sound-play-signs {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
   column-gap: clamp(6px, 1.5vw, 14px);
+  --sound-play-action-height: clamp(51.84px, 10.125vw, var(--round-action-height));
+}
+.sound-play-signs .sound-play-sign-slot {
+  width: min(100%, var(--round-action-width));
+}
+.sound-play-signs .sound-play-sign-slot:first-child { justify-self: end; }
+@media (min-width: 768px) {
+  .sound-play-signs.sound-play-signs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: clamp(3px, .75vw, 7px);
+    padding-inline: 5%;
+  }
 }
 .sound-play-signs .sound-play-correct.sound-play-correct,
 .sound-play-signs .sound-play-forward.sound-play-forward {
-  min-height: 48px;
-  height: 100%;
+  min-height: var(--sound-play-action-height);
+  height: auto;
   padding: 7px 8px;
   gap: 5px;
   border-width: 2px;
@@ -1231,14 +1358,10 @@
 }
 .word-game-shell[data-screen-layout="large"] .title-menu-group { row-gap: 6px; }
 .word-game-shell[data-screen-layout="large"] .title-block { top: 0; max-width: 100%; }
-.word-game-shell[data-screen-layout="large"] .game-title-row { gap: 8px; max-width: 100%; }
-.word-game-shell[data-screen-layout="large"] .game-about-trigger.parklek-title { margin-top: 4px; }
-.word-game-shell[data-screen-layout="large"] .game-about-trigger.parklek-title span {
-  font-size: clamp(30px, 4.2vw, 58px);
-}
-.word-game-shell[data-screen-layout="large"] .title-size-trigger,
-.word-game-shell[data-screen-layout="large"] .game-title-row > svg {
-  width: 56px; height: 56px; flex-shrink: 0;
+.word-game-shell[data-screen-layout="large"] .game-title-row {
+  --title-font-size: clamp(30px, 4.2vw, 58px);
+  --title-flower-size: 56px;
+  --title-info-size: 23.4px;
 }
 .word-game-shell[data-screen-layout="large"] .menu-row.menu-row { zoom: 1 !important; margin-bottom: 0; gap: 8px 12px; }
 .word-game-shell[data-screen-layout="large"] .hint-flower-group { gap: var(--fit-gap); margin-bottom: 0; }
@@ -1295,7 +1418,8 @@
 /* Bornholmslek uses a stable structural marker across every language.
    Cards and count controls keep their own layout; only surrounding slack changes. */
 .word-game-shell[data-screen-layout="large"] [data-sound-play] {
-  max-width: 46rem; gap: var(--fit-gap); padding-inline: 12px;
+  --sound-play-gap: var(--fit-gap);
+  max-width: 46rem; padding-inline: 12px;
 }
 .word-game-shell[data-screen-layout="large"] [data-sound-play] > div:first-child { margin-top: 0; }
 .word-game-shell[data-screen-layout="large"] .sound-play-flower {
@@ -1310,9 +1434,10 @@
 @media (max-height: 740px) {
   .word-game-shell[data-screen-layout="large"] { --fit-flower-scale: .75; --fit-gap: 6px; }
   .word-game-shell[data-screen-layout="large"] .game-content.game-content { padding-block: 12px; }
-  .word-game-shell[data-screen-layout="large"] .game-about-trigger.parklek-title span { font-size: clamp(28px, 3.6vw, 42px); }
-  .word-game-shell[data-screen-layout="large"] .title-size-trigger,
-  .word-game-shell[data-screen-layout="large"] .game-title-row > svg { width: 44px; height: 44px; }
+  .word-game-shell[data-screen-layout="large"] .game-title-row {
+    --title-font-size: clamp(28px, 3.6vw, 42px);
+    --title-flower-size: 44px;
+  }
   .word-game-shell[data-screen-layout="large"] .game-hint-card.game-hint-card { padding-block: 6px; }
   .word-game-shell[data-screen-layout="large"] .game-area.game-area { gap: 6px; }
   .word-game-shell[data-screen-layout="large"] .sound-play-flower { width: 124.8px; height: 119.6px; }
@@ -1321,59 +1446,7 @@
   }
 }
 
-/* Short, wide screens need less vertical stacking. Keep clue + flower together
-   on the left and answer + keyboard together on the right. Reading/DOM order
-   stays title, clue, flower, answer, keyboard. No phone uses this profile. */
-@media (min-width: 1024px) and (max-height: 860px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .game-content.game-content {
-    display: grid;
-    grid-template-columns: minmax(0, .36fr) minmax(0, .64fr);
-    align-items: center;
-    column-gap: 18px;
-    row-gap: 14px;
-  }
-  .word-game-shell[data-screen-layout="large"] .title-menu-group { grid-column: 1 / -1; }
-  .word-game-shell[data-screen-layout="large"] .hint-flower-group {
-    grid-column: 1; align-self: center; min-width: 0;
-  }
-  .word-game-shell[data-screen-layout="large"] .word-game-play-area {
-    grid-column: 2; align-self: center; min-width: 0;
-  }
-  .word-game-shell[data-screen-layout="large"] .game-area.game-area { gap: 16px; }
-  .word-game-shell[data-screen-layout="large"] .hint-card-body p { font-size: 17px; }
-  .word-game-shell[data-screen-layout="large"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] button {
-    height: 48px; min-height: 48px; font-size: 22px;
-  }
-  .word-game-shell[data-screen-layout="large"] .game-flower-scale .flower-side-art { width: 10rem; }
-}
-
-@media (min-width: 1024px) and (max-height: 860px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] {
-    display: grid;
-    grid-template-columns: minmax(0, .3fr) minmax(0, .7fr);
-    max-width: 62rem;
-    align-items: center;
-    column-gap: 20px;
-    row-gap: 12px;
-  }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > .sound-play-signs {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > div:first-child { grid-column: 1; grid-row: 2; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > button { grid-column: 1; grid-row: 3; justify-self: center; max-width: 100%; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > .sound-play-answer-area {
-    grid-column: 2;
-    grid-row: 2 / span 3;
-    min-width: 0;
-  }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > p { grid-column: 1 / -1; }
-}
-
 /* One stable, readable status slot for both retry and correct feedback. */
-.sound-play-signs .sound-play-feedback-slot {
-  min-height: clamp(64px, 10vw, 80px);
-}
 .sound-play-signs.sound-play-signs .sound-play-feedback {
   display: flex;
   align-items: center;
@@ -1381,8 +1454,8 @@
   flex-wrap: wrap;
   gap: 4px;
   width: 100%;
-  height: 100%;
-  min-height: clamp(64px, 10vw, 80px);
+  height: auto;
+  min-height: var(--sound-play-action-height);
   margin: 0;
   padding: 7px 6px;
   border: 2px solid #68b876;
@@ -1416,42 +1489,12 @@
 .word-game-shell[data-screen-layout="large"] [data-beginner-play] .beginner-flower > div {
   top: calc(-72px * var(--fit-flower-scale)); transform: scale(var(--fit-flower-scale));
 }
-@media (min-width: 1024px) and (max-height: 1000px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"] [data-beginner-play] {
-    display: grid; grid-template-columns: minmax(0,.36fr) minmax(0,.64fr); align-items: center; column-gap: 18px;
-  }
-  [data-beginner-play] > h2 { grid-column: 1 / -1; }
-  [data-beginner-play] > .beginner-hint { grid-column: 1; grid-row: 2; min-width: 0; }
-  [data-beginner-play] > .beginner-flower { grid-column: 1; grid-row: 3; justify-self: center; }
-  [data-beginner-play] > .beginner-answer { grid-column: 2; grid-row: 2; }
-  [data-beginner-play] > .beginner-keyboard { grid-column: 2; grid-row: 3; min-width: 0; }
-  [data-beginner-play] > .beginner-next { grid-column: 2; grid-row: 4; justify-self: center; }
-  [data-beginner-play] > p[role="status"] { grid-column: 1 / -1; }
-}
-
-
-/* Bornholmslek: give the question/flower more weight than the answer area.
-   Every override is scoped to sound play; the ordinary game is unchanged. */
-.word-game-shell[data-game-mode="sound"] .title-size-trigger-right {
-  display: grid; place-items: center; vertical-align: middle;
-}
-.word-game-shell[data-game-mode="sound"] .title-size-trigger-right > svg {
-  display: block; width: 100%; height: 100%;
-}
-.word-game-shell[data-game-mode="sound"] .teacher-flower-letter {
+.word-game-shell .game-title-row .teacher-flower-letter {
   inset: 0; transform: none; line-height: 1;
 }
-.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .title-size-trigger {
-  width: 62px; height: 62px;
-}
-.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .title-size-trigger > svg {
-  width: 100%; height: 100%;
-}
-.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .game-about-trigger.parklek-title span {
-  font-size: clamp(33px, 4.62vw, 63.8px);
-}
+/* Give the Språklekar question and flower more room. */
 .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] {
-  gap: clamp(8px, 1vh, 12px);
+  --sound-play-gap: clamp(8px, 1vh, 12px);
 }
 .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-flower {
   width: 173.184px; height: 165.968px;
@@ -1539,6 +1582,11 @@
   }
 }
 
+.word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span,
+.word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span.flex > span {
+  font-size: clamp(0.75rem, 2.4vw, 1.00625rem);
+}
+
 /* Portrait phones: keep the three ordinary game selectors on one compact row.
    Shared/teacher and special-category menus keep their existing layout.
    Each trigger retains a 44px tap target; popover panels are not resized. */
@@ -1605,8 +1653,9 @@
     gap: 2px;
     padding-inline: 4px;
   }
-  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span {
-    font-size: clamp(10px, 2.5vw, 12px);
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span,
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span.flex > span {
+    font-size: clamp(10px, 2.8vw, 13px);
   }
   .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span.flex {
     max-width: 16vw;
@@ -1630,4 +1679,382 @@
   .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span:nth-of-type(1) {
     display: none;
   }
+}
+
+
+/* Keep picture choices aligned even when one label uses both lines. */
+[data-sound-play] {
+  --sound-play-gap: 0.75rem;
+  container: sound-play / inline-size;
+}
+[data-sound-play][data-sound-play] {
+  gap: var(--sound-play-gap);
+}
+[data-sound-play] > .sound-play-picture-grid {
+  width: 100%;
+  max-width: 36rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sound-play-picture-option {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+}
+.sound-play-picture-option > .sound-play-picture-card {
+  width: 100%;
+}
+.sound-play-picture-option > .sound-play-picture-replay {
+  align-self: stretch;
+}
+.sound-picture-label {
+  --sound-label-size: 1rem;
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  min-height: calc(var(--sound-label-size) * 2.4);
+  margin-top: .375rem;
+  font-size: var(--sound-label-size);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #43205d;
+}
+.sound-picture-label-text {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.sound-picture-label[data-compact="true"] .sound-picture-label-text {
+  font-size: calc(var(--sound-label-size) - 1px);
+}
+.sound-picture-label-measure {
+  position: absolute;
+  visibility: hidden;
+  width: max-content;
+  white-space: nowrap;
+}
+.sound-picture-label-measure::before {
+  content: attr(data-text);
+}
+.sound-picture-syllable {
+  display: inline-block;
+  max-width: 100%;
+}
+.sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {
+  color: #000000;
+  white-space: nowrap;
+}
+
+.sound-picture-syllable:not(:last-child) {
+  margin-inline-end: 0.063em;
+}
+
+.sound-picture-syllable:nth-child(even) {
+  color: #087c4e;
+}
+@container sound-play (min-width: 25rem) {
+  .sound-picture-label {
+    --sound-label-size: 1.125rem;
+  }
+}
+@container sound-play (max-width: 16rem) {
+  [data-sound-play] > .sound-play-picture-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .sound-play-picture-option > .sound-play-picture-card {
+    min-height: 0;
+  }
+  .sound-play-picture-option .sound-play-picture-art {
+    max-width: 4.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  [data-sound-play][data-answer-kind="pictures"] {
+    max-width: 36rem;
+  }
+}
+
+
+/* On phones and other compact displays, the sound toggle quietly recedes
+   after its initial introduction, while remaining available to tap. */
+@media (max-width: 767px), (max-height: 499px) {
+  .game-audio-corner.audio-intro-finished > button {
+    opacity: .62;
+  }
+  .game-audio-corner.audio-intro-finished > button:is(:active, :focus-visible) {
+    opacity: 1;
+  }
+}
+
+/* Shared sound switch with high-contrast on and off states on every screen. */
+  .game-audio-corner .desktop-audio-control.desktop-audio-on {
+    background-color: #000000;
+    border-color: #000000;
+    box-shadow: none;
+  }
+  .game-audio-corner .desktop-audio-control.desktop-audio-on:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+  }
+  .game-audio-corner .desktop-audio-control.desktop-audio-on > svg {
+    color: #ffffff;
+  }
+  .game-audio-corner .desktop-audio-control.desktop-audio-muted {
+    background-color: #ffffff;
+    border-color: #111111;
+    box-shadow: none;
+  }
+  .game-audio-corner .desktop-audio-control.desktop-audio-muted > svg {
+    color: #111111;
+  }
+
+/* Vertical screen-fit review: preserve approved component order at every height. */
+.word-game-shell[data-screen-layout="large"] .game-content.game-content,
+.word-game-shell[data-screen-layout="large"] [data-sound-play],
+.word-game-shell[data-screen-layout="large"] [data-beginner-play] {
+  display: flex; flex-direction: column; align-items: center;
+}
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"] [data-sound-play] { max-width: 58rem; }
+  .word-game-shell[data-screen-layout="large"] .sound-play-answer-area { width: 92%; }
+}
+@media (min-width: 768px) and (min-height: 500px) and (max-height: 850px) {
+  .word-game-shell[data-screen-layout="large"] { --fit-gap: clamp(4px, .8vh, 8px); }
+  .word-game-shell[data-screen-layout="large"] .game-content.game-content { padding-block: 8px; }
+  .word-game-shell[data-screen-layout="large"] [data-sound-play] { --sound-play-gap: var(--fit-gap); }
+  .word-game-shell[data-screen-layout="large"] .title-menu-group { row-gap: 4px; }
+}
+
+/* Compact shared listening controls: override the legacy full-size picture grid rules. */
+.game-content [data-sound-play] > .sound-play-compact-actions {
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(4px, 1vw, 10px);
+}
+.sound-play-compact-actions > button {
+  min-height: var(--hear-height);
+  padding-inline: clamp(6px, 2vw, 20px);
+}
+.sound-play-next-pair > button {
+  height: calc(var(--hear-height) * .9);
+  min-height: 0;
+  padding-inline: 3px;
+  font-size: clamp(11px, 1.8vw, 14px);
+}
+.sound-play-next-pair > button > svg {
+  width: clamp(13px, 2vw, 20px);
+  height: clamp(13px, 2vw, 20px);
+}
+
+/* Undo lights the button face while the current round can be restored. */
+button[data-undo-glow="true"] {
+  position: relative;
+}
+
+button[data-undo-glow="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(158deg, transparent 24%, rgb(165 255 247 / .22) 38%, transparent 60%),
+    linear-gradient(22deg, transparent 36%, rgb(203 255 251 / .26) 48%, transparent 67%),
+    radial-gradient(ellipse at 50% 100%, rgb(83 238 228 / .28), transparent 75%);
+  box-shadow: inset 0 0 0 2px rgb(221 255 252 / .94),
+    inset 0 0 9px 2px rgb(125 255 241 / .66),
+    0 0 12px 3px rgb(66 230 214 / .55);
+  animation: undo-glow-fade 2s ease-out both;
+}
+
+button[data-undo-glow="true"] > span,
+button[data-undo-glow="true"] > svg {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes undo-glow-fade {
+  from { opacity: 1; }
+  to { opacity: .12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button[data-undo-glow="true"]::after {
+    animation: none;
+    opacity: .65;
+  }
+}
+
+/* Tablet landscape: language selection lives in the settings row. */
+.word-game-shell[data-compact-clue="true"] .hint-shell.hint-shell {
+  width: min(100%, 66rem);
+  max-width: 100% !important;
+}
+.word-game-shell[data-compact-clue="true"] .game-hint-card.game-hint-card[data-clue-design="3c"] {
+  width: 100%;
+  max-width: 100%;
+  padding: .5rem .75rem;
+}
+.word-game-shell[data-compact-clue="true"] .hint-card-body.hint-card-body {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.word-game-shell[data-compact-clue="true"] .hint-card-body.hint-card-body > p {
+  flex: 1 1 auto;
+  text-align: start;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Give the alphabet rows the extra width without changing any control gaps. */
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"]
+  [data-game-keyboard] > div > div:has(> [data-testid="letter-row"][style]) {
+    max-width: 37.5rem;
+  }
+}
+@media (min-width: 1024px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"]
+  [data-game-keyboard] > div > div:has(> [data-testid="letter-row"][style]) {
+    max-width: 49.5rem;
+  }
+}
+@media (min-width: 768px) and (min-height: 800px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"]
+  [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"][style] button {
+    min-height: 53px;
+  }
+}
+@media (min-width: 1024px) and (min-height: 800px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"]
+  [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"][style] button {
+    min-height: 62px;
+  }
+}
+
+/* Stable bottom input area for ordinary text rounds. The two elastic spaces
+   around the flower absorb clue wrapping; long rounds can still scroll. */
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content.game-content:has(> .hint-flower-group.text-word-layout):has([data-game-keyboard]) {
+  min-height: var(--game-anchor-height, calc(100dvh - 16px));
+  justify-content: flex-start;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout {
+  flex: 1 0 auto;
+  justify-content: flex-start;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout::after {
+  content: "";
+  display: block;
+  flex: 1 0 0px;
+  min-height: 0;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout > .hint-shell {
+  flex-shrink: 0;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout > .contents::before {
+  content: "";
+  display: block;
+  flex: 1 0 0px;
+  min-height: 0;
+}
+.word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has(> .hint-flower-group.text-word-layout):has([data-game-keyboard]) > .word-game-play-area {
+  flex-shrink: 0;
+}
+
+/* Enlarge only the feedback lettering, keeping the existing action slot. */
+.sound-play-signs.sound-play-signs .sound-play-feedback {
+  font-size: clamp(1.40625rem, 3.875vw, 2.1875rem);
+  height: var(--sound-play-action-height);
+  min-height: var(--sound-play-action-height);
+  padding: 2px 3px;
+  gap: 2px;
+  line-height: 1;
+  align-content: center;
+  box-sizing: border-box;
+}
+
+/* Sound play: keep the complete answer area (including replay controls) at
+   the bottom of the auto-fit canvas; share spare space around the focus. */
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content.game-content:has(> [data-sound-play]) {
+  min-height: var(--game-anchor-height, calc(100dvh - 16px));
+  justify-content: flex-start;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play] {
+  flex: 1 0 auto;
+  justify-content: flex-start;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > [data-testid="sound-play-focus"] {
+  margin-block: auto;
+  flex-shrink: 0;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > :not([data-testid="sound-play-focus"]) {
+  flex-shrink: 0;
+}
+
+/* Responsive layout phase 1: use viewport space for playable controls before
+   allocating elastic gaps. Scope to automatic large-screen layouts. */
+@media (min-width:768px) and (min-height:500px) {
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] {
+   --fit-gap: clamp(6px, .9vh, 12px);
+   --fit-flower-scale:  .95;
+ }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] .game-content.game-content { padding-inline: 12px; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] .hint-card-body p { font-size: clamp(18px, 2.2vh, 27px); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] .game-hint-card.game-hint-card { padding: 10px 16px; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] [data-game-keyboard] { width:100%; max-width:72rem; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] [data-testid="letter-row"] { width:100%; justify-content:center; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"] [data-testid="letter-row"] button { min-width:0; width:clamp(44px, 7vw, 92px); min-height:clamp(48px, 6.8vh, 78px); font-size:clamp(20px, 3vh, 34px); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] { max-width:min(65rem,100%); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-answer-area { width:100%; }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card { min-height:clamp(136px, 23vh, 260px); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-art { max-width:clamp(7.65rem, 17vh, 13rem); }
+ .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-task { font-size:clamp(1.32rem,3.3vh,2.4rem); }
+}
+
+/* Shared bottom anchor for beginner and sign/drag rounds. */
+.word-game-shell[data-size-mode="auto"] .game-content.game-content:has(> [data-beginner-play]),
+.word-game-shell[data-size-mode="auto"][data-game-mode="word"] .game-content.game-content:has(> .hint-flower-group):has([data-drag-keyboard], [data-game-keyboard], [data-testid="character-input"]) { min-height:var(--game-anchor-height,calc(100dvh - 16px)); justify-content:flex-start; }
+.word-game-shell[data-size-mode="auto"] .game-content > [data-beginner-play] { flex:1 0 auto; justify-content:flex-start; }
+.word-game-shell[data-size-mode="auto"] [data-beginner-play] > .beginner-flower { margin-block:auto; flex-shrink:0; }
+.word-game-shell[data-size-mode="auto"] [data-beginner-play] > :not(.beginner-flower) { flex-shrink:0; }
+.word-game-shell[data-size-mode="auto"][data-game-mode="word"] .game-content:has([data-drag-keyboard], [data-game-keyboard], [data-testid="character-input"]) > .hint-flower-group { flex:1 0 auto; justify-content:flex-start; }
+.word-game-shell[data-size-mode="auto"][data-game-mode="word"] .game-content:has([data-drag-keyboard], [data-game-keyboard], [data-testid="character-input"]) > .hint-flower-group > .flower-row { margin-block:auto; }
+.word-game-shell[data-size-mode="auto"][data-game-mode="word"] .game-content:has([data-drag-keyboard], [data-game-keyboard], [data-testid="character-input"]) > .word-game-play-area { flex-shrink:0; }
+.word-game-shell[data-size-mode="auto"] .sound-play-compact-actions [role="status"] { font-size:clamp(13px,2.1vw,22px); line-height:1.05; }
+@media(min-width:768px) and (min-height:500px){
+ .word-game-shell[data-size-mode="auto"] [data-drag-keys] { width:100%; max-width:64rem; }
+ .word-game-shell[data-size-mode="auto"] [data-drag-keys] > div { max-width:100%; }
+ .word-game-shell[data-size-mode="auto"] [data-drag-keys] > div > div { width:clamp(44px,6.2vw,82px); height:clamp(44px,6.5vh,76px); font-size:clamp(20px,3vh,32px); }
+ .word-game-shell[data-size-mode="auto"] [data-beginner-play] { max-width:72rem; }
+ .word-game-shell[data-size-mode="auto"] .beginner-hint { max-width:52rem; }
+ .word-game-shell[data-size-mode="auto"] .beginner-hint p { font-size:clamp(18px,2.2vh,27px); }
+ .word-game-shell[data-size-mode="auto"] .title-size-trigger { min-width:48px; min-height:48px; }
+}
+@media(max-width:767px),(max-height:499px){
+ .word-game-shell[data-size-mode="auto"] .game-content.game-content { padding-inline:6px; }
+ .word-game-shell[data-size-mode="auto"] .hint-card-body p { font-size:clamp(15px,4vw,20px); }
+ .word-game-shell[data-size-mode="auto"] .sound-play-task { font-size:clamp(20px,5vw,26px); }
+ .word-game-shell[data-size-mode="auto"] [data-sound-play] { width:100%; max-width:100%; }
+ .word-game-shell[data-size-mode="auto"] .sound-play-answer-area { width:100%; }
+ .word-game-shell[data-size-mode="auto"] .sound-play-picture-grid { gap:5px; }
+ .word-game-shell[data-size-mode="auto"] .sound-play-picture-replay { min-height:44px; }
+}
+
+/* In counting rounds, use the spare height around the question while
+   keeping the tap controls and check button anchored below it. */
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] > [data-testid="sound-play-focus"] {
+  margin-block: 0;
+}
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] > .sound-play-task {
+  margin-block: auto;
+}
+[data-sound-play][data-answer-kind="count"] > .sound-play-compact-actions {
+  margin-bottom: var(--sound-play-gap);
+}
+[data-sound-play][data-answer-kind="count"] .sound-play-count-row + .sound-play-count-check {
+  margin-block-start: 1.5rem;
 }

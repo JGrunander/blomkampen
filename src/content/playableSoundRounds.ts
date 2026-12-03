@@ -1,3 +1,5 @@
+import {reviewedSwedishMemoryRounds} from "./swedishMemoryReviewed";
+import {reviewedSwedishRhymeRounds} from "./swedishRhymeReviewed";
 import {finnishMemoryWords,finnishTapRounds,finnishSentenceRounds,finnishQuantityRounds} from "./finnishListeningPath";
 import {norwegianSentenceRounds,norwegianSyllableRounds} from "./norwegianListeningPath";
 import {danishSentenceRounds,danishSyllableRounds} from "./danishListeningPath";
@@ -121,6 +123,11 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < added.length) rounds.push(added[i]);
   }
   if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de" || language === "sr" || language === "zh-Hans" || language === "ja" || language === "ko") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
+  // Keep the original variant generator and all legacy rounds unchanged.
+  if(language==="sv"){
+    if(mode==="rhyme")return [...rounds,...reviewedSwedishRhymeRounds()];
+    if(mode==="first"||mode==="middle"||mode==="last")return [...rounds,...reviewedSwedishMemoryRounds(mode)];
+  }
   return rounds;
 }
 
@@ -283,7 +290,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   }
   if (language === "sv" && mode === "memory") {
     const banks = (["first", "middle", "last"] as const).map(kind => buildMode(language, kind, pictures));
-    return banks[1].flatMap((_, index) => banks.flatMap(bank => bank[index] ? [bank[index]] : []));
+    return Array.from({length:Math.max(...banks.map(bank=>bank.length))},(_,index)=>banks.flatMap(bank=>bank[index]?[bank[index]]:[])).flat();
   }
   if (mode === "sentence" || mode === "syllables") {
     if (language === "sv") return tapRounds(mode);
@@ -298,13 +305,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     const banks = [objectSoundRounds(language), buildMode(language, "rhyme", pictures),
       tapRounds("sentence"), tapRounds("syllables"), [...guidedRounds("compounds"),...swedishProgressiveBlendRounds()],
       swedishRemovePartRounds, buildMode(language, "onset", pictures), swedishOddOnsetRounds,
-      guidedRounds("ending"), guidedRounds("phonemes"),
-      // The approved Bornholmslek listening-memory exercise is included in
-      // All modes and Course; the separate paused Memory game stays untouched.
-      // Additional shuffled answer choices are not counted as base tasks.
-      buildMode(language, "first", pictures),
-      buildMode(language, "middle", pictures),
-      buildMode(language, "last", pictures)];
+      guidedRounds("ending"), guidedRounds("phonemes")];
     const block = mode === "course" ? 3 : 1;
     const rounds: SoundPlayRound[] = [];
     for (let start = 0; start < Math.max(...banks.map(bank => bank.length)); start += block) {
