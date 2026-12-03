@@ -1,5 +1,8 @@
 import {hasExactPartRemovalBoundary} from "./soundPartRemoval";
 import {finnishPictures} from "./finnishListeningPath";
+import oddSource from "./soundPlay/fi-odd-onset-draft-20261122.json";
+import removalSource from "./soundPlay/fi-remove-part-44-draft-20261122-2000.json";
+import selection from "./soundPlay/fi-challenge-reviewed-selection.json";
 import type {SoundPlayRound} from "./swedishSoundPlayWords";
 // Independently authored oral tasks; fi-FI TTS/native/child-image/browser/iPad approval remains open.
 const onsetRows=[["kissa","kala","talo","k","t"],["koira","kukka","sukka","k","s"],["panda","puu","hiiri","p","h"],["sieni","sukka","juna","s","j"],["tuoli","takki","koira","t","k"],["hiiri","hirvi","kissa","h","k"],["mato","majava","kala","m","k"],["lammas","laiva","pöllö","l","p"],["rapu","rotta","kukka","r","k"],["juna","jää","kala","j","k"],["valas","voi","koira","v","k"],["nalle","nenä","talo","n","t"],["siili","silmä","kala","s","k"],["pöllö","peruna","lammas","p","l"],["vuohi","vuori","koira","v","k"],["susi","sorsa","kala","s","k"]] as const;
@@ -16,6 +19,18 @@ export const finnishRemovePartRounds:SoundPlayRound[]=removalRows.map(([compound
  compoundWord:compound,removedPart:removed,
  answerExplanation:`Kun sanasta ${compound} poistetaan ${removed}, jäljelle jää ${answer}.`}
 ]);
+// Preserve source IDs and the original question bank; only explicitly reviewed rows are activated.
+const oddSelected = new Set(selection.oddOnset);
+const removalSelected = new Set(selection.removePart);
+const reviewedOdd = oddSource.tasks.filter(t => oddSelected.has(t.id));
+const reviewedRemoval = removalSource.tasks.filter(t => removalSelected.has(t.id));
+if (reviewedOdd.length !== oddSelected.size || reviewedRemoval.length !== removalSelected.size) throw new Error("Missing Finnish reviewed challenge source ID");
+finnishOddOnsetRounds.push(...reviewedOdd.map((t):SoundPlayRound=>[
+ "Mikä sana alkaa eri äänteellä?",t.answer,[...t.spokenWords],{stage:"oddOnset",oralTaskId:t.id,answerExplanation:t.answerExplanation}
+]));
+finnishRemovePartRounds.push(...reviewedRemoval.map((t):SoundPlayRound=>[
+ "Poista sanan osa",t.answer,[...t.choices],{stage:"removePart",oralTaskId:t.id,compoundWord:t.compoundWord,removedPart:t.removedPart,answerExplanation:t.answerExplanation}
+]));
 export function finnishChallengeSpokenPrompt(round:SoundPlayRound):string|undefined{
  if(round[3]?.stage==="oddOnset")return `Kuuntele sanat: ${round[2].map(capital).join(" … ")}. Mikä sana alkaa eri äänteellä?`;
  if(round[3]?.stage==="removePart")return `Kuuntele sana ${round[3].compoundWord}. Poista osa ${round[3].removedPart}. Mikä sana jää jäljelle?`;

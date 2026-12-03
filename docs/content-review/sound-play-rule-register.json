@@ -320,6 +320,107 @@
       "status": "246 explicit editorial source candidates (100 two-word, 146 three-word), four excluded pending semantic picture review; QA, physical voice and production pending; combined candidate, previous individual targeted checks green; combined QA pending",
       "baseSha": "9706ead240202163805060be54963a2dffb84c3d",
       "runtimeCountAtBase": 5309
+    },
+    {
+      "language": "fi",
+      "mode": "oddOnset",
+      "goal": 500,
+      "sourceFormat": "original reviewed stable ID selected from stored draft tasks",
+      "referenceId": "fi-odd-onset-draft-20261122-001",
+      "referenceRow": {
+        "id": "fi-odd-onset-draft-20261122-001",
+        "language": "fi-FI",
+        "stage": "oddOnset",
+        "visibleInstruction": "Mikä alkaa eri äänteellä?",
+        "spokenWords": [
+          "sorsa",
+          "kala",
+          "kukka"
+        ],
+        "answer": "sorsa",
+        "correctGroup": [
+          "kala",
+          "kukka"
+        ],
+        "tentativePhoneme": {
+          "same": "/k/",
+          "different": "/s/"
+        },
+        "answerExplanation": "Kala ja kukka alkavat samalla äänteellä /k/. Sorsa alkaa äänteellä /s/.",
+        "displayImages": [
+          "🦆",
+          "🐟",
+          "🌸"
+        ],
+        "editorialStatus": "source-candidate",
+        "playable": false,
+        "nativeReviewed": false,
+        "voiceVerified": false,
+        "imageApproved": false
+      },
+      "sourcePath": "src/content/soundPlay/fi-odd-onset-draft-20261122.json",
+      "bankPath": "src/content/soundPlay/fi-challenge-reviewed-selection.json",
+      "baseBank": "src/content/finnishOralChallenges.ts",
+      "answerRule": "Two words share the same initial phoneme, third differs; all three options independently named in Finnish.",
+      "answerOptions": "Three distinct existing Finnish picture labels and mapped images",
+      "assets": "Existing Finnish picture map and fi-FI TTS; native acoustic and physical iPad acceptance separate",
+      "menuQueue": "finnishModes, playableSoundRounds, direct/all/course, / and /dela/spraklekar",
+      "facit": "answerExplanation from source",
+      "tests": [
+        "src/test/finnishOralChallenges.test.ts",
+        "src/test/finnishWholeBankSoundQA.test.ts",
+        "e2e/fiReviewedChallengeActivation.spec.ts"
+      ],
+      "status": "24 reviewed existing source IDs selected, candidate QA and production pending",
+      "runtimeCountAtBase": 16,
+      "baseSha": "95a7e0f060cd02e2bec6cb79e1a6963e69148257"
+    },
+    {
+      "language": "fi",
+      "mode": "removePart",
+      "goal": 500,
+      "sourceFormat": "original reviewed stable ID selected from stored draft tasks",
+      "referenceId": "fi-remove-part-draft-20261122-2000-001",
+      "referenceRow": {
+        "id": "fi-remove-part-draft-20261122-2000-001",
+        "compoundWord": "jalkapallo",
+        "removedPart": "pallo",
+        "answer": "jalka",
+        "removalPosition": "end",
+        "choices": [
+          "jalka",
+          "kala",
+          "puu"
+        ],
+        "choicePictures": [
+          "🦵",
+          "🐟",
+          "🌳"
+        ],
+        "spokenPrompt": "Kuuntele sana jalkapallo. Poista osa pallo. Mikä sana jää jäljelle?",
+        "answerExplanation": "Kun sanasta jalkapallo poistetaan pallo, jäljelle jää jalka.",
+        "editorialStatus": "source-candidate",
+        "playable": false,
+        "nativeReviewed": false,
+        "voiceVerified": false,
+        "imageApproved": false
+      },
+      "sourcePath": "src/content/soundPlay/fi-remove-part-44-draft-20261122-2000.json",
+      "bankPath": "src/content/soundPlay/fi-challenge-reviewed-selection.json",
+      "baseBank": "src/content/finnishOralChallenges.ts",
+      "answerRule": "Exact compound prefix or suffix removal, remaining whole word.",
+      "answerOptions": "Three distinct existing Finnish picture labels and mapped images",
+      "assets": "Existing Finnish picture map and fi-FI TTS; native acoustic and physical iPad acceptance separate",
+      "menuQueue": "finnishModes, playableSoundRounds, direct/all/course, / and /dela/spraklekar",
+      "facit": "answerExplanation from source",
+      "tests": [
+        "src/test/finnishOralChallenges.test.ts",
+        "src/test/finnishWholeBankSoundQA.test.ts",
+        "e2e/fiReviewedChallengeActivation.spec.ts"
+      ],
+      "status": "29 reviewed existing source IDs selected, candidate QA and production pending",
+      "runtimeCountAtBase": 14,
+      "baseSha": "95a7e0f060cd02e2bec6cb79e1a6963e69148257"
     }
   ]
 }

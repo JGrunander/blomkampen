@@ -21,7 +21,7 @@ import {koreanOddOnsetRounds} from "../content/koreanOralChallenges";
 const banks: ReadonlyArray<readonly [ContentLanguage, SoundPlayRound[], number]> = [
  ["sv",swedishOddOnsetRounds,113],
  ["en",englishOddOnsetRounds,16],
- ["fi",finnishOddOnsetRounds,16],
+ ["fi",finnishOddOnsetRounds,40],
  ["nb",norwegianOddOnsetRounds,16],
  ["da",danishOddOnsetRounds,16],
  ["es",spanishOddOnsetRounds,16],
