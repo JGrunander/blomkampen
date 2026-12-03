@@ -23,3 +23,17 @@ Kör `npm run content:build` och sedan `node scripts/plan-icelandic-food-plurals
 Referensuppgiften `is.grammar.05.01` använder `grammar-completion`, ett isländskt substantiv som grundord, ett explicit pluralfacit och en maskad mening. Förhandsimporten läser matpluralfilen, de tre språkfilerna, sparade BÍN-former och överlappsbeslut. Den föreslår en grammatikrad med det dokumenterade äldre ID:t och den matchande grundpostens kategori. Källbankens nivå bevaras. För oförändrad stavning används den redan maskade meningen. Befintliga källor och elevkatalogen läses utan skrivning.
 
 Varje `recoveryPath` anger var den äldre raden ska kontrolleras innan ett förslag sparas i den dolda grammatikbanken. Bekräfta det äldre ID:t och kontexten i återhämtningsutkastet. Schema, facit och ledtrådsuppslag kontrolleras tekniskt. En aktiveringskandidat kräver fortfarande självständig isländsk språkgranskning och spelprov, inklusive röst och enheter.
+
+## Återförd, byggvaliderad grammatikkälla
+
+`content/source/icelandic-food-plurals-grammar-20261203.json` bevarar tolv äldre övnings-ID:n och deras egna nivåer: fem Medel och sju Svår. Tio rader från förhandsimporten och den återfunna pluralen LAUKAR bevaras ordagrant från originalen. VÍNBER (`is.grammar.205.02`) behåller originalets mening, facit, grundpost och nivå. De tretton ledtrådsparen återbrukar det maskade underlaget så att den oförändrade pluralformen hålls dold före svar. `content/source/icelandic-food-plurals-parent-20261203.json` återför den redan författade grundposten LAUKUR (`is.ordinary.58.03`). Den delar betydelse med svenska LÖK (`vocabulary.easy.20261104.10.sv.04`).
+
+| Arkiv | Källa under `content/source/` | Återförda ID:n |
+| --- | --- | --- |
+| Bas v83 | `icelandic-32.json` och `icelandic-33.json` | `is.grammar.32.24`, `is.grammar.33.06`, `is.grammar.33.16`, `is.grammar.33.17` |
+| Bas v83 | `icelandic-58.json` | `is.ordinary.58.03` |
+| Överlagring v61 | `icelandic-137.json` och `icelandic-188.json` | `is.grammar.137.07`, `is.grammar.188.02` |
+| Överlagring v61 | `icelandic-189.json` och `icelandic-190.json` | `is.grammar.189.09`, `is.grammar.189.11`, `is.grammar.190.02` |
+| Överlagring v61 | `icelandic-205.json` | `is.grammar.205.02`, `is.grammar.205.04`, `is.grammar.205.05` |
+
+Kör `npm run content:build` och `node --test scripts/icelandic-food-plurals-source.test.cjs`. Bygget använder samma grammatikkontroll, explicit nivåtabell och ledtrådsuppslag som tidigare. Källraderna sparas utanför spelbanken. EPLI ligger kvar under sitt befintliga `is.grammar.10.04`. APPELSÍNA väntar på svensk ordmotsvarighet. PLÓMA, AGÚRKA, HVÍTLAUKUR och SVEPPUR väntar på motsvarande isländska grundposter. SVEPPUR har också två föreslagna facit att stämma av. Oberoende språkgranskning och aktiveringsprov med röst och enheter hör till #403.
