@@ -1,0 +1,31 @@
+name: Clue illustrations production verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/category-icons/clue-bank-v1.webp'
+      - 'src/components/ClueCategoryIllustration.tsx'
+      - 'e2e/clue-category-art.spec.ts'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-published-illustrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify the deployed version and clue illustrations on both routes
+        run: >-
+          node scripts/verify-production.cjs "$GITHUB_SHA"
+          e2e/clue-category-art.spec.ts e2e/hand-alphabet-menu.spec.ts
+          --grep 'clue art|can be played' --timeout 65000
