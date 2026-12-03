@@ -149,3 +149,42 @@ test('actual fullscreen transition preserves the round when supported', async ({
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
   await expect(page.getByRole('button', { name: 'A', exact: true })).toBeDisabled();
 });
+
+for (const mode of ['listen', 'syllables'] as const) {
+  for (const viewport of [{ width: 1024, height: 768 }, { width: 1920, height: 1080 }]) {
+    test(`fullscreen keeps ${mode} together at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.addInitScript(() => {
+        localStorage.setItem('blomkampen.audioIntroSeen', '1');
+        localStorage.setItem('blomkampen.hideSizeText', '1');
+        localStorage.setItem('blomkampen.audioMuted', '0');
+      });
+      await page.goto('/dela/spraklekar?lang=sv');
+      test.skip(!await page.evaluate(() => document.fullscreenEnabled), 'Fullscreen not supported by this browser');
+      const settings = page.getByRole('button', { name: 'Spelinställningar' });
+      if (await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
+      await page.locator('[data-game-settings-overlay]').getByRole('button', { name: 'Välj träning', exact: true }).click();
+      await page.getByRole('dialog').locator(`[data-practice-mode="${mode}"]`).click();
+      const round = page.locator('[data-sound-play]');
+      const shell = page.locator('.word-game-shell');
+      await expect(round).toHaveAttribute('data-answer-kind', mode === 'listen' ? 'pictures' : 'count');
+      await page.getByRole('button', { name: 'Helskärm', exact: true }).click();
+      await expect(shell).toHaveAttribute('data-fullscreen', 'true');
+      await expect(shell).toHaveAttribute('data-size-mode', 'auto');
+      await expect.poll(() => round.evaluate(element => {
+        const bounds = (selector: string) => element.querySelector(selector)!.getBoundingClientRect();
+        const question = bounds('.sound-play-task');
+        const actions = bounds('.sound-play-compact-actions');
+        const answers = bounds('.sound-play-answer-area');
+        const countRow = element.querySelector('.sound-play-count-row')?.getBoundingClientRect();
+        const check = element.querySelector('.sound-play-count-check')?.getBoundingClientRect();
+        return {
+          questionNearActions: actions.top - question.bottom <= 24,
+          actionsNearAnswers: answers.top - actions.bottom <= 24,
+          answersFit: answers.bottom <= innerHeight + 2 && answers.left >= 0 && answers.right <= innerWidth + 2,
+          countAligned: !countRow || !check || Math.abs(countRow.width - check.width) <= 2,
+        };
+      })).toEqual({ questionNearActions: true, actionsNearAnswers: true, answersFit: true, countAligned: true });
+    });
+  }
+}
