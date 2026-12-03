@@ -1,4 +1,5 @@
 import source from './finnishListeningPath.json';
+import {appendReviewedFinnishCounts} from './finnishReviewedCounts';
 import {additionalFinnishSentences, additionalFinnishSyllables} from './finnishListeningExpansion20261112';
 import {finnishFollowupSentences,finnishFollowupSyllables} from './finnishListeningFollowup20261112';
 import {finnishNextSentences,finnishNextSyllables} from './finnishListeningNext20261112';
@@ -24,9 +25,10 @@ export function finnishTapRounds():SoundPlayRound[]{
  const original:SoundPlayRound[]=source.syllables.map(row=>[row.word,String(row.count),[],{taps:row.count,unit:'syllables',stage:'syllables'}]);
  const existing=new Set(source.syllables.map(row=>row.word));
  const extra:SoundPlayRound[]=[...additionalFinnishSyllables,...finnishFollowupSyllables,...finnishNextSyllables,...finnishMoreSyllables,...finnishExtraSyllables,...finnishReviewSyllables,...finnishAuditSyllables].filter(([word])=>!existing.has(word)).map(([word,count])=>[word,String(count),[],{taps:count,unit:'syllables',stage:'syllables'}]);
- return [...original,...extra];
+ return appendReviewedFinnishCounts([...original,...extra], 'syllables');
 }
 export function finnishSentenceRounds():SoundPlayRound[]{
- return [...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences,...finnishReviewSentences,...finnishAuditSentences].map(([sentence,count])=>[sentence+'.',String(count),[],{taps:count,unit:'words',stage:'sentence'}]);
+ const existing:SoundPlayRound[] = [...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences,...finnishReviewSentences,...finnishAuditSentences].map(([sentence,count])=>[sentence+'.',String(count),[],{taps:count,unit:'words',stage:'sentence'}]);
+ return appendReviewedFinnishCounts(existing, 'sentence');
 }
 export function finnishQuantityRounds():SoundPlayRound[]{return source.quantity.map(row=>[row.context,row.answer,[...row.options],{stage:'quantity'}]);}
