@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar tretton befintliga substantiv på Lätt enligt [beslutet i #118](https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7373725191). Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De tretton svenska motsvarigheterna finns sedan tidigare. De fem tillagda orden 3 december återanvänder samma deterministiska import och båda spelvägarna som de första åtta.
+Piloten omfattar tjugoen befintliga substantiv på Lätt enligt [beslutet i #118](https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7373725191). Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De tjugoen svenska motsvarigheterna finns sedan tidigare. De åtta senast tillagda orden återanvänder samma deterministiska import och båda spelvägarna som de tidigare tretton.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -17,8 +17,16 @@ Piloten omfattar tretton befintliga substantiv på Lätt enligt [beslutet i #118
 | `is.ordinary.02.25` BANANI | `legacy.sv.0088` BANAN | Avlång böjd frukt, gult skal och skalning avgränsar svaret. Grundform maskulinum singular. |
 | `is.ordinary.02.37` LEST | `legacy.sv.0195` TÅG | Sammankopplade vagnar, räls och perrong avgränsar tåg-betydelsen. Grundform femininum singular. |
 | `is.ordinary.02.45` SÍMI | `legacy.sv.0209` TELEFON | Apparat för samtal på avstånd; ringsignal ger indirekt stöd. Grundform maskulinum singular. |
+| `is.ordinary.06.01` ÍS | `legacy.sv.0153` IS | Fruset vatten; den kalla kuben som smälter i glaset ger indirekt stöd. Grundform maskulinum singular. |
+| `is.ordinary.06.19` TÁ | `legacy.sv.0241` TÅ | En liten rörlig del längst fram på foten; strumphålet avgränsar kroppsdelen. Grundform femininum singular. |
+| `is.ordinary.07.16` HÚFA | `legacy.sv.0494` MÖSSA | Mjuk värmande huvudbonad; snölek, hjässa och öron ger barnnära avgränsning. Grundform femininum singular. |
+| `is.ordinary.09.03` KAKA | `legacy.sv.0100` KAKA | Sött bakverk som gräddas; födelsedag, ljus och skivor avgränsar betydelsen. Grundform femininum singular. |
+| `is.ordinary.11.02` GEIT | `legacy.sv.0010` GET | Mindre klövdjur med horn och skägg; klättring och bladätande ger indirekt stöd. Grundform femininum singular. |
+| `is.ordinary.11.10` API | `legacy.sv.0019` APA | Primat som griper och klättrar; händer, grenar och banan avgränsar betydelsen. Grundform maskulinum singular. |
+| `is.ordinary.11.12` DÚFA | `legacy.sv.0021` DUVA | Kuttrande stadsfågel; torg, smulor och hemflygning ger indirekt stöd. Grundform femininum singular. |
+| `is.ordinary.11.22` REFUR | `legacy.sv.0035` RÄV | Vilt däggdjur med spetsig nos och yvig svans; smygandet vid hönshuset ger indirekt stöd. Grundform maskulinum singular. |
 
-AI-språkgranskning 3 december enligt användarens beslut: tretton facit och tjugosex isländska ledtrådar bedömda för Lätt. Godkända efter förtydliganden i källan. Fysisk iPad och faktiskt uttal verifieras separat.
+AI-språkgranskning 3 december enligt användarens beslut: tjugoen facit och fyrtiotvå isländska ledtrådar bedömda för Lätt. Godkända efter förtydliganden i källan. Fysisk iPad och faktiskt uttal verifieras separat.
 
 ## Kör provet
 

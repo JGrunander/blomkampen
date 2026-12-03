@@ -3,7 +3,7 @@ const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.
 const levels = require('../src/content/word-levels.json');
 const entryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
 
-const sources = ['01', '02'].map(block => {
+const sources = ['01', '02', '06', '07', '09', '11'].map(block => {
   const sourcePath = `content/source/icelandic-${block}.json`;
   return {sourcePath, rows: require('../' + sourcePath).rows};
 });

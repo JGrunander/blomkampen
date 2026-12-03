@@ -9,13 +9,21 @@ const { equivalentEntry, exerciseHint } = load('src/content/exercises.ts');
 const sources = [
   { sourcePath: 'content/source/icelandic-01.json', rows: require('../content/source/icelandic-01.json').rows },
   { sourcePath: 'content/source/icelandic-02.json', rows: require('../content/source/icelandic-02.json').rows },
+  { sourcePath: 'content/source/icelandic-06.json', rows: require('../content/source/icelandic-06.json').rows },
+  { sourcePath: 'content/source/icelandic-07.json', rows: require('../content/source/icelandic-07.json').rows },
+  { sourcePath: 'content/source/icelandic-09.json', rows: require('../content/source/icelandic-09.json').rows },
+  { sourcePath: 'content/source/icelandic-11.json', rows: require('../content/source/icelandic-11.json').rows },
 ];
 const swedishIds = [
   'legacy.sv.0011', 'legacy.sv.0007', 'legacy.sv.0087', 'legacy.sv.0095',
   'legacy.sv.0183', 'legacy.sv.0142', 'legacy.sv.0233', 'legacy.sv.0232',
+  'legacy.sv.0185', 'legacy.sv.0188', 'legacy.sv.0088', 'legacy.sv.0195',
+  'legacy.sv.0209', 'legacy.sv.0153', 'legacy.sv.0241', 'legacy.sv.0494',
+  'legacy.sv.0100', 'legacy.sv.0010', 'legacy.sv.0019', 'legacy.sv.0021',
+  'legacy.sv.0035',
 ];
 
-test('the eight Icelandic pilot IDs retain their Swedish peers and both clue directions', () => {
+test('the twenty-one Icelandic pilot IDs retain their Swedish peers and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
