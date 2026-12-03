@@ -1928,11 +1928,11 @@ button[data-undo-glow="true"] > svg {
 
 /* Tablet landscape: language selection lives in the settings row. */
 .word-game-shell[data-compact-clue="true"] .hint-shell.hint-shell {
-  width: min(100%, 66rem);
-  max-width: 100% !important;
+  width: fit-content;
+  max-width: min(100%, 66rem) !important;
 }
 .word-game-shell[data-compact-clue="true"] .game-hint-card.game-hint-card[data-clue-design="3c"] {
-  width: 100%;
+  width: max-content;
   max-width: 100%;
   padding: .5rem .75rem;
 }
