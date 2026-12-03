@@ -42,6 +42,82 @@ const reviewedSupportRevisions = new Map([
   reference: "En finare halsprydnad av tyg, som en äldre typ av slips.",
   reviewed: "En lång, smal tygremsa som knyts runt halsen över en skjorta.",
  }],
+ // #403: Swedish direct clues adopted in #476.
+ ['is.ordinary.02.16/sv/hint', {
+  referenceId: 'legacy.en.0188',
+  reference: "Den lyser upp rummet.",
+  reviewed: "En sak som du kan tända för att få belysning, till exempel på ett skrivbord eller i taket.",
+ }],
+ ['is.ordinary.02.45/sv/hint', {
+  referenceId: 'legacy.en.0209',
+  reference: "Man ringer med den.",
+  reviewed: "En apparat som du kan ringa med för att prata med någon på en annan plats.",
+ }],
+ ['is.ordinary.09.09/sv/hint', {
+  referenceId: 'legacy.en.0109',
+  reference: "Knaprigt och torrt bakverk.",
+  reviewed: "Ett litet, tunt och sprött bakverk som kan vara sött eller salt.",
+ }],
+ ['is.ordinary.09.17/sv/hint', {
+  referenceId: 'legacy.en.0218',
+  reference: "Håller dig varm.",
+  reviewed: "Ett mjukt stycke tyg som du lägger över kroppen för att hålla dig varm.",
+ }],
+ ['is.ordinary.09.19/sv/hint', {
+  referenceId: 'legacy.en.0568',
+  reference: "Man går på det inomhus.",
+  reviewed: "Den nedersta ytan i ett rum, som du står och går på.",
+ }],
+ ['is.ordinary.09.20/sv/hint', {
+  referenceId: 'legacy.en.0569',
+  reference: "Mjuk möbel att sitta i.",
+  reviewed: "En mjuk sittmöbel med ryggstöd och plats för flera personer bredvid varandra.",
+ }],
+ ['is.ordinary.11.01/sv/hint', {
+  referenceId: 'legacy.en.0009',
+  reference: "Den väcker oss på morgonen.",
+  reviewed: "En hanne bland hönsen som kan ha stor kam och gala högt.",
+ }],
+ ['is.ordinary.11.02/sv/hint', {
+  referenceId: 'legacy.en.0010',
+  reference: "Ett mindre klövdjur som ofta hålls på gårdar.",
+  reviewed: "Ett mindre klövdjur på gårdar, ofta med horn och ett litet skägg under hakan.",
+ }],
+ ['is.ordinary.11.11/sv/hint', {
+  referenceId: 'legacy.en.0020',
+  reference: "En ung tamfågel som piper och har mjukt dun, ofta gult.",
+  reviewed: "En liten unge till en höna, ofta med mjukt gult dun.",
+ }],
+ ['is.ordinary.11.12/sv/hint', {
+  referenceId: 'legacy.en.0021',
+  reference: "En fågel som ofta syns nära människor i tät miljö.",
+  reviewed: "En fågel som kuttrar och ofta går runt på torg i städer.",
+ }],
+ ['is.ordinary.15.10/sv/hint', {
+  referenceId: 'legacy.en.0472',
+  reference: "Att röra kroppen rytmiskt, ofta till musik.",
+  reviewed: "En följd av rytmiska steg och kroppsrörelser, ofta till musik.",
+ }],
+ ['is.ordinary.15.20/sv/hint', {
+  referenceId: 'legacy.en.0519',
+  reference: "Bakar bröd och kakor.",
+  reviewed: "En person som bakar bröd och kakor som yrke.",
+ }],
+ ['is.ordinary.18.09/sv/hint', {
+  referenceId: 'legacy.en.0119',
+  reference: "Lång och grön grönsak.",
+  reviewed: "En lång grön grönsak med saftigt inre och små mjuka frön, som ofta äts rå.",
+ }],
+ ['is.ordinary.19.03/sv/hint', {
+  referenceId: 'legacy.en.0257',
+  reference: "Organ vi andas med.",
+  reviewed: "Ett av de två organen i bröstkorgen som fylls med luft när du andas.",
+ }],
+ ['is.ordinary.19.13/sv/hint', {
+  referenceId: 'legacy.en.0508',
+  reference: "Håller byxorna uppe.",
+  reviewed: "En rem med spänne som träs genom hällorna och håller byxorna uppe.",
+ }],
 ]);
 function compile(source,bank){
  assert.equal(source.stage,'ordinary-source-candidate-not-runtime');
