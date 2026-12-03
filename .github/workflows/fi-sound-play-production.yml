@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/content/soundPlay/fi-sentence-reviewed.json'
       - 'src/content/soundPlay/fi-syllables-reviewed.json'
+      - 'src/content/soundPlay/fi-challenge-reviewed-selection.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,4 +21,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/fiReviewedCountActivation.spec.ts
+      - run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts
