@@ -1,0 +1,5 @@
+# Finska bildlekar: aktivering från #381/#402
+
+Bas 95a7e0f060cd02e2bec6cb79e1a6963e69148257; register 08be8a11edf96801a68906881f66707254e60347. Befintliga källor ligger redan i main. 483 avgränsade källassertioner exekverade vid urvalet, inklusive exakt register–original, första fonem, facit, bildnycklar, ordgräns och semantisk dubblettkontroll. 24 + 29 ID valda; 22 av de 75 parkerade med konkret bild-/betydelseskäl samt två äldre uteslutna borttagningsrader, alla spårade i urvalsfilen. Inga nya källövningar. Godkända rader bevarar ursprunglig text, facit och ID. Barnnära standardfinska ord med tydligt första fonem eller exakt orddel; inget facit från svensk översättning. Bilderna har granskats semantiskt via befintlig glyphmappning; fysisk iPad, barnacceptans och faktisk TTS-akustik är ej provade.
+
+Kandidatens förväntade kö: 40 (tidigare 16) olika första-ljud-trior och 43 (tidigare 14) ordledsborttagningar. Blandat/stegvis 1090 grunduppgifter, 4090 råa rundor, lyssningsminne oförändrat. QA och SHA-bundet produktionsprov krävs; 0 nya verifierade produktions-ID tills dess.
