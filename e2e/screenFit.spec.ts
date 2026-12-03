@@ -53,14 +53,18 @@ for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'z
   });
   test(`Bornholmslek has the same structural layout marker in ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 1180, height: 720 });
-    await prepare(page, language);
-    await page.locator('.category-picker-trigger').click();
-    await page.locator('.category-picker-all [role="radio"]').nth(1).click();
-    await page.locator('.category-picker-apply').click();
+    await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen', '1'));
+    await page.goto(`/?lang=${language}`);
+    await page.locator('[data-start-game="sound"]').click();
     await expect(page.locator('[data-sound-play]')).toBeVisible();
     await expect(page.locator('.word-game-shell')).toHaveAttribute('data-game-mode', 'sound');
-    await expect(page.locator('.game-content')).toHaveCSS('min-height', '0px');
-    await expect.poll(async () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
+    const content = page.locator('.game-content');
+    await expect.poll(() => content.evaluate(element => {
+      const style = getComputedStyle(element);
+      const anchor = parseFloat(style.getPropertyValue('--game-anchor-height'));
+      return anchor > 0 && Math.abs(parseFloat(style.minHeight) - anchor) < 0.1;
+    })).toBe(true);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
   });
 }
 
@@ -99,7 +103,15 @@ test('actual fullscreen transition preserves the round when supported', async ({
   await page.getByRole('button', { name: 'Helskärm', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
   await expect(page.getByRole('button', { name: 'A', exact: true })).toBeDisabled();
-  await page.getByRole('button', { name: 'Avsluta helskärm', exact: true }).click();
+  const exitButton = page.getByRole('button', { name: 'Avsluta helskärm', exact: true });
+  const confirmation = page.getByRole('group', { name: 'Lämna helskärm?' });
+  await exitButton.click();
+  await expect(confirmation).toBeVisible();
+  await confirmation.getByRole('button', { name: 'Nej', exact: true }).click();
+  await expect(confirmation).toBeHidden();
+  expect(await page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
+  await exitButton.click();
+  await confirmation.getByRole('button', { name: 'Ja', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
   await expect(page.getByRole('button', { name: 'A', exact: true })).toBeDisabled();
 });

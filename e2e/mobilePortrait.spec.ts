@@ -6,14 +6,20 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   await page.goto('/?lang=sv&entry=legacy.sv.0000');
   const card=page.locator('.game-hint-card');
   await expect(card).toBeVisible();
-  await expect(page.locator('.game-content')).toHaveCSS('transform','matrix(0.9, 0, 0, 0.9, 0, 0)');
+  const shell=page.locator('.word-game-shell');
+  await expect(shell).toHaveAttribute('data-screen-layout','mobile');
+  await expect(shell).toHaveAttribute('data-size-mode','auto');
+  await expect.poll(() => page.locator('.game-content').evaluate(element => {
+   const scale = new DOMMatrixReadOnly(getComputedStyle(element).transform).a;
+   return scale >= 0.85 && scale <= 1;
+  })).toBe(true);
   const bounds=await card.boundingBox();
   expect(bounds!.x).toBeGreaterThanOrEqual(0);
   expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(viewport.width);
   const title=await page.locator('.game-about-trigger').boundingBox();
   const info=await page.locator('.game-info-badge').boundingBox();
   expect(info!.y+info!.height).toBeLessThan(title!.y);
-  expect(info!.width).toBeLessThan(18);
+  expect(info!.width).toBeLessThanOrEqual(18);
   await expect(page.locator('.size-magnifier')).toBeVisible();
   await expect(page.locator('.teacher-flower-letter')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

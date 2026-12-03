@@ -7,9 +7,11 @@ import { toast } from "sonner";
 import { isAudioMuted } from "./audioMute";
 
 import type {ContentLanguage} from '@/content/validation';
-type GameLanguage = ContentLanguage;
+import {ICELANDIC_ORDINARY_ACTIVATION} from '@/content/icelandicOrdinaryActivation';
+type GameLanguage = ContentLanguage | typeof ICELANDIC_ORDINARY_ACTIVATION.code;
 
-const LANG_TAGS: Record<GameLanguage, string[]> = {
+const LANG_TAGS: Record<GameLanguage, readonly string[]> = {
+  is: ICELANDIC_ORDINARY_ACTIVATION.voiceTags,
   sv: ["sv-SE", "sv"],
   fi: ["fi-FI", "fi"],
   da: ["da-DK", "da"],
@@ -27,7 +29,7 @@ const LANG_TAGS: Record<GameLanguage, string[]> = {
 // Prefer voices whose name contains these keywords (higher quality)
 const QUALITY_KEYWORDS = ["natural", "premium", "enhanced", "neural", "wavenet", "online"];
 
-function scoreVoice(voice: SpeechSynthesisVoice, langTags: string[]): number {
+function scoreVoice(voice: SpeechSynthesisVoice, langTags: readonly string[]): number {
   let score = 0;
   const voiceLang = voice.lang.replace(/_/g, "-").toLowerCase();
   const voiceName = voice.name.toLowerCase();
@@ -55,6 +57,7 @@ export type SpeechResult = "spoken" | "cancelled" | "unavailable" | "error";
 let finishActiveSpeech: ((result: SpeechResult) => void) | undefined;
 
 const MISSING_VOICE: Record<GameLanguage, string> = {
+  is: "Engin íslensk rödd er tiltæk í tækinu. Prófaðu annan vafra eða settu upp íslenska talgervilsrödd.",
   sv: "Röst för språket saknas på enheten. Prova en annan webbläsare eller installera språkets talsyntesröst.",
   fi: "Tälle kielelle ei ole puheääntä laitteessa. Kokeile toista selainta tai asenna kielen puheääni.",
   da: "Der er ingen stemme til dette sprog på enheden. Prøv en anden browser, eller installer en talesyntesestemme.",
