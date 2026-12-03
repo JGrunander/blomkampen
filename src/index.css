@@ -2057,6 +2057,11 @@ button[data-undo-glow="true"] > svg {
   flex-shrink: 0;
 }
 
+/* Share the free space below the flower around the question and its controls. */
+.word-game-shell[data-fullscreen][data-size-mode="auto"] [data-object-sound] > .sound-play-picture-grid {
+  margin-block-start: auto;
+}
+
 /* Responsive layout phase 1: use viewport space for playable controls before
    allocating elastic gaps. Scope to automatic large-screen layouts. */
 @media (min-width:768px) and (min-height:500px) {
