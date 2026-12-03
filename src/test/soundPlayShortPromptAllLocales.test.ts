@@ -19,7 +19,7 @@ import {koreanOddOnsetRounds} from "../content/koreanOralChallenges";
 // Regional English source-only drafts inherit the en sound flow;
 // passing these tests is not en-US/en-CA/en-AU voice acceptance.
 const banks: ReadonlyArray<readonly [ContentLanguage, SoundPlayRound[], number]> = [
- ["sv",swedishOddOnsetRounds,16],
+ ["sv",swedishOddOnsetRounds,113],
  ["en",englishOddOnsetRounds,16],
  ["fi",finnishOddOnsetRounds,16],
  ["nb",norwegianOddOnsetRounds,16],
