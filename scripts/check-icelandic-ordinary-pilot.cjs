@@ -48,6 +48,8 @@ test('the eight Icelandic pilot IDs retain their Swedish peers and both clue dir
   };
   const lookupById = new Map(lookup.entries.map(entry => [entry.entryId, entry]));
   const sourceById = new Map(sources.flatMap(source => source.rows).map(row => [row.entryId, row]));
+  const apple = sourceById.get('is.ordinary.01.11');
+  assert.doesNotMatch(apple.hint, /\bepl[ai]/iu, 'EPLI must not be revealed by its inflected stem');
   for (const [index, id] of selection.entries()) {
     const source = sourceById.get(id);
     const icelandic = lookupById.get(id);
