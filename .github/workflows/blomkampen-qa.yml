@@ -63,7 +63,7 @@ jobs:
         run: npm run content:build
 
       - name: Run targeted Swedish sound-play exercise tests
-        run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts
+        run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/swedishRhymeReviewed.test.ts src/test/soundPlayRhymeReplayAllLocales.test.ts
 
       - name: Build production app
         run: npm run build
@@ -72,7 +72,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run targeted Swedish sound-play browser tests on both routes
-        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts
+        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts
 
       - name: Upload browser failure reports
         if: failure()
