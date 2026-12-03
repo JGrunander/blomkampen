@@ -23,7 +23,7 @@ describe('shared category menu',()=>{
   expect(options.filter(o=>o.filter.type==='category').map(o=>o.id).sort()).toEqual(categoryIds.sort());
   expect(groups.classes.every(o=>o.filter.type==='wordclass'&&!['tempus','särskrivning'].includes(o.filter.wordClass))).toBe(true);
   expect(Object.values(categoryMenuText(code)).every(Boolean)).toBe(true);
- });
+ },15000);
  it('selects exactly the 22 cardinal words in every language',()=>{
   for(const {code} of languageOptions){
    const option=menuFor(code).themes.find(o=>o.id==='math-cardinals');

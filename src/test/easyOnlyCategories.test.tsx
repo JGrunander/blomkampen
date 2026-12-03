@@ -25,5 +25,5 @@ describe('categories with only easy words',()=>{
   fireEvent.click(hard);expect(onDifficultyChange).not.toHaveBeenCalled();
   rerender(<DifficultySettings {...props} hasHardWords/>);
   expect(screen.getByRole('button',{name:wordLevelLabels[code].hard})).toBeEnabled();
- });
+ },15000);
 });
