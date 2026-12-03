@@ -1,3 +1,4 @@
+import {reviewedSwedishEndingRounds} from "./swedishEndingReviewed";
 import {swedishFinalSound} from "./swedishFinalSounds";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {additionalSwedishSentences, additionalSwedishSyllables} from "./swedishListeningExpansion20261112";
@@ -343,7 +344,7 @@ export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
         if (icons.some(icon => !icon) || new Set(icons).size < 3 || seen.has(key)) continue;
         seen.add(key);
         rounds.push([question, answer, choices, activity(answer)]);
-        if (rounds.length === rows.length + 1000) return rounds;
+        if (rounds.length === rows.length + 1000) return mode === "ending" ? [...rounds, ...reviewedSwedishEndingRounds()] : rounds;
       }
     }
   }

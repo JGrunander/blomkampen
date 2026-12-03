@@ -97,6 +97,65 @@
         "src/content/soundPlay/sv-oral-next100e-20261120-draft.json",
         "src/content/soundPlay/sv-oral-next100f-20261120-draft.json"
       ]
+    },
+    {
+      "language": "sv",
+      "mode": "ending",
+      "goal": 500,
+      "sourceFormat": "Explicit final-sound cue, answer, choices and stable ID in original source entries",
+      "referenceId": "sv-ending-20261122-101",
+      "referenceRow": {
+        "id": "sv-ending-20261122-101",
+        "cueWord": "robot",
+        "answer": "katt",
+        "choices": [
+          "katt",
+          "sol",
+          "mus"
+        ]
+      },
+      "sourcePath": "src/content/soundPlay/sv-ending-101-150-20261122-draft.json",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-ending-151-200-20261122-draft.json"
+      ],
+      "bankPath": "src/content/swedishEndingReviewed.ts",
+      "baseBank": "src/content/swedishListeningPath.ts",
+      "answerRule": "Individually selected explicit Swedish final phoneme classes, not spelling; exactly one matching answer",
+      "answerOptions": "Three existing distinct picture options, stable on retry",
+      "assets": "Existing Swedish TTS and pictures; actual audio and child-device acceptance remain open",
+      "menuQueue": "guidedRounds ending; direct/all/course, both routes",
+      "facit": "swedishFinalSounds.ts; existing SwedishSoundPlay choose",
+      "tests": [
+        "src/test/swedishEndingReviewed.test.ts",
+        "src/test/soundPlayEndingShortReplay.test.ts",
+        "e2e/svEndingActivation.spec.ts"
+      ],
+      "status": "79 of 100 existing source rows selected for candidate; 21 held per #118. Candidate QA and production pending.",
+      "runtimeCountAtBase": 24,
+      "baseSha": "d9fa362ff6e3391be6421d6aeb04a3c33967e89e",
+      "heldSourceIds": [
+        "sv-ending-20261122-133",
+        "sv-ending-20261122-134",
+        "sv-ending-20261122-135",
+        "sv-ending-20261122-136",
+        "sv-ending-20261122-137",
+        "sv-ending-20261122-138",
+        "sv-ending-20261122-149",
+        "sv-ending-20261122-150",
+        "sv-ending-20261122-154",
+        "sv-ending-20261122-157",
+        "sv-ending-20261122-159",
+        "sv-ending-20261122-164",
+        "sv-ending-20261122-167",
+        "sv-ending-20261122-169",
+        "sv-ending-20261122-176",
+        "sv-ending-20261122-177",
+        "sv-ending-20261122-179",
+        "sv-ending-20261122-187",
+        "sv-ending-20261122-189",
+        "sv-ending-20261122-197",
+        "sv-ending-20261122-199"
+      ]
     }
   ]
 }

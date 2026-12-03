@@ -8,10 +8,10 @@ import type { ContentLanguage } from "../content/validation";
 import type { SoundPlayRound } from "../content/swedishSoundPlayWords";
 
 // The spoken cue is deliberately absent from every visible task heading.
-// These banks have 24 Swedish, 96 English and 22 Korean distinct source cues;
+// These banks have 103 Swedish, 96 English and 22 Korean distinct source cues;
 // response-button permutations are NOT new basic tasks.
 const cases: readonly { language: ContentLanguage; rounds: SoundPlayRound[]; pattern: RegExp; base: number }[] = [
-  { language: "sv", rounds: guidedRounds("ending"), pattern: /^Vilket ord slutar med samma ljud som (.+)\?$/u, base: 24 },
+  { language: "sv", rounds: guidedRounds("ending"), pattern: /^Vilket ord slutar med samma ljud som (.+)\?$/u, base: 103 },
   { language: "en", rounds: englishGuidedRounds("ending"), pattern: /^Which word ends with the same sound as (.+)\?$/u, base: 96 },
   { language: "ko", rounds: koreanEndingRounds(), pattern: /^‘([^’]+)’와 끝 받침 소리가 같은 낱말은 무엇일까요\?$/u, base: 22 },
 ];
