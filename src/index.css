@@ -875,7 +875,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 }
 
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
-  .word-game-shell[data-game-mode="word"] .game-info-badge {
+  .word-game-shell .game-title-row .game-info-badge {
     width: 18.954px;
     height: 18.954px;
     box-shadow: 0 0 5px 1px rgb(35 158 255 / .45), 0 0 9px 2px rgb(35 158 255 / .2);
@@ -1773,6 +1773,26 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 @media (min-width: 768px) {
   [data-sound-play][data-answer-kind="pictures"] {
     max-width: 36rem;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="sound"] [data-sound-play][data-answer-kind="pictures"],
+  [data-sound-play] > .sound-play-picture-grid {
+    max-width: 43.2rem;
+  }
+
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] > .sound-play-picture-grid {
+    width: 100%;
+  }
+
+  .word-game-shell[data-game-mode="sound"] .sound-play-picture-option > .sound-play-picture-card {
+    border-width: 1px;
+    border-radius: 1.75rem;
+  }
+
+  .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-option > .sound-play-picture-card {
+    min-height: clamp(136px, 20vh, 232px);
   }
 }
 
