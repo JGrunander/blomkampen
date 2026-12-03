@@ -35,11 +35,11 @@
       "tests": [
         "scripts/plan-sv-count-import.test.cjs",
         "src/test/swedishListeningExpansion20261112.test.ts",
-        "e2e/svFiveSentenceActivation.spec.ts (sentence pilot; syllable-specific project E2E pending)"
+        "e2e/svFiveSentenceActivation.spec.ts (both surfaces; sentence and syllable groups)"
       ],
-      "status": "90 reviewed source IDs .001–090 active; #443 live 4/4 both surfaces on exact SHA 0f003e86416f91b12d3950df8fe1f92274868531. Public start/mobile test 46974658870 passed same SHA (not a sound-play test).",
+      "status": "99 reviewed source IDs in candidate (.001–098, .100); .099 kept outside pending editorial correction. Previous 90 verified in production; new 9 pending project/production QA.",
       "runtimeCountAtBase": 222,
-      "baseSha": "9fc1f610d3157c4af3c3568dae2393176ea2c5dc",
+      "baseSha": "5c6d8dff05782243c5bcf2a838dbe792101eaf44",
       "additionalSourcePaths": [
         "src/content/soundPlay/sv-oral-sentences-next40-20261119-draft.json"
       ]
@@ -79,9 +79,12 @@
         "e2e/svFiveSentenceActivation.spec.ts (syllables pilot on both surfaces)",
         "src/test/swedishTapCompleteCoverage.test.ts"
       ],
-      "status": "First 15 existing source IDs .001–015 active and production sampled on both surfaces, #446 live 46997329417/143880184154 exact SHA f4713ca2bf52b191998711bf332874b0644ea839. Remaining 36 .016–051 reviewed, actual importer +36 and 0 rejected, idempotent on all 51; project and production QA pending.",
-      "runtimeCountAtBase": 153,
-      "baseSha": "f4713ca2bf52b191998711bf332874b0644ea839"
+      "status": "51 prior reviewed IDs in main (189 runtime count; #447 production pending); remaining 49 .052–100 individually reviewed in candidate. Candidate project/production QA pending.",
+      "runtimeCountAtBase": 189,
+      "baseSha": "5c6d8dff05782243c5bcf2a838dbe792101eaf44",
+      "additionalSourcePaths": [
+        "src/content/soundPlay/sv-oral-syllables-next49-20261119-draft.json"
+      ]
     }
   ]
 }
