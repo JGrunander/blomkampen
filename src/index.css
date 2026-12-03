@@ -236,6 +236,22 @@
   right: calc(-12px * var(--title-scale));
 }
 
+/* Enlarge the heading and both flower controls on tablet and desktop layouts. */
+@media (min-width: 768px) {
+  .word-game-shell .game-title-row {
+    --title-gap: 9px;
+  }
+  .word-game-shell .game-title-row .parklek-title span {
+    font-size: calc(var(--title-font-size) * var(--title-scale) * 1.15);
+  }
+  .word-game-shell .game-title-row .title-size-trigger,
+  .word-game-shell .game-title-row .title-size-trigger > svg,
+  .word-game-shell .game-title-row > svg {
+    width: calc(var(--title-flower-size) * var(--title-scale) * 1.28);
+    height: calc(var(--title-flower-size) * var(--title-scale) * 1.28);
+  }
+}
+
 /* Title + settings menu as one group: gap stays small and positive even
    when .game-content uses space-evenly (landscape/large screens). */
 .title-menu-group {
