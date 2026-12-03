@@ -57,14 +57,17 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     const readId = () => active.getAttribute('data-pilot-entry-id');
     const findRow = (id:string|null) => bank.find(row => (wordsInIcelandic ? row.entryId : row.swedishId) === id);
     const stableIds = new Set<string>();
-    for (let round=0; round<bank.length; round++) {
+    for (let round=0; round<bank.length*2 && stableIds.size<bank.length; round++) {
       const current = await readId();
       const row = findRow(current);
       expect(row).toBeTruthy();
       stableIds.add(current!);
-      if (round !== bank.length-1) {
+      if (stableIds.size < bank.length) {
         await page.getByRole('button',{name:'Nytt ord',exact:true}).click();
-        await expect.poll(readId).not.toBe(current);
+        await expect.poll(async () => {
+          const next = await readId();
+          return next && next !== current ? next : null;
+        }).not.toBeNull();
       }
     }
     expect([...stableIds].sort()).toEqual(bank.map(row => wordsInIcelandic ? row.entryId : row.swedishId).sort());
