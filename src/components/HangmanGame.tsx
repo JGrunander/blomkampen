@@ -15,6 +15,7 @@ import { TeacherModeEntry } from './TeacherModeEntry';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
+import type { ContentLanguage } from '@/content/validation';
 import {partOfSpeechLabel} from '@/content/grammar';
 import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
@@ -165,6 +166,21 @@ function PageScaleSlider({ value, commit, label, onActivity }: {
     <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">{shown}%</span>
   </div>;
 }
+
+const signAlphabetNextLabels: Record<ContentLanguage, string> = {
+  sv: "Nästa",
+  en: "Next",
+  sr: "Следеће",
+  de: "Weiter",
+  es: "Siguiente",
+  "zh-Hans": "下一个",
+  ja: "次へ",
+  ko: "다음",
+  fr: "Suivant",
+  fi: "Seuraava",
+  nb: "Neste",
+  da: "Næste",
+};
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailure, initialMistakeSettingsLocked, initialAllowDifficultyChange, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel, sharedEdition }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
@@ -1220,7 +1236,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     </div>
   );
 
-  const newWordLabel = isSignAlphabet ? gameText(language, "Nästa", "Next game", "Следећа игра") : gameText(language, "Nytt ord", "New word", "Нова реч");
+  const newWordLabel = isSignAlphabet ? signAlphabetNextLabels[language] : gameText(language, "Nytt ord", "New word", "Нова реч");
   const undoNewWordLabel = gameText(language, "Ångra", "Undo", "Поништи");
   const newWordControl = (
     <RoundWordActions alphabetButton={isSignAlphabet} label={newWordLabel} undoLabel={undoNewWordLabel}

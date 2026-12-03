@@ -15,9 +15,8 @@ export default function RoundWordActions({ label, alphabetButton = false, undoLa
     <div className={`round-word-actions grid min-w-0 items-stretch ${alphabetButton ? "gap-1" : ""} ${canUndo ? "grid-cols-2" : "grid-cols-1"}`}>
       {alphabetButton ? (
         <button type="button" onClick={onNewWord} aria-label={label} title={label}
-          className="inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-2 text-xs font-black leading-tight text-[#422454] shadow-sm hover:from-[#defbf5] hover:to-[#a5eae5] sm:text-sm">
+          className="inline-flex min-h-11 w-full min-w-0 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-2 text-xs font-black leading-tight text-[#422454] shadow-sm hover:from-[#defbf5] hover:to-[#a5eae5] sm:text-sm">
           <span>{label}</span>
-          <span aria-hidden="true" className="shrink-0 text-base leading-none sm:text-xl">👉</span>
         </button>
       ) : <button type="button" onClick={onNewWord} aria-label={label} title={label}
         className="inline-flex w-full min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
