@@ -172,7 +172,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if (e.answerFormInstructions !== undefined) {
       const instructions = e.answerFormInstructions;
       if (e.exerciseType !== 'vocabulary' || !instructions || typeof instructions !== 'object' || Array.isArray(instructions) ||
-          [e.language, ...Object.keys(e.hintTranslations ?? {})].some(language => !Object.hasOwn(instructions, language)) ||
+          [e.language, ...Object.keys(e.hintTranslations ?? {})].some(language => !Object.prototype.hasOwnProperty.call(instructions, language)) ||
           Object.entries(instructions).some(([language, text]) => !languageIds.includes(language) || typeof text !== 'string' || !text.trim())) {
         fail('answerFormInstructions', 'Expected vocabulary answer-form instructions in the word and authored clue languages', id);
       }
