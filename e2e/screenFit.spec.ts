@@ -99,7 +99,15 @@ test('actual fullscreen transition preserves the round when supported', async ({
   await page.getByRole('button', { name: 'Helskärm', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
   await expect(page.getByRole('button', { name: 'A', exact: true })).toBeDisabled();
-  await page.getByRole('button', { name: 'Avsluta helskärm', exact: true }).click();
+  const exitButton = page.getByRole('button', { name: 'Avsluta helskärm', exact: true });
+  const confirmation = page.getByRole('group', { name: 'Lämna helskärm?' });
+  await exitButton.click();
+  await expect(confirmation).toBeVisible();
+  await confirmation.getByRole('button', { name: 'Nej', exact: true }).click();
+  await expect(confirmation).toBeHidden();
+  expect(await page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
+  await exitButton.click();
+  await confirmation.getByRole('button', { name: 'Ja', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
   await expect(page.getByRole('button', { name: 'A', exact: true })).toBeDisabled();
 });
