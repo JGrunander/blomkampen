@@ -13,10 +13,10 @@ Piloten omfattar åtta befintliga substantiv på Lätt enligt [beslutet i #118](
 | `is.ordinary.02.02` HÁR | `legacy.sv.0233` HÅR | Hårstrån, kamning och klippning avgränsar det isländska substantivet från adjektivet med samma stavning. [Málið](https://malid.is/leit/h%C3%A1r) |
 | `is.ordinary.02.05` NEF | `legacy.sv.0232` NÄSA | Ansiktsdel och luktsinne. Nysning och näsduk fungerar som indirekt stöd på isländska. [Yrða](https://yrda.is/nef/no-hk) |
 
-Tabellen dokumenterar uppslag och innehållsgranskning. För den oberoende isländska språkacceptansen behöver en isländskspråkig granskare bekräfta ordform, naturlig formulering och lämplighet för målgruppen. Kontroll av verkligt uttal och fysisk iPad förs separat.
+AI-språkgranskning 3 december enligt användarens beslut: åtta facit och sexton isländska ledtrådar bedömda för Lätt. Godkända efter förtydliganden i källan. Fysisk iPad och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
-- Kör `BLOMKAMPEN_ICELANDIC_PILOT=1 npm run build` för den avgränsade förhandsversionen. Den byggda pilotbanken härleds från det fasta ID-urvalet och samma importplan som används för torrkörning. Bygget kontrollerar att de svenska motsvarigheterna är aktiva och att alla svar och nivåbeslut stämmer.
-- Kör `BLOMKAMPEN_ICELANDIC_PILOT=1 E2E_PRODUCTION=1 npx playwright test e2e/icelandic-ordinary-pilot.spec.ts`. Provet räknar unika ID via spelkön och täcker flagga, namn, Lätt, direkt/vag ledtråd, tangentbord, facit och Nästa. Röstspåret verifierar på anropet vilken språkvariant webbläsaren ska använda.
+- Kör `npm run build` för standardbygget. Den byggda pilotbanken härleds från det fasta ID-urvalet och samma importplan som används för torrkörning. Bygget kontrollerar att de svenska motsvarigheterna är aktiva och att alla svar och nivåbeslut stämmer.
+- Kör `E2E_PRODUCTION=1 npx playwright test e2e/icelandic-ordinary-pilot.spec.ts`. Provet räknar unika ID via spelkön och täcker flagga, namn, Lätt, direkt/vag ledtråd, tangentbord, facit och Nästa. Röstspåret verifierar på anropet vilken språkvariant webbläsaren ska använda.
 - Vid godkänd publicering, kör samma spelprov med `node scripts/verify-production.cjs <full SHA> e2e/icelandic-ordinary-pilot.spec.ts` från den byggda kandidatens checkout. Produktionskommandot kontrollerar SHA före och efter och rapporterar väntande om avsedd version dröjer.

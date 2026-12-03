@@ -1,5 +1,6 @@
 import {fireEvent, render, screen, cleanup} from '@testing-library/react';
 import {afterEach, expect, it, vi} from 'vitest';
+import {soundPlayDisplayName} from '@/content/soundPlayDisplayName';
 import GameCategorySelector from '@/components/GameCategorySelector';
 
 vi.mock('@/content/categoryMenu', async importOriginal => {
@@ -60,4 +61,15 @@ it.each([false,true])('selects either or both sign exercises directly in the cat
   {type:'category',categoryKey:'Teckenspråk Alfabet'},
   {type:'category',categoryKey:'Teckenspråk Vanliga'},
  ]});
+});
+
+it.each(['sv', 'en', 'fi'] as const)('uses only the localized sound play name in the category menu (%s)', language => {
+ const name = soundPlayDisplayName(language);
+ render(<GameCategorySelector language={language} soundPlay onSoundPlay={vi.fn()}
+  wordFilter={{type:'category', categoryKey:'Mat'}} onWordFilterChange={vi.fn()}/>);
+ const trigger = screen.getByRole('button', {name});
+ expect(trigger.firstElementChild?.innerHTML).toBe(name);
+ fireEvent.click(trigger);
+ const optionTitle = screen.getByRole('radio', {checked:true}).querySelector('strong');
+ expect(optionTitle?.innerHTML).toBe(name);
 });

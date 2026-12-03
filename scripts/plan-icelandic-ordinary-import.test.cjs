@@ -115,3 +115,16 @@ test('joins separate support files without duplicating the word or overwriting d
   const wrongMeaning = {...sidecar, rows:[{...extra, conceptId:'other'}]};
   assert.match(plan({base, sources:[source, wrongMeaning]}).rejected[0].reason,/concept and answer/);
 });
+
+test('rejects invalid answer-form instructions without dropping the authored constraints', () => {
+  const instructions = {is: 'Notaðu grunnmyndina.', sv: 'Använd grundformen.'};
+  const formRow = {...row, grammaticalCase:'nominative', answerFormInstruction:instructions.is, answerFormInstructions:instructions};
+  const from = (answerFormInstructions) => plan({sources: [{...source, rows: [{...formRow, answerFormInstructions}]}]});
+  assert.deepEqual(from(instructions).additions[0].after.answerFormInstructions, instructions);
+  for (const malformed of [undefined, [], {is: instructions.is}, {...instructions, is:'Annan text'}, {...instructions, sv:'   '}, {...instructions, unsupported:'Unsupported'}]) {
+    const result = from(malformed);
+    assert.deepEqual(result.additions, []);
+    assert.deepEqual(result.clueChanges, []);
+    assert.match(result.rejected[0].reason, /answer-form instruction/);
+  }
+});

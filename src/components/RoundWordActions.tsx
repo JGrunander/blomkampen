@@ -11,11 +11,13 @@ interface RoundWordActionsProps {
 }
 
 export default function RoundWordActions({ label, alphabetButton = false, undoLabel, onNewWord, canUndo, onUndo }: RoundWordActionsProps) {
+  const columns = canUndo ? (alphabetButton ? "grid-cols-[minmax(min-content,1fr)_max-content]" : "grid-cols-2") : "grid-cols-1";
+
   return (
-    <div className={`round-word-actions grid min-w-0 items-stretch ${alphabetButton ? "gap-1" : ""} ${canUndo ? "grid-cols-2" : "grid-cols-1"}`}>
+    <div className={`round-word-actions grid min-w-0 items-stretch ${alphabetButton ? "gap-1" : ""} ${columns}`}>
       {alphabetButton ? (
         <button type="button" onClick={onNewWord} aria-label={label} title={label}
-          className="inline-flex min-h-11 w-full min-w-0 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-2 text-xs font-black leading-tight text-[#422454] shadow-sm hover:from-[#defbf5] hover:to-[#a5eae5] sm:text-sm">
+          className="inline-flex min-h-11 w-full min-w-0 items-center justify-center rounded-full border-2 border-transparent bg-[#a4e7e0] px-2 text-xs font-black leading-tight text-[#422454] shadow-sm hover:bg-[#b8eee9] sm:text-sm">
           <span>{label}</span>
         </button>
       ) : <button type="button" onClick={onNewWord} aria-label={label} title={label}
@@ -26,7 +28,7 @@ export default function RoundWordActions({ label, alphabetButton = false, undoLa
         <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
       </button>}
       {(!alphabetButton || canUndo) && (
-        <RoundUndoButton variant={alphabetButton ? "next" : "word"} available={canUndo} label={undoLabel} onClick={onUndo} />
+        <RoundUndoButton variant={alphabetButton ? "alphabet" : "word"} available={canUndo} label={undoLabel} onClick={onUndo} />
       )}
     </div>
   );

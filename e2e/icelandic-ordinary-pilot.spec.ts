@@ -2,7 +2,6 @@ import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
 type PilotRow = {entryId:string;answer:string;swedishId:string;swedishAnswer:string;hints:Record<'is'|'sv',{hint:string;vagueHint:string}>};
-const probePilot = Boolean(process.env.E2E_DEPLOYED_URL) || process.env.BLOMKAMPEN_ICELANDIC_PILOT === '1';
 
 type Speech = {text:string;lang:string};
 const routes = ['/', '/dela/alla-ord'];
@@ -10,7 +9,6 @@ const devices = [{width:1280,height:800}, {width:1024,height:768}, {width:390,he
 
 for (const route of routes) for (const viewport of devices) for (const wordsInIcelandic of [true,false]) {
   test(`Icelandic pilot ${route} ${viewport.width} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
-    test.skip(!probePilot, 'Requires the explicit Icelandic pilot build');
     test.setTimeout(60_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     expect(bank).toHaveLength(8);

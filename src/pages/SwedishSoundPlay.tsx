@@ -561,7 +561,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }
 
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
-  return <section data-sound-play="" data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={soundPlayDisplayName(language)} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
+  return <section data-sound-play="" data-object-sound={environmental || undefined} data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={soundPlayDisplayName(language)} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
       <div data-testid="sound-play-focus" className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
         {revealedAnswer ? (
           <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
@@ -687,7 +687,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
             {solved && word === round[1] && <Check aria-hidden="true" className="absolute right-1 top-1 z-10 h-6 w-6 rounded-full bg-green-700 p-1 text-white" />}
-            <span className="sound-play-picture-art grid aspect-square w-[85%] max-w-36 shrink-0 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
+            <span className="sound-play-picture-art grid aspect-square w-[85%] max-w-36 shrink-0 grid-cols-1 grid-rows-1 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>img]:object-center [&>span]:min-w-0 [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
             {environmental ? <span aria-hidden="true" className="flex items-center justify-center text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="flex items-center justify-center text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
             </span>
             {(!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}

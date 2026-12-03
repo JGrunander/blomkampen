@@ -17,9 +17,15 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   expect(bounds!.x).toBeGreaterThanOrEqual(0);
   expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(viewport.width);
   const title=await page.locator('.game-about-trigger').boundingBox();
-  const info=await page.locator('.game-info-badge').boundingBox();
+  const infoButton=page.getByRole('button',{name:'Om Blomkampen',exact:true});
+  const info=await infoButton.boundingBox();
   expect(info!.y+info!.height).toBeLessThan(title!.y);
-  expect(info!.width).toBeLessThanOrEqual(18);
+  expect(info!.width).toBeLessThanOrEqual(21);
+  expect(Math.abs(info!.x+info!.width-(title!.x+title!.width))).toBeLessThan(info!.width);
+  await infoButton.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(infoButton).toBeFocused();
   await expect(page.locator('.size-magnifier')).toBeVisible();
   await expect(page.locator('.teacher-flower-letter')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

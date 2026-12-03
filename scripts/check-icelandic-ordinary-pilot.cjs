@@ -75,6 +75,20 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
   assert.equal(proposal.additions.length, links.entryIds.length);
   assert.equal(proposal.clueChanges.length, links.entryIds.length);
   assert.equal(proposal.translationLinkChanges.length, links.entryIds.length);
+  const forms = new Map(proposal.pendingAnswerForms.map(form => [form.entryId, form]));
+  assert.equal(forms.size, 20);
+  assert.equal(forms.get('is.ordinary.03.26').fields.verbForm, 'infinitive');
+  const weak = sourceById.get('is.ordinary.04.27');
+  assert.equal(weak.displayWord, 'VEIKUR');
+  assert.equal(weak.level, 'medium');
+  assert.doesNotMatch(weak.vagueHint, /\bveik/iu);
+  assert.deepEqual(forms.get(weak.entryId).fields, {
+    grammaticalCase: 'nominative',
+    adjectiveDegree: 'positive',
+    adjectiveInflection: 'strong',
+    answerFormInstruction: weak.answerFormInstruction,
+    answerFormInstructions: weak.answerFormInstructions,
+  });
 
   const additions = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
   const reverseClues = new Map(proposal.clueChanges.map(({ entryId, after }) => [entryId, after]));
@@ -103,13 +117,29 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
     assert.deepEqual(answer.categoryIds, source.categoryIds, id);
     assert.equal(answer.difficulty, source.level, id);
     assert.equal(answer.partOfSpeech, peer.partOfSpeech, id);
+    assert.equal(answer.grammaticalGender, source.grammaticalGender, id);
+    assert.equal(answer.grammaticalNumber, source.grammaticalNumber, id);
+    assert.deepEqual(answer.answerFormInstructions, source.answerFormInstructions, id);
     assert.notEqual(answer.conceptId, peer.conceptId, id);
     const { is, ...previousLinks } = peer.translationEntryIds;
     assert.equal(is, id);
     assert.deepEqual(previousLinks, originalById.get(peer.entryId).translationEntryIds ?? {}, id);
     assert.equal(equivalentEntry(lookup, answer, 'sv')?.entryId, peer.entryId, id);
     assert.equal(equivalentEntry(lookup, peer, 'is')?.entryId, answer.entryId, id);
-    assert.deepEqual(exerciseHint(lookup, answer, 'sv'), source.hintTranslations.sv, id);
+    for (const [language, pair] of Object.entries({
+      is: {hint: source.hint, vagueHint: source.vagueHint}, ...source.hintTranslations,
+    })) {
+      const instruction = source.answerFormInstructions?.[language];
+      const shown = exerciseHint(lookup, answer, language);
+      assert.deepEqual(shown, instruction ? {
+        hint: pair.hint + '\n' + instruction,
+        vagueHint: pair.vagueHint + '\n' + instruction,
+      } : pair, `${id}/${language}`);
+      if (instruction) {
+        const words = instruction.normalize('NFC').toLocaleUpperCase('is').match(/[\p{L}\p{M}]+/gu) ?? [];
+        assert.ok(!words.includes(source.displayWord), `${id}/${language} instruction discloses the answer`);
+      }
+    }
     assert.deepEqual(exerciseHint(lookup, peer, 'is'), { hint: source.hint, vagueHint: source.vagueHint }, id);
   }
 
@@ -120,5 +150,6 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
   assert.deepEqual(repeat.additions, []);
   assert.deepEqual(repeat.clueChanges, []);
   assert.deepEqual(repeat.translationLinkChanges, []);
+  assert.deepEqual(repeat.pendingAnswerForms, proposal.pendingAnswerForms);
   assert.deepEqual(repeat.unchanged, [...links.entryIds].sort());
 });

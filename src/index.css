@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&family=Nunito:wght@400;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -202,10 +202,10 @@
 
 /* A single set of proportions for the heading and both flower controls. */
 .word-game-shell .game-title-row {
-  --title-scale: 1.2;
+  --title-scale: calc(1.2 * 1.15);
   --title-font-size: clamp(20px, 4vw, 52px);
   --title-flower-size: clamp(38px, 8vw, 56px);
-  --title-gap: 8px;
+  --title-gap: 4px;
   --title-info-size: clamp(15px, 2.25vw, 23.4px);
   gap: calc(var(--title-gap) * var(--title-scale));
   line-height: 1;
@@ -232,15 +232,13 @@
 .word-game-shell .game-title-row .game-info-badge {
   width: calc(var(--title-info-size) * var(--title-scale));
   height: calc(var(--title-info-size) * var(--title-scale));
-  top: calc(-12px * var(--title-scale));
-  right: calc(-12px * var(--title-scale));
+  top: 0;
+  right: 0;
+  transform: translate(15%, -55%);
 }
 
 /* Enlarge the heading and both flower controls on tablet and desktop layouts. */
 @media (min-width: 768px) {
-  .word-game-shell .game-title-row {
-    --title-gap: 9px;
-  }
   .word-game-shell .game-title-row .parklek-title span {
     font-size: calc(var(--title-font-size) * var(--title-scale) * 1.15);
   }
@@ -531,13 +529,14 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 @media (max-width: 767px) and (orientation: portrait) {
  .word-game-shell .title-block { width: 100%; }
  .word-game-shell .game-title-row {
-  --title-font-size: clamp(20px, 7vw, 50px);
-  --title-flower-size: clamp(37px, 15vw, 62px);
+  --title-font-size: min(clamp(20px, 7vw, 50px), 6.4vw);
+  --title-flower-size: min(clamp(37px, 15vw, 62px), 12vw);
+  --title-info-size: min(15px, 4vw);
   --title-gap: 3px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  width: calc(100vw - 24px);
-  max-width: none;
+  width: max-content;
+  max-width: calc(100% - 24px);
   padding-top: 18px;
  }
  .word-game-shell .game-title-row .game-about-trigger { width: 100%; min-width: 0; letter-spacing: 0; }
@@ -547,10 +546,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   animation: none;
  }
  .word-game-shell .game-title-row .game-info-badge {
-  top: auto;
-  bottom: calc(100% + 1px);
-  right: 0;
-  transform: translateX(50%);
+  transform: translate(15%, -105%);
  }
 }
 
@@ -876,8 +872,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .word-game-shell .game-title-row .game-info-badge {
-    width: 18.954px;
-    height: 18.954px;
+    width: calc(18.954px * 1.15);
+    height: calc(18.954px * 1.15);
     box-shadow: 0 0 5px 1px rgb(35 158 255 / .45), 0 0 9px 2px rgb(35 158 255 / .2);
   }
 }
@@ -1073,7 +1069,6 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 }
 .bornholm-category-trigger.bornholm-category-trigger { background: linear-gradient(145deg, #fff0d9, #ffd6b8); }
 .bornholm-category-trigger > span { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
-.bornholm-category-icon { font-size: 1.8rem; line-height: 1; }
 .bornholm-mode-trigger.bornholm-mode-trigger { background: linear-gradient(145deg, #f4e5ff, #e6cef6); }
 .bornholm-picker-chevron, .bornholm-category-trigger > svg { width: 22px; height: 22px; flex-shrink: 0; stroke-width: 3; }
 .bornholm-mode-trigger[data-state="open"] .bornholm-picker-chevron,
@@ -1103,7 +1098,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 @media (max-width: 420px) {
   .bornholm-picker-pill.bornholm-picker-pill { font-size: .875rem; gap: .35rem; padding-inline: .6rem; }
   .bornholm-picker-chevron, .bornholm-category-trigger > svg { width: 18px; height: 18px; }
-  .bornholm-category-icon, .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
+  .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
 }
 
 
@@ -1117,7 +1112,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
     width: 192px;
     max-width: 192px;
     margin: 0;
-    z-index: 80;
+    z-index: 110;
   }
 }
 @media (min-width: 1024px) {
@@ -1572,6 +1567,10 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   }
 }
 
+.hint-clue-text {
+  font-family: 'Atkinson Hyperlegible Next', 'Nunito', sans-serif;
+}
+
 /* Clue card stays inside the title, including both title flowers. */
 @media (min-width: 768px) {
   .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .hint-shell.hint-shell {
@@ -1587,42 +1586,64 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   font-size: clamp(0.75rem, 2.4vw, 1.00625rem);
 }
 
-/* Portrait phones: keep the three ordinary game selectors on one compact row.
-   Shared/teacher and special-category menus keep their existing layout.
-   Each trigger retains a 44px tap target; popover panels are not resized. */
+/* Match the language controls to the game settings button in the header. */
+.word-game-shell .menu-row {
+  --menu-label-size: 1rem;
+  --menu-icon-size: 1.5rem;
+  --menu-control-height: 3.125rem;
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button {
+  height: auto;
+  min-height: var(--menu-control-height);
+  font-size: var(--menu-label-size);
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button > span:first-child {
+  font-size: inherit !important;
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button > svg[role="img"],
+.word-game-shell .menu-row > .language-flag-selector .clue-language-symbol {
+  width: auto !important;
+  height: var(--menu-icon-size) !important;
+  font-size: var(--menu-icon-size);
+  line-height: 1;
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button > svg[data-word-flag="pole"] {
+  height: calc(var(--menu-icon-size) * 1.1) !important;
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button > svg[aria-hidden="true"] {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .word-game-shell .menu-row {
+    --menu-label-size: 1.125rem;
+    --menu-icon-size: 1.75rem;
+    --menu-control-height: 3.625rem;
+  }
+}
+
+/* Keep the phone controls compact and allow wrapping when labels need room. */
 @media (max-width: 600px) and (orientation: portrait) {
   .word-game-shell[data-game-mode="word"] .menu-row.menu-row:has(> .language-flag-selector):not(:has(a)):not(:has([data-testid="mistake-mode-toggle"])) {
     width: 100%;
     max-width: 100%;
     zoom: 1 !important;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
     gap: clamp(2px, .7vw, 4px);
   }
-  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector {
-    flex-wrap: nowrap;
-    flex: 0 1 auto;
-    min-width: 0;
-    gap: 2px;
-  }
-  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > span {
-    white-space: nowrap;
-    font-size: clamp(9px, 2.5vw, 11px);
-    line-height: 1.1;
-  }
-  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > button {
-    min-height: 44px;
-    min-width: 0;
+  .word-game-shell[data-game-mode="word"] .menu-row > .language-flag-selector > button {
     padding-inline: 4px;
     gap: 2px;
-    font-size: 12px;
-    flex-shrink: 1;
   }
-  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > button svg {
-    width: 12px;
-    height: 12px;
+  .word-game-shell[data-game-mode="word"] .menu-row > .language-flag-selector > button > svg[aria-hidden="true"] {
     margin-left: 0;
-    flex-shrink: 0;
   }
   .word-game-shell[data-game-mode="word"] .menu-row .category-picker-trigger.category-picker-trigger {
     min-width: 0;
@@ -1987,17 +2008,17 @@ button[data-undo-glow="true"] > svg {
 
 /* Allocate the landscape word round's spare height above its bottom-anchored keyboard. */
 @media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
-  .word-game-shell[data-game-mode="word"] .game-title-row .game-info-badge {
-    right: -5px;
+  .word-game-shell[data-game-mode="word"] {
+    --word-landscape-spacing-budget: max(0px, calc(100dvh - 642px));
   }
 
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout {
-    padding-block-start: clamp(6px, 1.2dvh, 12px);
+    padding-block-start: min(clamp(6px, 1.2dvh, 12px), calc(.18 * var(--word-landscape-spacing-budget)));
   }
 
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout > .contents::before {
     flex-grow: 0.6;
-    min-height: clamp(8px, 1.3dvh, 14px);
+    min-height: min(clamp(8px, 1.3dvh, 14px), calc(.20 * var(--word-landscape-spacing-budget)));
   }
 
   .word-game-shell[data-game-mode="word"][data-screen-layout="large"] .game-area.game-area:has(> .answer-and-mistakes):has(> [data-game-keyboard] .main-keyboard-controls) {
@@ -2005,7 +2026,7 @@ button[data-undo-glow="true"] > svg {
   }
 
   .word-game-shell[data-game-mode="word"] .game-area > .answer-and-mistakes ~ [data-game-keyboard] .main-keyboard-controls {
-    padding-block: clamp(18px, 2.8dvh, 28px);
+    padding-block: min(clamp(18px, 2.8dvh, 28px), calc(.35 * var(--word-landscape-spacing-budget)));
   }
 }
 
@@ -2039,6 +2060,11 @@ button[data-undo-glow="true"] > svg {
   flex-shrink: 0;
 }
 
+/* Share the free space below the flower around the question and its controls. */
+.word-game-shell[data-fullscreen][data-size-mode="auto"] [data-object-sound] > .sound-play-picture-grid {
+  margin-block-start: auto;
+}
+
 /* Responsive layout phase 1: use viewport space for playable controls before
    allocating elastic gaps. Scope to automatic large-screen layouts. */
 @media (min-width:768px) and (min-height:500px) {
@@ -2057,6 +2083,13 @@ button[data-undo-glow="true"] > svg {
  .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card { min-height:clamp(136px, 23vh, 260px); }
  .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-art { max-width:clamp(7.65rem, 17vh, 13rem); }
  .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-task { font-size:clamp(1.32rem,3.3vh,2.4rem); }
+}
+
+/* Preserve clue and input sizes by using the compact flower in short text rounds. */
+@media (min-width: 768px) and (min-height: 500px) and (max-height: 700px) and (orientation: landscape) {
+  .word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="word"] .hint-flower-group.text-word-layout {
+    --fit-flower-scale: .75;
+  }
 }
 
 /* Shared bottom anchor for beginner and sign/drag rounds. */

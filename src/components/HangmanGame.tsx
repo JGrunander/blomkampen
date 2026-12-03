@@ -539,7 +539,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const gameContentRef = useRef<HTMLDivElement>(null);
   const gameFrameRef = useRef<HTMLDivElement>(null);
   useClueTitleWidth(gameContentRef, `${language}:${soundPlay}:${hasCustomWords}`);
-  const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${soundPlay ? soundPlayMode : "word"}:${language}`, soundPlay ? "sound" : "word");
+  const canonicalCategory = extractCategoryName(currentWord.category);
+  const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
+  const fitLayout = soundPlay ? soundPlayMode : isSignAlphabet
+    ? `sign-alphabet:${toddlerInputMode ?? (signAlphabetDragMode ? "drag" : "keyboard")}`
+    : "word";
+  const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${fitLayout}:${language}`, soundPlay ? "sound" : "word");
   const activeViewScale = autoView ? screenFit.autoScale : manualViewScale;
   activeScaleRef.current = activeViewScale;
   const previousSoundPlay = useRef(soundPlay);
@@ -685,7 +690,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   
   const inputLanguage = exerciseInputLanguage(currentWord, language);
   const answerLanguage = icelandicWord ? 'is' : inputLanguage;
-  const canonicalCategory = extractCategoryName(currentWord.category);
   const isEmptyWord = currentWord.word.length === 0;
   const keepAnswerTogether = currentWord.categoryIds?.includes("hogskoleprovet-sv") ||
     Array.from(currentWord.word.normalize("NFC")).length > 24;
@@ -696,7 +700,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       wordMatchesFilter(word, wordFilter) && gameplayWordLevel(word, icelandicWord ? 'is' : 'sv') === level)
     : eligibleGameplayWords(availableWords(language), level, language, wordFilter).length > 0;
   const gameWon = isWordSolved(currentWord.word,guessedLetters);
-  const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
   // Drag & drop is available ONLY for Babblarna and fingerspelling letters.
   const dragEligible = canUseDragDrop(canonicalCategory);
   const isSignCategory = isSignAlphabet || canonicalCategory === "Teckenspråk Vanliga";
@@ -1313,7 +1316,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     .map(option => option.code);
 
   return (
-    <div data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && <GameStartChoice
         language={language}
         onOpenChange={setStartDialogOpen}
@@ -1390,6 +1393,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         className="game-content flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full max-w-6xl origin-top"
         style={{ 
           width: screenFit.logicalWidth,
+          overflowAnchor: isSignAlphabet ? "none" : undefined,
           ...(autoView ? { '--game-anchor-height': `${Math.max(1, screenFit.availableHeight) / (activeViewScale / 100)}px` } : {}),
           maxWidth: 'none',
           position: 'absolute',
