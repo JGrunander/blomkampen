@@ -16,6 +16,6 @@ it('keeps all300 legacy words and their compound/sound parts unchanged',()=>{
 });
 it('does not put ambiguous animal or basket families together in any memory round',()=>{
  for(const [a,b]of [['får','lamm'],['hjort','ren'],['korg','svampkorg']])expect(soundPictureContrastKey(a)).toBe(soundPictureContrastKey(b));
- const rounds=playableSoundRounds('sv','memory');expect(rounds).toHaveLength(5555);
+ const rounds=playableSoundRounds('sv','memory');expect(rounds).toHaveLength(5559);
  for(const r of rounds){expect(new Set(r[2].map(soundPictureContrastKey)).size).toBe(3);expect(r[3]!.sequence![r[3]!.position!]).toBe(r[1]);}
 });

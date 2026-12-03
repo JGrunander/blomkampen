@@ -12,12 +12,22 @@ const sources: readonly {meta:{language:string;mode:string};entries:SourceRow[]}
 export const reviewedSwedishMemoryIds: readonly string[] = selection.ids;
 export function reviewedSwedishMemoryRounds(mode?: PositionMode): SoundPlayRound[] {
  const selected=new Set(reviewedSwedishMemoryIds), seen=new Set<string>(), sets=new Set<string>();
+ const corrections=new Map(selection.corrections.map(c=>[c.id,c] as const));
+ if(corrections.size!==selection.corrections.length||selection.corrections.some(c=>!selected.has(c.id))) throw new Error("Invalid Swedish memory correction selection");
  if(selected.size!==reviewedSwedishMemoryIds.length) throw new Error("Duplicate Swedish memory selection");
  const result:SoundPlayRound[]=[];
  for(const bank of sources){
   if(bank.meta.language!=="sv"||bank.meta.mode!=="memory") throw new Error("Wrong Swedish memory bank");
-  for(const row of bank.entries){
-   if(!selected.has(row.id)) continue;
+  for(const source of bank.entries){
+   if(!selected.has(source.id)) continue;
+   const fix=corrections.get(source.id);
+   let row=source;
+   if(fix){
+    if(fix.from===source.correctAnswer||source.spokenSequence.filter(w=>w===fix.from).length!==1||source.choices.filter(w=>w===fix.from).length!==1||source.choices.includes(fix.to)||soundPlayPictures[fix.to]!==fix.picture) throw new Error("Invalid Swedish memory correction: "+source.id);
+    const replace=(word:string)=>word===fix.from?fix.to:word;
+    const spokenSequence=source.spokenSequence.map(replace);
+    row={...source,spokenSequence,choices:source.choices.map(replace),pictureChoices:source.pictureChoices.map(p=>p.word===fix.from?{word:fix.to,picture:fix.picture}:p),spokenPrompt:source.visibleQuestion+" "+spokenSequence.join(". ")+"."};
+   }
    const seq=row.spokenSequence, p=row.correctPosition, choices=row.choices;
    const kind:PositionMode=p===0?"first":p===seq.length-1?"last":"middle";
    const question="Vilket ord hörde du "+(kind==="first"?"först":kind==="last"?"sist":"i mitten")+"?";
