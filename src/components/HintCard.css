@@ -2,8 +2,9 @@
 .word-game-shell .game-hint-card.game-hint-card[data-clue-design="3c"] {
   box-sizing: border-box;
   min-width: 0;
-  width: calc(100% - 1rem);
-  max-width: 56rem;
+  width: fit-content;
+  max-width: min(56rem, calc(100% - 1rem));
+  margin-inline: auto;
   padding: .65rem .85rem;
   border: 1px solid #d8d0c9;
   border-inline-start: 5px solid #36c9b7;
