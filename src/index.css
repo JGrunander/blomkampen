@@ -202,10 +202,10 @@
 
 /* A single set of proportions for the heading and both flower controls. */
 .word-game-shell .game-title-row {
-  --title-scale: 1.2;
+  --title-scale: calc(1.2 * 1.15);
   --title-font-size: clamp(20px, 4vw, 52px);
   --title-flower-size: clamp(38px, 8vw, 56px);
-  --title-gap: 8px;
+  --title-gap: 4px;
   --title-info-size: clamp(15px, 2.25vw, 23.4px);
   gap: calc(var(--title-gap) * var(--title-scale));
   line-height: 1;
@@ -232,15 +232,13 @@
 .word-game-shell .game-title-row .game-info-badge {
   width: calc(var(--title-info-size) * var(--title-scale));
   height: calc(var(--title-info-size) * var(--title-scale));
-  top: calc(-12px * var(--title-scale));
-  right: calc(-12px * var(--title-scale));
+  top: 0;
+  right: 0;
+  transform: translate(15%, -55%);
 }
 
 /* Enlarge the heading and both flower controls on tablet and desktop layouts. */
 @media (min-width: 768px) {
-  .word-game-shell .game-title-row {
-    --title-gap: 9px;
-  }
   .word-game-shell .game-title-row .parklek-title span {
     font-size: calc(var(--title-font-size) * var(--title-scale) * 1.15);
   }
@@ -531,13 +529,14 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 @media (max-width: 767px) and (orientation: portrait) {
  .word-game-shell .title-block { width: 100%; }
  .word-game-shell .game-title-row {
-  --title-font-size: clamp(20px, 7vw, 50px);
-  --title-flower-size: clamp(37px, 15vw, 62px);
+  --title-font-size: min(clamp(20px, 7vw, 50px), 6.4vw);
+  --title-flower-size: min(clamp(37px, 15vw, 62px), 12vw);
+  --title-info-size: min(15px, 4vw);
   --title-gap: 3px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  width: calc(100vw - 24px);
-  max-width: none;
+  width: max-content;
+  max-width: calc(100% - 24px);
   padding-top: 18px;
  }
  .word-game-shell .game-title-row .game-about-trigger { width: 100%; min-width: 0; letter-spacing: 0; }
@@ -545,12 +544,6 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   font-size: var(--portrait-title-size, calc(var(--title-font-size) * var(--title-scale)));
   margin-inline: 0;
   animation: none;
- }
- .word-game-shell .game-title-row .game-info-badge {
-  top: auto;
-  bottom: calc(100% + 1px);
-  right: 0;
-  transform: translateX(50%);
  }
 }
 
@@ -876,8 +869,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .word-game-shell .game-title-row .game-info-badge {
-    width: 18.954px;
-    height: 18.954px;
+    width: calc(18.954px * 1.15);
+    height: calc(18.954px * 1.15);
     box-shadow: 0 0 5px 1px rgb(35 158 255 / .45), 0 0 9px 2px rgb(35 158 255 / .2);
   }
 }
@@ -2007,10 +2000,6 @@ button[data-undo-glow="true"] > svg {
 @media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
   .word-game-shell[data-game-mode="word"] {
     --word-landscape-spacing-budget: max(0px, calc(100dvh - 642px));
-  }
-
-  .word-game-shell[data-game-mode="word"] .game-title-row .game-info-badge {
-    right: -5px;
   }
 
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout {
