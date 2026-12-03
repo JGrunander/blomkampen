@@ -1589,7 +1589,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             onToddlerInputModeChange={setToddlerInputMode}
           />}
           </div></div>
-          {landscapeClue && !soundPlay && showHint && displayedHint && (
+          {!soundPlay && showHint && displayedHint && (
             <HintLanguageSelector
               available={availableHintLanguages}
               hintLanguage={hintLanguage}
@@ -1617,7 +1617,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               availableHintLanguages={availableHintLanguages}
               hintLanguage={hintLanguage}
               icelandic={pilotClueChoice}
-              onHintLanguageChange={landscapeClue ? undefined : handleHintLanguageChange}
               compactLandscape={landscapeClue}
               showHint={showHint}
             />

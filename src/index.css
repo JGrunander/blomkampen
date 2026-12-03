@@ -2177,3 +2177,41 @@ button[data-undo-glow="true"] > svg {
     transform-origin: top left;
   }
 }
+
+/* Keep the clue-language picker beside settings on narrow phones. */
+@media (max-width: 600px) {
+  .word-game-shell[data-game-mode="word"] .menu-row.menu-row:has(> [data-flag-style="crayon"]) {
+    zoom: 1 !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(2px, 1vw, 6px);
+    --menu-icon-size: 1.125rem;
+    --menu-control-height: 44px;
+  }
+  .menu-row:has(> [data-flag-style="crayon"]) > div > button[aria-expanded] {
+    padding-inline: clamp(4px, 1vw, 8px);
+    font-size: clamp(.8rem, 3.4vw, 1rem);
+    gap: 3px;
+  }
+  .menu-row:has(> [data-flag-style="crayon"]) > div > button[aria-expanded] > svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 480px) {
+  .word-game-shell .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 1px 3px;
+    min-width: 44px;
+    line-height: 1;
+  }
+  .word-game-shell .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button > span:first-child {
+    grid-column: 1 / -1;
+    font-size: .75rem !important;
+  }
+  .word-game-shell .menu-row > .language-flag-selector .clue-language-symbol {
+    display: none;
+  }
+}
