@@ -119,13 +119,27 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
     assert.equal(answer.partOfSpeech, peer.partOfSpeech, id);
     assert.equal(answer.grammaticalGender, source.grammaticalGender, id);
     assert.equal(answer.grammaticalNumber, source.grammaticalNumber, id);
+    assert.deepEqual(answer.answerFormInstructions, source.answerFormInstructions, id);
     assert.notEqual(answer.conceptId, peer.conceptId, id);
     const { is, ...previousLinks } = peer.translationEntryIds;
     assert.equal(is, id);
     assert.deepEqual(previousLinks, originalById.get(peer.entryId).translationEntryIds ?? {}, id);
     assert.equal(equivalentEntry(lookup, answer, 'sv')?.entryId, peer.entryId, id);
     assert.equal(equivalentEntry(lookup, peer, 'is')?.entryId, answer.entryId, id);
-    assert.deepEqual(exerciseHint(lookup, answer, 'sv'), source.hintTranslations.sv, id);
+    for (const [language, pair] of Object.entries({
+      is: {hint: source.hint, vagueHint: source.vagueHint}, ...source.hintTranslations,
+    })) {
+      const instruction = source.answerFormInstructions?.[language];
+      const shown = exerciseHint(lookup, answer, language);
+      assert.deepEqual(shown, instruction ? {
+        hint: pair.hint + '\n' + instruction,
+        vagueHint: pair.vagueHint + '\n' + instruction,
+      } : pair, `${id}/${language}`);
+      if (instruction) {
+        const words = instruction.normalize('NFC').toLocaleUpperCase('is').match(/[\p{L}\p{M}]+/gu) ?? [];
+        assert.ok(!words.includes(source.displayWord), `${id}/${language} instruction discloses the answer`);
+      }
+    }
     assert.deepEqual(exerciseHint(lookup, peer, 'is'), { hint: source.hint, vagueHint: source.vagueHint }, id);
   }
 

@@ -18,6 +18,8 @@ export interface ContentEntry {
   acceptedAnswers: string[];
   hint: string;
   hintTranslations?: Partial<Record<ContentLanguage,{hint:string;vagueHint?:string}>>;
+  /** Instructions for the form of this answer, written in the selected clue language. */
+  answerFormInstructions?: Partial<Record<ContentLanguage | "is", string>>;
   clueTemplate?: 'wordclass-context';
   /** Meaning support is independent of the native exercise sentence. */
   supportClueKey?: string;
@@ -166,6 +168,14 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
       if (typeof e.lyricPrompt === 'string' && typeof e.acceptedAnswers?.[0] === 'string' &&
           e.lyricPrompt.normalize('NFC').toLocaleUpperCase().includes(e.acceptedAnswers[0].normalize('NFC').toLocaleUpperCase()))
           fail('lyricPrompt','The visible song line gives away the answer',id);
+    }
+    if (e.answerFormInstructions !== undefined) {
+      const instructions = e.answerFormInstructions;
+      if (e.exerciseType !== 'vocabulary' || !instructions || typeof instructions !== 'object' || Array.isArray(instructions) ||
+          [e.language, ...Object.keys(e.hintTranslations ?? {})].some(language => !Object.hasOwn(instructions, language)) ||
+          Object.entries(instructions).some(([language, text]) => !languageIds.includes(language) || typeof text !== 'string' || !text.trim())) {
+        fail('answerFormInstructions', 'Expected vocabulary answer-form instructions in the word and authored clue languages', id);
+      }
     }
     if (typeof e.conceptId !== "string" || !e.conceptId) fail("conceptId", "Missing concept ID", id);
     if (!languageIds.includes(e.language)) fail("language", "Unsupported language", id);

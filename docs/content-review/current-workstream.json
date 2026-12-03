@@ -1942,22 +1942,22 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandicWeakClueAndForms20261203",
+    "latestCheckpoint": "icelandicAnswerFormInstructions20261203",
     "latestVerifiedRun": {
-      "id": "icelandicWeakClueAndForms20261203",
+      "id": "icelandicAnswerFormInstructions20261203",
       "label": "Stora arbetslistan – xx:16",
-      "date": "2026-12-03T11:21:39.904Z",
-      "baseCommit": "9821cf449e18cf892bc1ddaf5cd29c671e3f0b11",
+      "date": "2026-12-03T12:15:59.000Z",
+      "baseCommit": "fbed1ae2353f79a84ec692e9ba9a221c246fdc87",
       "complete": false,
       "stage": "ordinary-source-candidate-not-runtime",
-      "source": "content/source/icelandic-04.json",
-      "scope": "Rättade den vaga isländska ledtråden för is.ordinary.04.27 VEIKUR, där veikindi avslöjade svarsstammen och styrde mot sjukdom. Importplanen bevarar genus och numerus samt visar 20 befintliga källposters väntande svarsformsinstruktioner per ID.",
+      "source": "docs/content-review/icelandic-ordinary-swedish-links.json",
+      "scope": "Kopplade de redan författade svarsformsinstruktionerna för 20 isländska verb och adjektiv till ordets egna ledtrådar. Instruktionen följer ledtrådsspråket och visas bara när svaret kräver den. Kontroll av alla 21 redan länkade käll-ID:n, facit och självständig omvänd ledtrådsriktning.",
       "newEntries": 0,
-      "reviewedPairs": 1,
+      "reviewedPairs": 0,
       "publishedIcelandicEntries": 0,
-      "next": "Slutför oberoende granskning av åttaordspiloten. För det följande 21-ordsblocket ska infinitiv och adjektivets grundform få rätt elevinstruktion i båda ledtrådsriktningarna före aktivering."
+      "next": "Oberoende isländsk språkacceptans för de åtta pilotorden. Efter piloten, provspela de 20 kopplade svarsformerna på båda spelytorna före aktivering. LÆKUR är substantiv och saknar särskild svarsformsinstruktion."
     },
-    "next": "Slutför oberoende granskning av åttaordspiloten. För det följande 21-ordsblocket ska infinitiv och adjektivets grundform få rätt elevinstruktion i båda ledtrådsriktningarna före aktivering.",
+    "next": "Oberoende isländsk språkacceptans för de åtta pilotorden. Efter piloten, provspela de 20 kopplade svarsformerna på båda spelytorna före aktivering. LÆKUR är substantiv och saknar särskild svarsformsinstruktion.",
     "checkpoints": {
       "icelandicWeakClueAndForms20261203": {
         "id": "icelandicWeakClueAndForms20261203",
@@ -2876,6 +2876,20 @@
             "verification": "7277 selected tests/26 files, app TSC, lint, content and production build passed. Own lock could not be verified; draft preserved."
           }
         }
+      },
+      "icelandicAnswerFormInstructions20261203": {
+        "id": "icelandicAnswerFormInstructions20261203",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-03T12:15:59.000Z",
+        "baseCommit": "fbed1ae2353f79a84ec692e9ba9a221c246fdc87",
+        "complete": false,
+        "stage": "ordinary-source-candidate-not-runtime",
+        "source": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "scope": "Kopplade de redan författade svarsformsinstruktionerna för 20 isländska verb och adjektiv till ordets egna ledtrådar. Instruktionen följer ledtrådsspråket och visas bara när svaret kräver den. Kontroll av alla 21 redan länkade käll-ID:n, facit och självständig omvänd ledtrådsriktning.",
+        "newEntries": 0,
+        "reviewedPairs": 0,
+        "publishedIcelandicEntries": 0,
+        "next": "Oberoende isländsk språkacceptans för de åtta pilotorden. Efter piloten, provspela de 20 kopplade svarsformerna på båda spelytorna före aktivering. LÆKUR är substantiv och saknar särskild svarsformsinstruktion."
       }
     }
   },

@@ -85,6 +85,17 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Missing or invalid Swedish or other target clue pair', { sourcePath });
       continue;
     }
+    const answerForm = Object.fromEntries(answerFormFields.filter(field => Object.hasOwn(row, field)).map(field => [field, row[field]]));
+    const instructions = row.answerFormInstructions;
+    if (Object.keys(answerForm).length && (
+      !plainText(row.answerFormInstruction) || !instructions || typeof instructions !== 'object' || Array.isArray(instructions)
+      || instructions.is !== row.answerFormInstruction
+      || Object.entries(instructions).some(([lang, text]) => (lang !== 'is' && !Object.hasOwn(catalogue.languageVariants, lang)) || !plainText(text))
+      || Object.keys(hintTranslations).some(lang => !Object.hasOwn(instructions, lang))
+    )) {
+      reject('Missing or invalid answer-form instruction for the word or clue language', { sourcePath });
+      continue;
+    }
     if (!Array.isArray(row.categoryIds) || !row.categoryIds.length || row.categoryIds.some(id => !categories.has(id))) {
       reject('Missing catalogue category', { sourcePath, categoryIds: row.categoryIds ?? null });
       continue;
@@ -121,6 +132,7 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       displayWord: row.displayWord, acceptedAnswers: row.acceptedAnswers, partOfSpeech: row.partOfSpeech, difficulty: row.level,
       ...(row.grammaticalGender !== undefined && { grammaticalGender: row.grammaticalGender }),
       ...(row.grammaticalNumber !== undefined && { grammaticalNumber: row.grammaticalNumber }),
+      ...(instructions && { answerFormInstructions: instructions }),
       categoryIds: row.categoryIds, ...cluePair, hintTranslations, translationEntryIds: { sv: peer.entryId }, source: sourcePath,
     };
     const existing = entryIds.get(entryId) ?? [];
@@ -128,7 +140,6 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Stable ID already has different catalogue content', { sourcePath });
       continue;
     }
-    const answerForm = Object.fromEntries(answerFormFields.filter(field => Object.hasOwn(row, field)).map(field => [field, row[field]]));
     proposed.push({ entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink, answerForm });
   }
   const proposalsByAnswer = groupBy(proposed, item => normalized(item.candidate.acceptedAnswers[0]));
@@ -144,7 +155,7 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
     if (!clueBefore) report.clueChanges.push({ entryId: peer.entryId, sourceEntryId: entryId, before: null, after: { hint: candidate.hint, vagueHint: candidate.vagueHint } });
     if (decision && previousLink === null) report.translationLinkChanges.push({entryId: peer.entryId, language: 'is', before: null, after: entryId, reviewReference: decision.reviewReference});
   }
-  if (report.pendingAnswerForms.length) report.blockers.push('Map and verify the source answer-form instructions before activation');
+  if (report.pendingAnswerForms.length) report.blockers.push('Verify the mapped answer-form instructions in gameplay before activation');
   report.rejected.sort((a, b) => a.entryId < b.entryId ? -1 : a.entryId > b.entryId ? 1 : 0);
   return report;
 }

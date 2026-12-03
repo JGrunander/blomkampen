@@ -22,7 +22,7 @@ export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language
  const sameLevel=candidates.filter(e=>e.difficulty===source.difficulty);
  return sameLevel.length===1?sameLevel[0]:candidates.length===1?candidates[0]:null;
 }
-export function exerciseHint(bank:ContentPackage,entry:ContentEntry,language:ContentLanguage){
+function meaningHint(bank:ContentPackage,entry:ContentEntry,language:ContentLanguage){
  if(entry.supportClueKey){
   const clue=bank.clueSets?.[entry.supportClueKey]?.[language];
   if(!clue||!entry.exercisePrompt)return null;
@@ -42,3 +42,15 @@ export function exerciseHint(bank:ContentPackage,entry:ContentEntry,language:Con
  return target?{hint:target.hint,vagueHint:target.vagueHint}:null;
 }
 
+export function exerciseHint(bank:ContentPackage,entry:ContentEntry,language:ContentLanguage) {
+  const meaning = meaningHint(bank, entry, language);
+  if (!meaning || !entry.answerFormInstructions) return meaning;
+
+  // The target supplies a clue; the word being answered supplies the required form.
+  const instruction = entry.answerFormInstructions[language];
+  if (!instruction) return null;
+  return {
+    hint: meaning.hint + '\n' + instruction,
+    vagueHint: meaning.vagueHint === undefined ? undefined : meaning.vagueHint + '\n' + instruction,
+  };
+}
