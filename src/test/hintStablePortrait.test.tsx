@@ -19,7 +19,15 @@ it('keeps one category prefix before the clue across content and orientation cha
   expect(container.querySelector('.hint-card-header .hint-category-label')).toBeNull();
   expect(container.querySelectorAll('.hint-category-label')).toHaveLength(1);
   const chip=container.querySelector('.hint-category-prefix')!;
-  expect(container.querySelector('.hint-card-body > p')?.textContent).toMatch(/Mat\s*–\s*Kort ledtråd\./);
+  const category=chip.querySelector('.hint-category-label')!;
+  const divider=chip.querySelector(':scope > [aria-hidden="true"]')!;
+  const clue=container.querySelector('.hint-clue-text')!;
+  expect(container.querySelector('.hint-card-body > p')?.textContent).toMatch(/Mat\s*Kort ledtråd\./);
+  expect(divider).not.toBeNull();
+  expect(divider.className).toContain('border-s');
+  expect(container.querySelectorAll('.hint-category-prefix > [aria-hidden="true"]')).toHaveLength(1);
+  expect(category.compareDocumentPosition(divider) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(divider.compareDocumentPosition(clue) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const replay=container.querySelector('.hint-card-body > p > .hint-read-aloud')!;
   expect(replay).not.toBeNull();
   expect(replay.previousElementSibling?.className).toBe('hint-clue-text');
@@ -42,6 +50,7 @@ it('uses the exercise category ID for decorative artwork without replacing the l
   rerender(<HintCard category="🔍 Något ätbart" hint="En vag ledtråd."/>);
   expect(container.querySelector('[data-clue-category-art]')).toBeNull();
 });
+
 
 
 
