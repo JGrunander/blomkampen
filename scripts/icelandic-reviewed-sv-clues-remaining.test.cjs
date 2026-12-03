@@ -30,3 +30,12 @@ for (const [rows, id, field, clue] of expected) {
     assert.notEqual(entry.hintTranslations.sv.hint, entry.hintTranslations.sv.vagueHint);
   });
 }
+
+test('keeps TE and its clue pair without revealing TE through telauf', () => {
+  const entry = require('../content/source/icelandic-09.json').rows.find(row => row.entryId === 'is.ordinary.09.10');
+  assert.deepEqual(entry.acceptedAnswers, ['TE']);
+  assert.equal(entry.level, 'easy');
+  assert.match(entry.hint, /þurrkuð lauf liggja í heitu vatni/u);
+  assert.match(entry.vagueHint, /Lítill poki/u);
+  assert.doesNotMatch(entry.hint + ' ' + entry.vagueHint, /\bte(?:lauf)?\b/iu);
+});
