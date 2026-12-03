@@ -6,6 +6,7 @@ import {chineseSentenceSource,chineseSyllableSource} from "../content/chineseLis
 import {createSoundPlayDeck,soundRoundIdentity,soundRoundStage} from "../content/soundRoundQueue";
 import { languageOptions } from "../content/languages";
 import { playableSoundRounds } from "../content/playableSoundRounds";
+import { reviewedSwedishMemoryRounds } from "../content/swedishMemoryReviewed";
 import { reviewedSwedishRhymeRounds } from "../content/swedishRhymeReviewed";
 import { localRounds, localSoundPlay } from "../content/localSoundPlay";
 import { englishPictures, englishRounds } from "../content/englishSoundPlay";
@@ -19,7 +20,7 @@ describe("the playable sound game", () => {
     it(`preserves every base round and adds 1000 distinct variants per category in ${code}`, () => {
       const pictures = localSoundPlay(code)?.pictures ?? (code === "en" ? englishPictures : soundPlayPictures);
       for (const mode of ["rhyme", "onset", "blend", "first", "middle", "last"] as const) {
-        const base = code === "sv" ? [...soundPlayRounds.filter(round => soundPlayRoundMode(round[0]) === mode), ...(mode === "rhyme" ? reviewedSwedishRhymeRounds() : [])]
+        const base = code === "sv" ? [...soundPlayRounds.filter(round => soundPlayRoundMode(round[0]) === mode), ...(mode === "rhyme" ? reviewedSwedishRhymeRounds() : mode === "first" || mode === "middle" || mode === "last" ? reviewedSwedishMemoryRounds(mode) : [])]
           : code === "en" ? englishRounds(mode) : localRounds(code, mode);
         const rounds = playableSoundRounds(code, mode);
         const keys = rounds.map(key);
