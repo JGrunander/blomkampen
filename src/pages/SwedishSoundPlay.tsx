@@ -301,7 +301,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         return;
       }
       const syllableParts=activity?.spokenSegments?.join(" … ");
-      const cue = syllableParts ?? brief ?? spokenQuestion;
+      // Reviewed Finnish count segments are facit boundaries, not a synthesis cue.
+      // Let the child hear the natural whole sentence/word before counting.
+      const reviewedFinnishCount = finnish && activity?.oralTaskId && activity?.taps &&
+        (activity.stage === "sentence" || activity.stage === "syllables");
+      const cue = reviewedFinnishCount ? item[0] : syllableParts ?? brief ?? spokenQuestion;
       const spoken = firstInstruction && question !== cue ? question + " … " + cue : cue;
       if (firstInstruction) pendingIntroduction.current = categoryKey;
       void Promise.resolve(speakText(spoken,language)).then(result => {
