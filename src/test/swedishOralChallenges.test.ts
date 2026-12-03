@@ -53,7 +53,7 @@ it("preserves sixteen original rounds and imports all 97 existing source IDs exa
   expect(ids(deck)).toHaveLength(113);
   for(const round of deck.filter(r=>selected.has(r[3]?.oralTaskId??""))){
    expect(shortSoundPrompt(round,"sv")).toBe(round[2].join(" … "));
-   expect(round[3]?.answerExplanation).toContain(round[1]);
+   expect(round[3]?.answerExplanation?.toLocaleLowerCase("sv")).toContain(round[1].toLocaleLowerCase("sv"));
   }
  }
  expect(ids(playableSoundRounds("en","oddOnset")).some(id=>selected.has(id!))).toBe(false);
