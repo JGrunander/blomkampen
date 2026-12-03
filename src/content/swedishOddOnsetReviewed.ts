@@ -10,7 +10,7 @@ const corrections:Readonly<Record<string,readonly string[]>>=selection.correctio
 const phonemes:Readonly<Record<string,string>>=Object.fromEntries(Object.entries(selection.phoneticGroups).flatMap(([sound,words])=>words.split(" ").map(word=>[word,sound])));
 const raw:Row[]=[
  ...first.rows.map(r=>({id:r.id,answer:r.answer,options:r.options,shared:r.sharedInitialSound,odd:r.oddInitialSound})),
- ...third.entries.map(r=>({id:r.id,answer:r.correctAnswer,options:r.choices,shared:r.sharedInitialSoundIPA.replaceAll("/",""),odd:r.oddInitialSoundIPA.replaceAll("/","")})),
+ ...third.entries.map(r=>({id:r.id,answer:r.correctAnswer,options:r.choices,shared:r.sharedInitialSoundIPA.replace(/\//g,""),odd:r.oddInitialSoundIPA.replace(/\//g,"")})),
 ];
 const key=(words:readonly string[])=>JSON.stringify([...words].sort());
 const capital=(s:string)=>s[0].toLocaleUpperCase("sv")+s.slice(1);
