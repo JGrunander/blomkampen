@@ -1,5 +1,5 @@
 import {gameText} from '@/content/gameLocale';
-import './KeyboardLayoutToggle.css';
+import KeyboardLayoutToggle from './KeyboardLayoutToggle';
 import type { ReactNode } from 'react';
 import { createPortal } from "react-dom";
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
@@ -218,18 +218,6 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
 
   const toggleLayout = () => setLayout(prev => prev === "alphabetical" ? "qwerty" : "alphabetical");
 
-  const getToggleText = () => {
-    const kbLabel = gameText(language, "Tangentbord", "Keyboard", "Тастатура");
-    const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
-    const activeAbcClass = "px-2 py-0.5 text-white font-extrabold text-[13px] sm:text-base rounded-lg bg-[#00a651]";
-    const activeKbClass = "ml-0.5 px-2 py-0.5 border border-solid border-[#00a651]/70 rounded-lg text-white font-extrabold text-[13px] sm:text-base bg-[#00a651]";
-    const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
-    const inactiveKbClass = "ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
-    return layout === "alphabetical"
-      ? <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></>
-      : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
-  };
-
   let cumulativeIndex = 0;
 
   return (
@@ -294,14 +282,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
           >
             {/* Layout toggle + Sign toggle */}
             <div className={`${newWordControl ? "main-keyboard-controls drag-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5 ${alphabetRound ? "" : "mb-0.5 sm:mb-2"}`}>
-              <motion.button
-                onClick={toggleLayout}
-                className="drag-keyboard-layout-switch flex items-center justify-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {getToggleText()}
-              </motion.button>
+              <KeyboardLayoutToggle language={language} layout={layout} onToggle={toggleLayout} />
               {newWordControl}
               {onBackToModePicker && (
                 <motion.button
