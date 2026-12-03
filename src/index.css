@@ -1587,42 +1587,60 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   font-size: clamp(0.75rem, 2.4vw, 1.00625rem);
 }
 
-/* Portrait phones: keep the three ordinary game selectors on one compact row.
-   Shared/teacher and special-category menus keep their existing layout.
-   Each trigger retains a 44px tap target; popover panels are not resized. */
+/* Match the language controls to the game settings button in the header. */
+.word-game-shell .menu-row {
+  --menu-label-size: 1rem;
+  --menu-icon-size: 1.5rem;
+  --menu-control-height: 3.125rem;
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button {
+  height: auto;
+  min-height: var(--menu-control-height);
+  font-size: var(--menu-label-size);
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button > span:first-child {
+  font-size: inherit !important;
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button > svg[role="img"],
+.word-game-shell .menu-row > .language-flag-selector .clue-language-symbol {
+  width: auto !important;
+  height: var(--menu-icon-size) !important;
+  font-size: var(--menu-icon-size);
+  line-height: 1;
+}
+
+.word-game-shell .menu-row > .language-flag-selector > button > svg[aria-hidden="true"] {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .word-game-shell .menu-row {
+    --menu-label-size: 1.125rem;
+    --menu-icon-size: 1.75rem;
+    --menu-control-height: 3.625rem;
+  }
+}
+
+/* Keep the phone controls compact and allow wrapping when labels need room. */
 @media (max-width: 600px) and (orientation: portrait) {
   .word-game-shell[data-game-mode="word"] .menu-row.menu-row:has(> .language-flag-selector):not(:has(a)):not(:has([data-testid="mistake-mode-toggle"])) {
     width: 100%;
     max-width: 100%;
     zoom: 1 !important;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
     gap: clamp(2px, .7vw, 4px);
   }
-  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector {
-    flex-wrap: nowrap;
-    flex: 0 1 auto;
-    min-width: 0;
-    gap: 2px;
-  }
-  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > span {
-    white-space: nowrap;
-    font-size: clamp(9px, 2.5vw, 11px);
-    line-height: 1.1;
-  }
-  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > button {
-    min-height: 44px;
-    min-width: 0;
+  .word-game-shell[data-game-mode="word"] .menu-row > .language-flag-selector > button {
     padding-inline: 4px;
     gap: 2px;
-    font-size: 12px;
-    flex-shrink: 1;
   }
-  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > button svg {
-    width: 12px;
-    height: 12px;
+  .word-game-shell[data-game-mode="word"] .menu-row > .language-flag-selector > button > svg[aria-hidden="true"] {
     margin-left: 0;
-    flex-shrink: 0;
   }
   .word-game-shell[data-game-mode="word"] .menu-row .category-picker-trigger.category-picker-trigger {
     min-width: 0;
