@@ -118,7 +118,9 @@ const HintCard = ({
   const categoryControl = (
         <span className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
           {category && (
-            <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
+            <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}
+              style={{ color: "#176d69", fontWeight: 800 }}
+            >
               {(() => {
                 const cat = thematicCategories.find(c => c.key === category);
                 return <CategoryLabel categoryKey={cat?.key} label={cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category} />;
@@ -227,7 +229,18 @@ const HintCard = ({
             className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
             lang={hintLanguage || language}
           >
-            {category && <span className="hint-category-prefix">{categoryControl}{showHint && hint ? " – " : ""}</span>}
+            {category && (
+              <span className="hint-category-prefix">
+                {categoryControl}
+                {showHint && hint && (
+                  <span
+                    aria-hidden="true"
+                    className="mx-[0.42em] inline-block h-[0.85em] border-s border-[#b8c2c2] align-[-0.06em]"
+                  />
+                )}
+              </span>
+            )}
+            {category && showHint && hint && " "}
             {showHint && hint && <span className="hint-clue-text" lang={hintLanguage || language}>{hint}</span>}
             {audioControl && <> {audioControl}</>}
           </p>
