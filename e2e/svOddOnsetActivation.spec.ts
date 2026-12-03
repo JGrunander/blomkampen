@@ -74,8 +74,11 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   for(let i=0;i<3;i++){
    const before=(await calls()).length;
    await replays.nth(i).click();
-   await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
-   expect(norm((await calls()).at(-1)!.text)).toBe(words[i]);
+   // The automatic full-round cue can arrive while a picture replay starts.
+   // Require the actual new single-picture utterance, not merely any speech event.
+   await expect.poll(async()=> (await calls()).slice(before).some(call=>call.lang==="sv-SE" && norm(call.text)===words[i])).toBe(true);
+   const emitted=(await calls()).slice(before);
+   expect(emitted.filter(call=>!call.text.includes("…")).map(call=>({text:norm(call.text),lang:call.lang}))).toEqual([{text:words[i],lang:"sv-SE"}]);
   }
   const right=words.indexOf(row!.answer),wrong=words.findIndex(w=>w!==row!.answer);
   await cards.nth(wrong).click();

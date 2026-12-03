@@ -545,6 +545,9 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   margin-inline: 0;
   animation: none;
  }
+ .word-game-shell .game-title-row .game-info-badge {
+  transform: translate(15%, -105%);
+ }
 }
 
 /* Landscape: use the card width and share remaining space equally between items.
@@ -1066,7 +1069,6 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 }
 .bornholm-category-trigger.bornholm-category-trigger { background: linear-gradient(145deg, #fff0d9, #ffd6b8); }
 .bornholm-category-trigger > span { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
-.bornholm-category-icon { font-size: 1.8rem; line-height: 1; }
 .bornholm-mode-trigger.bornholm-mode-trigger { background: linear-gradient(145deg, #f4e5ff, #e6cef6); }
 .bornholm-picker-chevron, .bornholm-category-trigger > svg { width: 22px; height: 22px; flex-shrink: 0; stroke-width: 3; }
 .bornholm-mode-trigger[data-state="open"] .bornholm-picker-chevron,
@@ -1096,7 +1098,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 @media (max-width: 420px) {
   .bornholm-picker-pill.bornholm-picker-pill { font-size: .875rem; gap: .35rem; padding-inline: .6rem; }
   .bornholm-picker-chevron, .bornholm-category-trigger > svg { width: 18px; height: 18px; }
-  .bornholm-category-icon, .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
+  .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
 }
 
 
@@ -1110,7 +1112,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
     width: 192px;
     max-width: 192px;
     margin: 0;
-    z-index: 80;
+    z-index: 110;
   }
 }
 @media (min-width: 1024px) {
@@ -1929,11 +1931,11 @@ button[data-undo-glow="true"] > svg {
 
 /* Tablet landscape: language selection lives in the settings row. */
 .word-game-shell[data-compact-clue="true"] .hint-shell.hint-shell {
-  width: min(100%, 66rem);
-  max-width: 100% !important;
+  width: fit-content;
+  max-width: min(100%, 66rem) !important;
 }
 .word-game-shell[data-compact-clue="true"] .game-hint-card.game-hint-card[data-clue-design="3c"] {
-  width: 100%;
+  width: max-content;
   max-width: 100%;
   padding: .5rem .75rem;
 }
@@ -2056,6 +2058,11 @@ button[data-undo-glow="true"] > svg {
 }
 .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > :not([data-testid="sound-play-focus"]) {
   flex-shrink: 0;
+}
+
+/* Share the free space below the flower around the question and its controls. */
+.word-game-shell[data-fullscreen][data-size-mode="auto"] [data-object-sound] > .sound-play-picture-grid {
+  margin-block-start: auto;
 }
 
 /* Responsive layout phase 1: use viewport space for playable controls before
