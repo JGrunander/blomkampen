@@ -68,10 +68,16 @@ for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'z
   });
 }
 
-test('first-visit help and all normal controls fit on a landscape tablet', async ({ page }) => {
+test('first-visit size settings and normal controls fit on a landscape tablet', async ({ page }) => {
   await page.setViewportSize({ width: 1180, height: 720 });
   await prepare(page, 'sv', false);
-  await expect(page.locator('.size-help-note')).toBeVisible();
+  const sizeSettings = page.getByRole('button', { name: 'Ändra storlek på spelet', exact: true });
+  await expect(sizeSettings).toBeVisible();
+  await expect(sizeSettings).toHaveAttribute('aria-expanded', 'false');
+  await sizeSettings.click();
+  await expect(page.locator('.size-panel').getByRole('button', { name: 'Anpassa till skärmen', exact: true })).toBeVisible();
+  await sizeSettings.click();
+  await expect(sizeSettings).toHaveAttribute('aria-expanded', 'false');
   await expectReachable(page, true);
 });
 
