@@ -9,7 +9,6 @@ import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
 import type {WordFilter} from '@/utils/wordClassHelper';
 import * as Dialog from '@radix-ui/react-dialog';
-import {Link} from 'react-router-dom';
 import './GameCategorySelector.css';
 
 type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;soundPlay?:boolean;onSoundPlay?:()=>void;language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
@@ -38,7 +37,7 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
  const all:MenuOption={id:'all',label:text.all,example:text.allNotice,filter:{type:'all'}};
  const shuffle= sameMenuFilter(draft,shuffleThemes);
  const options=[all,...menuGroupOrder.flatMap(group=>groups[group])];
- const showSignGroup = !reduced && groups.signs.some(matches);
+ const showSignGroup = groups.signs.some(matches);
  const selected=(filter:WordFilter,value:WordFilter=draft)=>value.type==='multi'?value.selections.some(f=>sameMenuFilter(f,filter)):sameMenuFilter(value,filter);
  const label=(filter:WordFilter):string=>sameMenuFilter(filter,shuffleThemes)?text.themeMode:filter.type==='multi'?filter.selections.map(f=>label(f)).join(', '):options.find(o=>sameMenuFilter(o.filter,filter))?.label??text.all;
  const changeOpen=(value:boolean)=>{if(value){setQuery('');setShareOpen(false);setDraftSoundPlay(!!soundPlay);setDraft(wordFilter);setCustom(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
@@ -66,6 +65,12 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
   setDraft(next.length===0?{type:'all'}:next.length===1?next[0]:{type:'multi',selections:next});
  };
  const card=(option:MenuOption)=><CategoryChoice key={option.id} option={option} selected={selected(option.filter)} onChoose={()=>choose(option.filter)} />;
+ const signGroup = showSignGroup && (
+   <section className="category-picker-all mt-3" aria-label={text.signs}>
+      <h3 className="mb-1 text-sm font-semibold">{text.signs}</h3>
+      <div className="category-picker-grid">{groups.signs.filter(matches).map(card)}</div>
+    </section>
+ );
  return <Dialog.Root open={open} onOpenChange={changeOpen}>
   <Dialog.Trigger asChild><button type="button" className="category-picker-trigger"><span>{soundPlay && soundIcon && <span className="bornholm-category-icon" aria-hidden="true">{soundIcon}</span>}<CategoryLabel label={soundPlay ? soundPlayName : label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
   <Dialog.Portal>
@@ -81,14 +86,6 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
     </label>}
     </Fragment>;
     })}</div>
-    {reduced && (
-      <div className="category-picker-all">
-        <Link to="/dela/teckensprak" className="category-choice" onClick={() => changeOpen(false)}>
-          <strong>{text.signs}</strong>
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
-      </div>
-    )}
     {!reduced&&(groups.early.length>0||groups.gymnasium.length>0)&&<aside className="mx-4 mb-3 rounded-xl border border-border bg-card px-3 py-2 text-sm">
      <strong>{text.separateHeading}</strong>
      <ul className="mt-1 list-disc space-y-1 pl-5">
@@ -98,13 +95,11 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
     </aside>}
     {custom&&<label className="category-picker-search"><Search size={18} aria-hidden="true"/><input type="search" aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={e=>setQuery(e.target.value)}/></label>}
     {custom&&query.trim()&&!showSignGroup&&!menuGroupOrder.some(group=>group!=='signs'&&groups[group].some(matches))&&<p className="category-picker-empty">{language==='sv'?'Inga kategorier hittades.':'No categories found.'}</p>}
+    {reduced && signGroup}
     {custom&&menuGroupOrder.filter(group=>groups[group].some(matches) && group!=='signs').map(group=><details className="category-picker-group" key={group} open={!!query.trim()||group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
      <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section&&matches(o)).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}</>:<div className="category-picker-grid">{groups[group].filter(matches).map(card)}</div>}
     </details>)}
-    {showSignGroup && <section className="category-picker-all mt-3" aria-label={text.signs}>
-      <h3 className="mb-1 text-sm font-semibold">{text.signs}</h3>
-      <div className="category-picker-grid">{groups.signs.filter(matches).map(card)}</div>
-    </section>}
+    {!reduced && signGroup}
    </div>
    <div className="category-picker-footer" data-share-open={shareOpen}>
     <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&<span className="category-picker-chip">{soundPlayName}</span>}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
