@@ -5,6 +5,9 @@ import pronouns08 from '../../content/source/pronouns-08-2026-11-04.json';
 import pronouns07 from '../../content/source/pronouns-07-2026-11-03.json';
 import connectors from '../../content/source/connectors-06-2026-11-03.json';
 import {describe,it,expect} from 'vitest';
+import pilotIds from '../../docs/content-review/icelandic-ordinary-pilot-ids.json';
+import sourceIcelandic01 from '../../content/source/icelandic-01.json';
+import sourceIcelandic02 from '../../content/source/icelandic-02.json';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
 import {gameplayWordLevel,wordLevelDecisions as levels} from '@/utils/wordLevels';
 import {exerciseHint} from '@/content/exercises';
@@ -24,7 +27,16 @@ describe('new words keep word level independent from two clue forms',()=>{
    expect(entry.vagueHint?.trim(),entry.entryId).toBeTruthy();
    seen.add(entry.entryId);
   }
-  expect(seen.size).toBe(Object.values(levels).reduce((n,table)=>n+Object.keys(table).length,0));
+  const {is: pilotLevels, ...publishedLevels} = levels;
+  expect(seen.size).toBe(Object.values(publishedLevels).reduce((n,table)=>n+Object.keys(table).length,0));
+  expect(Object.keys(pilotLevels).sort()).toEqual([...pilotIds].sort());
+  const sourceRows = new Map([...sourceIcelandic01.rows, ...sourceIcelandic02.rows].map(row => [row.entryId,row]));
+  for (const id of pilotIds) {
+   const row = sourceRows.get(id);
+   expect(row?.exerciseType,id).toBe('vocabulary');
+   expect(pilotLevels[id],id).toEqual({word:row?.acceptedAnswers[0],level:row?.level});
+   expect(seen.has(id),id).toBe(false);
+  }
  });
  it('retains each new word level for both clues in all available clue languages',()=>{
   const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
