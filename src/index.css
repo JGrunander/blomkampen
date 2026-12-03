@@ -2215,3 +2215,79 @@ button[data-undo-glow="true"] > svg {
     display: none;
   }
 }
+
+/* Upright phones: reserve the lower controls and let the clue and flower scroll
+   independently when the round needs more than the available height. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-game-mode="word"] {
+    --corner-control-size: 35px;
+    --corner-icon-size: 17px;
+  }
+  .word-game-shell[data-game-mode="word"] :is(.game-audio-corner > button, .game-fullscreen-corner)::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+  }
+  .word-game-shell[data-game-mode="word"] .title-menu-group { row-gap: 2px; }
+  .word-game-shell[data-game-mode="word"] .game-title-row {
+    --title-flower-size: clamp(29px, 9.5vw, 43px);
+    --title-gap: 4px;
+    padding-top: max(17px, env(safe-area-inset-top));
+    max-width: calc(100vw - 80px);
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+    padding-inline: 3px;
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content.game-content:has([data-game-keyboard]) {
+    height: var(--game-anchor-height);
+    box-sizing: border-box;
+    padding-bottom: max(3px, env(safe-area-inset-bottom));
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.hint-flower-group {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    width: 100%;
+  }
+  .word-game-shell .hint-flower-group > .hint-shell.hint-shell {
+    zoom: 1 !important;
+    transform: none;
+    width: 96%;
+    max-width: 96% !important;
+    flex-shrink: 0;
+  }
+  .word-game-shell .hint-shell .game-hint-card.game-hint-card {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p:has(.hint-category-prefix) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 6px;
+    text-align: start;
+  }
+  .hint-category-prefix { grid-area: 1 / 1; }
+  .hint-category-prefix > [aria-hidden="true"] { display: none; }
+  .hint-card-body p:has(.hint-category-prefix) > .hint-read-aloud { grid-area: 1 / 2; margin: 0; padding-inline: 8px; }
+  .hint-card-body p:has(.hint-category-prefix) > .hint-clue-text { grid-area: 2 / 1 / 3 / -1; }
+  .word-game-shell [data-testid="flower-word-class"] { margin-top: -3px; }
+  .word-game-shell [data-short-answer="true"] > div > :is(div,span).w-7 { width: 1.95rem; height: 2.5rem; }
+  .word-game-shell[data-size-mode="auto"] .word-game-play-area:has([data-game-keyboard]),
+  .word-game-shell[data-size-mode="auto"] .game-area:has(> [data-game-keyboard]),
+  .word-game-shell[data-size-mode="auto"] [data-game-keyboard] > div:has(.main-keyboard-controls),
+  .word-game-shell[data-size-mode="auto"] [data-game-keyboard] div:has(> [data-testid="letter-row"]) {
+    width: 100%;
+    max-width: none;
+  }
+  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > button:first-child {
+    min-height: 43px;
+    font-size: 1.15rem;
+  }
+}
