@@ -15,10 +15,10 @@ it('allows either game without requiring an age answer', () => {
   expect(onChoose).toHaveBeenCalledWith('word');
   expect(screen.queryByRole('dialog')).toBeNull();
 });
-it('suggests Bornholmslek for younger children without restricting the other choice', () => {
+it('suggests Språklekar for younger children without restricting the other choice', () => {
   const { onChoose } = mount();
   fireEvent.click(screen.getByRole('button', { name: 'Under 7 år' }));
-  expect(screen.getByRole('button', { name: /Bornholmslek/ }).getAttribute('data-recommended')).toBe('true');
+  expect(screen.getByRole('button', { name: /^Språklekar / }).getAttribute('data-recommended')).toBe('true');
   fireEvent.click(screen.getByRole('button', { name: /Blomkampen Lätt/ }));
   expect(onChoose).toHaveBeenCalledWith('word');
 });
@@ -26,12 +26,12 @@ it('suggests the easy word game for older children while allowing sound games', 
   const { onChoose } = mount();
   fireEvent.click(screen.getByRole('button', { name: '7 år eller äldre' }));
   expect(screen.getByRole('button', { name: /Blomkampen Lätt/ }).getAttribute('data-recommended')).toBe('true');
-  fireEvent.click(screen.getByRole('button', { name: /Bornholmslek/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Språklekar / }));
   expect(onChoose).toHaveBeenCalledWith('sound');
 });
 it('remembers the selected game in the tab, without storing the age', () => {
   mount(); fireEvent.click(screen.getByRole('button', { name: 'Under 7 år' }));
-  fireEvent.click(screen.getByRole('button', { name: /Bornholmslek/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Språklekar / }));
   expect(sessionStorage.getItem(START_CHOICE_KEY)).toBe('sound');
   expect(sessionStorage.length).toBe(1); expect(localStorage.length).toBe(0);
 });

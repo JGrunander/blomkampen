@@ -26,14 +26,14 @@ describe('title information view', () => {
   fireEvent.click(screen.getAllByRole('button', {name: aboutGame[code].back})[1]);
   expect(screen.queryByRole('dialog')).toBeNull();
  });
- it('opens Bornholmslek instructions from the icon in sound play', () => {
+ it('opens Språklekar instructions from the icon in sound play', () => {
   render(<Example language="sv" soundPlay />);
-  fireEvent.click(screen.getByRole('heading', {name: gameTitles.sv}));
+  fireEvent.click(screen.getByRole('heading', {name: 'SPRÅKLEKAR'}));
   expect(screen.queryByRole('dialog')).toBeNull();
-  fireEvent.click(screen.getByRole('button', {name: 'Om Bornholmslek'}));
-  expect(screen.getByRole('dialog', {name: 'Om Bornholmslek'})).toHaveAttribute('lang', 'sv');
+  fireEvent.click(screen.getByRole('button', {name: 'Om Språklekar'}));
+  expect(screen.getByRole('dialog', {name: 'Om Språklekar'})).toHaveAttribute('lang', 'sv');
   expect(screen.getByRole('heading', {name: 'Blomkampen nybörjare'})).toBeVisible();
-  expect(screen.getAllByRole('button', {name: 'Tillbaka till Bornholmslek'})).toHaveLength(2);
+  expect(screen.getAllByRole('button', {name: 'Tillbaka till Språklekar'})).toHaveLength(2);
  });
  it('can close with Escape', () => {
   render(<Example language="sv" />);
