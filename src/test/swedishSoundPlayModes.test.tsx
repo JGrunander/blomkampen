@@ -20,49 +20,51 @@ test('all questions and labels use initial capitals; every mode has valid rounds
 test('starts immediately and switches mode during a solved round',()=>{
  const view=render(<SwedishSoundPlay muted trainingMode="all"/>);
  expect(screen.queryByRole('button',{name:'Starta Bornholmslek'})).toBeNull();
- expect(screen.getByRole('heading').textContent).toBe('Vad hör du?');
+ expect(screen.getByRole('heading').textContent).toBe('Vad är det som låter?');
  view.rerender(<SwedishSoundPlay muted trainingMode="first"/>);
  const first=soundPlayRounds.find(round=>soundPlayRoundMode(round[0])==='first')!;
- expect(screen.getByRole('heading').textContent).toBe('Lyssna och välj en bild');
+ expect(screen.getByRole('heading').textContent).toBe('Vilket ord hörde du först?');
  fireEvent.click(screen.getByRole('button',{name:soundPlayText(first[1])}));
  expect(screen.getByText('Rätt!',{exact:true})).toBeTruthy();
  view.rerender(<SwedishSoundPlay muted trainingMode="rhyme"/>);
  expect(screen.queryByText('Rätt!',{exact:true})).toBeNull();
- expect(screen.getByRole('heading').textContent).toBe("Lyssna och välj en bild");
- expect(screen.getByRole('button',{name:'Spela'})).toBeTruthy();
+ expect(screen.getByRole('heading').textContent).toBe("Vad rimmar på?");
+ expect(screen.getByRole('button',{name:'Hör ordet'})).toBeTruthy();
 });
 
-vi.mock("@/content/soundRoundQueue",()=>({createSoundPlayDeck:(rounds:unknown[])=>rounds}));
+vi.mock("@/content/soundRoundQueue", async importOriginal => ({
+  ...await importOriginal<typeof import("@/content/soundRoundQueue")>(),
+  createSoundPlayDeck: (rounds: unknown[]) => rounds,
+}));
 
 test('Next stays available before and after answering in picture-choice modes',()=>{
  const view=render(<SwedishSoundPlay muted trainingMode="rhyme"/>);
- const next=screen.getByRole('button',{name:'Nästa lek'});
+ const next=screen.getByRole('button',{name:'Nästa'});
  expect(next).toBeTruthy();
  fireEvent.click(next);
- expect(screen.getByRole('button',{name:'Nästa lek'})).toBeTruthy();
+ expect(screen.getByRole('button',{name:'Nästa'})).toBeTruthy();
  view.rerender(<SwedishSoundPlay muted trainingMode="compounds"/>);
- expect(screen.getByRole('button',{name:'Nästa lek'})).toBeTruthy();
- expect(screen.queryByRole('button',{name:'✓ Rätta svar'})).toBeNull();
+ expect(screen.getByRole('button',{name:'Nästa'})).toBeTruthy();
+ expect(screen.queryByRole('button',{name:'Kolla svaret'})).toBeNull();
 });
 
-test('counting modes retain wrong counts for correction and Next skips without an answer',()=>{
+test('counting modes reset the count after a wrong answer and Next skips without an answer',()=>{
  for(const mode of ['syllables','sentence'] as const){
   const view=render(<SwedishSoundPlay muted trainingMode={mode}/>);
-  const tap=screen.getByRole('button',{name:'👏 Tryck här'});
+  const tap=screen.getByRole('button',{name:mode==='sentence'?'Tryck här':'Klappa här'});
   fireEvent.click(tap);
   fireEvent.click(tap);
   fireEvent.click(tap);
   fireEvent.click(tap);
   fireEvent.click(tap);
   fireEvent.click(tap);
-  expect(screen.getByText('6 tryck')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button',{name:'✓ Rätta svar'}));
-  expect(screen.getByText('6 tryck')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button',{name:'Börja om'}));
-  expect(screen.getByText('0 tryck')).toBeTruthy();
+  expect(view.container.querySelector('output')?.textContent).toMatch(/6\b/);
+  fireEvent.click(screen.getByRole('button',{name:'Kolla svaret'}));
+  expect(view.container.querySelector('output')?.textContent).toMatch(/0\b/);
+  expect(screen.getByRole('button',{name:mode==='sentence'?'Ångra ett tryck':'Ångra en klappning'})).toBeDisabled();
   fireEvent.click(tap);
-  fireEvent.click(screen.getByRole('button',{name:'Nästa lek'}));
-  expect(screen.getByText('0 tryck')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Nästa'}));
+  expect(view.container.querySelector('output')?.textContent).toMatch(/0\b/);
   view.unmount();
  }
 });
