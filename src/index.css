@@ -2137,18 +2137,18 @@ button[data-undo-glow="true"] > svg {
   margin-block-start: 1.5rem;
 }
 
-/* Fullscreen keeps the regular sound round together. Extra height belongs
-   outside the round, while the answer type determines its available width. */
+/* Keep the sound round close to its settings in fullscreen, with a larger
+   playing area on tall, wide screens and compact spacing in landscape. */
 .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] .game-content.game-content:has(> [data-sound-play]) {
-  row-gap: clamp(8px, 2dvh, 24px);
+  row-gap: clamp(8px, 1.8dvh, 22px);
 }
 .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play] {
   --sound-play-gap: clamp(6px, 1.35dvh, 14px);
   flex: 0 0 auto;
   width: 100%;
-  max-width: min(100%, clamp(35rem, 76dvh, 49rem));
+  max-width: min(100%, clamp(35rem, 82dvh, 58rem));
   padding-block-start: 0;
-  margin-block: auto;
+  margin-block: clamp(0px, calc((100dvh - 720px) * .06), 24px) auto;
 }
 .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="count"] {
   max-width: min(100%, 42rem);
@@ -2158,6 +2158,14 @@ button[data-undo-glow="true"] > svg {
 }
 .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-picture-grid {
   max-width: 100%;
+}
+@media (min-width: 1024px) and (min-height: 850px) {
+  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-task {
+    margin-block-start: clamp(0px, calc((100dvh - 850px) * .06), 16px);
+  }
+  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-picture-grid {
+    margin-block-start: clamp(0px, calc((100dvh - 850px) * .06), 16px);
+  }
 }
 .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-answer-kind="count"] :is(.sound-play-count-row, .sound-play-count-check) {
   width: 100%;
