@@ -7,7 +7,7 @@ import {useClueTitleWidth} from '@/hooks/useClueTitleWidth';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia, commonSignTheme, commonSignThemes } from '@/content/media';
-import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, type WordLevelSelection } from '@/utils/wordLevels';
+import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, wordLevelLabels, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
@@ -493,6 +493,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   }, [soundPlay]);
 
   // Word class info overlay
+  const [wordLevelNotice, setWordLevelNotice] = useState('');
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
   
   // "BRA JOBBAT!" feedback popup
@@ -965,6 +966,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: WordLevelSelection) => {
     if (!allowDifficultyChange || usesCategoryWordLevels(wordFilter)) return;
+    setWordLevelNotice('');
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
@@ -980,6 +982,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language, nextPilot: IcelandicPilotMode | null = null) => {
     manualLanguageChoice.current = true;
+    setWordLevelNotice('');
     cancelSpeech();
     newWordUndo.clear();
     setPilotMode(nextPilot);
@@ -1066,6 +1069,20 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     const nextDifficulty: WordLevelSelection = pilotMode ? 'easy'
       : eligibleGameplayWords(words, matchingLevels, language, newFilter).length ? matchingLevels
       : WORD_LEVELS.find(level => eligibleGameplayWords(words, level, language, newFilter).length) ?? difficulty;
+    const previousLevels = selectedWordLevels(difficulty);
+    const addedLevels = selectedWordLevels(matchingLevels).filter(level =>
+      !previousLevels.includes(level) && selectedWordLevels(nextDifficulty).includes(level));
+    if (language === 'sv' && addedLevels.length && newFilter.type === 'multi') {
+      const includedClasses = newFilter.selections.flatMap(item =>
+        item.type === 'wordclass' && !eligibleGameplayWords(words, difficulty, language, item).length
+          && eligibleGameplayWords(words, nextDifficulty, language, item).length
+          ? [getWordClassLabel(item.wordClass, language).toLocaleLowerCase('sv')] : []);
+      const levelNames = new Intl.ListFormat('sv').format(addedLevels.map(level => wordLevelLabels.sv[level]));
+      const classNames = new Intl.ListFormat('sv').format(includedClasses);
+      setWordLevelNotice(classNames ? `${levelNames} har lagts till så att ${classNames} också kommer med.` : `${levelNames} har lagts till.`);
+    } else {
+      setWordLevelNotice('');
+    }
     setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
@@ -1622,6 +1639,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             />
           )}
 </motion.div>
+          {!soundPlay && wordLevelNotice && (
+            <p role="status" className="mt-1 px-2 text-center text-xs text-purple-900 sm:text-sm">
+              {wordLevelNotice}
+            </p>
+          )}
         </div>
 
         {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
