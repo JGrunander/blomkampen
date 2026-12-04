@@ -55,12 +55,18 @@ function buildIcelandicOrdinaryPilot(catalogue) {
     };
   });
 
-  const grammar = compileGrammar(grammarSource, {
-    entries: proposals.additions.map(({after}) => after),
+  const stagedEntries = proposals.additions.map(({after}) => after);
+  const stagedIds = new Set(stagedEntries.map(entry => entry.entryId));
+  const runtimeGrammarSource = {
+    ...grammarSource,
+    rows: grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId)),
+  };
+  const grammar = compileGrammar(runtimeGrammarSource, {
+    entries: stagedEntries,
     clueLocales: grammarSource.clueLocales,
     languageDefinition: {alphabet: icelandicAlphabet},
   }, catalogue);
-  assert.equal(grammar.entries.length, 12);
+  assert.equal(grammar.entries.length, 9);
   const grammarRows = grammar.entries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);
     assert(category?.labels.sv, entry.entryId);
