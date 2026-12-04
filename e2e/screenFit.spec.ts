@@ -173,18 +173,22 @@ for (const mode of ['listen', 'syllables'] as const) {
       await expect(shell).toHaveAttribute('data-size-mode', 'auto');
       await expect.poll(() => round.evaluate(element => {
         const bounds = (selector: string) => element.querySelector(selector)!.getBoundingClientRect();
+        const focus = bounds('[data-testid="sound-play-focus"]');
         const question = bounds('.sound-play-task');
         const actions = bounds('.sound-play-compact-actions');
-        const answers = bounds('.sound-play-answer-area');
+        const answerArea = element.querySelector('.sound-play-answer-area')!;
+        const answers = answerArea.getBoundingClientRect();
+        const aboveAnswers = answerArea.previousElementSibling!.getBoundingClientRect();
         const countRow = element.querySelector('.sound-play-count-row')?.getBoundingClientRect();
         const check = element.querySelector('.sound-play-count-check')?.getBoundingClientRect();
         return {
           questionNearActions: actions.top - question.bottom <= 24,
-          actionsNearAnswers: answers.top - actions.bottom <= 24,
+          questionGroupCentered: Math.abs((question.top - focus.bottom) - (answers.top - aboveAnswers.bottom)) <= 3,
+          answersAtBottom: answers.bottom >= innerHeight - 36,
           answersFit: answers.bottom <= innerHeight + 2 && answers.left >= 0 && answers.right <= innerWidth + 2,
           countAligned: !countRow || !check || Math.abs(countRow.width - check.width) <= 2,
         };
-      })).toEqual({ questionNearActions: true, actionsNearAnswers: true, answersFit: true, countAligned: true });
+      })).toEqual({ questionNearActions: true, questionGroupCentered: true, answersAtBottom: true, answersFit: true, countAligned: true });
     });
   }
 }
@@ -214,18 +218,22 @@ for (const mode of ['listen', 'syllables'] as const) {
       await expect(shell).toHaveAttribute('data-size-mode', 'auto');
       await expect.poll(() => round.evaluate(element => {
         const bounds = (selector: string) => element.querySelector(selector)!.getBoundingClientRect();
+        const focus = bounds('[data-testid="sound-play-focus"]');
         const question = bounds('.sound-play-task');
         const actions = bounds('.sound-play-compact-actions');
-        const answers = bounds('.sound-play-answer-area');
+        const answerArea = element.querySelector('.sound-play-answer-area')!;
+        const answers = answerArea.getBoundingClientRect();
+        const aboveAnswers = answerArea.previousElementSibling!.getBoundingClientRect();
         const countRow = element.querySelector('.sound-play-count-row')?.getBoundingClientRect();
         const check = element.querySelector('.sound-play-count-check')?.getBoundingClientRect();
         return {
           questionNearActions: actions.top - question.bottom <= 24,
-          actionsNearAnswers: answers.top - actions.bottom <= 24,
+          questionGroupCentered: Math.abs((question.top - focus.bottom) - (answers.top - aboveAnswers.bottom)) <= 3,
+          answersAtBottom: answers.bottom >= innerHeight - 36,
           answersFit: answers.bottom <= innerHeight + 2 && answers.left >= 0 && answers.right <= innerWidth + 2,
           countAligned: !countRow || !check || Math.abs(countRow.width - check.width) <= 2,
         };
-      })).toEqual({ questionNearActions: true, actionsNearAnswers: true, answersFit: true, countAligned: true });
+      })).toEqual({ questionNearActions: true, questionGroupCentered: true, answersAtBottom: true, answersFit: true, countAligned: true });
     });
   }
 }
