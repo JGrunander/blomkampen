@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar 214 befintliga ord: 51 Lätt, 94 Medel och 69 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 168 svenska motsvarigheterna finns sedan tidigare. De 46 senast tillagda orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 168-ordspiloten.
+Piloten omfattar 229 befintliga ord: 51 Lätt, 100 Medel och 78 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 229 svenska motsvarigheterna finns sedan tidigare. De 15 senast tillagda adjektiven återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 214-ordspiloten.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -254,7 +254,31 @@ AI-språkgranskning 4 december 2026 enligt användarens beslut. Varje facit har 
 | `is.ordinary.11.31` MÖRGÆS | `legacy.sv.0044` PINGVIN | Svår | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
 | `is.ordinary.11.32` HÖFRUNGUR | `legacy.sv.0045` DELFIN | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
 
-Sammanlagt är 214 facit och 856 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 125 behåller sina dokumenterade belägg och produktionsbevis; de 89 tillagda posterna följer källbankens sparade formbeslut och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+## Utökning med 15 belagda adjektiv från block 08
+
+AI-språkgranskning 4 december 2026 enligt användarens beslut. De 15 posterna har `primarySelectedFormRead=true` i den sparade källgranskningen. Varje facit är positiv, stark maskulin nominativ singular och har jämförts med sin publicerade svenska vocabulary-peer. Stavning, betydelse, nivå, direkt/vag ledtråd på isländska och svenska samt svarsformsinstruktion på samtliga 13 ledtrådsspråk har kontrollerats. Andra genus- och böjningsformer godtas inte som svarsaliaser.
+
+| Isländskt ID och facit | Svensk peer och facit | Nivå | Individuell granskningsstatus |
+| --- | --- | --- | --- |
+| `is.ordinary.08.01` RAUÐUR | `legacy.sv.0060` RÖD | Medel | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.02` BLÁR | `legacy.sv.0061` BLÅ | Medel | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.04` HVÍTUR | `legacy.sv.0063` VIT | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.05` GRÆNN | `legacy.sv.0064` GRÖN | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.06` SVARTUR | `legacy.sv.0065` SVART | Medel | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.07` BRÚNN | `legacy.sv.0066` BRUN | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.08` GRÁR | `legacy.sv.0067` GRÅ | Medel | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.09` BLEIKUR | `legacy.sv.0068` ROSA | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.10` APPELSÍNUGULUR | `legacy.sv.0069` ORANGE | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.11` FJÓLUBLÁR | `legacy.sv.0070` LILA | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.12` DÖKKUR | `legacy.sv.0072` MÖRK | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.13` LJÓS | `legacy.sv.0073` LJUS | Medel | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.15` REIÐUR | `shared.feeling.angry` ARG | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.16` HRÆDDUR | `shared.feeling.scared` RÄDD | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+| `is.ordinary.08.18` SVANGUR | `shared.feeling.hungry` HUNGRIG | Medel | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
+
+Följande åtta självständiga rader ligger kvar parkerade och räknas inte i leveransen eftersom källgranskningen fortfarande har `primarySelectedFormRead=false`: `is.ordinary.08.14` LITRÍKUR, `is.ordinary.08.17` ÞREYTTUR, `is.ordinary.08.19` ÞYRSTUR, `is.ordinary.08.20` SPENNTUR, `is.ordinary.08.21` ÖFUNDSJÚKUR, `is.ordinary.08.22` STOLTUR, `is.ordinary.08.23` TAUGAÓSTYRKUR, `is.ordinary.08.24` ÞAKKLÁTUR. Nästa åtgärd för dem är separat formbekräftelse före aktivering.
+
+Sammanlagt är 229 facit och 916 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 214 behåller sina dokumenterade belägg och produktionsbevis; de 15 tillagda adjektiven följer källbankens sparade formbeslut, de explicita svarsformsinstruktionerna och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
