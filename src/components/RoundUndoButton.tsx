@@ -8,9 +8,9 @@ interface RoundUndoButtonProps {
 }
 
 export default function RoundUndoButton({ available, label, onClick, variant = "word" }: RoundUndoButtonProps) {
-  const colorClass = variant === "next"
-    ? "bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] text-[#422454] hover:from-[#defbf5] hover:to-[#a5eae5]"
-    : "round-graphite";
+  const colorClass = variant === "word"
+    ? "round-graphite"
+    : "bg-gradient-to-bl from-[#e7fbf9]/85 to-[#a4e7e0]/55 text-[#422454] hover:from-[#defbf5] hover:to-[#a5eae5]";
 
   return (
     <button type="button" onClick={onClick} disabled={!available} aria-label={label} title={label}
