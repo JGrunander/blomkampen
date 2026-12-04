@@ -26,7 +26,7 @@ it('renders Finnish country questions', () => {
  expect(document.querySelector('.game-content')).toBeTruthy();
  cleanup();
  render(<HintCard language="fi" geoEntityId="country:FI" hint="Pohjoinen maa." />);
- expect(screen.getByText('(Maa)')).toBeTruthy();
+ expect(screen.getByText('Maa')).toBeTruthy();
 });
 it('fits long Finnish answers into one responsive answer row', () => {
  const word='ASTERIX JA OBELIX PÄÄLLIKÖIDEN TAISTELU';
