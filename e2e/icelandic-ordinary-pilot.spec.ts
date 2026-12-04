@@ -14,7 +14,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(60_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(70);
+    expect(bank).toHaveLength(125);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -81,7 +81,13 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     }
     expect([...stableIds].sort()).toEqual(bank.map(row => wordsInIcelandic ? row.entryId : row.swedishId).sort());
 
-    const row = findRow(await readId())!;
+    let row = findRow(await readId())!;
+    if (wordsInIcelandic && new Set(row.answer).size === 1) {
+      const current = await readId();
+      await page.getByRole('button',{name:'Nytt ord',exact:true}).click();
+      await expect.poll(readId).not.toBe(current);
+      row = findRow(await readId())!;
+    }
     const clueLanguage = wordsInIcelandic ? 'sv' : 'is';
     const basePair = row.hints[clueLanguage];
     const instruction = wordsInIcelandic ? row.answerFormInstructions?.[clueLanguage] : undefined;
