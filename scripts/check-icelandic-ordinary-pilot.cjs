@@ -9,7 +9,9 @@ const selection = {
   swedishLinks: linkedEntries.swedishLinks,
 };
 const catalogue = require('../src/content/published.json');
-const levels = require('../src/content/word-levels.json');
+const baseLevels = require('../src/content/word-levels.json');
+const icelandicPilotExpansion = require('../src/content/word-levels-icelandic-pilot-expansion.json');
+const levels = {...baseLevels, is: {...baseLevels.is, ...icelandicPilotExpansion.is}};
 const { equivalentEntry, exerciseHint } = load('src/content/exercises.ts');
 
 const sources = [
@@ -19,6 +21,7 @@ const sources = [
   { sourcePath: 'content/source/icelandic-04.json', rows: require('../content/source/icelandic-04.json').rows },
   { sourcePath: 'content/source/icelandic-06.json', rows: require('../content/source/icelandic-06.json').rows },
   { sourcePath: 'content/source/icelandic-07.json', rows: require('../content/source/icelandic-07.json').rows },
+  { sourcePath: 'content/source/icelandic-08.json', rows: require('../content/source/icelandic-08.json').rows },
   { sourcePath: 'content/source/icelandic-09.json', rows: require('../content/source/icelandic-09.json').rows },
   { sourcePath: 'content/source/icelandic-11.json', rows: require('../content/source/icelandic-11.json').rows },
 ];
@@ -30,11 +33,16 @@ const swedishIds = [
   'legacy.sv.0100', 'legacy.sv.0010', 'legacy.sv.0019', 'legacy.sv.0021',
   'legacy.sv.0035', 'legacy.sv.0154', 'legacy.sv.0149', 'legacy.sv.0297',
   'legacy.sv.0298', 'legacy.sv.0104', 'legacy.sv.0105', 'legacy.sv.0111',
-  'legacy.sv.0113',
+  'legacy.sv.0113', 'legacy.sv.0343', 'legacy.sv.0347', 'legacy.sv.0348',
+  'legacy.sv.0350', 'legacy.sv.0352', 'legacy.sv.0353', 'legacy.sv.0161',
+  'legacy.sv.0248', 'shared.extra.grandmother.sv', 'shared.extra.grandfather.sv',
+  'legacy.sv.0062', 'legacy.sv.0098', 'legacy.sv.0109', 'legacy.sv.0218',
+  'legacy.sv.0568', 'legacy.sv.0569', 'legacy.sv.0574', 'legacy.sv.0009',
+  'legacy.sv.0020', 'legacy.sv.0032',
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the fifty Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the seventy Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));

@@ -3,8 +3,9 @@ import type { WordData } from '@/data/swedishWords';
 import baseLevels from '@/content/word-levels.json';
 import finnishContinuation from '@/content/word-levels-finnish-continuation.json';
 import norwegianContinuation from '@/content/word-levels-norwegian-continuation.json';
+import icelandicPilotExpansion from '@/content/word-levels-icelandic-pilot-expansion.json';
 
-export const wordLevelDecisions = {...baseLevels,fi:{...baseLevels.fi,...finnishContinuation.fi},nb:{...baseLevels.nb,...norwegianContinuation.nb}};
+export const wordLevelDecisions = {...baseLevels,fi:{...baseLevels.fi,...finnishContinuation.fi},nb:{...baseLevels.nb,...norwegianContinuation.nb},is:{...baseLevels.is,...icelandicPilotExpansion.is}};
 
 export type WordLevel = 'easy' | 'medium' | 'hard';
 export type WordLevelSelection = WordLevel | readonly WordLevel[];

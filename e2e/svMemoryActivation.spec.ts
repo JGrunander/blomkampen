@@ -17,7 +17,7 @@ type Spoken={text:string;lang:string};
 const scenarios:{seed:number|null;target?:string}[]=[{seed:null},{seed:0.1026,target:"sv-memory-20261118-044"},{seed:0.1507,target:"sv-memory-20261122-199"},{seed:0.2402,target:"sv-memory-20261122-200"},{seed:0.1183,target:"sv-memory-20261122-245"}];
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
  for(const {seed:constant,target} of scenarios) test("Reviewed Swedish two and three word memory: "+route+(target?" "+target:""),async({page})=>{
-  test.setTimeout(150000);
+  test.setTimeout(target ? 300000 : 150000);
   await page.addInitScript(constant=>{
    localStorage.setItem("blomkampen.audioIntroSeen","1");
    localStorage.setItem("blomkampen.audioMuted","0");
@@ -53,7 +53,9 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   const cards=sound.locator(".sound-play-picture-card"),heading=sound.locator(".sound-play-task");
   await expect(hear).toBeVisible();
   const found=new Set<number>();
-  for(let i=0;i<(target?20:200)&&found.size<(target?1:2);i++){
+  // Keep the real queue and exact corrected sequence/facit; allow a wider bounded search
+  // because the same RNG seed reached a different visible index on the sharing route.
+  for(let i=0;i<200&&found.size<(target?1:2);i++){
    const before=(await calls()).length;
    await hear.click();
    await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
@@ -85,6 +87,6 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
    await next.click();
    await expect(cards.first()).toBeEnabled();
   }
-  expect([...found].sort()).toEqual(target?[rows.find(r=>r.id===target)!.spokenSequence.length]:[2,3]);
+  expect([...found].sort(), `Exact memory target ${target??"(two and three words)"} on ${route}`).toEqual(target?[rows.find(r=>r.id===target)!.spokenSequence.length]:[2,3]);
  });
 }

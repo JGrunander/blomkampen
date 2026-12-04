@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar femtio befintliga ord: 30 Lätt, 14 Medel och 6 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De femtio svenska motsvarigheterna finns sedan tidigare. De 21 senast tillagda orden återanvänder den deterministiska importen, de uttryckliga svenska länkarna och båda spelvägarna från den tidigare 29-ordspiloten.
+Piloten omfattar sjuttio befintliga ord: 50 Lätt, 14 Medel och 6 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De sjuttio svenska motsvarigheterna finns sedan tidigare. De 20 senast tillagda orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 50-ordspiloten.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -62,7 +62,34 @@ AI-språkgranskning 4 december 2026 enligt användarens beslut. Facit, ordklass,
 | `is.ordinary.04.27` VEIKUR | SVAG | Medel. Låg styrka; ledtråden undviker svarsstammen och sjukdomsbetydelsen. |
 | `is.ordinary.06.11` LÆKUR | BÄCK | Medel. Litet naturligt vattendrag som kan gå att kliva över. |
 
-AI-språkgranskning 3–4 december enligt användarens beslut: femtio facit och hundra isländska ledtrådar bedömda. De tidigare 29 substantiven behåller sina dokumenterade belägg; de 21 tillagda posterna följer de sparade form- och länkningsbesluten och har kontrollerats på nytt i denna leverans. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+## Utökning med 20 Lätt-ord från den äldre #403-batchen
+
+AI-språkgranskning 4 december 2026 enligt användarens beslut. Den gamla batchens status var väntande, så inget ord har godkänts enbart på grund av den äldre raden. Facit, ordklass, isländsk grundform, nivå, direkt och vag ledtråd samt svensk motsvarighet har bedömts på nytt. Málið används som primär språkportal för stavning, böjning och betydelse; portalens Nútímamálsorðabók och Beygingarlýsing förvaltas av Stofnun Árna Magnússonar. TALA är separat parkerat eftersom aktuell katalog saknar ett entydigt svenskt länkningsbeslut.
+
+| Isländskt ID och facit | Svenskt facit | Granskad avgränsning |
+| --- | --- | --- |
+| `is.ordinary.03.03` SOFA | SOVA | Infinitiv; sömntillstånd, inte SOFNA ”somna”. |
+| `is.ordinary.03.07` DANSA | DANSA | Infinitiv; kroppsrörelse i takt med musik. |
+| `is.ordinary.03.08` HOPPA | HOPPA | Infinitiv; lyfta kroppen från marken med benen. |
+| `is.ordinary.03.10` LESA | LÄSA | Infinitiv; förstå skrivna ord och meningar. |
+| `is.ordinary.03.12` BAKA | BAKA | Infinitiv; framställa bröd eller kakor i ugn. |
+| `is.ordinary.03.13` ELDA | LAGA MAT | Infinitiv; tillreda mat, inte ELDUR ”eld”. |
+| `is.ordinary.06.04` Á | Å | Femininum; naturligt vattendrag, inte prepositionen Á. |
+| `is.ordinary.06.27` ENNI | PANNA | Neutrum; delen av ansiktet ovanför ögonbrynen. |
+| `is.ordinary.07.03` AMMA | MORMOR/FARMOR | Femininum; modern till en av föräldrarna. |
+| `is.ordinary.07.04` AFI | MORFAR/FARFAR | Maskulinum; fadern till en av föräldrarna. |
+| `is.ordinary.08.03` GULUR | GUL | Positiv, stark maskulin nominativ singular; citronfärg. |
+| `is.ordinary.09.01` SÚPA | SOPPA | Femininum; flytande maträtt som äts med sked. |
+| `is.ordinary.09.09` KEX | KEX | Neutrum; torrt och knaprigt bakverk. |
+| `is.ordinary.09.17` TEPPI | FILT | Neutrum; mjukt tyg som läggs över kroppen för värme. |
+| `is.ordinary.09.19` GÓLF | GOLV | Neutrum; inomhusytan man går på. |
+| `is.ordinary.09.20` SÓFI | SOFFA | Maskulinum; mjuk sittmöbel för flera personer. |
+| `is.ordinary.09.28` MOTTA | MATTA | Femininum; textil som ligger ovanpå golvet. |
+| `is.ordinary.11.01` HANI | TUPP | Maskulinum; vuxet handjur av höns. |
+| `is.ordinary.11.11` UNGI | KYCKLING | Maskulinum; här nykläckt unge av höna. |
+| `is.ordinary.11.19` UGLA | UGGLA | Femininum; rovfågel med stora framåtriktade ögon. |
+
+Sammanlagt är 70 facit och 280 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 50 behåller sina tidigare dokumenterade belägg och produktionsbevis; de 20 tillagda posterna följer källbankens sparade formbeslut och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 

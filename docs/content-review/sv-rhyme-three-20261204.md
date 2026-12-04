@@ -7,3 +7,5 @@ Expected selection 35→38, unique rhyme queue 73→76; verify actual bank and b
 Preserves existing Playwright scenarios and adds specific target scenarios for all three new rhyme IDs and the four already-published corrected memory IDs. Fixed RNG values were calculated from the existing Fisher–Yates shuffle; the actual browser must reach the exact target, not a bypass of the queue. No new memory ID or production count.
 
 Production workflow adds rhyme selection trigger and existing rhyme spec, retaining odd-onset and memory checks. Candidate only until mandatory CI, main and exact SHA production proof.
+
+First candidate QA 47262593245: 60/64 browser cases passed; all selected IDs present on both surfaces. Four exact-target searches stopped after 20 rounds. Follow-up preserves all existing assertions, searches the full 76-round rhyme deck for exact targets and up to 200 actual memory rounds, and extends only target-specific timeouts. No bank or runtime changes. Exact updated candidate must pass CI; no claim of production acceptance.

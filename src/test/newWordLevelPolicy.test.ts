@@ -13,6 +13,7 @@ import sourceIcelandic03 from '../../content/source/icelandic-03.json';
 import sourceIcelandic04 from '../../content/source/icelandic-04.json';
 import sourceIcelandic06 from '../../content/source/icelandic-06.json';
 import sourceIcelandic07 from '../../content/source/icelandic-07.json';
+import sourceIcelandic08 from '../../content/source/icelandic-08.json';
 import sourceIcelandic09 from '../../content/source/icelandic-09.json';
 import sourceIcelandic11 from '../../content/source/icelandic-11.json';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
@@ -45,6 +46,7 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandic04.rows,
    ...sourceIcelandic06.rows,
    ...sourceIcelandic07.rows,
+   ...sourceIcelandic08.rows,
    ...sourceIcelandic09.rows,
    ...sourceIcelandic11.rows,
   ].map(row => [row.entryId,row]));

@@ -9,7 +9,7 @@ const scenarios:{seed:number;target?:string}[]=[{seed:0.04},{seed:0.437},{seed:0
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   for(const {seed,target} of scenarios){
     test("Reviewed Swedish rhyme: " +route+" seed "+seed+(target?" "+target:""),async({page})=>{
-      test.setTimeout(65000);
+      test.setTimeout(target ? 180000 : 65000);
       await page.addInitScript(random=>{
         localStorage.setItem("blomkampen.audioIntroSeen","1");
         localStorage.setItem("blomkampen.audioMuted","0");
@@ -44,7 +44,10 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       const hear=sound.getByRole("button",{name:"Hör ordet",exact:true});
       const next=sound.getByRole("button",{name:"Nästa",exact:true});
       let task:Row|undefined;
-      for(let i=0;i<20;i++){
+      // A fixed seed is a starting point, not a guarantee of the same visible index on both routes.
+      // For an exact-ID scenario, traverse the entire distinct deck, retaining the actual answer checks.
+      const limit=target?Number(await sound.getAttribute("data-round-count")):20;
+      for(let i=0;i<limit;i++){
         const before=(await calls()).length;
         await hear.click();
         await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
@@ -53,7 +56,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
         task=undefined;
         await next.click();
       }
-      expect(task,"a real selected source cue in the actual game queue").toBeTruthy();
+      expect(task,`a real selected source cue ${target??"(any reviewed)"} in ${limit} actual rounds on ${route}`).toBeTruthy();
       const row=task!;
       if(target)expect(row.id).toBe(target);
       await expect.poll(async()=>normal((await calls()).at(-1)?.text??"")).toBe(normal(row.cueWord));
