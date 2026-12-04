@@ -2159,12 +2159,17 @@ button[data-undo-glow="true"] > svg {
 .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-picture-grid {
   max-width: 100%;
 }
-@media (min-width: 1024px) and (min-height: 850px) {
-  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-task {
-    margin-block-start: clamp(0px, calc((100dvh - 850px) * .06), 16px);
+/* Split the spare height evenly on either side of the question and its
+   controls. The answer area reaches the bottom of the playable space. */
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play] {
+    flex-grow: 1;
+    margin-block-end: 0;
+    padding-block-end: clamp(0px, calc((100dvh - 760px) * .14), 56px);
   }
-  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-picture-grid {
-    margin-block-start: clamp(0px, calc((100dvh - 850px) * .06), 16px);
+  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-task,
+  .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-answer-area {
+    margin-block-start: auto;
   }
 }
 .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-answer-kind="count"] :is(.sound-play-count-row, .sound-play-count-check) {
