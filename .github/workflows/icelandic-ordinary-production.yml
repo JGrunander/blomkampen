@@ -63,9 +63,9 @@ jobs:
       - run: npm ci
       - run: npm run content:build
       - run: npx playwright install --with-deps chromium
-      - name: Verify the candidate, 241 Icelandic IDs and both clue directions
+      - name: Verify the candidate, 238 Icelandic IDs and both clue directions
         if: github.event_name == 'pull_request'
         run: npx playwright test e2e/icelandic-ordinary-pilot.spec.ts
-      - name: Verify the deployed version, 241 Icelandic IDs and both clue directions
+      - name: Verify the deployed version, 238 Icelandic IDs and both clue directions
         if: github.event_name != 'pull_request'
         run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/icelandic-ordinary-pilot.spec.ts
