@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar 264 befintliga ord: 78 Lätt, 101 Medel och 85 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 264 svenska motsvarigheterna finns sedan tidigare. De 27 nya Lätt-orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 237-ordspiloten.
+Piloten omfattar 263 befintliga ord: 77 Lätt, 101 Medel och 85 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 263 svenska motsvarigheterna finns sedan tidigare. De 26 nya Lätt-orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 237-ordspiloten.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -289,7 +289,7 @@ De åtta tidigare parkerade adjektiven har därefter fått separat form- och bet
 | `is.ordinary.08.23` TAUGAÓSTYRKUR | `legacy.sv.0553` NERVÖS | Svår; [språkbelägg](https://islex.arnastofnun.is/is/leit/tauga%C3%B3styrkur?vefir_valmynd_onnur_sofn=islenskordabok.arnastofnun.is) och båda isländska/svenska ledtrådsparen granskade. |
 | `is.ordinary.08.24` ÞAKKLÁTUR | `legacy.sv.0557` TACKSAM | Svår; [språkbelägg](https://islex.arnastofnun.is/no/ord/46733) och båda isländska/svenska ledtrådsparen granskade. |
 
-Sammanlagt är 264 facit och 1 056 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 237 behåller sina dokumenterade belägg och produktionsbevis; de 27 tillagda Lätt-orden följer den dokumenterade AI-granskningen, befintliga stabila ID:n och den deterministiska importen. Med de 11 redan publicerade grammatikposterna blir den isländska runtime-kön 275 ID; omvänd riktning innehåller 264 vocabulary-ID. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+Sammanlagt är 263 facit och 1 052 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 237 behåller sina dokumenterade belägg och produktionsbevis; de 26 tillagda Lätt-orden följer den dokumenterade AI-granskningen, befintliga stabila ID:n och den deterministiska importen. Med de 11 redan publicerade grammatikposterna blir den isländska runtime-kön 274 ID; omvänd riktning innehåller 263 vocabulary-ID. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
@@ -298,4 +298,4 @@ Sammanlagt är 264 facit och 1 056 direkta/vaga ledtrådstexter över de två sp
 - Vid godkänd publicering, kör samma spelprov med `node scripts/verify-production.cjs <full SHA> e2e/icelandic-ordinary-pilot.spec.ts` från den byggda kandidatens checkout. Produktionskommandot kontrollerar SHA före och efter och rapporterar väntande om avsedd version dröjer.
 
 
-De 27 tillagda radernas individuella språk-, peer- och parkeringsbeslut finns i [icelandic-easy-reviewed-27-20261204.md](./icelandic-easy-reviewed-27-20261204.md).
+De 26 tillagda radernas individuella språk-, peer- och parkeringsbeslut finns i [icelandic-easy-reviewed-26-20261204.md](./icelandic-easy-reviewed-26-20261204.md).

@@ -1,10 +1,9 @@
-# Isländska Lätt – 27 granskade produktionsrader
+# Isländska Lätt – 26 granskade produktionsrader
 
-AI-språkgranskning 4 december 2026 enligt användarbeslutet. Samtliga 27 stabila käll-ID:n, facit, böjnings-/formuppgift, betydelse, direkt och vag isländsk respektive svensk ledtråd samt Lätt-nivå har granskats individuellt. Ledtrådarna avslöjar inte facit. Svenska peers är publicerade vocabulary-poster med samma avsedda betydelse; TALA använder ett explicit granskat peer-beslut till PRATA eftersom äldre koncept-ID skiljer sig. Övriga 26 använder katalogens befintliga konceptkoppling.
+AI-språkgranskning 4 december 2026 enligt användarbeslutet. Samtliga 26 stabila käll-ID:n, facit, böjnings-/formuppgift, betydelse, direkt och vag isländsk respektive svensk ledtråd samt Lätt-nivå har granskats individuellt. Ledtrådarna avslöjar inte facit. Svenska peers är publicerade vocabulary-poster med samma avsedda betydelse och använder katalogens befintliga konceptkoppling.
 
 | Stabilt ID | Isländskt facit | Svensk peer | Formbeslut |
 |---|---|---|---|
-| `is.ordinary.03.27` | TALA | PRATA | verb, infinitiv |
 | `is.ordinary.14.01` | MOLD | JORD | femininum, singular |
 | `is.ordinary.14.03` | ENG | ÄNG | femininum, singular |
 | `is.ordinary.14.04` | ÞOKA | DIMMA | femininum, singular |
@@ -34,8 +33,9 @@ AI-språkgranskning 4 december 2026 enligt användarbeslutet. Samtliga 27 stabil
 
 ## Avgränsning
 
-- Produktionsnetto före publicerat prov: 0. Avsett netto efter verifiering: 27 vocabulary-ID; samma ID räknas en gång över huvud- och delningssidan.
+- Produktionsnetto före publicerat prov: 0. Avsett netto efter verifiering: 26 vocabulary-ID; samma ID räknas en gång över huvud- och delningssidan.
+- `is.ordinary.03.27` TALA hålls separat eftersom den hittade PRATA-posten är en grammar-completion-övning, inte en godkänd vocabulary-peer. Återuppta när ett explicit peer-beslut uppfyller importvalideringen eller en exakt svensk vocabulary-peer finns.
 - `is.ordinary.18.11` SALAT hålls separat tills lettuce/sallad-betydelsen har ett exakt accepterat peer-beslut.
 - `is.ordinary.19.12` BINDI hålls separat tills svensk peer är SLIPS eller KRAVATT har godkänts som avsedd pedagogisk motsvarighet.
-- De två hållna raderna har ägare :16 och återupptas när respektive peer-beslut finns; de stoppar inte de 27 oberoende raderna.
+- De tre hållna raderna har ägare :16 och återupptas när respektive peer-beslut finns; de stoppar inte de 26 oberoende raderna.
 - Fysisk iPad och akustisk kvalitet är separata slutprov. Maskinprovet verifierar stabila ID, båda språkriktningarna, nivå, ledtråd/facit, Nästa och oförändrad versions-SHA på båda spelytorna.
