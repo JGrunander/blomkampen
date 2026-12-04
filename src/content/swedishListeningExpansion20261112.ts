@@ -1235,6 +1235,8 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   ["Jag hämtar ett glas kallt vatten",6],
   // Reviewed source soundplay.sv.sentence.candidate.500
   ["På vintern glittrar snön i solen",6],
+  // Reviewed source soundplay.sv.sentence.candidate.099
+  ["Pappa fyller glaset med vatten",5],
 ];
 export const additionalSwedishSyllables: readonly (readonly [string, number, string])[] = [
   [

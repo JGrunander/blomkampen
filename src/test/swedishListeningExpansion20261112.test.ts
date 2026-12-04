@@ -74,11 +74,11 @@ it("activates each explicitly reviewed Swedish sentence once in every relevant r
   expect(new Set(pilot.map(t => t.id)).size).toBe(pilot.length);
   expect(pilot.slice(40, 90).map(t => t.id)).toEqual(Array.from({length:50}, (_,i) => `soundplay.sv.sentence.candidate.${String(i+41).padStart(3,"0")}`));
   expect(pilot.slice(90, 99).map(t => t.id)).toEqual([91,92,93,94,95,96,97,98,100].map(i => `soundplay.sv.sentence.candidate.${String(i).padStart(3,"0")}`));
-  expect(pilot.some(t => t.id === "soundplay.sv.sentence.candidate.099")).toBe(false);
-  expect(pilot.slice(99).map(t => t.id)).toEqual(Array.from({length:400}, (_,i) => `soundplay.sv.sentence.candidate.${String(i+101).padStart(3,"0")}`));
+  expect(pilot.at(-1)).toEqual({id:"soundplay.sv.sentence.candidate.099", spokenText:"Pappa fyller glaset med vatten", correctCount:5, spokenUnits:["Pappa","fyller","glaset","med","vatten"]});
+  expect(pilot.slice(99, 499).map(t => t.id)).toEqual(Array.from({length:400}, (_,i) => `soundplay.sv.sentence.candidate.${String(i+101).padStart(3,"0")}`));
   const sourceRows = [...source.sentence, ...next40Source.sentence, ...restSourceDocs.flatMap(doc => doc.data.sentence)].filter(t => pilot.some(p => p.id === t.id))
     .map(({id, spokenText, correctCount, spokenUnits}) => ({id, spokenText, correctCount, spokenUnits}));
-  expect(sourceRows).toEqual(pilot);
+  expect(sourceRows).toEqual([...pilot].sort((a,b)=>a.id.localeCompare(b.id)));
   const direct = playableSoundRounds("sv", "sentence");
   expect(direct).toHaveLength(swedishSentenceCounts.length + 60 + pilot.length);
   expect(new Set(direct.map(soundRoundIdentity)).size).toBe(direct.length);
@@ -124,10 +124,10 @@ it("reimports all reviewed Swedish sentence source IDs idempotently using the ac
     {path:"src/content/soundPlay/sv-oral-sentences-next40-20261119-draft.json", data:next40Source},
     ...restSourceDocs,
   ]});
-  expect(plan.before).toEqual({sentence:631, syllables:138 + reviewedSyllables.length});
+  expect(plan.before).toEqual({sentence:632, syllables:138 + reviewedSyllables.length});
   expect(plan.after).toEqual(plan.before);
   expect(plan.rejected).toEqual([]);
-  expect(plan.rows).toHaveLength(499);
+  expect(plan.rows).toHaveLength(500);
   expect(plan.rows.every((row: {status:string; id:string; existingId:string}) => row.status === "already-present" && row.id === row.existingId)).toBe(true);
   expect(plan.nextExpansion).toBe(expansion);
 });
@@ -166,7 +166,7 @@ it("activates all 494 individually reviewed Swedish syllable tasks once in the a
     segments:readFileSync("src/content/soundTapSegments.ts","utf8"),approvals:reviewedSyllables,
     documents:[{path:"src/content/soundPlay/sv-oral-20261119-111-draft.json",data:source},
       {path:"src/content/soundPlay/sv-oral-syllables-next49-20261119-draft.json",data:next49SyllablesSource},...restSourceDocs]});
-  expect(plan.before).toEqual({sentence:631,syllables:632});
+  expect(plan.before).toEqual({sentence:632,syllables:632});
   expect(plan.after).toEqual(plan.before);
   expect(plan.rejected).toEqual([]);
   expect(plan.rows).toHaveLength(494);
