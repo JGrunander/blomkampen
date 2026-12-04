@@ -24,6 +24,11 @@ const sources = [
   { sourcePath: 'content/source/icelandic-08.json', rows: require('../content/source/icelandic-08.json').rows },
   { sourcePath: 'content/source/icelandic-09.json', rows: require('../content/source/icelandic-09.json').rows },
   { sourcePath: 'content/source/icelandic-11.json', rows: require('../content/source/icelandic-11.json').rows },
+  { sourcePath: 'content/source/icelandic-14.json', rows: require('../content/source/icelandic-14.json').rows },
+  { sourcePath: 'content/source/icelandic-15.json', rows: require('../content/source/icelandic-15.json').rows },
+  { sourcePath: 'content/source/icelandic-18.json', rows: require('../content/source/icelandic-18.json').rows },
+  { sourcePath: 'content/source/icelandic-19.json', rows: require('../content/source/icelandic-19.json').rows },
+  { sourcePath: 'content/source/icelandic-22.json', rows: require('../content/source/icelandic-22.json').rows },
 ];
 const swedishIds = [
   'legacy.sv.0011', 'legacy.sv.0007', 'legacy.sv.0087', 'legacy.sv.0095',
@@ -111,10 +116,36 @@ const swedishIds = [
   'legacy.sv.0043',
   'legacy.sv.0044',
   'legacy.sv.0045',
+  'legacy.sv.0158',
+  'legacy.sv.0164',
+  'legacy.sv.0165',
+  'legacy.sv.0172',
+  'legacy.sv.0275',
+  'legacy.sv.0465',
+  'legacy.sv.0472',
+  'legacy.sv.0519',
+  'legacy.sv.0520',
+  'legacy.sv.0527',
+  'legacy.sv.0091',
+  'legacy.sv.0096',
+  'legacy.sv.0097',
+  'legacy.sv.0102',
+  'legacy.sv.0119',
+  'legacy.sv.0130',
+  'legacy.sv.0289',
+  'legacy.sv.0254',
+  'legacy.sv.0257',
+  'legacy.sv.0258',
+  'legacy.sv.0259',
+  'legacy.sv.0508',
+  'legacy.sv.0510',
+  'legacy.sv.0222',
+  'legacy.sv.0224',
+  'shared.extra.lighthouse.sv',
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 237 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 264 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -264,13 +295,13 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
 });
 
 
-test('the runtime keeps 237 vocabulary rows and adds the 11 published Icelandic grammar rows', () => {
+test('the runtime keeps 264 vocabulary rows and adds the 11 published Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const grammarSource = require('../content/source/icelandic-10.json');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 248);
+  assert.equal(rows.length, 275);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 237);
+  assert.equal(vocabulary.length, 264);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const compatibleSource = grammarSource.rows.filter(row => vocabularyIds.has(row.baseEntryId));
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');

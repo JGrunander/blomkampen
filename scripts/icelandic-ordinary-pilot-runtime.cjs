@@ -14,7 +14,7 @@ const selection = {
   swedishLinks: linkedEntries.swedishLinks,
 };
 
-const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11'].map(block => {
+const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15', '18', '19', '22'].map(block => {
   const sourcePath = `content/source/icelandic-${block}.json`;
   return {sourcePath, rows: require('../' + sourcePath).rows};
 });
