@@ -185,17 +185,14 @@
         "src/test/soundPlayRhymeReplayAllLocales.test.ts",
         "e2e/svRhymeActivation.spec.ts"
       ],
-      "status": "35 of 50 existing source rows selected; 15 held; candidate QA and production pending",
+      "status": "38 of 50 existing source rows selected; 12 held; +3 candidate QA and production pending",
       "runtimeCountAtBase": 38,
       "baseSha": "00e4d37766f36d402d695b5a5d2c8bd8b29245f2",
       "heldSourceIds": [
-        "sv-rhyme-20261123-009",
         "sv-rhyme-20261123-011",
         "sv-rhyme-20261123-016",
         "sv-rhyme-20261123-017",
         "sv-rhyme-20261123-022",
-        "sv-rhyme-20261123-026",
-        "sv-rhyme-20261123-036",
         "sv-rhyme-20261123-037",
         "sv-rhyme-20261123-038",
         "sv-rhyme-20261123-039",
@@ -365,15 +362,15 @@
       "answerOptions": "Three distinct existing Finnish picture labels and mapped images",
       "assets": "Existing Finnish picture map and fi-FI TTS; native acoustic and physical iPad acceptance separate",
       "menuQueue": "finnishModes, playableSoundRounds, direct/all/course, / and /dela/spraklekar",
-      "facit": "answerExplanation from source",
+      "facit": "Original answer and compound boundaries unchanged; explicit reviewed replacement options and answerExplanation when listed in selection.corrections.",
       "tests": [
         "src/test/finnishOralChallenges.test.ts",
         "src/test/finnishWholeBankSoundQA.test.ts",
         "e2e/fiReviewedChallengeActivation.spec.ts"
       ],
-      "status": "24 reviewed existing source IDs selected, candidate QA and production pending",
-      "runtimeCountAtBase": 16,
-      "baseSha": "95a7e0f060cd02e2bec6cb79e1a6963e69148257"
+      "status": "32 reviewed existing source IDs selected including 8 corrected; candidate QA and production pending",
+      "runtimeCountAtBase": 40,
+      "baseSha": "442703b024f65be13aa57a39df18adad2fed30c3"
     },
     {
       "language": "fi",
@@ -412,15 +409,15 @@
       "answerOptions": "Three distinct existing Finnish picture labels and mapped images",
       "assets": "Existing Finnish picture map and fi-FI TTS; native acoustic and physical iPad acceptance separate",
       "menuQueue": "finnishModes, playableSoundRounds, direct/all/course, / and /dela/spraklekar",
-      "facit": "answerExplanation from source",
+      "facit": "Original answer and compound boundaries unchanged; explicit reviewed replacement options and answerExplanation when listed in selection.corrections.",
       "tests": [
         "src/test/finnishOralChallenges.test.ts",
         "src/test/finnishWholeBankSoundQA.test.ts",
         "e2e/fiReviewedChallengeActivation.spec.ts"
       ],
-      "status": "29 reviewed existing source IDs selected, candidate QA and production pending",
-      "runtimeCountAtBase": 14,
-      "baseSha": "95a7e0f060cd02e2bec6cb79e1a6963e69148257"
+      "status": "31 reviewed existing source IDs selected including 2 corrected; candidate QA and production pending",
+      "runtimeCountAtBase": 43,
+      "baseSha": "442703b024f65be13aa57a39df18adad2fed30c3"
     }
   ]
 }
