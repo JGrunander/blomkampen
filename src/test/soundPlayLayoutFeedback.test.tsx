@@ -3,31 +3,33 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 vi.mock("@/components/FlowerDisplay",()=>({default:({sad,gameWon}:{sad:boolean;gameWon:boolean})=><div data-testid="flower" data-sad={String(sad)} data-won={String(gameWon)}/>}));
 vi.mock("@/utils/speechHelper",()=>({speakText:vi.fn(),cancelSpeech:vi.fn()}));
-vi.mock("@/content/soundRoundQueue",()=>({createSoundPlayDeck:(rounds:unknown[])=>rounds}));
+vi.mock("@/content/soundRoundQueue", async importOriginal => ({
+  ...await importOriginal<typeof import("@/content/soundRoundQueue")>(),
+  createSoundPlayDeck: (rounds: unknown[]) => rounds,
+}));
 afterEach(cleanup);
-it("centers a stable instruction between equal slots and resets sad feedback on next",()=>{
+it("keeps the instruction visible during feedback and restores the flower on next",()=>{
  render(<SwedishSoundPlay trainingMode="sentence"/>);
  const heading=screen.getByRole("heading",{level:2});
- expect(heading.textContent).toBe("Tryck en gång per ord");
- expect(heading.parentElement?.children).toHaveLength(3);
- expect(heading.parentElement?.children[1]).toBe(heading);
+ expect(heading.textContent).toBe("Hur många ord hör du?");
+ expect(screen.getByTestId("sound-play-focus").nextElementSibling).toBe(heading);
  expect(screen.getByTestId("flower").getAttribute("data-sad")).toBe("false");
  const tap=()=>fireEvent.click(screen.getByRole("button",{name:/Tryck här/}));
- const check=()=>fireEvent.click(screen.getByRole("button",{name:"✓ Rätta svar"}));
+ const check=()=>fireEvent.click(screen.getByRole("button",{name:"Kolla svaret"}));
  tap();check();
  expect(screen.getByTestId("flower").getAttribute("data-sad")).toBe("true");
- tap();check();
+ tap();tap();check();
  expect(screen.getByText("Rätt!")).toBeTruthy();
- expect(heading.textContent).toBe("Tryck en gång per ord");
- expect(screen.getByTestId("flower").getAttribute("data-sad")).toBe("false");
- fireEvent.click(screen.getByRole("button",{name:"Nästa lek"}));
+ expect(heading.textContent).toBe("Hur många ord hör du?");
+ expect(screen.getByTestId("sound-play-revealed-answer")).toBeTruthy();
+ fireEvent.click(screen.getByRole("button",{name:"Nästa"}));
  expect(screen.getByTestId("flower").getAttribute("data-sad")).toBe("false");
 });
 it("shows a sad face after a wrong picture choice",()=>{
  render(<SwedishSoundPlay trainingMode="listen"/>);
  fireEvent.click(screen.getByRole("button",{name:"Motorcykel"}));
  expect(screen.getByTestId("flower").getAttribute("data-sad")).toBe("true");
- fireEvent.click(screen.getByRole("button",{name:"Dörr"}));
+ fireEvent.click(screen.getByRole("button",{name:"Telefon"}));
  expect(screen.getByTestId("flower").getAttribute("data-won")).toBe("true");
  expect(screen.getByTestId("flower").getAttribute("data-sad")).toBe("false");
 });
