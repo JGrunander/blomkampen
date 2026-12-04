@@ -51,6 +51,7 @@ import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerWords, beginnerCourseDestination } from "@/content/beginnerWords";
 import SoundPlayModePicker from "./SoundPlayModePicker";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
+import WholeGameSearch from "./WholeGameSearch";
 import GameCategorySelector from "./GameCategorySelector";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
@@ -1547,6 +1548,19 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               }} />}
               <div className="relative min-w-0 max-w-full">{<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
 <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
+{mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} reduced={!!sharedEdition} onSelect={target => {
+                setPracticePickerOpen(false);
+                setMobileGameSettingsOpen(false);
+                if ('mode' in target) {
+                  if (pilotMode) handleLanguageChange(language);
+                  setSoundPlaySelected(true);
+                  setSoundPlayMode(target.mode);
+                  setSoundPlaySelection(value => value + 1);
+                } else {
+                  setSoundPlaySelected(false);
+                  handleWordFilterChange(target.filter);
+                }
+              }} />}
 {!sharedExercise && <GameCategorySelector
                 reduced={!!sharedEdition}
                 signShareDefaults={{ withoutFailure: signWithoutFailure, maxWrong: maxWrongGuesses }}
