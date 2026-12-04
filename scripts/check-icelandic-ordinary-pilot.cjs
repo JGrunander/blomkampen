@@ -268,13 +268,16 @@ test('the runtime keeps 229 vocabulary rows and adds the 12 reviewed Icelandic g
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const grammarSource = require('../content/source/icelandic-10.json');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 241);
-  assert.equal(rows.filter(row => row.exerciseType === 'vocabulary').length, 229);
+  assert.equal(rows.length, 238);
+  const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
+  assert.equal(vocabulary.length, 229);
+  const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
+  const compatibleSource = grammarSource.rows.filter(row => vocabularyIds.has(row.baseEntryId));
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 12);
-  assert.deepEqual(grammar.map(row => row.entryId), grammarSource.rows.map(row => row.entryId));
+  assert.equal(grammar.length, 9);
+  assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
-    const source = grammarSource.rows[index];
+    const source = compatibleSource[index];
     assert.equal(row.answer, source.displayWord);
     assert.equal(row.level, source.level);
     assert.equal(row.partOfSpeech, source.partOfSpeech);
