@@ -19,17 +19,25 @@ import Keyboard, { type RowCount } from "@/components/Keyboard";
  * round. It differs ONLY by its editorial three-letter bank and by exposing
  * 3 answer keys + 2 distractors at their existing alphabetical key positions.
  */
-export default function BeginnerSoundPlay({
-  language,
-  flowerType,
-  potType,
-  muted,
-}: {
+type BeginnerSoundPlayProps = {
   language: ContentLanguage;
   flowerType?: FlowerType;
   potType?: PotType;
   muted?: boolean;
-}) {
+};
+
+export default function BeginnerSoundPlay(props: BeginnerSoundPlayProps) {
+  // A new language is a new round session, including its alphabet and undo.
+  // Never render the previous bank with the new language before effects run.
+  return <BeginnerSoundPlaySession key={props.language} {...props} />;
+}
+
+function BeginnerSoundPlaySession({
+  language,
+  flowerType,
+  potType,
+  muted,
+}: BeginnerSoundPlayProps) {
   const initialBank = useMemo(() => shuffled(beginnerWords[language] ?? []), [language]);
   const [bank, setBank] = useState(initialBank);
   const [roundIndex, setRoundIndex] = useState(0);

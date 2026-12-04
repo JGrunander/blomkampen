@@ -11,7 +11,7 @@ const readBank = (mode:'sentence'|'syllables',start:number,end:number): Task[] =
   id:row.id, spokenPrompt:row.spokenText, answer:row.correctCount, answerUnits:row.spokenUnits,
 }));
 
-for (const group of [{label:'first five',mode:'sentence',start:0,end:5,random:0.0073},{label:'next ten',mode:'sentence',start:5,end:15,random:0.007},{label:'next twenty-five',mode:'sentence',start:15,end:40,random:0.0059},{label:'next fifty',mode:'sentence',start:40,end:90,random:0.005},{label:'first five syllables',mode:'syllables',start:0,end:5,random:0.007093},{label:'next ten syllables',mode:'syllables',start:5,end:15,random:0.006623},{label:'remaining syllables two',mode:'syllables',start:15,end:25,random:0.00645},{label:'remaining syllables three',mode:'syllables',start:25,end:42,random:0.0059},{label:'remaining syllables four',mode:'syllables',start:42,end:51,random:0.00535},{label:'reviewed sentence final nine',mode:'sentence',start:90,end:99,random:1/225.5},{label:'next syllables two',mode:'syllables',start:51,end:71,random:1/198.5},{label:'next syllables three',mode:'syllables',start:71,end:90,random:1/218.5},{label:'next syllables four',mode:'syllables',start:90,end:100,random:1/232.5},{label:'remaining sentences early',mode:'sentence',start:99,end:249,random:1/300.5},{label:'remaining sentences middle',mode:'sentence',start:249,end:399,random:1/450.5},{label:'remaining sentences late',mode:'sentence',start:399,end:499,random:1/600.5},{label:'remaining clap early',mode:'syllables',start:100,end:230,random:1/300.5},{label:'remaining clap middle',mode:'syllables',start:230,end:360,random:1/430.5},{label:'remaining clap late',mode:'syllables',start:360,end:494,random:1/566.5}] as const) {
+for (const group of [{label:'first five',mode:'sentence',start:0,end:5,random:0.0073},{label:'next ten',mode:'sentence',start:5,end:15,random:0.007},{label:'next twenty-five',mode:'sentence',start:15,end:40,random:0.0059},{label:'next fifty',mode:'sentence',start:40,end:90,random:0.005},{label:'first five syllables',mode:'syllables',start:0,end:5,random:0.007093},{label:'next ten syllables',mode:'syllables',start:5,end:15,random:0.006623},{label:'remaining syllables two',mode:'syllables',start:15,end:25,random:0.00645},{label:'remaining syllables three',mode:'syllables',start:25,end:42,random:0.0059},{label:'remaining syllables four',mode:'syllables',start:42,end:51,random:0.00535},{label:'reviewed sentence final nine',mode:'sentence',start:90,end:99,random:1/225.5},{label:'next syllables two',mode:'syllables',start:51,end:71,random:1/198.5},{label:'next syllables three',mode:'syllables',start:71,end:90,random:1/218.5},{label:'next syllables four',mode:'syllables',start:90,end:100,random:1/232.5},{label:'remaining sentences early',mode:'sentence',start:99,end:249,random:1/300.5},{label:'remaining sentences middle',mode:'sentence',start:249,end:399,random:1/450.5},{label:'remaining sentences late',mode:'sentence',start:399,end:499,random:1/600.5},{label:'corrected sentence 099',mode:'sentence',start:499,end:500,random:1/631.5},{label:'remaining clap early',mode:'syllables',start:100,end:230,random:1/300.5},{label:'remaining clap middle',mode:'syllables',start:230,end:360,random:1/430.5},{label:'remaining clap late',mode:'syllables',start:360,end:494,random:1/566.5}] as const) {
 const mode = group.mode;
 for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
   test(group.label+' activated Swedish '+(mode==='sentence'?'sentences':'syllables')+': Hear, facit and Next on '+route, async ({page}) => {
@@ -69,6 +69,16 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
         (normal(speech.text) === normal(t.spokenPrompt) || normal(speech.text).endsWith(' … '+normal(t.spokenPrompt))));
       await expect.poll(async () => Boolean(identify((await spokenCalls(page)).at(-1)))).toBe(true);
       const task = identify((await spokenCalls(page)).at(-1))!;
+      // Independent reviewed manifest, not an expectation derived from the runtime.
+      if (group.label === 'corrected sentence 099' || group.label === 'remaining clap late') {
+        const approvedIds = readBank(mode, 0, Number.MAX_SAFE_INTEGER).map(row => row.id);
+        expect(new Set(approvedIds).size).toBe(approvedIds.length);
+        const deckIds = (await sound.getAttribute('data-oral-task-ids') ?? '').split(/\s+/).filter(Boolean);
+        expect(new Set(deckIds).size).toBe(deckIds.length);
+        expect(approvedIds.filter(id => !deckIds.includes(id))).toEqual([]);
+        expect(deckIds.filter(id => id === task.id)).toHaveLength(1);
+        console.log('Verified '+approvedIds.length+' independent reviewed '+mode+' IDs on '+route);
+      }
       const reveal = sound.getByTestId('sound-play-revealed-answer');
       await expect(reveal).toHaveCount(0);
       const beforeReplay = (await spokenCalls(page)).length;

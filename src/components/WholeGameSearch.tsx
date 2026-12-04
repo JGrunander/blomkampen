@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { buildCategoryMenu, categoryMenuText, menuGroupOrder } from '@/content/categoryMenu';
+import { approvedCategoriesFor } from '@/content/approvedSoundPlayBanks';
 import { localSoundPlay } from '@/content/localSoundPlay';
 import { englishModes } from '@/content/englishSoundPlay';
 import { beginnerWords } from '@/content/beginnerWords';
@@ -10,7 +11,7 @@ import { soundPracticeDescription, soundPracticeLabel } from './SoundPlayModePic
 import type { ContentLanguage } from '@/content/validation';
 import type { WordFilter } from '@/utils/wordClassHelper';
 
-type Destination = { filter: WordFilter } | { mode: PracticeMode };
+type Destination = { filter: WordFilter } | { mode: PracticeMode; categoryId?: string };
 type Hit = { label: string; path: string; keywords: string; target: Destination };
 const normalize = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, ' och ');
 
@@ -35,6 +36,9 @@ export default function WholeGameSearch({ language, reduced, onSelect }: {
     if (beginnerWords[language]?.length === 50) available.add('beginner');
     else available.delete('beginner');
     for (const mode of available) rows.push({ label: soundPracticeLabel(language, mode), path: sound, keywords: soundPracticeDescription(language, mode), target: { mode } });
+    for (const category of approvedCategoriesFor(language)) {
+      if (available.has(category.mode)) rows.push({ label: category.label, path: sound + ' › ' + soundPracticeLabel(language, category.mode), keywords: soundPracticeDescription(language, category.mode), target: { mode: category.mode, categoryId: category.id } });
+    }
     return rows;
   }, [language, reduced, sv]);
   const terms = normalize(query).trim().split(/\s+/);
