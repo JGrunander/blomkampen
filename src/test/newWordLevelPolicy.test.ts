@@ -17,6 +17,11 @@ import sourceIcelandic08 from '../../content/source/icelandic-08.json';
 import sourceIcelandic09 from '../../content/source/icelandic-09.json';
 import sourceIcelandic10 from '../../content/source/icelandic-10.json';
 import sourceIcelandic11 from '../../content/source/icelandic-11.json';
+import sourceIcelandic14 from '../../content/source/icelandic-14.json';
+import sourceIcelandic15 from '../../content/source/icelandic-15.json';
+import sourceIcelandic18 from '../../content/source/icelandic-18.json';
+import sourceIcelandic19 from '../../content/source/icelandic-19.json';
+import sourceIcelandic22 from '../../content/source/icelandic-22.json';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
 import {gameplayWordLevel,wordLevelDecisions as levels} from '@/utils/wordLevels';
 import {exerciseHint} from '@/content/exercises';
@@ -52,6 +57,11 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandic09.rows,
    ...sourceIcelandic10.rows,
    ...sourceIcelandic11.rows,
+   ...sourceIcelandic14.rows,
+   ...sourceIcelandic15.rows,
+   ...sourceIcelandic18.rows,
+   ...sourceIcelandic19.rows,
+   ...sourceIcelandic22.rows,
   ].map(row => [row.entryId,row]));
   for (const id of allPilotIds) {
    const row = sourceRows.get(id);
