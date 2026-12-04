@@ -11,6 +11,9 @@ type PilotRow = {
   swedishAnswer:string;
   categoryIds:string[];
   category:string;
+  partOfSpeech:string;
+  level:'easy'|'medium'|'hard';
+  answerFormInstructions?:Partial<Record<PilotLanguage,string>>;
   hints:Record<PilotLanguage,Hint>;
 };
 
@@ -22,7 +25,13 @@ export const pilotUsesIcelandicClues = (mode?:IcelandicPilotMode) => mode === 's
 export const icelandicPilotRounds = Object.fromEntries(
   (['is-sv', 'sv-is', 'is-is'] as const).map(mode => [mode, bank.map((row):WordData => {
     const icelandic = pilotUsesIcelandicWords(mode);
-    const clue = row.hints[pilotUsesIcelandicClues(mode) ? 'is' : 'sv'];
+    const clueLanguage = pilotUsesIcelandicClues(mode) ? 'is' : 'sv';
+    const baseClue = row.hints[clueLanguage];
+    const instruction = icelandic ? row.answerFormInstructions?.[clueLanguage] : undefined;
+    const clue = instruction ? {
+      hint: `${baseClue.hint}\n${instruction}`,
+      vagueHint: `${baseClue.vagueHint}\n${instruction}`,
+    } : baseClue;
     return {
       entryId: icelandic ? row.entryId : row.swedishId,
       word: icelandic ? row.answer : row.swedishAnswer,
@@ -30,8 +39,8 @@ export const icelandicPilotRounds = Object.fromEntries(
       category: row.category,
       ...clue,
       exerciseType: 'vocabulary',
-      partOfSpeech: 'noun',
-      difficulty: 'easy',
+      partOfSpeech: row.partOfSpeech,
+      difficulty: row.level === 'hard' ? 'hard' : 'easy',
     };
   })]),
 ) as Record<IcelandicPilotMode,WordData[]>;
