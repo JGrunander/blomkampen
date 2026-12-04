@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar 168 befintliga ord: 50 Lätt, 74 Medel och 44 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 168 svenska motsvarigheterna finns sedan tidigare. De 43 senast tillagda orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 125-ordspiloten.
+Piloten omfattar 214 befintliga ord: 51 Lätt, 94 Medel och 69 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 168 svenska motsvarigheterna finns sedan tidigare. De 46 senast tillagda orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 168-ordspiloten.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -201,7 +201,60 @@ AI-språkgranskning 4 december 2026 enligt användarens beslut. Varje facit har 
 | `is.ordinary.07.23` DERHÚFA | KEPS | Svår | Femininum; huvudplagg med skärm och solledtråd godkända. |
 | `is.ordinary.07.24` STÍGVÉL | STÖVLAR | Svår | Neutrum; formen täcker både singular/plural och den höga skaftbetydelsen samt pölsledtråd är godkända. |
 
-Sammanlagt är 168 facit och 672 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 125 behåller sina dokumenterade belägg och produktionsbevis; de 43 tillagda posterna följer källbankens sparade formbeslut och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+## Utökning med 46 redan författade substantiv från block 09 och 11
+
+AI-språkgranskning 4 december 2026 enligt användarens beslut. Varje facit har jämförts med exakt en publicerad svensk vocabulary-post. Stavning, konkret betydelse, ordklass, genus, grammatisk numerus, nivå samt direkt och vag ledtråd på isländska och svenska har bedömts individuellt. Kontroll av båda språkens ledtrådspar visar att inget facit förekommer som ett fristående ord i sin egen ledtråd. Urvalet innehåller 46 unika ID, 46 unika koncept, 0 saknade länkar och 0 dubbletter.
+
+| Isländskt ID och facit | Svenskt ID och facit | Nivå | Individuell granskningsstatus |
+| --- | --- | --- | --- |
+| `is.ordinary.09.02` HRÍSGRJÓN | `legacy.sv.0099` RIS | Svår | neutrum plural; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.04` KJÖT | `legacy.sv.0103` KÖTT | Medel | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.07` VÍNBER | `legacy.sv.0106` DRUVA | Medel | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.08` HUNANG | `legacy.sv.0108` HONUNG | Medel | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.11` SKINKA | `legacy.sv.0112` SKINKA | Medel | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.13` JÓGÚRT | `legacy.sv.0114` YOGHURT | Svår | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.14` TÓMATUR | `legacy.sv.0120` TOMAT | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.15` SÍTRÓNA | `legacy.sv.0141` CITRON | Svår | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.16` KODDI | `legacy.sv.0217` KUDDE | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.18` ÞAK | `legacy.sv.0567` TAK | Medel | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.21` ÍSSKÁPUR | `legacy.sv.0570` KYLSKÅP | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.22` ELDAVÉL | `legacy.sv.0571` SPIS | Svår | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.23` ELDHÚS | `legacy.sv.0561` KÖK | Svår | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.24` SVEFNHERBERGI | `legacy.sv.0562` SOVRUM | Svår | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.25` BAÐHERBERGI | `legacy.sv.0563` BADRUM | Svår | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.26` STOFA | `legacy.sv.0564` VARDAGSRUM | Medel | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.27` STIGI | `legacy.sv.0565` TRAPPA | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.29` FATASKÁPUR | `legacy.sv.0573` GARDEROB | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.30` BÓKAHILLA | `legacy.sv.0575` BOKHYLLA | Svår | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.31` BÍLSKÚR | `subject.home.garage.sv` GARAGE | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.09.32` BAÐKAR | `shared.extra.bathtub.sv` BADKAR | Svår | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.03` BÝFLUGA | `legacy.sv.0012` BI | Svår | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.04` ÁNAMAÐKUR | `legacy.sv.0013` DAGGMASK | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.05` MAUR | `legacy.sv.0014` MYRA | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.06` LJÓN | `legacy.sv.0015` LEJON | Medel | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.07` FÍLL | `legacy.sv.0016` ELEFANT | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.08` GÍRAFFI | `legacy.sv.0017` GIRAFF | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.09` SEBRAHESTUR | `legacy.sv.0018` ZEBRA | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.13` GÆS | `legacy.sv.0022` GÅS | Medel | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.14` ASNI | `legacy.sv.0023` ÅSNA | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.15` PÁFAGAUKUR | `legacy.sv.0025` PAPEGOJA | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.16` KALKÚNN | `legacy.sv.0026` KALKON | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.17` BJÖRN | `legacy.sv.0030` BJÖRN | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.18` KANÍNA | `legacy.sv.0031` KANIN | Medel | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.20` TÍGRISDÝR | `legacy.sv.0033` TIGER | Svår | neutrum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.21` ELGUR | `legacy.sv.0034` ÄLG | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.23` ÚLFUR | `legacy.sv.0036` VARG | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.24` SLANGA | `legacy.sv.0037` ORM | Medel | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.25` FROSKUR | `legacy.sv.0038` GRODA | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.26` ÁLFT | `legacy.sv.0039` SVAN | Svår | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.27` ÖRN | `legacy.sv.0040` ÖRN | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.28` SELUR | `legacy.sv.0041` SÄL | Lätt | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.29` HVALUR | `legacy.sv.0042` VAL | Medel | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.30` HÁKARL | `legacy.sv.0043` HAJ | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.31` MÖRGÆS | `legacy.sv.0044` PINGVIN | Svår | femininum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+| `is.ordinary.11.32` HÖFRUNGUR | `legacy.sv.0045` DELFIN | Svår | maskulinum singular; facitets betydelse, direkt/vag ledtråd och svensk motsvarighet har kontrollerats individuellt. |
+
+Sammanlagt är 214 facit och 856 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 125 behåller sina dokumenterade belägg och produktionsbevis; de 89 tillagda posterna följer källbankens sparade formbeslut och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
