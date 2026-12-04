@@ -21,7 +21,11 @@ for (const example of cases) {
       await expect(category).toHaveText(example.category);
       await expect(illustration).toBeVisible();
       await expect(divider).toHaveCount(1);
-      await expect(divider).toBeVisible();
+      if (viewport.width >= 768) {
+        await expect(divider).toBeVisible();
+      } else {
+        await expect(divider).toBeHidden();
+      }
       await expect(page.getByTestId('flower-word-class')).toHaveText(example.wordClass);
       await expect(card.getByRole('button', {name: 'Hör ledtråden'})).toBeVisible();
 
@@ -34,6 +38,7 @@ for (const example of cases) {
         return {
           color: style.color,
           fontWeight: style.fontWeight,
+          dividerDisplay: dividerStyle.display,
           dividerBorder: dividerStyle.borderInlineStartWidth,
           categoryBeforeDivider: Boolean(styledLabel.compareDocumentPosition(dividerNode) & Node.DOCUMENT_POSITION_FOLLOWING),
           dividerBeforeClue: Boolean(dividerNode.compareDocumentPosition(clue) & Node.DOCUMENT_POSITION_FOLLOWING),
@@ -41,6 +46,7 @@ for (const example of cases) {
       });
       expect(presentation.color).toBe('rgb(23, 109, 105)');
       expect(Number(presentation.fontWeight)).toBeGreaterThanOrEqual(800);
+      expect(presentation.dividerDisplay).toBe(viewport.width >= 768 ? 'inline-block' : 'none');
       expect(parseFloat(presentation.dividerBorder)).toBeGreaterThan(0);
       expect(presentation.categoryBeforeDivider).toBe(true);
       expect(presentation.dividerBeforeClue).toBe(true);
