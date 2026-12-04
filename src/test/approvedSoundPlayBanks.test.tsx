@@ -6,6 +6,7 @@ import {playableSoundRounds} from "../content/playableSoundRounds";
 import {soundTapReveal} from "../content/soundTapReveal";
 import {createSoundPlayDeck} from "../content/soundRoundQueue";
 import SoundPlayModePicker from "../components/SoundPlayModePicker";
+import WholeGameSearch from "../components/WholeGameSearch";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import type {SoundPlayRound} from "../content/swedishSoundPlayWords";
 vi.mock("@/components/FlowerDisplay",()=>({default:()=>null}));
@@ -69,6 +70,29 @@ describe("Approved count-bank adapter #391",()=>{
     const selected=playableSoundRounds("sv","sentence","qa-forest");
     expect(selected.map(r=>r[3]?.oralTaskId)).toEqual([a.id,b.id]);
     expect(soundTapReveal(selected[0],"sv")).toMatchObject({exactBreaks:true,parts:a.answerUnits});
+  });
+  it.each([false,true])("finds localized approved categories through whole-game search (reduced=%s)",(reduced)=>{
+    approvedSoundPlayBankEntries.push(...entries());
+    const choose=vi.fn();
+    const search=render(<WholeGameSearch language="sv" reduced={reduced} onSelect={choose}/>);
+    fireEvent.change(screen.getByRole("searchbox"),{target:{value:"Ord i skogen"}});
+    expect(screen.getAllByRole("button",{name:/Ord i skogen/})).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button",{name:/Ord i skogen/}));
+    expect(choose).toHaveBeenLastCalledWith({mode:"sentence",categoryId:"qa-forest"});
+    const target=choose.mock.calls.at(-1)![0] as {mode:"sentence";categoryId:string};
+    expect(playableSoundRounds("sv",target.mode,target.categoryId).map(r=>r[3]?.oralTaskId)).toEqual([a.id,b.id]);
+    search.rerender(<WholeGameSearch language="fi" reduced={reduced} onSelect={choose}/>);
+    expect(screen.queryByRole("button",{name:/Ord i skogen/})).toBeNull();
+    fireEvent.change(screen.getByRole("searchbox"),{target:{value:"Metsän sanat"}});
+    fireEvent.click(screen.getByRole("button",{name:/Metsän sanat/}));
+    expect(choose).toHaveBeenLastCalledWith({mode:"sentence",categoryId:"qa-forest"});
+    expect(playableSoundRounds("fi",target.mode,target.categoryId).map(r=>r[3]?.oralTaskId)).toEqual([f.id]);
+    search.rerender(<WholeGameSearch language="sv" reduced={reduced} onSelect={choose}/>);
+    fireEvent.change(screen.getByRole("searchbox"),{target:{value:"Räkna ord"}});
+    const regular=screen.getAllByRole("button").find(button=>button.querySelector("strong")?.textContent?.startsWith("Räkna ord"));
+    expect(regular).toBeTruthy();
+    fireEvent.click(regular!);
+    expect(choose).toHaveBeenLastCalledWith({mode:"sentence"});
   });
   it("shows exactly one localized category card, follows selection into real question, facit and next",()=>{
     approvedSoundPlayBankEntries.push(...entries());

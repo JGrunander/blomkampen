@@ -1555,13 +1555,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 {mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} reduced={!!sharedEdition} onSelect={target => {
                 setPracticePickerOpen(false);
                 setMobileGameSettingsOpen(false);
-                setSoundCategory(undefined);
                 if ('mode' in target) {
+                  setSoundCategory(target.categoryId ? {language, mode:target.mode, id:target.categoryId} : undefined);
                   if (pilotMode) handleLanguageChange(language);
                   setSoundPlaySelected(true);
                   setSoundPlayMode(target.mode);
                   setSoundPlaySelection(value => value + 1);
                 } else {
+                  setSoundCategory(undefined);
                   setSoundPlaySelected(false);
                   handleWordFilterChange(target.filter);
                 }

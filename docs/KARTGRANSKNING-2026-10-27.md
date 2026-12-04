@@ -1,5 +1,0 @@
-# Kartgranskning
-
-Det lokala kartunderlaget är Natural Earth 1:10m och förenklat; det är inte en inventering av varje internationell gräns. Samtliga 30 existerande kartutsnitt kontrollerades automatiskt mot punkter i respektive angivna geometrier och de fem lagrade huvudstäderna kontrollerades mot respektive polygon. Geometrin bygger på Natural Earth, vars standardmodell visar de facto-gränser; tvister kräver separat granskning.
-
-Norge kompletteras med Natural Earth-map units NSV (Svalbard) och NJM (Jan Mayen), med nytt utsnitt. Källa: Norges regering https://www.regjeringen.no/no/tema/utenrikssaker/folkerett/hvor-gjelder-norsk-lovgivning/id446714/ . Frankrikes världskarta markerar även GUF, GLP, MTQ, REU och MYT; närbilden fortsätter visa det europeiska Frankrike. Källa: INSEE https://www.insee.fr/fr/metadonnees/definition/c2031 . Dessa ändringar täcker inte samtliga franska territorier. Inga gränser har ritats om på fri hand. Visuell kontroll på mobil och en oberoende gräns-för-gräns-kontroll återstår.

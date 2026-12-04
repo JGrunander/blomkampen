@@ -1,6 +1,0 @@
-const fs=require('node:fs'),assert=require('node:assert/strict'),{loadTS}=require('./content-tools.cjs'),{exerciseHint,equivalentEntry}=loadTS('src/content/exercises.ts');
-const b=JSON.parse(fs.readFileSync('src/content/published.json')),s=require('../content/source/norwegian-bokmal-65.json');let pairs=0;
-for(const r of [s.school,s.time]){const e=b.entries.find(e=>e.entryId===r.entryId);assert.equal(e.acceptedAnswers[0],r.word);assert.deepEqual(require('../src/content/word-levels-norwegian-continuation.json').nb[e.entryId],{word:r.word,level:r.level});for(const [l,p] of Object.entries(r.pairs)){const actual=exerciseHint(b,e,l);assert.equal(actual.hint,p.hint);assert.equal(actual.vagueHint,p.vagueHint);pairs++;}}
-for(const r of s.links){const e=b.entries.find(e=>e.entryId===r.entryId);assert.equal(e.hint,r.expectedHint);assert.equal(e.vagueHint,r.expectedVagueHint);assert.equal(equivalentEntry(b,e,'nb')?.entryId,r.targetEntryId);}
-for(const r of require('../content/source/norwegian-bokmal-66.json').entries){const e=b.entries.find(e=>e.entryId===r.entryId);for(const [l,p] of Object.entries(r.pairs)){const actual=exerciseHint(b,e,l);assert.equal(actual.hint,p.hint);assert.equal(actual.vagueHint,p.vagueHint);pairs++;}}
-assert.equal(pairs,175);console.log({realClueLookups:pairs,selectedContextMeaningLookups:3,newWords:1,correctedNorwegianSchoolAnswer:1});
