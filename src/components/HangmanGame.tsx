@@ -63,7 +63,7 @@ import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import {publishedWords} from '@/content/runtime';
 import {languageOptions,isContentLanguage} from '@/content/languages';
-import { eligibleGameplayWords, mainGameWordFilter, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
+import { eligibleGameplayWords, levelsForMixedWordClasses, mainGameWordFilter, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, explanationForFilter, extractCategoryName } from "@/utils/wordClassHelper";
 
@@ -203,6 +203,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const icelandicWord = pilotUsesIcelandicWords(pilotMode);
   const icelandicClue = pilotUsesIcelandicClues(pilotMode);
   const shuffledPicker = useRef(createShuffledWordPicker<WordData>());
+  const shuffledWordClasses = useRef(createShuffledWordPicker<{ word: string; words: WordData[] }>());
 
   // Preserve the exact eligible pool; only the order of its words changes.
   const pickWord = useCallback(
@@ -224,6 +225,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       const pool = (isSharedCategory && !allowDifficultyChange && filter) || usesCategoryWordLevels(filter)
         ? allWords.filter(word => wordMatchesFilter(word, filter!))
         : eligibleGameplayWords(allWords, diff, lang, filter);
+      if (filter?.type === 'multi' && filter.selections.every(item => item.type === 'wordclass')) {
+        const groups = filter.selections
+          .map(item => ({ word: JSON.stringify(item), words: pool.filter(word => wordMatchesFilter(word, item)) }))
+          .filter(group => group.words.length > 0);
+        const group = shuffledWordClasses.current(groups, lang);
+        if (group) {
+          const word = shuffledPicker.current(group.words, 'wordclass:' + lang + ':' + group.word, lastWord);
+          if (word) return word;
+        }
+      }
       return shuffledPicker.current(pool, 'built-in:' + lang, lastWord) ?? emptyWord(lang, selectedWordLevels(diff).includes('hard') ? 'hard' : 'easy');
     },
     [customWords, isSharedCategory, availableWords, allowDifficultyChange, pilotMode],
@@ -1050,7 +1061,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const handleWordFilterChange = useCallback((selection: WordFilter, keepSignSettings = false) => {
     const newFilter = mainGameWordFilter(selection);
     setWordFilter(newFilter);
-    const nextDifficulty: WordLevelSelection = pilotMode ? 'easy' : eligibleGameplayWords(availableWords(language),difficulty,language,newFilter).length ? difficulty : WORD_LEVELS.find(level=>eligibleGameplayWords(availableWords(language),level,language,newFilter).length)??difficulty;
+    const words = availableWords(language);
+    const matchingLevels = allowDifficultyChange ? levelsForMixedWordClasses(words, difficulty, language, newFilter) : difficulty;
+    const nextDifficulty: WordLevelSelection = pilotMode ? 'easy'
+      : eligibleGameplayWords(words, matchingLevels, language, newFilter).length ? matchingLevels
+      : WORD_LEVELS.find(level => eligibleGameplayWords(words, level, language, newFilter).length) ?? difficulty;
     setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
@@ -1089,7 +1104,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     }
     // Keep the explanation visible until the child closes it.
     setWordClassInfo(explanationForFilter(newFilter));
-  }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter, hasSharedMistakeSettings, pilotMode, pickWord]);
+  }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter, hasSharedMistakeSettings, pilotMode, pickWord, allowDifficultyChange, availableWords]);
 
   // Apply a shared menu selection once through the same path as a menu click.
   const sharedSelectionApplied = useRef(false);

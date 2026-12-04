@@ -1,5 +1,5 @@
 import { commonSignTheme } from '@/content/media';
-import { gameplayWordLevel, selectedWordLevels, type WordLevelSelection } from './wordLevels';
+import { WORD_LEVELS, gameplayWordLevel, selectedWordLevels, type WordLevelSelection } from './wordLevels';
 import type { ContentLanguage } from '@/content/validation';
 import {examCategories} from '@/content/examCategories';
 import categories from '@/content/category-index.json';
@@ -82,3 +82,14 @@ export function eligibleGameplayWords(words: WordData[], selection: WordLevelSel
  return words.filter(word => wordMatchesFilter(word, filter) && (isSeparateLevelWord(word) || selected.includes(gameplayWordLevel(word, language))));
 }
 
+export function levelsForMixedWordClasses(words: WordData[], selection: WordLevelSelection, language: ContentLanguage, filter: WordFilter): WordLevelSelection {
+ if (filter.type !== 'multi' || !filter.selections.every(item => item.type === 'wordclass')) return selection;
+ const selected = new Set(selectedWordLevels(selection));
+ for (const item of filter.selections) {
+  const available = new Set(words.filter(word => wordMatchesFilter(word, item)).map(word => gameplayWordLevel(word, language)));
+  if ([...selected].some(level => available.has(level))) continue;
+  const level = WORD_LEVELS.find(candidate => available.has(candidate));
+  if (level) selected.add(level);
+ }
+ return WORD_LEVELS.filter(level => selected.has(level));
+}
