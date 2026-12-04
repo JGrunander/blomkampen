@@ -2342,3 +2342,44 @@ button.round-graphite:hover { background: #373841; color: white; }
 [data-testid="sign-image-zoom"] > img[src^="/sign-language/alphabet/"] {
   filter: contrast(1.4) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22sharpen%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeConvolveMatrix%20order%3D%223%22%20kernelMatrix%3D%220%20-.2%200%20-.2%201.8%20-.2%200%20-.2%200%22%20edgeMode%3D%22duplicate%22%20preserveAlpha%3D%22true%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#sharpen");
 }
+
+/* Keep the full word-sign card and flower in one row. The alphabet keeps
+   its own square image and existing layout. */
+.word-game-shell .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
+  --common-sign-flower-scale: .68;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(192px * var(--common-sign-flower-scale));
+  align-items: center;
+  gap: clamp(6px, 2vw, 20px);
+  width: min(96%, 38rem);
+  margin: 0 auto;
+}
+.word-game-shell .sign-flower-row > .common-sign-card {
+  min-width: 0;
+  width: 100%;
+}
+.word-game-shell .common-sign-card-image {
+  display: block;
+  height: clamp(110px, 23dvh, 185px);
+}
+.word-game-shell .sign-flower-row:has(> .common-sign-card) > .flower-canvas-wrap.sign-flower-wrap {
+  position: relative;
+  width: calc(192px * var(--common-sign-flower-scale));
+  height: calc(184px * var(--common-sign-flower-scale));
+  margin: 0;
+}
+.word-game-shell .sign-flower-row:has(> .common-sign-card) .game-flower-scale.game-flower-scale {
+  position: absolute;
+  left: 0;
+  top: calc(-72px * var(--common-sign-flower-scale));
+  transform: scale(var(--common-sign-flower-scale));
+  transform-origin: top left !important;
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
+    --common-sign-flower-scale: .43;
+  }
+  .word-game-shell .common-sign-card-image {
+    height: clamp(86px, 16dvh, 132px);
+  }
+}
