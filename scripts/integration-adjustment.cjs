@@ -39,8 +39,8 @@ function analyzeIntegration(input) {
   const approvedIds = unique(input.expectedManifest?.ids);
   const expectedNet = input.expectedManifest?.net;
   assert(Number.isInteger(expectedNet) && expectedNet >= 0, 'expectedManifest.net must be a non-negative integer');
-  assert.equal(approvedIds.length, expectedNet, 'Expected net must match the independent approved ID manifest');
   assert.equal(approvedIds.length, input.expectedManifest.ids.length, 'Approved IDs must be unique');
+  assert.equal(approvedIds.length, expectedNet, 'Expected net must match the independent approved ID manifest');
 
   const observedIds = unique(input.observedCandidateIds);
   const missingIds = approvedIds.filter(id => !observedIds.includes(id));
