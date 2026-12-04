@@ -1,0 +1,1858 @@
+{
+  "locale": "uk-UA",
+  "modes": [
+    "blend",
+    "removePart"
+  ],
+  "scope": "Bornholmslek :46 source-only candidates 201–250; no runtime imports",
+  "date": "2026-11-26",
+  "base": "28a12173dd36f008418a721335ae92c4f98ded35",
+  "dependencies": [
+    {
+      "pr": 240,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-1346.json",
+      "sha": "0f59b4e7b2fc1fc96629f228560f951bad75100e"
+    },
+    {
+      "pr": 255,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-1646.json",
+      "sha": "9f821f5c0a77505b7d744ca0cfaa6ade8569fc76"
+    },
+    {
+      "pr": 273,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-2046.json",
+      "sha": "d8f1006df5bcfb4b52f5e5cc9c3e4a61fc1f6f70"
+    },
+    {
+      "pr": 285,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-2346.json",
+      "sha": "4f0cc4675dd5906505dbcbcf8c8a2acf456eabc8"
+    }
+  ],
+  "acceptance": {
+    "playable": false,
+    "adapterVerified": false,
+    "actualAudioVerified": false,
+    "nativeReviewVerified": false,
+    "picturesVerified": false
+  },
+  "sources": [
+    "https://uahistory.co/pidruchniki/onatii-ukrainian-language-6-class-2023/46.php",
+    "https://kasta.ua/uk/brand/merlini/"
+  ],
+  "notes": [
+    "General morphology and clothing usage references only; no claim that each target is independently dictionary-attested. Verify orthographic appositions, trade terminology, exact residual word senses, species and subtype images with native reviewer before activation. Especially do not conflate гідролітак (floatplane) with літах-амфібія (amphibious aircraft), автофургон with refrigerated van, or ліжко-шафа with шафа-купе. Several residuals (e.g. кльош, манеж, пенал, багажник, косарка, кулон, пюре) need specific independent images/labels; no bound element kept.",
+    "50 different target concepts each used for two skill types; 100 source exercises, not 100 different words. No media created. Older Uk01 and offline dedup pending."
+  ],
+  "promptUk": {
+    "blend": "З'єднай частини слова. Що вийде?",
+    "removeFirst": "Забери першу частину слова. Що залишиться?",
+    "removeLast": "Забери останню частину слова. Що залишиться?"
+  },
+  "rows": [
+    {
+      "word": "суп-пюре",
+      "parts": [
+        "суп",
+        "пюре"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "slät purésoppa i skål",
+      "imageBrief": "slät purésoppa i skål",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-201",
+        "answer": "суп-пюре",
+        "options": [
+          "суп-пюре",
+          "автокран",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target slät purésoppa i skål; автокран and фотоальбом are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-201",
+        "removeIndex": 1,
+        "removed": "пюре",
+        "answer": "суп",
+        "options": [
+          "каша",
+          "суп",
+          "яблуко"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep суп as its independent oral word, not the compound's meaning; каша and яблуко are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. slät purésoppa i skål. Require independent picture/name check for суп and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "торт-морозиво",
+      "parts": [
+        "торт",
+        "морозиво"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "glasstårta med synligt glassnitt",
+      "imageBrief": "glasstårta med synligt glassnitt",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-202",
+        "answer": "торт-морозиво",
+        "options": [
+          "велонасос",
+          "торт-морозиво",
+          "шафа-купе"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target glasstårta med synligt glassnitt; велонасос and шафа-купе are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-202",
+        "removeIndex": 0,
+        "removed": "торт",
+        "answer": "морозиво",
+        "options": [
+          "сир",
+          "банан",
+          "морозиво"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep морозиво as its independent oral word, not the compound's meaning; сир and банан are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. glasstårta med synligt glassnitt. Require independent picture/name check for морозиво and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "тістечко-кошичок",
+      "parts": [
+        "тістечко",
+        "кошичок"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "liten bakelse med skålformad mördeg och bär",
+      "imageBrief": "liten bakelse med skålformad mördeg och bär",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-203",
+        "answer": "тістечко-кошичок",
+        "options": [
+          "електрогітара",
+          "моточовен",
+          "тістечко-кошичок"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target liten bakelse med skålformad mördeg och bär; електрогітара and моточовен are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-203",
+        "removeIndex": 1,
+        "removed": "кошичок",
+        "answer": "тістечко",
+        "options": [
+          "тістечко",
+          "хліб",
+          "кавун"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep тістечко as its independent oral word, not the compound's meaning; хліб and кавун are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. liten bakelse med skålformad mördeg och bär. Require independent picture/name check for тістечко and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "булочка-равлик",
+      "parts": [
+        "булочка",
+        "равлик"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "spiralformad söt bulle",
+      "imageBrief": "spiralformad söt bulle",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-204",
+        "answer": "булочка-равлик",
+        "options": [
+          "булочка-равлик",
+          "автовокзал",
+          "ліжко-горище"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target spiralformad söt bulle; автовокзал and ліжко-горище are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-204",
+        "removeIndex": 0,
+        "removed": "булочка",
+        "answer": "равлик",
+        "options": [
+          "жаба",
+          "равлик",
+          "папуга"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep равлик as its independent oral word, not the compound's meaning; жаба and папуга are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. spiralformad söt bulle. Require independent picture/name check for равлик and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "салат-коктейль",
+      "parts": [
+        "салат",
+        "коктейль"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "förrättssallad serverad i hög glasskål",
+      "imageBrief": "förrättssallad serverad i hög glasskål",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-205",
+        "answer": "салат-коктейль",
+        "options": [
+          "велошолом",
+          "салат-коктейль",
+          "мікроавтобус"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target förrättssallad serverad i hög glasskål; велошолом and мікроавтобус are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-205",
+        "removeIndex": 1,
+        "removed": "коктейль",
+        "answer": "салат",
+        "options": [
+          "суп",
+          "торт",
+          "салат"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep салат as its independent oral word, not the compound's meaning; суп and торт are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. förrättssallad serverad i hög glasskål. Require independent picture/name check for салат and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "спідниця-олівець",
+      "parts": [
+        "спідниця",
+        "олівець"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "rak smal knälång kjol",
+      "imageBrief": "rak smal knälång kjol",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-206",
+        "answer": "спідниця-олівець",
+        "options": [
+          "автодрабина",
+          "фотопринтер",
+          "спідниця-олівець"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target rak smal knälång kjol; автодрабина and фотопринтер are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-206",
+        "removeIndex": 1,
+        "removed": "олівець",
+        "answer": "спідниця",
+        "options": [
+          "спідниця",
+          "куртка",
+          "черевик"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep спідниця as its independent oral word, not the compound's meaning; куртка and черевик are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. rak smal knälång kjol. Require independent picture/name check for спідниця and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "спідниця-сонце",
+      "parts": [
+        "спідниця",
+        "сонце"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "rund utsvängd kjol utbredd i cirkel",
+      "imageBrief": "rund utsvängd kjol utbredd i cirkel",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-207",
+        "answer": "спідниця-сонце",
+        "options": [
+          "спідниця-сонце",
+          "кінотеатр",
+          "водофільтр"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target rund utsvängd kjol utbredd i cirkel; кінотеатр and водофільтр are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-207",
+        "removeIndex": 0,
+        "removed": "спідниця",
+        "answer": "сонце",
+        "options": [
+          "місяць",
+          "сонце",
+          "хмара"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep сонце as its independent oral word, not the compound's meaning; місяць and хмара are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. rund utsvängd kjol utbredd i cirkel. Require independent picture/name check for сонце and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "штани-кльош",
+      "parts": [
+        "штани",
+        "кльош"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "byxor med tydligt vida nederben",
+      "imageBrief": "byxor med tydligt vida nederben",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-208",
+        "answer": "штани-кльош",
+        "options": [
+          "фотостудія",
+          "штани-кльош",
+          "птах-носоріг"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target byxor med tydligt vida nederben; фотостудія and птах-носоріг are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-208",
+        "removeIndex": 1,
+        "removed": "кльош",
+        "answer": "штани",
+        "options": [
+          "шапка",
+          "пальто",
+          "штани"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep штани as its independent oral word, not the compound's meaning; шапка and пальто are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. byxor med tydligt vida nederben. Require independent picture/name check for штани and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "сукня-футляр",
+      "parts": [
+        "сукня",
+        "футляр"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "rak figurnära klänning utan knappar",
+      "imageBrief": "rak figurnära klänning utan knappar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-209",
+        "answer": "сукня-футляр",
+        "options": [
+          "електрочайник",
+          "лісосмуга",
+          "сукня-футляр"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target rak figurnära klänning utan knappar; електрочайник and лісосмуга are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-209",
+        "removeIndex": 1,
+        "removed": "футляр",
+        "answer": "сукня",
+        "options": [
+          "сукня",
+          "сорочка",
+          "рукавиця"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep сукня as its independent oral word, not the compound's meaning; сорочка and рукавиця are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. rak figurnära klänning utan knappar. Require independent picture/name check for сукня and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "сукня-халат",
+      "parts": [
+        "сукня",
+        "халат"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "omlottklänning med knytning och slag",
+      "imageBrief": "omlottklänning med knytning och slag",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-210",
+        "answer": "сукня-халат",
+        "options": [
+          "сукня-халат",
+          "радіовежа",
+          "автомийка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target omlottklänning med knytning och slag; радіовежа and автомийка are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-210",
+        "removeIndex": 0,
+        "removed": "сукня",
+        "answer": "халат",
+        "options": [
+          "сандалі",
+          "халат",
+          "шарф"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep халат as its independent oral word, not the compound's meaning; сандалі and шарф are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. omlottklänning med knytning och slag. Require independent picture/name check for халат and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "сумка-бананка",
+      "parts": [
+        "сумка",
+        "бананка"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "midjeväska med böjd form och rem",
+      "imageBrief": "midjeväska med böjd form och rem",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-211",
+        "answer": "сумка-бананка",
+        "options": [
+          "електрогриль",
+          "сумка-бананка",
+          "вагон-цистерна"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target midjeväska med böjd form och rem; електрогриль and вагон-цистерна are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-211",
+        "removeIndex": 1,
+        "removed": "бананка",
+        "answer": "сумка",
+        "options": [
+          "чобіт",
+          "окуляри",
+          "сумка"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep сумка as its independent oral word, not the compound's meaning; чобіт and окуляри are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. midjeväska med böjd form och rem. Require independent picture/name check for сумка and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "сумка-візок",
+      "parts": [
+        "сумка",
+        "візок"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "shoppingväska på hjul med draghandtag",
+      "imageBrief": "shoppingväska på hjul med draghandtag",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-212",
+        "answer": "сумка-візок",
+        "options": [
+          "фотовиставка",
+          "риба-меч",
+          "сумка-візок"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target shoppingväska på hjul med draghandtag; фотовиставка and риба-меч are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-212",
+        "removeIndex": 0,
+        "removed": "сумка",
+        "answer": "візок",
+        "options": [
+          "візок",
+          "стілець",
+          "парасоля"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep візок as its independent oral word, not the compound's meaning; стілець and парасоля are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. shoppingväska på hjul med draghandtag. Require independent picture/name check for візок and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "рюкзак-кенгуру",
+      "parts": [
+        "рюкзак",
+        "кенгуру"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "bärsele för litet barn framtill på vuxen",
+      "imageBrief": "bärsele för litet barn framtill på vuxen",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-213",
+        "answer": "рюкзак-кенгуру",
+        "options": [
+          "рюкзак-кенгуру",
+          "робот-пилосос",
+          "велофара"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target bärsele för litet barn framtill på vuxen; робот-пилосос and велофара are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-213",
+        "removeIndex": 0,
+        "removed": "рюкзак",
+        "answer": "кенгуру",
+        "options": [
+          "слон",
+          "кенгуру",
+          "качка"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep кенгуру as its independent oral word, not the compound's meaning; слон and качка are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. bärsele för litet barn framtill på vuxen. Require independent picture/name check for кенгуру and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "клей-олівець",
+      "parts": [
+        "клей",
+        "олівець"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "limstift i cylindrisk hylsa",
+      "imageBrief": "limstift i cylindrisk hylsa",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-214",
+        "answer": "клей-олівець",
+        "options": [
+          "автопоїзд",
+          "клей-олівець",
+          "аквапарк"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target limstift i cylindrisk hylsa; автопоїзд and аквапарк are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-214",
+        "removeIndex": 1,
+        "removed": "олівець",
+        "answer": "клей",
+        "options": [
+          "ножиці",
+          "зошит",
+          "клей"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep клей as its independent oral word, not the compound's meaning; ножиці and зошит are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. limstift i cylindrisk hylsa. Require independent picture/name check for клей and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "ручка-пензлик",
+      "parts": [
+        "ручка",
+        "пензлик"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "penselpenna med mjuk spets",
+      "imageBrief": "penselpenna med mjuk spets",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-215",
+        "answer": "ручка-пензлик",
+        "options": [
+          "фотокалендар",
+          "електропоїзд",
+          "ручка-пензлик"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target penselpenna med mjuk spets; фотокалендар and електропоїзд are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-215",
+        "removeIndex": 0,
+        "removed": "ручка",
+        "answer": "пензлик",
+        "options": [
+          "пензлик",
+          "лінійка",
+          "гумка"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep пензлик as its independent oral word, not the compound's meaning; лінійка and гумка are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. penselpenna med mjuk spets. Require independent picture/name check for пензлик and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "книжка-пазл",
+      "parts": [
+        "книжка",
+        "пазл"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "barnbok med lösa pusselbitar i sidorna",
+      "imageBrief": "barnbok med lösa pusselbitar i sidorna",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-216",
+        "answer": "книжка-пазл",
+        "options": [
+          "книжка-пазл",
+          "термоковдра",
+          "автопричіп"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target barnbok med lösa pusselbitar i sidorna; термоковдра and автопричіп are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-216",
+        "removeIndex": 1,
+        "removed": "пазл",
+        "answer": "книжка",
+        "options": [
+          "олівець",
+          "книжка",
+          "портфель"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep книжка as its independent oral word, not the compound's meaning; олівець and портфель are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. barnbok med lösa pusselbitar i sidorna. Require independent picture/name check for книжка and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "іграшка-подушка",
+      "parts": [
+        "іграшка",
+        "подушка"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "mjuk djurformad lekkudde",
+      "imageBrief": "mjuk djurformad lekkudde",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-217",
+        "answer": "іграшка-подушка",
+        "options": [
+          "водонагрівач",
+          "іграшка-подушка",
+          "кінокамера"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target mjuk djurformad lekkudde; водонагрівач and кінокамера are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-217",
+        "removeIndex": 0,
+        "removed": "іграшка",
+        "answer": "подушка",
+        "options": [
+          "ковдра",
+          "шафа",
+          "подушка"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep подушка as its independent oral word, not the compound's meaning; ковдра and шафа are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. mjuk djurformad lekkudde. Require independent picture/name check for подушка and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "ліжко-манеж",
+      "parts": [
+        "ліжко",
+        "манеж"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "resesäng med nätväggar för småbarn",
+      "imageBrief": "resesäng med nätväggar för småbarn",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-218",
+        "answer": "ліжко-манеж",
+        "options": [
+          "радіомікрофон",
+          "автошкола",
+          "ліжко-манеж"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target resesäng med nätväggar för småbarn; радіомікрофон and автошкола are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-218",
+        "removeIndex": 1,
+        "removed": "манеж",
+        "answer": "ліжко",
+        "options": [
+          "ліжко",
+          "стіл",
+          "лампа"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep ліжко as its independent oral word, not the compound's meaning; стіл and лампа are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. resesäng med nätväggar för småbarn. Require independent picture/name check for ліжко and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "ліжко-шафа",
+      "parts": [
+        "ліжко",
+        "шафа"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "väggsäng som fälls upp i ett skåp",
+      "imageBrief": "väggsäng som fälls upp i ett skåp",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-219",
+        "answer": "ліжко-шафа",
+        "options": [
+          "ліжко-шафа",
+          "газолічильник",
+          "відеогра"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target väggsäng som fälls upp i ett skåp; газолічильник and відеогра are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-219",
+        "removeIndex": 0,
+        "removed": "ліжко",
+        "answer": "шафа",
+        "options": [
+          "диван",
+          "шафа",
+          "табурет"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep шафа as its independent oral word, not the compound's meaning; диван and табурет are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. väggsäng som fälls upp i ett skåp. Require independent picture/name check for шафа and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "стіл-книжка",
+      "parts": [
+        "стіл",
+        "книжка"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "bord med nedfällbara skivor på båda sidor",
+      "imageBrief": "bord med nedfällbara skivor på båda sidor",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-220",
+        "answer": "стіл-книжка",
+        "options": [
+          "відеокасета",
+          "стіл-книжка",
+          "електросамокат"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target bord med nedfällbara skivor på båda sidor; відеокасета and електросамокат are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-220",
+        "removeIndex": 1,
+        "removed": "книжка",
+        "answer": "стіл",
+        "options": [
+          "ліжко",
+          "кран",
+          "стіл"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep стіл as its independent oral word, not the compound's meaning; ліжко and кран are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. bord med nedfällbara skivor på båda sidor. Require independent picture/name check for стіл and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "стіл-консоль",
+      "parts": [
+        "стіл",
+        "консоль"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "smalt avlastningsbord mot vägg",
+      "imageBrief": "smalt avlastningsbord mot vägg",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-221",
+        "answer": "стіл-консоль",
+        "options": [
+          "електропраска",
+          "фотопастка",
+          "стіл-консоль"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target smalt avlastningsbord mot vägg; електропраска and фотопастка are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-221",
+        "removeIndex": 1,
+        "removed": "консоль",
+        "answer": "стіл",
+        "options": [
+          "стіл",
+          "стілець",
+          "шафа"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep стіл as its independent oral word, not the compound's meaning; стілець and шафа are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. smalt avlastningsbord mot vägg. Require independent picture/name check for стіл and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "шафа-вітрина",
+      "parts": [
+        "шафа",
+        "вітрина"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "hög vitrin med glasdörrar",
+      "imageBrief": "hög vitrin med glasdörrar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-222",
+        "answer": "шафа-вітрина",
+        "options": [
+          "шафа-вітрина",
+          "мотошолом",
+          "кіноквиток"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target hög vitrin med glasdörrar; мотошолом and кіноквиток are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-222",
+        "removeIndex": 1,
+        "removed": "вітрина",
+        "answer": "шафа",
+        "options": [
+          "диван",
+          "шафа",
+          "рушник"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep шафа as its independent oral word, not the compound's meaning; диван and рушник are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. hög vitrin med glasdörrar. Require independent picture/name check for шафа and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "шафа-пенал",
+      "parts": [
+        "шафа",
+        "пенал"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "högt smalt förvaringsskåp med stängd dörr",
+      "imageBrief": "högt smalt förvaringsskåp med stängd dörr",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-223",
+        "answer": "шафа-пенал",
+        "options": [
+          "електропила",
+          "шафа-пенал",
+          "фотокабіна"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target högt smalt förvaringsskåp med stängd dörr; електропила and фотокабіна are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-223",
+        "removeIndex": 0,
+        "removed": "шафа",
+        "answer": "пенал",
+        "options": [
+          "лінійка",
+          "пензлик",
+          "пенал"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep пенал as its independent oral word, not the compound's meaning; лінійка and пензлик are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. högt smalt förvaringsskåp med stängd dörr. Require independent picture/name check for пенал and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "лампа-нічник",
+      "parts": [
+        "лампа",
+        "нічник"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "liten nattlampa vid sängen med mjukt ljus",
+      "imageBrief": "liten nattlampa vid sängen med mjukt ljus",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-224",
+        "answer": "лампа-нічник",
+        "options": [
+          "автоцистерна",
+          "велопричіп",
+          "лампа-нічник"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target liten nattlampa vid sängen med mjukt ljus; автоцистерна and велопричіп are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-224",
+        "removeIndex": 1,
+        "removed": "нічник",
+        "answer": "лампа",
+        "options": [
+          "лампа",
+          "стіл",
+          "штора"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep лампа as its independent oral word, not the compound's meaning; стіл and штора are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. liten nattlampa vid sängen med mjukt ljus. Require independent picture/name check for лампа and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "лампа-лупа",
+      "parts": [
+        "лампа",
+        "лупа"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "arbetslampa med rund förstoringslins",
+      "imageBrief": "arbetslampa med rund förstoringslins",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-225",
+        "answer": "лампа-лупа",
+        "options": [
+          "лампа-лупа",
+          "відеодиск",
+          "літак-амфібія"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target arbetslampa med rund förstoringslins; відеодиск and літак-амфібія are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-225",
+        "removeIndex": 0,
+        "removed": "лампа",
+        "answer": "лупа",
+        "options": [
+          "дзеркало",
+          "лупа",
+          "годинник"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep лупа as its independent oral word, not the compound's meaning; дзеркало and годинник are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. arbetslampa med rund förstoringslins. Require independent picture/name check for лупа and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "годинник-кулон",
+      "parts": [
+        "годинник",
+        "кулон"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "litet ur som hänger i halskedja",
+      "imageBrief": "litet ur som hänger i halskedja",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-226",
+        "answer": "годинник-кулон",
+        "options": [
+          "мініекскаватор",
+          "годинник-кулон",
+          "жук-короїд"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target litet ur som hänger i halskedja; мініекскаватор and жук-короїд are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-226",
+        "removeIndex": 0,
+        "removed": "годинник",
+        "answer": "кулон",
+        "options": [
+          "каблучка",
+          "браслет",
+          "кулон"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep кулон as its independent oral word, not the compound's meaning; каблучка and браслет are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. litet ur som hänger i halskedja. Require independent picture/name check for кулон and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "парасоля-тростина",
+      "parts": [
+        "парасоля",
+        "тростина"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "långt paraply med böjt käpphandtag",
+      "imageBrief": "långt paraply med böjt käpphandtag",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-227",
+        "answer": "парасоля-тростина",
+        "options": [
+          "фотопортрет",
+          "електролобзик",
+          "парасоля-тростина"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target långt paraply med böjt käpphandtag; фотопортрет and електролобзик are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-227",
+        "removeIndex": 0,
+        "removed": "парасоля",
+        "answer": "тростина",
+        "options": [
+          "тростина",
+          "мотузка",
+          "рукавиця"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep тростина as its independent oral word, not the compound's meaning; мотузка and рукавиця are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. långt paraply med böjt käpphandtag. Require independent picture/name check for тростина and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "щітка-скребок",
+      "parts": [
+        "щітка",
+        "скребок"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "snöborste med isskrapa i andra änden",
+      "imageBrief": "snöborste med isskrapa i andra änden",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-228",
+        "answer": "щітка-скребок",
+        "options": [
+          "щітка-скребок",
+          "кіностудія",
+          "вагон-ресторан"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target snöborste med isskrapa i andra änden; кіностудія and вагон-ресторан are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-228",
+        "removeIndex": 1,
+        "removed": "скребок",
+        "answer": "щітка",
+        "options": [
+          "гребінець",
+          "щітка",
+          "рушник"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep щітка as its independent oral word, not the compound's meaning; гребінець and рушник are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. snöborste med isskrapa i andra änden. Require independent picture/name check for щітка and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "телефон-розкладачка",
+      "parts": [
+        "телефон",
+        "розкладачка"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "mobiltelefon som öppnas med gångjärn",
+      "imageBrief": "mobiltelefon som öppnas med gångjärn",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-229",
+        "answer": "телефон-розкладачка",
+        "options": [
+          "термосумка",
+          "телефон-розкладачка",
+          "автопідйомник"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target mobiltelefon som öppnas med gångjärn; термосумка and автопідйомник are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-229",
+        "removeIndex": 1,
+        "removed": "розкладачка",
+        "answer": "телефон",
+        "options": [
+          "радіо",
+          "годинник",
+          "телефон"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep телефон as its independent oral word, not the compound's meaning; радіо and годинник are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. mobiltelefon som öppnas med gångjärn. Require independent picture/name check for телефон and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "автобус-гармошка",
+      "parts": [
+        "автобус",
+        "гармошка"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "ledbuss med dragspelsled mellan vagnarna",
+      "imageBrief": "ledbuss med dragspelsled mellan vagnarna",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-230",
+        "answer": "автобус-гармошка",
+        "options": [
+          "електрорубанок",
+          "фоторамка",
+          "автобус-гармошка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target ledbuss med dragspelsled mellan vagnarna; електрорубанок and фоторамка are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-230",
+        "removeIndex": 1,
+        "removed": "гармошка",
+        "answer": "автобус",
+        "options": [
+          "автобус",
+          "трактор",
+          "корабель"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep автобус as its independent oral word, not the compound's meaning; трактор and корабель are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. ledbuss med dragspelsled mellan vagnarna. Require independent picture/name check for автобус and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "автобус-бібліотека",
+      "parts": [
+        "автобус",
+        "бібліотека"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "biblioteksbuss med synliga bokhyllor genom dörren",
+      "imageBrief": "biblioteksbuss med synliga bokhyllor genom dörren",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-231",
+        "answer": "автобус-бібліотека",
+        "options": [
+          "автобус-бібліотека",
+          "плащ-намет",
+          "електрокамін"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target biblioteksbuss med synliga bokhyllor genom dörren; плащ-намет and електрокамін are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-231",
+        "removeIndex": 1,
+        "removed": "бібліотека",
+        "answer": "автобус",
+        "options": [
+          "велосипед",
+          "автобус",
+          "трамвай"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep автобус as its independent oral word, not the compound's meaning; велосипед and трамвай are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. biblioteksbuss med synliga bokhyllor genom dörren. Require independent picture/name check for автобус and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "корабель-музей",
+      "parts": [
+        "корабель",
+        "музей"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "fartyg vid kaj med besökare på landgång",
+      "imageBrief": "fartyg vid kaj med besökare på landgång",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-232",
+        "answer": "корабель-музей",
+        "options": [
+          "автокомпресор",
+          "корабель-музей",
+          "книжка-панорама"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target fartyg vid kaj med besökare på landgång; автокомпресор and книжка-панорама are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-232",
+        "removeIndex": 1,
+        "removed": "музей",
+        "answer": "корабель",
+        "options": [
+          "літак",
+          "трактор",
+          "корабель"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep корабель as its independent oral word, not the compound's meaning; літак and трактор are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. fartyg vid kaj med besökare på landgång. Require independent picture/name check for корабель and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "вагон-платформа",
+      "parts": [
+        "вагон",
+        "платформа"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "järnvägsvagn med plan lastyta utan tak",
+      "imageBrief": "järnvägsvagn med plan lastyta utan tak",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-233",
+        "answer": "вагон-платформа",
+        "options": [
+          "термопляшка",
+          "відеопроєктор",
+          "вагон-платформа"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target järnvägsvagn med plan lastyta utan tak; термопляшка and відеопроєктор are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-233",
+        "removeIndex": 1,
+        "removed": "платформа",
+        "answer": "вагон",
+        "options": [
+          "вагон",
+          "автобус",
+          "мотоцикл"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep вагон as its independent oral word, not the compound's meaning; автобус and мотоцикл are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. järnvägsvagn med plan lastyta utan tak. Require independent picture/name check for вагон and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "фургон-рефрижератор",
+      "parts": [
+        "фургон",
+        "рефрижератор"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "kyltransportbil med kylaggregat på lastskåpet",
+      "imageBrief": "kyltransportbil med kylaggregat på lastskåpet",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-234",
+        "answer": "фургон-рефрижератор",
+        "options": [
+          "фургон-рефрижератор",
+          "електрошвабра",
+          "фотопапір"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target kyltransportbil med kylaggregat på lastskåpet; електрошвабра and фотопапір are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-234",
+        "removeIndex": 1,
+        "removed": "рефрижератор",
+        "answer": "фургон",
+        "options": [
+          "велосипед",
+          "фургон",
+          "літак"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep фургон as its independent oral word, not the compound's meaning; велосипед and літак are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. kyltransportbil med kylaggregat på lastskåpet. Require independent picture/name check for фургон and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "риба-крапля",
+      "parts": [
+        "риба",
+        "крапля"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "blobfisk med droppformad kropp",
+      "imageBrief": "blobfisk med droppformad kropp",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-235",
+        "answer": "риба-крапля",
+        "options": [
+          "автокрісло",
+          "риба-крапля",
+          "фотовиставка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target blobfisk med droppformad kropp; автокрісло and фотовиставка are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-235",
+        "removeIndex": 0,
+        "removed": "риба",
+        "answer": "крапля",
+        "options": [
+          "камінь",
+          "листок",
+          "крапля"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep крапля as its independent oral word, not the compound's meaning; камінь and листок are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. blobfisk med droppformad kropp. Require independent picture/name check for крапля and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "риба-хірург",
+      "parts": [
+        "риба",
+        "хірург"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "kirurgfisk med tydligt blå kropp och gul stjärt",
+      "imageBrief": "kirurgfisk med tydligt blå kropp och gul stjärt",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-236",
+        "answer": "риба-хірург",
+        "options": [
+          "електрокавоварка",
+          "шафа-пенал",
+          "риба-хірург"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target kirurgfisk med tydligt blå kropp och gul stjärt; електрокавоварка and шафа-пенал are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-236",
+        "removeIndex": 1,
+        "removed": "хірург",
+        "answer": "риба",
+        "options": [
+          "риба",
+          "бджола",
+          "корова"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep риба as its independent oral word, not the compound's meaning; бджола and корова are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. kirurgfisk med tydligt blå kropp och gul stjärt. Require independent picture/name check for риба and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "риба-лев",
+      "parts": [
+        "риба",
+        "лев"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "drakfisk med randig kropp och långa fenstrålar",
+      "imageBrief": "drakfisk med randig kropp och långa fenstrålar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-237",
+        "answer": "риба-лев",
+        "options": [
+          "риба-лев",
+          "мінісейф",
+          "фотоштатив"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target drakfisk med randig kropp och långa fenstrålar; мінісейф and фотоштатив are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-237",
+        "removeIndex": 0,
+        "removed": "риба",
+        "answer": "лев",
+        "options": [
+          "тигр",
+          "лев",
+          "слон"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep лев as its independent oral word, not the compound's meaning; тигр and слон are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. drakfisk med randig kropp och långa fenstrålar. Require independent picture/name check for лев and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "жук-гнойовик",
+      "parts": [
+        "жук",
+        "гнойовик"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "skalbagge som rullar en liten dyngboll",
+      "imageBrief": "skalbagge som rullar en liten dyngboll",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-238",
+        "answer": "жук-гнойовик",
+        "options": [
+          "автомайстерня",
+          "жук-гнойовик",
+          "лампа-лупа"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target skalbagge som rullar en liten dyngboll; автомайстерня and лампа-лупа are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-238",
+        "removeIndex": 1,
+        "removed": "гнойовик",
+        "answer": "жук",
+        "options": [
+          "павук",
+          "метелик",
+          "жук"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep жук as its independent oral word, not the compound's meaning; павук and метелик are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. skalbagge som rullar en liten dyngboll. Require independent picture/name check for жук and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "жук-ковалик",
+      "parts": [
+        "жук",
+        "ковалик"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "långsmal knäpparskalbagge",
+      "imageBrief": "långsmal knäpparskalbagge",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-239",
+        "answer": "жук-ковалик",
+        "options": [
+          "електробритва",
+          "телевежа",
+          "жук-ковалик"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target långsmal knäpparskalbagge; електробритва and телевежа are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-239",
+        "removeIndex": 1,
+        "removed": "ковалик",
+        "answer": "жук",
+        "options": [
+          "жук",
+          "муха",
+          "папуга"
+        ],
+        "difficulty": "medium",
+        "contrastReview": "Keep жук as its independent oral word, not the compound's meaning; муха and папуга are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. långsmal knäpparskalbagge. Require independent picture/name check for жук and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "автофургон",
+      "parts": [
+        "авто",
+        "фургон"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "skåpbil med stängd lastdel utan kylaggregat",
+      "imageBrief": "skåpbil med stängd lastdel utan kylaggregat",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-240",
+        "answer": "автофургон",
+        "options": [
+          "автофургон",
+          "фотокнига",
+          "терморукавички"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target skåpbil med stängd lastdel utan kylaggregat; фотокнига and терморукавички are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-240",
+        "removeIndex": 0,
+        "removed": "авто",
+        "answer": "фургон",
+        "options": [
+          "трактор",
+          "фургон",
+          "літак"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep фургон as its independent oral word, not the compound's meaning; трактор and літак are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. skåpbil med stängd lastdel utan kylaggregat. Require independent picture/name check for фургон and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "автопоїзд",
+      "parts": [
+        "авто",
+        "поїзд"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "lastbil med kopplat släp som vägtransport",
+      "imageBrief": "lastbil med kopplat släp som vägtransport",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-241",
+        "answer": "автопоїзд",
+        "options": [
+          "електродриль",
+          "автопоїзд",
+          "фотопортрет"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target lastbil med kopplat släp som vägtransport; електродриль and фотопортрет are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-241",
+        "removeIndex": 0,
+        "removed": "авто",
+        "answer": "поїзд",
+        "options": [
+          "корабель",
+          "велосипед",
+          "поїзд"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep поїзд as its independent oral word, not the compound's meaning; корабель and велосипед are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. lastbil med kopplat släp som vägtransport. Require independent picture/name check for поїзд and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "велосумка",
+      "parts": [
+        "вело",
+        "сумка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelväska monterad vid bakhjulet",
+      "imageBrief": "cykelväska monterad vid bakhjulet",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-242",
+        "answer": "велосумка",
+        "options": [
+          "автовокзал",
+          "електроковдра",
+          "велосумка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target cykelväska monterad vid bakhjulet; автовокзал and електроковдра are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-242",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "сумка",
+        "options": [
+          "сумка",
+          "шапка",
+          "книжка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep сумка as its independent oral word, not the compound's meaning; шапка and книжка are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. cykelväska monterad vid bakhjulet. Require independent picture/name check for сумка and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "велобагажник",
+      "parts": [
+        "вело",
+        "багажник"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "pakethållare monterad ovanför cykelns bakhjul",
+      "imageBrief": "pakethållare monterad ovanför cykelns bakhjul",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-243",
+        "answer": "велобагажник",
+        "options": [
+          "велобагажник",
+          "фотовиставка",
+          "кінопроєктор"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target pakethållare monterad ovanför cykelns bakhjul; фотовиставка and кінопроєктор are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-243",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "багажник",
+        "options": [
+          "сідло",
+          "багажник",
+          "парасоля"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep багажник as its independent oral word, not the compound's meaning; сідло and парасоля are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. pakethållare monterad ovanför cykelns bakhjul. Require independent picture/name check for багажник and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "мотокуртка",
+      "parts": [
+        "мото",
+        "куртка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "skyddsjacka för motorcyklist med skydd på armbågar",
+      "imageBrief": "skyddsjacka för motorcyklist med skydd på armbågar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-244",
+        "answer": "мотокуртка",
+        "options": [
+          "автокран",
+          "мотокуртка",
+          "відеокамера"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target skyddsjacka för motorcyklist med skydd på armbågar; автокран and відеокамера are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-244",
+        "removeIndex": 0,
+        "removed": "мото",
+        "answer": "куртка",
+        "options": [
+          "сукня",
+          "штани",
+          "куртка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep куртка as its independent oral word, not the compound's meaning; сукня and штани are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. skyddsjacka för motorcyklist med skydd på armbågar. Require independent picture/name check for куртка and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "гідролітак",
+      "parts": [
+        "гідро",
+        "літак"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "sjöflygplan med pontoner utan landställ",
+      "imageBrief": "sjöflygplan med pontoner utan landställ",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-245",
+        "answer": "гідролітак",
+        "options": [
+          "фотокалендар",
+          "електроміксер",
+          "гідролітак"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target sjöflygplan med pontoner utan landställ; фотокалендар and електроміксер are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-245",
+        "removeIndex": 0,
+        "removed": "гідро",
+        "answer": "літак",
+        "options": [
+          "літак",
+          "трактор",
+          "корабель"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep літак as its independent oral word, not the compound's meaning; трактор and корабель are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. sjöflygplan med pontoner utan landställ. Require independent picture/name check for літак and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "електроскутер",
+      "parts": [
+        "електро",
+        "скутер"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "sittande eldriven scooter, inte stående sparkcykel",
+      "imageBrief": "sittande eldriven scooter, inte stående sparkcykel",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-246",
+        "answer": "електроскутер",
+        "options": [
+          "електроскутер",
+          "фотостудія",
+          "водолічильник"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target sittande eldriven scooter, inte stående sparkcykel; фотостудія and водолічильник are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-246",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "скутер",
+        "options": [
+          "трамвай",
+          "скутер",
+          "санчата"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep скутер as its independent oral word, not the compound's meaning; трамвай and санчата are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. sittande eldriven scooter, inte stående sparkcykel. Require independent picture/name check for скутер and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "електропіаніно",
+      "parts": [
+        "електро",
+        "піаніно"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "digitalpiano med klaviatur och strömkabel",
+      "imageBrief": "digitalpiano med klaviatur och strömkabel",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-247",
+        "answer": "електропіаніно",
+        "options": [
+          "автомийка",
+          "електропіаніно",
+          "термоконтейнер"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target digitalpiano med klaviatur och strömkabel; автомийка and термоконтейнер are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-247",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "піаніно",
+        "options": [
+          "барабан",
+          "скрипка",
+          "піаніно"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep піаніно as its independent oral word, not the compound's meaning; барабан and скрипка are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. digitalpiano med klaviatur och strömkabel. Require independent picture/name check for піаніно and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "електрогрілка",
+      "parts": [
+        "електро",
+        "грілка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "värmedyna med elkabel och reglage",
+      "imageBrief": "värmedyna med elkabel och reglage",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-248",
+        "answer": "електрогрілка",
+        "options": [
+          "велорукавички",
+          "автодрабина",
+          "електрогрілка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target värmedyna med elkabel och reglage; велорукавички and автодрабина are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-248",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "грілка",
+        "options": [
+          "грілка",
+          "подушка",
+          "рушник"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep грілка as its independent oral word, not the compound's meaning; подушка and рушник are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. värmedyna med elkabel och reglage. Require independent picture/name check for грілка and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "газонокосарка",
+      "parts": [
+        "газоно",
+        "косарка"
+      ],
+      "form": "linkingVowel",
+      "meaningSv": "gräsklippare med hjul och uppsamlare",
+      "imageBrief": "gräsklippare med hjul och uppsamlare",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-249",
+        "answer": "газонокосарка",
+        "options": [
+          "газонокосарка",
+          "фотоальбом",
+          "електрогітара"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target gräsklippare med hjul och uppsamlare; фотоальбом and електрогітара are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-249",
+        "removeIndex": 0,
+        "removed": "газоно",
+        "answer": "косарка",
+        "options": [
+          "лопата",
+          "косарка",
+          "відро"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep косарка as its independent oral word, not the compound's meaning; лопата and відро are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. gräsklippare med hjul och uppsamlare. Require independent picture/name check for косарка and all distractors; reject ambiguous synonyms."
+    },
+    {
+      "word": "лісопарк",
+      "parts": [
+        "лісо",
+        "парк"
+      ],
+      "form": "linkingVowel",
+      "meaningSv": "skogslik stadspark med gångstig och bänkar",
+      "imageBrief": "skogslik stadspark med gångstig och bänkar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1046-250",
+        "answer": "лісопарк",
+        "options": [
+          "відеокасета",
+          "лісопарк",
+          "електролобзик"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Target skogslik stadspark med gångstig och bänkar; відеокасета and електролобзик are independent whole concepts, not alternative labels."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1046-250",
+        "removeIndex": 0,
+        "removed": "лісо",
+        "answer": "парк",
+        "options": [
+          "будинок",
+          "басейн",
+          "парк"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "Keep парк as its independent oral word, not the compound's meaning; будинок and басейн are separate concepts."
+      },
+      "audioReview": "Native Ukrainian check of exact full form, separated oral segments, stress and phonetic rendering required. No spoken hyphen, combining elements removed only.",
+      "imageReview": "No asset supplied. skogslik stadspark med gångstig och bänkar. Require independent picture/name check for парк and all distractors; reject ambiguous synonyms."
+    }
+  ]
+}
