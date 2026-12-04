@@ -1,0 +1,38 @@
+name: Swedish count production verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/soundPlay/sv-sentence-reviewed.json'
+      - 'src/content/soundPlay/sv-syllables-reviewed.json'
+      - 'src/content/swedishListeningExpansion20261112.ts'
+      - '.github/workflows/sv-count-production.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-live-swedish-counts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify the deployed SHA, reviewed IDs and both game surfaces
+        run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/svFiveSentenceActivation.spec.ts
+      - name: Upload browser failure reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sv-count-production-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore

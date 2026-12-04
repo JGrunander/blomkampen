@@ -1,3 +1,5 @@
+import reviewedSentences from "./soundPlay/sv-sentence-reviewed.json";
+import reviewedSyllables from "./soundPlay/sv-syllables-reviewed.json";
 import {reviewedSwedishEndingRounds} from "./swedishEndingReviewed";
 import {swedishFinalSound} from "./swedishFinalSounds";
 import {objectSoundRounds} from "./objectSoundPlay";
@@ -310,7 +312,17 @@ export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
     seen.add(key);
     return true;
   });
-  return [...existing, ...extra].map(([text,count]) => [text + ".",String(count),[],{taps:count,unit:mode === "sentence" ? "ord" : "stavelser"}]);
+  // Match reviewed source IDs to existing runtime questions, without changing their order or facit.
+  const key = (text: string) => text.normalize("NFC").trim().replace(/[.!?]+$/u, "").trimEnd().toLocaleLowerCase("sv");
+  const reviewed = mode === "sentence" ? reviewedSentences : reviewedSyllables;
+  const byText = new Map(reviewed.map(row => [key(row.spokenText), row]));
+  return [...existing, ...extra].map(([text,count]) => {
+    const row = byText.get(key(text));
+    return [text + ".", String(count), [], {
+      taps: count, unit: mode === "sentence" ? "ord" : "stavelser",
+      ...(row && row.correctCount === count ? { oralTaskId: row.id } : {}),
+    }];
+  });
 }
 
 export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {

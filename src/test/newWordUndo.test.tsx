@@ -99,3 +99,22 @@ it('clears beginner undo on a language switch and cannot restore a Swedish round
   expect(screen.queryByRole('button', { name: 'Ångra' })).toBeNull();
   expect(screen.getByTestId('round').textContent).toBe('');
 });
+
+it('never renders a Swedish accented answer with the new language alphabet', () => {
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0.99999);
+  try {
+    const { rerender } = render(<BeginnerSoundPlay language="sv" muted />);
+    // The unshuffled Swedish editorial bank starts with ten plain-letter words.
+    for (let i=0; i<10; i++) next();
+    expect(word()).toBe('TÅG');
+    expect(screen.getByRole('button', { name: 'Ångra' })).toBeInTheDocument();
+    rerender(<BeginnerSoundPlay language="en" muted />);
+    expect(screen.getByRole('status')).toHaveTextContent('granskas fortfarande');
+    expect(screen.queryByTestId('round')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Ångra/ })).toBeNull();
+    rerender(<BeginnerSoundPlay language="sv" muted />);
+    expect(word()).toBe('SOL');
+    expect(screen.getByTestId('round')).toHaveTextContent(/^$/);
+    expect(screen.queryByRole('button', { name: /Ångra/ })).toBeNull();
+  } finally { random.mockRestore(); }
+}, 15000);
