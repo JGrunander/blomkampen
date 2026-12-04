@@ -8,6 +8,10 @@ import {describe,it,expect} from 'vitest';
 import pilotIds from '../../docs/content-review/icelandic-ordinary-pilot-ids.json';
 import sourceIcelandic01 from '../../content/source/icelandic-01.json';
 import sourceIcelandic02 from '../../content/source/icelandic-02.json';
+import sourceIcelandic06 from '../../content/source/icelandic-06.json';
+import sourceIcelandic07 from '../../content/source/icelandic-07.json';
+import sourceIcelandic09 from '../../content/source/icelandic-09.json';
+import sourceIcelandic11 from '../../content/source/icelandic-11.json';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
 import {gameplayWordLevel,wordLevelDecisions as levels} from '@/utils/wordLevels';
 import {exerciseHint} from '@/content/exercises';
@@ -30,7 +34,14 @@ describe('new words keep word level independent from two clue forms',()=>{
   const {is: pilotLevels, ...publishedLevels} = levels;
   expect(seen.size).toBe(Object.values(publishedLevels).reduce((n,table)=>n+Object.keys(table).length,0));
   expect(Object.keys(pilotLevels).sort()).toEqual([...pilotIds].sort());
-  const sourceRows = new Map([...sourceIcelandic01.rows, ...sourceIcelandic02.rows].map(row => [row.entryId,row]));
+  const sourceRows = new Map([
+   ...sourceIcelandic01.rows,
+   ...sourceIcelandic02.rows,
+   ...sourceIcelandic06.rows,
+   ...sourceIcelandic07.rows,
+   ...sourceIcelandic09.rows,
+   ...sourceIcelandic11.rows,
+  ].map(row => [row.entryId,row]));
   for (const id of pilotIds) {
    const row = sourceRows.get(id);
    expect(row?.exerciseType,id).toBe('vocabulary');
