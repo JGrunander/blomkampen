@@ -179,7 +179,8 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               className={`${actionButtonClass} mt-3 border-[#efb51d] bg-gradient-to-b from-[#ffe47a] to-[#f9c632] !text-[#422454] hover:from-[#ffeb99] hover:to-[#f6bb22] focus-visible:ring-[#9c6508]`}
             >
               <span className="min-w-0">{newWordLabels[language]}</span>
-              <span aria-hidden="true" className="shrink-0 text-2xl leading-none">👉</span>
+              <span aria-hidden="true" className="shrink-0 text-2xl leading-none"
+                style={{ filter: "drop-shadow(0 1px 0 #78440e) drop-shadow(0 -1px 0 #78440e) drop-shadow(1px 0 0 #78440e) drop-shadow(-1px 0 0 #78440e)" }}>👉</span>
             </Button>
           </motion.div>
           </Dialog.Content>
