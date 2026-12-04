@@ -40,7 +40,7 @@ it('reveals both repeated first-person gaps without hiding the surrounding words
 });
 it('counts new exercise IDs separately from two newly playable Danish answer spellings',()=>{
  expect(source.newEntries).toBe(5);expect(source.reviewedPairs).toBe(60);expect(source.newPrimaryAnswerForms).toBe(2);
- expect(publishedCatalog.entries.filter(e=>!later136Ids.has(e.entryId))).toHaveLength(19441);expect(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!))).toHaveLength(1696);
+ expect(publishedCatalog.entries.filter(e=>!later136Ids.has(e.entryId)&&!e.entryId.startsWith('sv.sign.common.'))).toHaveLength(19441);expect(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!))).toHaveLength(1696);
  const ids=new Set(source.rows.map(r=>r.entry.entryId));const old=new Set(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!)).filter(w=>!ids.has(w.entryId!)).map(w=>w.word));
  expect(source.rows.filter(r=>!old.has(r.entry.displayWord)).map(r=>r.entry.displayWord).sort()).toEqual(['FRYSER','VIL']);
  expect(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!)).filter(w=>w.exerciseType==='nursery-lyric')).toHaveLength(87);

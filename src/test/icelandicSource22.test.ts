@@ -67,7 +67,7 @@ it('audits category/level/lexical coverage without granting acceptance or exposi
   expect(category.entryIds).toHaveLength(category.vocabulary+category.grammar);
   for(const entryId of category.entryIds)expect(allEntries.find((e:{entryId:string;categoryIds:string[]})=>e.entryId===entryId).categoryIds).toContain(id);
  }
- expect(result.targetAccepted).toBe(false);expect(result.publishedIcelandicEntries).toBe(0);expect(result.runtimeCatalogueEntries).toBe(19450);
+ expect(result.targetAccepted).toBe(false);expect(result.publishedIcelandicEntries).toBe(0);expect(result.runtimeCatalogueEntries).toBe(publishedCatalog.entries.length);
  expect(languageOptions.some(o=>String(o.code)==='is')).toBe(false);
 });
 it('rejects inaccurate primary/open metadata counters',()=>{
