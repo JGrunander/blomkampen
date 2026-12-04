@@ -71,7 +71,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
     clueLocales: grammarSource.clueLocales,
     languageDefinition: {alphabet: icelandicAlphabet},
   }, catalogue);
-  assert.equal(grammar.entries.length, 9);
+  assert.equal(grammar.entries.length, 11);
   const grammarRows = grammar.entries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);
     assert(category?.labels.sv, entry.entryId);
