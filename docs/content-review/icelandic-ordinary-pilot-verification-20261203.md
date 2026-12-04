@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar 125 befintliga ord: 50 Lätt, 53 Medel och 22 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 125 svenska motsvarigheterna finns sedan tidigare. De 55 senast tillagda orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 70-ordspiloten.
+Piloten omfattar 168 befintliga ord: 50 Lätt, 74 Medel och 44 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 168 svenska motsvarigheterna finns sedan tidigare. De 43 senast tillagda orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 125-ordspiloten.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -151,7 +151,57 @@ AI-språkgranskning 4 december 2026 enligt användarens beslut. Varje facit har 
 | `is.ordinary.02.47` MYNDAVÉL | KAMERA | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
 | `is.ordinary.02.48` BAKPOKI | RYGGSÄCK | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
 
-Sammanlagt är 125 facit och 500 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 70 behåller sina tidigare dokumenterade belägg och produktionsbevis; de 55 tillagda posterna följer källbankens sparade formbeslut och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+## Utökning med 43 redan författade substantiv från block 06–07
+
+AI-språkgranskning 4 december 2026 enligt användarens beslut. Varje facit har jämförts med sin svenska vocabulary-post och källbankens isländska och svenska direkta/vaga ledtrådar. Stavning, betydelse, ordklass, genus, grammatisk numerus, nivå och åldersanpassning har bedömts individuellt. `is.ordinary.06.11` JARÐVEGUR är fortsatt parkerad eftersom den saknar entydig svensk vocabulary-länk. `is.ordinary.07.17` HANSKAR är också parkerad: isländskan betyder handskar, medan den nuvarande svenska peer-posten har facit VANTAR; den skillnaden ska inte godkännas automatiskt.
+
+| Isländskt ID och facit | Svenskt facit | Nivå | Individuell granskningsstatus |
+| --- | --- | --- | --- |
+| `is.ordinary.06.03` FJALL | BERG | Svår | Neutrum; hög naturlig landform och toppledtråd godkända. |
+| `is.ordinary.06.05` BLAÐ | LÖV | Medel | Neutrum; avgränsad växtbetydelse och höstledtråd godkända. |
+| `is.ordinary.06.07` SANDUR | SAND | Medel | Maskulinum; material av små mineralkorn och slottsledtråd godkända. |
+| `is.ordinary.06.08` DALUR | DAL | Medel | Maskulinum; lågstråk mellan höjder och väg-/flodledtråd godkända. |
+| `is.ordinary.06.09` EYJA | Ö | Medel | Femininum; land omgivet av vatten och båtledtråd godkända. |
+| `is.ordinary.06.10` HELLIR | GROTTA | Medel | Maskulinum; hålrum i berg och pannlampsledtråd godkända. |
+| `is.ordinary.06.12` VINDUR | VIND | Medel | Maskulinum; luft i rörelse och löv-/segelledtråd godkända. |
+| `is.ordinary.06.13` HNÉ | KNÄ | Medel | Neutrum; benets böjled och krypledtråd godkända. |
+| `is.ordinary.06.14` HANDLEGGUR | ARM | Svår | Maskulinum; kroppsdelen axel–hand och klassrumsledtråd godkända. |
+| `is.ordinary.06.15` FÓTLEGGUR | BEN | Svår | Maskulinum; benbetydelsen och cykelledtråd godkända. |
+| `is.ordinary.06.16` HJARTA | HJÄRTA | Medel | Neutrum; blodpumpande organ och pulsledtråd godkända. |
+| `is.ordinary.06.17` HEILI | HJÄRNA | Medel | Maskulinum; organ för tanke, minne och rörelsestyrning godkänt. |
+| `is.ordinary.06.18` FINGUR | FINGER | Medel | Maskulinum; handens rörliga del och pianotangentledtråd godkända. |
+| `is.ordinary.06.20` ÞUMALL | TUMME | Svår | Maskulinum; kort kraftigt finger och tumme-upp-ledtråd godkända. |
+| `is.ordinary.06.21` SKÓGUR | SKOG | Medel | Maskulinum; område med många träd och stigledtråd godkända. |
+| `is.ordinary.06.22` STÖÐUVATN | SJÖ | Svår | Neutrum; landinnesluten vattenyta och kartledtråd godkända. |
+| `is.ordinary.06.23` HIMINN | HIMMEL | Medel | Maskulinum; rymden ovanför och drakledtråd godkända. |
+| `is.ordinary.06.24` ÖXL | AXEL | Svår | Femininum; armens anslutning till bålen och väskremsledtråd godkända. |
+| `is.ordinary.06.25` OLNBOGI | ARMBÅGE | Svår | Maskulinum; armens böjled och bordsledtråd godkända. |
+| `is.ordinary.06.26` HÁLS | HALS | Medel | Maskulinum; delen mellan huvud och axlar och halsduksledtråd godkända. |
+| `is.ordinary.06.28` AUGABRÚN | ÖGONBRYN | Svår | Femininum; hårstråk ovanför ögat och förvåningsledtråd godkända. |
+| `is.ordinary.06.29` AUGNHÁR | ÖGONFRANS | Svår | Neutrum; hår vid ögonlockskanten och kindledtråd godkända. |
+| `is.ordinary.06.30` ÚLNLIÐUR | HANDLED | Svår | Maskulinum; leden hand–underarm och klockledtråd godkända. |
+| `is.ordinary.06.31` HÆLL | HÄL | Medel | Maskulinum; fotens bakdel och skavledtråd godkända. |
+| `is.ordinary.06.32` ÖKKLI | VRIST | Svår | Maskulinum; förbindelsen fot–ben och smyckesledtråd godkända. |
+| `is.ordinary.07.05` BRÓÐIR | BROR | Svår | Maskulinum; manligt syskon och gemensam-mamma-ledtråd godkända. |
+| `is.ordinary.07.06` SYSTIR | SYSTER | Medel | Femininum; kvinnligt syskon och gemensam-pappa-ledtråd godkända. |
+| `is.ordinary.07.07` UNGBARN | BEBIS | Svår | Neutrum; mycket ungt barn och utvecklingsledtråd godkända. |
+| `is.ordinary.07.08` LANGAMMA | EN FARFÖRÄLDERS MOR | Svår | Femininum; gammelmormor/gammelfarmor och släktträdsledtråd godkända. |
+| `is.ordinary.07.09` LANGAFI | EN FARFÖRÄLDERS FAR | Svår | Maskulinum; gammelmorfar/gammelfarfar och släktträdsledtråd godkända. |
+| `is.ordinary.07.10` TVÍBURAR | TVILLINGAR | Svår | Maskulint pluralord; två barn från samma graviditet och ultraljudsledtråd godkända. |
+| `is.ordinary.07.11` STJÚPSONUR | STYVSON | Svår | Maskulinum; partners son från tidigare relation och bonusfamiljsledtråd godkända. |
+| `is.ordinary.07.12` STJÚPFAÐIR | STYVPAPPA | Svår | Maskulinum; förälders manliga partner och bonusfamiljsledtråd godkända. |
+| `is.ordinary.07.13` BUXUR | BYXOR | Medel | Feminint pluralord; plagg med två ben och gräsledtråd godkända. |
+| `is.ordinary.07.14` PEYSA | TRÖJA | Medel | Femininum; varm överdel och stickledtråd godkända. |
+| `is.ordinary.07.15` JAKKI | JACKA | Medel | Maskulinum; öppningsbart ytterplagg och dörrledtråd godkända. |
+| `is.ordinary.07.18` SOKKAR | STRUMPOR | Medel | Maskulint pluralord; mjuka fotplagg och tvättparledtråd godkända. |
+| `is.ordinary.07.19` SKÓR | SKOR | Medel | Maskulint pluralord; sulförsedda fotplagg och dörrledtråd godkända. |
+| `is.ordinary.07.20` KJÓLL | KLÄNNING | Svår | Maskulinum; sammanhängande överdel och kjol samt dansledtråd godkända. |
+| `is.ordinary.07.21` STUTTBUXUR | SHORTS | Svår | Feminint pluralord; korta byxben och sommarledtråd godkända. |
+| `is.ordinary.07.22` TREFILL | HALSDUK | Medel | Maskulinum; lång värmande halsremsa och vinterledtråd godkända. |
+| `is.ordinary.07.23` DERHÚFA | KEPS | Svår | Femininum; huvudplagg med skärm och solledtråd godkända. |
+| `is.ordinary.07.24` STÍGVÉL | STÖVLAR | Svår | Neutrum; formen täcker både singular/plural och den höga skaftbetydelsen samt pölsledtråd är godkända. |
+
+Sammanlagt är 168 facit och 672 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 125 behåller sina dokumenterade belägg och produktionsbevis; de 43 tillagda posterna följer källbankens sparade formbeslut och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 

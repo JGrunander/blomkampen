@@ -11,10 +11,10 @@ const devices = [{width:1280,height:800}, {width:1024,height:768}, {width:390,he
 
 for (const route of routes) for (const viewport of devices) for (const wordsInIcelandic of [true,false]) {
   test(`Icelandic pilot ${route} ${viewport.width} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(125);
+    expect(bank).toHaveLength(168);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
