@@ -2145,6 +2145,11 @@ button[data-undo-glow="true"] > svg {
 /* Fullscreen uses the regular game canvas and its shared auto scale.
    Keep the answer controls at the bottom and share extra vertical space
    above the flower and on both sides of the question and button group. */
+.word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] .game-content.game-content:has(> [data-sound-play][data-answer-kind]) {
+  /* The measured canvas already reserves 16 viewport pixels. Avoid scaling
+     a second large bottom inset (16px at 150% becomes another 24px). */
+  padding-bottom: max(3px, env(safe-area-inset-bottom));
+}
 .word-game-shell[data-fullscreen][data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind] > [data-testid="sound-play-focus"] {
   margin-block: auto;
 }

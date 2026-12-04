@@ -171,6 +171,7 @@ for (const mode of ['listen', 'syllables'] as const) {
       await page.getByRole('button', { name: 'Helskärm', exact: true }).click();
       await expect(shell).toHaveAttribute('data-fullscreen', 'true');
       await expect(shell).toHaveAttribute('data-size-mode', 'auto');
+      try {
       await expect.poll(() => round.evaluate(element => {
         const bounds = (selector: string) => element.querySelector(selector)!.getBoundingClientRect();
         const focus = bounds('[data-testid="sound-play-focus"]');
@@ -189,6 +190,27 @@ for (const mode of ['listen', 'syllables'] as const) {
           countAligned: !countRow || !check || Math.abs(countRow.width - check.width) <= 2,
         };
       })).toEqual({ questionNearActions: true, questionGroupCentered: true, answersAtBottom: true, answersFit: true, countAligned: true });
+      } finally {
+        console.log("fullscreen geometry", JSON.stringify(await round.evaluate(element => {
+          const canvas = element.closest<HTMLElement>(".game-content")!;
+          const answers = element.querySelector(".sound-play-answer-area")!;
+          const rect = (node: Element) => {
+            const box = node.getBoundingClientRect();
+            return { top: box.top, bottom: box.bottom, height: box.height };
+          };
+          return {
+            viewportHeight: innerHeight,
+            visualViewportHeight: visualViewport?.height,
+            canvas: rect(canvas),
+            logicalCanvasHeight: canvas.offsetHeight,
+            canvasBottomPadding: getComputedStyle(canvas).paddingBottom,
+            canvasTransform: getComputedStyle(canvas).transform,
+            round: rect(element),
+            answers: rect(answers),
+            answerBottomGap: innerHeight - answers.getBoundingClientRect().bottom,
+          };
+        })));
+      }
     });
   }
 }
@@ -216,6 +238,7 @@ for (const mode of ['listen', 'syllables'] as const) {
       await page.getByRole('button', { name: 'Helskärm', exact: true }).click();
       await expect(shell).toHaveAttribute('data-fullscreen', 'true');
       await expect(shell).toHaveAttribute('data-size-mode', 'auto');
+      try {
       await expect.poll(() => round.evaluate(element => {
         const bounds = (selector: string) => element.querySelector(selector)!.getBoundingClientRect();
         const focus = bounds('[data-testid="sound-play-focus"]');
@@ -234,6 +257,27 @@ for (const mode of ['listen', 'syllables'] as const) {
           countAligned: !countRow || !check || Math.abs(countRow.width - check.width) <= 2,
         };
       })).toEqual({ questionNearActions: true, questionGroupCentered: true, answersAtBottom: true, answersFit: true, countAligned: true });
+      } finally {
+        console.log("fullscreen geometry", JSON.stringify(await round.evaluate(element => {
+          const canvas = element.closest<HTMLElement>(".game-content")!;
+          const answers = element.querySelector(".sound-play-answer-area")!;
+          const rect = (node: Element) => {
+            const box = node.getBoundingClientRect();
+            return { top: box.top, bottom: box.bottom, height: box.height };
+          };
+          return {
+            viewportHeight: innerHeight,
+            visualViewportHeight: visualViewport?.height,
+            canvas: rect(canvas),
+            logicalCanvasHeight: canvas.offsetHeight,
+            canvasBottomPadding: getComputedStyle(canvas).paddingBottom,
+            canvasTransform: getComputedStyle(canvas).transform,
+            round: rect(element),
+            answers: rect(answers),
+            answerBottomGap: innerHeight - answers.getBoundingClientRect().bottom,
+          };
+        })));
+      }
     });
   }
 }

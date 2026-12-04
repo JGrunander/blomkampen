@@ -4,13 +4,17 @@ const read=(name:string)=>JSON.parse(readFileSync("src/content/soundPlay/"+name+
 type Row={id:string;answer:string;options:string[];answerExplanation:string;compoundWord?:string;removedPart?:string};
 type Spoken={text:string;lang:string};
 const selected=read("fi-challenge-reviewed-selection");
-const sourceOdd:Row[]=read("fi-odd-onset-draft-20261122").tasks.filter((t:any)=>selected.oddOnset.includes(t.id)).map((t:any)=>({...t,options:t.spokenWords}));
-const sourceRemoval:Row[]=read("fi-remove-part-44-draft-20261122-2000").tasks.filter((t:any)=>selected.removePart.includes(t.id)).map((t:any)=>({...t,options:t.choices}));
+const fixes=new Map<string,{replacements:{from:string;to:string}[];answerExplanation:string}>(selected.corrections.map((c:any)=>[c.id,c]));
+const corrected=(t:any,options:string[]):Row=>({...t,options:options.map(w=>fixes.get(t.id)?.replacements.find(c=>c.from===w)?.to??w),answerExplanation:fixes.get(t.id)?.answerExplanation??t.answerExplanation});
+const sourceOdd:Row[]=read("fi-odd-onset-draft-20261122").tasks.filter((t:any)=>selected.oddOnset.includes(t.id)).map((t:any)=>corrected(t,t.spokenWords));
+const sourceRemoval:Row[]=read("fi-remove-part-44-draft-20261122-2000").tasks.filter((t:any)=>selected.removePart.includes(t.id)).map((t:any)=>corrected(t,t.choices));
 const norm=(s:string)=>s.normalize("NFC").toLocaleLowerCase("fi-FI").trim().replace(/[.!?]+$/u,"");
-for(const group of [{mode:"oddOnset",rows:sourceOdd,base:16,total:40,heading:"Mikä alkaa eri äänteellä?",prefix:"fi-odd-onset-"},{mode:"removePart",rows:sourceRemoval,base:14,total:43,heading:"Mikä sana jää jäljelle?",prefix:"fi-remove-part-"}] as const)
-for(const route of ["/?lang=fi","/dela/spraklekar?lang=fi"]){
- test("Reviewed Finnish "+group.mode+": "+route,async({page})=>{
-  test.setTimeout(90000);
+for(const group of [{mode:"oddOnset",rows:sourceOdd,base:16,total:48,heading:"Mikä alkaa eri äänteellä?",prefix:"fi-odd-onset-"},{mode:"removePart",rows:sourceRemoval,base:14,total:45,heading:"Mikä sana jää jäljelle?",prefix:"fi-remove-part-"}] as const)
+for(const route of ["/?lang=fi","/dela/spraklekar?lang=fi"])
+for(const correctedOnly of [false,true]){
+ test("Reviewed Finnish "+group.mode+": "+route+(correctedOnly?" corrected source ID":""),async({page})=>{
+  test.setTimeout(150000);
+  const candidates=correctedOnly?group.rows.filter(r=>fixes.has(r.id)):group.rows;
   await page.addInitScript(()=>{
    localStorage.setItem("blomkampen.audioIntroSeen","1");localStorage.setItem("blomkampen.audioMuted","0");localStorage.setItem("blomkampen.hideSizeText","1");
    Math.random=()=>0.437;
@@ -39,7 +43,7 @@ for(const route of ["/?lang=fi","/dela/spraklekar?lang=fi"]){
    const before=(await calls()).length;await hear.click();
    await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
    const utterances=(await calls()).slice(before).filter(c=>c.lang==="fi-FI").map(c=>norm(c.text));
-   row=group.rows.find(r=>utterances.some(t=>group.mode==="oddOnset"?r.options.every(w=>t.includes(w)):t.includes(r.compoundWord!)&&t.includes(r.removedPart!)));
+   row=candidates.find(r=>utterances.some(t=>group.mode==="oddOnset"?r.options.every(w=>t.includes(w)):t.includes(r.compoundWord!)&&t.includes(r.removedPart!)));
    if(row){
     words=[];
     for(let j=0;j<3;j++){
@@ -53,6 +57,7 @@ for(const route of ["/?lang=fi","/dela/spraklekar?lang=fi"]){
    await next.click();
   }
   expect(row,"reviewed source task selected in the real deck").toBeTruthy();
+  if(correctedOnly)expect(fixes.has(row!.id)).toBe(true);
   await expect(cards).toHaveCount(3);
   const beforeArt=await cards.locator(".sound-play-picture-art").allTextContents();
   const right=words.indexOf(row!.answer),wrong=words.findIndex(w=>w!==row!.answer);
