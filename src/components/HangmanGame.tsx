@@ -284,6 +284,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     sharedEdition === 'sound' && (language === 'sv' || language === 'en' || language === 'fi') ? 'course' : 'all',
   );
   const [soundPlaySelection, setSoundPlaySelection] = useState(0);
+  const [soundCategory, setSoundCategory] = useState<{language: Language; mode: SoundPlayMode; id: string}>();
+  const soundCategoryId = soundCategory?.language === language && soundCategory.mode === soundPlayMode ? soundCategory.id : undefined;
 
   const urlLangLocked = (() => {
     if (forcedLanguage) return true;
@@ -973,6 +975,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     newWordUndo.clear();
     setPilotMode(nextPilot);
     setLanguage(newLanguage);
+    setSoundCategory(undefined);
     // A language with no reviewed beginner bank must not inherit an unplayable mode.
     setSoundPlayMode(mode => mode === "beginner" && beginnerWords[newLanguage]?.length !== 50 ? "all" : mode);
     // Hints follow the words language ("Ord på") by default
@@ -1333,6 +1336,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         onOpenChange={setStartDialogOpen}
         onChoose={game => {
           setSoundPlaySelected(game === 'sound');
+          setSoundCategory(undefined);
           if (game === 'sound') {
             setSoundPlayMode(language === 'sv' || language === 'en' || language === 'fi' ? 'course' : 'all');
           } else {
@@ -1515,7 +1519,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   setSoundPlaySelected(true);
                   setPracticePickerOpen(true);
                 } : undefined}
-                onWordFilterChange={filter => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleWordFilterChange(filter); }}
+                onWordFilterChange={filter => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); setSoundCategory(undefined); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={value => { setToddlerInputMode(value); setMobileGameSettingsOpen(false); }}
               />}
@@ -1545,7 +1549,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   handleWordFilterChange(mainGameWordFilter());
                 }}>{gameText(language, "Till huvudmenyn", "Main menu", "Главни мени")}</button>
               )}
-              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={mode => {
+              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} categoryId={soundCategoryId} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={(mode, categoryId) => {
+                setSoundCategory(categoryId ? {language, mode, id:categoryId} : undefined);
                 setMobileGameSettingsOpen(false);
                 setSoundPlayMode(mode);
                 setSoundPlaySelection(selection => selection + 1);
@@ -1609,7 +1614,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 </motion.div>
         </div>
 
-        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
+        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && (
             <label className="relative z-50 mb-1 flex items-center gap-2 text-sm font-bold text-purple-950">
