@@ -50,7 +50,7 @@ it('keeps the historical main path unchanged',()=>{
 
 it('verifies actual memory answer/contrast mappings',()=>{
  const memory=playableSoundRounds('sv','memory');
- expect(memory).toHaveLength(5555);
+ expect(memory).toHaveLength(5559);
  const targets=new Set(memory.map(r=>r[1]));
  for(const e of report.entries)expect(targets.has(e.after)).toBe(true);
  for(const r of memory){

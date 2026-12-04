@@ -12,6 +12,6 @@ it('ties300 final atlas captions and the corrected nodding face to inspected pix
  expect(pictures[645][0]).toBe('ansikte som nickar');expect(pictures[975][0]).toBe('ansikte som skakar på huvudet');
  expect(pictures[890][0]).toBe('fjärilslarv');expect(pictures[753][0]).toBe('avtagande måne med stor ljus del');
  expect(new Set(pictures.map(r=>r[0])).size).toBe(1000);expect(Object.keys(soundPlayPictures)).toHaveLength(1300);
- const bank=playableSoundRounds('sv','memory');expect(bank).toHaveLength(5555);
+ const bank=playableSoundRounds('sv','memory');expect(bank).toHaveLength(5559);
  for(const round of bank){expect(round[3]!.sequence![round[3]!.position!]).toBe(round[1]);expect(round[2]).toHaveLength(3);expect(new Set(round[2]).size).toBe(3);expect(round[3]!.sequence!.every(w=>round[2].includes(w))).toBe(true);expect(round[2].filter(w=>!round[3]!.sequence!.includes(w))).toHaveLength(3-round[3]!.sequence!.length);}
 });
