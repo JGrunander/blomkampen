@@ -56,4 +56,132 @@ export const buildingMedia: Readonly<Record<string, string>> = {
   "building.great-wall": "/buildings/great-wall.svg"
 };
 export const mapCountryCodes=['SE','NO','DK','FI','IS','FR','ES','IT','DE','GB','GB-ENG','CN','JP','IN','TH','TR','EG','KE','ZA','MA','US','CA','MX','CU','BR','AR','CL','PE','AU','NZ'];
-export const availableMediaIds=[...Object.keys(buildingMedia),...['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA'].map(word=>'sv-word-sign.'+word),...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'].map(letter=>'sv-handalphabet.'+letter),...mapCountryCodes.map(c=>'map.country.'+c),...['SE','NO','DK','FI','IS'].map(c=>'map.capital.'+c),...['spongebob','peppa','moomin','masha','sonicprime','aang','asterixfight','beatles','ed','legomasters','maskedsinger','wildkids','fortet','bastitest','helasverige','vaiana','insideout','paddington','mario','totoro','spirited','shrek','nemo','encanto','coco','simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'].map(id=>'pop.character.'+id)];
+export const commonSignCards = [
+  {
+    "word": "HAV",
+    "clue": "Stort område med saltvatten.",
+    "image": "hav.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "BLÄCKFISK",
+    "clue": "Havsdjur med flera armar.",
+    "image": "blackfisk.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "SJÖSTJÄRNA",
+    "clue": "Havsdjur som liknar en stjärna.",
+    "image": "sjostjarna.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "DELFIN",
+    "clue": "Havsdjur som ofta hoppar ovanför vattnet.",
+    "image": "delfin.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "SJÖHÄST",
+    "clue": "Liten fisk vars huvud liknar en hästs.",
+    "image": "sjohast.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "HAJ",
+    "clue": "Fisk med vassa tänder och en ryggfena.",
+    "image": "haj.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "VAL",
+    "clue": "Stort däggdjur som lever i havet.",
+    "image": "val.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "FISK",
+    "clue": "Djur som simmar och andas med gälar.",
+    "image": "fisk.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "BADA",
+    "clue": "Gå i vattnet för att svalka sig eller simma.",
+    "image": "bada.webp",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "BÅT",
+    "clue": "Farkost som färdas på vatten.",
+    "image": "bat.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "FISKA",
+    "clue": "Försöka fånga något med spö och krok.",
+    "image": "fiska.webp",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "BRYGGA",
+    "clue": "Här kan en båt lägga till vid stranden.",
+    "image": "brygga.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "ELEFANT",
+    "clue": "Stort djur med snabel.",
+    "image": "elefant.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "ZEBRA",
+    "clue": "Djur som liknar en häst och har svarta och vita ränder.",
+    "image": "zebra.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "KÄNGURU",
+    "clue": "Djur som hoppar och bär sin unge i en pung.",
+    "image": "kanguru.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "GIRAFF",
+    "clue": "Djur med mycket lång hals.",
+    "image": "giraff.webp",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "MÅNGA",
+    "clue": "Fler än några få.",
+    "image": "manga.webp",
+    "partOfSpeech": "determiner"
+  },
+  {
+    "word": "SEX",
+    "clue": "Talet efter fem.",
+    "image": "sex.webp",
+    "partOfSpeech": "numeral"
+  },
+  {
+    "word": "FEM",
+    "clue": "Så många fingrar har du på en hand.",
+    "image": "fem.webp",
+    "partOfSpeech": "numeral"
+  },
+  {
+    "word": "TRE",
+    "clue": "Talet efter två.",
+    "image": "tre.webp",
+    "partOfSpeech": "numeral"
+  },
+  {
+    "word": "FYRA",
+    "clue": "Så många ben har ett vanligt bord.",
+    "image": "fyra.webp",
+    "partOfSpeech": "numeral"
+  }
+] as const;
+export const availableMediaIds=[...Object.keys(buildingMedia),...['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA', ...commonSignCards.map(card => card.word)].map(word=>'sv-word-sign.'+word),...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'].map(letter=>'sv-handalphabet.'+letter),...mapCountryCodes.map(c=>'map.country.'+c),...['SE','NO','DK','FI','IS'].map(c=>'map.capital.'+c),...['spongebob','peppa','moomin','masha','sonicprime','aang','asterixfight','beatles','ed','legomasters','maskedsinger','wildkids','fortet','bastitest','helasverige','vaiana','insideout','paddington','mario','totoro','spirited','shrek','nemo','encanto','coco','simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'].map(id=>'pop.character.'+id)];

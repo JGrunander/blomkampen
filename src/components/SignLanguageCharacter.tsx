@@ -1,3 +1,4 @@
+import { commonSignCards } from '@/content/media';
 import hej from '@/assets/teckensprak/hej_new.png';
 import hejda from '@/assets/teckensprak/hejda.png';
 import tack from '@/assets/teckensprak/tack_new.png';
@@ -10,7 +11,9 @@ import {handAlphabetCell} from '@/content/handAlphabet';
 interface Props { word:string; category:string; visible:boolean; }
 export default function SignLanguageCharacter({word,category,visible}:Props) {
  if(visible&&category.includes('Teckenspråk Vanliga')){
- const image=wordImages[word.toUpperCase()];
+ const answer=word.toUpperCase();
+ const card=commonSignCards.find(item => item.word === answer);
+ const image=wordImages[answer] ?? (card && `/sign-language/words/${card.image}`);
  if(!image)return null;
  return <ZoomableSignImage key={word} triggerClassName="sign-character mx-2 rounded-xl border-2 border-primary/30 bg-white p-2" data-testid="word-sign-image" src={image} alt="Svenskt ordtecken" className="h-36 w-36 sm:h-48 sm:w-48 object-contain" title="Svenskt ordtecken" zoomAlt="Svenskt ordtecken i förstoring"/>;
  }

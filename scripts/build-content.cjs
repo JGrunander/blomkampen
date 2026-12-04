@@ -151,6 +151,33 @@ require('./danish-170.cjs').apply(bank);
 require('./danish-171.cjs').apply(bank);
 require('./danish-172.cjs').apply(bank);
 require('./apply-nb-da-clue-repairs.cjs').apply(bank);
+const { commonSignCards } = loadTS('src/content/media.ts');
+for (const card of commonSignCards) {
+ const mediaId = 'sv-word-sign.' + card.word;
+ const imagePath = path.join(root, 'public/sign-language/words', card.image);
+ if (!fs.existsSync(imagePath)) throw Error('Missing Swedish sign image: ' + card.image);
+ if (bank.entries.some(entry => entry.language === 'sv' && entry.requiredMediaId === mediaId)) {
+  throw Error('Duplicate Swedish sign: ' + card.word);
+ }
+ bank.entries.push({
+  entryId: 'sv.sign.common.' + path.basename(card.image, '.webp'),
+  conceptId: 'sign.shared.' + mediaId,
+  language: 'sv',
+  categoryIds: ['legacy-5465636b656e737072c3a56b2056616e6c696761'],
+  displayWord: card.word,
+  acceptedAnswers: [card.word],
+  hint: card.clue,
+  vagueHint: 'Titta på handformen och rörelsen i teckenbilden.',
+  difficulty: 'easy',
+  exerciseType: 'swedish-sign',
+  exerciseKey: 'swedish-sign.' + card.word,
+  reviewStatus: 'published',
+  inputAlphabetId: 'sv',
+  inputMode: 'alphabet',
+  requiredMediaId: mediaId,
+  partOfSpeech: card.partOfSpeech,
+ });
+}
 assertValid(bank);
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
