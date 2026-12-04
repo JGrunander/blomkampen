@@ -29,6 +29,15 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
    Math.random=saved!==null?()=>Number(saved):constant===null?()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}:()=>constant;
    const calls:Spoken[]=[];
    Object.defineProperty(window,"__qaMemorySpoken",{value:calls});
+   // Diagnose actual pointer routing without altering the game or its random stream.
+   const clicks:unknown[]=[];
+   Object.defineProperty(window,"__qaMemoryClicks",{value:clicks});
+   for(const kind of ["pointerdown","click"]) document.addEventListener(kind,event=>{
+     const button=(event.target as Element | null)?.closest("button");
+     const round=document.querySelector("[data-sound-play]");
+     clicks.push({kind,button:button?.getAttribute("aria-label")??button?.textContent?.trim(),index:round?.getAttribute("data-round-index"),id:round?.getAttribute("data-current-oral-task-id"),speechCalls:calls.length});
+     if(clicks.length>24)clicks.shift();
+   },true);
    const voice={lang:"sv-SE",name:"QA Swedish voice",localService:true,default:true,voiceURI:"qa-sv"};
    class Utterance{text:string;lang="";onstart?:()=>void;onend?:()=>void;constructor(text:string){this.text=text;}}
    const synth=new EventTarget();
@@ -69,7 +78,12 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
    }
    const before=(await calls()).length;
    await hear.click();
-   await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
+   try {
+    await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
+   } catch(error) {
+    console.log("Memory replay failure",JSON.stringify(await page.evaluate(()=>({clicks:(window as unknown as {__qaMemoryClicks:unknown[]}).__qaMemoryClicks,index:document.querySelector("[data-sound-play]")?.getAttribute("data-round-index"),id:document.querySelector("[data-sound-play]")?.getAttribute("data-current-oral-task-id"),status:document.querySelector("[data-sound-play] [role=status]")?.textContent,muted:localStorage.getItem("blomkampen.audioMuted"),speech:(window as unknown as {__qaMemorySpoken:Spoken[]}).__qaMemorySpoken.slice(-4)}))));
+    throw error;
+   }
    const last=(await calls()).at(-1)!;
    expect(last.lang).toBe("sv-SE");
    const words=last.text.split("…").map(norm).filter(w=>w&&!w.includes("?"));
@@ -96,7 +110,9 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
     found.add(words.length);
     console.log("Memory ID "+row.id+" on "+route+" passed");
    }
+   const previousIndex=Number(await sound.getAttribute("data-round-index"));
    await next.click();
+   await expect(sound).toHaveAttribute("data-round-index",String((previousIndex+1)%5559));
    await expect(cards.first()).toBeEnabled();
   }
   expect([...found].sort(), `Exact memory target ${target??"(two and three words)"} on ${route}`).toEqual(target?[rows.find(r=>r.id===target)!.spokenSequence.length]:[2,3]);
