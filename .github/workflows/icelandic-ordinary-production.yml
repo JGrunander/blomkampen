@@ -12,8 +12,11 @@ on:
       - 'content/source/icelandic-07.json'
       - 'content/source/icelandic-08.json'
       - 'content/source/icelandic-09.json'
+      - 'content/source/icelandic-10.json'
       - 'content/source/icelandic-11.json'
       - 'scripts/icelandic-ordinary-pilot-runtime.cjs'
+      - 'scripts/icelandic-grammar-source-05.cjs'
+      - 'scripts/check-icelandic-ordinary-pilot.cjs'
       - 'src/content/icelandicOrdinaryPilot.ts'
       - 'src/content/word-levels.json'
       - 'src/content/word-levels-icelandic-pilot-expansion.json'
@@ -31,8 +34,11 @@ on:
       - 'content/source/icelandic-07.json'
       - 'content/source/icelandic-08.json'
       - 'content/source/icelandic-09.json'
+      - 'content/source/icelandic-10.json'
       - 'content/source/icelandic-11.json'
       - 'scripts/icelandic-ordinary-pilot-runtime.cjs'
+      - 'scripts/icelandic-grammar-source-05.cjs'
+      - 'scripts/check-icelandic-ordinary-pilot.cjs'
       - 'src/content/icelandicOrdinaryPilot.ts'
       - 'src/content/word-levels.json'
       - 'src/content/word-levels-icelandic-pilot-expansion.json'
@@ -57,9 +63,9 @@ jobs:
       - run: npm ci
       - run: npm run content:build
       - run: npx playwright install --with-deps chromium
-      - name: Verify the candidate, seventy words and both clue directions
+      - name: Verify the candidate, 241 Icelandic IDs and both clue directions
         if: github.event_name == 'pull_request'
         run: npx playwright test e2e/icelandic-ordinary-pilot.spec.ts
-      - name: Verify the deployed version, seventy words and both clue directions
+      - name: Verify the deployed version, 241 Icelandic IDs and both clue directions
         if: github.event_name != 'pull_request'
         run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/icelandic-ordinary-pilot.spec.ts
