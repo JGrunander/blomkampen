@@ -1,5 +1,35 @@
 import type {ContentEntry,ContentLanguage,ContentPackage} from './validation';
 const vocabularyTypes=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map','character-image','building-image']);
+type ExerciseLookup={
+ entries:ContentEntry[];
+ byEntryId:Map<string,ContentEntry>;
+ byLanguageConcept:Map<string,ContentEntry[]>;
+ byLanguageMedia:Map<string,ContentEntry[]>;
+};
+const exerciseLookupCache=new WeakMap<ContentPackage,ExerciseLookup>();
+const lookupKey=(language:ContentLanguage,value:string)=>language+'\u0000'+value;
+const appendLookup=(index:Map<string,ContentEntry[]>,key:string,entry:ContentEntry)=>{
+ const entries=index.get(key);
+ if(entries)entries.push(entry);else index.set(key,[entry]);
+};
+function exerciseLookup(bank:ContentPackage):ExerciseLookup{
+ const cached=exerciseLookupCache.get(bank);
+ if(cached?.entries===bank.entries)return cached;
+ const byEntryId=new Map<string,ContentEntry>();
+ const byLanguageConcept=new Map<string,ContentEntry[]>();
+ const byLanguageMedia=new Map<string,ContentEntry[]>();
+ for(const entry of bank.entries){
+  if(entry.reviewStatus!=='published')continue;
+  byEntryId.set(entry.entryId,entry);
+  appendLookup(byLanguageConcept,lookupKey(entry.language,entry.conceptId),entry);
+  if(entry.exerciseType==='vocabulary'&&!entry.exerciseKey&&entry.requiredMediaId){
+   appendLookup(byLanguageMedia,lookupKey(entry.language,entry.requiredMediaId),entry);
+  }
+ }
+ const lookup={entries:bank.entries,byEntryId,byLanguageConcept,byLanguageMedia};
+ exerciseLookupCache.set(bank,lookup);
+ return lookup;
+}
 export function sameExercise(a:ContentEntry,b:ContentEntry){
  if(a.conceptId!==b.conceptId)return false;
  if(a.exerciseKey||b.exerciseKey)return !!a.exerciseKey&&a.exerciseKey===b.exerciseKey;
@@ -7,16 +37,17 @@ export function sameExercise(a:ContentEntry,b:ContentEntry){
 }
 export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language:ContentLanguage){
  if(source.language===language&&source.reviewStatus==='published')return source;
+ const lookup=exerciseLookup(bank);
  const targetId=source.translationEntryIds?.[language];
  if(targetId&&['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary'].includes(source.exerciseType)&&!source.exerciseKey){
-  const target=bank.entries.find(e=>e.entryId===targetId&&e.language===language&&e.reviewStatus==='published'&&e.exerciseType==='vocabulary'&&!e.exerciseKey);
-  if(target)return target;
+  const target=lookup.byEntryId.get(targetId);
+  if(target?.language===language&&target.exerciseType==='vocabulary'&&!target.exerciseKey)return target;
  }
 
- const candidates=bank.entries.filter(e=>e.language===language&&e.reviewStatus==='published'&&sameExercise(source,e));
+ const candidates=(lookup.byLanguageConcept.get(lookupKey(language,source.conceptId))??[]).filter(e=>sameExercise(source,e));
  // A reviewed picture can share one playable answer with a vocabulary round.
  if(candidates.length===0 && source.exerciseType==='character-image' && source.requiredMediaId?.startsWith('pop.character.') && !source.exerciseKey){
-  const illustratedWords=bank.entries.filter(e=>e.language===language&&e.reviewStatus==='published'&&e.exerciseType==='vocabulary'&&!e.exerciseKey&&e.requiredMediaId===source.requiredMediaId);
+  const illustratedWords=lookup.byLanguageMedia.get(lookupKey(language,source.requiredMediaId))??[];
   if(illustratedWords.length===1)return illustratedWords[0];
  }
  const sameLevel=candidates.filter(e=>e.difficulty===source.difficulty);
