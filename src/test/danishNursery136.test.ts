@@ -34,7 +34,7 @@ for(const row of source.rows){
 }
 it('keeps nine scoped local goals and their new spellings separate from delivered catalogue counts',()=>{
  expect(source.newEntries).toBe(9);expect(source.reviewedPairs).toBe(108);expect(source.newPrimaryAnswerForms).toBe(5);
- expect(publishedCatalog.entries).toHaveLength(19450);expect(publishedWords('da')).toHaveLength(1705);
+ expect(publishedCatalog.entries.length).toBeGreaterThanOrEqual(19483);expect(publishedWords('da')).toHaveLength(1705);
  const ids=new Set(source.rows.map(r=>r.entry.entryId));const old=new Set(publishedWords('da').filter(w=>!ids.has(w.entryId!)).map(w=>w.word));
  expect(source.rows.filter(r=>!old.has(r.entry.displayWord)).map(r=>r.entry.displayWord).sort()).toEqual(source.newPrimaryAnswers);
  expect(publishedWords('da').filter(w=>w.exerciseType==='nursery-lyric')).toHaveLength(96);

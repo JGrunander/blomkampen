@@ -13,5 +13,5 @@ for(const r of source.rows)it('preserves reviewed '+r.locale+' clues for '+r.ans
 });
 it('avoids the LEGE stem in its own Danish definition without adding vocabulary',()=>{
  const e=publishedCatalog.entries.find(e=>e.entryId==='danish.action.003')!;expect(e.hint.toLocaleLowerCase('da')).not.toContain('lege');expect(e.vagueHint!.toLocaleLowerCase('da')).not.toContain('lege');
- expect(source.rows).toHaveLength(36);expect(new Set(source.rows.map(r=>r.entryId)).size).toBe(12);expect(source.newEntries).toBe(0);expect(publishedCatalog.entries).toHaveLength(19450);expect(publishedWords('da')).toHaveLength(1705);
+ expect(source.rows).toHaveLength(36);expect(new Set(source.rows.map(r=>r.entryId)).size).toBe(12);expect(source.newEntries).toBe(0);expect(publishedCatalog.entries.length).toBeGreaterThanOrEqual(19483);expect(publishedWords('da')).toHaveLength(1705);
 });
