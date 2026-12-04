@@ -8,15 +8,28 @@ import {createSoundPlayDeck,soundRoundIdentity} from "../content/soundRoundQueue
 import type {SoundPlayRound} from "../content/swedishSoundPlayWords";
 const key=(seq:readonly string[])=>JSON.stringify([...seq].sort());
 describe("Reviewed Swedish two/three-word memory",()=>{
- it("selects only the 246 reviewed source IDs, 100 two-word and 146 three-word",()=>{
+ it("selects only the 250 reviewed source IDs, 100 two-word and 150 three-word",()=>{
   const rows=reviewedSwedishMemoryRounds();
-  expect(rows).toHaveLength(246);
+  expect(rows).toHaveLength(250);
   expect(new Set(rows.map(r=>r[3]?.oralTaskId))).toEqual(new Set(reviewedSwedishMemoryIds));
   expect(rows.filter(r=>r[3]?.sequence?.length===2)).toHaveLength(100);
-  expect(rows.filter(r=>r[3]?.sequence?.length===3)).toHaveLength(146);
-  expect(new Set(rows.map(r=>key(r[3]!.sequence!))).size).toBe(246);
-  expect(selection.excluded).toHaveLength(4);
-  expect(rows.some(r=>selection.excluded.some(x=>x.id===r[3]?.oralTaskId))).toBe(false);
+  expect(rows.filter(r=>r[3]?.sequence?.length===3)).toHaveLength(150);
+  expect(new Set(rows.map(r=>key(r[3]!.sequence!))).size).toBe(250);
+  expect(selection.excluded).toHaveLength(0);
+  expect(selection.corrections).toHaveLength(4);
+  const expected:Record<string,[string,string[],number]>={
+   'sv-memory-20261118-044':['tårta',['tårta','choklad','glass'],0],
+   'sv-memory-20261122-199':['kaka',['äpple','kaka','popcorn'],1],
+   'sv-memory-20261122-200':['gran',['gran','svamp','solros'],0],
+   'sv-memory-20261122-245':['tulpan',['kaktus','gran','tulpan'],2],
+  };
+  for(const [id,[answer,sequence,position]] of Object.entries(expected)){
+   const row=rows.find(r=>r[3]?.oralTaskId===id)!;
+   expect(row[1]).toBe(answer);
+   expect(row[3]?.sequence).toEqual(sequence);
+   expect(row[3]?.position).toBe(position);
+   expect([...row[2]].sort()).toEqual([...sequence].sort());
+  }
  });
  it("plays the original order, correct position and short question regardless of picture shuffle",()=>{
   for(const row of reviewedSwedishMemoryRounds()){
@@ -43,12 +56,12 @@ describe("Reviewed Swedish two/three-word memory",()=>{
   const added=all.filter(r=>reviewed.has(r[3]?.oralTaskId??""));
   const old=all.filter(r=>!reviewed.has(r[3]?.oralTaskId??""));
   expect(old).toHaveLength(5309);
-  expect(added).toHaveLength(246);
+  expect(added).toHaveLength(250);
   const existing=new Set(old.filter(r=>r[3]?.sequence).map(r=>key(r[3]!.sequence!)));
   expect(existing.size).toBe(3309);
   expect(added.every(r=>!existing.has(key(r[3]!.sequence!)))).toBe(true);
   const deck=createSoundPlayDeck(all,"memory",()=>0.437);
-  expect(deck.filter(r=>reviewed.has(r[3]?.oralTaskId??""))).toHaveLength(246);
+  expect(deck.filter(r=>reviewed.has(r[3]?.oralTaskId??""))).toHaveLength(250);
   expect(new Set(deck.map(soundRoundIdentity)).size).toBe(deck.length);
   for(const mode of ["all","course"] as const)expect(playableSoundRounds("sv",mode).some(r=>reviewed.has(r[3]?.oralTaskId??""))).toBe(false);
  });

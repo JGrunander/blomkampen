@@ -3,9 +3,15 @@ import {readFileSync} from "node:fs";
 const read=(name:string)=>JSON.parse(readFileSync("src/content/soundPlay/"+name+".json","utf8"));
 type SourceRow={id:string;visibleQuestion:string;spokenSequence:string[];correctAnswer:string;correctPosition:number;choices:string[]};
 const names=["sv-memory-next50-draft","sv-memory-next50b-20261122-draft","sv-memory-next50c-20261122-draft","sv-memory-next50d-20261122-draft","sv-memory-next50e-20261122-draft"];
-const ids=new Set<string>(read("sv-memory-reviewed-selection").ids);
-const rows:SourceRow[]=names.flatMap(name=>read(name).entries).filter((row:SourceRow)=>ids.has(row.id));
-if(rows.length!==246||new Set(rows.map(r=>r.id)).size!==246)throw new Error("Missing Swedish memory source IDs");
+const selection=read("sv-memory-reviewed-selection");
+const ids=new Set<string>(selection.ids);
+const corrections:Map<string,{from:string;to:string}>=new Map(selection.corrections.map((c:{id:string;from:string;to:string})=>[c.id,c] as const));
+const rows:SourceRow[]=names.flatMap(name=>read(name).entries).filter((row:SourceRow)=>ids.has(row.id)).map((row:SourceRow)=>{
+ const fix=corrections.get(row.id);if(!fix)return row;
+ const replace=(word:string)=>word===fix.from?fix.to:word;
+ return {...row,spokenSequence:row.spokenSequence.map(replace),choices:row.choices.map(replace)};
+});
+if(rows.length!==250||new Set(rows.map(r=>r.id)).size!==250)throw new Error("Missing Swedish memory source IDs");
 const norm=(s:string)=>s.normalize("NFC").toLocaleLowerCase("sv").trim().replace(/[.!?]+$/u,"");
 type Spoken={text:string;lang:string};
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
@@ -37,11 +43,11 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Välj träning",exact:true}).click();
   await page.getByRole("dialog").locator('[data-practice-mode="memory"]').click();
   await expect(sound).toHaveAttribute("lang","sv");
-  await expect(sound).toHaveAttribute("data-round-count","5555");
+  await expect(sound).toHaveAttribute("data-round-count","5559");
   const liveIds=(await sound.getAttribute("data-oral-task-ids") ?? "").split(/\s+/u).filter(Boolean);
   const expectedIds=ids;
   expect(liveIds.filter(id=>expectedIds.has(id)).sort()).toEqual([...expectedIds].sort());
-  console.log("Actual deck on "+route+": 5555 rounds, "+expectedIds.size+" reviewed IDs");
+  console.log("Actual deck on "+route+": 5559 rounds, "+expectedIds.size+" reviewed IDs");
   const hear=sound.getByRole("button",{name:"Hör orden",exact:true}),next=sound.getByRole("button",{name:"Nästa",exact:true});
   const cards=sound.locator(".sound-play-picture-card"),heading=sound.locator(".sound-play-task");
   await expect(hear).toBeVisible();

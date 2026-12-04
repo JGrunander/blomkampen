@@ -8,7 +8,7 @@
     "sv-memory-next50d-20261122-draft.json": "518be2172d96cb2738f0c44b29f24d12be7963b4",
     "sv-memory-next50e-20261122-draft.json": "534bb775c8eaf8f0ace08325bfa46ffe1e80b167"
   },
-  "review": "Explicit AI editorial review of each source word set, position, answer, and existing image labels. Native TTS, physical iPad and child picture acceptance are not implied. Original drafts are unchanged.",
+  "review": "Explicit AI editorial review of each source word set, position, answer, and existing image labels. Native TTS, physical iPad and child picture acceptance are not implied. Original drafts are unchanged. Four formerly excluded IDs have explicit non-answer word replacements; original source blobs remain unchanged. Candidate QA and production verification required.",
   "ids": [
     "sv-memory-20261118-001",
     "sv-memory-20261118-002",
@@ -255,24 +255,41 @@
     "sv-memory-20261122-247",
     "sv-memory-20261122-248",
     "sv-memory-20261122-249",
-    "sv-memory-20261122-250"
+    "sv-memory-20261122-250",
+    "sv-memory-20261118-044",
+    "sv-memory-20261122-199",
+    "sv-memory-20261122-200",
+    "sv-memory-20261122-245"
   ],
-  "excluded": [
+  "excluded": [],
+  "corrections": [
     {
       "id": "sv-memory-20261118-044",
-      "reason": "Kaka/tårta: överlappande vardagsbenämning; kontrollera eller använd entydig småkaka."
+      "from": "kaka",
+      "to": "choklad",
+      "picture": "🍫",
+      "reason": "Kaka/tårta är överlappande; choklad skiljer sig från tårta och glass."
     },
     {
       "id": "sv-memory-20261122-199",
-      "reason": "Kaka/tårta: överlappande vardagsbenämning; kontrollera eller använd entydig småkaka."
+      "from": "tårta",
+      "to": "popcorn",
+      "picture": "🍿",
+      "reason": "Popcorn är tydligt skilt från äpple och kaka."
     },
     {
       "id": "sv-memory-20261122-200",
-      "reason": "Träd/gran: överordnad benämning kan passa båda bilder."
+      "from": "träd",
+      "to": "svamp",
+      "picture": "🍄",
+      "reason": "Svamp är inte en överordnad benämning på gran och skiljer sig visuellt från solros."
     },
     {
       "id": "sv-memory-20261122-245",
-      "reason": "Träd/gran: överordnad benämning kan passa båda bilder."
+      "from": "träd",
+      "to": "kaktus",
+      "picture": "🌵",
+      "reason": "Kaktus skiljer sig från gran och tulpan utan överordnad trädbenämning."
     }
   ]
 }
