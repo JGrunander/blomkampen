@@ -62,6 +62,9 @@ jobs:
       - name: Build and validate published content
         run: npm run content:build
 
+      - name: Verify reviewed Swedish beginner levels
+        run: npx vitest run src/test/beginnerWords.test.ts src/test/beginnerThreeLevelQueue.test.ts src/test/beginnerSwedishReviewed.test.ts src/test/beginnerKeyboardPhysical.test.tsx src/test/newWordUndo.test.tsx
+
       - name: Run targeted Swedish sound-play exercise tests
         run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/swedishRhymeReviewed.test.ts src/test/soundPlayRhymeReplayAllLocales.test.ts src/test/swedishPhonologyReview.test.ts src/test/swedishOralChallenges.test.ts src/test/soundPartRemovalBoundaries.test.ts src/test/soundPlayShortPromptAllLocales.test.ts src/test/swedishMemoryTwoWordDraft.test.ts src/test/swedishMemoryInAllModesDraft.test.ts
 
@@ -82,6 +85,9 @@ jobs:
 
       - name: Install Chromium for end-to-end tests
         run: npx playwright install --with-deps chromium
+
+      - name: Verify beginner game on both routes
+        run: npx playwright test e2e/svBeginnerActivation.spec.ts
 
       - name: Run targeted Swedish sound-play browser tests on both routes
         run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts
