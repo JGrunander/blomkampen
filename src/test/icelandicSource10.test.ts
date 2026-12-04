@@ -41,6 +41,11 @@ for(const row of s5.rows){
   expect(pair.hint).toContain(row.context);expect(pair.vagueHint).toContain(row.context);expect(pair.hint).not.toBe(pair.vagueHint);
   expect(pair.vagueHint).toContain(row.reusedSemanticFragments[locale as keyof typeof row.reusedSemanticFragments]);
  });
+
+ if(row.partOfSpeech==='adjective')it(`uses additive og instead of contradictory en for ${row.displayWord}`,()=>{
+  expect(row.context).toContain(' og ');expect(row.context).not.toContain(' en ');
+  for(const pair of Object.values(row.pairs)){expect(pair.hint).toContain(row.context);expect(pair.vagueHint).toContain(row.context);}
+ });
 }
 for(const part of ['verb','adjective'] as const)for(const locale of instructions.locales)it(`resolves the ${locale} ${part} form instruction independently`,()=>{
  const rows=part==='verb'?s3.rows:s4.rows;
