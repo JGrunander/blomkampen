@@ -114,7 +114,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 229 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 237 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -264,13 +264,13 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
 });
 
 
-test('the runtime keeps 229 vocabulary rows and adds the 12 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 237 vocabulary rows and adds the 11 published Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const grammarSource = require('../content/source/icelandic-10.json');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 240);
+  assert.equal(rows.length, 248);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 229);
+  assert.equal(vocabulary.length, 237);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const compatibleSource = grammarSource.rows.filter(row => vocabularyIds.has(row.baseEntryId));
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
