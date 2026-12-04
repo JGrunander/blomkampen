@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Volume2 } from "lucide-react";
+import { Pointer, Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -179,8 +179,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               className={`${actionButtonClass} mt-3 border-[#efb51d] bg-gradient-to-b from-[#ffe47a] to-[#f9c632] !text-[#422454] hover:from-[#ffeb99] hover:to-[#f6bb22] focus-visible:ring-[#9c6508]`}
             >
               <span className="min-w-0">{newWordLabels[language]}</span>
-              <span aria-hidden="true" className="shrink-0 text-2xl leading-none"
-                style={{ filter: "drop-shadow(0 1px 0 #78440e) drop-shadow(0 -1px 0 #78440e) drop-shadow(1px 0 0 #78440e) drop-shadow(-1px 0 0 #78440e)" }}>👉</span>
+              <Pointer aria-hidden="true" className="shrink-0 rotate-90 fill-current" />
             </Button>
           </motion.div>
           </Dialog.Content>
