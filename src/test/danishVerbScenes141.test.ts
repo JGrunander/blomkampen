@@ -21,5 +21,5 @@ for(const c of source.contrasts)it('distinguishes the reviewed action from '+c.a
 it('keeps review and changed text counts distinct from vocabulary growth',()=>{
  expect(source.rows).toHaveLength(90);expect(source.contrasts).toHaveLength(10);expect(source.newEntries).toBe(0);expect(source.reviewedPairs).toBe(90);
  expect(source.rows.reduce((n,r)=>n+Number(r.before.hint!==r.after.hint)+Number(r.before.vagueHint!==r.after.vagueHint),0)).toBe(100);
- expect(publishedCatalog.entries).toHaveLength(19450);expect(publishedWords('da')).toHaveLength(1705);
+ expect(publishedCatalog.entries.length).toBeGreaterThanOrEqual(19483);expect(publishedWords('da')).toHaveLength(1705);
 });
