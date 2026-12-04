@@ -15,6 +15,7 @@ import sourceIcelandic06 from '../../content/source/icelandic-06.json';
 import sourceIcelandic07 from '../../content/source/icelandic-07.json';
 import sourceIcelandic08 from '../../content/source/icelandic-08.json';
 import sourceIcelandic09 from '../../content/source/icelandic-09.json';
+import sourceIcelandic10 from '../../content/source/icelandic-10.json';
 import sourceIcelandic11 from '../../content/source/icelandic-11.json';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
 import {gameplayWordLevel,wordLevelDecisions as levels} from '@/utils/wordLevels';
@@ -37,7 +38,8 @@ describe('new words keep word level independent from two clue forms',()=>{
   }
   const {is: pilotLevels, ...publishedLevels} = levels;
   expect(seen.size).toBe(Object.values(publishedLevels).reduce((n,table)=>n+Object.keys(table).length,0));
-  const allPilotIds = [...pilotIds,...linkedIcelandic.entryIds];
+  const activeGrammarIds = sourceIcelandic10.rows.filter(row => row.entryId !== 'is.grammar.10.11').map(row => row.entryId);
+  const allPilotIds = [...pilotIds,...linkedIcelandic.entryIds,...activeGrammarIds];
   expect(Object.keys(pilotLevels).sort()).toEqual([...allPilotIds].sort());
   const sourceRows = new Map([
    ...sourceIcelandic01.rows,
@@ -48,11 +50,12 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandic07.rows,
    ...sourceIcelandic08.rows,
    ...sourceIcelandic09.rows,
+   ...sourceIcelandic10.rows,
    ...sourceIcelandic11.rows,
   ].map(row => [row.entryId,row]));
   for (const id of allPilotIds) {
    const row = sourceRows.get(id);
-   expect(row?.exerciseType,id).toBe('vocabulary');
+   expect(row?.exerciseType,id).toBe(id.startsWith('is.grammar.') ? 'grammar-completion' : 'vocabulary');
    expect(pilotLevels[id],id).toEqual({word:row?.acceptedAnswers[0],level:row?.level});
    expect(seen.has(id),id).toBe(false);
   }
