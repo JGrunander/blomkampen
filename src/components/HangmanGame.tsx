@@ -494,6 +494,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
   // Word class info overlay
   const [wordLevelNotice, setWordLevelNotice] = useState('');
+  const wordLevelNoticeRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!wordLevelNotice) return;
+    const dismissOutside = (event: PointerEvent) => {
+      const notice = wordLevelNoticeRef.current;
+      if (notice && event.target instanceof Node && !notice.contains(event.target)) setWordLevelNotice('');
+    };
+    document.addEventListener('pointerdown', dismissOutside, true);
+    return () => document.removeEventListener('pointerdown', dismissOutside, true);
+  }, [wordLevelNotice]);
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
   
   // "BRA JOBBAT!" feedback popup
@@ -1640,9 +1650,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           )}
 </motion.div>
           {!soundPlay && wordLevelNotice && (
-            <p role="status" className="mt-1 px-2 text-center text-xs text-purple-900 sm:text-sm">
-              {wordLevelNotice}
-            </p>
+            <div ref={wordLevelNoticeRef} className="mt-1 flex items-center gap-1 rounded-xl border border-purple-200 bg-white px-2 text-xs text-purple-900 sm:text-sm">
+              <p role="status" className="text-center">{wordLevelNotice}</p>
+              <button type="button" aria-label="Stäng meddelandet" className="grid h-11 w-11 shrink-0 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-purple-600" onClick={() => setWordLevelNotice('')}>
+                <X aria-hidden="true" size={16} />
+              </button>
+            </div>
           )}
         </div>
 
