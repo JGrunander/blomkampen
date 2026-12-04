@@ -53,10 +53,22 @@ const swedishIds = [
   'legacy.sv.0207', 'legacy.sv.0182', 'legacy.sv.0205', 'legacy.sv.0206',
   'legacy.sv.0191', 'legacy.sv.0197', 'legacy.sv.0198', 'legacy.sv.0203',
   'legacy.sv.0210', 'legacy.sv.0211', 'legacy.sv.0213',
+  'legacy.sv.0155', 'legacy.sv.0152', 'legacy.sv.0150', 'legacy.sv.0180',
+  'legacy.sv.0179', 'legacy.sv.0177', 'legacy.sv.0147', 'legacy.sv.0243',
+  'legacy.sv.0234', 'legacy.sv.0235', 'legacy.sv.0237', 'legacy.sv.0256',
+  'legacy.sv.0240', 'legacy.sv.0247', 'legacy.sv.0156', 'legacy.sv.0162',
+  'legacy.sv.0159', 'legacy.sv.0246', 'legacy.sv.0244', 'legacy.sv.0245',
+  'legacy.sv.0249', 'legacy.sv.0250', 'legacy.sv.0251', 'legacy.sv.0252',
+  'legacy.sv.0253', 'legacy.sv.0301', 'legacy.sv.0302', 'legacy.sv.0303',
+  'shared.extra.greatgrandmother.sv', 'shared.extra.greatgrandfather.sv',
+  'legacy.sv.0313', 'legacy.sv.0314', 'legacy.sv.0315', 'legacy.sv.0491',
+  'legacy.sv.0492', 'legacy.sv.0493', 'legacy.sv.0496', 'legacy.sv.0497',
+  'legacy.sv.0498', 'legacy.sv.0499', 'legacy.sv.0500', 'legacy.sv.0501',
+  'legacy.sv.0502',
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 125 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 168 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
