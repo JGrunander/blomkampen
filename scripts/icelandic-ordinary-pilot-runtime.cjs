@@ -46,6 +46,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       category: category.labels.sv,
       partOfSpeech: entry.partOfSpeech,
       level: entry.difficulty,
+      exerciseType: 'vocabulary',
       ...(entry.answerFormInstructions && {answerFormInstructions: entry.answerFormInstructions}),
       hints: {
         is: {hint: entry.hint, vagueHint: entry.vagueHint},
