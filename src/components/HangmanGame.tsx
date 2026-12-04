@@ -1087,8 +1087,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         item.type === 'wordclass' && !eligibleGameplayWords(words, difficulty, language, item).length
           && eligibleGameplayWords(words, nextDifficulty, language, item).length
           ? [getWordClassLabel(item.wordClass, language).toLocaleLowerCase('sv')] : []);
-      const levelNames = new Intl.ListFormat('sv').format(addedLevels.map(level => wordLevelLabels.sv[level]));
-      const classNames = new Intl.ListFormat('sv').format(includedClasses);
+      const formatSwedishList = (items: string[]) => items.length < 2
+        ? items[0] ?? ''
+        : `${items.slice(0, -1).join(', ')} och ${items[items.length - 1]}`;
+      const levelNames = formatSwedishList(addedLevels.map(level => wordLevelLabels.sv[level]));
+      const classNames = formatSwedishList(includedClasses);
       setWordLevelNotice(classNames ? `${levelNames} har lagts till så att ${classNames} också kommer med.` : `${levelNames} har lagts till.`);
     } else {
       setWordLevelNotice('');
