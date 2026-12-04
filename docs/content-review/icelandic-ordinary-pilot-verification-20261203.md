@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar tjugoen befintliga substantiv på Lätt enligt [beslutet i #118](https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7373725191). Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De tjugoen svenska motsvarigheterna finns sedan tidigare. De åtta senast tillagda orden återanvänder samma deterministiska import och båda spelvägarna som de tidigare tretton.
+Piloten omfattar tjugonio befintliga substantiv på Lätt enligt [beslutet i #118](https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7373725191). Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De tjugonio svenska motsvarigheterna finns sedan tidigare. De åtta senast tillagda orden återanvänder samma deterministiska import och båda spelvägarna som de tidigare tjugoen.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -25,8 +25,16 @@ Piloten omfattar tjugoen befintliga substantiv på Lätt enligt [beslutet i #118
 | `is.ordinary.11.10` API | `legacy.sv.0019` APA | Primat som griper och klättrar; händer, grenar och banan avgränsar betydelsen. Grundform maskulinum singular. |
 | `is.ordinary.11.12` DÚFA | `legacy.sv.0021` DUVA | Kuttrande stadsfågel; torg, smulor och hemflygning ger indirekt stöd. Grundform femininum singular. |
 | `is.ordinary.11.22` REFUR | `legacy.sv.0035` RÄV | Vilt däggdjur med spetsig nos och yvig svans; smygandet vid hönshuset ger indirekt stöd. Grundform maskulinum singular. |
+| `is.ordinary.06.02` HAF | `legacy.sv.0154` HAV | Stort sammanhängande saltvatten; kust, fartyg och horisont avgränsar havsbetydelsen. Grundform neutrum singular. [Yrða](https://yrda.is/haf/no-hk) |
+| `is.ordinary.06.06` GRAS | `legacy.sv.0149` GRÄS | Låga gröna växter med smala blad; klippning och strån under skorna ger indirekt stöd. Grundform neutrum singular. [Yrða](https://yrda.is/gras/no-hk) |
+| `is.ordinary.07.01` MAMMA | `legacy.sv.0297` MAMMA | Vardagligt ord för mor; barnets tilltal avgränsar familjerelationen. Grundform femininum singular. [Yrða](https://yrda.is/mamma/no-kvk) |
+| `is.ordinary.07.02` PABBI | `legacy.sv.0298` PAPPA | Vardagligt ord för far; barnets tilltal avgränsar familjerelationen. Grundform maskulinum singular. [Yrða](https://yrda.is/pabbi/no-kk) |
+| `is.ordinary.09.05` PASTA | `legacy.sv.0104` PASTA | Spaghetti och makaroner som kokas; trådar, rör, sås och gaffel avgränsar maten. Grundform neutrum singular. [Yrða](https://yrda.is/pasta/no-hk) |
+| `is.ordinary.09.06` PERA | `legacy.sv.0105` PÄRON | Frukt som är bredare nedtill och smalare vid skaftet; form och kompott avgränsar fruktbetydelsen från glödlampa. Grundform femininum singular. [Yrða](https://yrda.is/pera/no-kvk) |
+| `is.ordinary.09.10` TE | `legacy.sv.0111` TE | Dryck av blad i varmt vatten; påse, snöre, färg och smak ger indirekt stöd. Grundform neutrum singular. [Yrða](https://yrda.is/te/no-hk) |
+| `is.ordinary.09.12` BOLLA | `legacy.sv.0113` BULLE | Litet mjukt sött bröd; kanel, bakplåt och fikabord avgränsar bakverksbetydelsen. Grundform femininum singular. [Yrða](https://yrda.is/bolla/no-kvk) |
 
-AI-språkgranskning 3 december enligt användarens beslut: tjugoen facit och fyrtiotvå isländska ledtrådar bedömda för Lätt. Godkända efter förtydliganden i källan. Fysisk iPad och faktiskt uttal verifieras separat.
+AI-språkgranskning 3–4 december enligt användarens beslut: tjugonio facit och femtioåtta isländska ledtrådar bedömda för Lätt. De åtta senaste orden kontrollerades också mot Yrðas poster från Íslensk nútímamálsorðabók/BÍN. Fysisk iPad och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
