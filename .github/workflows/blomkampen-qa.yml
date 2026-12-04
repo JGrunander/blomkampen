@@ -71,6 +71,9 @@ jobs:
       - name: Verify Swedish base rounds and unchanged variant count
         run: npx vitest run src/test/playableSoundRounds.test.ts -t 'preserves every base round and adds 1000 distinct variants per category in sv'
 
+      - name: Verify approved sound-play count bank registry and category flow
+        run: npx vitest run src/test/approvedSoundPlayBanks.test.tsx
+
       - name: Verify Finnish reviewed count IDs, exact facit and queue
         run: npx vitest run src/test/finnishOralChallenges.test.ts src/test/finnishReviewedCounts.test.ts src/test/finnishListeningPath.test.ts src/test/finnishListeningExpansion20261112.test.ts src/test/finnishListeningFollowup20261112.test.ts src/test/finnishListeningNext20261112.test.ts src/test/finnishListeningMore20261112.test.ts src/test/finnishListeningExtra20261112.test.ts src/test/finnishListeningReview20261112.test.ts src/test/finnishListeningAudit20261112.test.ts src/test/finnishWholeBankSoundQA.test.ts
 
