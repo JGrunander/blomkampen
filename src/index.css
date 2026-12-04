@@ -2215,7 +2215,7 @@ button[data-undo-glow="true"] > svg {
   .word-game-shell[data-game-mode="word"] .game-title-row {
     --title-flower-size: clamp(29px, 9.5vw, 43px);
     --title-gap: 4px;
-    padding-top: max(17px, env(safe-area-inset-top));
+    padding-top: max(10px, env(safe-area-inset-top));
     max-width: calc(100vw - 80px);
   }
   .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
@@ -2235,6 +2235,42 @@ button[data-undo-glow="true"] > svg {
     min-height: 0;
     overflow-y: auto;
     width: 100%;
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .hint-flower-group.text-word-layout {
+    container: portrait-word-upper / size;
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
+    --portrait-flower-scale: .5;
+    min-height: 0;
+    padding-block: .375rem;
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
+    --portrait-settings-scale: 1;
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"]:has([data-game-settings-overlay]:not(.hidden)) .text-word-layout .flower-row.flower-row {
+    --portrait-settings-scale: .88;
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-canvas-wrap.flower-canvas-wrap {
+    width: calc(192px * var(--portrait-flower-scale) * var(--portrait-settings-scale));
+    height: calc(216px * var(--portrait-flower-scale) * var(--portrait-settings-scale));
+    flex-basis: calc(192px * var(--portrait-flower-scale) * var(--portrait-settings-scale));
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row:has(> .flower-canvas-wrap:first-child) {
+    grid-template-columns: minmax(0, 1fr) calc(192px * var(--portrait-flower-scale) * var(--portrait-settings-scale)) minmax(0, 1fr);
+  }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .game-flower-scale.game-flower-scale {
+    top: calc(-40px * var(--portrait-flower-scale) * var(--portrait-settings-scale));
+    transform: scale(calc(var(--portrait-flower-scale) * var(--portrait-settings-scale)));
+  }
+  @container portrait-word-upper (max-height: 245px) {
+    .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
+      --portrait-flower-scale: .42;
+    }
+  }
+  @container portrait-word-upper (max-height: 190px) {
+    .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
+      --portrait-flower-scale: .35;
+    }
   }
   .word-game-shell .hint-flower-group > .hint-shell.hint-shell {
     zoom: 1 !important;
