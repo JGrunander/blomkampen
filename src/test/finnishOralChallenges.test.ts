@@ -10,8 +10,8 @@ import {finnishPictures} from "../content/finnishListeningPath";
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 describe("Finnish oral challenges",()=>{
  it("validates legacy and reviewed unique phoneme trios and compound deletions",()=>{
-  expect(finnishChallengeSourceIntegrity()).toEqual({odd:40,removal:43});
-  expect(new Set([...finnishOddOnsetRounds,...finnishRemovePartRounds].map(r=>r[3]?.oralTaskId)).size).toBe(83);
+  expect(finnishChallengeSourceIntegrity()).toEqual({odd:48,removal:45});
+  expect(new Set([...finnishOddOnsetRounds,...finnishRemovePartRounds].map(r=>r[3]?.oralTaskId)).size).toBe(93);
   for(const r of finnishOddOnsetRounds){
    const order=[r[2][2],r[2][0],r[2][1]];
    const text=finnishChallengeSpokenPrompt([r[0],r[1],order,r[3]])!.toLocaleLowerCase("fi-FI");
@@ -31,8 +31,8 @@ describe("Finnish oral challenges",()=>{
   expect(playableSoundRounds("fi","oddOnset")).toEqual(finnishOddOnsetRounds);
   expect(playableSoundRounds("fi","removePart")).toEqual(finnishRemovePartRounds);
   const mixed=createSoundPlayDeck(playableSoundRounds("fi","all"),"all",()=>0.4);
-  expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(40);
-  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(43);
+  expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(48);
+  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(45);
   const course=createSoundPlayDeck(playableSoundRounds("fi","course"),"course",()=>0.4);
   const stages=[...new Set(course.map(soundRoundStage))];
   expect(stages.indexOf("oddOnset")).toBeGreaterThan(stages.indexOf("onset"));
@@ -43,7 +43,10 @@ describe("Finnish oral challenges",()=>{
 it("preserves all approved source IDs, exact facit, language isolation, images and both queues",()=>{
  const accepted=new Set([...selection.oddOnset,...selection.removePart]);
  const active=[...finnishOddOnsetRounds,...finnishRemovePartRounds];
- expect(accepted.size).toBe(53);
+ expect(accepted.size).toBe(63);
+ const fixes=new Map(selection.corrections.map(c=>[c.id,c] as const));
+ expect(fixes.size).toBe(10);
+ const expectedOptions=(id:string,options:string[])=>options.map(w=>fixes.get(id)?.replacements.find(c=>c.from===w)?.to??w);
  expect(active.filter(r=>accepted.has(r[3]!.oralTaskId!)).map(r=>r[3]!.oralTaskId!).sort()).toEqual([...accepted].sort());
  expect(active.some(r=>selection.parked.some(p=>p.id===r[3]?.oralTaskId))).toBe(false);
  const oddKeys=new Set<string>(); const removalKeys=new Set<string>();
@@ -53,13 +56,25 @@ it("preserves all approved source IDs, exact facit, language isolation, images a
   if(meta!.stage==="oddOnset"){
    const key=[...options].sort().join("|");expect(oddKeys.has(key)).toBe(false);oddKeys.add(key);
    const pair=options.filter(w=>w!==answer);expect(pair[0][0]).toBe(pair[1][0]);expect(pair[0][0]).not.toBe(answer[0]);
-   const src=oddSource.tasks.find(t=>t.id===meta!.oralTaskId);if(src){expect(answer).toBe(src.answer);expect(options).toEqual(src.spokenWords);expect(meta!.answerExplanation).toBe(src.answerExplanation);}
+   const src=oddSource.tasks.find(t=>t.id===meta!.oralTaskId);if(src){expect(answer).toBe(src.answer);expect(options).toEqual(expectedOptions(src.id,src.spokenWords));expect(meta!.answerExplanation).toBe(fixes.get(src.id)?.answerExplanation??src.answerExplanation);}
    expect(shortSoundPrompt([question,answer,options,meta],"fi")).toBe(options.join(" … "));
   }else{
    const key=[meta!.compoundWord,meta!.removedPart,answer].join("|");expect(removalKeys.has(key)).toBe(false);removalKeys.add(key);
-   const src=removalSource.tasks.find(t=>t.id===meta!.oralTaskId);if(src){expect(answer).toBe(src.answer);expect(options).toEqual(src.choices);expect(meta!.answerExplanation).toBe(src.answerExplanation);expect(meta!.compoundWord).toBe(src.compoundWord);expect(meta!.removedPart).toBe(src.removedPart);}
+   const src=removalSource.tasks.find(t=>t.id===meta!.oralTaskId);if(src){expect(answer).toBe(src.answer);expect(options).toEqual(expectedOptions(src.id,src.choices));expect(meta!.answerExplanation).toBe(fixes.get(src.id)?.answerExplanation??src.answerExplanation);expect(meta!.compoundWord).toBe(src.compoundWord);expect(meta!.removedPart).toBe(src.removedPart);}
   }
  }
  for(const mode of ["all","course"] as const){const ids=createSoundPlayDeck(playableSoundRounds("fi",mode),mode,()=>0.4).map(r=>r[3]?.oralTaskId).filter(id=>id&&accepted.has(id));expect(ids.sort()).toEqual([...accepted].sort());}
  for(const lang of ["sv","en","nb"] as const)for(const mode of ["oddOnset","removePart"] as const)expect(playableSoundRounds(lang,mode).some(r=>accepted.has(r[3]?.oralTaskId??""))).toBe(false);
+});
+
+it("preserves each original facit while correcting ten ambiguous picture-label sets",()=>{
+ const active=[...finnishOddOnsetRounds,...finnishRemovePartRounds];
+ const source=[...oddSource.tasks,...removalSource.tasks];
+ for(const c of selection.corrections){
+  const row=source.find(t=>t.id===c.id)!;
+  const round=active.find(t=>t[3]?.oralTaskId===c.id)!;
+  expect(round).toBeDefined();expect(round[1]).toBe(row.answer);
+  for(const {from,to} of c.replacements){expect(round[2]).not.toContain(from);expect(round[2]).toContain(to);expect(finnishPictures[to]).toBeTruthy();}
+  expect(round[3]?.answerExplanation).toBe(c.answerExplanation);
+ }
 });

@@ -21,7 +21,7 @@ it('adds twenty distinct Finnish syllable tasks with appropriate nuclei and expl
  for(const [w,a] of [['leija','lei|ja'],['lattia','lat|ti|a'],['hyppynaru','hyp|py|na|ru'],['mandariini','man|da|rii|ni']] as const)expect(finnishExtraSyllables.find(([x])=>x===w)?.[2].join('|')).toBe(a);
  expect(finnishTapRounds()).toHaveLength(286);
 });
-it('preserves 1090 distinct main-round identities and the separate Finnish memory bank',()=>{
- for(const mode of ['all','course']as const){const bank=playableSoundRounds('fi',mode);expect(bank).toHaveLength(4090);const deck=createSoundPlayDeck(bank,mode,()=>0.41);expect(deck).toHaveLength(1090);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1090);expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(384);expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(286);expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);}
+it('preserves 1100 distinct main-round identities and the separate Finnish memory bank',()=>{
+ for(const mode of ['all','course']as const){const bank=playableSoundRounds('fi',mode);expect(bank).toHaveLength(4100);const deck=createSoundPlayDeck(bank,mode,()=>0.41);expect(deck).toHaveLength(1100);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1100);expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(384);expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(286);expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);}
  expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
 });
