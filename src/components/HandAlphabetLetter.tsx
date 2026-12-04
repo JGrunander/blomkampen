@@ -46,5 +46,5 @@ export default function HandAlphabetLetter({letter,showLabel=false,className}:{l
  if(!cell)return null;
  const slug=({'Å':'aa','Ä':'ae','Ö':'oe'} as Record<string,string>)[cell.letter]??cell.letter.toLowerCase();
  const alt=showLabel?'Svenska handalfabetet: '+cell.letter:'Handform ur det svenska handalfabetet';
- return <ZoomableSignImage key={cell.letter} data-testid="hand-alphabet-letter" data-letter={cell.letter} className={className} src={'/sign-language/alphabet/'+slug+'.png'} width={512} height={512} style={{objectFit:'contain'}} alt={alt} title="Svenskt handalfabet" zoomImageClassName="w-[min(calc(100vw-3rem),24rem)] contrast-[1.4]" zoomAlt={alt+' i förstoring'}/>;
+ return <ZoomableSignImage key={cell.letter} data-testid="hand-alphabet-letter" data-letter={cell.letter} className={className} src={'/sign-language/alphabet/'+slug+'.png'} width={512} height={512} style={{objectFit:'contain'}} alt={alt} title="Svenskt handalfabet" zoomImageClassName="w-[min(calc(100vw-3rem),30rem)] contrast-[1.4]" zoomAlt={alt+' i förstoring'}/>;
 }
