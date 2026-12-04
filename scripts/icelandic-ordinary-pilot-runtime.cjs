@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
 const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
-const levels = require('../src/content/word-levels.json');
+const baseLevels = require('../src/content/word-levels.json');
+const icelandicPilotExpansion = require('../src/content/word-levels-icelandic-pilot-expansion.json');
+const levels = {...baseLevels, is: {...baseLevels.is, ...icelandicPilotExpansion.is}};
 const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
 const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
 
@@ -9,7 +11,7 @@ const selection = {
   swedishLinks: linkedEntries.swedishLinks,
 };
 
-const sources = ['01', '02', '03', '04', '06', '07', '09', '11'].map(block => {
+const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11'].map(block => {
   const sourcePath = `content/source/icelandic-${block}.json`;
   return {sourcePath, rows: require('../' + sourcePath).rows};
 });

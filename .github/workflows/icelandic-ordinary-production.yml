@@ -10,11 +10,13 @@ on:
       - 'content/source/icelandic-04.json'
       - 'content/source/icelandic-06.json'
       - 'content/source/icelandic-07.json'
+      - 'content/source/icelandic-08.json'
       - 'content/source/icelandic-09.json'
       - 'content/source/icelandic-11.json'
       - 'scripts/icelandic-ordinary-pilot-runtime.cjs'
       - 'src/content/icelandicOrdinaryPilot.ts'
       - 'src/content/word-levels.json'
+      - 'src/content/word-levels-icelandic-pilot-expansion.json'
       - 'docs/content-review/icelandic-ordinary-pilot-ids.json'
       - 'docs/content-review/icelandic-ordinary-swedish-links.json'
       - 'e2e/icelandic-ordinary-pilot.spec.ts'
@@ -27,11 +29,13 @@ on:
       - 'content/source/icelandic-04.json'
       - 'content/source/icelandic-06.json'
       - 'content/source/icelandic-07.json'
+      - 'content/source/icelandic-08.json'
       - 'content/source/icelandic-09.json'
       - 'content/source/icelandic-11.json'
       - 'scripts/icelandic-ordinary-pilot-runtime.cjs'
       - 'src/content/icelandicOrdinaryPilot.ts'
       - 'src/content/word-levels.json'
+      - 'src/content/word-levels-icelandic-pilot-expansion.json'
       - 'docs/content-review/icelandic-ordinary-pilot-ids.json'
       - 'docs/content-review/icelandic-ordinary-swedish-links.json'
       - 'e2e/icelandic-ordinary-pilot.spec.ts'
@@ -53,9 +57,9 @@ jobs:
       - run: npm ci
       - run: npm run content:build
       - run: npx playwright install --with-deps chromium
-      - name: Verify the candidate, fifty words and both clue directions
+      - name: Verify the candidate, seventy words and both clue directions
         if: github.event_name == 'pull_request'
         run: npx playwright test e2e/icelandic-ordinary-pilot.spec.ts
-      - name: Verify the deployed version, fifty words and both clue directions
+      - name: Verify the deployed version, seventy words and both clue directions
         if: github.event_name != 'pull_request'
         run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/icelandic-ordinary-pilot.spec.ts
