@@ -45,7 +45,7 @@ it('audits category/level/lexical coverage without granting acceptance or exposi
  const {compileGrammar}=require('../../scripts/icelandic-grammar-source-05.cjs');
  const allEntries=[...candidate.entries,...compileGrammar(s5,candidate,publishedCatalog).entries,...compileGrammar(s10,candidate,publishedCatalog).entries];
  expect(result.candidateEntries).toBe(304);expect(result.vocabularyCandidates).toBe(280);expect(result.grammarCandidates).toBe(24);expect(result.candidateCluePairs).toBe(3952);
- expect(result.lexical).toEqual({noun:{candidates:192,primaryEvidence:47,open:145},verb:{candidates:32,primaryEvidence:25,open:7},adjective:{candidates:56,primaryEvidence:20,open:36}});
+ expect(result.lexical).toEqual({noun:{candidates:192,primaryEvidence:47,open:145},verb:{candidates:32,primaryEvidence:25,open:7},adjective:{candidates:56,primaryEvidence:28,open:28}});
  expect(Object.values(result.levels).reduce((a,b)=>Number(a)+Number(b),0)).toBe(304);
  expect(result.ledger).toHaveLength(280);expect(new Set(result.ledger.map((r:{entryId:string})=>r.entryId)).size).toBe(280);
  expect(result.registeredCategoryInventory).toHaveLength(publishedCatalog.categories.length);

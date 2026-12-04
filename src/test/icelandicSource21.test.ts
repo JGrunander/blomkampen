@@ -76,7 +76,7 @@ it('audits all five grammar blocks with current evidence without duplicate IDs o
  const sources=[s1,s2,s3,s4,s6,s7,s8,s9,s11,s14,s15,s18,s19];
  const result=auditWithEvidence(publishedCatalog,sources,[oldGrammar,previousGrammar,s12,s16,s5],[evidence,evidence17,evidence20]);
  expect(result.candidateEntries).toBe(460);expect(result.vocabularyCandidates).toBe(400);expect(result.grammarCandidates).toBe(60);expect(result.candidateCluePairs).toBe(5980);expect(result.grammarLedger).toHaveLength(60);expect(result.unacceptedEasyVocabularyAnswers).toBe(77);
- expect(result.lexical).toEqual({noun:{candidates:312,primaryEvidence:87,open:225},verb:{candidates:32,primaryEvidence:25,open:7},adjective:{candidates:56,primaryEvidence:27,open:29}});
+ expect(result.lexical).toEqual({noun:{candidates:312,primaryEvidence:87,open:225},verb:{candidates:32,primaryEvidence:25,open:7},adjective:{candidates:56,primaryEvidence:35,open:21}});
  expect(()=>auditWithEvidence(publishedCatalog,sources,[oldGrammar,previousGrammar,s12,s16,s5,s5],[evidence,evidence17,evidence20])).toThrow();
 });
 it('preserves syncretic plural spelling with explicit number',()=>{
