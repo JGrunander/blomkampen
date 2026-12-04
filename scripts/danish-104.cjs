@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),s=require('../content/source/danish-104.json'),ids=new Set(s.rows.map(r=>r.entry.entryId));
+function applyDanishDuration104(b){assert.ok(!b.entries.some(e=>ids.has(e.entryId)));return {...b,entries:[...b.entries.map(e=>{if(e.entryId!==s.sourceBefore.entryId)return e;for(const k of ['displayWord','acceptedAnswers','hint','vagueHint'])assert.deepEqual(e[k],s.sourceBefore[k]);assert.deepEqual(e.translationEntryIds,s.sourceBefore.translationEntryIds);return {...e,translationEntryIds:{...e.translationEntryIds,da:s.rows[0].entry.entryId}};}),...s.rows.map(r=>r.entry)]};}
+function removeDanishDuration104(b){return {...b,entries:b.entries.filter(e=>!ids.has(e.entryId)).map(e=>{if(e.entryId!==s.sourceBefore.entryId)return e;const x={...e};if(s.sourceBefore.translationEntryIds)x.translationEntryIds=s.sourceBefore.translationEntryIds;else delete x.translationEntryIds;return x;})};}
+function removeDanishLevels104(lv){lv=structuredClone(lv);for(const id of ids)delete lv.da[id];return lv;}
+module.exports={applyDanishDuration104,removeDanishDuration104,removeDanishLevels104};

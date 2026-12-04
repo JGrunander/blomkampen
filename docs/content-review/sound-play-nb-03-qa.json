@@ -1,0 +1,60 @@
+{
+  "id": "soundPlayNb03DeckQA",
+  "workstream": "sound-play",
+  "language": "nb",
+  "date": "2026-11-13T01:53:51.142Z",
+  "baselineMain": "c0702de9c8da335cd76b22d7552c08dc377c1227",
+  "previous": "soundPlayNb02Oral",
+  "scope": "Rätta det verkliga norska övningsflödet: välj distinkta uppgifter/slumpa i blandat läge och gruppera i stegvis läge; norsk i stället för svensk instruktion före avspelning.",
+  "edits": [
+    {
+      "path": "src/pages/SwedishSoundPlay.tsx",
+      "finding": "Bokmål utelämnades ur createSoundPlayDeck-villkoret. UI läste hela 3401-runders variantbank i källordning trots 401 distinkta huvuduppgifter; befintliga deck-tester testade hjälparen men inte komponentkopplingen.",
+      "fix": "Lägg nb till samma deck-filtrering som sv/en/fi. Väljer ett alternativset per grunduppgift, blandar ordningen i all och sorterar kursmoment i course. Separat minnesläge påverkas inte i källbanken."
+    },
+    {
+      "path": "src/pages/SwedishSoundPlay.tsx",
+      "finding": "Bokmål fick den svenska standardrubriken 'Lyssna och välj en bild' i muntliga bildvalsövningar.",
+      "fix": "Visa 'Lytt og velg bildet' för nb. Ljud spelas fortsatt bara när barnet trycker Spill av."
+    }
+  ],
+  "checks": {
+    "executed": "Fristående JavaScript-källgranskning av aktuella GitHub-filer; ingen Vitest/tsc eller produktionsbuild.",
+    "norwegianSentenceRows": 36,
+    "norwegianSyllableRows": 40,
+    "uniqueSentenceRows": 36,
+    "uniqueSyllableRows": 40,
+    "onsetSourcePairsFirstGraphemeMatched": 264,
+    "compoundDirectJoiningMatched": 24,
+    "rhymeRowsInspectedInSource": 24,
+    "foundUnsafeComponentDeckBypass": true,
+    "foundSwedishNorwegianHeadline": true,
+    "expectedMainBaseTasks": 401,
+    "expectedMainDerivedVariants": 3401,
+    "separateMemoryBaseTasks": 5306,
+    "totalSoundBaseTasks": 5707,
+    "totalVariantsWithMemory": 8707,
+    "completeCheckoutAvailable": false,
+    "gitCloneBlockedByDns": true,
+    "vitestExecuted": false,
+    "typescriptExecuted": false,
+    "contentBuildExecuted": false,
+    "productionBuildExecuted": false,
+    "actualSpeechListened": false,
+    "actualBrowserPlayed": false,
+    "physicalIPadTested": false,
+    "svgRendered": false,
+    "limitation": "Bokstavlig kontroll av förstljud är inte fonologisk certifiering; kurs-/slump-/UI-beteende validerat mot källan men inte spelat i verklig browser."
+  },
+  "delta": {
+    "newBaseTasks": 0,
+    "correctedExistingBaseTasks": 0,
+    "correctedRuntimeSelectionRules": 1,
+    "correctedNorwegianUiLabels": 1,
+    "ordinaryCatalogEntries": 0,
+    "newAudioFiles": 0,
+    "newPictureFiles": 0
+  },
+  "remaining": "Norsk modersmålsgranskning av de 76 muntliga uppgifterna, 24 rimpar samt 264 förstljud och 24 synteser återstår utöver textbaserad kontroll; provlyssning nb-NO, sex SVG i verklig browser, iPad och fulla Vitest/TypeScript/bygge återstår. Miljö: git ls-remote blockerad av DNS, ingen komplett checkout eller npm-dependencies. Fi-FI TTS och fysisk iPad kvar separat. Därefter fortsätt da automatiskt.",
+  "cloudflare": "Ingen Cloudflare-prob eller deployment."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "soundPlayJa01ExplicitMoraAndMemoryQA",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "ja",
+  "date": "2026-11-13",
+  "sourceMain": "6e629f47aaab30edab9567613f7d6de4b946c6d9",
+  "counts": {
+    "previousMainBase": 322,
+    "newMoraBase": 60,
+    "afterMainBase": 382,
+    "afterMainVariants": 3382,
+    "separateMemoryVariants": 5306,
+    "sourceSeedRhyme": 24,
+    "sourceSeedOnset": 264,
+    "sourceSeedSynthesis": 24,
+    "objectSoundBase": 10,
+    "moraDistribution": {
+      "1": 6,
+      "2": 18,
+      "3": 20,
+      "4": 11,
+      "5": 4,
+      "6": 1
+    },
+    "ordinaryCatalogueNewEntries": 0
+  },
+  "change": "60 individually authored Japanese mora splits incl moraic nasal ん, closure っ, long vowels ー/う/い and palatal きょ/しゃ. Japanese spoken instructions, tap controls and response text, stable sequence metadata and independent memory mode. No untested object sounds added.",
+  "verification": {
+    "independentlyExecutedSourceJavascriptAssertions": 492,
+    "sourceErrors": 0,
+    "newRegressionTestsAuthored": 3,
+    "fullVitest": false,
+    "typescript": false,
+    "productionBuild": false,
+    "jaJPTTSListening": false,
+    "realBrowser": false,
+    "physicalIPad": false
+  },
+  "limits": "Historical 5631 main base count mixed positional memory and three since-excluded natural/ticking sounds. Reclassified actual main 382 base/3382 derived variants, separate memory 5306. 492 assertions audited source data, not complete tests or native phonology approval.",
+  "remaining": "Japanese natural sentence word boundaries not yet individually approved; no new sentence-count exercises. Ja-JP listening for all 60 new mora words, 10 existing object sound clips/pictures, independent human phonology, full Vitest/TypeScript/build, browser/playback/skip/retry and physical iPad QA. Next Korean after feasible Japanese source QA."
+}

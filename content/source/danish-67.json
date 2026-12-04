@@ -1,0 +1,5803 @@
+{
+  "date": "2026-11-09",
+  "complete": false,
+  "entries": [],
+  "baselinePublishedBlob": "c9821c7c13ff7168857d6c705c888e8cc2c1ef8a",
+  "baselineAllLevelHash": "6fcd0ba585e0f36699fb14b3b559f77abc987626a6e54f5ae99aa97b49ce7de1",
+  "review": "100 original semantic adjective groups,699 existing answer/form contexts individually read across9 languages. Preserve native classes and forms,including Japanese i/na/adverb-like recall forms,Korean descriptive predicates,Serbian/German/French inflection,accents,spaces and sharp-S. Japanese あつい thickness vs heat;たかい height sense,やさしい kindness vs ease,きれい clean sense;French FIN thin and LARGE wide,TIÈDE moderate warmth,FRAIS cooling versus fresh food;Chinese 烫 high-temperature contact sense. Plentiful,scary,square,colors and several evaluative predicates have sparse original group coverage rather than9 forced copies. Wanted means desired object,not wanted criminal;precious includes personal importance,not just monetary price. No Danish mechanical adjective morphology or imported foreign grammar. Existing polysemy and broad/specific sense differences remain open editorial scope,not certified equivalent by availability.",
+  "clueSets": [
+    {
+      "clueSetId": "adjective.long",
+      "pair": {
+        "hint": "Stor udstrækning fra den ene ende til den anden eller stor varighed.",
+        "vagueHint": "Et tov når langt, og en fortælling kan tage meget tid."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.002.0",
+          "language": "ja",
+          "displayWord": "ながい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.002.0",
+          "language": "sv",
+          "displayWord": "LÅNG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.002.0",
+          "language": "en",
+          "displayWord": "LONG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.002.0",
+          "language": "sr",
+          "displayWord": "ДУГАЧАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.002.0",
+          "language": "de",
+          "displayWord": "LANG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.002.0",
+          "language": "es",
+          "displayWord": "LARGO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.002.0",
+          "language": "zh-Hans",
+          "displayWord": "长",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.002.0",
+          "language": "ko",
+          "displayWord": "길다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.002.0",
+          "language": "fr",
+          "displayWord": "LONG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.short",
+      "pair": {
+        "hint": "Lille udstrækning eller begrænset varighed.",
+        "vagueHint": "Snoren når kun et lille stykke, og filmen er hurtigt forbi."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.003.0",
+          "language": "ja",
+          "displayWord": "みじかい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.003.0",
+          "language": "sv",
+          "displayWord": "KORT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.003.0",
+          "language": "en",
+          "displayWord": "SHORT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.003.0",
+          "language": "sr",
+          "displayWord": "КРАТАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.003.0",
+          "language": "de",
+          "displayWord": "KURZ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.003.0",
+          "language": "es",
+          "displayWord": "CORTO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.003.0",
+          "language": "zh-Hans",
+          "displayWord": "短",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.003.0",
+          "language": "ko",
+          "displayWord": "짧다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.003.0",
+          "language": "fr",
+          "displayWord": "COURT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.wide",
+      "pair": {
+        "hint": "Stor udstrækning fra side til side eller god plads.",
+        "vagueHint": "På vejen er der plads til flere køretøjer ved siden af hinanden."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.004.0",
+          "language": "ja",
+          "displayWord": "ひろい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.004.0",
+          "language": "sv",
+          "displayWord": "BRED",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.004.0",
+          "language": "en",
+          "displayWord": "WIDE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.004.0",
+          "language": "sr",
+          "displayWord": "ШИРОК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.004.0",
+          "language": "de",
+          "displayWord": "BREIT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.004.0",
+          "language": "es",
+          "displayWord": "ANCHO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.004.0",
+          "language": "zh-Hans",
+          "displayWord": "宽",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.004.0",
+          "language": "ko",
+          "displayWord": "넓다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.004.0",
+          "language": "fr",
+          "displayWord": "LARGE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.narrow",
+      "pair": {
+        "hint": "Lille plads fra side til side.",
+        "vagueHint": "Passagen giver kun plads til én person ad gangen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.005.0",
+          "language": "ja",
+          "displayWord": "せまい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.005.0",
+          "language": "sv",
+          "displayWord": "SMAL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.005.0",
+          "language": "en",
+          "displayWord": "NARROW",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.005.0",
+          "language": "sr",
+          "displayWord": "УЗАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.005.0",
+          "language": "de",
+          "displayWord": "SCHMAL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.005.0",
+          "language": "es",
+          "displayWord": "ESTRECHO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.005.0",
+          "language": "zh-Hans",
+          "displayWord": "窄",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.005.0",
+          "language": "ko",
+          "displayWord": "좁다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.005.0",
+          "language": "fr",
+          "displayWord": "ÉTROIT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.thick",
+      "pair": {
+        "hint": "Stor afstand mellem de to sider eller mange lag.",
+        "vagueHint": "Bogen fylder meget i højden, når den ligger på bordet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.006.0",
+          "language": "ja",
+          "displayWord": "あつい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.006.0",
+          "language": "sv",
+          "displayWord": "TJOCK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.006.0",
+          "language": "en",
+          "displayWord": "THICK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.006.0",
+          "language": "sr",
+          "displayWord": "ДЕБЕО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.006.0",
+          "language": "de",
+          "displayWord": "DICK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.006.0",
+          "language": "es",
+          "displayWord": "GRUESO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.006.0",
+          "language": "zh-Hans",
+          "displayWord": "厚",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.006.0",
+          "language": "ko",
+          "displayWord": "두껍다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.006.0",
+          "language": "fr",
+          "displayWord": "ÉPAIS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.thin",
+      "pair": {
+        "hint": "Lille afstand mellem siderne eller kun få lag.",
+        "vagueHint": "Papiret fylder næsten ingenting, når du ser det fra kanten."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.007.0",
+          "language": "ja",
+          "displayWord": "うすい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.007.0",
+          "language": "sv",
+          "displayWord": "TUNN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.007.0",
+          "language": "en",
+          "displayWord": "THIN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.007.0",
+          "language": "sr",
+          "displayWord": "ТАНАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.007.0",
+          "language": "de",
+          "displayWord": "DÜNN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.007.0",
+          "language": "es",
+          "displayWord": "DELGADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.007.0",
+          "language": "zh-Hans",
+          "displayWord": "薄",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.007.0",
+          "language": "ko",
+          "displayWord": "얇다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.007.0",
+          "language": "fr",
+          "displayWord": "FIN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.heavy",
+      "pair": {
+        "hint": "Har stor vægt i forhold til det, man sammenligner med.",
+        "vagueHint": "Kassen kræver mange kræfter at få fri af gulvet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.008.0",
+          "language": "ja",
+          "displayWord": "おもい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.008.0",
+          "language": "sv",
+          "displayWord": "TUNG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.008.0",
+          "language": "en",
+          "displayWord": "HEAVY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.008.0",
+          "language": "sr",
+          "displayWord": "ТЕЖАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.008.0",
+          "language": "de",
+          "displayWord": "SCHWER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.008.0",
+          "language": "es",
+          "displayWord": "PESADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.008.0",
+          "language": "zh-Hans",
+          "displayWord": "重",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.008.0",
+          "language": "ko",
+          "displayWord": "무겁다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.008.0",
+          "language": "fr",
+          "displayWord": "LOURD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.light",
+      "pair": {
+        "hint": "Har lille vægt i forhold til det, man sammenligner med.",
+        "vagueHint": "En fjer kan bæres uden mange kræfter."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.009.0",
+          "language": "ja",
+          "displayWord": "かるい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.009.0",
+          "language": "sv",
+          "displayWord": "LÄTT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.009.0",
+          "language": "en",
+          "displayWord": "LIGHT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.009.0",
+          "language": "sr",
+          "displayWord": "ЛАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.009.0",
+          "language": "de",
+          "displayWord": "LEICHT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.009.0",
+          "language": "es",
+          "displayWord": "LIGERO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.009.0",
+          "language": "zh-Hans",
+          "displayWord": "轻",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.009.0",
+          "language": "ko",
+          "displayWord": "가볍다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.009.0",
+          "language": "fr",
+          "displayWord": "LÉGER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.high",
+      "pair": {
+        "hint": "Befinder sig eller strækker sig langt over et lavere niveau.",
+        "vagueHint": "Tårnets top ligger langt over hovederne på folk."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.010.0",
+          "language": "ja",
+          "displayWord": "たかい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.010.0",
+          "language": "sv",
+          "displayWord": "HÖG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.010.0",
+          "language": "en",
+          "displayWord": "HIGH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.010.0",
+          "language": "sr",
+          "displayWord": "ВИСОК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.010.0",
+          "language": "de",
+          "displayWord": "HOCH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.010.0",
+          "language": "es",
+          "displayWord": "ALTO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.010.0",
+          "language": "zh-Hans",
+          "displayWord": "高",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.010.0",
+          "language": "ko",
+          "displayWord": "높다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.010.0",
+          "language": "fr",
+          "displayWord": "HAUT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.low",
+      "pair": {
+        "hint": "Befinder sig tæt ved et lavere niveau.",
+        "vagueHint": "Hylden sidder næsten nede ved gulvet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.011.0",
+          "language": "ja",
+          "displayWord": "ひくい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.011.0",
+          "language": "sv",
+          "displayWord": "LÅG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.011.0",
+          "language": "en",
+          "displayWord": "LOW",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.011.0",
+          "language": "sr",
+          "displayWord": "НИЗАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.011.0",
+          "language": "de",
+          "displayWord": "NIEDRIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.011.0",
+          "language": "es",
+          "displayWord": "BAJO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.011.0",
+          "language": "zh-Hans",
+          "displayWord": "低",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.011.0",
+          "language": "ko",
+          "displayWord": "낮다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.011.0",
+          "language": "fr",
+          "displayWord": "BAS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.deep",
+      "pair": {
+        "hint": "Stor afstand ned til bunden eller langt ind i noget.",
+        "vagueHint": "Søens bund ligger langt under vandoverfladen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.012.0",
+          "language": "ja",
+          "displayWord": "ふかい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.012.0",
+          "language": "sv",
+          "displayWord": "DJUP",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.012.0",
+          "language": "en",
+          "displayWord": "DEEP",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.012.0",
+          "language": "sr",
+          "displayWord": "ДУБОК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.012.0",
+          "language": "de",
+          "displayWord": "TIEF",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.012.0",
+          "language": "es",
+          "displayWord": "PROFUNDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.012.0",
+          "language": "zh-Hans",
+          "displayWord": "深",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.012.0",
+          "language": "ko",
+          "displayWord": "깊다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.012.0",
+          "language": "fr",
+          "displayWord": "PROFOND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.shallow",
+      "pair": {
+        "hint": "Kun lille afstand ned til bunden.",
+        "vagueHint": "Vandet når kun til anklerne, fordi bunden ligger tæt på overfladen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.013.0",
+          "language": "ja",
+          "displayWord": "あさい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.013.0",
+          "language": "sv",
+          "displayWord": "GRUND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.013.0",
+          "language": "en",
+          "displayWord": "SHALLOW",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.013.0",
+          "language": "sr",
+          "displayWord": "ПЛИТАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.013.0",
+          "language": "de",
+          "displayWord": "FLACH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.013.0",
+          "language": "es",
+          "displayWord": "POCO PROFUNDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.013.0",
+          "language": "zh-Hans",
+          "displayWord": "浅",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.013.0",
+          "language": "ko",
+          "displayWord": "얕다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.013.0",
+          "language": "fr",
+          "displayWord": "PEU PROFOND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.fast",
+      "pair": {
+        "hint": "Stor fart eller hurtig udførelse.",
+        "vagueHint": "Vinderen når målstregen på meget kort tid."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.014.0",
+          "language": "ja",
+          "displayWord": "はやい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.014.0",
+          "language": "sv",
+          "displayWord": "SNABB",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.014.0",
+          "language": "en",
+          "displayWord": "FAST",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.014.0",
+          "language": "sr",
+          "displayWord": "БРЗ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.014.0",
+          "language": "de",
+          "displayWord": "SCHNELL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.014.0",
+          "language": "es",
+          "displayWord": "RÁPIDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.014.0",
+          "language": "zh-Hans",
+          "displayWord": "快",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.014.0",
+          "language": "ko",
+          "displayWord": "빠르다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.014.0",
+          "language": "fr",
+          "displayWord": "RAPIDE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.slow",
+      "pair": {
+        "hint": "Lille fart eller lang tid til udførelsen.",
+        "vagueHint": "Sneglens tur hen over flisen tager lang tid."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.015.0",
+          "language": "ja",
+          "displayWord": "おそい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.015.0",
+          "language": "sv",
+          "displayWord": "LÅNGSAM",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.015.0",
+          "language": "en",
+          "displayWord": "SLOW",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.015.0",
+          "language": "sr",
+          "displayWord": "СПОР",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.015.0",
+          "language": "de",
+          "displayWord": "LANGSAM",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.015.0",
+          "language": "es",
+          "displayWord": "LENTO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.015.0",
+          "language": "zh-Hans",
+          "displayWord": "慢",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.015.0",
+          "language": "ko",
+          "displayWord": "느리다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.015.0",
+          "language": "fr",
+          "displayWord": "LENT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.hot",
+      "pair": {
+        "hint": "Meget høj temperatur; noget kan brænde ved berøring.",
+        "vagueHint": "Suppen må køle af, før tungen kan tåle den."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.016.0",
+          "language": "ja",
+          "displayWord": "あつい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.016.0",
+          "language": "sv",
+          "displayWord": "HET",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.016.0",
+          "language": "en",
+          "displayWord": "HOT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.016.0",
+          "language": "sr",
+          "displayWord": "ВРЕО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.016.0",
+          "language": "de",
+          "displayWord": "HEIẞ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.016.0",
+          "language": "es",
+          "displayWord": "CALIENTE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.016.0",
+          "language": "zh-Hans",
+          "displayWord": "烫",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.016.0",
+          "language": "ko",
+          "displayWord": "뜨겁다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.016.0",
+          "language": "fr",
+          "displayWord": "CHAUD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.cold",
+      "pair": {
+        "hint": "Lav temperatur, især noget man rører ved i disse betydninger.",
+        "vagueHint": "Isterningen køler hånden og drikken ned."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.017.0",
+          "language": "ja",
+          "displayWord": "つめたい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.017.0",
+          "language": "sv",
+          "displayWord": "KALL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.017.0",
+          "language": "en",
+          "displayWord": "COLD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.017.0",
+          "language": "sr",
+          "displayWord": "ХЛАДАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.017.0",
+          "language": "de",
+          "displayWord": "KALT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.017.0",
+          "language": "es",
+          "displayWord": "FRÍO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.017.0",
+          "language": "zh-Hans",
+          "displayWord": "冷",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.017.0",
+          "language": "ko",
+          "displayWord": "차갑다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.017.0",
+          "language": "fr",
+          "displayWord": "FROID",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.warm",
+      "pair": {
+        "hint": "En behagelig eller moderat grad af varme.",
+        "vagueHint": "Et tæppe eller lunt vand kan gøre kroppen behageligt tilpas."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.018.0",
+          "language": "ja",
+          "displayWord": "あたたかい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.018.0",
+          "language": "sv",
+          "displayWord": "VARM",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.018.0",
+          "language": "en",
+          "displayWord": "WARM",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.018.0",
+          "language": "sr",
+          "displayWord": "ТОПАО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.018.0",
+          "language": "de",
+          "displayWord": "WARM",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.018.0",
+          "language": "es",
+          "displayWord": "CÁLIDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.018.0",
+          "language": "zh-Hans",
+          "displayWord": "暖和",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.018.0",
+          "language": "ko",
+          "displayWord": "따뜻하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.018.0",
+          "language": "fr",
+          "displayWord": "TIÈDE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.cool",
+      "pair": {
+        "hint": "En frisk, behageligt kølig temperatur.",
+        "vagueHint": "En let brise føles rar på en sommerdag."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.019.0",
+          "language": "ja",
+          "displayWord": "すずしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.019.0",
+          "language": "sv",
+          "displayWord": "SVAL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.019.0",
+          "language": "en",
+          "displayWord": "COOL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.019.0",
+          "language": "sr",
+          "displayWord": "СВЕЖ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.019.0",
+          "language": "de",
+          "displayWord": "KÜHL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.019.0",
+          "language": "es",
+          "displayWord": "FRESCO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.019.0",
+          "language": "zh-Hans",
+          "displayWord": "凉快",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.019.0",
+          "language": "ko",
+          "displayWord": "시원하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.019.0",
+          "language": "fr",
+          "displayWord": "FRAIS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.new",
+      "pair": {
+        "hint": "Netop fremstillet, anskaffet eller oplevet; endnu ikke gammelt.",
+        "vagueHint": "Bogen er lige kommet fra butikken og har ingen brugsspor."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.020.0",
+          "language": "ja",
+          "displayWord": "あたらしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.020.0",
+          "language": "sv",
+          "displayWord": "NY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.020.0",
+          "language": "en",
+          "displayWord": "NEW",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.020.0",
+          "language": "sr",
+          "displayWord": "НОВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.020.0",
+          "language": "de",
+          "displayWord": "NEU",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.020.0",
+          "language": "es",
+          "displayWord": "NUEVO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.020.0",
+          "language": "zh-Hans",
+          "displayWord": "新",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.020.0",
+          "language": "ko",
+          "displayWord": "새롭다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.020.0",
+          "language": "fr",
+          "displayWord": "NEUF",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.old",
+      "pair": {
+        "hint": "Har eksisteret eller været brugt gennem længere tid.",
+        "vagueHint": "Bogen har mange år og tydelige brugsspor bag sig."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.021.0",
+          "language": "ja",
+          "displayWord": "ふるい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.021.0",
+          "language": "sv",
+          "displayWord": "GAMMAL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.021.0",
+          "language": "en",
+          "displayWord": "OLD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.021.0",
+          "language": "sr",
+          "displayWord": "СТАР",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.021.0",
+          "language": "de",
+          "displayWord": "ALT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.021.0",
+          "language": "es",
+          "displayWord": "VIEJO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.021.0",
+          "language": "zh-Hans",
+          "displayWord": "旧",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.021.0",
+          "language": "ko",
+          "displayWord": "오래되다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.021.0",
+          "language": "fr",
+          "displayWord": "VIEUX",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.young",
+      "pair": {
+        "hint": "Har endnu ikke levet ret længe i forhold til andre af samme slags.",
+        "vagueHint": "Barnet eller dyret er tidligt i livet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.022.0",
+          "language": "ja",
+          "displayWord": "わかい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.022.0",
+          "language": "sv",
+          "displayWord": "UNG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.022.0",
+          "language": "en",
+          "displayWord": "YOUNG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.022.0",
+          "language": "sr",
+          "displayWord": "МЛАД",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.022.0",
+          "language": "de",
+          "displayWord": "JUNG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.022.0",
+          "language": "es",
+          "displayWord": "JOVEN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.022.0",
+          "language": "zh-Hans",
+          "displayWord": "年轻",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.022.0",
+          "language": "ko",
+          "displayWord": "젊다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.022.0",
+          "language": "fr",
+          "displayWord": "JEUNE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.clean",
+      "pair": {
+        "hint": "Uden det snavs, som ellers kunne sidde på overfladen.",
+        "vagueHint": "Hænderne er fri for jord efter sæbe og vand."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.023.0",
+          "language": "ja",
+          "displayWord": "きれい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.024.0",
+          "language": "sv",
+          "displayWord": "REN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.024.0",
+          "language": "en",
+          "displayWord": "CLEAN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.024.0",
+          "language": "sr",
+          "displayWord": "ЧИСТ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.024.0",
+          "language": "de",
+          "displayWord": "SAUBER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.024.0",
+          "language": "es",
+          "displayWord": "LIMPIO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.024.0",
+          "language": "zh-Hans",
+          "displayWord": "干净",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.024.0",
+          "language": "ko",
+          "displayWord": "깨끗하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.024.0",
+          "language": "fr",
+          "displayWord": "PROPRE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.dirty",
+      "pair": {
+        "hint": "Har snavs på sig.",
+        "vagueHint": "Jord og mudder dækker skoene efter turen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.024.0",
+          "language": "ja",
+          "displayWord": "きたない",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.025.0",
+          "language": "sv",
+          "displayWord": "SMUTSIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.025.0",
+          "language": "en",
+          "displayWord": "DIRTY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.025.0",
+          "language": "sr",
+          "displayWord": "ПРЉАВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.025.0",
+          "language": "de",
+          "displayWord": "SCHMUTZIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.025.0",
+          "language": "es",
+          "displayWord": "SUCIO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.025.0",
+          "language": "zh-Hans",
+          "displayWord": "脏",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.025.0",
+          "language": "ko",
+          "displayWord": "더럽다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.025.0",
+          "language": "fr",
+          "displayWord": "SALE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.soft",
+      "pair": {
+        "hint": "Giver let efter eller føles blid ved berøring.",
+        "vagueHint": "Puden trykkes sammen under hånden og føles behagelig."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.025.0",
+          "language": "ja",
+          "displayWord": "やわらかい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.028.0",
+          "language": "sv",
+          "displayWord": "MJUK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.028.0",
+          "language": "en",
+          "displayWord": "SOFT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.028.0",
+          "language": "sr",
+          "displayWord": "МЕК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.028.0",
+          "language": "de",
+          "displayWord": "WEICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.028.0",
+          "language": "es",
+          "displayWord": "BLANDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.028.0",
+          "language": "zh-Hans",
+          "displayWord": "软",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.027.0",
+          "language": "ko",
+          "displayWord": "부드럽다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.028.0",
+          "language": "fr",
+          "displayWord": "MOU",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.hard",
+      "pair": {
+        "hint": "Giver kun lidt efter for tryk.",
+        "vagueHint": "Stenen ændrer ikke form, når hånden presser på den."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.026.0",
+          "language": "ja",
+          "displayWord": "かたい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.029.0",
+          "language": "sv",
+          "displayWord": "HÅRD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.029.0",
+          "language": "en",
+          "displayWord": "HARD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.029.0",
+          "language": "sr",
+          "displayWord": "ТВРД",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.029.0",
+          "language": "de",
+          "displayWord": "HART",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.029.0",
+          "language": "es",
+          "displayWord": "DURO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.029.0",
+          "language": "zh-Hans",
+          "displayWord": "硬",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.028.0",
+          "language": "ko",
+          "displayWord": "딱딱하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.029.0",
+          "language": "fr",
+          "displayWord": "DUR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.smooth",
+      "pair": {
+        "hint": "Har en jævn overflade uden ru ujævnheder.",
+        "vagueHint": "Fingeren glider let hen over den polerede sten."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.027.0",
+          "language": "ja",
+          "displayWord": "なめらか",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.030.0",
+          "language": "sv",
+          "displayWord": "SLÄT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.030.0",
+          "language": "en",
+          "displayWord": "SMOOTH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.030.0",
+          "language": "sr",
+          "displayWord": "ГЛАДАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.030.0",
+          "language": "de",
+          "displayWord": "GLATT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.030.0",
+          "language": "es",
+          "displayWord": "LISO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.030.0",
+          "language": "zh-Hans",
+          "displayWord": "光滑",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.029.0",
+          "language": "ko",
+          "displayWord": "매끄럽다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.030.0",
+          "language": "fr",
+          "displayWord": "LISSE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.rough",
+      "pair": {
+        "hint": "Har en ujævn overflade, som mærkes ved berøring.",
+        "vagueHint": "Sandpapirets små korn kan tydeligt mærkes under fingeren."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.028.0",
+          "language": "ja",
+          "displayWord": "ざらざら",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.031.0",
+          "language": "sv",
+          "displayWord": "SKROVLIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.031.0",
+          "language": "en",
+          "displayWord": "ROUGH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.031.0",
+          "language": "sr",
+          "displayWord": "ХРАПАВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.031.0",
+          "language": "de",
+          "displayWord": "RAU",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.031.0",
+          "language": "es",
+          "displayWord": "ÁSPERO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.031.0",
+          "language": "zh-Hans",
+          "displayWord": "粗糙",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.030.0",
+          "language": "ko",
+          "displayWord": "거칠다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.031.0",
+          "language": "fr",
+          "displayWord": "RUGUEUX",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.sharp",
+      "pair": {
+        "hint": "Har en æg eller spids, der let skærer eller trænger ind.",
+        "vagueHint": "Kniven kan dele tomaten med et let tryk."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.029.0",
+          "language": "ja",
+          "displayWord": "するどい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.032.0",
+          "language": "sv",
+          "displayWord": "VASS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.032.0",
+          "language": "en",
+          "displayWord": "SHARP",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.032.0",
+          "language": "sr",
+          "displayWord": "ОШТАР",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.032.0",
+          "language": "de",
+          "displayWord": "SCHARF",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.032.0",
+          "language": "es",
+          "displayWord": "AFILADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.032.0",
+          "language": "zh-Hans",
+          "displayWord": "锋利",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.031.0",
+          "language": "ko",
+          "displayWord": "날카롭다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.032.0",
+          "language": "fr",
+          "displayWord": "TRANCHANT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.blunt",
+      "pair": {
+        "hint": "Har mistet eller mangler en skærende æg eller spids.",
+        "vagueHint": "Kniven trykker på tomaten uden let at dele skallen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.030.0",
+          "language": "ja",
+          "displayWord": "にぶい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.033.0",
+          "language": "sv",
+          "displayWord": "SLÖ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.033.0",
+          "language": "en",
+          "displayWord": "BLUNT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.033.0",
+          "language": "sr",
+          "displayWord": "ТУП",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.033.0",
+          "language": "de",
+          "displayWord": "STUMPF",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.033.0",
+          "language": "es",
+          "displayWord": "DESAFILADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.033.0",
+          "language": "zh-Hans",
+          "displayWord": "钝",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.032.0",
+          "language": "ko",
+          "displayWord": "무디다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.033.0",
+          "language": "fr",
+          "displayWord": "ÉMOUSSÉ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.plentiful",
+      "pair": {
+        "hint": "Der er mange eller rigeligt til behovet.",
+        "vagueHint": "Kurven indeholder mere end det, gæsterne har brug for."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.031.0",
+          "language": "ja",
+          "displayWord": "おおい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.101.0",
+          "language": "ko",
+          "displayWord": "넉넉하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.empty",
+      "pair": {
+        "hint": "Indeholder ikke noget af det, man forventer eller leder efter.",
+        "vagueHint": "Kassen åbnes, men der ligger ingenting i den."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.032.0",
+          "language": "ja",
+          "displayWord": "からっぽ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.035.0",
+          "language": "sv",
+          "displayWord": "TOM",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.035.0",
+          "language": "en",
+          "displayWord": "EMPTY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.035.0",
+          "language": "sr",
+          "displayWord": "ПРАЗАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.035.0",
+          "language": "de",
+          "displayWord": "LEER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.035.0",
+          "language": "es",
+          "displayWord": "VACÍO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.035.0",
+          "language": "zh-Hans",
+          "displayWord": "空",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.035.0",
+          "language": "fr",
+          "displayWord": "VIDE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.bright",
+      "pair": {
+        "hint": "Har meget lys eller virker lysende.",
+        "vagueHint": "Lampen gør rummet let at se i."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.033.0",
+          "language": "ja",
+          "displayWord": "あかるい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.038.0",
+          "language": "sv",
+          "displayWord": "LJUS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.038.0",
+          "language": "en",
+          "displayWord": "BRIGHT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.038.0",
+          "language": "sr",
+          "displayWord": "СВЕТАО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.038.0",
+          "language": "de",
+          "displayWord": "HELL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.038.0",
+          "language": "es",
+          "displayWord": "LUMINOSO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.036.0",
+          "language": "zh-Hans",
+          "displayWord": "明亮",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.034.0",
+          "language": "ko",
+          "displayWord": "밝다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.038.0",
+          "language": "fr",
+          "displayWord": "CLAIR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.dark",
+      "pair": {
+        "hint": "Har kun lidt eller intet lys.",
+        "vagueHint": "Når lampen slukkes om aftenen, bliver tingene svære at se."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.034.0",
+          "language": "ja",
+          "displayWord": "くらい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.039.0",
+          "language": "sv",
+          "displayWord": "MÖRK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.039.0",
+          "language": "en",
+          "displayWord": "DARK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.039.0",
+          "language": "sr",
+          "displayWord": "ТАМАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.039.0",
+          "language": "de",
+          "displayWord": "DUNKEL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.039.0",
+          "language": "es",
+          "displayWord": "OSCURO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.037.0",
+          "language": "zh-Hans",
+          "displayWord": "黑暗",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.035.0",
+          "language": "ko",
+          "displayWord": "어둡다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.039.0",
+          "language": "fr",
+          "displayWord": "SOMBRE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.quiet",
+      "pair": {
+        "hint": "Der er kun lidt lyd eller støj.",
+        "vagueHint": "I læsesalen kan man høre en side blive vendt."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.035.0",
+          "language": "ja",
+          "displayWord": "しずか",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.040.0",
+          "language": "sv",
+          "displayWord": "TYST",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.040.0",
+          "language": "en",
+          "displayWord": "QUIET",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.040.0",
+          "language": "sr",
+          "displayWord": "ТИХ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.040.0",
+          "language": "de",
+          "displayWord": "LEISE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.040.0",
+          "language": "es",
+          "displayWord": "SILENCIOSO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.038.0",
+          "language": "zh-Hans",
+          "displayWord": "安静",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.036.0",
+          "language": "ko",
+          "displayWord": "조용하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.040.0",
+          "language": "fr",
+          "displayWord": "SILENCIEUX",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.noisy",
+      "pair": {
+        "hint": "Der er meget eller kraftig støj.",
+        "vagueHint": "Mange stemmer og maskiner overdøver de stille lyde."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.036.0",
+          "language": "ja",
+          "displayWord": "うるさい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.041.0",
+          "language": "sv",
+          "displayWord": "HÖGLJUDD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.041.0",
+          "language": "en",
+          "displayWord": "NOISY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.041.0",
+          "language": "sr",
+          "displayWord": "БУЧАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.041.0",
+          "language": "de",
+          "displayWord": "LAUT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.041.0",
+          "language": "es",
+          "displayWord": "RUIDOSO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.039.0",
+          "language": "zh-Hans",
+          "displayWord": "吵闹",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.037.0",
+          "language": "ko",
+          "displayWord": "시끄럽다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.041.0",
+          "language": "fr",
+          "displayWord": "BRUYANT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.strong",
+      "pair": {
+        "hint": "Har stor kraft eller modstandsevne.",
+        "vagueHint": "Personen kan løfte noget, som kræver mange kræfter."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.037.0",
+          "language": "ja",
+          "displayWord": "つよい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.042.0",
+          "language": "sv",
+          "displayWord": "STARK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.042.0",
+          "language": "en",
+          "displayWord": "STRONG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.042.0",
+          "language": "sr",
+          "displayWord": "СНАЖАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.042.0",
+          "language": "de",
+          "displayWord": "STARK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.042.0",
+          "language": "es",
+          "displayWord": "FUERTE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.040.0",
+          "language": "zh-Hans",
+          "displayWord": "强壮",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.038.0",
+          "language": "ko",
+          "displayWord": "강하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.042.0",
+          "language": "fr",
+          "displayWord": "FORT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.weak",
+      "pair": {
+        "hint": "Har kun lidt kraft eller modstandsevne.",
+        "vagueHint": "Personen mangler kræfter til at løfte den tunge kasse."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.038.0",
+          "language": "ja",
+          "displayWord": "よわい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.043.0",
+          "language": "sv",
+          "displayWord": "SVAG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.043.0",
+          "language": "en",
+          "displayWord": "WEAK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.043.0",
+          "language": "sr",
+          "displayWord": "СЛАБ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.043.0",
+          "language": "de",
+          "displayWord": "SCHWACH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.043.0",
+          "language": "es",
+          "displayWord": "DÉBIL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.041.0",
+          "language": "zh-Hans",
+          "displayWord": "虚弱",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.039.0",
+          "language": "ko",
+          "displayWord": "약하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.043.0",
+          "language": "fr",
+          "displayWord": "FAIBLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.healthy",
+      "pair": {
+        "hint": "Har det godt helbredsmæssigt og fungerer godt.",
+        "vagueHint": "Kroppen har energi, og der er ikke tegn på sygdom."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.039.0",
+          "language": "ja",
+          "displayWord": "げんき",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.044.0",
+          "language": "sv",
+          "displayWord": "FRISK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.044.0",
+          "language": "en",
+          "displayWord": "HEALTHY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.044.0",
+          "language": "sr",
+          "displayWord": "ЗДРАВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.044.0",
+          "language": "de",
+          "displayWord": "GESUND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.044.0",
+          "language": "es",
+          "displayWord": "SANO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.042.0",
+          "language": "zh-Hans",
+          "displayWord": "健康",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.040.0",
+          "language": "ko",
+          "displayWord": "건강하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.044.0",
+          "language": "fr",
+          "displayWord": "SAIN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.safe",
+      "pair": {
+        "hint": "Der er ikke den fare, som ellers kunne true i situationen.",
+        "vagueHint": "Det beskyttede sted giver ikke grund til at frygte en skade."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.040.0",
+          "language": "ja",
+          "displayWord": "あんぜん",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.046.0",
+          "language": "sv",
+          "displayWord": "SÄKER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.046.0",
+          "language": "en",
+          "displayWord": "SAFE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.046.0",
+          "language": "sr",
+          "displayWord": "БЕЗБЕДАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.046.0",
+          "language": "de",
+          "displayWord": "SICHER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.046.0",
+          "language": "es",
+          "displayWord": "SEGURO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.043.0",
+          "language": "zh-Hans",
+          "displayWord": "安全",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.042.0",
+          "language": "ko",
+          "displayWord": "안전하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.046.0",
+          "language": "fr",
+          "displayWord": "SÛR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.dangerous",
+      "pair": {
+        "hint": "Kan medføre skade eller alvorlige problemer.",
+        "vagueHint": "Et ubeskyttet hul i vejen kan få nogen til at komme til skade."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.041.0",
+          "language": "ja",
+          "displayWord": "きけん",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.047.0",
+          "language": "sv",
+          "displayWord": "FARLIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.047.0",
+          "language": "en",
+          "displayWord": "DANGEROUS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.047.0",
+          "language": "sr",
+          "displayWord": "ОПАСАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.047.0",
+          "language": "de",
+          "displayWord": "GEFÄHRLICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.047.0",
+          "language": "es",
+          "displayWord": "PELIGROSO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.044.0",
+          "language": "zh-Hans",
+          "displayWord": "危险",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.043.0",
+          "language": "ko",
+          "displayWord": "위험하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.047.0",
+          "language": "fr",
+          "displayWord": "DANGEREUX",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.brave",
+      "pair": {
+        "hint": "Tør handle, selv om noget kan føles skræmmende.",
+        "vagueHint": "Barnet gør det svære, selv om der er sommerfugle i maven."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.042.0",
+          "language": "ja",
+          "displayWord": "ゆうかん",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.048.0",
+          "language": "sv",
+          "displayWord": "MODIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.048.0",
+          "language": "en",
+          "displayWord": "BRAVE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.048.0",
+          "language": "sr",
+          "displayWord": "ХРАБАР",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.048.0",
+          "language": "de",
+          "displayWord": "MUTIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.048.0",
+          "language": "es",
+          "displayWord": "VALIENTE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.045.0",
+          "language": "zh-Hans",
+          "displayWord": "勇敢",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.044.0",
+          "language": "ko",
+          "displayWord": "용감하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.048.0",
+          "language": "fr",
+          "displayWord": "COURAGEUX",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.scary",
+      "pair": {
+        "hint": "Vækker frygt eller opleves som skræmmende i denne betydning.",
+        "vagueHint": "Lyden i mørket får personen til at føle sig utryg."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.043.0",
+          "language": "ja",
+          "displayWord": "こわい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.happy",
+      "pair": {
+        "hint": "Oplever glæde eller tilfredshed.",
+        "vagueHint": "En god nyhed får øjnene til at stråle og smilet frem."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.044.0",
+          "language": "ja",
+          "displayWord": "うれしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.050.0",
+          "language": "sv",
+          "displayWord": "GLAD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.050.0",
+          "language": "en",
+          "displayWord": "HAPPY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.050.0",
+          "language": "sr",
+          "displayWord": "СРЕЋАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.050.0",
+          "language": "de",
+          "displayWord": "FRÖHLICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.050.0",
+          "language": "es",
+          "displayWord": "CONTENTO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.046.0",
+          "language": "zh-Hans",
+          "displayWord": "开心",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.046.0",
+          "language": "ko",
+          "displayWord": "기쁘다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.050.0",
+          "language": "fr",
+          "displayWord": "JOYEUX",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.sad",
+      "pair": {
+        "hint": "Oplever sorg eller bedrøvelse.",
+        "vagueHint": "Den skuffende besked gør humøret tungt, og tårerne er tæt på."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.045.0",
+          "language": "ja",
+          "displayWord": "かなしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.051.0",
+          "language": "sv",
+          "displayWord": "LEDSEN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.051.0",
+          "language": "en",
+          "displayWord": "SAD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.051.0",
+          "language": "sr",
+          "displayWord": "ТУЖАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.051.0",
+          "language": "de",
+          "displayWord": "TRAURIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.051.0",
+          "language": "es",
+          "displayWord": "TRISTE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.047.0",
+          "language": "zh-Hans",
+          "displayWord": "难过",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.047.0",
+          "language": "ko",
+          "displayWord": "슬프다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.051.0",
+          "language": "fr",
+          "displayWord": "TRISTE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.kind",
+      "pair": {
+        "hint": "Viser venlighed og omsorg for andre.",
+        "vagueHint": "Vennen hjælper den, som står alene, og siger noget opmuntrende."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.046.0",
+          "language": "ja",
+          "displayWord": "やさしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.052.0",
+          "language": "sv",
+          "displayWord": "SNÄLL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.052.0",
+          "language": "en",
+          "displayWord": "KIND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.052.0",
+          "language": "sr",
+          "displayWord": "ЉУБАЗАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.052.0",
+          "language": "de",
+          "displayWord": "NETT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.052.0",
+          "language": "es",
+          "displayWord": "AMABLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.048.0",
+          "language": "zh-Hans",
+          "displayWord": "善良",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.048.0",
+          "language": "ko",
+          "displayWord": "친절하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.052.0",
+          "language": "fr",
+          "displayWord": "GENTIL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.mean",
+      "pair": {
+        "hint": "Opfører sig bevidst uvenligt eller sårende.",
+        "vagueHint": "Personen driller for at gøre en anden ked af det."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.047.0",
+          "language": "ja",
+          "displayWord": "いじわる",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.053.0",
+          "language": "sv",
+          "displayWord": "ELAK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.053.0",
+          "language": "en",
+          "displayWord": "MEAN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.053.0",
+          "language": "sr",
+          "displayWord": "ЗАО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.053.0",
+          "language": "de",
+          "displayWord": "GEMEIN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.053.0",
+          "language": "es",
+          "displayWord": "MALO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.049.0",
+          "language": "zh-Hans",
+          "displayWord": "恶毒",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.049.0",
+          "language": "ko",
+          "displayWord": "못되다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.053.0",
+          "language": "fr",
+          "displayWord": "MÉCHANT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.polite",
+      "pair": {
+        "hint": "Viser hensyn og gode manerer.",
+        "vagueHint": "Man takker, hilser og taler respektfuldt til andre."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.048.0",
+          "language": "ja",
+          "displayWord": "ていねい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.054.0",
+          "language": "sv",
+          "displayWord": "ARTIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.054.0",
+          "language": "en",
+          "displayWord": "POLITE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.054.0",
+          "language": "sr",
+          "displayWord": "УЧТИВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.054.0",
+          "language": "de",
+          "displayWord": "HÖFLICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.054.0",
+          "language": "es",
+          "displayWord": "EDUCADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.050.0",
+          "language": "zh-Hans",
+          "displayWord": "礼貌",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.050.0",
+          "language": "ko",
+          "displayWord": "공손하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.054.0",
+          "language": "fr",
+          "displayWord": "POLI",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.rude",
+      "pair": {
+        "hint": "Mangler hensyn eller gode manerer.",
+        "vagueHint": "Personen afbryder og taler respektløst til andre."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.049.0",
+          "language": "ja",
+          "displayWord": "ぶれい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.055.0",
+          "language": "sv",
+          "displayWord": "OARTIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.055.0",
+          "language": "en",
+          "displayWord": "RUDE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.055.0",
+          "language": "sr",
+          "displayWord": "НЕУЧТИВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.055.0",
+          "language": "de",
+          "displayWord": "UNHÖFLICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.055.0",
+          "language": "es",
+          "displayWord": "MALEDUCADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.051.0",
+          "language": "zh-Hans",
+          "displayWord": "无礼",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.051.0",
+          "language": "ko",
+          "displayWord": "무례하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.055.0",
+          "language": "fr",
+          "displayWord": "IMPOLI",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.patient",
+      "pair": {
+        "hint": "Kan vente eller fortsætte uden straks at blive irriteret.",
+        "vagueHint": "Køen går langsomt, men personen bevarer roen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.050.0",
+          "language": "ja",
+          "displayWord": "がまんづよい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.056.0",
+          "language": "sv",
+          "displayWord": "TÅLMODIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.056.0",
+          "language": "en",
+          "displayWord": "PATIENT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.056.0",
+          "language": "sr",
+          "displayWord": "СТРПЉИВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.056.0",
+          "language": "de",
+          "displayWord": "GEDULDIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.056.0",
+          "language": "es",
+          "displayWord": "PACIENTE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.052.0",
+          "language": "zh-Hans",
+          "displayWord": "耐心",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.052.0",
+          "language": "ko",
+          "displayWord": "참을성 있다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.056.0",
+          "language": "fr",
+          "displayWord": "PATIENT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.impatient",
+      "pair": {
+        "hint": "Har svært ved at vente og vil have noget til at ske straks.",
+        "vagueHint": "Ventetiden føles for lang, og personen skynder hele tiden på de andre."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.051.0",
+          "language": "ja",
+          "displayWord": "せっかち",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.057.0",
+          "language": "sv",
+          "displayWord": "OTÅLIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.057.0",
+          "language": "en",
+          "displayWord": "IMPATIENT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.057.0",
+          "language": "sr",
+          "displayWord": "НЕСТРПЉИВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.057.0",
+          "language": "de",
+          "displayWord": "UNGEDULDIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.057.0",
+          "language": "es",
+          "displayWord": "IMPACIENTE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.053.0",
+          "language": "zh-Hans",
+          "displayWord": "急躁",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.053.0",
+          "language": "ko",
+          "displayWord": "조급하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.057.0",
+          "language": "fr",
+          "displayWord": "IMPATIENT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.careful",
+      "pair": {
+        "hint": "Handler med omtanke og opmærksomhed på risiko eller detaljer.",
+        "vagueHint": "Personen undersøger vejen, før skridtet tages."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.052.0",
+          "language": "ja",
+          "displayWord": "しんちょう",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.058.0",
+          "language": "sv",
+          "displayWord": "FÖRSIKTIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.058.0",
+          "language": "en",
+          "displayWord": "CAREFUL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.058.0",
+          "language": "sr",
+          "displayWord": "ПАЖЉИВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.058.0",
+          "language": "de",
+          "displayWord": "VORSICHTIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.058.0",
+          "language": "es",
+          "displayWord": "CUIDADOSO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.054.0",
+          "language": "zh-Hans",
+          "displayWord": "小心",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.054.0",
+          "language": "ko",
+          "displayWord": "신중하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.058.0",
+          "language": "fr",
+          "displayWord": "PRUDENT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.careless",
+      "pair": {
+        "hint": "Handler uden tilstrækkelig omtanke eller opmærksomhed.",
+        "vagueHint": "Personen ser ikke efter og overser noget vigtigt."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.053.0",
+          "language": "ja",
+          "displayWord": "そそっかしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.059.0",
+          "language": "sv",
+          "displayWord": "OFÖRSIKTIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.059.0",
+          "language": "en",
+          "displayWord": "CARELESS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.059.0",
+          "language": "sr",
+          "displayWord": "НЕПАЖЉИВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.059.0",
+          "language": "de",
+          "displayWord": "UNVORSICHTIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.059.0",
+          "language": "es",
+          "displayWord": "DESCUIDADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.055.0",
+          "language": "zh-Hans",
+          "displayWord": "粗心",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.055.0",
+          "language": "ko",
+          "displayWord": "부주의하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.059.0",
+          "language": "fr",
+          "displayWord": "IMPRUDENT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.rich",
+      "pair": {
+        "hint": "Har mange penge eller store økonomiske midler.",
+        "vagueHint": "Der er råd til langt mere end de nødvendige udgifter."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.054.0",
+          "language": "ja",
+          "displayWord": "ゆうふく",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.062.0",
+          "language": "sv",
+          "displayWord": "RIK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.062.0",
+          "language": "en",
+          "displayWord": "RICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.062.0",
+          "language": "sr",
+          "displayWord": "БОГАТ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.062.0",
+          "language": "de",
+          "displayWord": "REICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.062.0",
+          "language": "es",
+          "displayWord": "RICO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.058.0",
+          "language": "zh-Hans",
+          "displayWord": "富有",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.058.0",
+          "language": "ko",
+          "displayWord": "부유하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.062.0",
+          "language": "fr",
+          "displayWord": "RICHE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.poor",
+      "pair": {
+        "hint": "Har få økonomiske midler i denne betydning.",
+        "vagueHint": "Der er svært ved at få penge til de nødvendige ting."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.055.0",
+          "language": "ja",
+          "displayWord": "まずしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.063.0",
+          "language": "sv",
+          "displayWord": "FATTIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.063.0",
+          "language": "en",
+          "displayWord": "POOR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.063.0",
+          "language": "sr",
+          "displayWord": "СИРОМАШАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.063.0",
+          "language": "de",
+          "displayWord": "ARM",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.063.0",
+          "language": "es",
+          "displayWord": "POBRE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.059.0",
+          "language": "zh-Hans",
+          "displayWord": "贫穷",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.059.0",
+          "language": "ko",
+          "displayWord": "가난하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.063.0",
+          "language": "fr",
+          "displayWord": "PAUVRE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.cheap",
+      "pair": {
+        "hint": "Har en lav pris i sammenligningen.",
+        "vagueHint": "Varen koster kun få mønter i forhold til de andre."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.056.0",
+          "language": "ja",
+          "displayWord": "やすい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.064.0",
+          "language": "sv",
+          "displayWord": "BILLIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.064.0",
+          "language": "en",
+          "displayWord": "CHEAP",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.064.0",
+          "language": "sr",
+          "displayWord": "ЈЕФТИН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.064.0",
+          "language": "de",
+          "displayWord": "BILLIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.064.0",
+          "language": "es",
+          "displayWord": "BARATO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.060.0",
+          "language": "zh-Hans",
+          "displayWord": "便宜",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.060.0",
+          "language": "ko",
+          "displayWord": "저렴하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.064.0",
+          "language": "fr",
+          "displayWord": "BON MARCHÉ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.expensive",
+      "pair": {
+        "hint": "Har en høj pris i sammenligningen.",
+        "vagueHint": "Varen kræver mange penge og fylder meget i budgettet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.057.0",
+          "language": "ja",
+          "displayWord": "こうか",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.065.0",
+          "language": "sv",
+          "displayWord": "DYR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.065.0",
+          "language": "en",
+          "displayWord": "EXPENSIVE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.065.0",
+          "language": "sr",
+          "displayWord": "СКУП",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.065.0",
+          "language": "de",
+          "displayWord": "TEUER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.065.0",
+          "language": "es",
+          "displayWord": "CARO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.061.0",
+          "language": "zh-Hans",
+          "displayWord": "昂贵",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.061.0",
+          "language": "ko",
+          "displayWord": "비싸다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.065.0",
+          "language": "fr",
+          "displayWord": "CHER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.easy",
+      "pair": {
+        "hint": "Kræver kun lidt besvær at udføre eller forstå.",
+        "vagueHint": "Opgaven kan løses uden store vanskeligheder."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.058.0",
+          "language": "ja",
+          "displayWord": "かんたん",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.066.0",
+          "language": "sv",
+          "displayWord": "ENKEL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.066.0",
+          "language": "en",
+          "displayWord": "EASY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.066.0",
+          "language": "sr",
+          "displayWord": "ЈЕДНОСТАВАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.066.0",
+          "language": "de",
+          "displayWord": "EINFACH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.066.0",
+          "language": "es",
+          "displayWord": "FÁCIL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.062.0",
+          "language": "zh-Hans",
+          "displayWord": "容易",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.062.0",
+          "language": "ko",
+          "displayWord": "쉽다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.066.0",
+          "language": "fr",
+          "displayWord": "FACILE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.difficult",
+      "pair": {
+        "hint": "Kræver betydelig indsats at udføre eller forstå.",
+        "vagueHint": "Man må prøve længe og bruge hjælp for at løse opgaven."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.059.0",
+          "language": "ja",
+          "displayWord": "むずかしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.067.0",
+          "language": "sv",
+          "displayWord": "SVÅR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.067.0",
+          "language": "en",
+          "displayWord": "DIFFICULT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.067.0",
+          "language": "de",
+          "displayWord": "SCHWIERIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.067.0",
+          "language": "es",
+          "displayWord": "DIFÍCIL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.063.0",
+          "language": "zh-Hans",
+          "displayWord": "困难",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.063.0",
+          "language": "ko",
+          "displayWord": "어렵다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.067.0",
+          "language": "fr",
+          "displayWord": "DIFFICILE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.simple",
+      "pair": {
+        "hint": "Har en overskuelig struktur med få indviklede dele.",
+        "vagueHint": "Planen består af få tydelige trin."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.060.0",
+          "language": "ja",
+          "displayWord": "たんじゅん",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.068.0",
+          "language": "sv",
+          "displayWord": "OKOMPLICERAD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.068.0",
+          "language": "en",
+          "displayWord": "SIMPLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.067.0",
+          "language": "sr",
+          "displayWord": "ПРОСТ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.068.0",
+          "language": "de",
+          "displayWord": "UNKOMPLIZIERT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.068.0",
+          "language": "es",
+          "displayWord": "SENCILLO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.064.0",
+          "language": "zh-Hans",
+          "displayWord": "简单",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.064.0",
+          "language": "ko",
+          "displayWord": "단순하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.068.0",
+          "language": "fr",
+          "displayWord": "SIMPLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.complicated",
+      "pair": {
+        "hint": "Har mange dele eller sammenhænge, som er svære at overskue.",
+        "vagueHint": "Planens mange forbindelser gør den vanskelig at forstå."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.061.0",
+          "language": "ja",
+          "displayWord": "ふくざつ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.069.0",
+          "language": "sv",
+          "displayWord": "KOMPLICERAD",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.069.0",
+          "language": "en",
+          "displayWord": "COMPLICATED",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.068.0",
+          "language": "sr",
+          "displayWord": "СЛОЖЕН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.069.0",
+          "language": "de",
+          "displayWord": "KOMPLIZIERT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.069.0",
+          "language": "es",
+          "displayWord": "COMPLICADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.065.0",
+          "language": "zh-Hans",
+          "displayWord": "复杂",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.065.0",
+          "language": "ko",
+          "displayWord": "복잡하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.069.0",
+          "language": "fr",
+          "displayWord": "COMPLIQUÉ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.possible",
+      "pair": {
+        "hint": "Kan lade sig gøre under de givne forhold.",
+        "vagueHint": "Der findes en måde at nå målet på."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.062.0",
+          "language": "ja",
+          "displayWord": "かのう",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.076.0",
+          "language": "sv",
+          "displayWord": "MÖJLIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.076.0",
+          "language": "en",
+          "displayWord": "POSSIBLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.075.0",
+          "language": "sr",
+          "displayWord": "МОГУЋ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.076.0",
+          "language": "de",
+          "displayWord": "MÖGLICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.076.0",
+          "language": "es",
+          "displayWord": "POSIBLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.070.0",
+          "language": "zh-Hans",
+          "displayWord": "可能",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.068.0",
+          "language": "ko",
+          "displayWord": "가능하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.076.0",
+          "language": "fr",
+          "displayWord": "POSSIBLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.impossible",
+      "pair": {
+        "hint": "Kan ikke lade sig gøre under de givne forhold.",
+        "vagueHint": "Ingen af de tilgængelige måder kan føre til målet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.063.0",
+          "language": "ja",
+          "displayWord": "ふかのう",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.077.0",
+          "language": "sv",
+          "displayWord": "OMÖJLIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.077.0",
+          "language": "en",
+          "displayWord": "IMPOSSIBLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.076.0",
+          "language": "sr",
+          "displayWord": "НЕМОГУЋ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.077.0",
+          "language": "de",
+          "displayWord": "UNMÖGLICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.077.0",
+          "language": "es",
+          "displayWord": "IMPOSIBLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.071.0",
+          "language": "zh-Hans",
+          "displayWord": "不可能",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.069.0",
+          "language": "ko",
+          "displayWord": "불가능하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.077.0",
+          "language": "fr",
+          "displayWord": "IMPOSSIBLE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.unusual",
+      "pair": {
+        "hint": "Forekommer sjældent eller afviger fra det sædvanlige.",
+        "vagueHint": "Man møder kun meget sjældent noget lignende."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.064.0",
+          "language": "ja",
+          "displayWord": "めずらしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.079.0",
+          "language": "sv",
+          "displayWord": "OVANLIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.079.0",
+          "language": "en",
+          "displayWord": "UNUSUAL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.078.0",
+          "language": "sr",
+          "displayWord": "НЕОБИЧАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.079.0",
+          "language": "de",
+          "displayWord": "UNGEWÖHNLICH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.079.0",
+          "language": "es",
+          "displayWord": "INUSUAL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.073.0",
+          "language": "zh-Hans",
+          "displayWord": "罕见",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.071.0",
+          "language": "ko",
+          "displayWord": "드물다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.079.0",
+          "language": "fr",
+          "displayWord": "INHABITUEL",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.known",
+      "pair": {
+        "hint": "Er kendt, genkendelig eller berømt i disse ords betydningsområde.",
+        "vagueHint": "Mange har hørt navnet før og ved, hvem eller hvad der menes."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.065.0",
+          "language": "ja",
+          "displayWord": "ゆうめい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.080.0",
+          "language": "sv",
+          "displayWord": "KÄND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.080.0",
+          "language": "en",
+          "displayWord": "KNOWN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.079.0",
+          "language": "sr",
+          "displayWord": "ПОЗНАТ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.080.0",
+          "language": "de",
+          "displayWord": "BEKANNT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.080.0",
+          "language": "es",
+          "displayWord": "CONOCIDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.074.0",
+          "language": "zh-Hans",
+          "displayWord": "知名",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.072.0",
+          "language": "ko",
+          "displayWord": "유명하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.080.0",
+          "language": "fr",
+          "displayWord": "CONNU",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.unknown",
+      "pair": {
+        "hint": "Er ikke kendt eller har ikke opnået berømmelse i disse betydninger.",
+        "vagueHint": "Navnet giver ikke genkendelse og er ikke et berømt navn."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.066.0",
+          "language": "ja",
+          "displayWord": "むめい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.081.0",
+          "language": "sv",
+          "displayWord": "OKÄND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.081.0",
+          "language": "en",
+          "displayWord": "UNKNOWN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.080.0",
+          "language": "sr",
+          "displayWord": "НЕПОЗНАТ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.081.0",
+          "language": "de",
+          "displayWord": "UNBEKANNT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.081.0",
+          "language": "es",
+          "displayWord": "DESCONOCIDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.075.0",
+          "language": "zh-Hans",
+          "displayWord": "不知名",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.081.0",
+          "language": "fr",
+          "displayWord": "INCONNU",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.nearby",
+      "pair": {
+        "hint": "Ligger i kort afstand fra det sted, man tager udgangspunkt i.",
+        "vagueHint": "Man kan nå stedet uden at rejse ret langt."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.067.0",
+          "language": "ja",
+          "displayWord": "ちかい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.082.0",
+          "language": "sv",
+          "displayWord": "NÄRBELÄGEN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.082.0",
+          "language": "en",
+          "displayWord": "NEARBY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.081.0",
+          "language": "sr",
+          "displayWord": "ОБЛИЖЊИ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.082.0",
+          "language": "de",
+          "displayWord": "NAHEGELEGEN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.082.0",
+          "language": "es",
+          "displayWord": "CERCANO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.073.0",
+          "language": "ko",
+          "displayWord": "가깝다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.082.0",
+          "language": "fr",
+          "displayWord": "PROCHE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.distant",
+      "pair": {
+        "hint": "Ligger i stor afstand fra udgangspunktet.",
+        "vagueHint": "Stedet kræver en lang rejse at nå frem til."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.068.0",
+          "language": "ja",
+          "displayWord": "とおい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.083.0",
+          "language": "sv",
+          "displayWord": "AVLÄGSEN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.083.0",
+          "language": "en",
+          "displayWord": "DISTANT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.082.0",
+          "language": "sr",
+          "displayWord": "ДАЛЕК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.083.0",
+          "language": "de",
+          "displayWord": "ENTFERNT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.083.0",
+          "language": "es",
+          "displayWord": "LEJANO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.076.0",
+          "language": "zh-Hans",
+          "displayWord": "遥远",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.074.0",
+          "language": "ko",
+          "displayWord": "멀다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.083.0",
+          "language": "fr",
+          "displayWord": "LOINTAIN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.fresh",
+      "pair": {
+        "hint": "Er nyligt fremstillet eller har bevaret sin friske tilstand.",
+        "vagueHint": "Brødet er lige bagt og har ikke ligget længe."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.069.0",
+          "language": "ja",
+          "displayWord": "しんせん",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.084.0",
+          "language": "sv",
+          "displayWord": "FÄRSK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.084.0",
+          "language": "en",
+          "displayWord": "FRESH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.083.0",
+          "language": "sr",
+          "displayWord": "СВЕЖ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.084.0",
+          "language": "de",
+          "displayWord": "FRISCH",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.084.0",
+          "language": "es",
+          "displayWord": "RECIÉN HECHO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.077.0",
+          "language": "zh-Hans",
+          "displayWord": "新鲜",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.075.0",
+          "language": "ko",
+          "displayWord": "신선하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.084.0",
+          "language": "fr",
+          "displayWord": "FRAIS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.sweet",
+      "pair": {
+        "hint": "Har en smag som sukker eller honning.",
+        "vagueHint": "Smagen minder om honning frem for citron eller saltvand."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.070.0",
+          "language": "ja",
+          "displayWord": "あまい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.086.0",
+          "language": "sv",
+          "displayWord": "SÖT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.086.0",
+          "language": "en",
+          "displayWord": "SWEET",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.085.0",
+          "language": "sr",
+          "displayWord": "СЛАДАК",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.086.0",
+          "language": "de",
+          "displayWord": "SÜẞ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.086.0",
+          "language": "es",
+          "displayWord": "DULCE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.079.0",
+          "language": "zh-Hans",
+          "displayWord": "甜",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.076.0",
+          "language": "ko",
+          "displayWord": "달다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.086.0",
+          "language": "fr",
+          "displayWord": "SUCRÉ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.sour",
+      "pair": {
+        "hint": "Har en syrlig smag som citron.",
+        "vagueHint": "En bid citron kan få munden til at trække sig sammen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.071.0",
+          "language": "ja",
+          "displayWord": "すっぱい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.087.0",
+          "language": "sv",
+          "displayWord": "SUR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.087.0",
+          "language": "en",
+          "displayWord": "SOUR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.086.0",
+          "language": "sr",
+          "displayWord": "КИСЕО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.087.0",
+          "language": "de",
+          "displayWord": "SAUER",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.087.0",
+          "language": "es",
+          "displayWord": "ÁCIDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.080.0",
+          "language": "zh-Hans",
+          "displayWord": "酸",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.077.0",
+          "language": "ko",
+          "displayWord": "시다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.087.0",
+          "language": "fr",
+          "displayWord": "ACIDE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.salty",
+      "pair": {
+        "hint": "Har en tydelig smag som havvand eller køkkenets hvide mineralske krydderi.",
+        "vagueHint": "Smagen minder om havvand frem for sukker."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.072.0",
+          "language": "ja",
+          "displayWord": "しょっぱい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.088.0",
+          "language": "sv",
+          "displayWord": "SALT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.088.0",
+          "language": "en",
+          "displayWord": "SALTY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.087.0",
+          "language": "sr",
+          "displayWord": "СЛАН",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.088.0",
+          "language": "de",
+          "displayWord": "SALZIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.088.0",
+          "language": "es",
+          "displayWord": "SALADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.081.0",
+          "language": "zh-Hans",
+          "displayWord": "咸",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.078.0",
+          "language": "ko",
+          "displayWord": "짜다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.088.0",
+          "language": "fr",
+          "displayWord": "SALÉ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.unripe",
+      "pair": {
+        "hint": "Har endnu ikke nået den modenhed, som forventes.",
+        "vagueHint": "Frugten bør blive på planten lidt længere, før den spises."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.073.0",
+          "language": "ja",
+          "displayWord": "みじゅく",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.091.0",
+          "language": "sv",
+          "displayWord": "OMOGEN",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.091.0",
+          "language": "en",
+          "displayWord": "UNRIPE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.090.0",
+          "language": "sr",
+          "displayWord": "НЕЗРЕО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.091.0",
+          "language": "de",
+          "displayWord": "UNREIF",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.091.0",
+          "language": "es",
+          "displayWord": "INMADURO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.084.0",
+          "language": "zh-Hans",
+          "displayWord": "未熟",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.091.0",
+          "language": "fr",
+          "displayWord": "PAS MÛR",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjectival-expression"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.straight",
+      "pair": {
+        "hint": "Følger en ret linje uden bøjninger.",
+        "vagueHint": "Vejen peger samme vej hele tiden uden kurver."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.074.0",
+          "language": "ja",
+          "displayWord": "まっすぐ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.092.0",
+          "language": "sv",
+          "displayWord": "RAK",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.092.0",
+          "language": "en",
+          "displayWord": "STRAIGHT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.091.0",
+          "language": "sr",
+          "displayWord": "ПРАВ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.092.0",
+          "language": "de",
+          "displayWord": "GERADE",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.092.0",
+          "language": "es",
+          "displayWord": "RECTO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.085.0",
+          "language": "zh-Hans",
+          "displayWord": "直",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.080.0",
+          "language": "ko",
+          "displayWord": "곧다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.092.0",
+          "language": "fr",
+          "displayWord": "DROIT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.round",
+      "pair": {
+        "hint": "Har en buet form uden hjørner, som en cirkel eller kugle.",
+        "vagueHint": "En bold eller mønt mangler de skarpe hjørner fra en kasse."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.075.0",
+          "language": "ja",
+          "displayWord": "まるい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sv.adjective.094.0",
+          "language": "sv",
+          "displayWord": "RUND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.094.0",
+          "language": "en",
+          "displayWord": "ROUND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.093.0",
+          "language": "sr",
+          "displayWord": "ОКРУГАО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.094.0",
+          "language": "de",
+          "displayWord": "RUND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.094.0",
+          "language": "es",
+          "displayWord": "REDONDO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.087.0",
+          "language": "zh-Hans",
+          "displayWord": "圆",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.081.0",
+          "language": "ko",
+          "displayWord": "둥글다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.094.0",
+          "language": "fr",
+          "displayWord": "ROND",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.square",
+      "pair": {
+        "hint": "Har i den tilsigtede betydning fire lige sider og fire rette vinkler.",
+        "vagueHint": "Tænk på en figur med samme form som et kvadratisk gulvfelt."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.076.0",
+          "language": "ja",
+          "displayWord": "しかくい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.tasty",
+      "pair": {
+        "hint": "Har en smag, man nyder.",
+        "vagueHint": "Maden giver lyst til endnu en bid."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.077.0",
+          "language": "ja",
+          "displayWord": "おいしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.085.0",
+          "language": "ko",
+          "displayWord": "맛있다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.bad-taste",
+      "pair": {
+        "hint": "Har en smag, man ikke bryder sig om.",
+        "vagueHint": "Den næste bid frister ikke, fordi smagen skuffer."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.078.0",
+          "language": "ja",
+          "displayWord": "まずい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.086.0",
+          "language": "ko",
+          "displayWord": "맛없다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.red",
+      "pair": {
+        "hint": "Farven fra modne jordbær eller et stoplys.",
+        "vagueHint": "Farven på et stopskilt passer, når man ser bort fra den hvide skrift."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.079.0",
+          "language": "ja",
+          "displayWord": "あかい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.blue",
+      "pair": {
+        "hint": "Farven fra en klar daghimmel i denne betydning.",
+        "vagueHint": "Se op en skyfri dag for at finde farven."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.080.0",
+          "language": "ja",
+          "displayWord": "あおい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.white",
+      "pair": {
+        "hint": "Farven fra nyfalden sne.",
+        "vagueHint": "Et stykke rent, utrykt papir har typisk denne farve."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.081.0",
+          "language": "ja",
+          "displayWord": "しろい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.black",
+      "pair": {
+        "hint": "Den mørkeste almindelige farve, som kul.",
+        "vagueHint": "Tænk på kullets overflade frem for sneens."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.082.0",
+          "language": "ja",
+          "displayWord": "くろい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.yellow",
+      "pair": {
+        "hint": "Farven fra citronens skal eller en moden banan.",
+        "vagueHint": "Den modne banans skal viser farven, før den bliver brun."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.083.0",
+          "language": "ja",
+          "displayWord": "きいろい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.spicy",
+      "pair": {
+        "hint": "Har en brændende styrke fra krydderier.",
+        "vagueHint": "Chili giver en varmende fornemmelse i munden uden at madens temperatur behøver være høj."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.084.0",
+          "language": "ja",
+          "displayWord": "からい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.bitter",
+      "pair": {
+        "hint": "Har en smag som usødet kaffe eller grapefrugtens hvide hinder.",
+        "vagueHint": "Kaffen uden sukker giver en anden eftersmag end citron eller honning."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.085.0",
+          "language": "ja",
+          "displayWord": "にがい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.interesting",
+      "pair": {
+        "hint": "Vækker nysgerrighed og fastholder opmærksomheden.",
+        "vagueHint": "Historien giver lyst til at finde ud af, hvad der sker bagefter."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.086.0",
+          "language": "ja",
+          "displayWord": "おもしろい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.087.0",
+          "language": "ko",
+          "displayWord": "재미있다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.boring",
+      "pair": {
+        "hint": "Fastholder ikke interessen eller opmærksomheden.",
+        "vagueHint": "Tiden føles lang, og man har svært ved at engagere sig."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.087.0",
+          "language": "ja",
+          "displayWord": "つまらない",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.088.0",
+          "language": "ko",
+          "displayWord": "재미없다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.busy",
+      "pair": {
+        "hint": "Er optaget af mange gøremål.",
+        "vagueHint": "Kalenderen er fuld, og der er meget, som skal nås."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.088.0",
+          "language": "ja",
+          "displayWord": "いそがしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.089.0",
+          "language": "ko",
+          "displayWord": "바쁘다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.free-time",
+      "pair": {
+        "hint": "Har tid til rådighed uden mange gøremål.",
+        "vagueHint": "Kalenderen har en ledig stund til noget, man selv vælger."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.089.0",
+          "language": "ja",
+          "displayWord": "ひま",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.090.0",
+          "language": "ko",
+          "displayWord": "한가하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.sleepy",
+      "pair": {
+        "hint": "Har lyst eller trang til søvn.",
+        "vagueHint": "Øjenlågene bliver tunge, og en lur virker fristende."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.090.0",
+          "language": "ja",
+          "displayWord": "ねむい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.091.0",
+          "language": "ko",
+          "displayWord": "졸리다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.painful",
+      "pair": {
+        "hint": "Gør ondt eller beskriver oplevet smerte.",
+        "vagueHint": "Det ømme sted får personen til at sige av."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.091.0",
+          "language": "ja",
+          "displayWord": "いたい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.wanted",
+      "pair": {
+        "hint": "Beskriver noget, som personen ønsker at have.",
+        "vagueHint": "Genstanden står på ønskelisten, fordi personen gerne vil have den."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.092.0",
+          "language": "ja",
+          "displayWord": "ほしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.beautiful",
+      "pair": {
+        "hint": "Opleves som smuk eller æstetisk tiltalende.",
+        "vagueHint": "Synet giver glæde på grund af udseendet eller skønheden."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.093.0",
+          "language": "ja",
+          "displayWord": "うつくしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.094.0",
+          "language": "ko",
+          "displayWord": "아름답다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.wonderful",
+      "pair": {
+        "hint": "Opleves som særlig god eller fremragende.",
+        "vagueHint": "Oplevelsen giver anledning til stor begejstring."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.094.0",
+          "language": "ja",
+          "displayWord": "すばらしい",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.095.0",
+          "language": "ko",
+          "displayWord": "훌륭하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.stylish",
+      "pair": {
+        "hint": "Har et flot eller tiltalende udtryk i stil og fremtoning.",
+        "vagueHint": "Tøjet og udtrykket får personen til at tage sig godt ud."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.095.0",
+          "language": "ja",
+          "displayWord": "すてき",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.096.0",
+          "language": "ko",
+          "displayWord": "멋지다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.precious",
+      "pair": {
+        "hint": "Har stor betydning eller personlig værdi.",
+        "vagueHint": "Gaven kan være uvurderlig for modtageren, selv om den ikke kostede meget."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.096.0",
+          "language": "ja",
+          "displayWord": "たいせつ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.097.0",
+          "language": "ko",
+          "displayWord": "소중하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.convenient",
+      "pair": {
+        "hint": "Er praktisk og nem at bruge i situationen.",
+        "vagueHint": "Løsningen gør hverdagens opgave lettere at klare."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.097.0",
+          "language": "ja",
+          "displayWord": "べんり",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.098.0",
+          "language": "ko",
+          "displayWord": "편리하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.inconvenient",
+      "pair": {
+        "hint": "Er upraktisk eller besværlig i situationen.",
+        "vagueHint": "Løsningen skaber ekstra besvær i hverdagen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.098.0",
+          "language": "ja",
+          "displayWord": "ふべん",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.099.0",
+          "language": "ko",
+          "displayWord": "불편하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.sturdy",
+      "pair": {
+        "hint": "Er robust og kan holde til belastning.",
+        "vagueHint": "Stolen giver ikke let efter, når nogen sætter sig på den."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.adjective.099.0",
+          "language": "ja",
+          "displayWord": "じょうぶ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "na-adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.100.0",
+          "language": "ko",
+          "displayWord": "튼튼하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.elderly",
+      "pair": {
+        "hint": "Er kommet langt frem i livet.",
+        "vagueHint": "Personen har mange leveår bag sig."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.sv.adjective.023.0",
+          "language": "sv",
+          "displayWord": "ÅLDRIG",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.023.0",
+          "language": "en",
+          "displayWord": "ELDERLY",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.023.0",
+          "language": "sr",
+          "displayWord": "ОСТАРЕО",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.023.0",
+          "language": "de",
+          "displayWord": "BETAGT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.023.0",
+          "language": "es",
+          "displayWord": "ANCIANO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.023.0",
+          "language": "zh-Hans",
+          "displayWord": "年迈",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.adjective.023.0",
+          "language": "ko",
+          "displayWord": "연로하다",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.023.0",
+          "language": "fr",
+          "displayWord": "ÂGÉ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    },
+    {
+      "clueSetId": "adjective.wet",
+      "pair": {
+        "hint": "Har vand eller anden væske på eller i sig.",
+        "vagueHint": "Regnen har efterladt dråber på tøjet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.sv.adjective.026.0",
+          "language": "sv",
+          "displayWord": "VÅT",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.en.adjective.026.0",
+          "language": "en",
+          "displayWord": "WET",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.sr.adjective.026.0",
+          "language": "sr",
+          "displayWord": "МОКАР",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.de.adjective.026.0",
+          "language": "de",
+          "displayWord": "NASS",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.es.adjective.026.0",
+          "language": "es",
+          "displayWord": "MOJADO",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.adjective.026.0",
+          "language": "zh-Hans",
+          "displayWord": "湿",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        },
+        {
+          "entryId": "wordclass.20261101.fr.adjective.026.0",
+          "language": "fr",
+          "displayWord": "MOUILLÉ",
+          "exercisePrompt": "___",
+          "partOfSpeech": "adjective"
+        }
+      ]
+    }
+  ]
+}

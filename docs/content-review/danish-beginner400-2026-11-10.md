@@ -1,0 +1,9 @@
+# Danskt nybörjarmål – 2026-11-10T20:00:51.688813Z
+
+400 distinkta ord i standardurvalet Lätt är verifierade med den faktiska gemensamma urvalsfunktionen.400 övningsposter ger400 unika primära svar. Sex separata Babblarna-undantag ingår inte. Hela banken har1486 danska poster och1480 exakta ordinarie nivåbeslut(417 Lätt/596 Medel/467 Svår);kanoniska Lätt-totalen är inte samma sak som standardurvalet.
+
+Två delblock från6eb341b ger70 nya poster/primära svar:29 Lätt/37 Medel/4 Svår.70 inhemska+770 främmande direkt/vag-par är författade,840 uppslagsriktningar för nytt innehåll.0 nya grammatikövningar,0 ändrade/borttagna gamla poster,0 äldre nivåändringar. Substantiv,infinitiver,lägesord och egenskapsord har självständiga danska betydelse-/nivåbedömningar i content/source/danish-88.json och danish-89.json. GÆR,SÅR,OVN och TIE visar att kort stavning inte automatiskt ger Lätt. HAVE duplicerades inte som verbsvar.
+
+40 tester i17 hela riktade filer och22 historiska bevarandekontroller passerar. Den verkliga exerciseHint-funktionen löser17832 kombinationer(1486 poster×12 språk),var och en med båda ledtrådarna. Alla1486 spelord klarar danskt runtime-alfabet. Detta är teknisk helbanksverifiering,inte en ny extern språkattest för alla gamla par. Innehålls-/produktionsbygge,TypeScript och faktisk SW-offlinekontroll passerar.
+
+Danskan är inte klar. Full ursprunglig ord-/tematäckning,precisa semantiska länkar och17 ännu inte individuellt avgjorda genusfält återstår.145 grupper/298 olänkade sammanhang är granskningsköer,inte bevisade saknade danska ord. Hela produktöversynen,verklig uppläsning,enheter,webbläsare och tidigare meny/RPC-kontroller är fortfarande öppna. Isländska börjar först efter kvarvarande oberoende danskt innehåll. Cloudflare sköts separat och har inte kontrollerats här.

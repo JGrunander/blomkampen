@@ -1,0 +1,2659 @@
+{
+  "date": "2026-11-09",
+  "complete": false,
+  "entries": [],
+  "baselinePublishedBlob": "cebffd7956f9ffdc64d2503c0f19d1f235202a10",
+  "baselineAllLevelHash": "6fcd0ba585e0f36699fb14b3b559f77abc987626a6e54f5ae99aa97b49ce7de1",
+  "review": "60 original native CJK groups and300 sentences individually read. Chinese classifiers distinguish animals,books,long items,flat sheets,paired objects,containers,pieces,plants,large structures,vehicles,letters and granular units;explicitly limited to these examples,not universally exclusive choices. Japanese topic vs subject,goal vs direction,action-place/instrument/transport,company,attribution,addition,limits,comparison,non-exhaustive lists,question/shared/new-information endings;DAKE vs SHIKA with existing negation,BAKARI repeated predominance,HODO degree/extent. Korean coda-conditioned topic/subject/object forms,goal/time vs action place,neutral/colloquial/honorific recipient,attribution,company AND enumeration with coda distinction,addition,restriction,start/end,comparison/similarity. Preserve native accepted answers,prompts,classes,levels and script input modes. Existing alternative classifier/particle answers and pragmatic ambiguity remain open for whole-word review;no invented exclusive bans or Danish grammar copies.",
+  "sources": [
+    "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/pdf/nkt63_p14_15.pdf",
+    "https://www.jpf.go.jp/j/urawa/j_rsorcs/textbook/setsumei_pdf/setsumei12_4.pdf",
+    "https://www.irodori.jpf.go.jp/en/resources.html",
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=69714",
+    "https://krdict.korean.go.kr/eng/dicSearch/wordLinkViewPopup?ParaWordNo=69713&nation=eng&nationCode=6",
+    "https://dict.concised.moe.edu.tw/dictView.jsp?ID=17960&la=0&powerMode=0",
+    "https://dict.revised.moe.edu.tw/dictView.jsp?ID=1729&la=0&powerMode=0"
+  ],
+  "clueSets": [
+    {
+      "clueSetId": "rule.zh-Hans.classifier.0",
+      "pair": {
+        "hint": "Kinesisk tælleord til dyr som katte, fugle, får og tigre i disse eksempler.",
+        "vagueHint": "Dyrene tælles enkeltvis, uanset om de går på græsset eller sidder i et træ."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.000.0",
+          "language": "zh-Hans",
+          "displayWord": "只",
+          "exercisePrompt": "一___猫。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.000.1",
+          "language": "zh-Hans",
+          "displayWord": "只",
+          "exercisePrompt": "小猫跑来了。草地上有两___猫。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.000.2",
+          "language": "zh-Hans",
+          "displayWord": "只",
+          "exercisePrompt": "树上有一___鸟。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.000.3",
+          "language": "zh-Hans",
+          "displayWord": "只",
+          "exercisePrompt": "草地上有三___羊。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.000.4",
+          "language": "zh-Hans",
+          "displayWord": "只",
+          "exercisePrompt": "我看见两___老虎。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.1",
+      "pair": {
+        "hint": "Kinesisk tælleord til bøger og andre indbundne udgivelser.",
+        "vagueHint": "Ordbogen, lærebogen og romanen har sider samlet mellem omslag."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.001.0",
+          "language": "zh-Hans",
+          "displayWord": "本",
+          "exercisePrompt": "两___书。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.001.1",
+          "language": "zh-Hans",
+          "displayWord": "本",
+          "exercisePrompt": "这部小说读完了，再借一___书。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.001.2",
+          "language": "zh-Hans",
+          "displayWord": "本",
+          "exercisePrompt": "桌上有一___字典。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.001.3",
+          "language": "zh-Hans",
+          "displayWord": "本",
+          "exercisePrompt": "请带两___教材。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.001.4",
+          "language": "zh-Hans",
+          "displayWord": "本",
+          "exercisePrompt": "我买了三___小说。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.2",
+      "pair": {
+        "hint": "Kinesisk tælleord til fisk, langstrakte ting og her også hunde.",
+        "vagueHint": "Fisken, bukserne og stien deler et tælleord, som også kan bruges til hunden."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.002.0",
+          "language": "zh-Hans",
+          "displayWord": "条",
+          "exercisePrompt": "一___鱼。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.002.1",
+          "language": "zh-Hans",
+          "displayWord": "条",
+          "exercisePrompt": "鱼在水里游。池塘里有三___鱼。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.002.2",
+          "language": "zh-Hans",
+          "displayWord": "条",
+          "exercisePrompt": "我有一___裤子。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.002.3",
+          "language": "zh-Hans",
+          "displayWord": "条",
+          "exercisePrompt": "河边有一___小路。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.002.4",
+          "language": "zh-Hans",
+          "displayWord": "条",
+          "exercisePrompt": "门口有两___狗。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.3",
+      "pair": {
+        "hint": "Et almindeligt kinesisk tælleord, her til frugt og æg.",
+        "vagueHint": "Æbler, pærer, appelsiner og æg tælles med den generelle form i denne opgave."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.003.0",
+          "language": "zh-Hans",
+          "displayWord": "个",
+          "exercisePrompt": "一___苹果。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.003.1",
+          "language": "zh-Hans",
+          "displayWord": "个",
+          "exercisePrompt": "盘子里放着两___圆圆的苹果。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.003.2",
+          "language": "zh-Hans",
+          "displayWord": "个",
+          "exercisePrompt": "我吃了一___梨。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.003.3",
+          "language": "zh-Hans",
+          "displayWord": "个",
+          "exercisePrompt": "她买了两___橙子。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.003.4",
+          "language": "zh-Hans",
+          "displayWord": "个",
+          "exercisePrompt": "盒子里有三___鸡蛋。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.4",
+      "pair": {
+        "hint": "Kinesisk tælleord til flade ark og lignende genstande.",
+        "vagueHint": "Papiret, fotografiet, billetten og kortet har en bred, flad overflade."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.004.0",
+          "language": "zh-Hans",
+          "displayWord": "张",
+          "exercisePrompt": "一___纸。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.004.1",
+          "language": "zh-Hans",
+          "displayWord": "张",
+          "exercisePrompt": "我要画画，请给我一___白纸。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.004.2",
+          "language": "zh-Hans",
+          "displayWord": "张",
+          "exercisePrompt": "墙上贴着一___照片。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.004.3",
+          "language": "zh-Hans",
+          "displayWord": "张",
+          "exercisePrompt": "我买了两___车票。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.004.4",
+          "language": "zh-Hans",
+          "displayWord": "张",
+          "exercisePrompt": "请给我一___地图。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.5",
+      "pair": {
+        "hint": "Kinesisk tælleord til slanke genstande som skriveredskaber og lys.",
+        "vagueHint": "Blyanten, fyldepennen og stearinlyset har lange, smalle former."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.005.0",
+          "language": "zh-Hans",
+          "displayWord": "支",
+          "exercisePrompt": "一___铅笔。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.005.1",
+          "language": "zh-Hans",
+          "displayWord": "支",
+          "exercisePrompt": "笔盒里有两___长长的铅笔。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.005.2",
+          "language": "zh-Hans",
+          "displayWord": "支",
+          "exercisePrompt": "他拿着一___钢笔。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.005.3",
+          "language": "zh-Hans",
+          "displayWord": "支",
+          "exercisePrompt": "桌上有三___蜡烛。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.005.4",
+          "language": "zh-Hans",
+          "displayWord": "支",
+          "exercisePrompt": "我买了一___毛笔。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.6",
+      "pair": {
+        "hint": "Kinesisk tælleord brugt her til stole og genstande med greb eller lukkemekanisme.",
+        "vagueHint": "Stolen, hængelåsen, paraplyen og saksen hører til den samme skrevne tællegruppe."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.006.0",
+          "language": "zh-Hans",
+          "displayWord": "把",
+          "exercisePrompt": "一___椅子。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.006.1",
+          "language": "zh-Hans",
+          "displayWord": "把",
+          "exercisePrompt": "桌子旁边放着四___椅子。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.006.2",
+          "language": "zh-Hans",
+          "displayWord": "把",
+          "exercisePrompt": "门上有一___锁。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.006.3",
+          "language": "zh-Hans",
+          "displayWord": "把",
+          "exercisePrompt": "雨天带一___伞。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.006.4",
+          "language": "zh-Hans",
+          "displayWord": "把",
+          "exercisePrompt": "请拿一___剪刀。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.7",
+      "pair": {
+        "hint": "Kinesisk tælleord til tøjstykker, enkeltsager og her bagagestykker.",
+        "vagueHint": "En frakke kan tælles enkeltvis, ligesom en god gerning eller en del af bagagen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.007.0",
+          "language": "zh-Hans",
+          "displayWord": "件",
+          "exercisePrompt": "一___衣服。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.007.1",
+          "language": "zh-Hans",
+          "displayWord": "件",
+          "exercisePrompt": "天气冷了，再穿一___外套。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.007.2",
+          "language": "zh-Hans",
+          "displayWord": "件",
+          "exercisePrompt": "我穿着一___外套。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.007.3",
+          "language": "zh-Hans",
+          "displayWord": "件",
+          "exercisePrompt": "今天做了一___好事。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.007.4",
+          "language": "zh-Hans",
+          "displayWord": "件",
+          "exercisePrompt": "箱子里有两___行李。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.8",
+      "pair": {
+        "hint": "Kinesisk tælleord til et par, hvor to dele hører sammen.",
+        "vagueHint": "Venstre og højre sko regnes sammen; spisepindene bruges også to ad gangen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.008.0",
+          "language": "zh-Hans",
+          "displayWord": "双",
+          "exercisePrompt": "一___鞋。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.008.1",
+          "language": "zh-Hans",
+          "displayWord": "双",
+          "exercisePrompt": "左脚一只，右脚一只，合起来是一___鞋。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.008.2",
+          "language": "zh-Hans",
+          "displayWord": "双",
+          "exercisePrompt": "我有一___袜子。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.008.3",
+          "language": "zh-Hans",
+          "displayWord": "双",
+          "exercisePrompt": "桌上放着一___筷子。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.008.4",
+          "language": "zh-Hans",
+          "displayWord": "双",
+          "exercisePrompt": "冬天戴一___手套。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.9",
+      "pair": {
+        "hint": "Kinesisk mængdeord for indholdet i en kop eller et glas.",
+        "vagueHint": "Vand, te, juice og kaffe serveres i hver sin drikkebeholder."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.009.0",
+          "language": "zh-Hans",
+          "displayWord": "杯",
+          "exercisePrompt": "一___水。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.009.1",
+          "language": "zh-Hans",
+          "displayWord": "杯",
+          "exercisePrompt": "口渴了，请端给我一___水。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.009.2",
+          "language": "zh-Hans",
+          "displayWord": "杯",
+          "exercisePrompt": "请给我一___茶。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.009.3",
+          "language": "zh-Hans",
+          "displayWord": "杯",
+          "exercisePrompt": "他喝了一___果汁。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.009.4",
+          "language": "zh-Hans",
+          "displayWord": "杯",
+          "exercisePrompt": "她端来两___咖啡。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.10",
+      "pair": {
+        "hint": "Kinesisk mængdeord for indholdet i en skål.",
+        "vagueHint": "Ris, nudler, suppe og grød serveres i dybe spiseskåle."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.010.0",
+          "language": "zh-Hans",
+          "displayWord": "碗",
+          "exercisePrompt": "一___米饭。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.010.1",
+          "language": "zh-Hans",
+          "displayWord": "碗",
+          "exercisePrompt": "用餐具盛好米饭，我吃了一___饭。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.010.2",
+          "language": "zh-Hans",
+          "displayWord": "碗",
+          "exercisePrompt": "我吃了一___面条。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.010.3",
+          "language": "zh-Hans",
+          "displayWord": "碗",
+          "exercisePrompt": "他喝了一___汤。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.010.4",
+          "language": "zh-Hans",
+          "displayWord": "碗",
+          "exercisePrompt": "早上煮了两___粥。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.11",
+      "pair": {
+        "hint": "Kinesisk mængdeord for indholdet i en flaske.",
+        "vagueHint": "Mælk eller mineralvand er fyldt i en lang beholder med låg."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.011.0",
+          "language": "zh-Hans",
+          "displayWord": "瓶",
+          "exercisePrompt": "一___牛奶。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.011.1",
+          "language": "zh-Hans",
+          "displayWord": "瓶",
+          "exercisePrompt": "牛奶装在一个带盖的长容器里。我买了一___。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.011.2",
+          "language": "zh-Hans",
+          "displayWord": "瓶",
+          "exercisePrompt": "买一___果汁。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.011.3",
+          "language": "zh-Hans",
+          "displayWord": "瓶",
+          "exercisePrompt": "桌上放着一___矿泉水。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.011.4",
+          "language": "zh-Hans",
+          "displayWord": "瓶",
+          "exercisePrompt": "她拿来一___汽水。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.12",
+      "pair": {
+        "hint": "Kinesisk tælleord til et stykke eller en blok af noget.",
+        "vagueHint": "En sten, et stykke kage, et viskelæder og chokolade kan tælles som enkelte stykker."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.012.0",
+          "language": "zh-Hans",
+          "displayWord": "块",
+          "exercisePrompt": "一___石头。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.012.1",
+          "language": "zh-Hans",
+          "displayWord": "块",
+          "exercisePrompt": "路上有几___硬硬的石头。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.012.2",
+          "language": "zh-Hans",
+          "displayWord": "块",
+          "exercisePrompt": "我吃了一___蛋糕。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.012.3",
+          "language": "zh-Hans",
+          "displayWord": "块",
+          "exercisePrompt": "他买了一___橡皮。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.012.4",
+          "language": "zh-Hans",
+          "displayWord": "块",
+          "exercisePrompt": "桌上有一___巧克力。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.13",
+      "pair": {
+        "hint": "Kinesisk tælleord til tynde dele, skiver eller fladelignende enheder.",
+        "vagueHint": "Bladet, brødskiven, skyen og skiven af vandmelon fremhæves som flade dele."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.013.0",
+          "language": "zh-Hans",
+          "displayWord": "片",
+          "exercisePrompt": "一___叶子。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.013.1",
+          "language": "zh-Hans",
+          "displayWord": "片",
+          "exercisePrompt": "风一吹，一___小小的叶子落下来。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.013.2",
+          "language": "zh-Hans",
+          "displayWord": "片",
+          "exercisePrompt": "给我一___面包。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.013.3",
+          "language": "zh-Hans",
+          "displayWord": "片",
+          "exercisePrompt": "天空飘来一___云。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.013.4",
+          "language": "zh-Hans",
+          "displayWord": "片",
+          "exercisePrompt": "我切下一___西瓜。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.14",
+      "pair": {
+        "hint": "Kinesisk tælleord til blomster og blomsterlignende skyer.",
+        "vagueHint": "Rosen, krysantemummen og den hvide sky får samme tælleord her."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.014.0",
+          "language": "zh-Hans",
+          "displayWord": "朵",
+          "exercisePrompt": "一___花。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.014.1",
+          "language": "zh-Hans",
+          "displayWord": "朵",
+          "exercisePrompt": "花园里开了三___红花。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.014.2",
+          "language": "zh-Hans",
+          "displayWord": "朵",
+          "exercisePrompt": "天上飘着一___白云。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.014.3",
+          "language": "zh-Hans",
+          "displayWord": "朵",
+          "exercisePrompt": "桌上放着一___玫瑰。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.014.4",
+          "language": "zh-Hans",
+          "displayWord": "朵",
+          "exercisePrompt": "花瓶里插着两___菊花。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.15",
+      "pair": {
+        "hint": "Kinesisk tælleord til individuelle planter med stamme eller rødder.",
+        "vagueHint": "Et træ, en fyr og et helt kålhoved betragtes som enkelte planter."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.015.0",
+          "language": "zh-Hans",
+          "displayWord": "棵",
+          "exercisePrompt": "一___树。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.015.1",
+          "language": "zh-Hans",
+          "displayWord": "棵",
+          "exercisePrompt": "院子里种了两___大树。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.015.2",
+          "language": "zh-Hans",
+          "displayWord": "棵",
+          "exercisePrompt": "院里有一___松树。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.015.3",
+          "language": "zh-Hans",
+          "displayWord": "棵",
+          "exercisePrompt": "田里长着一___白菜。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.015.4",
+          "language": "zh-Hans",
+          "displayWord": "棵",
+          "exercisePrompt": "我们种了两___果树。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.16",
+      "pair": {
+        "hint": "Kinesisk tælleord til store, stedfaste formationer og konstruktioner.",
+        "vagueHint": "Bjerget, broen, højhuset og templet står som store enheder i landskabet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.016.0",
+          "language": "zh-Hans",
+          "displayWord": "座",
+          "exercisePrompt": "一___山。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.016.1",
+          "language": "zh-Hans",
+          "displayWord": "座",
+          "exercisePrompt": "远处有三___高高的山。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.016.2",
+          "language": "zh-Hans",
+          "displayWord": "座",
+          "exercisePrompt": "城里有一___大桥。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.016.3",
+          "language": "zh-Hans",
+          "displayWord": "座",
+          "exercisePrompt": "远处有一___高楼。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.016.4",
+          "language": "zh-Hans",
+          "displayWord": "座",
+          "exercisePrompt": "山上有一___寺庙。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.17",
+      "pair": {
+        "hint": "Kinesisk tælleord til køretøjer med hjul.",
+        "vagueHint": "Bilen, cyklen, lastbilen og bussen tælles som hele transportmidler."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.017.0",
+          "language": "zh-Hans",
+          "displayWord": "辆",
+          "exercisePrompt": "一___汽车。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.017.1",
+          "language": "zh-Hans",
+          "displayWord": "辆",
+          "exercisePrompt": "停车场停着五___汽车。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.017.2",
+          "language": "zh-Hans",
+          "displayWord": "辆",
+          "exercisePrompt": "门口有一___自行车。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.017.3",
+          "language": "zh-Hans",
+          "displayWord": "辆",
+          "exercisePrompt": "路上开来两___卡车。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.017.4",
+          "language": "zh-Hans",
+          "displayWord": "辆",
+          "exercisePrompt": "我们坐一___公共汽车。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.18",
+      "pair": {
+        "hint": "Kinesisk tælleord til breve og beskeder af brevtypen.",
+        "vagueHint": "En hilsen bliver sendt til en modtager, på papir eller som en elektronisk besked."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.018.0",
+          "language": "zh-Hans",
+          "displayWord": "封",
+          "exercisePrompt": "一___信。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.018.1",
+          "language": "zh-Hans",
+          "displayWord": "封",
+          "exercisePrompt": "写好后装进纸袋，写上地址，寄出了一___信。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.018.2",
+          "language": "zh-Hans",
+          "displayWord": "封",
+          "exercisePrompt": "我收到一___邮件。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.018.3",
+          "language": "zh-Hans",
+          "displayWord": "封",
+          "exercisePrompt": "他寄来一___感谢信。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.018.4",
+          "language": "zh-Hans",
+          "displayWord": "封",
+          "exercisePrompt": "妈妈写了一___家书。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.zh-Hans.classifier.19",
+      "pair": {
+        "hint": "Kinesisk tælleord til små korn- eller rundagtige enheder, også fjerne stjerner.",
+        "vagueHint": "Slikstykket, tanden og frøet tælles enkeltvis; himlens lyspunkter gør det samme."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.019.0",
+          "language": "zh-Hans",
+          "displayWord": "颗",
+          "exercisePrompt": "一___星星。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.019.1",
+          "language": "zh-Hans",
+          "displayWord": "颗",
+          "exercisePrompt": "夜空中有许多亮亮的星星，我数到十___。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.019.2",
+          "language": "zh-Hans",
+          "displayWord": "颗",
+          "exercisePrompt": "嘴里掉了一___牙。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.019.3",
+          "language": "zh-Hans",
+          "displayWord": "颗",
+          "exercisePrompt": "我吃了一___糖。",
+          "partOfSpeech": "classifier"
+        },
+        {
+          "entryId": "wordclass.20261101.zh-Hans.classifier.019.4",
+          "language": "zh-Hans",
+          "displayWord": "颗",
+          "exercisePrompt": "地里埋了一___种子。",
+          "partOfSpeech": "classifier"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.0",
+      "pair": {
+        "hint": "Japansk emnemarkør, udtalt wa i disse sætninger.",
+        "vagueHint": "Sætningen fortæller videre om mig, denne bog eller dagen i dag."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.000.0",
+          "language": "ja",
+          "displayWord": "は",
+          "exercisePrompt": "わたし___学生です。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.000.1",
+          "language": "ja",
+          "displayWord": "は",
+          "exercisePrompt": "自分のことを話します。わたし___パンが好きです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.000.2",
+          "language": "ja",
+          "displayWord": "は",
+          "exercisePrompt": "わたし___十歳です。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.000.3",
+          "language": "ja",
+          "displayWord": "は",
+          "exercisePrompt": "この本___おもしろいです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.000.4",
+          "language": "ja",
+          "displayWord": "は",
+          "exercisePrompt": "今日___月曜日です。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.1",
+      "pair": {
+        "hint": "Japansk markør for den, der findes, kommer eller udfører det beskrevne her.",
+        "vagueHint": "Katten findes, vennen kommer, og spørgsmålet søger personen, som kom."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.001.0",
+          "language": "ja",
+          "displayWord": "が",
+          "exercisePrompt": "ねこ___います。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.001.1",
+          "language": "ja",
+          "displayWord": "が",
+          "exercisePrompt": "友だち___来ました。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.001.2",
+          "language": "ja",
+          "displayWord": "が",
+          "exercisePrompt": "犬___ほえています。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.001.3",
+          "language": "ja",
+          "displayWord": "が",
+          "exercisePrompt": "雨___ふっています。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.001.4",
+          "language": "ja",
+          "displayWord": "が",
+          "exercisePrompt": "だれ___来ましたか。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.2",
+      "pair": {
+        "hint": "Japansk objektmarkør efter det, handlingen retter sig mod.",
+        "vagueHint": "Brødet spises, bogen læses, og vandet drikkes."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.002.0",
+          "language": "ja",
+          "displayWord": "を",
+          "exercisePrompt": "パン___食べます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.002.1",
+          "language": "ja",
+          "displayWord": "を",
+          "exercisePrompt": "本___読みます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.002.2",
+          "language": "ja",
+          "displayWord": "を",
+          "exercisePrompt": "水___飲みます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.002.3",
+          "language": "ja",
+          "displayWord": "を",
+          "exercisePrompt": "絵___かきます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.002.4",
+          "language": "ja",
+          "displayWord": "を",
+          "exercisePrompt": "歌___歌います。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.3",
+      "pair": {
+        "hint": "Japansk markør for mål, ankomst, placering ved en handling eller et bestemt tidspunkt her.",
+        "vagueHint": "Skolen nås, man sætter sig på stolen, eller klokken syv angiver tidspunktet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.003.0",
+          "language": "ja",
+          "displayWord": "に",
+          "exercisePrompt": "学校___着きます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.003.1",
+          "language": "ja",
+          "displayWord": "に",
+          "exercisePrompt": "ゴールは駅です。駅___着きました。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.003.2",
+          "language": "ja",
+          "displayWord": "に",
+          "exercisePrompt": "家___帰ります。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.003.3",
+          "language": "ja",
+          "displayWord": "に",
+          "exercisePrompt": "いす___すわります。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.003.4",
+          "language": "ja",
+          "displayWord": "に",
+          "exercisePrompt": "七時___起きます。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.4",
+      "pair": {
+        "hint": "Japansk retningsmarkør, udtalt e her.",
+        "vagueHint": "Bevægelsen peger mod nord, øst eller fremtiden; retningen er i fokus."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.004.0",
+          "language": "ja",
+          "displayWord": "へ",
+          "exercisePrompt": "北___進みます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.004.1",
+          "language": "ja",
+          "displayWord": "へ",
+          "exercisePrompt": "進む方向を示します。東___向かいます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.004.2",
+          "language": "ja",
+          "displayWord": "へ",
+          "exercisePrompt": "南___向かいます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.004.3",
+          "language": "ja",
+          "displayWord": "へ",
+          "exercisePrompt": "海のほう___進みます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.004.4",
+          "language": "ja",
+          "displayWord": "へ",
+          "exercisePrompt": "未来___歩みます。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.5",
+      "pair": {
+        "hint": "Japansk markør for handlingssted, redskab eller transportmiddel her.",
+        "vagueHint": "Legen foregår i parken, saksen bruges til arbejdet, og bussen til turen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.005.0",
+          "language": "ja",
+          "displayWord": "で",
+          "exercisePrompt": "公園___遊びます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.005.1",
+          "language": "ja",
+          "displayWord": "で",
+          "exercisePrompt": "図書館___読みます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.005.2",
+          "language": "ja",
+          "displayWord": "で",
+          "exercisePrompt": "教室___勉強します。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.005.3",
+          "language": "ja",
+          "displayWord": "で",
+          "exercisePrompt": "はさみ___切ります。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.005.4",
+          "language": "ja",
+          "displayWord": "で",
+          "exercisePrompt": "バス___行きます。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.6",
+      "pair": {
+        "hint": "Japansk markør for selskab eller en samtalepartner i disse eksempler.",
+        "vagueHint": "Vennen eller søsteren deltager sammen med personen; nogen taler med læreren."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.006.0",
+          "language": "ja",
+          "displayWord": "と",
+          "exercisePrompt": "友だち___遊びます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.006.1",
+          "language": "ja",
+          "displayWord": "と",
+          "exercisePrompt": "一人ではありません。妹___いっしょに行きます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.006.2",
+          "language": "ja",
+          "displayWord": "と",
+          "exercisePrompt": "兄___いっしょに帰ります。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.006.3",
+          "language": "ja",
+          "displayWord": "と",
+          "exercisePrompt": "先生___話します。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.006.4",
+          "language": "ja",
+          "displayWord": "と",
+          "exercisePrompt": "犬___さんぽします。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.7",
+      "pair": {
+        "hint": "Japansk forbindelse, der viser tilhørsforhold mellem to navneled.",
+        "vagueHint": "Bogen hører til mig, porten til skolen, og halen til katten."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.007.0",
+          "language": "ja",
+          "displayWord": "の",
+          "exercisePrompt": "わたし___本です。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.007.1",
+          "language": "ja",
+          "displayWord": "の",
+          "exercisePrompt": "母___かばんです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.007.2",
+          "language": "ja",
+          "displayWord": "の",
+          "exercisePrompt": "妹___くつです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.007.3",
+          "language": "ja",
+          "displayWord": "の",
+          "exercisePrompt": "学校___門です。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.007.4",
+          "language": "ja",
+          "displayWord": "の",
+          "exercisePrompt": "ねこ___しっぽです。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.8",
+      "pair": {
+        "hint": "Japansk tilføjelsesmarkør: det nævnte gælder også.",
+        "vagueHint": "Først omtales én person, ting eller handling; nu føjes en anden til."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.008.0",
+          "language": "ja",
+          "displayWord": "も",
+          "exercisePrompt": "兄が行きます。わたし___行きます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.008.1",
+          "language": "ja",
+          "displayWord": "も",
+          "exercisePrompt": "りんごが好きです。みかん___好きです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.008.2",
+          "language": "ja",
+          "displayWord": "も",
+          "exercisePrompt": "兄は十歳です。わたし___十歳です。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.008.3",
+          "language": "ja",
+          "displayWord": "も",
+          "exercisePrompt": "パンを食べます。ごはん___食べます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.008.4",
+          "language": "ja",
+          "displayWord": "も",
+          "exercisePrompt": "犬がいます。ねこ___います。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.9",
+      "pair": {
+        "hint": "Japansk markør for udgangspunkt i rum eller tid, også udsigtspunkt her.",
+        "vagueHint": "Turen starter ved huset eller stationen, og begyndelsestiden er klokken ni."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.009.0",
+          "language": "ja",
+          "displayWord": "から",
+          "exercisePrompt": "家___出ます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.009.1",
+          "language": "ja",
+          "displayWord": "から",
+          "exercisePrompt": "出発する所は学校です。学校___歩きます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.009.2",
+          "language": "ja",
+          "displayWord": "から",
+          "exercisePrompt": "駅___出発します。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.009.3",
+          "language": "ja",
+          "displayWord": "から",
+          "exercisePrompt": "九時___始めます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.009.4",
+          "language": "ja",
+          "displayWord": "から",
+          "exercisePrompt": "窓___外を見ます。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.10",
+      "pair": {
+        "hint": "Japansk markør for et endepunkt eller en grænse i rum eller tid.",
+        "vagueHint": "Stationen afslutter turen, klokken fem ventetiden, og sidste side læsningen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.010.0",
+          "language": "ja",
+          "displayWord": "まで",
+          "exercisePrompt": "駅___歩きます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.010.1",
+          "language": "ja",
+          "displayWord": "まで",
+          "exercisePrompt": "駅に着いたら止まります。駅___行きます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.010.2",
+          "language": "ja",
+          "displayWord": "まで",
+          "exercisePrompt": "家___走ります。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.010.3",
+          "language": "ja",
+          "displayWord": "まで",
+          "exercisePrompt": "五時___待ちます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.010.4",
+          "language": "ja",
+          "displayWord": "まで",
+          "exercisePrompt": "最後___読みます。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.11",
+      "pair": {
+        "hint": "Japansk markør efter det led, som noget sammenlignes med.",
+        "vagueHint": "Musen er sammenligningsgrundlaget for elefantens størrelse."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.011.0",
+          "language": "ja",
+          "displayWord": "より",
+          "exercisePrompt": "ぞうはねずみ___大きいです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.011.1",
+          "language": "ja",
+          "displayWord": "より",
+          "exercisePrompt": "ねずみと比べます。ねこはねずみ___大きいです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.011.2",
+          "language": "ja",
+          "displayWord": "より",
+          "exercisePrompt": "兄はわたし___背が高いです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.011.3",
+          "language": "ja",
+          "displayWord": "より",
+          "exercisePrompt": "今日は昨日___暑いです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.011.4",
+          "language": "ja",
+          "displayWord": "より",
+          "exercisePrompt": "電車は自転車___速いです。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.12",
+      "pair": {
+        "hint": "Japansk markør mellem eksempler i en liste, som ikke er udtømmende.",
+        "vagueHint": "Æbler og mandariner nævnes, men listen kan rumme flere ting."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.012.0",
+          "language": "ja",
+          "displayWord": "や",
+          "exercisePrompt": "りんご___みかんなどがあります。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.012.1",
+          "language": "ja",
+          "displayWord": "や",
+          "exercisePrompt": "全部は言いません。本___ノートなどを持って行きます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.012.2",
+          "language": "ja",
+          "displayWord": "や",
+          "exercisePrompt": "犬___ねこなどがいます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.012.3",
+          "language": "ja",
+          "displayWord": "や",
+          "exercisePrompt": "パン___ごはんなどを食べます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.012.4",
+          "language": "ja",
+          "displayWord": "や",
+          "exercisePrompt": "赤___青などの色があります。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.13",
+      "pair": {
+        "hint": "Japansk spørgende slutpartikel i disse høflige sætninger.",
+        "vagueHint": "Taleren ønsker en oplysning og gør udsagnet til et spørgsmål."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.013.0",
+          "language": "ja",
+          "displayWord": "か",
+          "exercisePrompt": "元気です___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.013.1",
+          "language": "ja",
+          "displayWord": "か",
+          "exercisePrompt": "相手にたずねます。これは本です___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.013.2",
+          "language": "ja",
+          "displayWord": "か",
+          "exercisePrompt": "これは何です___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.013.3",
+          "language": "ja",
+          "displayWord": "か",
+          "exercisePrompt": "何時です___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.013.4",
+          "language": "ja",
+          "displayWord": "か",
+          "exercisePrompt": "明日来ます___。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.14",
+      "pair": {
+        "hint": "Japansk slutpartikel, der søger fælles forståelse eller tilslutning her.",
+        "vagueHint": "Begge ser den samme blomst eller mærker kulden og deler indtrykket."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.014.0",
+          "language": "ja",
+          "displayWord": "ね",
+          "exercisePrompt": "きれいです___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.014.1",
+          "language": "ja",
+          "displayWord": "ね",
+          "exercisePrompt": "二人で同じ花を見ています。いい色です___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.014.2",
+          "language": "ja",
+          "displayWord": "ね",
+          "exercisePrompt": "二人で空を見ます。いい天気です___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.014.3",
+          "language": "ja",
+          "displayWord": "ね",
+          "exercisePrompt": "二人でスープを飲みます。おいしいです___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.014.4",
+          "language": "ja",
+          "displayWord": "ね",
+          "exercisePrompt": "二人で冬の道を歩きます。寒いです___。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.15",
+      "pair": {
+        "hint": "Japansk slutpartikel, der gør tilhøreren opmærksom på en oplysning her.",
+        "vagueHint": "Vennen har ikke bemærket regnen eller bussen endnu og bliver gjort opmærksom på det."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.015.0",
+          "language": "ja",
+          "displayWord": "よ",
+          "exercisePrompt": "バスが来た___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.015.1",
+          "language": "ja",
+          "displayWord": "よ",
+          "exercisePrompt": "まだ気づいていない友だちに伝えます。雨がふっている___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.015.2",
+          "language": "ja",
+          "displayWord": "よ",
+          "exercisePrompt": "知らない友だちに伝えます。今日は休みだ___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.015.3",
+          "language": "ja",
+          "displayWord": "よ",
+          "exercisePrompt": "注意を向けます。車が来る___。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.015.4",
+          "language": "ja",
+          "displayWord": "よ",
+          "exercisePrompt": "まだ知らない人に教えます。入口はあちらです___。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.16",
+      "pair": {
+        "hint": "Japansk afgrænsning til netop det nævnte, uden krav om nægtelse.",
+        "vagueHint": "Én er tilstrækkelig, andet ønskes ikke, eller handlingen begrænses til at se."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.016.0",
+          "language": "ja",
+          "displayWord": "だけ",
+          "exercisePrompt": "一個___ください。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.016.1",
+          "language": "ja",
+          "displayWord": "だけ",
+          "exercisePrompt": "二個はいりません。一個___でいいです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.016.2",
+          "language": "ja",
+          "displayWord": "だけ",
+          "exercisePrompt": "水___でいいです。ほかはいりません。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.016.3",
+          "language": "ja",
+          "displayWord": "だけ",
+          "exercisePrompt": "一人___来ました。ほかは来ませんでした。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.016.4",
+          "language": "ja",
+          "displayWord": "だけ",
+          "exercisePrompt": "見る___で、買いません。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.17",
+      "pair": {
+        "hint": "Japansk afgrænsning sammen med den nægtelse, der allerede står i sætningen.",
+        "vagueHint": "Der er intet ud over den ene ting eller det lille beløb; resten mangler."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.017.0",
+          "language": "ja",
+          "displayWord": "しか",
+          "exercisePrompt": "一個___ありません。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.017.1",
+          "language": "ja",
+          "displayWord": "しか",
+          "exercisePrompt": "もっとほしいのに、一個___残っていません。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.017.2",
+          "language": "ja",
+          "displayWord": "しか",
+          "exercisePrompt": "水___ありません。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.017.3",
+          "language": "ja",
+          "displayWord": "しか",
+          "exercisePrompt": "一人___来ませんでした。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.017.4",
+          "language": "ja",
+          "displayWord": "しか",
+          "exercisePrompt": "百円___持っていません。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.18",
+      "pair": {
+        "hint": "Japansk udtryk for gentagelse eller overvægt af det samme i disse sætninger.",
+        "vagueHint": "Det er søde sager igen og igen eller spil hele tiden frem for andre aktiviteter."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.018.0",
+          "language": "ja",
+          "displayWord": "ばかり",
+          "exercisePrompt": "おかし___食べています。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.018.1",
+          "language": "ja",
+          "displayWord": "ばかり",
+          "exercisePrompt": "ほかのことをせず、ゲーム___しています。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.018.2",
+          "language": "ja",
+          "displayWord": "ばかり",
+          "exercisePrompt": "雨の日___続いています。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.018.3",
+          "language": "ja",
+          "displayWord": "ばかり",
+          "exercisePrompt": "同じ本___読んでいます。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.018.4",
+          "language": "ja",
+          "displayWord": "ばかり",
+          "exercisePrompt": "甘い物___食べています。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ja.particle.19",
+      "pair": {
+        "hint": "Japansk markør for omfang eller grad med et sammenligningsmål eller en følge.",
+        "vagueHint": "Skyens størrelse måles mod et bjerg, og sangens omfang når helt til en hæs stemme."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ja.particle.019.0",
+          "language": "ja",
+          "displayWord": "ほど",
+          "exercisePrompt": "山___大きい雲です。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.019.1",
+          "language": "ja",
+          "displayWord": "ほど",
+          "exercisePrompt": "数えられないくらいたくさんです。星の数___あります。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.019.2",
+          "language": "ja",
+          "displayWord": "ほど",
+          "exercisePrompt": "泣きたい___うれしいです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.019.3",
+          "language": "ja",
+          "displayWord": "ほど",
+          "exercisePrompt": "手のひら___の大きさです。",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ja.particle.019.4",
+          "language": "ja",
+          "displayWord": "ほど",
+          "exercisePrompt": "声がかれる___歌いました。",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.0",
+      "pair": {
+        "hint": "Koreansk emnemarkør efter en stavelse med slutkonsonant i disse eksempler.",
+        "vagueHint": "Bogen, blyanten, dagen og den yngre søskende er det, sætningen handler om."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.000.0",
+          "language": "ko",
+          "displayWord": "은",
+          "exercisePrompt": "책___ 재미있어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.000.1",
+          "language": "ko",
+          "displayWord": "은",
+          "exercisePrompt": "이 책에 관해 말해요. 책___ 두꺼워요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.000.2",
+          "language": "ko",
+          "displayWord": "은",
+          "exercisePrompt": "이 연필___ 길어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.000.3",
+          "language": "ko",
+          "displayWord": "은",
+          "exercisePrompt": "오늘___ 일요일이에요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.000.4",
+          "language": "ko",
+          "displayWord": "은",
+          "exercisePrompt": "동생___ 여덟 살이에요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.1",
+      "pair": {
+        "hint": "Koreansk emnemarkør efter en stavelse uden slutkonsonant her.",
+        "vagueHint": "Taleren præsenterer sig selv eller fortæller om barnet, æblet eller storesøsteren."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.001.0",
+          "language": "ko",
+          "displayWord": "는",
+          "exercisePrompt": "나___ 학생이에요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.001.1",
+          "language": "ko",
+          "displayWord": "는",
+          "exercisePrompt": "자기소개를 해요. 저___ 민수예요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.001.2",
+          "language": "ko",
+          "displayWord": "는",
+          "exercisePrompt": "그 아이___ 학생이에요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.001.3",
+          "language": "ko",
+          "displayWord": "는",
+          "exercisePrompt": "이 사과___ 빨개요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.001.4",
+          "language": "ko",
+          "displayWord": "는",
+          "exercisePrompt": "누나___ 집에 있어요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.2",
+      "pair": {
+        "hint": "Koreansk grundledsmarkør efter en stavelse med slutkonsonant her.",
+        "vagueHint": "Bogen findes, sneen falder, og bolden bevæger sig; de nævnte led er grundled."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.002.0",
+          "language": "ko",
+          "displayWord": "이",
+          "exercisePrompt": "책___ 있어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.002.1",
+          "language": "ko",
+          "displayWord": "이",
+          "exercisePrompt": "책___ 왔어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.002.2",
+          "language": "ko",
+          "displayWord": "이",
+          "exercisePrompt": "비 대신 눈___ 와요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.002.3",
+          "language": "ko",
+          "displayWord": "이",
+          "exercisePrompt": "공___ 굴러가요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.002.4",
+          "language": "ko",
+          "displayWord": "이",
+          "exercisePrompt": "불___ 켜졌어요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.3",
+      "pair": {
+        "hint": "Koreansk grundledsmarkør efter en stavelse uden slutkonsonant her.",
+        "vagueHint": "Katten findes, vennen kommer, og træet vokser."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.003.0",
+          "language": "ko",
+          "displayWord": "가",
+          "exercisePrompt": "고양이___ 있어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.003.1",
+          "language": "ko",
+          "displayWord": "가",
+          "exercisePrompt": "친구___ 왔어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.003.2",
+          "language": "ko",
+          "displayWord": "가",
+          "exercisePrompt": "비___ 내려요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.003.3",
+          "language": "ko",
+          "displayWord": "가",
+          "exercisePrompt": "새___ 날아요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.003.4",
+          "language": "ko",
+          "displayWord": "가",
+          "exercisePrompt": "나무___ 자라요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.4",
+      "pair": {
+        "hint": "Koreansk objektmarkør efter en stavelse med slutkonsonant her.",
+        "vagueHint": "Risene spises, bogen læses, og døren er det, som åbnes."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.004.0",
+          "language": "ko",
+          "displayWord": "을",
+          "exercisePrompt": "밥___ 먹어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.004.1",
+          "language": "ko",
+          "displayWord": "을",
+          "exercisePrompt": "책___ 읽어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.004.2",
+          "language": "ko",
+          "displayWord": "을",
+          "exercisePrompt": "물___ 마셔요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.004.3",
+          "language": "ko",
+          "displayWord": "을",
+          "exercisePrompt": "그림___ 그려요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.004.4",
+          "language": "ko",
+          "displayWord": "을",
+          "exercisePrompt": "문___ 열어요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.5",
+      "pair": {
+        "hint": "Koreansk objektmarkør efter en stavelse uden slutkonsonant her.",
+        "vagueHint": "Æblet spises, havet betragtes, og brevet er det, som skrives."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.005.0",
+          "language": "ko",
+          "displayWord": "를",
+          "exercisePrompt": "사과___ 먹어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.005.1",
+          "language": "ko",
+          "displayWord": "를",
+          "exercisePrompt": "무엇을 보나요? 바다___ 봐요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.005.2",
+          "language": "ko",
+          "displayWord": "를",
+          "exercisePrompt": "노래___ 불러요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.005.3",
+          "language": "ko",
+          "displayWord": "를",
+          "exercisePrompt": "우유___ 마셔요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.005.4",
+          "language": "ko",
+          "displayWord": "를",
+          "exercisePrompt": "편지___ 써요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.6",
+      "pair": {
+        "hint": "Koreansk markør for mål eller et bestemt tidspunkt i disse eksempler.",
+        "vagueHint": "Skolen nås, man sætter sig på stolen, eller klokken syv angiver tidspunktet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.006.0",
+          "language": "ko",
+          "displayWord": "에",
+          "exercisePrompt": "학교___ 가요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.006.1",
+          "language": "ko",
+          "displayWord": "에",
+          "exercisePrompt": "집___ 돌아갑니다.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.006.2",
+          "language": "ko",
+          "displayWord": "에",
+          "exercisePrompt": "집___ 도착해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.006.3",
+          "language": "ko",
+          "displayWord": "에",
+          "exercisePrompt": "의자___ 앉아요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.006.4",
+          "language": "ko",
+          "displayWord": "에",
+          "exercisePrompt": "일곱 시___ 일어나요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.7",
+      "pair": {
+        "hint": "Koreansk markør for stedet, hvor handlingen foregår her.",
+        "vagueHint": "Studier, leg, svømning og madlavning foregår på hvert sit sted."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.007.0",
+          "language": "ko",
+          "displayWord": "에서",
+          "exercisePrompt": "학교___ 공부해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.007.1",
+          "language": "ko",
+          "displayWord": "에서",
+          "exercisePrompt": "장소를 알려 주세요. 도서관___ 읽어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.007.2",
+          "language": "ko",
+          "displayWord": "에서",
+          "exercisePrompt": "공원___ 놀아요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.007.3",
+          "language": "ko",
+          "displayWord": "에서",
+          "exercisePrompt": "수영장___ 수영해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.007.4",
+          "language": "ko",
+          "displayWord": "에서",
+          "exercisePrompt": "부엌___ 요리해요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.8",
+      "pair": {
+        "hint": "Koreansk neutral modtagermarkør til en person eller et dyr; her personer.",
+        "vagueHint": "Vennen, barnet eller den yngre søskende er modtager af gaven, brevet eller vandet."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.008.0",
+          "language": "ko",
+          "displayWord": "에게",
+          "exercisePrompt": "친구___ 선물을 줘요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.008.1",
+          "language": "ko",
+          "displayWord": "에게",
+          "exercisePrompt": "선물을 받는 사람은 동생이에요. 동생___ 줘요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.008.2",
+          "language": "ko",
+          "displayWord": "에게",
+          "exercisePrompt": "동생___ 책을 줘요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.008.3",
+          "language": "ko",
+          "displayWord": "에게",
+          "exercisePrompt": "친구___ 편지를 써요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.008.4",
+          "language": "ko",
+          "displayWord": "에게",
+          "exercisePrompt": "아이___ 물을 줘요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.9",
+      "pair": {
+        "hint": "Koreansk modtagermarkør, som især bruges i daglig tale.",
+        "vagueHint": "Vennen eller barnet er den, beskeden eller legetøjet er rettet til."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.009.0",
+          "language": "ko",
+          "displayWord": "한테",
+          "exercisePrompt": "친구___ 말해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.009.1",
+          "language": "ko",
+          "displayWord": "한테",
+          "exercisePrompt": "동생이 듣도록 말해요. 동생___ 알려 줘요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.009.2",
+          "language": "ko",
+          "displayWord": "한테",
+          "exercisePrompt": "친구___ 전화해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.009.3",
+          "language": "ko",
+          "displayWord": "한테",
+          "exercisePrompt": "동생___ 물어봐요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.009.4",
+          "language": "ko",
+          "displayWord": "한테",
+          "exercisePrompt": "아이___ 장난감을 줘요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.10",
+      "pair": {
+        "hint": "Koreansk respektfuld modtagermarkør i disse eksempler.",
+        "vagueHint": "Taleren viser respekt for læreren eller bedsteforælderen, som modtager noget."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.010.0",
+          "language": "ko",
+          "displayWord": "께",
+          "exercisePrompt": "선생님___ 드려요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.010.1",
+          "language": "ko",
+          "displayWord": "께",
+          "exercisePrompt": "할머니를 높여 말해요. 할머니___ 편지를 써요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.010.2",
+          "language": "ko",
+          "displayWord": "께",
+          "exercisePrompt": "할아버지___ 인사드려요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.010.3",
+          "language": "ko",
+          "displayWord": "께",
+          "exercisePrompt": "선생님___ 여쭤봐요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.010.4",
+          "language": "ko",
+          "displayWord": "께",
+          "exercisePrompt": "할머니___ 선물을 드려요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.11",
+      "pair": {
+        "hint": "Koreansk markør for ejerskab eller tilhørsforhold.",
+        "vagueHint": "Bogen, hatten og cyklen knyttes til den person, som står foran markøren."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.011.0",
+          "language": "ko",
+          "displayWord": "의",
+          "exercisePrompt": "나___ 책이에요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.011.1",
+          "language": "ko",
+          "displayWord": "의",
+          "exercisePrompt": "언니___ 책이에요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.011.2",
+          "language": "ko",
+          "displayWord": "의",
+          "exercisePrompt": "언니___ 모자예요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.011.3",
+          "language": "ko",
+          "displayWord": "의",
+          "exercisePrompt": "동생___ 공이에요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.011.4",
+          "language": "ko",
+          "displayWord": "의",
+          "exercisePrompt": "친구___ 자전거예요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.12",
+      "pair": {
+        "hint": "Koreansk markør for selskab eller forbindelse med betydningen og, efter en vokal her.",
+        "vagueHint": "Storesøsteren deltager sammen med personen, eller æblet forbindes med pæren."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.012.0",
+          "language": "ko",
+          "displayWord": "와",
+          "exercisePrompt": "친구___ 놀아요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.012.1",
+          "language": "ko",
+          "displayWord": "와",
+          "exercisePrompt": "혼자가 아니에요. 누나___ 같이 가요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.012.2",
+          "language": "ko",
+          "displayWord": "와",
+          "exercisePrompt": "누나___ 놀아요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.012.3",
+          "language": "ko",
+          "displayWord": "와",
+          "exercisePrompt": "나___ 함께 가요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.012.4",
+          "language": "ko",
+          "displayWord": "와",
+          "exercisePrompt": "사과___ 배가 있어요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.13",
+      "pair": {
+        "hint": "Koreansk markør for selskab eller forbindelse med betydningen og, efter en slutkonsonant her.",
+        "vagueHint": "Storebroderen deltager sammen med personen, eller bogen forbindes med blyanten."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.013.0",
+          "language": "ko",
+          "displayWord": "과",
+          "exercisePrompt": "동생___ 놀아요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.013.1",
+          "language": "ko",
+          "displayWord": "과",
+          "exercisePrompt": "혼자가 아니에요. 형___ 같이 가요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.013.2",
+          "language": "ko",
+          "displayWord": "과",
+          "exercisePrompt": "형___ 놀아요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.013.3",
+          "language": "ko",
+          "displayWord": "과",
+          "exercisePrompt": "책___ 연필이 있어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.013.4",
+          "language": "ko",
+          "displayWord": "과",
+          "exercisePrompt": "선생님___ 이야기해요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.14",
+      "pair": {
+        "hint": "Koreansk tilføjelsesmarkør: noget gælder også for det nævnte.",
+        "vagueHint": "Først omtales æblet eller én person; nu føjes pæren eller en anden person til."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.014.0",
+          "language": "ko",
+          "displayWord": "도",
+          "exercisePrompt": "형이 가요. 나___ 가요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.014.1",
+          "language": "ko",
+          "displayWord": "도",
+          "exercisePrompt": "사과를 좋아해요. 배___ 좋아해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.014.2",
+          "language": "ko",
+          "displayWord": "도",
+          "exercisePrompt": "우유를 마셔요. 물___ 마셔요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.014.3",
+          "language": "ko",
+          "displayWord": "도",
+          "exercisePrompt": "개가 있어요. 고양이___ 있어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.014.4",
+          "language": "ko",
+          "displayWord": "도",
+          "exercisePrompt": "형이 학생이에요. 나___ 학생이에요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.15",
+      "pair": {
+        "hint": "Koreansk afgrænsning til kun det nævnte i disse eksempler.",
+        "vagueHint": "Én ting er nok, andre personer kom ikke, eller personen nøjes med at se."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.015.0",
+          "language": "ko",
+          "displayWord": "만",
+          "exercisePrompt": "하나___ 주세요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.015.1",
+          "language": "ko",
+          "displayWord": "만",
+          "exercisePrompt": "두 개는 필요 없어요. 하나___ 있으면 돼요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.015.2",
+          "language": "ko",
+          "displayWord": "만",
+          "exercisePrompt": "물___ 주세요. 다른 것은 필요 없어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.015.3",
+          "language": "ko",
+          "displayWord": "만",
+          "exercisePrompt": "한 명___ 왔어요. 다른 사람은 안 왔어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.015.4",
+          "language": "ko",
+          "displayWord": "만",
+          "exercisePrompt": "보기___ 하고 사지는 않아요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.16",
+      "pair": {
+        "hint": "Koreansk markør for begyndelse i tid, rækkefølge eller sted her.",
+        "vagueHint": "Klokken ni indleder studierne, første side læsningen, og hjemmet er turens start."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.016.0",
+          "language": "ko",
+          "displayWord": "부터",
+          "exercisePrompt": "아홉 시___ 공부해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.016.1",
+          "language": "ko",
+          "displayWord": "부터",
+          "exercisePrompt": "공부를 시작하는 시간은 아홉 시예요. 아홉 시___ 해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.016.2",
+          "language": "ko",
+          "displayWord": "부터",
+          "exercisePrompt": "월요일___ 시작해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.016.3",
+          "language": "ko",
+          "displayWord": "부터",
+          "exercisePrompt": "첫 장___ 읽어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.016.4",
+          "language": "ko",
+          "displayWord": "부터",
+          "exercisePrompt": "집___ 걸어왔어요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.17",
+      "pair": {
+        "hint": "Koreansk markør for afslutning eller grænse i tid, rækkefølge eller sted her.",
+        "vagueHint": "Klokken fem afslutter studierne, sidste side læsningen, og skolen er turens mål."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.017.0",
+          "language": "ko",
+          "displayWord": "까지",
+          "exercisePrompt": "다섯 시___ 공부해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.017.1",
+          "language": "ko",
+          "displayWord": "까지",
+          "exercisePrompt": "공부를 끝내는 시간은 다섯 시예요. 다섯 시___ 해요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.017.2",
+          "language": "ko",
+          "displayWord": "까지",
+          "exercisePrompt": "금요일___ 기다려요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.017.3",
+          "language": "ko",
+          "displayWord": "까지",
+          "exercisePrompt": "마지막 장___ 읽어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.017.4",
+          "language": "ko",
+          "displayWord": "까지",
+          "exercisePrompt": "학교___ 걸어가요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.18",
+      "pair": {
+        "hint": "Koreansk markør efter det, som noget sammenlignes med.",
+        "vagueHint": "Musen er sammenligningsgrundlaget for elefantens størrelse."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.018.0",
+          "language": "ko",
+          "displayWord": "보다",
+          "exercisePrompt": "코끼리는 쥐___ 커요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.018.1",
+          "language": "ko",
+          "displayWord": "보다",
+          "exercisePrompt": "쥐와 비교해요. 고양이는 쥐___ 커요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.018.2",
+          "language": "ko",
+          "displayWord": "보다",
+          "exercisePrompt": "형은 나___ 키가 커요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.018.3",
+          "language": "ko",
+          "displayWord": "보다",
+          "exercisePrompt": "오늘은 어제___ 더워요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.018.4",
+          "language": "ko",
+          "displayWord": "보다",
+          "exercisePrompt": "기차는 자전거___ 빨라요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    },
+    {
+      "clueSetId": "rule.ko.particle.19",
+      "pair": {
+        "hint": "Koreansk lighedsmarkør: noget sker eller er på samme måde som det nævnte.",
+        "vagueHint": "Hoppet sammenlignes med kaninen, flyvningen med fuglen og hvidheden med sneen."
+      },
+      "reviewedEntries": [
+        {
+          "entryId": "wordclass.20261101.ko.particle.019.0",
+          "language": "ko",
+          "displayWord": "처럼",
+          "exercisePrompt": "토끼___ 뛰어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.019.1",
+          "language": "ko",
+          "displayWord": "처럼",
+          "exercisePrompt": "토끼가 뛰는 모습과 비슷해요. 토끼___ 깡충깡충 뛰어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.019.2",
+          "language": "ko",
+          "displayWord": "처럼",
+          "exercisePrompt": "새___ 날고 싶어요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.019.3",
+          "language": "ko",
+          "displayWord": "처럼",
+          "exercisePrompt": "눈___ 하얘요.",
+          "partOfSpeech": "particle"
+        },
+        {
+          "entryId": "wordclass.20261101.ko.particle.019.4",
+          "language": "ko",
+          "displayWord": "처럼",
+          "exercisePrompt": "친구___ 잘하고 싶어요.",
+          "partOfSpeech": "particle"
+        }
+      ]
+    }
+  ]
+}

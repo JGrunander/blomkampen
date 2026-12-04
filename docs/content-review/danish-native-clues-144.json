@@ -1,0 +1,151 @@
+{
+  "id": "danish144",
+  "date": "2026-11-13T23:43:07.299633Z",
+  "baseCommit": "332e4c994d1ed966490e720aeadd063b049803c7",
+  "label": "Stora arbetslistan – xx:16",
+  "newEntries": 0,
+  "reviewedPairs": 36,
+  "changedPairs": 1,
+  "changedTexts": 1,
+  "reviewLevel": "Individuell modellbedömning av12 verb×da/fi/nb. Granskaren känner facit;inte blind elev-/modersmåls-/TTS-acceptans.35 redan korrekta par behålls. Återanvända identiska kopior av en ändrad dansk källtext räknas inte som ytterligare36par eller nya ord.",
+  "finding": {
+    "id": "lege-answer-stem-in-clue",
+    "type": "confirmed-pedagogical-improvement",
+    "priority": "P2",
+    "reproduction": "Välj LEGE med dansk direkt ledtråd. Ordet legetøj innehåller hela målordets bokstäver i följd.",
+    "impact": "Barnet kan kopiera början av ledtrådsordet i stället för att komma fram till handlingen.",
+    "scope": "Ett danskt källpar plus eventuella exakta kopior inom samma vanliga ordbegrepp.",
+    "rootCause": "En böjbar ordstam står kvar i en sammansättning i definitionen.",
+    "fix": "Ange dukker,klodser och roller som konkreta exempel utan målordets stam. Synka bara identiska äldre kopior innan ordinarie deduplicering.",
+    "retest": "36 riktiga runtime- och GUI-helperuppslag,bevarade svar/nivåer/kategorier,hela bankdiffen samt kontroll att egen ledtråd inte innehåller lege."
+  },
+  "semanticNotes": {
+    "LØBE": "Fart och förflyttning till fots;gå/cykla skiljs från löpning. Busscenen är ett exempel.",
+    "SPISE": "Mat i munnen och mättnad;tygga är bara ett delmoment.",
+    "SOVE": "Vila utan att vara vaken;väckarklockan är en scen,inte en garanti om nästa hörda ljud.",
+    "LEGE": "Fri lek med fantasiscen;inte automatiskt spela instrument eller tävlingsspel.",
+    "TEGNE": "Bild skapad med streck/spets;inte textskrivning eller allmän målning.",
+    "SYNGE": "Melodi med egen röst;inte instrumentljud eller vanligt tal.",
+    "DANSE": "Kroppsrörelse till rytm;inte bara promenad.",
+    "HOPPE": "Frånskjut och luftfärd;vattenpölen illustrerar en användning.",
+    "SVØMME": "Egen kroppsrörelse genom vatten;rodd/båt kräver andra redskap.",
+    "LÆSE": "Tolka skrivna tecken;inte lyssna på en bok.",
+    "SKRIVE": "Forma text/tecken för senare läsning;inte bara göra bildstreck.",
+    "BAGE": "Deg/smet och bakverk;inte koka soppa. Jäsning är ofta förekommande,inte universell."
+  },
+  "complete": false,
+  "source": "content/source/danish-144.json",
+  "report": "docs/content-review/danish-native-clues-144.json",
+  "publishedDanishEntries": 1705,
+  "scope": "36 par för12 danska verb på danska,finska och bokmål. Ett källpar förbättrat för att undvika ordstamsläcka;35 behålls.",
+  "verification": {
+    "contentBuild": true,
+    "focusedTests": {
+      "passed": 178,
+      "files": 4,
+      "failed": 0,
+      "newCases": 37
+    },
+    "productionBuild": true,
+    "actualBrowser": false,
+    "actualTTS": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "applicationTypecheck": "Passed in preceding143 block;no application TypeScript changed in144.",
+    "bankDelta": {
+      "changedEntries": [
+        {
+          "entryId": "danish.action.003",
+          "fields": [
+            "hint"
+          ]
+        }
+      ],
+      "newRuntimeIds": [],
+      "allOtherBankDataPreserved": true
+    },
+    "targetedLint": true,
+    "wholeDanishClueReachability": {
+      "date": "2026-11-13T23:44:47.886Z",
+      "wordLanguage": "da",
+      "catalogueEntries": 1705,
+      "lookups": 20460,
+      "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+      "byClueLanguage": [
+        {
+          "clueLanguage": "sv",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "en",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "sr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "de",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "es",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "zh-Hans",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ja",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ko",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fi",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "nb",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "da",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        }
+      ]
+    }
+  },
+  "next": "Fortsätt övriga nio ledtrådsspråk för de12 verben i144 och återstående dansk kategori-/tematäckning.37 andra verb har12 språk genom138–143;144 är bara3 språk för12 ytterligare verb. Fem äldre sångkontexter/Trollmor och verkliga språk-/enhetskontroller kvarstår."
+}

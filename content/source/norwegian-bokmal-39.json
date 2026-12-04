@@ -1,0 +1,2771 @@
+{
+  "review": "Individually reviewed Norwegian meaning pairs for 71 additional directional, temporal, degree and manner concepts. Source-language prompts and exact answers retained; no Norwegian inflections transplanted to other languages. AI editorial review, not external native-speaker certification.",
+  "clueSets": {
+    "to-here": {
+      "expectedEnglish": {
+        "hint": "towards my location",
+        "vagueHint": "I beckon you to me"
+      },
+      "hint": "I retning av stedet der jeg er.",
+      "vagueHint": "Jeg vinker deg nærmere meg."
+    },
+    "to-there": {
+      "expectedEnglish": {
+        "hint": "towards that place",
+        "vagueHint": "we point at the destination"
+      },
+      "hint": "I retning av stedet som blir pekt ut.",
+      "vagueHint": "Vi peker mot målet for turen."
+    },
+    "from-here": {
+      "expectedEnglish": {
+        "hint": "from my location",
+        "vagueHint": "we leave the spot where we stand"
+      },
+      "hint": "Med utgangspunkt på stedet der jeg er.",
+      "vagueHint": "Vi forlater plassen vi står på."
+    },
+    "from-there": {
+      "expectedEnglish": {
+        "hint": "from that location",
+        "vagueHint": "they leave the indicated house"
+      },
+      "hint": "Med utgangspunkt på et annet sted.",
+      "vagueHint": "De forlater huset som ble pekt ut."
+    },
+    "homeward": {
+      "expectedEnglish": {
+        "hint": "towards one's residence",
+        "vagueHint": "the school day is over"
+      },
+      "hint": "I retning av stedet der man bor.",
+      "vagueHint": "Skoledagen er slutt, og turen går mot egen bolig."
+    },
+    "away": {
+      "expectedEnglish": {
+        "hint": "to another place",
+        "vagueHint": "the stain must disappear"
+      },
+      "hint": "Til et annet sted eller ut av syne.",
+      "vagueHint": "Flekken må forsvinne fra duken."
+    },
+    "back": {
+      "expectedEnglish": {
+        "hint": "returning to a previous place",
+        "vagueHint": "you left your book where you were"
+      },
+      "hint": "Til et sted der man har vært før.",
+      "vagueHint": "Du må hente boka du la igjen på forrige stopp."
+    },
+    "inward": {
+      "expectedEnglish": {
+        "hint": "towards the interior",
+        "vagueHint": "the door moves into the room"
+      },
+      "hint": "I retning av det indre av noe.",
+      "vagueHint": "Døra beveger seg fra utsiden og mot rommet."
+    },
+    "outward": {
+      "expectedEnglish": {
+        "hint": "towards the exterior",
+        "vagueHint": "the door moves towards the yard"
+      },
+      "hint": "I retning av det ytre av noe.",
+      "vagueHint": "Døra beveger seg mot gårdsplassen."
+    },
+    "forward": {
+      "expectedEnglish": {
+        "hint": "towards the front",
+        "vagueHint": "a step in the direction your nose points"
+      },
+      "hint": "I retning av framsiden.",
+      "vagueHint": "Du tar et skritt i retningen nesa peker."
+    },
+    "backward": {
+      "expectedEnglish": {
+        "hint": "towards the rear",
+        "vagueHint": "a step in the direction of your back"
+      },
+      "hint": "I retning av baksiden.",
+      "vagueHint": "Du tar et skritt i retningen ryggen vender."
+    },
+    "north": {
+      "expectedEnglish": {
+        "hint": "towards north",
+        "vagueHint": "N on the compass"
+      },
+      "hint": "I retningen merket N på et kompass.",
+      "vagueHint": "Kompassnålas nordende viser denne himmelretningen."
+    },
+    "south": {
+      "expectedEnglish": {
+        "hint": "towards south",
+        "vagueHint": "the opposite direction to north"
+      },
+      "hint": "I motsatt himmelretning av nord.",
+      "vagueHint": "På et vanlig nordvendt kart går turen mot nederkanten."
+    },
+    "east": {
+      "expectedEnglish": {
+        "hint": "towards east",
+        "vagueHint": "the direction of sunrise"
+      },
+      "hint": "Mot himmelretningen der sola står opp.",
+      "vagueHint": "Se mot soloppgangen på morgenhimmelen."
+    },
+    "west": {
+      "expectedEnglish": {
+        "hint": "towards west",
+        "vagueHint": "the direction of sunset"
+      },
+      "hint": "Mot himmelretningen der sola går ned.",
+      "vagueHint": "Se mot solnedgangen på kveldshimmelen."
+    },
+    "early": {
+      "expectedEnglish": {
+        "hint": "before the expected time",
+        "vagueHint": "the others are still asleep"
+      },
+      "hint": "Før det forventede tidspunktet.",
+      "vagueHint": "De andre sover ennå når du står opp."
+    },
+    "late": {
+      "expectedEnglish": {
+        "hint": "after the expected time",
+        "vagueHint": "the lesson has started"
+      },
+      "hint": "Etter det forventede tidspunktet.",
+      "vagueHint": "Undervisningen har startet før du kommer fram."
+    },
+    "just-now": {
+      "expectedEnglish": {
+        "hint": "a moment ago",
+        "vagueHint": "the door is closing behind the person who left"
+      },
+      "hint": "For bare et øyeblikk siden.",
+      "vagueHint": "Døra er i ferd med å lukke seg bak personen som gikk."
+    },
+    "recent": {
+      "expectedEnglish": {
+        "hint": "not long ago",
+        "vagueHint": "only a week has passed"
+      },
+      "hint": "For ikke lenge siden.",
+      "vagueHint": "Det har bare gått en uke siden hendelsen."
+    },
+    "until-now": {
+      "expectedEnglish": {
+        "hint": "up to this moment",
+        "vagueHint": "the result over the time elapsed"
+      },
+      "hint": "Fram til dette øyeblikket.",
+      "vagueHint": "Du oppsummerer resultatet for tiden som har gått."
+    },
+    "before": {
+      "expectedEnglish": {
+        "hint": "earlier in the sequence",
+        "vagueHint": "set the table ahead of the meal"
+      },
+      "hint": "Tidligere i en rekkefølge.",
+      "vagueHint": "Bordet skal dekkes før maten serveres."
+    },
+    "simultaneous": {
+      "expectedEnglish": {
+        "hint": "at the same time",
+        "vagueHint": "neither arrives before the other"
+      },
+      "hint": "På samme tidspunkt.",
+      "vagueHint": "Ingen av de to kommer tidligere enn den andre."
+    },
+    "sudden": {
+      "expectedEnglish": {
+        "hint": "without warning",
+        "vagueHint": "a bang breaks the silence"
+      },
+      "hint": "Uten forvarsel.",
+      "vagueHint": "Et smell bryter stillheten når ingen er forberedt."
+    },
+    "finally": {
+      "expectedEnglish": {
+        "hint": "after a long wait",
+        "vagueHint": "the bus arrives after much waiting"
+      },
+      "hint": "Etter lang venting.",
+      "vagueHint": "Bussen kommer etter at du har ventet lenge."
+    },
+    "daily": {
+      "expectedEnglish": {
+        "hint": "every day",
+        "vagueHint": "Monday through Sunday"
+      },
+      "hint": "Hver eneste dag.",
+      "vagueHint": "Det gjentar seg mandag, tirsdag og alle de andre ukedagene."
+    },
+    "weekly": {
+      "expectedEnglish": {
+        "hint": "every week",
+        "vagueHint": "a new list each Monday"
+      },
+      "hint": "Hver eneste uke.",
+      "vagueHint": "Det kommer en ny liste hver mandag."
+    },
+    "yearly": {
+      "expectedEnglish": {
+        "hint": "every year",
+        "vagueHint": "a festival each summer"
+      },
+      "hint": "Hvert eneste år.",
+      "vagueHint": "Festivalen gjentar seg sommer etter sommer."
+    },
+    "first": {
+      "expectedEnglish": {
+        "hint": "before the others",
+        "vagueHint": "nobody has arrived ahead"
+      },
+      "hint": "Før alle de andre.",
+      "vagueHint": "Ingen har kommet fram tidligere enn denne personen."
+    },
+    "last": {
+      "expectedEnglish": {
+        "hint": "after all the others",
+        "vagueHint": "everyone has entered"
+      },
+      "hint": "Etter alle de andre.",
+      "vagueHint": "De andre har allerede gått inn når denne personen kommer."
+    },
+    "usually": {
+      "expectedEnglish": {
+        "hint": "in most cases",
+        "vagueHint": "the normal choice"
+      },
+      "hint": "I de fleste tilfeller.",
+      "vagueHint": "Dette er valget du gjør på en vanlig dag."
+    },
+    "otherwise": {
+      "expectedEnglish": {
+        "hint": "if that does not happen",
+        "vagueHint": "hurry to avoid missing the bus"
+      },
+      "hint": "Hvis det nevnte vilkåret ikke blir oppfylt.",
+      "vagueHint": "Skynd deg; konsekvensen av å vente er at bussen går fra deg."
+    },
+    "maybe": {
+      "expectedEnglish": {
+        "hint": "it is possible",
+        "vagueHint": "we do not know for certain"
+      },
+      "hint": "Det er mulig, men ikke sikkert.",
+      "vagueHint": "Vi vet ennå ikke om planen blir noe av."
+    },
+    "really": {
+      "expectedEnglish": {
+        "hint": "in reality",
+        "vagueHint": "it was not made up"
+      },
+      "hint": "Slik det faktisk er eller har skjedd.",
+      "vagueHint": "Historien er ikke funnet på."
+    },
+    "apparently": {
+      "expectedEnglish": {
+        "hint": "from what can be seen",
+        "vagueHint": "the shoes suggest someone is home"
+      },
+      "hint": "Slik det ser ut fra tegnene man har.",
+      "vagueHint": "Skoene ved døra tyder på at noen er hjemme."
+    },
+    "hardly": {
+      "expectedEnglish": {
+        "hint": "almost not",
+        "vagueHint": "a tiny dot that is difficult to see"
+      },
+      "hint": "Nesten ikke.",
+      "vagueHint": "Prikken er så liten at du så vidt får øye på den."
+    },
+    "exactly": {
+      "expectedEnglish": {
+        "hint": "precisely",
+        "vagueHint": "nothing too much or too little"
+      },
+      "hint": "Helt presist.",
+      "vagueHint": "Det er verken noe for mye eller noe for lite."
+    },
+    "approximately": {
+      "expectedEnglish": {
+        "hint": "close but not exact",
+        "vagueHint": "nine or eleven, around ten"
+      },
+      "hint": "Nær riktig mengde eller verdi, men ikke helt presist.",
+      "vagueHint": "Ni eller elleve kan beskrives som omkring ti."
+    },
+    "especially": {
+      "expectedEnglish": {
+        "hint": "more than the rest",
+        "vagueHint": "strawberries among all the tasty berries"
+      },
+      "hint": "I større grad enn det øvrige som nevnes.",
+      "vagueHint": "Blant alle de gode bærene er jordbær favoritten."
+    },
+    "at-least": {
+      "expectedEnglish": {
+        "hint": "minimally",
+        "vagueHint": "three is the lowest sufficient number"
+      },
+      "hint": "Som en nedre grense.",
+      "vagueHint": "Tre er det laveste antallet som er tilstrekkelig."
+    },
+    "unfortunately": {
+      "expectedEnglish": {
+        "hint": "with bad luck",
+        "vagueHint": "wanted to join but fell ill"
+      },
+      "hint": "En beklagelig eller uheldig omstendighet.",
+      "vagueHint": "Du ville bli med, men ble syk og måtte bli hjemme."
+    },
+    "just-right": {
+      "expectedEnglish": {
+        "hint": "neither too much nor too little",
+        "vagueHint": "the amount fits the need"
+      },
+      "hint": "Verken for mye eller for lite.",
+      "vagueHint": "Mengden passer nøyaktig til behovet."
+    },
+    "less": {
+      "expectedEnglish": {
+        "hint": "a lower amount or degree",
+        "vagueHint": "reduce the noise"
+      },
+      "hint": "En lavere mengde eller grad.",
+      "vagueHint": "Lydstyrken skal reduseres, ikke økes."
+    },
+    "least": {
+      "expectedEnglish": {
+        "hint": "less than all others",
+        "vagueHint": "everyone else practises longer"
+      },
+      "hint": "Lavere mengde enn hos alle de andre.",
+      "vagueHint": "Alle de andre øver i lengre tid."
+    },
+    "well": {
+      "expectedEnglish": {
+        "hint": "in a good way",
+        "vagueHint": "the song sounds lovely and confident"
+      },
+      "hint": "På en god måte.",
+      "vagueHint": "Framføringen av sangen er vakker og sikker."
+    },
+    "badly": {
+      "expectedEnglish": {
+        "hint": "in a poor way",
+        "vagueHint": "many mistakes in the game"
+      },
+      "hint": "På en dårlig måte.",
+      "vagueHint": "Spillet er preget av mange feil."
+    },
+    "prefer": {
+      "expectedEnglish": {
+        "hint": "in preference to the alternative",
+        "vagueHint": "choosing a book over TV"
+      },
+      "hint": "Heller dette enn et annet alternativ.",
+      "vagueHint": "Du velger en bok framfor å se på TV."
+    },
+    "prefer-most": {
+      "expectedEnglish": {
+        "hint": "more than all alternatives",
+        "vagueHint": "swimming chosen above all activities"
+      },
+      "hint": "Mer ønsket enn alle de andre alternativene.",
+      "vagueHint": "Svømming blir valgt framfor enhver annen aktivitet."
+    },
+    "in-vain": {
+      "expectedEnglish": {
+        "hint": "without success",
+        "vagueHint": "searched all day without finding it"
+      },
+      "hint": "Uten å oppnå det man forsøkte.",
+      "vagueHint": "Du lette hele dagen, men fant ikke det du søkte."
+    },
+    "entirely": {
+      "expectedEnglish": {
+        "hint": "completely",
+        "vagueHint": "nothing remains"
+      },
+      "hint": "Fullstendig, uten noen rest eller unntak.",
+      "vagueHint": "Ingenting av det som skulle fjernes, står igjen."
+    },
+    "partly": {
+      "expectedEnglish": {
+        "hint": "to some extent",
+        "vagueHint": "water in the glass but not full"
+      },
+      "hint": "Til en viss del, men ikke fullstendig.",
+      "vagueHint": "Det er vann i glasset, men det er ikke fylt opp."
+    },
+    "moderately": {
+      "expectedEnglish": {
+        "hint": "to a moderate degree",
+        "vagueHint": "warm but not extremely hot"
+      },
+      "hint": "I en middels eller begrenset grad.",
+      "vagueHint": "Det er varmt, men langt fra glovarmt."
+    },
+    "enough": {
+      "expectedEnglish": {
+        "hint": "as much as needed",
+        "vagueHint": "nobody stands when everyone has a chair"
+      },
+      "hint": "Så mye som trengs.",
+      "vagueHint": "Når alle har fått en stol, trenger ingen å stå."
+    },
+    "happily": {
+      "expectedEnglish": {
+        "hint": "with joy",
+        "vagueHint": "good news makes her smile"
+      },
+      "hint": "Med glede.",
+      "vagueHint": "De gode nyhetene får henne til å smile."
+    },
+    "sadly": {
+      "expectedEnglish": {
+        "hint": "with sadness",
+        "vagueHint": "a friend who is missed"
+      },
+      "hint": "Med sorg eller tristhet.",
+      "vagueHint": "Du tenker på en venn du savner."
+    },
+    "loudly": {
+      "expectedEnglish": {
+        "hint": "with much noise",
+        "vagueHint": "the call must cross the field"
+      },
+      "hint": "Med mye lyd.",
+      "vagueHint": "Ropet må kunne høres på den andre siden av banen."
+    },
+    "roughly": {
+      "expectedEnglish": {
+        "hint": "without gentleness",
+        "vagueHint": "the toy broke from the jerk"
+      },
+      "hint": "Uten varsomhet i bevegelsen.",
+      "vagueHint": "Rykket er så hardt at leken går i stykker."
+    },
+    "politely": {
+      "expectedEnglish": {
+        "hint": "with good manners",
+        "vagueHint": "remember please and thank you"
+      },
+      "hint": "Med gode manerer.",
+      "vagueHint": "Husk å be pent og vise at du setter pris på hjelpen."
+    },
+    "rudely": {
+      "expectedEnglish": {
+        "hint": "without good manners",
+        "vagueHint": "interruptions and insults"
+      },
+      "hint": "Uten gode manerer.",
+      "vagueHint": "Personen avbryter andre og bruker sårende ord."
+    },
+    "patiently": {
+      "expectedEnglish": {
+        "hint": "without getting upset at waiting",
+        "vagueHint": "the queue is slow but she is calm"
+      },
+      "hint": "Uten å bli opprørt over å måtte vente.",
+      "vagueHint": "Køen går sakte, men hun holder seg rolig."
+    },
+    "impatiently": {
+      "expectedEnglish": {
+        "hint": "unable to bear waiting",
+        "vagueHint": "wants the queue to move at once"
+      },
+      "hint": "Med uro over å måtte vente.",
+      "vagueHint": "Personen vil at køen skal bevege seg med én gang."
+    },
+    "safely": {
+      "expectedEnglish": {
+        "hint": "without danger",
+        "vagueHint": "everyone got home unhurt"
+      },
+      "hint": "Uten fare eller skade.",
+      "vagueHint": "Alle kom hjem uten å ha blitt skadd."
+    },
+    "dangerously": {
+      "expectedEnglish": {
+        "hint": "with risk",
+        "vagueHint": "high speed near the school"
+      },
+      "hint": "Med fare eller risiko.",
+      "vagueHint": "Bilen kjører i høy fart tett ved skolen."
+    },
+    "bravely": {
+      "expectedEnglish": {
+        "hint": "with courage",
+        "vagueHint": "tries despite feeling afraid"
+      },
+      "hint": "Med mot.",
+      "vagueHint": "Personen prøver selv om det føles skummelt."
+    },
+    "kindly": {
+      "expectedEnglish": {
+        "hint": "with kindness",
+        "vagueHint": "offers help with a smile"
+      },
+      "hint": "Med vennlighet og omtanke.",
+      "vagueHint": "Personen tilbyr hjelp og smiler oppmuntrende."
+    },
+    "easily": {
+      "expectedEnglish": {
+        "hint": "without difficulty",
+        "vagueHint": "the answer is found at once"
+      },
+      "hint": "Uten vanskeligheter.",
+      "vagueHint": "Svaret blir funnet med en gang."
+    },
+    "tightly": {
+      "expectedEnglish": {
+        "hint": "without letting go",
+        "vagueHint": "the object must not slip from your hand"
+      },
+      "hint": "Med et grep som ikke slipper.",
+      "vagueHint": "Gjenstanden må ikke gli ut av hånden."
+    },
+    "freely": {
+      "expectedEnglish": {
+        "hint": "without obstacles",
+        "vagueHint": "the bird has no cage"
+      },
+      "hint": "Uten hindringer eller begrensninger.",
+      "vagueHint": "Fuglen har ikke noe bur som stenger den inne."
+    },
+    "luckily": {
+      "expectedEnglish": {
+        "hint": "with good fortune",
+        "vagueHint": "danger passed without injury"
+      },
+      "hint": "Med et heldig utfall.",
+      "vagueHint": "Faren gikk over uten at noen ble skadd."
+    },
+    "somewhere": {
+      "expectedEnglish": {
+        "hint": "in an unknown place",
+        "vagueHint": "it is in the house, but where?"
+      },
+      "hint": "På et sted som ikke er nærmere angitt.",
+      "vagueHint": "Det finnes i huset, men du vet ikke i hvilket rom."
+    },
+    "left": {
+      "expectedEnglish": {
+        "hint": "to the left",
+        "vagueHint": "opposite to right"
+      },
+      "hint": "I motsatt retning av høyre.",
+      "vagueHint": "Ved veiskillet velger du siden som høyre hånd ikke peker mot."
+    },
+    "right": {
+      "expectedEnglish": {
+        "hint": "to the right",
+        "vagueHint": "opposite to left"
+      },
+      "hint": "I motsatt retning av venstre.",
+      "vagueHint": "Ved veiskillet velger du siden som venstre hånd ikke peker mot."
+    }
+  },
+  "entries": [
+    {
+      "entryId": "wordclass.20261101.sv.adverb.024.0",
+      "supportClueKey": "to-here",
+      "expectedAnswer": "HIT",
+      "expectedPrompt": "Kom ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.025.0",
+      "supportClueKey": "to-there",
+      "expectedAnswer": "DIT",
+      "expectedPrompt": "Gå ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.026.0",
+      "supportClueKey": "from-here",
+      "expectedAnswer": "HÄRIFRÅN",
+      "expectedPrompt": "Vi går ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.027.0",
+      "supportClueKey": "from-there",
+      "expectedAnswer": "DÄRIFRÅN",
+      "expectedPrompt": "De kommer ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.028.0",
+      "supportClueKey": "homeward",
+      "expectedAnswer": "HEM",
+      "expectedPrompt": "Jag går ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.029.0",
+      "supportClueKey": "away",
+      "expectedAnswer": "BORT",
+      "expectedPrompt": "Gå ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.030.0",
+      "supportClueKey": "inward",
+      "expectedAnswer": "IN",
+      "expectedPrompt": "Kom ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.031.0",
+      "supportClueKey": "outward",
+      "expectedAnswer": "UT",
+      "expectedPrompt": "Gå ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.034.0",
+      "supportClueKey": "forward",
+      "expectedAnswer": "FRAMÅT",
+      "expectedPrompt": "Gå ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.035.0",
+      "supportClueKey": "backward",
+      "expectedAnswer": "BAKÅT",
+      "expectedPrompt": "Ta ett steg ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.036.0",
+      "supportClueKey": "inward",
+      "expectedAnswer": "INÅT",
+      "expectedPrompt": "Tryck ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.037.0",
+      "supportClueKey": "outward",
+      "expectedAnswer": "UTÅT",
+      "expectedPrompt": "Tryck ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.038.0",
+      "supportClueKey": "north",
+      "expectedAnswer": "NORRUT",
+      "expectedPrompt": "Vi reser ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.039.0",
+      "supportClueKey": "south",
+      "expectedAnswer": "SÖDERUT",
+      "expectedPrompt": "Vi reser ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.040.0",
+      "supportClueKey": "east",
+      "expectedAnswer": "ÖSTERUT",
+      "expectedPrompt": "Vi reser ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.041.0",
+      "supportClueKey": "west",
+      "expectedAnswer": "VÄSTERUT",
+      "expectedPrompt": "Vi reser ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.044.0",
+      "supportClueKey": "early",
+      "expectedAnswer": "TIDIGT",
+      "expectedPrompt": "Jag vaknar ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.045.0",
+      "supportClueKey": "late",
+      "expectedAnswer": "SENT",
+      "expectedPrompt": "Jag kommer ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.048.0",
+      "supportClueKey": "just-now",
+      "expectedAnswer": "NYSS",
+      "expectedPrompt": "Han gick ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.052.0",
+      "supportClueKey": "until-now",
+      "expectedAnswer": "HITTILLS",
+      "expectedPrompt": "Allt har gått bra ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.054.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "DESSFÖRINNAN",
+      "expectedPrompt": "Vi åt, men ___ tvättade vi händerna."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.055.0",
+      "supportClueKey": "simultaneous",
+      "expectedAnswer": "SAMTIDIGT",
+      "expectedPrompt": "Vi kom ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.056.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "PLÖTSLIGT",
+      "expectedPrompt": "___ hördes en smäll."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.057.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "ÄNTLIGEN",
+      "expectedPrompt": "___ är bussen här!"
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.059.0",
+      "supportClueKey": "daily",
+      "expectedAnswer": "DAGLIGEN",
+      "expectedPrompt": "Jag tränar ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.060.0",
+      "supportClueKey": "weekly",
+      "expectedAnswer": "VECKOVIS",
+      "expectedPrompt": "Listan uppdateras ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.061.0",
+      "supportClueKey": "yearly",
+      "expectedAnswer": "ÅRLIGEN",
+      "expectedPrompt": "Festen hålls ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.062.0",
+      "supportClueKey": "first",
+      "expectedAnswer": "FÖRST",
+      "expectedPrompt": "Hon kom ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.063.0",
+      "supportClueKey": "last",
+      "expectedAnswer": "SIST",
+      "expectedPrompt": "Han kom ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.064.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "OFTAST",
+      "expectedPrompt": "Jag går ___ till skolan."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.065.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "VANLIGEN",
+      "expectedPrompt": "Jag äter ___ hemma."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.066.0",
+      "supportClueKey": "otherwise",
+      "expectedAnswer": "ANNARS",
+      "expectedPrompt": "Skynda dig, ___ missar du bussen."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.067.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "KANSKE",
+      "expectedPrompt": "Jag kommer ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.071.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "VERKLIGEN",
+      "expectedPrompt": "Menar du ___ det?"
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.072.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "FAKTISKT",
+      "expectedPrompt": "Jag kan ___ simma."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.073.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "TYDLIGEN",
+      "expectedPrompt": "Han är ___ hemma."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.075.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "MÖJLIGEN",
+      "expectedPrompt": "Det går ___ att laga."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.077.0",
+      "supportClueKey": "hardly",
+      "expectedAnswer": "KNAPPAST",
+      "expectedPrompt": "Det syns ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.078.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "PRECIS",
+      "expectedPrompt": "Det är ___ rätt."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.079.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "UNGEFÄR",
+      "expectedPrompt": "Det tar ___ en timme."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.083.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "SÄRSKILT",
+      "expectedPrompt": "Jag gillar ___ jordgubbar."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.085.0",
+      "supportClueKey": "at-least",
+      "expectedAnswer": "ÅTMINSTONE",
+      "expectedPrompt": "Vi behöver ___ tre."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.086.0",
+      "supportClueKey": "unfortunately",
+      "expectedAnswer": "DESSVÄRRE",
+      "expectedPrompt": "Jag kan ___ inte komma."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.087.0",
+      "supportClueKey": "just-right",
+      "expectedAnswer": "LAGOM",
+      "expectedPrompt": "Ta ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.091.0",
+      "supportClueKey": "less",
+      "expectedAnswer": "MINDRE",
+      "expectedPrompt": "Tala ___ högt."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.093.0",
+      "supportClueKey": "least",
+      "expectedAnswer": "MINST",
+      "expectedPrompt": "Han tränar ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.094.0",
+      "supportClueKey": "well",
+      "expectedAnswer": "VÄL",
+      "expectedPrompt": "Hon sjunger ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.095.0",
+      "supportClueKey": "badly",
+      "expectedAnswer": "ILLA",
+      "expectedPrompt": "Det luktar ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.097.0",
+      "supportClueKey": "prefer",
+      "expectedAnswer": "HELLRE",
+      "expectedPrompt": "Jag läser ___ än ser på tv."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.098.0",
+      "supportClueKey": "prefer-most",
+      "expectedAnswer": "HELST",
+      "expectedPrompt": "Jag vill ___ simma."
+    },
+    {
+      "entryId": "wordclass.20261101.sv.adverb.099.0",
+      "supportClueKey": "in-vain",
+      "expectedAnswer": "FÖRGÄVES",
+      "expectedPrompt": "Vi letade ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.022.0",
+      "supportClueKey": "away",
+      "expectedAnswer": "AWAY",
+      "expectedPrompt": "Go ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.023.0",
+      "supportClueKey": "back",
+      "expectedAnswer": "BACK",
+      "expectedPrompt": "Come ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.024.0",
+      "supportClueKey": "forward",
+      "expectedAnswer": "FORWARD",
+      "expectedPrompt": "Move ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.025.0",
+      "supportClueKey": "backward",
+      "expectedAnswer": "BACKWARD",
+      "expectedPrompt": "Move ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.028.0",
+      "supportClueKey": "inward",
+      "expectedAnswer": "INWARD",
+      "expectedPrompt": "Push ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.029.0",
+      "supportClueKey": "outward",
+      "expectedAnswer": "OUTWARD",
+      "expectedPrompt": "Push ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.030.0",
+      "supportClueKey": "north",
+      "expectedAnswer": "NORTHWARD",
+      "expectedPrompt": "We travel ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.031.0",
+      "supportClueKey": "south",
+      "expectedAnswer": "SOUTHWARD",
+      "expectedPrompt": "We travel ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.032.0",
+      "supportClueKey": "east",
+      "expectedAnswer": "EASTWARD",
+      "expectedPrompt": "We travel ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.033.0",
+      "supportClueKey": "west",
+      "expectedAnswer": "WESTWARD",
+      "expectedPrompt": "We travel ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.036.0",
+      "supportClueKey": "early",
+      "expectedAnswer": "EARLY",
+      "expectedPrompt": "I wake ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.037.0",
+      "supportClueKey": "late",
+      "expectedAnswer": "LATE",
+      "expectedPrompt": "I arrive ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.040.0",
+      "supportClueKey": "recent",
+      "expectedAnswer": "RECENTLY",
+      "expectedPrompt": "I moved here ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.045.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "BEFOREHAND",
+      "expectedPrompt": "We had dinner, but washed our hands ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.046.0",
+      "supportClueKey": "simultaneous",
+      "expectedAnswer": "SIMULTANEOUSLY",
+      "expectedPrompt": "They arrived ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.047.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "SUDDENLY",
+      "expectedPrompt": "___ there was a bang."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.048.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "FINALLY",
+      "expectedPrompt": "The bus is ___ here."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.050.0",
+      "supportClueKey": "daily",
+      "expectedAnswer": "DAILY",
+      "expectedPrompt": "I practise ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.051.0",
+      "supportClueKey": "weekly",
+      "expectedAnswer": "WEEKLY",
+      "expectedPrompt": "The list changes ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.052.0",
+      "supportClueKey": "yearly",
+      "expectedAnswer": "ANNUALLY",
+      "expectedPrompt": "The festival happens ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.053.0",
+      "supportClueKey": "first",
+      "expectedAnswer": "FIRST",
+      "expectedPrompt": "She arrived ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.054.0",
+      "supportClueKey": "last",
+      "expectedAnswer": "LAST",
+      "expectedPrompt": "He arrived ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.055.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "USUALLY",
+      "expectedPrompt": "I ___ walk to school."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.056.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "NORMALLY",
+      "expectedPrompt": "I ___ eat at home."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.057.0",
+      "supportClueKey": "otherwise",
+      "expectedAnswer": "OTHERWISE",
+      "expectedPrompt": "Hurry, ___ you will miss the bus."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.058.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "PERHAPS",
+      "expectedPrompt": "___ I can come."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.062.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "REALLY",
+      "expectedPrompt": "Did that ___ happen?"
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.063.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "ACTUALLY",
+      "expectedPrompt": "I can ___ swim."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.064.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "APPARENTLY",
+      "expectedPrompt": "He is ___ home."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.065.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "POSSIBLY",
+      "expectedPrompt": "We can ___ repair it."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.067.0",
+      "supportClueKey": "hardly",
+      "expectedAnswer": "HARDLY",
+      "expectedPrompt": "I can ___ see it."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.068.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "EXACTLY",
+      "expectedPrompt": "That is ___ right."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.069.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "APPROXIMATELY",
+      "expectedPrompt": "It takes ___ an hour."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.073.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "ESPECIALLY",
+      "expectedPrompt": "I ___ like strawberries."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.075.0",
+      "supportClueKey": "entirely",
+      "expectedAnswer": "ENTIRELY",
+      "expectedPrompt": "The box is ___ empty."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.076.0",
+      "supportClueKey": "partly",
+      "expectedAnswer": "PARTLY",
+      "expectedPrompt": "The glass is ___ full."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.077.0",
+      "supportClueKey": "moderately",
+      "expectedAnswer": "FAIRLY",
+      "expectedPrompt": "It is ___ warm."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.079.0",
+      "supportClueKey": "moderately",
+      "expectedAnswer": "QUITE",
+      "expectedPrompt": "The book is ___ interesting."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.080.0",
+      "supportClueKey": "moderately",
+      "expectedAnswer": "RATHER",
+      "expectedPrompt": "It is ___ chilly."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.081.0",
+      "supportClueKey": "enough",
+      "expectedAnswer": "ENOUGH",
+      "expectedPrompt": "The room is warm ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.082.0",
+      "supportClueKey": "well",
+      "expectedAnswer": "WELL",
+      "expectedPrompt": "She sings ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.083.0",
+      "supportClueKey": "badly",
+      "expectedAnswer": "BADLY",
+      "expectedPrompt": "He played ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.084.0",
+      "supportClueKey": "happily",
+      "expectedAnswer": "HAPPILY",
+      "expectedPrompt": "She smiles ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.085.0",
+      "supportClueKey": "sadly",
+      "expectedAnswer": "SADLY",
+      "expectedPrompt": "He speaks ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.087.0",
+      "supportClueKey": "loudly",
+      "expectedAnswer": "LOUDLY",
+      "expectedPrompt": "Shout ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.089.0",
+      "supportClueKey": "roughly",
+      "expectedAnswer": "ROUGHLY",
+      "expectedPrompt": "He handled the toy ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.090.0",
+      "supportClueKey": "politely",
+      "expectedAnswer": "POLITELY",
+      "expectedPrompt": "Ask ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.091.0",
+      "supportClueKey": "rudely",
+      "expectedAnswer": "RUDELY",
+      "expectedPrompt": "He interrupted ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.092.0",
+      "supportClueKey": "patiently",
+      "expectedAnswer": "PATIENTLY",
+      "expectedPrompt": "Wait ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.093.0",
+      "supportClueKey": "impatiently",
+      "expectedAnswer": "IMPATIENTLY",
+      "expectedPrompt": "He taps his foot ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.094.0",
+      "supportClueKey": "safely",
+      "expectedAnswer": "SAFELY",
+      "expectedPrompt": "We arrived ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.095.0",
+      "supportClueKey": "dangerously",
+      "expectedAnswer": "DANGEROUSLY",
+      "expectedPrompt": "He drives ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.096.0",
+      "supportClueKey": "bravely",
+      "expectedAnswer": "BRAVELY",
+      "expectedPrompt": "She tried ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.097.0",
+      "supportClueKey": "kindly",
+      "expectedAnswer": "KINDLY",
+      "expectedPrompt": "She helped ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.098.0",
+      "supportClueKey": "easily",
+      "expectedAnswer": "EASILY",
+      "expectedPrompt": "She solved it ___."
+    },
+    {
+      "entryId": "wordclass.20261101.en.adverb.099.0",
+      "supportClueKey": "tightly",
+      "expectedAnswer": "TIGHTLY",
+      "expectedPrompt": "Hold it ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.020.0",
+      "supportClueKey": "forward",
+      "expectedAnswer": "НАПРЕД",
+      "expectedPrompt": "Иди ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.021.0",
+      "supportClueKey": "backward",
+      "expectedAnswer": "НАЗАД",
+      "expectedPrompt": "Иди ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.022.0",
+      "supportClueKey": "outward",
+      "expectedAnswer": "НАПОЉЕ",
+      "expectedPrompt": "Изађи ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.023.0",
+      "supportClueKey": "to-here",
+      "expectedAnswer": "ОВАМО",
+      "expectedPrompt": "Дођи ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.024.0",
+      "supportClueKey": "to-there",
+      "expectedAnswer": "ОНАМО",
+      "expectedPrompt": "Иди ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.025.0",
+      "supportClueKey": "from-here",
+      "expectedAnswer": "ОДАВДЕ",
+      "expectedPrompt": "Одлазимо ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.026.0",
+      "supportClueKey": "from-there",
+      "expectedAnswer": "ОДАТЛЕ",
+      "expectedPrompt": "Долазе ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.027.0",
+      "supportClueKey": "somewhere",
+      "expectedAnswer": "НЕГДЕ",
+      "expectedPrompt": "Кључ је ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.030.0",
+      "supportClueKey": "early",
+      "expectedAnswer": "РАНО",
+      "expectedPrompt": "Устајем ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.031.0",
+      "supportClueKey": "late",
+      "expectedAnswer": "КАСНО",
+      "expectedPrompt": "Долазим ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.033.0",
+      "supportClueKey": "just-now",
+      "expectedAnswer": "МАЛОПРЕ",
+      "expectedPrompt": "Он је ___ отишао."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.037.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "ПРЕТХОДНО",
+      "expectedPrompt": "Ручамо, али ___ оперемо руке."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.038.0",
+      "supportClueKey": "simultaneous",
+      "expectedAnswer": "ИСТОВРЕМЕНО",
+      "expectedPrompt": "Стигли смо ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.039.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "ИЗНЕНАДА",
+      "expectedPrompt": "___ се чуо прасак."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.040.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "КОНАЧНО",
+      "expectedPrompt": "___ је дошао аутобус."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.042.0",
+      "supportClueKey": "daily",
+      "expectedAnswer": "СВАКОДНЕВНО",
+      "expectedPrompt": "Вежбам ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.043.0",
+      "supportClueKey": "weekly",
+      "expectedAnswer": "НЕДЕЉНО",
+      "expectedPrompt": "Списак се мења ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.044.0",
+      "supportClueKey": "yearly",
+      "expectedAnswer": "ГОДИШЊЕ",
+      "expectedPrompt": "Фестивал се одржава ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.045.0",
+      "supportClueKey": "first",
+      "expectedAnswer": "ПРВО",
+      "expectedPrompt": "___ перемо руке."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.046.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "НАЈЗАД",
+      "expectedPrompt": "___ смо стигли."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.047.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "ОБИЧНО",
+      "expectedPrompt": "___ идем пешке."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.048.0",
+      "supportClueKey": "otherwise",
+      "expectedAnswer": "ИНАЧЕ",
+      "expectedPrompt": "Пожури, ___ ћеш закаснити."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.049.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "МОЖДА",
+      "expectedPrompt": "___ ћу доћи."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.052.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "ЗАИСТА",
+      "expectedPrompt": "Да ли се то ___ десило?"
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.053.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "СТВАРНО",
+      "expectedPrompt": "Ја то ___ могу."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.054.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "ОЧИГЛЕДНО",
+      "expectedPrompt": "Он је ___ стигао."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.056.0",
+      "supportClueKey": "hardly",
+      "expectedAnswer": "ЈЕДВА",
+      "expectedPrompt": "___ видим."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.057.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "ТАЧНО",
+      "expectedPrompt": "То је ___ тако."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.058.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "ОТПРИЛИКЕ",
+      "expectedPrompt": "Траје ___ сат времена."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.061.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "НАРОЧИТО",
+      "expectedPrompt": "Волим ___ јагоде."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.063.0",
+      "supportClueKey": "entirely",
+      "expectedAnswer": "ПОТПУНО",
+      "expectedPrompt": "Кутија је ___ празна."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.064.0",
+      "supportClueKey": "partly",
+      "expectedAnswer": "ДЕЛИМИЧНО",
+      "expectedPrompt": "Чаша је ___ пуна."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.066.0",
+      "supportClueKey": "moderately",
+      "expectedAnswer": "ПРИЛИЧНО",
+      "expectedPrompt": "___ је топло."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.067.0",
+      "supportClueKey": "enough",
+      "expectedAnswer": "ДОВОЉНО",
+      "expectedPrompt": "Имамо ___ хране."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.068.0",
+      "supportClueKey": "well",
+      "expectedAnswer": "ДОБРО",
+      "expectedPrompt": "Она пева ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.069.0",
+      "supportClueKey": "badly",
+      "expectedAnswer": "ЛОШЕ",
+      "expectedPrompt": "Он игра ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.070.0",
+      "supportClueKey": "happily",
+      "expectedAnswer": "ВЕСЕЛО",
+      "expectedPrompt": "Она се ___ смеје."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.071.0",
+      "supportClueKey": "sadly",
+      "expectedAnswer": "ТУЖНО",
+      "expectedPrompt": "Он говори ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.073.0",
+      "supportClueKey": "loudly",
+      "expectedAnswer": "ГЛАСНО",
+      "expectedPrompt": "Викни ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.075.0",
+      "supportClueKey": "roughly",
+      "expectedAnswer": "ГРУБО",
+      "expectedPrompt": "Бацио је играчку ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.076.0",
+      "supportClueKey": "politely",
+      "expectedAnswer": "УЧТИВО",
+      "expectedPrompt": "Питај ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.077.0",
+      "supportClueKey": "rudely",
+      "expectedAnswer": "НЕУЧТИВО",
+      "expectedPrompt": "Прекинуо је ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.078.0",
+      "supportClueKey": "patiently",
+      "expectedAnswer": "СТРПЉИВО",
+      "expectedPrompt": "Чека ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.079.0",
+      "supportClueKey": "impatiently",
+      "expectedAnswer": "НЕСТРПЉИВО",
+      "expectedPrompt": "Он ___ уздише."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.080.0",
+      "supportClueKey": "safely",
+      "expectedAnswer": "БЕЗБЕДНО",
+      "expectedPrompt": "Стигли смо ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.081.0",
+      "supportClueKey": "dangerously",
+      "expectedAnswer": "ОПАСНО",
+      "expectedPrompt": "Он вози ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.082.0",
+      "supportClueKey": "bravely",
+      "expectedAnswer": "ХРАБРО",
+      "expectedPrompt": "Она је ___ покушала."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.083.0",
+      "supportClueKey": "kindly",
+      "expectedAnswer": "ЉУБАЗНО",
+      "expectedPrompt": "Помогла је ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.084.0",
+      "supportClueKey": "easily",
+      "expectedAnswer": "ЛАКО",
+      "expectedPrompt": "Решила је ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.085.0",
+      "supportClueKey": "tightly",
+      "expectedAnswer": "ЧВРСТО",
+      "expectedPrompt": "Држи ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.086.0",
+      "supportClueKey": "freely",
+      "expectedAnswer": "СЛОБОДНО",
+      "expectedPrompt": "Птица лети ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.091.0",
+      "supportClueKey": "less",
+      "expectedAnswer": "МАЊЕ",
+      "expectedPrompt": "Прави ___ буке."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.095.0",
+      "supportClueKey": "in-vain",
+      "expectedAnswer": "УЗАЛУД",
+      "expectedPrompt": "Тражили смо ___."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.096.0",
+      "supportClueKey": "unfortunately",
+      "expectedAnswer": "НАЖАЛОСТ",
+      "expectedPrompt": "___ не могу да дођем."
+    },
+    {
+      "entryId": "wordclass.20261101.sr.adverb.097.0",
+      "supportClueKey": "luckily",
+      "expectedAnswer": "СРЕЋОМ",
+      "expectedPrompt": "___ нико није повређен."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.026.0",
+      "supportClueKey": "inward",
+      "expectedAnswer": "HINEIN",
+      "expectedPrompt": "Geh ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.027.0",
+      "supportClueKey": "outward",
+      "expectedAnswer": "HINAUS",
+      "expectedPrompt": "Geh ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.030.0",
+      "supportClueKey": "forward",
+      "expectedAnswer": "VORWÄRTS",
+      "expectedPrompt": "Geh ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.031.0",
+      "supportClueKey": "backward",
+      "expectedAnswer": "RÜCKWÄRTS",
+      "expectedPrompt": "Geh ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.034.0",
+      "supportClueKey": "left",
+      "expectedAnswer": "LINKS",
+      "expectedPrompt": "Biege ___ ab."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.035.0",
+      "supportClueKey": "right",
+      "expectedAnswer": "RECHTS",
+      "expectedPrompt": "Biege ___ ab."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.036.0",
+      "supportClueKey": "to-there",
+      "expectedAnswer": "DORTHIN",
+      "expectedPrompt": "Wir gehen ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.037.0",
+      "supportClueKey": "to-here",
+      "expectedAnswer": "HIERHER",
+      "expectedPrompt": "Komm ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.040.0",
+      "supportClueKey": "somewhere",
+      "expectedAnswer": "IRGENDWO",
+      "expectedPrompt": "Es liegt ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.042.0",
+      "supportClueKey": "homeward",
+      "expectedAnswer": "HEIM",
+      "expectedPrompt": "Wir gehen ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.043.0",
+      "supportClueKey": "homeward",
+      "expectedAnswer": "HEIMWÄRTS",
+      "expectedPrompt": "Wir wandern ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.044.0",
+      "supportClueKey": "first",
+      "expectedAnswer": "ZUERST",
+      "expectedPrompt": "___ waschen wir die Hände."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.045.0",
+      "supportClueKey": "last",
+      "expectedAnswer": "ZULETZT",
+      "expectedPrompt": "Sie kam ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.047.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "DAVOR",
+      "expectedPrompt": "Wir essen, waschen uns aber ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.048.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "VORHER",
+      "expectedPrompt": "Denk ___ daran."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.053.0",
+      "supportClueKey": "until-now",
+      "expectedAnswer": "BISHER",
+      "expectedPrompt": "___ hat alles geklappt."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.056.0",
+      "supportClueKey": "just-now",
+      "expectedAnswer": "SOEBEN",
+      "expectedPrompt": "Er ist ___ gegangen."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.057.0",
+      "supportClueKey": "recent",
+      "expectedAnswer": "NEULICH",
+      "expectedPrompt": "___ sah ich ihn."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.063.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "ENDLICH",
+      "expectedPrompt": "___ ist der Bus da."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.064.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "PLÖTZLICH",
+      "expectedPrompt": "___ knallt es."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.067.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "MEISTENS",
+      "expectedPrompt": "Ich gehe ___ zu Fuß."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.075.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "VIELLEICHT",
+      "expectedPrompt": "___ komme ich."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.077.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "MÖGLICHERWEISE",
+      "expectedPrompt": "___ lässt es sich reparieren."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.079.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "OFFENBAR",
+      "expectedPrompt": "Er ist ___ da."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.080.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "TATSÄCHLICH",
+      "expectedPrompt": "Das ist ___ passiert."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.081.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "WIRKLICH",
+      "expectedPrompt": "Meinst du das ___?"
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.082.0",
+      "supportClueKey": "hardly",
+      "expectedAnswer": "KAUM",
+      "expectedPrompt": "Ich sehe es ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.083.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "UNGEFÄHR",
+      "expectedPrompt": "Es dauert ___ eine Stunde."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.084.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "GENAU",
+      "expectedPrompt": "Das passt ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.088.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "BESONDERS",
+      "expectedPrompt": "Ich mag ___ Erdbeeren."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.090.0",
+      "supportClueKey": "moderately",
+      "expectedAnswer": "ZIEMLICH",
+      "expectedPrompt": "Es ist ___ warm."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.092.0",
+      "supportClueKey": "enough",
+      "expectedAnswer": "GENUG",
+      "expectedPrompt": "Es ist warm ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.093.0",
+      "supportClueKey": "prefer",
+      "expectedAnswer": "LIEBER",
+      "expectedPrompt": "Ich lese ___ als fernzusehen."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.094.0",
+      "supportClueKey": "prefer-most",
+      "expectedAnswer": "AM LIEBSTEN",
+      "expectedPrompt": "Ich schwimme ___."
+    },
+    {
+      "entryId": "wordclass.20261101.de.adverb.095.0",
+      "supportClueKey": "unfortunately",
+      "expectedAnswer": "LEIDER",
+      "expectedPrompt": "Ich kann ___ nicht kommen."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.020.0",
+      "supportClueKey": "forward",
+      "expectedAnswer": "ADELANTE",
+      "expectedPrompt": "Sigue ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.021.0",
+      "supportClueKey": "backward",
+      "expectedAnswer": "ATRÁS",
+      "expectedPrompt": "Da un paso ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.022.0",
+      "supportClueKey": "inward",
+      "expectedAnswer": "ADENTRO",
+      "expectedPrompt": "Pasa ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.023.0",
+      "supportClueKey": "outward",
+      "expectedAnswer": "AFUERA",
+      "expectedPrompt": "Sal ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.024.0",
+      "supportClueKey": "to-here",
+      "expectedAnswer": "ACÁ",
+      "expectedPrompt": "Ven ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.033.0",
+      "supportClueKey": "early",
+      "expectedAnswer": "TEMPRANO",
+      "expectedPrompt": "Me levanto ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.034.0",
+      "supportClueKey": "late",
+      "expectedAnswer": "TARDE",
+      "expectedPrompt": "Llego ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.037.0",
+      "supportClueKey": "just-now",
+      "expectedAnswer": "RECIÉN",
+      "expectedPrompt": "Está ___ hecho."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.041.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "ANTERIORMENTE",
+      "expectedPrompt": "___ vivía allí."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.043.0",
+      "supportClueKey": "simultaneous",
+      "expectedAnswer": "SIMULTÁNEAMENTE",
+      "expectedPrompt": "Llegaron ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.044.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "REPENTINAMENTE",
+      "expectedPrompt": "___ sonó un golpe."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.045.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "FINALMENTE",
+      "expectedPrompt": "___ llegó el autobús."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.047.0",
+      "supportClueKey": "daily",
+      "expectedAnswer": "DIARIAMENTE",
+      "expectedPrompt": "Practico ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.048.0",
+      "supportClueKey": "weekly",
+      "expectedAnswer": "SEMANALMENTE",
+      "expectedPrompt": "La lista cambia ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.049.0",
+      "supportClueKey": "yearly",
+      "expectedAnswer": "ANUALMENTE",
+      "expectedPrompt": "La fiesta se celebra ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.050.0",
+      "supportClueKey": "first",
+      "expectedAnswer": "PRIMERO",
+      "expectedPrompt": "Ella llegó ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.051.0",
+      "supportClueKey": "recent",
+      "expectedAnswer": "ÚLTIMAMENTE",
+      "expectedPrompt": "___ leo mucho."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.052.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "GENERALMENTE",
+      "expectedPrompt": "___ voy andando."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.053.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "NORMALMENTE",
+      "expectedPrompt": "___ como en casa."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.054.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "QUIZÁS",
+      "expectedPrompt": "___ pueda ir."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.058.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "REALMENTE",
+      "expectedPrompt": "¿Eso ocurrió ___?"
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.059.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "EFECTIVAMENTE",
+      "expectedPrompt": "___, tienes razón."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.060.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "APARENTEMENTE",
+      "expectedPrompt": "___ ya llegó."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.061.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "POSIBLEMENTE",
+      "expectedPrompt": "___ lo arreglemos."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.063.0",
+      "supportClueKey": "hardly",
+      "expectedAnswer": "APENAS",
+      "expectedPrompt": "___ puedo verlo."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.064.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "EXACTAMENTE",
+      "expectedPrompt": "Es ___ correcto."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.065.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "APROXIMADAMENTE",
+      "expectedPrompt": "Tarda ___ una hora."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.069.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "ESPECIALMENTE",
+      "expectedPrompt": "Me gustan ___ las fresas."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.071.0",
+      "supportClueKey": "entirely",
+      "expectedAnswer": "COMPLETAMENTE",
+      "expectedPrompt": "La caja está ___ vacía."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.072.0",
+      "supportClueKey": "partly",
+      "expectedAnswer": "PARCIALMENTE",
+      "expectedPrompt": "El vaso está ___ lleno."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.073.0",
+      "supportClueKey": "moderately",
+      "expectedAnswer": "BASTANTE",
+      "expectedPrompt": "Hace ___ calor."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.076.0",
+      "supportClueKey": "enough",
+      "expectedAnswer": "SUFICIENTEMENTE",
+      "expectedPrompt": "Está ___ caliente."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.077.0",
+      "supportClueKey": "well",
+      "expectedAnswer": "BIEN",
+      "expectedPrompt": "Ella canta ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.078.0",
+      "supportClueKey": "badly",
+      "expectedAnswer": "MAL",
+      "expectedPrompt": "Él juega ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.079.0",
+      "supportClueKey": "happily",
+      "expectedAnswer": "ALEGREMENTE",
+      "expectedPrompt": "Ella ríe ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.080.0",
+      "supportClueKey": "sadly",
+      "expectedAnswer": "TRISTEMENTE",
+      "expectedPrompt": "Él habla ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.082.0",
+      "supportClueKey": "loudly",
+      "expectedAnswer": "RUIDOSAMENTE",
+      "expectedPrompt": "Cierra la puerta ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.084.0",
+      "supportClueKey": "roughly",
+      "expectedAnswer": "BRUSCAMENTE",
+      "expectedPrompt": "Tiró del juguete ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.085.0",
+      "supportClueKey": "politely",
+      "expectedAnswer": "EDUCADAMENTE",
+      "expectedPrompt": "Pregunta ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.086.0",
+      "supportClueKey": "rudely",
+      "expectedAnswer": "GROSERAMENTE",
+      "expectedPrompt": "Interrumpió ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.087.0",
+      "supportClueKey": "patiently",
+      "expectedAnswer": "PACIENTEMENTE",
+      "expectedPrompt": "Espera ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.088.0",
+      "supportClueKey": "impatiently",
+      "expectedAnswer": "IMPACIENTEMENTE",
+      "expectedPrompt": "Suspira ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.090.0",
+      "supportClueKey": "dangerously",
+      "expectedAnswer": "PELIGROSAMENTE",
+      "expectedPrompt": "Conduce ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.091.0",
+      "supportClueKey": "bravely",
+      "expectedAnswer": "VALIENTEMENTE",
+      "expectedPrompt": "Lo intentó ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.092.0",
+      "supportClueKey": "kindly",
+      "expectedAnswer": "AMABLEMENTE",
+      "expectedPrompt": "Ayudó ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.093.0",
+      "supportClueKey": "easily",
+      "expectedAnswer": "FÁCILMENTE",
+      "expectedPrompt": "Lo resolvió ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.094.0",
+      "supportClueKey": "tightly",
+      "expectedAnswer": "FIRMEMENTE",
+      "expectedPrompt": "Sujétalo ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.095.0",
+      "supportClueKey": "freely",
+      "expectedAnswer": "LIBREMENTE",
+      "expectedPrompt": "El pájaro vuela ___."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.096.0",
+      "supportClueKey": "luckily",
+      "expectedAnswer": "AFORTUNADAMENTE",
+      "expectedPrompt": "___ nadie se hizo daño."
+    },
+    {
+      "entryId": "wordclass.20261101.es.adverb.097.0",
+      "supportClueKey": "unfortunately",
+      "expectedAnswer": "LAMENTABLEMENTE",
+      "expectedPrompt": "___ no puedo ir."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.023.0",
+      "supportClueKey": "somewhere",
+      "expectedAnswer": "QUELQUE PART",
+      "expectedPrompt": "Il est ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.031.0",
+      "supportClueKey": "early",
+      "expectedAnswer": "TÔT",
+      "expectedPrompt": "Je me lève ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.032.0",
+      "supportClueKey": "late",
+      "expectedAnswer": "TARD",
+      "expectedPrompt": "J’arrive ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.035.0",
+      "supportClueKey": "recent",
+      "expectedAnswer": "RÉCEMMENT",
+      "expectedPrompt": "J’ai déménagé ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.039.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "AUPARAVANT",
+      "expectedPrompt": "___, j’habitais là."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.041.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "AVANT",
+      "expectedPrompt": "Il faut se laver les mains ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.042.0",
+      "supportClueKey": "simultaneous",
+      "expectedAnswer": "SIMULTANÉMENT",
+      "expectedPrompt": "Ils arrivent ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.043.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "SOUDAIN",
+      "expectedPrompt": "___, un bruit éclate."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.044.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "ENFIN",
+      "expectedPrompt": "___, le bus est là !"
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.046.0",
+      "supportClueKey": "daily",
+      "expectedAnswer": "QUOTIDIENNEMENT",
+      "expectedPrompt": "Je m’entraîne ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.047.0",
+      "supportClueKey": "weekly",
+      "expectedAnswer": "HEBDOMADAIREMENT",
+      "expectedPrompt": "La liste change ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.048.0",
+      "supportClueKey": "yearly",
+      "expectedAnswer": "ANNUELLEMENT",
+      "expectedPrompt": "La fête a lieu ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.049.0",
+      "supportClueKey": "first",
+      "expectedAnswer": "PREMIÈREMENT",
+      "expectedPrompt": "___, lave-toi les mains."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.050.0",
+      "supportClueKey": "recent",
+      "expectedAnswer": "DERNIÈREMENT",
+      "expectedPrompt": "___, je lis beaucoup."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.051.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "GÉNÉRALEMENT",
+      "expectedPrompt": "Je marche ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.052.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "NORMALEMENT",
+      "expectedPrompt": "Je mange ___ chez moi."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.054.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "PEUT-ÊTRE",
+      "expectedPrompt": "Je viendrai ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.058.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "VRAIMENT",
+      "expectedPrompt": "Cela s’est ___ passé ?"
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.059.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "EFFECTIVEMENT",
+      "expectedPrompt": "___, tu as raison."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.060.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "APPAREMMENT",
+      "expectedPrompt": "Il est ___ là."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.061.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "ÉVENTUELLEMENT",
+      "expectedPrompt": "Nous pouvons ___ essayer."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.063.0",
+      "supportClueKey": "hardly",
+      "expectedAnswer": "À PEINE",
+      "expectedPrompt": "Je le vois ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.064.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "EXACTEMENT",
+      "expectedPrompt": "C’est ___ juste."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.065.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "APPROXIMATIVEMENT",
+      "expectedPrompt": "Cela dure ___ une heure."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.069.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "SURTOUT",
+      "expectedPrompt": "J’aime ___ les fraises."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.071.0",
+      "supportClueKey": "entirely",
+      "expectedAnswer": "COMPLÈTEMENT",
+      "expectedPrompt": "La boîte est ___ vide."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.072.0",
+      "supportClueKey": "partly",
+      "expectedAnswer": "PARTIELLEMENT",
+      "expectedPrompt": "Le verre est ___ rempli."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.073.0",
+      "supportClueKey": "enough",
+      "expectedAnswer": "ASSEZ",
+      "expectedPrompt": "Il fait ___ chaud."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.076.0",
+      "supportClueKey": "enough",
+      "expectedAnswer": "SUFFISAMMENT",
+      "expectedPrompt": "Il fait ___ chaud."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.077.0",
+      "supportClueKey": "well",
+      "expectedAnswer": "BIEN",
+      "expectedPrompt": "Elle chante ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.078.0",
+      "supportClueKey": "badly",
+      "expectedAnswer": "MAL",
+      "expectedPrompt": "Il joue ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.079.0",
+      "supportClueKey": "happily",
+      "expectedAnswer": "JOYEUSEMENT",
+      "expectedPrompt": "Elle rit ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.080.0",
+      "supportClueKey": "sadly",
+      "expectedAnswer": "TRISTEMENT",
+      "expectedPrompt": "Il parle ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.082.0",
+      "supportClueKey": "loudly",
+      "expectedAnswer": "BRUYAMMENT",
+      "expectedPrompt": "Il ferme la porte ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.084.0",
+      "supportClueKey": "roughly",
+      "expectedAnswer": "BRUSQUEMENT",
+      "expectedPrompt": "Il a tiré ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.085.0",
+      "supportClueKey": "politely",
+      "expectedAnswer": "POLIMENT",
+      "expectedPrompt": "Demande ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.086.0",
+      "supportClueKey": "rudely",
+      "expectedAnswer": "GROSSIÈREMENT",
+      "expectedPrompt": "Il interrompt ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.087.0",
+      "supportClueKey": "patiently",
+      "expectedAnswer": "PATIEMMENT",
+      "expectedPrompt": "Attends ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.088.0",
+      "supportClueKey": "impatiently",
+      "expectedAnswer": "IMPATIEMMENT",
+      "expectedPrompt": "Il soupire ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.089.0",
+      "supportClueKey": "dangerously",
+      "expectedAnswer": "DANGEREUSEMENT",
+      "expectedPrompt": "Il conduit ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.090.0",
+      "supportClueKey": "bravely",
+      "expectedAnswer": "COURAGEUSEMENT",
+      "expectedPrompt": "Elle a essayé ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.091.0",
+      "supportClueKey": "kindly",
+      "expectedAnswer": "GENTIMENT",
+      "expectedPrompt": "Elle aide ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.092.0",
+      "supportClueKey": "easily",
+      "expectedAnswer": "FACILEMENT",
+      "expectedPrompt": "Elle résout le problème ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.093.0",
+      "supportClueKey": "tightly",
+      "expectedAnswer": "FERMEMENT",
+      "expectedPrompt": "Tiens-le ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.094.0",
+      "supportClueKey": "freely",
+      "expectedAnswer": "LIBREMENT",
+      "expectedPrompt": "L’oiseau vole ___."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.095.0",
+      "supportClueKey": "luckily",
+      "expectedAnswer": "HEUREUSEMENT",
+      "expectedPrompt": "___, personne n’a été blessé."
+    },
+    {
+      "entryId": "wordclass.20261101.fr.adverb.096.0",
+      "supportClueKey": "unfortunately",
+      "expectedAnswer": "MALHEUREUSEMENT",
+      "expectedPrompt": "___, je ne peux pas venir."
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.023.0",
+      "supportClueKey": "just-now",
+      "expectedAnswer": "刚刚",
+      "expectedPrompt": "他___走了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.024.0",
+      "supportClueKey": "just-now",
+      "expectedAnswer": "刚",
+      "expectedPrompt": "火车___到站，门还没打开。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.033.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "终于",
+      "expectedPrompt": "车___来了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.034.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "总算",
+      "expectedPrompt": "作业___做完了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.035.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "突然",
+      "expectedPrompt": "___响起一声。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.036.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "忽然",
+      "expectedPrompt": "天___黑了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.037.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "猛然",
+      "expectedPrompt": "他___回头。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.056.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "往往",
+      "expectedPrompt": "下雨时路面___很滑。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.057.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "通常",
+      "expectedPrompt": "我___步行。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.061.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "预先",
+      "expectedPrompt": "___准备好。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.062.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "事先",
+      "expectedPrompt": "请___告诉我。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.067.0",
+      "supportClueKey": "simultaneous",
+      "expectedAnswer": "同时",
+      "expectedPrompt": "两人___到达。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.075.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "大约",
+      "expectedPrompt": "___有十人。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.076.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "也许",
+      "expectedPrompt": "___我能去。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.077.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "或许",
+      "expectedPrompt": "___可以修好。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.082.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "的确",
+      "expectedPrompt": "你___说对了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.083.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "确实",
+      "expectedPrompt": "这件事___发生了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.084.0",
+      "supportClueKey": "really",
+      "expectedAnswer": "真",
+      "expectedPrompt": "花___漂亮。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.090.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "显然",
+      "expectedPrompt": "他___很累。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.091.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "似乎",
+      "expectedPrompt": "他___睡着了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.092.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "好像",
+      "expectedPrompt": "外面___下雨了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.096.0",
+      "supportClueKey": "entirely",
+      "expectedAnswer": "全部",
+      "expectedPrompt": "作业___完成。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.097.0",
+      "supportClueKey": "entirely",
+      "expectedAnswer": "完全",
+      "expectedPrompt": "我___明白了。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.098.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "特别",
+      "expectedPrompt": "我___喜欢草莓。"
+    },
+    {
+      "entryId": "wordclass.20261101.zh-Hans.adverb.099.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "尤其",
+      "expectedPrompt": "我喜欢水果，___喜欢草莓。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.021.0",
+      "supportClueKey": "tightly",
+      "expectedAnswer": "しっかり",
+      "expectedPrompt": "___持ってね。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.024.0",
+      "supportClueKey": "entirely",
+      "expectedAnswer": "すっかり",
+      "expectedPrompt": "雪が___とけました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.029.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "やっと",
+      "expectedPrompt": "バスが___来ました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.030.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "ようやく",
+      "expectedPrompt": "___できました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.031.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "ついに",
+      "expectedPrompt": "___完成しました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.032.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "とうとう",
+      "expectedPrompt": "___雨がふりました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.033.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "とつぜん",
+      "expectedPrompt": "___音がしました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.034.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "きゅうに",
+      "expectedPrompt": "___寒くなりました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.035.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "いきなり",
+      "expectedPrompt": "___走り出しました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.042.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "たいてい",
+      "expectedPrompt": "___歩いて行きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.057.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "あらかじめ",
+      "expectedPrompt": "___用意します。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.058.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "まえもって",
+      "expectedPrompt": "___知らせます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.065.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "ひょっとすると",
+      "expectedPrompt": "___来るかもしれません。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.066.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "どうやら",
+      "expectedPrompt": "___帰ったようです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.071.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "ちょうど",
+      "expectedPrompt": "___十個です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.072.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "ぴったり",
+      "expectedPrompt": "___入ります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.073.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "およそ",
+      "expectedPrompt": "___十人です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.074.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "だいたい",
+      "expectedPrompt": "___分かりました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.075.0",
+      "supportClueKey": "hardly",
+      "expectedAnswer": "わずかに",
+      "expectedPrompt": "___見えます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.077.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "とくに",
+      "expectedPrompt": "___いちごが好きです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.078.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "なかでも",
+      "expectedPrompt": "___これが好きです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.081.0",
+      "supportClueKey": "at-least",
+      "expectedAnswer": "せめて",
+      "expectedPrompt": "___一個ください。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.adverb.082.0",
+      "supportClueKey": "prefer",
+      "expectedAnswer": "むしろ",
+      "expectedPrompt": "___こちらがよいです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.022.0",
+      "supportClueKey": "tightly",
+      "expectedAnswer": "단단히",
+      "expectedPrompt": "느슨하지 않게요. ___ 잡아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.027.0",
+      "supportClueKey": "entirely",
+      "expectedAnswer": "완전히",
+      "expectedPrompt": "전부 그렇게요. 눈이 ___ 녹았어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.032.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "마침내",
+      "expectedPrompt": "긴 기다림 끝에요. ___ 완성했어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.033.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "드디어",
+      "expectedPrompt": "기다리던 일이 생겼어요. ___ 버스가 왔어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.034.0",
+      "supportClueKey": "finally",
+      "expectedAnswer": "결국",
+      "expectedPrompt": "마지막에는요. ___ 성공했어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.035.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "갑자기",
+      "expectedPrompt": "미리 알리지 않고요. ___ 소리가 났어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.036.0",
+      "supportClueKey": "sudden",
+      "expectedAnswer": "문득",
+      "expectedPrompt": "뜻밖에 생각이 떠올라요. ___ 친구가 생각났어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.043.0",
+      "supportClueKey": "usually",
+      "expectedAnswer": "대개",
+      "expectedPrompt": "대부분의 경우예요. ___ 걸어가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.058.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "미리",
+      "expectedPrompt": "그때보다 앞서요. ___ 준비해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.059.0",
+      "supportClueKey": "before",
+      "expectedAnswer": "앞서",
+      "expectedPrompt": "다른 일보다 먼저요. ___ 말했어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.065.0",
+      "supportClueKey": "maybe",
+      "expectedAnswer": "어쩌면",
+      "expectedPrompt": "그럴 수도 있어요. ___ 비가 올지 몰라요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.066.0",
+      "supportClueKey": "apparently",
+      "expectedAnswer": "아무래도",
+      "expectedPrompt": "생각해 보니 그렇게 보여요. ___ 집에 간 것 같아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.070.0",
+      "supportClueKey": "approximately",
+      "expectedAnswer": "대략",
+      "expectedPrompt": "정확하지 않은 가까운 수예요. ___ 열 명이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.071.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "정확히",
+      "expectedPrompt": "틀림없이 꼭 맞게요. ___ 열 개예요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.072.0",
+      "supportClueKey": "exactly",
+      "expectedAnswer": "딱",
+      "expectedPrompt": "더도 덜도 없이 맞아요. ___ 들어가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.075.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "특히",
+      "expectedPrompt": "다른 것보다 더요. ___ 딸기를 좋아해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.076.0",
+      "supportClueKey": "especially",
+      "expectedAnswer": "유난히",
+      "expectedPrompt": "보통보다 특별하게요. 오늘은 ___ 추워요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.079.0",
+      "supportClueKey": "at-least",
+      "expectedAnswer": "적어도",
+      "expectedPrompt": "가장 적게 잡아도요. ___ 세 개가 필요해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.081.0",
+      "supportClueKey": "prefer",
+      "expectedAnswer": "차라리",
+      "expectedPrompt": "다른 것보다 낫다고 골라요. ___ 걸어가겠어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.098.0",
+      "supportClueKey": "luckily",
+      "expectedAnswer": "다행히",
+      "expectedPrompt": "운이 좋게요. ___ 다친 사람이 없어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.adverb.099.0",
+      "supportClueKey": "unfortunately",
+      "expectedAnswer": "불행히",
+      "expectedPrompt": "운이 나쁘게요. ___ 기차를 놓쳤어요."
+    },
+    {
+      "entryId": "wordclass.capacity.20261101.de.03",
+      "supportClueKey": "from-there",
+      "expectedAnswer": "DORTHER",
+      "expectedPrompt": "Siehst du das Haus am Ende der Straße? Die Kinder kommen ___."
+    },
+    {
+      "entryId": "wordclass.capacity.20261101.de.04",
+      "supportClueKey": "to-here",
+      "expectedAnswer": "HIERHIN",
+      "expectedPrompt": "Ich zeige auf den Platz neben mir: Stell den Stuhl ___."
+    },
+    {
+      "entryId": "wordclass.capacity.20261101.de.06",
+      "supportClueKey": "otherwise",
+      "expectedAnswer": "ANDERNFALLS",
+      "expectedPrompt": "Beeil dich, ___ verpassen wir den Bus."
+    }
+  ]
+}

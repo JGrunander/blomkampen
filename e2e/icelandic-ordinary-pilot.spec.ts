@@ -1,0 +1,148 @@
+import {expect, test} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+
+type Level = 'easy'|'medium'|'hard';
+type PilotRow = {entryId:string;answer:string;swedishId?:string;swedishAnswer?:string;level:Level;exerciseType:'vocabulary'|'grammar-completion';answerFormInstructions?:Partial<Record<'is'|'sv',string>>;hints:Record<'is'|'sv',{hint:string;vagueHint:string}>};
+type WordLevels = {sv:Record<string,{level:Level}>};
+
+type Speech = {text:string;lang:string};
+const routes = ['/', '/dela/alla-ord'];
+const devices = [{width:1280,height:800}, {width:1024,height:768}, {width:390,height:844}];
+
+for (const route of routes) for (const viewport of devices) for (const wordsInIcelandic of [true,false]) {
+  test(`Icelandic pilot ${route} ${viewport.width} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
+    test.setTimeout(120_000);
+    const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
+    const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
+    expect(bank).toHaveLength(240);
+    const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 240 : 229);
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      localStorage.setItem('blomkampen.audioIntroSeen','1');
+      localStorage.setItem('blomkampen.audioMuted','0');
+      localStorage.setItem('blomkampen.hideSizeText','1');
+      const calls:Speech[] = [];
+      Object.defineProperty(window,'pilotSpeech',{value:calls});
+      const voices = ['sv-SE','is-IS'].map(lang => ({lang,name:'QA '+lang,localService:true,voiceURI:'qa-'+lang}));
+      class Utterance {
+        lang = '';
+        onstart?: () => void;
+        onend?: () => void;
+        constructor(public text:string) {}
+      }
+      const synth = new EventTarget();
+      Object.assign(synth,{getVoices:()=>voices,cancel:()=>{},speak:(utterance:Utterance)=>{
+        calls.push({text:utterance.text,lang:utterance.lang});
+        utterance.onstart?.();
+        utterance.onend?.();
+      }});
+      Object.defineProperty(window,'speechSynthesis',{configurable:true,value:synth});
+      Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:Utterance});
+    });
+    const speech = () => page.evaluate(() => (window as unknown as {pilotSpeech:Speech[]}).pilotSpeech);
+    await page.goto(`${route}?lang=sv`);
+    await page.locator('[data-start-game="word"]').click();
+    const settings = page.getByRole('button',{name:'Spelinställningar',exact:true});
+    const clue = page.locator('.hint-clue-text');
+    const active = page.locator('[data-pilot-entry-id]');
+    const chosen = wordsInIcelandic ? 'Ord på:' : 'Ledtråd på:';
+    if (wordsInIcelandic) await settings.click();
+    await page.getByRole('button',{name:`${chosen} Svenska`,exact:true}).click();
+    const choice = page.getByRole('button',{name:'Íslenska',exact:true});
+    await expect(choice.locator('image')).toHaveAttribute('href',/\/is\.svg$/);
+    await choice.click();
+    if (wordsInIcelandic) {
+      await expect(page.getByRole('button',{name:'Ord på: Íslenska',exact:true})).toBeVisible();
+      if (await settings.getAttribute('aria-expanded') === 'true') await settings.click();
+    } else {
+      await expect(page.getByRole('button',{name:'Ledtråd på: Íslenska',exact:true})).toBeVisible();
+    }
+
+    if (!(await settings.getAttribute('aria-expanded') === 'true')) await settings.click();
+    await page.getByRole('button',{name:/Ändra svårighetsgrad/}).click();
+    await page.getByRole('button',{name:'Alla nivåer',exact:true}).click();
+    await page.keyboard.press('Escape');
+    if (await settings.getAttribute('aria-expanded') === 'true') await settings.click();
+
+    const readId = () => active.getAttribute('data-pilot-entry-id');
+    const findRow = (id:string|null) => playableBank.find(row => (wordsInIcelandic ? row.entryId : row.swedishId) === id);
+    const stableIds = new Set<string>();
+    for (let round=0; round<playableBank.length*2 && stableIds.size<playableBank.length; round++) {
+      const current = await readId();
+      const row = findRow(current);
+      expect(row).toBeTruthy();
+      stableIds.add(current!);
+      if (stableIds.size < playableBank.length) {
+        await page.getByRole('button',{name:'Nytt ord',exact:true}).click();
+        await expect.poll(async () => {
+          const next = await readId();
+          return next && next !== current ? next : null;
+        }).not.toBeNull();
+      }
+    }
+    expect([...stableIds].sort()).toEqual(playableBank.map(row => wordsInIcelandic ? row.entryId : row.swedishId!).sort());
+
+    let row = findRow(await readId())!;
+    if (wordsInIcelandic && new Set(row.answer).size === 1) {
+      const current = await readId();
+      await page.getByRole('button',{name:'Nytt ord',exact:true}).click();
+      await expect.poll(readId).not.toBe(current);
+      row = findRow(await readId())!;
+    }
+    const clueLanguage = wordsInIcelandic ? 'sv' : 'is';
+    const basePair = row.hints[clueLanguage];
+    const instruction = wordsInIcelandic ? row.answerFormInstructions?.[clueLanguage] : undefined;
+    const pair = instruction ? {
+      hint: `${basePair.hint}\n${instruction}`,
+      vagueHint: `${basePair.vagueHint}\n${instruction}`,
+    } : basePair;
+    await expect(clue).toHaveText(pair.hint);
+    await page.getByRole('button',{name:'Hör ledtråden',exact:true}).click();
+    await expect.poll(async () => (await speech()).some(call =>
+      call.lang === (wordsInIcelandic ? 'sv-SE' : 'is-IS') && call.text.endsWith(pair.hint),
+    )).toBe(true);
+
+    const difficulty = page.getByRole('button',{name:/Ändra svårighetsgrad/});
+    if (!(await difficulty.isVisible())) await settings.click();
+    await difficulty.click();
+    const availableLevels = new Set(playableBank.map(item => wordsInIcelandic ? item.level : levels.sv[item.swedishId!].level));
+    for (const [label,level] of [['Lätt','easy'],['Medel','medium'],['Svår','hard']] as const) {
+      await expect(page.getByRole('button',{name:label,exact:true}))[availableLevels.has(level) ? 'toBeEnabled' : 'toBeDisabled']();
+    }
+    await page.getByRole('button',{name:'Vaga',exact:true}).click();
+    await page.keyboard.press('Escape');
+    await expect(clue).toHaveText(pair.vagueHint);
+
+    const answer = wordsInIcelandic ? row.answer : row.swedishAnswer!;
+    const unguessedLetters = Array.from(new Set(answer));
+    if (wordsInIcelandic) {
+      const firstLetter = page.getByRole('button',{name:unguessedLetters.shift()!,exact:true});
+      await firstLetter.click();
+      await expect(firstLetter).toBeDisabled();
+      await page.getByRole('button',{name:'Ledtråd på: Svenska',exact:true}).click();
+      await page.getByRole('button',{name:'Íslenska',exact:true}).click();
+      await expect.poll(readId).toBe(row.entryId);
+      const icelandicInstruction = row.answerFormInstructions?.is;
+      await expect(clue).toHaveText(icelandicInstruction
+        ? `${row.hints.is.vagueHint}\n${icelandicInstruction}`
+        : row.hints.is.vagueHint);
+      await expect(firstLetter).toBeDisabled();
+      await page.getByRole('button',{name:'Ledtråd på: Íslenska',exact:true}).click();
+      await page.getByRole('button',{name:'Svenska',exact:true}).click();
+      await expect.poll(readId).toBe(row.entryId);
+      await expect(clue).toHaveText(pair.vagueHint);
+      await expect(firstLetter).toBeDisabled();
+    }
+    for (const letter of unguessedLetters) await page.getByRole('button',{name:letter,exact:true}).click();
+    const result = page.getByRole('dialog');
+    await expect(result.getByText(answer,{exact:true})).toBeVisible();
+    await result.getByRole('button',{name:'Läs upp igen',exact:true}).click();
+    await expect.poll(speech).toContainEqual({lang:wordsInIcelandic?'is-IS':'sv-SE',text:answer});
+    const beforeNext = await readId();
+    await result.getByRole('button',{name:'Nästa',exact:true}).click();
+    await expect(result).toBeHidden();
+    await expect.poll(readId).not.toBe(beforeNext);
+    console.log(`Matched ${stableIds.size} stable IDs on ${route}, sample ${row.entryId}/${row.swedishId ?? 'grammar'}.`);
+  });
+}

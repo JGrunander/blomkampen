@@ -1,0 +1,48 @@
+{
+  "id": "uiFullscreenState01",
+  "date": "2026-11-12T21:16:19.418719Z",
+  "baseCommit": "fde7cc4dba6ba6bc151416c0165c7c59915b5948",
+  "scope": "Ordinarie gemensam fullskärmskontroll;ingen språkbank,fonologi,layout-CSS eller ordkatalog ändrad. Separat knappstorleks-/layoutacceptans förblir öppen.",
+  "finding": {
+    "id": "fullscreen-state-inconsistency",
+    "type": "confirmed",
+    "priority": "P2",
+    "reproduction": [
+      "Låt dokumentet redan vara i fullskärm när HangmanGame monteras",
+      "Läs knappens tillgängliga namn/ikon",
+      "Ändra fullscreenElement och skicka motsvarande change-händelse;prova befintlig MS-reservväg"
+    ],
+    "before": "React-state började alltid false trots befintlig fullskärm. MS-reservmetoder fanns men tillstånd/lyssnare saknades;knappen kunde begära nytt inträde i stället för utträde.",
+    "impact": "Missvisande instruktion ochikon vid återmontering;inkonsekvent reservkontroll.",
+    "fix": "En gemensam fullscreenActive-avläsning förinitialisering,klick ochförändringslyssnare. MS-händelse ansluts/städas. Inga optimistiska tillståndsbyten efter begäran."
+  },
+  "verification": {
+    "baselineProductionBuild": "passed-exit0",
+    "beforeComponentTests": "5 failed,3 passed in8 cases;failure logs preserved locally.",
+    "afterTests": {
+      "passed": 31,
+      "files": 6,
+      "newFullscreenCases": 8,
+      "existingSizeAudioPreferenceCases": 23
+    },
+    "productionBuild": "passed-exit0",
+    "fullTypecheck": "passed-exit0-4GiB",
+    "testLint": "passed-exit0",
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "actualTTS": false,
+    "browserScope": "Standard/WebKit/MS API-egenskaper ochhändelser simuleras i jsdom;detta certifierar inte verkligt browserstöd eller fysisk fullskärm.",
+    "contentBuild": "passed inproduction build;finalstatus refresh validated separately",
+    "ordinaryBankByteIdentical": true,
+    "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4",
+    "languageSourcesAndLayoutCss": "All pinned language/sound sources andindex.css preserved byblob comparison."
+  },
+  "counts": {
+    "newEntries": 0,
+    "reviewedLinguisticPairs": 0,
+    "newSoundTasks": 0
+  },
+  "next": "Fortsätt ordinarie GUI/spelregel-/tillgänglighetsgranskning. Verklig fullscreen/touch,rotation,iPad ochalla övriga slutkontroller förblir öppna.",
+  "recovery": "Eget livstidsbundet flock session90709;färsk main före CAS-sparning,ingen force eller automatisk sammanslagning. Släpp endast eget lås.",
+  "cloudflare": "Separat uppskjutet;ingen prob."
+}

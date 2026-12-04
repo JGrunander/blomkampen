@@ -1,0 +1,50 @@
+{
+  "id": "soundPlayKo01ExplicitSyllablesAndMemoryQA",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "ko",
+  "date": "2026-11-13",
+  "sourceMain": "d8b0eb8c17fc714f971595e59de7187100aec130",
+  "content": {
+    "newExplicitSyllableWords": 50,
+    "syllableDistribution": {
+      "1": 6,
+      "2": 22,
+      "3": 14,
+      "4": 8
+    },
+    "priorRhymeSeeds": 24,
+    "priorOnsetSeeds": 264,
+    "priorSynthesisSeeds": 24,
+    "objectSoundBase": 10,
+    "mainBaseTasks": 372,
+    "mainVariants": 3372,
+    "separateMemoryVariants": 5306,
+    "ordinaryVocabularyEntriesAdded": 0,
+    "ordinaryGrammarEntriesChanged": 0
+  },
+  "changes": "Korean 50 curated spoken-syllable beats, dedicated Korean training labels/instructions, clap/retry/correct feedback, real audio button start, main game separate from positional memory. Preserve nature-sound exclusions and all other language banks.",
+  "sourceQA": {
+    "executedJavascript": "50 word segment joins/Hangul checks; 312 legacy Korean rhyme/onset/synthesis relations checked at source; 1008 rhyme and 1012 onset modeled variant candidates sampled for phonological distractor collision",
+    "testedNewWordRecords": 50,
+    "sourceRecordChecks": 362,
+    "generatedRhymeCandidatesChecked": 1008,
+    "generatedOnsetCandidatesChecked": 1012,
+    "invalidSourceRows": 0,
+    "ambiguousGeneratedDistractors": 0,
+    "duplicateNewWordForms": 0,
+    "sourceLanguageRule": "Korean initial consonant is Hangul leading-jamo index, not first entire Hangul syllable; end-rhyme checks use the complete final Hangul syllable. Spoken syllable beats are explicitly segmented and need ko-KR confirmation."
+  },
+  "verification": {
+    "independentSourceJS": true,
+    "runtimeApp": false,
+    "vitest": false,
+    "typescript": false,
+    "contentBuild": false,
+    "productionBuild": false,
+    "actualKoreanTTS": false,
+    "actualObjectClipListening": false,
+    "physicalIPad": false
+  },
+  "limits": "No real ko-KR listening or external native-speaker certification. 3372 derived variants include 3000 generated answer-picture variants, not 3000 new base tasks. 5306 positional listening-memory rounds are separate.",
+  "remaining": "Korean ko-KR native review of syllable coda, liaison, tense consonants and first-sound contrasts; 50 isolated TTS pronunciations and 10 object clips actual listening. Korean eojeol/word-count tasks need individually accepted segmentation before any addition. Full Vitest/TypeScript/build, real browser/replay/skip/retry and portrait/landscape physical iPad are open."
+}

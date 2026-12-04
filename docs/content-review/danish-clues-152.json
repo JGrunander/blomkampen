@@ -1,0 +1,181 @@
+{
+  "id": "danish152",
+  "date": "2026-11-14T04:16:50.925379Z",
+  "label": "Stora arbetslistan – xx:16",
+  "newEntries": 0,
+  "reviewedPairs": 36,
+  "changedPairs": 1,
+  "changedTexts": 1,
+  "reviewLevel": "36 faktiska da/fi/nb-par individuellt modellbedömda med känt facit. 35 par behålls; inte oberoende språk-, röst- eller enhetsacceptans.",
+  "sourceCorrections": [
+    {
+      "targetEntryId": "sync.nb.49.064",
+      "answer": "PLANTE",
+      "locale": "nb",
+      "before": {
+        "hint": "Sette en plante eller frø i jord for at det skal vokse.",
+        "vagueHint": "Den nye veksten i hagen får plass i molda."
+      },
+      "after": {
+        "hint": "Sette en ung vekst eller et frø i jorden så det kan vokse.",
+        "vagueHint": "Den nye veksten i hagen får plass i molda."
+      }
+    }
+  ],
+  "baseCommit": "0bfae49e9d5b4215327954b0ec036d2daedc8ac3",
+  "complete": false,
+  "source": "content/source/danish-152.json",
+  "report": "docs/content-review/danish-clues-152.json",
+  "publishedDanishEntries": 1705,
+  "scope": "36 par för tolv ytterligare danska verb på danska, finska och bokmål. En norsk direkttext rättad i kanoniskt original; 35 par behållna, inga nya ord.",
+  "findings": [
+    {
+      "id": "plante-answer-in-norwegian-definition",
+      "type": "confirmed-answer-leak",
+      "priority": "P2",
+      "reproduction": "Välj danska PLANTE och norsk direkt ledtråd: Set­te en plante eller frø i jord for at det skal vokse. Substantivet plante skriver ut samma bokstäver som verbfacitet.",
+      "impact": "Eleven kan kopiera hela svaret i stället för att tolka betydelsen. Felet följer också den norska originalposten.",
+      "scope": "sync.nb.49.064/hint är kanoniskt original för danska danish.action.094:s norska uppslag. Inga nya norska ord eller full norsk acceptans räknas.",
+      "rootCause": "Substantivet för växt och verbets infinitiv har samma stavning i den norska definitionen.",
+      "fix": "Använd ung vekst eller et frø och behåll jord/tillväxtbetydelsen. Rätta exakta använda kopior före deduplicering.",
+      "retest": "Alla 36 faktiska runtime-/GUI-helperuppslag, explicit frånvaro av plante i norskt original, PLANTE rätt/GRAVE fel och full bankdiff. Endast originalets hint ändras."
+    }
+  ],
+  "verification": {
+    "contentBuild": true,
+    "focusedTests": {
+      "passed": 542,
+      "files": 10,
+      "failed": 0,
+      "sharedAcrossCheckpoints": [
+        151,
+        152
+      ],
+      "newCasesForThisCheckpoint": 38
+    },
+    "productionBuild": true,
+    "applicationTypecheck": true,
+    "targetedLint": true,
+    "bankDelta": {
+      "changedEntries": [
+        {
+          "entryId": "sync.nb.49.064",
+          "fields": [
+            "hint"
+          ]
+        }
+      ],
+      "allOtherBankFieldsEntriesAndMetadataPreserved": true,
+      "newRuntimeIds": []
+    },
+    "actualTTS": false,
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "wholeDanishClueReachability": {
+      "date": "2026-11-14T04:17:28.848Z",
+      "wordLanguage": "da",
+      "catalogueEntries": 1705,
+      "lookups": 20460,
+      "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+      "byClueLanguage": [
+        {
+          "clueLanguage": "sv",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "en",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "sr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "de",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "es",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "zh-Hans",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ja",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ko",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fi",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "nb",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "da",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        }
+      ]
+    }
+  },
+  "next": "Granska återstående nio ledtrådsspråk för 152:s tolv verb och fortsätt dansk kategori-/tematäckning samt fem sångkontexter/Trollmor. 85 andra verb har avgränsad tolvspråksgranskning i 138–151. Därefter isländska enligt huvudkön; faktisk röst/browser/iPad och oberoende språkgranskning kvarstår.",
+  "coverage": {
+    "checkpoints": "138–152",
+    "distinctVerbsWithAnyScopedReview": 97,
+    "fullyTwelveLanguageReviewedVerbs": 85,
+    "threeLanguageReviewedVerbs": 12,
+    "scopedPairs": 1056,
+    "byClueLanguage": {
+      "sr": 85,
+      "es": 85,
+      "ja": 85,
+      "ko": 85,
+      "sv": 85,
+      "da": 97,
+      "nb": 97,
+      "fi": 97,
+      "en": 85,
+      "fr": 85,
+      "zh-Hans": 85,
+      "de": 85
+    },
+    "vocabularyVerbEntries": 133,
+    "notWholeDanishBankAcceptance": true
+  }
+}

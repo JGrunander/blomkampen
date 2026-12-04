@@ -1,0 +1,28 @@
+{
+  "id": "soundPlayDe02BuildProgressNullGuardQA",
+  "date": "2026-11-13T14:07:42.279Z",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "de",
+  "baseCommit": "5418dfde01270afe3b1f6819d93e407511acef46",
+  "scope": "Fix sound-play-only build-progress validation for genuinely unmeasured German catalogue count",
+  "finding": "Sound-play De01 recorded publishedEntries:null because an actual built German catalogue count was not available. The sound-play validation compared null against the built total and would fail the content build even when no catalogue changed.",
+  "change": "Allow null (unmeasured) only in separate sound-play row; if any measured number is provided require exact built equality. Preserve the ordinary language-workflow count guard, baseTasks match and zero catalogue newEntries/reviewedPairs.",
+  "newBaseTasks": 0,
+  "correctedBaseTasks": 0,
+  "guardCorrections": 1,
+  "tests": {
+    "independentBooleanCasesChecked": 3,
+    "nullAllowed": true,
+    "numericEqualityAllowed": true,
+    "numericMismatchRejected": true,
+    "ordinaryCatalogueGuardRemains": true,
+    "actualScriptExecuted": false,
+    "vitest": false,
+    "typescript": false,
+    "productionBuild": false,
+    "tts": false,
+    "browser": false,
+    "iPad": false
+  },
+  "remaining": "Reconstruct exact German built catalogue total in a complete repository and run content:build, Vitest, TSC and production; German spoken word-count/syllables, all real audio/TTS, browser and iPad remain."
+}

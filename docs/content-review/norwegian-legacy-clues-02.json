@@ -1,0 +1,163 @@
+{
+  "id": "nbLegacyClues02",
+  "date": "2026-11-13T11:25:00.343490Z",
+  "baseCommit": "34bc59319c18b37fcc913ac007dc11aa1a346a48",
+  "scope": "Tolv saknade bokmålsstödpar i vanliga ordspelet rättade efter dansk täckningsavstämning. Sju individuellt författade kontextpar, inga nya ord eller Bornholmslekändringar.",
+  "complete": false,
+  "source": "content/source/norwegian-legacy-nursery-clues-02.json",
+  "counts": {
+    "newEntries": 0,
+    "reviewedEntryCluePairs": 12,
+    "authoredPairForms": 7,
+    "publishedNorwegianEntries": 1258,
+    "publishedDanishEntries": 1679
+  },
+  "findings": [
+    {
+      "id": "remaining-nb-legacy-directions",
+      "priority": "P2",
+      "type": "confirmed",
+      "reproduction": "Välj sv/en/sr/fr-ordet för Trollmor eller Pippi, de svenska bestämda djurnamnen eller Broder/frère med bokmål som ledtrådsspråk. De tolv ID:na i rapporten gav null i exerciseHint.",
+      "impact": "Barn/lärare fick saknat-översättningsmeddelande i stället för två valda bokmålsledtrådar.",
+      "rootCause": "Tidigare nbLegacyClues01 reparerade70 andra riktningar; dessa tolv poster saknade uttryckligt stöd och entydig fallback.",
+      "fix": "Tolv explicita ID-/facitbundna stödpar. Bevara svensk bestämd form, franskt första tittelord och fullständigt franskt karaktärsnamn som separata uppgifter. Ingen automatisk begreppsöversättning.",
+      "retest": "Alla tolv exerciseHint- och verkliga GUI-helperuppslag samt hela bankdiffen kontrollerade. Faktiskt browser-/TTS-test saknas."
+    },
+    {
+      "id": "danish-historical-queue-projection",
+      "type": "confirmed-status-ambiguity",
+      "priority": "P2",
+      "scope": "133 länkkögrupper/277 källkontexter",
+      "impact": "Den gamla danish107-baserade kön74/218 kan missförstås som saknade danska ord.",
+      "fix": "Separat nutida avstämning länkar alla277 till historiska ID-belägg och matchar295 kvarvarande par från127–129 exakt; inga historiska par räknas som ny språkgranskning.",
+      "limits": "ID-belägg är inte ny semantisk acceptans.265 tidigare sammanhang behöver sammanvägas med sina individuella ursprungsbeslut; fem sångkontexter och Trollmor kvarstår."
+    }
+  ],
+  "linguisticReview": {
+    "level": "Individuell modell-/källbedömning av faktiska svar, uppgiftskontext och alternativa svar. Sju egna par över tolv befintliga poster.",
+    "answerKnownDuringAuthoring": true,
+    "nativeSpeaker": false,
+    "actualTTS": false,
+    "studentPerspective": "Direkt/vagt stöd och rimliga felalternativ dokumenterade per grupp i källan. De vaga kan vara breda ensamma, men ger eget stöd. Inga sångtexter kopieras."
+  },
+  "verification": {
+    "focusedTests": {
+      "passed": 21,
+      "files": 3,
+      "newCases": 14,
+      "note": "Efter korrigerad grammatisk källtext byggdes runtimebanken om och hela urvalet kördes rent. Den tidigare enstaka testavvikelsen räknas inte som godkänd."
+    },
+    "productionBuild": true,
+    "fullTypecheck": true,
+    "wholeBankDelta": {
+      "totalEntries": 19424,
+      "onlyChangedField": "hintTranslations.nb",
+      "changedEntryIds": [
+        "legacy.sv.0453",
+        "legacy.sv.0454",
+        "legacy.sv.0456",
+        "legacy.sv.0459",
+        "legacy.sv.0460",
+        "legacy.en.0460",
+        "legacy.sr.0460",
+        "extension.fr.sv.0453",
+        "extension.fr.sv.0459",
+        "extension.fr.sv.0460",
+        "shared.next.0453.en",
+        "shared.next.0453.sr"
+      ],
+      "allOtherFieldsAndBankMetadataPreserved": true
+    },
+    "queueBeforeMissingDirections": [
+      {
+        "entryId": "legacy.sv.0453",
+        "answer": "TROLLMOR",
+        "wordLanguage": "sv",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "shared.next.0453.en",
+        "answer": "TROLL MOTHER",
+        "wordLanguage": "en",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "shared.next.0453.sr",
+        "answer": "МАЈКА ТРОЛ",
+        "wordLanguage": "sr",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "extension.fr.sv.0453",
+        "answer": "maman troll",
+        "wordLanguage": "fr",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "legacy.sv.0454",
+        "answer": "RÄVEN",
+        "wordLanguage": "sv",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "legacy.sv.0456",
+        "answer": "BJÖRNEN",
+        "wordLanguage": "sv",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "legacy.sv.0459",
+        "answer": "BRODER",
+        "wordLanguage": "sv",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "extension.fr.sv.0459",
+        "answer": "frère",
+        "wordLanguage": "fr",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "legacy.sv.0460",
+        "answer": "PIPPI",
+        "wordLanguage": "sv",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "legacy.en.0460",
+        "answer": "PIPPI",
+        "wordLanguage": "en",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "legacy.sr.0460",
+        "answer": "ПИПИ",
+        "wordLanguage": "sr",
+        "clueLanguage": "nb"
+      },
+      {
+        "entryId": "extension.fr.sv.0460",
+        "answer": "Fifi Brindacier",
+        "wordLanguage": "fr",
+        "clueLanguage": "nb"
+      }
+    ],
+    "queueAfterMissingDirections": [],
+    "queueAfterSuccessfulClueLookups": 3324,
+    "grammarEntriesChecked": 198,
+    "grammarClueLookups": 2376,
+    "historicalSnapshotPairsMatched": 295,
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "actualTTS": false,
+    "screenReader": false,
+    "contentBuild": true,
+    "targetedLint": {
+      "errors": 0,
+      "eslintWarnings": 0,
+      "exitCode": 0
+    }
+  },
+  "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen.",
+  "cloudflare": "Ingen prob. GitHub-sparning är inte verifierad publicering."
+}

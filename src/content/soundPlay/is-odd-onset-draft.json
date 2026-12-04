@@ -1,0 +1,882 @@
+{
+  "language": "is",
+  "locale": "is-IS",
+  "status": "source-draft-not-playable",
+  "activeInGame": false,
+  "soundPlayOnly": true,
+  "sourceApproval": "not-reviewed-by-native-speaker",
+  "visualApproval": "provisional-emoji-only",
+  "playableBaseTasks": 0,
+  "sources": [
+    "https://elon.io/grammar/icelandic/word-formation/compounds-overview",
+    "https://islex.arnastofnun.is/",
+    "https://enska.arnastofnun.is/en/"
+  ],
+  "instructions": "Use the Hör-equivalent only on request after native is-IS voice validation; shuffle three pictures at future integration, maintain stable options on retry, explain after answer and keep Next always visible. No public locale registration, no live sound files.",
+  "qualityGates": {
+    "nativePronunciation": false,
+    "realIsISTTS": false,
+    "childPictureMeaning": false,
+    "pictureRights": false,
+    "realBrowser": false,
+    "physicalIPad": false
+  },
+  "moment": "oddOnset",
+  "localName": "Hvaða orð byrjar á öðru hljóði?",
+  "parentMoment": "firstSound",
+  "primarySkill": "find unique spoken first consonant among three words",
+  "baseTasks": 25,
+  "methodologicalLimit": "Explicit conservative source sound families m/h/f/s/p, not first-letter computation. Actual individual onset/voice/native review must precede gameplay.",
+  "tasks": [
+    {
+      "id": "is-odd-onset-001",
+      "spokenWords": [
+        "hús",
+        "hundur",
+        "mamma"
+      ],
+      "sharedSpokenInitial": "h",
+      "oddSpokenInitial": "m",
+      "answer": "mamma",
+      "pictures": [
+        {
+          "word": "hús",
+          "picture": "🏠"
+        },
+        {
+          "word": "hundur",
+          "picture": "🐕"
+        },
+        {
+          "word": "mamma",
+          "picture": "👩‍👧"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "hús. hundur. mamma. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „hús“ og „hundur“ byrja á sama hljóði. „mamma“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-002",
+      "spokenWords": [
+        "hestur",
+        "hattur",
+        "mús"
+      ],
+      "sharedSpokenInitial": "h",
+      "oddSpokenInitial": "m",
+      "answer": "mús",
+      "pictures": [
+        {
+          "word": "hestur",
+          "picture": "🐎"
+        },
+        {
+          "word": "hattur",
+          "picture": "🎩"
+        },
+        {
+          "word": "mús",
+          "picture": "🐭"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "hestur. hattur. mús. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „hestur“ og „hattur“ byrja á sama hljóði. „mús“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-003",
+      "spokenWords": [
+        "hurð",
+        "hús",
+        "matur"
+      ],
+      "sharedSpokenInitial": "h",
+      "oddSpokenInitial": "m",
+      "answer": "matur",
+      "pictures": [
+        {
+          "word": "hurð",
+          "picture": "🚪"
+        },
+        {
+          "word": "hús",
+          "picture": "🏠"
+        },
+        {
+          "word": "matur",
+          "picture": "🍱"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "hurð. hús. matur. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „hurð“ og „hús“ byrja á sama hljóði. „matur“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-004",
+      "spokenWords": [
+        "hundur",
+        "hestur",
+        "mjólk"
+      ],
+      "sharedSpokenInitial": "h",
+      "oddSpokenInitial": "m",
+      "answer": "mjólk",
+      "pictures": [
+        {
+          "word": "hundur",
+          "picture": "🐕"
+        },
+        {
+          "word": "hestur",
+          "picture": "🐎"
+        },
+        {
+          "word": "mjólk",
+          "picture": "🥛"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "hundur. hestur. mjólk. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „hundur“ og „hestur“ byrja á sama hljóði. „mjólk“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-005",
+      "spokenWords": [
+        "hattur",
+        "hurð",
+        "mappa"
+      ],
+      "sharedSpokenInitial": "h",
+      "oddSpokenInitial": "m",
+      "answer": "mappa",
+      "pictures": [
+        {
+          "word": "hattur",
+          "picture": "🎩"
+        },
+        {
+          "word": "hurð",
+          "picture": "🚪"
+        },
+        {
+          "word": "mappa",
+          "picture": "📁"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "hattur. hurð. mappa. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „hattur“ og „hurð“ byrja á sama hljóði. „mappa“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-006",
+      "spokenWords": [
+        "fiskur",
+        "fugl",
+        "hús"
+      ],
+      "sharedSpokenInitial": "f",
+      "oddSpokenInitial": "h",
+      "answer": "hús",
+      "pictures": [
+        {
+          "word": "fiskur",
+          "picture": "🐟"
+        },
+        {
+          "word": "fugl",
+          "picture": "🐦"
+        },
+        {
+          "word": "hús",
+          "picture": "🏠"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "fiskur. fugl. hús. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „fiskur“ og „fugl“ byrja á sama hljóði. „hús“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-007",
+      "spokenWords": [
+        "fótur",
+        "föt",
+        "hundur"
+      ],
+      "sharedSpokenInitial": "f",
+      "oddSpokenInitial": "h",
+      "answer": "hundur",
+      "pictures": [
+        {
+          "word": "fótur",
+          "picture": "🦶"
+        },
+        {
+          "word": "föt",
+          "picture": "👕"
+        },
+        {
+          "word": "hundur",
+          "picture": "🐕"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "fótur. föt. hundur. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „fótur“ og „föt“ byrja á sama hljóði. „hundur“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-008",
+      "spokenWords": [
+        "fjall",
+        "fiskur",
+        "hestur"
+      ],
+      "sharedSpokenInitial": "f",
+      "oddSpokenInitial": "h",
+      "answer": "hestur",
+      "pictures": [
+        {
+          "word": "fjall",
+          "picture": "🏔️"
+        },
+        {
+          "word": "fiskur",
+          "picture": "🐟"
+        },
+        {
+          "word": "hestur",
+          "picture": "🐎"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "fjall. fiskur. hestur. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „fjall“ og „fiskur“ byrja á sama hljóði. „hestur“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-009",
+      "spokenWords": [
+        "fugl",
+        "fótur",
+        "hattur"
+      ],
+      "sharedSpokenInitial": "f",
+      "oddSpokenInitial": "h",
+      "answer": "hattur",
+      "pictures": [
+        {
+          "word": "fugl",
+          "picture": "🐦"
+        },
+        {
+          "word": "fótur",
+          "picture": "🦶"
+        },
+        {
+          "word": "hattur",
+          "picture": "🎩"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "fugl. fótur. hattur. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „fugl“ og „fótur“ byrja á sama hljóði. „hattur“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-010",
+      "spokenWords": [
+        "föt",
+        "fjall",
+        "hurð"
+      ],
+      "sharedSpokenInitial": "f",
+      "oddSpokenInitial": "h",
+      "answer": "hurð",
+      "pictures": [
+        {
+          "word": "föt",
+          "picture": "👕"
+        },
+        {
+          "word": "fjall",
+          "picture": "🏔️"
+        },
+        {
+          "word": "hurð",
+          "picture": "🚪"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "föt. fjall. hurð. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „föt“ og „fjall“ byrja á sama hljóði. „hurð“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-011",
+      "spokenWords": [
+        "sól",
+        "sími",
+        "fiskur"
+      ],
+      "sharedSpokenInitial": "s",
+      "oddSpokenInitial": "f",
+      "answer": "fiskur",
+      "pictures": [
+        {
+          "word": "sól",
+          "picture": "☀️"
+        },
+        {
+          "word": "sími",
+          "picture": "📱"
+        },
+        {
+          "word": "fiskur",
+          "picture": "🐟"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "sól. sími. fiskur. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „sól“ og „sími“ byrja á sama hljóði. „fiskur“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-012",
+      "spokenWords": [
+        "saga",
+        "sápa",
+        "fugl"
+      ],
+      "sharedSpokenInitial": "s",
+      "oddSpokenInitial": "f",
+      "answer": "fugl",
+      "pictures": [
+        {
+          "word": "saga",
+          "picture": "📜"
+        },
+        {
+          "word": "sápa",
+          "picture": "🧼"
+        },
+        {
+          "word": "fugl",
+          "picture": "🐦"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "saga. sápa. fugl. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „saga“ og „sápa“ byrja á sama hljóði. „fugl“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-013",
+      "spokenWords": [
+        "sokkur",
+        "sól",
+        "fótur"
+      ],
+      "sharedSpokenInitial": "s",
+      "oddSpokenInitial": "f",
+      "answer": "fótur",
+      "pictures": [
+        {
+          "word": "sokkur",
+          "picture": "🧦"
+        },
+        {
+          "word": "sól",
+          "picture": "☀️"
+        },
+        {
+          "word": "fótur",
+          "picture": "🦶"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "sokkur. sól. fótur. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „sokkur“ og „sól“ byrja á sama hljóði. „fótur“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-014",
+      "spokenWords": [
+        "sími",
+        "saga",
+        "föt"
+      ],
+      "sharedSpokenInitial": "s",
+      "oddSpokenInitial": "f",
+      "answer": "föt",
+      "pictures": [
+        {
+          "word": "sími",
+          "picture": "📱"
+        },
+        {
+          "word": "saga",
+          "picture": "📜"
+        },
+        {
+          "word": "föt",
+          "picture": "👕"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "sími. saga. föt. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „sími“ og „saga“ byrja á sama hljóði. „föt“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-015",
+      "spokenWords": [
+        "sápa",
+        "sokkur",
+        "fjall"
+      ],
+      "sharedSpokenInitial": "s",
+      "oddSpokenInitial": "f",
+      "answer": "fjall",
+      "pictures": [
+        {
+          "word": "sápa",
+          "picture": "🧼"
+        },
+        {
+          "word": "sokkur",
+          "picture": "🧦"
+        },
+        {
+          "word": "fjall",
+          "picture": "🏔️"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "sápa. sokkur. fjall. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „sápa“ og „sokkur“ byrja á sama hljóði. „fjall“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-016",
+      "spokenWords": [
+        "pabbi",
+        "pera",
+        "sól"
+      ],
+      "sharedSpokenInitial": "p",
+      "oddSpokenInitial": "s",
+      "answer": "sól",
+      "pictures": [
+        {
+          "word": "pabbi",
+          "picture": "👨"
+        },
+        {
+          "word": "pera",
+          "picture": "🍐"
+        },
+        {
+          "word": "sól",
+          "picture": "☀️"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "pabbi. pera. sól. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „pabbi“ og „pera“ byrja á sama hljóði. „sól“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-017",
+      "spokenWords": [
+        "penni",
+        "pakki",
+        "sími"
+      ],
+      "sharedSpokenInitial": "p",
+      "oddSpokenInitial": "s",
+      "answer": "sími",
+      "pictures": [
+        {
+          "word": "penni",
+          "picture": "🖊️"
+        },
+        {
+          "word": "pakki",
+          "picture": "📦"
+        },
+        {
+          "word": "sími",
+          "picture": "📱"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "penni. pakki. sími. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „penni“ og „pakki“ byrja á sama hljóði. „sími“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-018",
+      "spokenWords": [
+        "pottur",
+        "pabbi",
+        "saga"
+      ],
+      "sharedSpokenInitial": "p",
+      "oddSpokenInitial": "s",
+      "answer": "saga",
+      "pictures": [
+        {
+          "word": "pottur",
+          "picture": "🍲"
+        },
+        {
+          "word": "pabbi",
+          "picture": "👨"
+        },
+        {
+          "word": "saga",
+          "picture": "📜"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "pottur. pabbi. saga. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „pottur“ og „pabbi“ byrja á sama hljóði. „saga“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-019",
+      "spokenWords": [
+        "pera",
+        "penni",
+        "sápa"
+      ],
+      "sharedSpokenInitial": "p",
+      "oddSpokenInitial": "s",
+      "answer": "sápa",
+      "pictures": [
+        {
+          "word": "pera",
+          "picture": "🍐"
+        },
+        {
+          "word": "penni",
+          "picture": "🖊️"
+        },
+        {
+          "word": "sápa",
+          "picture": "🧼"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "pera. penni. sápa. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „pera“ og „penni“ byrja á sama hljóði. „sápa“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-020",
+      "spokenWords": [
+        "pakki",
+        "pottur",
+        "sokkur"
+      ],
+      "sharedSpokenInitial": "p",
+      "oddSpokenInitial": "s",
+      "answer": "sokkur",
+      "pictures": [
+        {
+          "word": "pakki",
+          "picture": "📦"
+        },
+        {
+          "word": "pottur",
+          "picture": "🍲"
+        },
+        {
+          "word": "sokkur",
+          "picture": "🧦"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "pakki. pottur. sokkur. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „pakki“ og „pottur“ byrja á sama hljóði. „sokkur“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-021",
+      "spokenWords": [
+        "mamma",
+        "mús",
+        "pabbi"
+      ],
+      "sharedSpokenInitial": "m",
+      "oddSpokenInitial": "p",
+      "answer": "pabbi",
+      "pictures": [
+        {
+          "word": "mamma",
+          "picture": "👩‍👧"
+        },
+        {
+          "word": "mús",
+          "picture": "🐭"
+        },
+        {
+          "word": "pabbi",
+          "picture": "👨"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "mamma. mús. pabbi. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „mamma“ og „mús“ byrja á sama hljóði. „pabbi“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-022",
+      "spokenWords": [
+        "matur",
+        "mjólk",
+        "pera"
+      ],
+      "sharedSpokenInitial": "m",
+      "oddSpokenInitial": "p",
+      "answer": "pera",
+      "pictures": [
+        {
+          "word": "matur",
+          "picture": "🍱"
+        },
+        {
+          "word": "mjólk",
+          "picture": "🥛"
+        },
+        {
+          "word": "pera",
+          "picture": "🍐"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "matur. mjólk. pera. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „matur“ og „mjólk“ byrja á sama hljóði. „pera“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-023",
+      "spokenWords": [
+        "mappa",
+        "mamma",
+        "penni"
+      ],
+      "sharedSpokenInitial": "m",
+      "oddSpokenInitial": "p",
+      "answer": "penni",
+      "pictures": [
+        {
+          "word": "mappa",
+          "picture": "📁"
+        },
+        {
+          "word": "mamma",
+          "picture": "👩‍👧"
+        },
+        {
+          "word": "penni",
+          "picture": "🖊️"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "mappa. mamma. penni. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „mappa“ og „mamma“ byrja á sama hljóði. „penni“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-024",
+      "spokenWords": [
+        "mús",
+        "matur",
+        "pakki"
+      ],
+      "sharedSpokenInitial": "m",
+      "oddSpokenInitial": "p",
+      "answer": "pakki",
+      "pictures": [
+        {
+          "word": "mús",
+          "picture": "🐭"
+        },
+        {
+          "word": "matur",
+          "picture": "🍱"
+        },
+        {
+          "word": "pakki",
+          "picture": "📦"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "mús. matur. pakki. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „mús“ og „matur“ byrja á sama hljóði. „pakki“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-odd-onset-025",
+      "spokenWords": [
+        "mjólk",
+        "mappa",
+        "pottur"
+      ],
+      "sharedSpokenInitial": "m",
+      "oddSpokenInitial": "p",
+      "answer": "pottur",
+      "pictures": [
+        {
+          "word": "mjólk",
+          "picture": "🥛"
+        },
+        {
+          "word": "mappa",
+          "picture": "📁"
+        },
+        {
+          "word": "pottur",
+          "picture": "🍲"
+        }
+      ],
+      "question": "Hvaða orð byrjar á öðru hljóði?",
+      "spokenReference": "mjólk. mappa. pottur. Hvaða orð byrjar á öðru hljóði?",
+      "answerExplanation": "Orðin „mjólk“ og „mappa“ byrja á sama hljóði. „pottur“ byrjar á öðru hljóði.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "soundPlayJaChallenge01GameIntegrationQA",
+  "date": "2026-11-14T19:54:38.266Z",
+  "workstream": "sound-play",
+  "language": "ja",
+  "scope": "Bornholmslek xx:46 only; no ordinary vocabulary/grammar/GUI edits",
+  "sourceBaseTasks": {
+    "oddOnset": 31,
+    "removePart": 20,
+    "total": 51
+  },
+  "newSoundBaseTasks": 51,
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "publishedEntries": null,
+  "newAudioFiles": 0,
+  "provisionalPictures": 34,
+  "changes": [
+    "31 individual Japanese first-mora picture trios and 20 independent exact compound removals",
+    "Japanese spoken prompts follow displayed picture order and are learner-triggered",
+    "Two direct choices integrated in all/course, feedback/retry/Next reused; memory mode separate"
+  ],
+  "checks": {
+    "v8SourceAssertions": 298,
+    "failures": 0,
+    "executed": true,
+    "scope": "Pinned Japanese image bank, explicit mora and compound boundaries, distinct glyphs; structural source routing anchors."
+  },
+  "tests": {
+    "vitestWritten": 5,
+    "vitestExecuted": false,
+    "fullTypecheck": false,
+    "productionBuild": false,
+    "realJaJpTTS": false,
+    "nativeReview": false,
+    "childImages": false,
+    "rights": false,
+    "browser": false,
+    "physicalIPad": false
+  },
+  "limitation": "Historical Japanese 382 base/3382 variants not remeasured at runtime. No audio or real devices tested.",
+  "remaining": "ja-JP voice and native mora/picture semantics, rights, Vitest/TSC/build, browser and iPad. Next ko. Object-sound audio acceptance remains open.",
+  "complete": false
+}

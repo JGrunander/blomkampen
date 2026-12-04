@@ -1,0 +1,48 @@
+{
+  "id": "soundPlayNb02Oral",
+  "workstream": "sound-play",
+  "language": "nb",
+  "date": "2026-11-13T00:57:14.432Z",
+  "baselineMain": "f7aa9ff0f04f77096160c39383e045b02a7d828b",
+  "previous": "soundPlayNb01QA",
+  "scope": "Bokmål: 36 muntliga ordräkningar, 40 explicit segmenterade stavelseord, minne separat, 6 SVG-bilder visas som bilder i stället för sökvägssträng.",
+  "newBaseTasks": 76,
+  "newSentenceTasks": 36,
+  "newSyllableTasks": 40,
+  "correctedExistingBaseTasks": 0,
+  "ordinaryCatalogChanges": 0,
+  "before": {
+    "mainBaseTasksIncludingMemory": 5631,
+    "variantsIncludingMemory": 8631,
+    "embeddedMemoryBaseTasks": 5306
+  },
+  "after": {
+    "mainBaseTasks": 401,
+    "mainVariants": 3401,
+    "separateMemoryBaseTasks": 5306,
+    "separateMemoryVariants": 5306,
+    "totalDistinctBaseTasks": 5707,
+    "totalVariants": 8707
+  },
+  "sourceChecks": {
+    "executed": true,
+    "kind": "fristående JavaScript-strukturassertioner, inte Vitest",
+    "sentences": 36,
+    "syllableWords": 40,
+    "sentencesUnique": 36,
+    "syllableWordsUnique": 40,
+    "errors": 0
+  },
+  "tests": {
+    "vitestWrittenButNotExecuted": true,
+    "typescriptExecuted": false,
+    "productionBuildExecuted": false,
+    "contentBuildExecuted": false,
+    "realSpeechPlayed": false,
+    "realBrowserPlayed": false,
+    "physicalIPadTested": false,
+    "svgDeviceRendered": false
+  },
+  "note": "Nb01:s 5631 räknade in 5306 minnesuppgifter. De försvinner inte: separeras från huvudlägena. Exekverade källassertioner är inte språkgodkännande.",
+  "remaining": "Riktig nb-NO-TTS och norsk modersmålsgranskning av 76 nya uppgifter kvar. Vitest/typkontroll/produktionsbygge i komplett repo, webbläsare, iPad och 6 SVG-bilders verkliga rendering ej körda. Rim, förstljud, sammansättningar och större bildbanken kvar för fonologisk granskning."
+}

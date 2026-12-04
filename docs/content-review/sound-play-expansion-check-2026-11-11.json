@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-11T18:14:21.364924+00:00",
+  "commit": "9e84f2591c21701346b00e3f0af875751145d6b1",
+  "scope": "Engångskontroll av9e84f259 efter2026-11-11kl18.45 svensk tid. Separat från ordkatalogen.",
+  "status": "structural-count-and-production-build-passed",
+  "targetedTest": "src/test/playableSoundRounds.test.ts",
+  "passedTests": 12,
+  "languages": [
+    "sv",
+    "en",
+    "sr",
+    "de",
+    "es",
+    "fr",
+    "fi",
+    "nb",
+    "da",
+    "zh-Hans",
+    "ja",
+    "ko"
+  ],
+  "categories": [
+    "rhyme",
+    "onset",
+    "blend",
+    "first",
+    "middle",
+    "last"
+  ],
+  "addedVariantsPerLanguagePerCategory": 1000,
+  "totalAddedVariants": 72000,
+  "checks": [
+    "Basrundor bevarade",
+    "1000 extra distinkta fråga/facit/svarsalternativ-kombinationer per kategori ochspråk;ren knappomkastning räknas inte som ny variant",
+    "Tre olika svarsalternativ inklusive facit",
+    "Bildkoppling föralla alternativ",
+    "Alla-läget motsvarar de sex delkategorierna",
+    "Ordinarie produktionsbygge passerar"
+  ],
+  "newWordCatalogEntries": 0,
+  "limitations": [
+    "Ingen full individuell språk-/uttalsgranskning av72000 kombinationer påstås",
+    "Verklig iPad-/enhetsuppläsning,touch ochrotation återstår",
+    "Stor precache cirka146MB ochstora chunkar kvarstår tillprestandaöversynen"
+  ],
+  "repeatOnlyIfUnresolved": true,
+  "oneOffCheckResolved": true
+}

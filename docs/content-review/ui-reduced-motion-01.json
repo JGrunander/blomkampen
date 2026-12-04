@@ -1,0 +1,74 @@
+{
+  "id": "uiReducedMotion01",
+  "date": "2026-11-13T02:21:52Z",
+  "baseCommit": "a02e80e2de925c87ae73afd17f39ac52e4ab2531",
+  "scope": "Minskad rörelse i ordspelets rubrikblomma, spelblomma, resultatruta och konfetti. Inga språkbanker eller fonologiska regler ändras.",
+  "overview": {
+    "summary": "Blommor och resultat visas stilla och konfetti utelämnas vid minskad rörelse. Inställningsbyte fångas även medan vyn är öppen.",
+    "remaining": "Övriga animationer och CSS-effekter samt verklig enhets-, skärmläsar- och iPad-kontroll återstår i slutöversynen."
+  },
+  "findings": [
+    {
+      "id": "feedback-ignores-reduced-motion",
+      "type": "confirmed",
+      "priority": "P2",
+      "reproduction": "Aktivera systemets minskade rörelse och avsluta en runda. Konfetti och upprepade rotationer/pulser i rubrik, spelblomma och resultat saknade skydd för inställningen.",
+      "impact": "En användare som valt bort rörelse får ändå dekorativa rörelser under spelet och vid resultat.",
+      "fix": "Gemensam systempreferens styr fyra befintliga komponenter. Konfetti renderas inte; övriga visar stilla slutlägen utan entrérörelser eller rörelseloopar. Kronblad, färger, vinst/förlust och resultatknappar bevaras."
+    },
+    {
+      "id": "motion-preference-only-read-at-mount",
+      "type": "confirmed",
+      "priority": "P2",
+      "reproduction": "Den installerade Framer-krokens källkod använder useState(prefersReducedMotion.current) utan uppdaterande state-prenumeration.",
+      "impact": "Att bara lägga till den kroken skulle inte uppfylla växling av inställningen medan komponenten är monterad.",
+      "fix": "useSystemReducedMotion använder useSyncExternalStore och matchMedia, inklusive modern change och äldre addListener/removeListener. Prenumerationen städar bara egen lyssnare.",
+      "limits": "Testade simulerade MediaQueryList-händelser; verkligt systembyte på iPad återstår."
+    },
+    {
+      "id": "result-portal-ref-warning",
+      "type": "confirmed",
+      "priority": "P3",
+      "reproduction": "Verkliga resultatrutetester gav varning om ref på AnimatePresence som direkt Portal-barn.",
+      "fix": "Ta bort den överflödiga AnimatePresence-nivån under portalen. Befintlig Radix-närvaro och öppningsanimation behålls, och dialogens fokusregressioner passerar."
+    }
+  ],
+  "verification": {
+    "baselineProductionBuild": "passed-exit0",
+    "beforeTests": {
+      "failed": 6,
+      "passed": 5,
+      "total": 11
+    },
+    "afterTests": {
+      "passed": 55,
+      "files": 6,
+      "newCases": 18,
+      "scope": "11 reducerad-rörelse-fall, 7 systempreferensfall och 37 befintliga GUI-fall."
+    },
+    "productionBuild": "passed-exit0",
+    "fullTypecheck": "passed-exit0-4GiB",
+    "contentBuild": "passed-as-part-of-production-build",
+    "targetedLint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 1,
+      "note": "Befintlig react-refresh/only-export-components-varning för getFlowerColors i FlowerDisplay; inga nya lintfel."
+    },
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "screenReader": false,
+    "actualTTS": false,
+    "limits": "Animationsprop-kontroller med instrumenterade motion-element och separat verklig React-hook mot simulerad matchMedia. Inte fysisk rörelse-, webbläsar- eller enhetsacceptans. Ingen fullständig kontroll av samtliga animationer/CSS i spelet.",
+    "ordinaryBankByteIdentical": true,
+    "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+  },
+  "counts": {
+    "newEntries": 0,
+    "linguisticPairsReviewed": 0,
+    "newSoundTasks": 0
+  },
+  "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning, inklusive kvarvarande CSS-effekter och tangentbordsåtkomst till blommans val. I slutöversynen: växla minskad rörelse i enheten under en öppen runda, kontrollera stilla vinst/förlust och fungerande Nästa samt normal animation när inställningen stängs av.",
+  "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
+  "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
+}

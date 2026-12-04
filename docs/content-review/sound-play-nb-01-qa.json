@@ -1,0 +1,82 @@
+{
+  "id": "soundPlayNb01QA",
+  "workstream": "sound-play",
+  "language": "nb",
+  "date": "2026-11-12T23:48:00.000Z",
+  "baselineMain": "2566c7292ca7aa2ac40e449b0e383729dcd0f3ba",
+  "previous": "soundPlayFi12QA",
+  "scope": "Finsk text/ljudkälla avstämd, bokmål bildsemantik korrigerad utan nya grunduppgifter",
+  "finnish": {
+    "baseTasks": 833,
+    "variants": 3833,
+    "rhymePairsReviewedOnText": 24,
+    "durationDirectionsReviewedOnText": 16,
+    "durationPairs": 8,
+    "synthesisPromptsReviewedOnText": 24,
+    "onsetSourceChecksExecuted": 264,
+    "onsetFindings": 0,
+    "realFiTTS": false,
+    "ipPad": false,
+    "notCertified": "Finska vokal-/konsonantlängder och diftonger saknar verkligt uppläsningsprov"
+  },
+  "norwegian": {
+    "baseTasks": 5631,
+    "variants": 8631,
+    "rhymeBaseTasks": 24,
+    "onsetBaseTasks": 264,
+    "compoundBaseTasks": 24,
+    "objectSoundBaseTasks": 13,
+    "onsetChecksExecuted": 264,
+    "compoundCombiningChecksExecuted": 24,
+    "answerOptionPictureCollisions": 0,
+    "compoundPictureMeaningsInspected": 24,
+    "correctedPictureMappings": [
+      {
+        "word": "sjøstjerne",
+        "was": "⭐",
+        "now": "/sound-play/nb-starfish.svg"
+      },
+      {
+        "word": "tannkrem",
+        "was": "🪥",
+        "now": "/sound-play/nb-toothpaste.svg"
+      },
+      {
+        "word": "badeball",
+        "was": "🏐",
+        "now": "/sound-play/nb-beach-ball.svg"
+      },
+      {
+        "word": "bokhylle",
+        "was": "📚",
+        "now": "/sound-play/nb-bookshelf.svg"
+      },
+      {
+        "word": "snøball",
+        "was": "❄️",
+        "now": "/sound-play/nb-snowball.svg"
+      },
+      {
+        "word": "blinklys",
+        "was": "🚨",
+        "now": "/sound-play/nb-turn-signal.svg"
+      }
+    ],
+    "newSvgAssets": 6,
+    "newBaseTasks": 0
+  },
+  "tests": {
+    "javascriptSourceAssertionsExecuted": true,
+    "actualVitest": false,
+    "typescript": false,
+    "contentBuild": false,
+    "productionBuild": false,
+    "actualAudio": false,
+    "realBrowser": false,
+    "physicalIPad": false,
+    "svgRenderedOnDevice": false
+  },
+  "ordinaryCatalogChanges": 0,
+  "cloudflareProbed": false,
+  "remaining": "Bokmål: fortsatt språkgranskning av 24 rimpar, 264 första-ljudspar, 24 sammansättningar och merparten av bildbanken; språkegna räkna/stavelse-facit, riktig nb-NO-röst, webbläsare och iPad. Fi-FI-TTS och individuell finsk fonologisk slutgranskning kvar. Komplett lokalt repository/npm-beroenden saknas (DNS github.com blockerad); Vitest/typkontroll/produktionsbygge ej utförda."
+}

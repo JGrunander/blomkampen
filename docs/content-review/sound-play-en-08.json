@@ -1,0 +1,75 @@
+{
+  "id": "soundPlayEn08",
+  "date": "2026-11-12T13:56:09.703Z",
+  "workstream": "sound-play",
+  "language": "en",
+  "complete": false,
+  "scope": "User-approved English follow-up to Swedish Bornholmslek counting and UI improvements; standard English only, not en-US/en-CA/en-AU certification",
+  "plan": {
+    "inventory": "Existing English counting bank 72 sentence counts + 80 syllable counts; 596 total main identities and 4597 variants previously recorded. Shared responsive buttons, Check answer, retained wrong counts and permanent Next finger were already implemented.",
+    "hearAndDo": "Count separate spoken English words in sentences; clap once per spoken syllable in individual English words; do not count letters. Preserve immediate scoring in image-choice exercises and all previously reviewed sound/picture/memory modes.",
+    "answer": "Every sentence has a stored ordered spoken-word array and numeric word count; every syllable word has an explicit ordered oral segmentation and numeric count; no generic letter-based or Swedish-derived count algorithm.",
+    "distractors": "None for counting/clapping tasks: response is a number of taps. All existing English picture-choice distractors and their language-specific contrast decisions remain untouched.",
+    "pronunciation": "Avoid dialect-sensitive fire, flower, family, chocolate, camera and ambiguous contracted/hyphenated sentence boundaries; voice-specific UK/US pronunciation acceptance is outstanding and required before certifying displayed examples.",
+    "checks": "Check all 120 new rows for count, segment assembly, duplicates against prior English source, runtime route inclusion, stepwise ordering and UI regression expectations. Keep prior English phoneme synthesis unavailable until actual English clips are reviewed."
+  },
+  "newBaseTasks": 120,
+  "newSentenceTasks": 60,
+  "newSyllableTasks": 60,
+  "previous": {
+    "sentenceTasks": 72,
+    "syllableTasks": 80,
+    "mainBaseTasks": 596,
+    "mainVariants": 4597,
+    "memorySequenceTasks": 5306
+  },
+  "sourceTotals": {
+    "sentenceTasks": 132,
+    "syllableTasks": 140
+  },
+  "expectedCodeDerivedTotals": {
+    "mainBaseTasks": 716,
+    "mainVariants": 4717,
+    "certainty": "Prior counters plus 120 new independent tap identities; not a full executed production-bank verification"
+  },
+  "oldEnglishSoundWordsAndImageTasksChanged": 0,
+  "newWordCatalogEntries": 0,
+  "reviewedOrdinaryCluePairs": 0,
+  "newAudioFiles": 0,
+  "newVisualAssets": 0,
+  "implementation": {
+    "data": "src/content/englishListeningExpansion20261112.ts",
+    "route": "src/content/englishListeningPath.ts",
+    "component": "src/pages/SwedishSoundPlay.tsx (shared pre-existing UI, unchanged in this block)",
+    "tests": [
+      "src/test/englishListeningExpansion20261112.test.ts",
+      "src/test/englishListeningPath.test.ts",
+      "src/test/englishListeningRuntime.test.tsx"
+    ],
+    "commits": [
+      "c7b7607194ec36a8ad0bd4ec86cb1ad907a35f63",
+      "eb1b9ad4f8819aafdbea9a303be0da296043176c",
+      "f0ca9b80f9030a9008c1ea33616afa6c2b21ede1",
+      "a2c46a52bed76dab94b5359d363b6f9648b0b388",
+      "c124b4fedd044f5f2358f0c81ec5a109316610a4"
+    ]
+  },
+  "verification": {
+    "structuralCheckCompleted": true,
+    "structurallyCheckedRows": 120,
+    "structuralDuplicateErrors": 0,
+    "structuralWordOrSyllableCountErrors": 0,
+    "testFilesWritten": 1,
+    "existingTestFilesUpdated": 2,
+    "testsExecuted": false,
+    "productionBuildExecuted": false,
+    "typecheckExecuted": false,
+    "actualEnglishSpeechListened": false,
+    "normalBrowserPlayed": false,
+    "physicalIPadTested": false,
+    "cloudflareDeploymentVerified": false,
+    "reason": "GitHub connector supports source reading/writing but no authenticated runnable checkout or CI trigger in this session."
+  },
+  "remaining": "Run Vitest, TypeScript and production build in authenticated repo environment; verify all 13 environmental sounds and native English speech, especially 4-syllable words, in a real browser and iPad. English phoneme-blending mode remains unimplemented pending independently reviewed segmented audio. British/American/Canadian/Australian variants need individual acceptance.",
+  "next": "Do not start another locale from this manual approval. Await the user's explicit next-language instruction; preserve Finnish work already recorded in other checkpoints."
+}

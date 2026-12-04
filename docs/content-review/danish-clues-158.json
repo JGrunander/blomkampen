@@ -1,0 +1,239 @@
+{
+  "id": "danish158",
+  "date": "2026-11-14T06:26:43.153697Z",
+  "label": "Stora arbetslistan – xx:16",
+  "newEntries": 0,
+  "reviewedPairs": 120,
+  "changedPairs": 45,
+  "changedTexts": 55,
+  "reviewLevel": "120 faktiskt uppslagna par för tio verbförbindelser, individuellt modellbedömda med känt facit. Inte blind elev-, oberoende språk-, verklig TTS-, browser- eller fysisk iPad-acceptans.",
+  "baseCommit": "b80526028ec598c99569e7d2536216b1f2ed0014",
+  "complete": false,
+  "publishedDanishEntries": 1705,
+  "source": "content/source/danish-158.json",
+  "report": "docs/content-review/danish-clues-158.json",
+  "scope": "120 par för samtliga tio vanliga verbförbindelser på tolv ledtrådsspråk. 45 par/55 texter förbättrade, 75 par behållna; inga nya ord.",
+  "findings": [
+    {
+      "id": "verbal-expressions-need-actions-and-correct-meaning",
+      "type": "confirmed-pedagogical-weakness",
+      "priority": "P2",
+      "reproduction": "LÆRE FRA SIG får En elev, REDE HÅR får Trassligt hår, påklädning Morgonens tröja och avklädning Dags att duscha i flera språk. Engelsk GØRE RENT beskriver bara prydlighet, och sju LAVE MAD-definitioner kräver kök.",
+      "impact": "Eleven får ett föremål eller en tidpunkt i stället för stöd till handlingen. Att ordna prydligt kan blandas ihop med smutsborttagning och matlagning kan missförstås som beroende av platsen.",
+      "rootCause": "Äldre tvärspråkligt stöd använde substantivfragment och typiska situationer som betydelsevillkor.",
+      "fix": "Konkreta scener med vän som lär sig spel, kamtänder som löser tovor och klädrörelser. Mat från ingredienser utan kökskrav, smutsborttagning skild från bara ordning; utvald asiatisk språkdräkt/interpunktion rättas.",
+      "scope": "Endast hintTranslations i sex befintliga danska uttrycksposter. Danska original, nivåer, facit, ordmasker och kategorier bevaras.",
+      "retest": "Alla120 faktiska exerciseHint-/GUI-helperuppslag och tio exakta felaktiga svar jämförs. Kontextuellt överlappande synonymer förklaras i källans individuella bedömning; maskintestet är ingen semantisk certifiering."
+    }
+  ],
+  "coverage": {
+    "verbalExpressionEntries": 10,
+    "reviewedCluePairs": 120,
+    "byClueLanguage": {
+      "sv": 10,
+      "en": 10,
+      "sr": 10,
+      "de": 10,
+      "es": 10,
+      "fr": 10,
+      "zh-Hans": 10,
+      "ja": 10,
+      "ko": 10,
+      "fi": 10,
+      "nb": 10,
+      "da": 10
+    },
+    "ordinaryVerbsPreviouslyScoped": 133,
+    "verbsAndExpressionsScopedPairs": 1716,
+    "notWholeDanishBankAcceptance": true
+  },
+  "verification": {
+    "contentBuild": true,
+    "productionBuild": true,
+    "applicationTypecheck": true,
+    "focusedTests": {
+      "passed": 629,
+      "files": 7,
+      "failed": 0,
+      "sharedAcrossCheckpoints": [
+        157,
+        158
+      ],
+      "newCasesForThisCheckpoint": 131
+    },
+    "targetedLint": true,
+    "bankDelta": {
+      "changedEntries": [
+        {
+          "entryId": "danish.action.012",
+          "locales": [
+            "en",
+            "sr",
+            "de",
+            "es",
+            "zh-Hans",
+            "ja",
+            "ko"
+          ]
+        },
+        {
+          "entryId": "danish.action.020",
+          "locales": [
+            "en",
+            "fi"
+          ]
+        },
+        {
+          "entryId": "danish.action.076",
+          "locales": [
+            "sv",
+            "en",
+            "sr",
+            "de",
+            "es",
+            "zh-Hans",
+            "ja",
+            "ko",
+            "fr"
+          ]
+        },
+        {
+          "entryId": "danish.action.089",
+          "locales": [
+            "sv",
+            "en",
+            "sr",
+            "de",
+            "es",
+            "zh-Hans",
+            "ja",
+            "ko",
+            "fr"
+          ]
+        },
+        {
+          "entryId": "danish.action.090",
+          "locales": [
+            "sv",
+            "en",
+            "sr",
+            "de",
+            "es",
+            "zh-Hans",
+            "ja",
+            "ko",
+            "fr"
+          ]
+        },
+        {
+          "entryId": "danish.action.091",
+          "locales": [
+            "sv",
+            "en",
+            "sr",
+            "de",
+            "es",
+            "zh-Hans",
+            "ja",
+            "ko",
+            "fr"
+          ]
+        }
+      ],
+      "changedPairs": 45,
+      "allOtherBankFieldsEntriesAndMetadataPreserved": true,
+      "newRuntimeIds": []
+    },
+    "actualTTS": false,
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "postEditorialRetests": {
+      "passed": 154,
+      "files": 3,
+      "failed": 0
+    },
+    "wholeDanishClueReachability": {
+      "date": "2026-11-14T06:30:30.231Z",
+      "wordLanguage": "da",
+      "catalogueEntries": 1705,
+      "lookups": 20460,
+      "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+      "byClueLanguage": [
+        {
+          "clueLanguage": "sv",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "en",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "sr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "de",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "es",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "zh-Hans",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ja",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ko",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fi",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "nb",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "da",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        }
+      ]
+    }
+  },
+  "next": "Fortsätt dansk kategori-/tematäckning med övriga ordklasser och tidigare individuella belägg i157; tio verbförbindelser har nu tolv språk och ska inte räknas om. Fem äldre sångkontexter/Trollmor förblir öppna. Därefter isländska enligt huvudkön; verklig TTS/browser/iPad och oberoende språkacceptans kvarstår."
+}

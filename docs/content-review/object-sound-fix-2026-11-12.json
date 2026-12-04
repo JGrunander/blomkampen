@@ -1,0 +1,279 @@
+{
+  "id": "objectSoundFix20261112",
+  "date": "2026-11-12T10:44:33.439Z",
+  "baseCommit": "aea463b6f2cfe619db60afd148b8753e299147a2",
+  "scope": "Användarbeställd rättning av sakljud i alla 12 befintliga språk. Övriga ljud-/ordmoment bevaras.",
+  "implementation": [
+    "Gemensam uttrycklig ljudbank och lokala namn/frågor för sv,en,fi,nb,da,de,es,fr,sr,zh-Hans,ja,ko.",
+    "Frågan kan läsas upp före sakljudet. Bildknappar i listen spelar bara det valda objektets klipp; ingen uppläsning av namnet eller ord-TTS-fallback.",
+    "Endast 13 ljudkopplade objekt erbjuds; vanliga Snö och Ko ingår inte eftersom de saknar motsvarande sakljudsklipp i banken.",
+    "Snöstorm använder nytt egenproducerat 4 sekunder långt WAV-storm/vindljud, inte ord-sno.mp3. Vindljud kan inte ensamt bevisa snöfall; ingen vanlig vind erbjuds som konkurrerande svar.",
+    "Alla språk får separat val för ljudigenkänning och ljuduppgifter i blandat läge; sv/en även i stegvis kurs.",
+    "Oförändrade övriga moment använder fortfarande uppläsning av bildnamn."
+  ],
+  "counts": {
+    "languages": 12,
+    "environmentalTasksPerLanguage": 13,
+    "optionMappingsChecked": 468,
+    "ordinaryVocabularyEntriesAdded": 0,
+    "newAudioFiles": 1
+  },
+  "verification": {
+    "bankInvariantChecks": true,
+    "tsxSyntaxTranspilation": true,
+    "fullTypecheck": false,
+    "fullProductionBuild": false,
+    "actualAudioListening": false,
+    "physicalIPad": false,
+    "normalBrowser": false,
+    "codeTests": 47,
+    "testFiles": 4,
+    "componentPlaybackAll12Languages": true,
+    "audioFileHeaders": true
+  },
+  "remaining": "Fullt produktionsbygge och full typkontroll, faktisk provlyssning av befintliga klipp och nya stormljudet samt webbläsare/iPad. Språkens övriga muntliga uppgifter behåller sin tidigare öppna status.",
+  "workflow": "Direkt uttrycklig användarorder att genomföra nu i denna chatt efter rapporterad gemensam-host-blockering. GitHub-sparning använder färsk main och expected-SHA; ingen samtidig ändring skrivs över.",
+  "measuredRuntimeCounts": {
+    "sv": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 345,
+        "variants": 5349,
+        "distinctPictureAnswers": 159,
+        "distinctClips": 27
+      },
+      "course": {
+        "baseTasks": 345,
+        "variants": 5349,
+        "distinctPictureAnswers": 159,
+        "distinctClips": 27
+      }
+    },
+    "fi": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      }
+    },
+    "da": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      }
+    },
+    "nb": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      }
+    },
+    "en": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 596,
+        "variants": 4597,
+        "distinctPictureAnswers": 150,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 596,
+        "variants": 4597,
+        "distinctPictureAnswers": 150,
+        "distinctClips": 13
+      }
+    },
+    "es": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      }
+    },
+    "fr": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      }
+    },
+    "de": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1306,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1306,
+        "distinctClips": 13
+      }
+    },
+    "sr": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1313,
+        "distinctClips": 13
+      }
+    },
+    "zh-Hans": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1305,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1305,
+        "distinctClips": 13
+      }
+    },
+    "ko": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1303,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1303,
+        "distinctClips": 13
+      }
+    },
+    "ja": {
+      "listen": {
+        "baseTasks": 13,
+        "variants": 13,
+        "distinctPictureAnswers": 13,
+        "distinctClips": 13
+      },
+      "all": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1308,
+        "distinctClips": 13
+      },
+      "course": {
+        "baseTasks": 5631,
+        "variants": 8631,
+        "distinctPictureAnswers": 1308,
+        "distinctClips": 13
+      }
+    }
+  },
+  "countingNote": "Helhetsmått är maskinellt räknade runtime-identiteter och bildsvarsstavningar, inte språk-/ljudgranskade uppgifter eller unika begrepp."
+}

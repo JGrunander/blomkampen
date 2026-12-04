@@ -1,0 +1,24 @@
+name: Finnish sound-play production verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/soundPlay/fi-sentence-reviewed.json'
+      - 'src/content/soundPlay/fi-syllables-reviewed.json'
+      - 'src/content/soundPlay/fi-challenge-reviewed-selection.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-live-finnish-counts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts

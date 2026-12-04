@@ -1,0 +1,37 @@
+name: Sound-play production content verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/soundPlay/sv-odd-onset-reviewed-selection.json'
+      - 'src/content/soundPlay/sv-memory-reviewed-selection.json'
+      - 'src/content/soundPlay/sv-rhyme-reviewed-selection.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-published-sound-content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify the deployed SHA and both real game decks
+        run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRhymeActivation.spec.ts
+      - name: Upload browser failure reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-play-production-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore

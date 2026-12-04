@@ -1,0 +1,288 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const load = require('./load-content-module.cjs');
+const { planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
+const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
+const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
+const selection = {
+  entryIds: [...pilotEntryIds, ...linkedEntries.entryIds],
+  swedishLinks: linkedEntries.swedishLinks,
+};
+const catalogue = require('../src/content/published.json');
+const baseLevels = require('../src/content/word-levels.json');
+const icelandicPilotExpansion = require('../src/content/word-levels-icelandic-pilot-expansion.json');
+const levels = {...baseLevels, is: {...baseLevels.is, ...icelandicPilotExpansion.is}};
+const { equivalentEntry, exerciseHint } = load('src/content/exercises.ts');
+
+const sources = [
+  { sourcePath: 'content/source/icelandic-01.json', rows: require('../content/source/icelandic-01.json').rows },
+  { sourcePath: 'content/source/icelandic-02.json', rows: require('../content/source/icelandic-02.json').rows },
+  { sourcePath: 'content/source/icelandic-03.json', rows: require('../content/source/icelandic-03.json').rows },
+  { sourcePath: 'content/source/icelandic-04.json', rows: require('../content/source/icelandic-04.json').rows },
+  { sourcePath: 'content/source/icelandic-06.json', rows: require('../content/source/icelandic-06.json').rows },
+  { sourcePath: 'content/source/icelandic-07.json', rows: require('../content/source/icelandic-07.json').rows },
+  { sourcePath: 'content/source/icelandic-08.json', rows: require('../content/source/icelandic-08.json').rows },
+  { sourcePath: 'content/source/icelandic-09.json', rows: require('../content/source/icelandic-09.json').rows },
+  { sourcePath: 'content/source/icelandic-11.json', rows: require('../content/source/icelandic-11.json').rows },
+];
+const swedishIds = [
+  'legacy.sv.0011', 'legacy.sv.0007', 'legacy.sv.0087', 'legacy.sv.0095',
+  'legacy.sv.0183', 'legacy.sv.0142', 'legacy.sv.0233', 'legacy.sv.0232',
+  'legacy.sv.0185', 'legacy.sv.0188', 'legacy.sv.0088', 'legacy.sv.0195',
+  'legacy.sv.0209', 'legacy.sv.0153', 'legacy.sv.0241', 'legacy.sv.0494',
+  'legacy.sv.0100', 'legacy.sv.0010', 'legacy.sv.0019', 'legacy.sv.0021',
+  'legacy.sv.0035', 'legacy.sv.0154', 'legacy.sv.0149', 'legacy.sv.0297',
+  'legacy.sv.0298', 'legacy.sv.0104', 'legacy.sv.0105', 'legacy.sv.0111',
+  'legacy.sv.0113', 'legacy.sv.0343', 'legacy.sv.0347', 'legacy.sv.0348',
+  'legacy.sv.0350', 'legacy.sv.0352', 'legacy.sv.0353', 'legacy.sv.0161',
+  'legacy.sv.0248', 'shared.extra.grandmother.sv', 'shared.extra.grandfather.sv',
+  'legacy.sv.0062', 'legacy.sv.0098', 'legacy.sv.0109', 'legacy.sv.0218',
+  'legacy.sv.0568', 'legacy.sv.0569', 'legacy.sv.0574', 'legacy.sv.0009',
+  'legacy.sv.0020', 'legacy.sv.0032',
+  'legacy.sv.0000', 'legacy.sv.0001', 'legacy.sv.0002', 'legacy.sv.0003',
+  'legacy.sv.0008', 'legacy.sv.0005', 'legacy.sv.0006', 'legacy.sv.0004',
+  'legacy.sv.0110', 'legacy.sv.0143', 'legacy.sv.0144', 'legacy.sv.0157',
+  'legacy.sv.0151', 'legacy.sv.0148', 'legacy.sv.0145', 'legacy.sv.0146',
+  'legacy.sv.0092', 'legacy.sv.0094', 'legacy.sv.0242', 'legacy.sv.0230',
+  'legacy.sv.0231', 'legacy.sv.0229', 'legacy.sv.0238', 'legacy.sv.0239',
+  'legacy.sv.0227', 'legacy.sv.0228', 'legacy.sv.0187', 'legacy.sv.0566',
+  'legacy.sv.0186', 'legacy.sv.0184', 'legacy.sv.0189', 'legacy.sv.0190',
+  'legacy.sv.0262', 'legacy.sv.0202', 'legacy.sv.0204', 'legacy.sv.0212',
+  'legacy.sv.0093', 'legacy.sv.0101', 'legacy.sv.0118', 'legacy.sv.0117',
+  'legacy.sv.0200', 'legacy.sv.0192', 'legacy.sv.0193', 'legacy.sv.0194',
+  'legacy.sv.0207', 'legacy.sv.0182', 'legacy.sv.0205', 'legacy.sv.0206',
+  'legacy.sv.0191', 'legacy.sv.0197', 'legacy.sv.0198', 'legacy.sv.0203',
+  'legacy.sv.0210', 'legacy.sv.0211', 'legacy.sv.0213',
+  'legacy.sv.0155', 'legacy.sv.0152', 'legacy.sv.0150', 'legacy.sv.0180',
+  'legacy.sv.0179', 'legacy.sv.0177', 'legacy.sv.0147', 'legacy.sv.0243',
+  'legacy.sv.0234', 'legacy.sv.0235', 'legacy.sv.0237', 'legacy.sv.0256',
+  'legacy.sv.0240', 'legacy.sv.0247', 'legacy.sv.0156', 'legacy.sv.0162',
+  'legacy.sv.0159', 'legacy.sv.0246', 'legacy.sv.0244', 'legacy.sv.0245',
+  'legacy.sv.0249', 'legacy.sv.0250', 'legacy.sv.0251', 'legacy.sv.0252',
+  'legacy.sv.0253', 'legacy.sv.0301', 'legacy.sv.0302', 'legacy.sv.0303',
+  'shared.extra.greatgrandmother.sv', 'shared.extra.greatgrandfather.sv',
+  'legacy.sv.0313', 'legacy.sv.0314', 'legacy.sv.0315', 'legacy.sv.0491',
+  'legacy.sv.0492', 'legacy.sv.0493', 'legacy.sv.0496', 'legacy.sv.0497',
+  'legacy.sv.0498', 'legacy.sv.0499', 'legacy.sv.0500', 'legacy.sv.0501',
+  'legacy.sv.0502',
+  'legacy.sv.0099',
+  'legacy.sv.0103',
+  'legacy.sv.0106',
+  'legacy.sv.0108',
+  'legacy.sv.0112',
+  'legacy.sv.0114',
+  'legacy.sv.0120',
+  'legacy.sv.0141',
+  'legacy.sv.0217',
+  'legacy.sv.0567',
+  'legacy.sv.0570',
+  'legacy.sv.0571',
+  'legacy.sv.0561',
+  'legacy.sv.0562',
+  'legacy.sv.0563',
+  'legacy.sv.0564',
+  'legacy.sv.0565',
+  'legacy.sv.0573',
+  'legacy.sv.0575',
+  'subject.home.garage.sv',
+  'shared.extra.bathtub.sv',
+  'legacy.sv.0012',
+  'legacy.sv.0013',
+  'legacy.sv.0014',
+  'legacy.sv.0015',
+  'legacy.sv.0016',
+  'legacy.sv.0017',
+  'legacy.sv.0018',
+  'legacy.sv.0022',
+  'legacy.sv.0023',
+  'legacy.sv.0025',
+  'legacy.sv.0026',
+  'legacy.sv.0030',
+  'legacy.sv.0031',
+  'legacy.sv.0033',
+  'legacy.sv.0034',
+  'legacy.sv.0036',
+  'legacy.sv.0037',
+  'legacy.sv.0038',
+  'legacy.sv.0039',
+  'legacy.sv.0040',
+  'legacy.sv.0041',
+  'legacy.sv.0042',
+  'legacy.sv.0043',
+  'legacy.sv.0044',
+  'legacy.sv.0045',
+  ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
+];
+
+test('the 229 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
+  const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
+  assert.deepEqual(proposal.rejected, []);
+  const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
+  const baseline = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
+  const pilot = selection.entryIds.map(id => added.get(id) ?? baseline.get(id));
+  assert.deepEqual(pilot.map(entry => entry.entryId), selection.entryIds);
+  assert.deepEqual(pilot.map(entry => entry.translationEntryIds.sv), swedishIds);
+  assert.ok(proposal.additions.every(({ after }) => after.reviewStatus === 'draft'));
+  assert.deepEqual(pilot.map(entry => entry.difficulty), selection.entryIds.map(id => levels.is[id].level));
+
+  const changes = new Map(proposal.clueChanges.map(({ entryId, after }) => [entryId, after]));
+  const linkChanges = new Map(proposal.translationLinkChanges.map(({ entryId, after }) => [entryId, after]));
+  const applied = {
+    ...catalogue,
+    entries: [...catalogue.entries, ...added.values()].map(entry => ({
+      ...entry,
+      ...(changes.has(entry.entryId) && {hintTranslations: {...entry.hintTranslations, is: changes.get(entry.entryId)}}),
+      ...(linkChanges.has(entry.entryId) && {translationEntryIds: {...entry.translationEntryIds, is: linkChanges.get(entry.entryId)}}),
+    })),
+  };
+  const repeat = planIcelandicOrdinaryImport(applied, [...sources].reverse(), {
+    ...selection,
+    entryIds: [...selection.entryIds].reverse(),
+  });
+  assert.deepEqual(repeat.rejected, []);
+  assert.deepEqual(repeat.additions, []);
+  assert.deepEqual(repeat.clueChanges, []);
+  assert.deepEqual(repeat.unchanged, [...selection.entryIds].sort());
+
+  // Only the in-memory lookup fixture marks the Icelandic entries as published.
+  const lookup = {
+    ...applied,
+    entries: applied.entries.map(entry => selection.entryIds.includes(entry.entryId)
+      ? { ...entry, reviewStatus: 'published' }
+      : entry),
+  };
+  const lookupById = new Map(lookup.entries.map(entry => [entry.entryId, entry]));
+  const sourceById = new Map(sources.flatMap(source => source.rows).map(row => [row.entryId, row]));
+  const apple = sourceById.get('is.ordinary.01.11');
+  assert.doesNotMatch(apple.hint, /\bepl[ai]/iu, 'EPLI must not be revealed by its inflected stem');
+  for (const [index, id] of selection.entryIds.entries()) {
+    const source = sourceById.get(id);
+    const icelandic = lookupById.get(id);
+    const swedish = lookupById.get(swedishIds[index]);
+    assert.deepEqual(icelandic.acceptedAnswers, source.acceptedAnswers, id);
+    assert.equal(swedish.conceptId, linkedEntries.swedishLinks[id]?.targetConceptId ?? source.conceptId, id);
+    assert.equal(equivalentEntry(lookup, icelandic, 'sv')?.entryId, swedish.entryId, id);
+    assert.equal(equivalentEntry(lookup, swedish, 'is')?.entryId, id);
+    const instruction = source.answerFormInstructions?.sv;
+    assert.deepEqual(exerciseHint(lookup, icelandic, 'sv'), instruction ? {
+      hint: `${source.hintTranslations.sv.hint}\n${instruction}`,
+      vagueHint: `${source.hintTranslations.sv.vagueHint}\n${instruction}`,
+    } : source.hintTranslations.sv, id);
+    assert.deepEqual(exerciseHint(lookup, swedish, 'is'), { hint: source.hint, vagueHint: source.vagueHint }, id);
+  }
+});
+
+test('the 21 existing Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
+  const links = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
+  const linkSources = ['03', '04', '06'].map(block => ({
+    sourcePath: `content/source/icelandic-${block}.json`,
+    rows: require(`../content/source/icelandic-${block}.json`).rows,
+  }));
+  const sourceById = new Map(linkSources.flatMap(source => source.rows).map(row => [row.entryId, row]));
+  const proposal = planIcelandicOrdinaryImport(catalogue, linkSources, links);
+  assert.deepEqual(proposal.rejected, []);
+  assert.equal(proposal.additions.length, links.entryIds.length);
+  assert.equal(proposal.clueChanges.length, links.entryIds.length);
+  assert.equal(proposal.translationLinkChanges.length, links.entryIds.length);
+  const forms = new Map(proposal.pendingAnswerForms.map(form => [form.entryId, form]));
+  assert.equal(forms.size, 20);
+  assert.equal(forms.get('is.ordinary.03.26').fields.verbForm, 'infinitive');
+  const weak = sourceById.get('is.ordinary.04.27');
+  assert.equal(weak.displayWord, 'VEIKUR');
+  assert.equal(weak.level, 'medium');
+  assert.doesNotMatch(weak.vagueHint, /\bveik/iu);
+  assert.deepEqual(forms.get(weak.entryId).fields, {
+    grammaticalCase: 'nominative',
+    adjectiveDegree: 'positive',
+    adjectiveInflection: 'strong',
+    answerFormInstruction: weak.answerFormInstruction,
+    answerFormInstructions: weak.answerFormInstructions,
+  });
+
+  const additions = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
+  const reverseClues = new Map(proposal.clueChanges.map(({ entryId, after }) => [entryId, after]));
+  const reverseLinks = new Map(proposal.translationLinkChanges.map(({ entryId, after }) => [entryId, after]));
+  const lookup = {
+    ...catalogue,
+    entries: [
+      ...catalogue.entries.map(entry => reverseLinks.has(entry.entryId) ? {
+        ...entry,
+        hintTranslations: { ...entry.hintTranslations, is: reverseClues.get(entry.entryId) },
+        translationEntryIds: { ...entry.translationEntryIds, is: reverseLinks.get(entry.entryId) },
+      } : entry),
+      // Publication status is simulated only in the lookup fixture.
+      ...[...additions.values()].map(entry => ({ ...entry, reviewStatus: 'published' })),
+    ],
+  };
+  const lookupById = new Map(lookup.entries.map(entry => [entry.entryId, entry]));
+  const originalById = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
+  for (const id of links.entryIds) {
+    const source = sourceById.get(id);
+    const draft = additions.get(id);
+    const answer = lookupById.get(id);
+    const peer = lookupById.get(links.swedishLinks[id].targetEntryId);
+    assert.equal(draft.reviewStatus, 'draft', id);
+    assert.deepEqual(answer.acceptedAnswers, source.acceptedAnswers, id);
+    assert.deepEqual(answer.categoryIds, source.categoryIds, id);
+    assert.equal(answer.difficulty, source.level, id);
+    assert.equal(answer.partOfSpeech, peer.partOfSpeech, id);
+    assert.equal(answer.grammaticalGender, source.grammaticalGender, id);
+    assert.equal(answer.grammaticalNumber, source.grammaticalNumber, id);
+    assert.deepEqual(answer.answerFormInstructions, source.answerFormInstructions, id);
+    assert.notEqual(answer.conceptId, peer.conceptId, id);
+    const { is, ...previousLinks } = peer.translationEntryIds;
+    assert.equal(is, id);
+    assert.deepEqual(previousLinks, originalById.get(peer.entryId).translationEntryIds ?? {}, id);
+    assert.equal(equivalentEntry(lookup, answer, 'sv')?.entryId, peer.entryId, id);
+    assert.equal(equivalentEntry(lookup, peer, 'is')?.entryId, answer.entryId, id);
+    for (const [language, pair] of Object.entries({
+      is: {hint: source.hint, vagueHint: source.vagueHint}, ...source.hintTranslations,
+    })) {
+      const instruction = source.answerFormInstructions?.[language];
+      const shown = exerciseHint(lookup, answer, language);
+      assert.deepEqual(shown, instruction ? {
+        hint: pair.hint + '\n' + instruction,
+        vagueHint: pair.vagueHint + '\n' + instruction,
+      } : pair, `${id}/${language}`);
+      if (instruction) {
+        const words = instruction.normalize('NFC').toLocaleUpperCase('is').match(/[\p{L}\p{M}]+/gu) ?? [];
+        assert.ok(!words.includes(source.displayWord), `${id}/${language} instruction discloses the answer`);
+      }
+    }
+    assert.deepEqual(exerciseHint(lookup, peer, 'is'), { hint: source.hint, vagueHint: source.vagueHint }, id);
+  }
+
+  const repeat = planIcelandicOrdinaryImport(lookup, [...linkSources].reverse(), {
+    ...links, entryIds: [...links.entryIds].reverse(),
+  });
+  assert.deepEqual(repeat.rejected, []);
+  assert.deepEqual(repeat.additions, []);
+  assert.deepEqual(repeat.clueChanges, []);
+  assert.deepEqual(repeat.translationLinkChanges, []);
+  assert.deepEqual(repeat.pendingAnswerForms, proposal.pendingAnswerForms);
+  assert.deepEqual(repeat.unchanged, [...links.entryIds].sort());
+});
+
+
+test('the runtime keeps 229 vocabulary rows and adds the 12 reviewed Icelandic grammar rows', () => {
+  const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
+  const grammarSource = require('../content/source/icelandic-10.json');
+  const rows = buildIcelandicOrdinaryPilot(catalogue);
+  assert.equal(rows.length, 240);
+  const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
+  assert.equal(vocabulary.length, 229);
+  const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
+  const compatibleSource = grammarSource.rows.filter(row => vocabularyIds.has(row.baseEntryId));
+  const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
+  assert.equal(grammar.length, 11);
+  assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
+  for (const [index, row] of grammar.entries()) {
+    const source = compatibleSource[index];
+    assert.equal(row.answer, source.displayWord);
+    assert.equal(row.level, source.level);
+    assert.equal(row.partOfSpeech, source.partOfSpeech);
+    assert.equal(row.swedishId, undefined);
+    assert.equal(row.swedishAnswer, undefined);
+    assert.deepEqual(row.hints, {is: source.pairs.is, sv: source.pairs.sv});
+  }
+});

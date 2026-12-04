@@ -1,0 +1,1789 @@
+{
+  "id": "soundPlayEn03",
+  "language": "en",
+  "complete": false,
+  "plan": {
+    "scope": "Bredda slutljud med upp till64 nya distinkta bildmål efter individuell kontroll. Bevara32 tidigare grunduppgifter och alla andra moment.",
+    "childHearsDoes": "Hör cue och välj bildnamnet med samma sista fonem. Hörbara bildnamn och dolt textfacit används.",
+    "answer": "Uppgiftsvis vald slutfonemklass;inga bokstavsregler. Varje felbild har ett annat explicit slutljud.",
+    "pronunciation": "Tydliga konsonantfinaler. Undvik r-finaler,tonande/tonlösa tvetydigheter och varierande vokalslut. Faktisk en-TTS är separat öppen acceptans.",
+    "control": "Alla nya rader och genererade alternativ kontrolleras;normal kategoriingång,fel/replay,svenska och12 språks basbanker regressionstestas."
+  },
+  "verification": {
+    "actualAudioListening": false,
+    "normalBrowser": false,
+    "physicalIPad": false,
+    "baselineProductionBuildPassed": true,
+    "sourceReviewedTasks": 64,
+    "codeTests": 47,
+    "testFiles": 10,
+    "productionBuildPassed": true,
+    "typecheckPassed": true,
+    "contentBuildPassed": true,
+    "actualClueLookups": 1800,
+    "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
+    "developmentFailures": "Tidiga körningar mot ofärdigt utkast och överlappande testloggar räknas inte godkända. Endast separat slutlogg47 godkända tester används.",
+    "productionWarnings": "Befintlig chunkvarning och PWA603 filer/147134.67KiB;kvar till prestandaöversyn."
+  },
+  "remaining": "Engelsk fonemsyntes,provlyssning,full bildgranskning och browser/iPad kvar. Ingen regional acceptans överförs.",
+  "tasks": [
+    {
+      "cue": "rice",
+      "answer": "horse",
+      "finalSound": "s",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /s/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /s/."
+        }
+      ]
+    },
+    {
+      "cue": "ice",
+      "answer": "bus",
+      "finalSound": "s",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /s/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /s/."
+        }
+      ]
+    },
+    {
+      "cue": "hiss",
+      "answer": "goose",
+      "finalSound": "s",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /s/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /s/."
+        }
+      ]
+    },
+    {
+      "cue": "face",
+      "answer": "fox",
+      "finalSound": "s",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /s/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /s/."
+        }
+      ]
+    },
+    {
+      "cue": "class",
+      "answer": "dress",
+      "finalSound": "s",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /s/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /s/."
+        }
+      ]
+    },
+    {
+      "cue": "rain",
+      "answer": "train",
+      "finalSound": "n",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /n/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /n/."
+        }
+      ]
+    },
+    {
+      "cue": "line",
+      "answer": "lion",
+      "finalSound": "n",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /n/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /n/."
+        }
+      ]
+    },
+    {
+      "cue": "green",
+      "answer": "lemon",
+      "finalSound": "n",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /n/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /n/."
+        }
+      ]
+    },
+    {
+      "cue": "spoon",
+      "answer": "balloon",
+      "finalSound": "n",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /n/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /n/."
+        }
+      ]
+    },
+    {
+      "cue": "nine",
+      "answer": "crayon",
+      "finalSound": "n",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /n/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /n/."
+        }
+      ]
+    },
+    {
+      "cue": "plum",
+      "answer": "drum",
+      "finalSound": "m",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /m/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /m/."
+        }
+      ]
+    },
+    {
+      "cue": "room",
+      "answer": "worm",
+      "finalSound": "m",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /m/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /m/."
+        }
+      ]
+    },
+    {
+      "cue": "pool",
+      "answer": "snail",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "tail",
+      "answer": "whale",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "heel",
+      "answer": "seal",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "log",
+      "answer": "frog",
+      "finalSound": "g",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /g/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /g/."
+        }
+      ]
+    },
+    {
+      "cue": "bag",
+      "answer": "bug",
+      "finalSound": "g",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /g/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /g/."
+        }
+      ]
+    },
+    {
+      "cue": "leg",
+      "answer": "egg",
+      "finalSound": "g",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /g/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /g/."
+        }
+      ]
+    },
+    {
+      "cue": "gate",
+      "answer": "coat",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "hat",
+      "answer": "foot",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "cat",
+      "answer": "rat",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "mat",
+      "answer": "bat",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "seat",
+      "answer": "ant",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "sock",
+      "answer": "rock",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /k/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "neck",
+      "answer": "sock",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /k/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "night",
+      "answer": "rabbit",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "light",
+      "answer": "carrot",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "boat",
+      "answer": "parrot",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "road",
+      "answer": "skateboard",
+      "finalSound": "d",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /d/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /d/."
+        }
+      ]
+    },
+    {
+      "cue": "head",
+      "answer": "keyboard",
+      "finalSound": "d",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /d/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /d/."
+        }
+      ]
+    },
+    {
+      "cue": "neck",
+      "answer": "notebook",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /k/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "log",
+      "answer": "handbag",
+      "finalSound": "g",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "bee ends in /iː/, not /g/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "cow ends in /aʊ/, not /g/."
+        }
+      ]
+    },
+    {
+      "cue": "cap",
+      "answer": "laptop",
+      "finalSound": "p",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /p/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /p/."
+        }
+      ]
+    },
+    {
+      "cue": "coat",
+      "answer": "teapot",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "tent",
+      "answer": "elephant",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "nut",
+      "answer": "coconut",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "kite",
+      "answer": "rocket",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "hat",
+      "answer": "basket",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "gate",
+      "answer": "chestnut",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "foot",
+      "answer": "bucket",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "rat",
+      "answer": "ticket",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "boat",
+      "answer": "robot",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "ant",
+      "answer": "magnet",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "wheel",
+      "answer": "beetle",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "seal",
+      "answer": "turtle",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "bell",
+      "answer": "pencil",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "wish",
+      "answer": "paintbrush",
+      "finalSound": "ʃ",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /ʃ/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /ʃ/."
+        }
+      ]
+    },
+    {
+      "cue": "tail",
+      "answer": "candle",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "beak",
+      "answer": "cupcake",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /k/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "duck",
+      "answer": "pancake",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /k/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "sock",
+      "answer": "snowflake",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /k/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "neck",
+      "answer": "backpack",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /k/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "rock",
+      "answer": "bookmark",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /k/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "coat",
+      "answer": "flashlight",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "pool",
+      "answer": "football",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "bell",
+      "answer": "baseball",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "wheel",
+      "answer": "basketball",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "mat",
+      "answer": "raincoat",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /t/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "wish",
+      "answer": "toothbrush",
+      "finalSound": "ʃ",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /ʃ/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /ʃ/."
+        }
+      ]
+    },
+    {
+      "cue": "dish",
+      "answer": "starfish",
+      "finalSound": "ʃ",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /ʃ/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /ʃ/."
+        }
+      ]
+    },
+    {
+      "cue": "fish",
+      "answer": "jellyfish",
+      "finalSound": "ʃ",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /ʃ/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /ʃ/."
+        }
+      ]
+    },
+    {
+      "cue": "room",
+      "answer": "mushroom",
+      "finalSound": "m",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /m/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /m/."
+        }
+      ]
+    },
+    {
+      "cue": "heel",
+      "answer": "pineapple",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "smile",
+      "answer": "crocodile",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "egg ends in /g/, not /l/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "sun ends in /n/, not /l/."
+        }
+      ]
+    }
+  ],
+  "preservedTasks": [
+    {
+      "cue": "seat",
+      "answer": "cat",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "/iː/ is not /t/."
+        },
+        {
+          "word": "ram",
+          "finalSound": "m",
+          "whyWrong": "/m/ is not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "bag",
+      "answer": "pig",
+      "finalSound": "g",
+      "distractors": [
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "/aʊ/ is not /g/."
+        },
+        {
+          "word": "leaf",
+          "finalSound": "f",
+          "whyWrong": "/f/ is not /g/."
+        }
+      ]
+    },
+    {
+      "cue": "neck",
+      "answer": "duck",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "/g/ is not /k/."
+        },
+        {
+          "word": "leaf",
+          "finalSound": "f",
+          "whyWrong": "/f/ is not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "pen",
+      "answer": "sun",
+      "finalSound": "n",
+      "distractors": [
+        {
+          "word": "fish",
+          "finalSound": "ʃ",
+          "whyWrong": "/ʃ/ is not /n/."
+        },
+        {
+          "word": "rose",
+          "finalSound": "z",
+          "whyWrong": "/z/ is not /n/."
+        }
+      ]
+    },
+    {
+      "cue": "rice",
+      "answer": "mouse",
+      "finalSound": "s",
+      "distractors": [
+        {
+          "word": "fish",
+          "finalSound": "ʃ",
+          "whyWrong": "/ʃ/ is not /s/."
+        },
+        {
+          "word": "bell",
+          "finalSound": "l",
+          "whyWrong": "/l/ is not /s/."
+        }
+      ]
+    },
+    {
+      "cue": "home",
+      "answer": "ram",
+      "finalSound": "m",
+      "distractors": [
+        {
+          "word": "book",
+          "finalSound": "k",
+          "whyWrong": "/k/ is not /m/."
+        },
+        {
+          "word": "dove",
+          "finalSound": "v",
+          "whyWrong": "/v/ is not /m/."
+        }
+      ]
+    },
+    {
+      "cue": "road",
+      "answer": "bed",
+      "finalSound": "d",
+      "distractors": [
+        {
+          "word": "cat",
+          "finalSound": "t",
+          "whyWrong": "/t/ is not /d/."
+        },
+        {
+          "word": "dove",
+          "finalSound": "v",
+          "whyWrong": "/v/ is not /d/."
+        }
+      ]
+    },
+    {
+      "cue": "roof",
+      "answer": "leaf",
+      "finalSound": "f",
+      "distractors": [
+        {
+          "word": "moon",
+          "finalSound": "n",
+          "whyWrong": "/n/ is not /f/."
+        },
+        {
+          "word": "ring",
+          "finalSound": "ŋ",
+          "whyWrong": "/ŋ/ is not /f/."
+        }
+      ]
+    },
+    {
+      "cue": "pool",
+      "answer": "bell",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "ram",
+          "finalSound": "m",
+          "whyWrong": "/m/ is not /l/."
+        },
+        {
+          "word": "tooth",
+          "finalSound": "θ",
+          "whyWrong": "/θ/ is not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "nose",
+      "answer": "rose",
+      "finalSound": "z",
+      "distractors": [
+        {
+          "word": "dog",
+          "finalSound": "g",
+          "whyWrong": "/g/ is not /z/."
+        },
+        {
+          "word": "crab",
+          "finalSound": "b",
+          "whyWrong": "/b/ is not /z/."
+        }
+      ]
+    },
+    {
+      "cue": "wave",
+      "answer": "dove",
+      "finalSound": "v",
+      "distractors": [
+        {
+          "word": "leaf",
+          "finalSound": "f",
+          "whyWrong": "/f/ is not /v/."
+        },
+        {
+          "word": "ship",
+          "finalSound": "p",
+          "whyWrong": "/p/ is not /v/."
+        }
+      ]
+    },
+    {
+      "cue": "beach",
+      "answer": "watch",
+      "finalSound": "tʃ",
+      "distractors": [
+        {
+          "word": "bell",
+          "finalSound": "l",
+          "whyWrong": "/l/ is not /tʃ/."
+        },
+        {
+          "word": "bed",
+          "finalSound": "d",
+          "whyWrong": "/d/ is not /tʃ/."
+        }
+      ]
+    },
+    {
+      "cue": "wish",
+      "answer": "fish",
+      "finalSound": "ʃ",
+      "distractors": [
+        {
+          "word": "dove",
+          "finalSound": "v",
+          "whyWrong": "/v/ is not /ʃ/."
+        },
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "/iː/ is not /ʃ/."
+        }
+      ]
+    },
+    {
+      "cue": "song",
+      "answer": "ring",
+      "finalSound": "ŋ",
+      "distractors": [
+        {
+          "word": "dove",
+          "finalSound": "v",
+          "whyWrong": "/v/ is not /ŋ/."
+        },
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "/aʊ/ is not /ŋ/."
+        }
+      ]
+    },
+    {
+      "cue": "bath",
+      "answer": "tooth",
+      "finalSound": "θ",
+      "distractors": [
+        {
+          "word": "watch",
+          "finalSound": "tʃ",
+          "whyWrong": "/tʃ/ is not /θ/."
+        },
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "/g/ is not /θ/."
+        }
+      ]
+    },
+    {
+      "cue": "robe",
+      "answer": "crab",
+      "finalSound": "b",
+      "distractors": [
+        {
+          "word": "ring",
+          "finalSound": "ŋ",
+          "whyWrong": "/ŋ/ is not /b/."
+        },
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "/n/ is not /b/."
+        }
+      ]
+    },
+    {
+      "cue": "cup",
+      "answer": "ship",
+      "finalSound": "p",
+      "distractors": [
+        {
+          "word": "tooth",
+          "finalSound": "θ",
+          "whyWrong": "/θ/ is not /p/."
+        },
+        {
+          "word": "fish",
+          "finalSound": "ʃ",
+          "whyWrong": "/ʃ/ is not /p/."
+        }
+      ]
+    },
+    {
+      "cue": "head",
+      "answer": "bread",
+      "finalSound": "d",
+      "distractors": [
+        {
+          "word": "crab",
+          "finalSound": "b",
+          "whyWrong": "/b/ is not /d/."
+        },
+        {
+          "word": "book",
+          "finalSound": "k",
+          "whyWrong": "/k/ is not /d/."
+        }
+      ]
+    },
+    {
+      "cue": "feet",
+      "answer": "goat",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "bed",
+          "finalSound": "d",
+          "whyWrong": "/d/ is not /t/."
+        },
+        {
+          "word": "moon",
+          "finalSound": "n",
+          "whyWrong": "/n/ is not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "king",
+      "answer": "wing",
+      "finalSound": "ŋ",
+      "distractors": [
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "/iː/ is not /ŋ/."
+        },
+        {
+          "word": "moon",
+          "finalSound": "n",
+          "whyWrong": "/n/ is not /ŋ/."
+        }
+      ]
+    },
+    {
+      "cue": "wash",
+      "answer": "shell",
+      "finalSound": "ʃ",
+      "distractors": [
+        {
+          "word": "cow",
+          "finalSound": "aʊ",
+          "whyWrong": "/aʊ/ is not /ʃ/."
+        },
+        {
+          "word": "dog",
+          "finalSound": "g",
+          "whyWrong": "/g/ is not /ʃ/."
+        }
+      ]
+    },
+    {
+      "cue": "gate",
+      "answer": "boat",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "egg",
+          "finalSound": "g",
+          "whyWrong": "/g/ is not /t/."
+        },
+        {
+          "word": "leaf",
+          "finalSound": "f",
+          "whyWrong": "/f/ is not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "seal",
+      "answer": "wheel",
+      "finalSound": "l",
+      "distractors": [
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "/n/ is not /l/."
+        },
+        {
+          "word": "leaf",
+          "finalSound": "f",
+          "whyWrong": "/f/ is not /l/."
+        }
+      ]
+    },
+    {
+      "cue": "fox",
+      "answer": "ice",
+      "finalSound": "s",
+      "distractors": [
+        {
+          "word": "sun",
+          "finalSound": "n",
+          "whyWrong": "/n/ is not /s/."
+        },
+        {
+          "word": "leaf",
+          "finalSound": "f",
+          "whyWrong": "/f/ is not /s/."
+        }
+      ]
+    },
+    {
+      "cue": "cheese",
+      "answer": "nose",
+      "finalSound": "z",
+      "distractors": [
+        {
+          "word": "book",
+          "finalSound": "k",
+          "whyWrong": "/k/ is not /z/."
+        },
+        {
+          "word": "dove",
+          "finalSound": "v",
+          "whyWrong": "/v/ is not /z/."
+        }
+      ]
+    },
+    {
+      "cue": "eight",
+      "answer": "seat",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "moon",
+          "finalSound": "n",
+          "whyWrong": "/n/ is not /t/."
+        },
+        {
+          "word": "watch",
+          "finalSound": "tʃ",
+          "whyWrong": "/tʃ/ is not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "frog",
+      "answer": "dog",
+      "finalSound": "g",
+      "distractors": [
+        {
+          "word": "leaf",
+          "finalSound": "f",
+          "whyWrong": "/f/ is not /g/."
+        },
+        {
+          "word": "crab",
+          "finalSound": "b",
+          "whyWrong": "/b/ is not /g/."
+        }
+      ]
+    },
+    {
+      "cue": "bike",
+      "answer": "snake",
+      "finalSound": "k",
+      "distractors": [
+        {
+          "word": "dog",
+          "finalSound": "g",
+          "whyWrong": "/g/ is not /k/."
+        },
+        {
+          "word": "tooth",
+          "finalSound": "θ",
+          "whyWrong": "/θ/ is not /k/."
+        }
+      ]
+    },
+    {
+      "cue": "light",
+      "answer": "kite",
+      "finalSound": "t",
+      "distractors": [
+        {
+          "word": "leaf",
+          "finalSound": "f",
+          "whyWrong": "/f/ is not /t/."
+        },
+        {
+          "word": "crab",
+          "finalSound": "b",
+          "whyWrong": "/b/ is not /t/."
+        }
+      ]
+    },
+    {
+      "cue": "nine",
+      "answer": "moon",
+      "finalSound": "n",
+      "distractors": [
+        {
+          "word": "dove",
+          "finalSound": "v",
+          "whyWrong": "/v/ is not /n/."
+        },
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "/iː/ is not /n/."
+        }
+      ]
+    },
+    {
+      "cue": "peach",
+      "answer": "church",
+      "finalSound": "tʃ",
+      "distractors": [
+        {
+          "word": "bell",
+          "finalSound": "l",
+          "whyWrong": "/l/ is not /tʃ/."
+        },
+        {
+          "word": "bed",
+          "finalSound": "d",
+          "whyWrong": "/d/ is not /tʃ/."
+        }
+      ]
+    },
+    {
+      "cue": "glove",
+      "answer": "dove",
+      "finalSound": "v",
+      "distractors": [
+        {
+          "word": "rose",
+          "finalSound": "z",
+          "whyWrong": "/z/ is not /v/."
+        },
+        {
+          "word": "bee",
+          "finalSound": "iː",
+          "whyWrong": "/iː/ is not /v/."
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "newBaseTasks": 64,
+    "newEndingPictureTargets": 64,
+    "endingBaseTasks": 96,
+    "endingPictureTargets": 95,
+    "baseTasks": 595,
+    "reviewedNewTasks": 64,
+    "newAudioFiles": 0,
+    "catalogNewEntries": 0,
+    "catalogReviewedPairs": 0,
+    "newMainPictureTargets": 37,
+    "mainPictureTargets": 147,
+    "newPictureLabels": 0,
+    "newVisualAssets": 0,
+    "variants": 4596,
+    "newVariantIdentities": 701,
+    "removedVariantIdentities": 637,
+    "finalPhonemeClasses": 17,
+    "newFinalPhonemeClasses": 0
+  },
+  "pictureSourceAssessment": {
+    "horse": "🐎",
+    "bus": "🚌",
+    "goose": "🪿",
+    "fox": "🦊",
+    "dress": "👗",
+    "train": "🚆",
+    "lion": "🦁",
+    "lemon": "🍋",
+    "balloon": "🎈",
+    "crayon": "🖍",
+    "drum": "🥁",
+    "worm": "🪱",
+    "snail": "🐌",
+    "whale": "🐋",
+    "seal": "🦭",
+    "frog": "🐸",
+    "bug": "🐛",
+    "egg": "🥚",
+    "coat": "🧥",
+    "foot": "🦶",
+    "rat": "🐀",
+    "bat": "🦇",
+    "ant": "🐜",
+    "rock": "🪨",
+    "sock": "🧦",
+    "rabbit": "🐇",
+    "carrot": "🥕",
+    "parrot": "🦜",
+    "skateboard": "🛹",
+    "keyboard": "⌨",
+    "notebook": "📓",
+    "handbag": "👜",
+    "laptop": "💻",
+    "teapot": "🫖",
+    "elephant": "🐘",
+    "coconut": "🥥",
+    "rocket": "🚀",
+    "basket": "🧺",
+    "chestnut": "🌰",
+    "bucket": "🪣",
+    "ticket": "🎫",
+    "robot": "🤖",
+    "magnet": "🧲",
+    "beetle": "🪲",
+    "turtle": "🐢",
+    "pencil": "✏",
+    "paintbrush": "🖌",
+    "candle": "🕯",
+    "cupcake": "🧁",
+    "pancake": "🥞",
+    "snowflake": "❄️",
+    "backpack": "🎒",
+    "bookmark": "🔖",
+    "flashlight": "🔦",
+    "football": "⚽",
+    "baseball": "⚾",
+    "basketball": "🏀",
+    "raincoat": "🧥🌧️",
+    "toothbrush": "🪥",
+    "starfish": "⭐🐟",
+    "jellyfish": "🪼",
+    "mushroom": "🍄",
+    "pineapple": "🍍",
+    "crocodile": "🐊"
+  },
+  "findings": {
+    "confirmedErrors": [],
+    "openSuspicions": [
+      "Football:soccerbilden följer befintlig basengelska,men regionalt ordval är separat.",
+      "Samtliga64 bildetiketters faktiska emoji-visning och TTS behöver provspelas."
+    ],
+    "improvements": [
+      "Slutljudens bildmål breddas31→95;inga kombinationsvarianter räknas som nya ord.",
+      "Alternativpool separeras från ljudklassregistret så att nya målord inte ändrar äldre sammansättningsvarianter.637 slutljudsvarianter byts och701 tillkommer;grunduppgifter64 nya."
+    ]
+  },
+  "date": "2026-11-12T09:24:54.590061Z",
+  "baseCommit": "4861b03d368436522b1ce66786ffe004ec90813b",
+  "inventoryAfter": {
+    "all": {
+      "baseTasks": 595,
+      "variants": 4596,
+      "distinctPictureAnswers": 147,
+      "distinctClips": 12
+    },
+    "course": {
+      "baseTasks": 595,
+      "variants": 4596,
+      "distinctPictureAnswers": 147,
+      "distinctClips": 12
+    },
+    "ending": {
+      "baseTasks": 96,
+      "variants": 1096,
+      "distinctPictureAnswers": 95,
+      "distinctClips": 0
+    },
+    "delta": {
+      "added": 701,
+      "removed": 637
+    }
+  },
+  "catalogPublishedEntries": 1770
+}

@@ -1,0 +1,237 @@
+{
+  "id": "soundPlaySv04",
+  "date": "2026-11-12T01:18:14.999280Z",
+  "baseCommit": "62773cc66936d6d007bde1052b2461bb40f9e009",
+  "complete": false,
+  "plan": {
+    "clips": {
+      "inventory": "12 miljöljud+14 avsedda fonemsyntesklipp;26 befintliga filer,inga nya.",
+      "childHearsAndDoes": "Hör nu först frågan och instruktionen Lyssna och välj en bild;därefter samma målklipp. Bildnamn och replay finns kvar.",
+      "correctAndWrong": "Källans mål/bildkoppling och faktisk filväg kontrolleras. Varje klipps hörbara innehåll och om felbilder är entydigt fel måste provlyssnas innan ljudacceptans.",
+      "pronunciation": "Kontrollera särskilt att de14 fonemklippen verkligen innehåller avsedd segmentering,inte bara hela målord. Inget klipp markeras provlyssnat här.",
+      "control": "Invänta instruktion;replay,ljud av,byte,unmount och cancelled får inte starta gammalt klipp. unavailable tillåter klipp men visar ärlig varning."
+    },
+    "memory": {
+      "inventory": "5309 sekvenser:1500 först,2309 mitten,1500 sist;1300 olika bildfacit i befintlig bank.",
+      "childHearsAndDoes": "Hör frågad position och tre benämningar,välj bilden på den positionen.",
+      "correctAndWrong": "Uttrycklig treposterssekvens och position är facit;andra alternativ hör till de två andra positionerna. Flerordsbenämningar är en post,inte ett antal räknat från blanksteg.",
+      "pronunciation": "Svensk TTS och varje bildbenämning behöver fortsatt faktisk uttals-/bildbedömning.",
+      "control": "Samtliga5309 frågor jämförs med uttrycklig sekvens,position,facit och3 skilda bildalternativ. Maskinkontroll skiljs från individuell semantisk granskning."
+    }
+  },
+  "counts": {
+    "memorySequencesMachineChecked": 5309,
+    "memoryPositions": {
+      "first": 1500,
+      "middle": 2309,
+      "last": 1500
+    },
+    "clipMappingsInspected": 26,
+    "newBaseTasks": 0,
+    "newTargets": 0,
+    "newAudioFiles": 0,
+    "newCatalogueEntries": 0,
+    "mainPathBaseTasks": 344,
+    "mainPathVariants": 6348,
+    "actuallyListenedClips": 0
+  },
+  "clipMappings": [
+    {
+      "answer": "val",
+      "clip": "ord-val",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "snö",
+      "clip": "ord-sno",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "ren",
+      "clip": "ord-ren",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "ris",
+      "clip": "ord-ris",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "ros",
+      "clip": "ord-ros",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "mun",
+      "clip": "ord-mun",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "lama",
+      "clip": "ord-lama",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "måne",
+      "clip": "ord-mane",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "ambulans",
+      "clip": "siren",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "motorcykel",
+      "clip": "engine",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "regn",
+      "clip": "rain",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "gitarr",
+      "clip": "guitar",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "klocka",
+      "clip": "ticking",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "kamera",
+      "clip": "shutter",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "dörr",
+      "clip": "knock",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "telefon",
+      "clip": "phone",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "piano",
+      "clip": "piano",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "trumma",
+      "clip": "drum",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "väckarklocka",
+      "clip": "clock",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "flöjt",
+      "clip": "flute",
+      "mode": "listen",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "sol",
+      "clip": "sol",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "mus",
+      "clip": "mus",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "säl",
+      "clip": "sal-animal",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "svan",
+      "clip": "svan",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "lamm",
+      "clip": "lamm",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    },
+    {
+      "answer": "löv",
+      "clip": "lov",
+      "mode": "phonemes",
+      "status": "source-mapping-and-file-reference-checked;actual-audio-open"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SV-CLIP-INSTRUCTION",
+      "priority": "P1-accessibility",
+      "reproduction": "Starta svensk Känn igen ljudet eller Ljuda ihop. Föregående kod startade MP3 utan att läsa frågan/instruktionen.",
+      "impact": "Barn som inte kan läsa får inget muntligt besked om vad de ska göra.",
+      "fix": "Fråga/instruktion läses före klippet. Avbruten instruktion stoppar klippstart;replay eller lägesbyte ogiltigförklarar tidigare väntan.",
+      "status": "implemented;component-tests;actual-voice-open"
+    },
+    {
+      "id": "SV-MEMORY-EXPLICIT",
+      "priority": "P2-maintainability",
+      "reproduction": "Sekvens och facitposition fanns bara inbakade i frågetexten.",
+      "impact": "Svårare att verifiera facit och hålla flerordsnamn som en lyssningspost vid fortsatt språkbygge.",
+      "fix": "5309 sekvenser har explicit sequence/position,bevarad frågetext och facit. Alla jämförs mot faktiskt talad frågetext.",
+      "status": "implemented;full-data-check;not-full-language-review"
+    }
+  ],
+  "openSuspicions": [
+    {
+      "id": "SV-ENV-AMBIGUITY",
+      "detail": "Siren/engine kan identifiera fler källor än ambulans/motorcykel. Faktiskt ljud och aktuella felbilder behöver provlyssnas;ingen bekräftad felaktig ljudfil påstås."
+    },
+    {
+      "id": "SV-PHONEME-SEGMENTS",
+      "detail": "14 avsedda fonemklipp har ej provlyssnats;filnamn eller avkodning bevisar inte ljudsegmentering."
+    },
+    {
+      "id": "SV-IOS-INSTRUCTION-THEN-AUDIO",
+      "detail": "TTS följt av HTMLAudio kan påverkas av mobilens autoplay-/ljudaktiveringsregler. Replay-fel visar nytt försök,men faktisk iPad/iOS-kedja måste testas;ingen fungerande fysisk uppspelning påstås."
+    }
+  ],
+  "verification": {
+    "actualAudio": "Ej provlyssnat",
+    "physicalIPad": "Ej testad",
+    "normalBrowser": "Oförändrat dokumenterat socket-startfel;inte omtestat.",
+    "code": "Baseline och ändrat innehålls-/produktionsbygge godkända;53 riktade tester i10 filer och app-TypeScript4GiB godkända.5309 explicita minnessekvenser jämförda med talad frågetext,facit,position och3 olika bildalternativ.26 MP3-referenser behålls;ordkatalogens bytehash oförändrad e29cab55b155319db35594d45c3d999bd58a9f83. Nivåpolicytestets1800 befintliga ledtrådsuppslag godkända. Ingen faktisk ljud-/bild-/iPad-certifiering.",
+    "languageBoundary": "318 tidigare textbedömda huvuduppgifter kvarstår.26 metadata-/filkopplingar är separat inspektion,inte ytterligare26 ljudgodkännanden. Minnets1300 individuella bildbetydelser har inte språkcertifierats."
+  },
+  "next": "Svenskans26 klippkopplingar och instruktionsflöde är kodkontrollerade,men verklig ljud-/fonemgranskning är öppen. Lyssningsminnets5309 sekvenser har full datakontroll;1300 bildbenämningar/semantik och faktisk uppläsning behöver fortsatt bedömning. Fortsätt oberoende svensk bild-/benämningsgranskning,därefter engelska;oförändrat Chromium/iPad-hinder förs till slutöversyn utan falskt godkännande.",
+  "verifiedAt": "2026-11-12T01:21:44.149222Z"
+}

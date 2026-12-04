@@ -1,0 +1,48 @@
+name: Responsive layout QA
+"on":
+  push:
+    branches: [main, feat/responsive-screen-fit-20261117]
+  pull_request:
+    paths:
+      - 'src/hooks/useGameScreenFit.ts'
+      - 'src/components/HangmanGame.tsx'
+      - 'src/components/Keyboard.tsx'
+      - 'src/pages/SwedishSoundPlay.tsx'
+      - 'src/index.css'
+      - 'src/test/gameScreenFit.test.tsx'
+      - 'e2e/screenFit.spec.ts'
+      - 'e2e/startChoice.spec.ts'
+      - 'src/components/GameStartChoice.tsx'
+      - 'e2e/mobilePortrait.spec.ts'
+      - '.github/workflows/layout-qa.yml'
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run content:build
+      - run: npx tsc --noEmit -p tsconfig.app.json
+      - run: npx vitest run src/test/gameScreenFit.test.tsx
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-layout-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore

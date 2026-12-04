@@ -1,0 +1,169 @@
+name: Blomkampen QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'content/**'
+      - 'scripts/**'
+      - 'docs/content-review/overview-runs.json'
+      - 'docs/content-review/current-workstream.json'
+      - 'e2e/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - 'vite.config.ts'
+      - '.github/workflows/blomkampen-qa.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'content/**'
+      - 'e2e/**'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - 'vite.config.ts'
+      - 'scripts/**'
+      - 'docs/content-review/overview-runs.json'
+      - 'docs/content-review/current-workstream.json'
+      - 'package.json'
+      - '.github/workflows/blomkampen-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Validate progress history before dependency installation
+        run: node scripts/check-progress-history.cjs
+
+      - name: Test progress-history guard
+        run: node --test scripts/check-progress-history.test.cjs
+
+      - name: Test Git commit activity and provenance
+        run: node --test scripts/commit-activity.test.cjs
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and validate published content
+        run: npm run content:build
+
+      - name: Run targeted Swedish sound-play exercise tests
+        run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/swedishRhymeReviewed.test.ts src/test/soundPlayRhymeReplayAllLocales.test.ts src/test/swedishPhonologyReview.test.ts src/test/swedishOralChallenges.test.ts src/test/soundPartRemovalBoundaries.test.ts src/test/soundPlayShortPromptAllLocales.test.ts src/test/swedishMemoryTwoWordDraft.test.ts src/test/swedishMemoryInAllModesDraft.test.ts
+
+      - name: Verify existing memory picture and answer integrity after activation
+        run: npx vitest run src/test/swedishPictureReview.test.ts src/test/swedishPictureReviewThirdBlock.test.ts src/test/swedishPictureReviewFourthBlock.test.ts src/test/swedishListeningIntegrity.test.tsx src/test/swedishSymbolReview.test.tsx src/test/swedishPictureReviewSecondBlock.test.ts -t 'never co-locates|ties300 final|binds100 new|validates explicit positions|does not put ambiguous|verifies actual memory answer'
+
+      - name: Verify Swedish base rounds and unchanged variant count
+        run: npx vitest run src/test/playableSoundRounds.test.ts -t 'preserves every base round and adds 1000 distinct variants per category in sv'
+
+      - name: Verify approved sound-play count bank registry and category flow
+        run: npx vitest run src/test/approvedSoundPlayBanks.test.tsx
+
+      - name: Verify Finnish reviewed count IDs, exact facit and queue
+        run: npx vitest run src/test/finnishOralChallenges.test.ts src/test/finnishReviewedCounts.test.ts src/test/finnishListeningPath.test.ts src/test/finnishListeningExpansion20261112.test.ts src/test/finnishListeningFollowup20261112.test.ts src/test/finnishListeningNext20261112.test.ts src/test/finnishListeningMore20261112.test.ts src/test/finnishListeningExtra20261112.test.ts src/test/finnishListeningReview20261112.test.ts src/test/finnishListeningAudit20261112.test.ts src/test/finnishWholeBankSoundQA.test.ts
+
+      - name: Build production app
+        run: npm run build
+
+      - name: Install Chromium for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run targeted Swedish sound-play browser tests on both routes
+        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts
+
+      - name: Verify Finnish count tasks on both routes
+        run: npx playwright test e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts
+
+      - name: Upload browser failure reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-sentence-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+
+
+  word-bank-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and validate published content
+        run: npm run content:build
+
+      - name: Check country-specific exam vocabulary and source boundaries
+        run: node scripts/check-exam-vocabulary.mjs
+
+      - name: Check saved word reviews and geographic coverage
+        run: node scripts/check-workstream-content.cjs
+
+      - name: Check multilingual word links
+        run: npm run content:test-sync
+
+
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build production app
+        run: npm run build
+
+      - name: Install Chromium for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser end-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload browser failure reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-full-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+

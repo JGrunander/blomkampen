@@ -1,0 +1,44 @@
+{
+  "id": "soundPlayIs10PerTaskReviewLedgerQA",
+  "date": "2026-11-14T05:49:31.428Z",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "is",
+  "prevCheckpoint": "soundPlayIs09OralIntakeGateQA",
+  "startMain": "ae7164f0ba3755dffda005685ecee74d13da75be",
+  "stage": "per-task-acceptance-queue-source-only",
+  "counts": {
+    "newPlayableBaseTasks": 0,
+    "newDraftBaseTasks": 0,
+    "existingDraftBaseTasks": 163,
+    "reviewRows": 163,
+    "picturedRows": 80,
+    "oralCountRows": 83,
+    "openEvidenceChecks": 975,
+    "acceptedEvidenceChecks": 0,
+    "newSoundClips": 0,
+    "newImageAssets": 0,
+    "ordinaryCatalogEntries": 0,
+    "ordinaryCluePairs": 0
+  },
+  "executedChecks": {
+    "v8Assertions": 1383,
+    "sourceErrors": 0,
+    "negativeRegressionProbes": 4,
+    "scope": "V8 checks on five fresh GitHub source files, three-option imagery and fail-closed evidence states. Node/Vitest/TSC/build not executed."
+  },
+  "authoredTests": {
+    "file": "src/test/icelandicReviewLedger.test.ts",
+    "vitestCases": 5,
+    "executed": false
+  },
+  "acceptance": {
+    "modersmal": false,
+    "realTTS": false,
+    "objectSoundListening": false,
+    "pictureRights": false,
+    "browser": false,
+    "physicalIPad": false,
+    "playable": false
+  },
+  "remaining": "Alla 163 uppgifter kräver individuellt verkligt språk-/röst-, ljud-, bild-/rättighets-, webbläsar- och iPad-beslut (975 separata öppna observationer). Registrera inte is i aktiva spelet; 0 spelbara. Kör Node-script/Vitest/TSC/bygge i komplett projektmiljö, och provlyssna befintliga 10 sakljud."
+}

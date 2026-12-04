@@ -1,0 +1,2458 @@
+{
+  "meta": {
+    "language": "sv",
+    "mode": "memory",
+    "schema": "bornholmslek-memory-source-v1",
+    "createdDate": "2026-11-22",
+    "contentMilestone": 250,
+    "sourceBlockBaseTasks": 50,
+    "cumulativeSourceBaseTasks": 250,
+    "targetPerVariant": 500,
+    "extraPermutations": 0,
+    "newImages": 0,
+    "newAudioSources": 0,
+    "newAudioClips": 0,
+    "importedIntoRuntime": false,
+    "playableTasksAdded": 0,
+    "precedingBankPaths": [
+      "src/content/soundPlay/sv-memory-next50-draft.json",
+      "src/content/soundPlay/sv-memory-next50b-20261122-draft.json",
+      "src/content/soundPlay/sv-memory-next50c-20261122-draft.json",
+      "src/content/soundPlay/sv-memory-next50d-20261122-draft.json"
+    ],
+    "sourceReview": "50 individually selected spoken-content sets, 20 easy two-word, 20 medium three-word, 10 semantically closer three-word hard tasks; no permutations counted as new sources.",
+    "acceptance": "Independent source proposals, NOT playable. Need native Swedish TTS and picture/child review, actual project Vitest/TypeScript/content build and mobile/iPad/browser evaluation before runtime integration."
+  },
+  "entries": [
+    {
+      "id": "sv-memory-20261122-201",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "kanin",
+        "piano"
+      ],
+      "correctAnswer": "kanin",
+      "correctPosition": 0,
+      "choices": [
+        "piano",
+        "buss",
+        "kanin"
+      ],
+      "pictureChoices": [
+        {
+          "word": "piano",
+          "picture": "🎹"
+        },
+        {
+          "word": "buss",
+          "picture": "🚌"
+        },
+        {
+          "word": "kanin",
+          "picture": "🐇"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "piano",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "buss",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Kanin och musikinstrument",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? kanin. piano."
+    },
+    {
+      "id": "sv-memory-20261122-202",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "päron",
+        "cykel"
+      ],
+      "correctAnswer": "cykel",
+      "correctPosition": 1,
+      "choices": [
+        "hund",
+        "päron",
+        "cykel"
+      ],
+      "pictureChoices": [
+        {
+          "word": "hund",
+          "picture": "🐕"
+        },
+        {
+          "word": "päron",
+          "picture": "🍐"
+        },
+        {
+          "word": "cykel",
+          "picture": "🚲"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "hund",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "päron",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Frukt och cykel",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? päron. cykel."
+    },
+    {
+      "id": "sv-memory-20261122-203",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "klocka",
+        "morot"
+      ],
+      "correctAnswer": "klocka",
+      "correctPosition": 0,
+      "choices": [
+        "klocka",
+        "morot",
+        "fjäril"
+      ],
+      "pictureChoices": [
+        {
+          "word": "klocka",
+          "picture": "🕰️"
+        },
+        {
+          "word": "morot",
+          "picture": "🥕"
+        },
+        {
+          "word": "fjäril",
+          "picture": "🦋"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "morot",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "fjäril",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Klocka och morot",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? klocka. morot."
+    },
+    {
+      "id": "sv-memory-20261122-204",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "träd",
+        "båt"
+      ],
+      "correctAnswer": "båt",
+      "correctPosition": 1,
+      "choices": [
+        "båt",
+        "äpple",
+        "träd"
+      ],
+      "pictureChoices": [
+        {
+          "word": "båt",
+          "picture": "⛵"
+        },
+        {
+          "word": "äpple",
+          "picture": "🍎"
+        },
+        {
+          "word": "träd",
+          "picture": "🌳"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "äpple",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "träd",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Träd och båt",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? träd. båt."
+    },
+    {
+      "id": "sv-memory-20261122-205",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "nyckel",
+        "giraff"
+      ],
+      "correctAnswer": "nyckel",
+      "correctPosition": 0,
+      "choices": [
+        "skål",
+        "nyckel",
+        "giraff"
+      ],
+      "pictureChoices": [
+        {
+          "word": "skål",
+          "picture": "🥣"
+        },
+        {
+          "word": "nyckel",
+          "picture": "🔑"
+        },
+        {
+          "word": "giraff",
+          "picture": "🦒"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "skål",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "giraff",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Nyckel och giraff",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? nyckel. giraff."
+    },
+    {
+      "id": "sv-memory-20261122-206",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "pizza",
+        "mus"
+      ],
+      "correctAnswer": "mus",
+      "correctPosition": 1,
+      "choices": [
+        "pizza",
+        "mus",
+        "väska"
+      ],
+      "pictureChoices": [
+        {
+          "word": "pizza",
+          "picture": "🍕"
+        },
+        {
+          "word": "mus",
+          "picture": "🐭"
+        },
+        {
+          "word": "väska",
+          "picture": "👜"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pizza",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "väska",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Pizza och mus",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? pizza. mus."
+    },
+    {
+      "id": "sv-memory-20261122-207",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "bok",
+        "solros"
+      ],
+      "correctAnswer": "bok",
+      "correctPosition": 0,
+      "choices": [
+        "solros",
+        "ko",
+        "bok"
+      ],
+      "pictureChoices": [
+        {
+          "word": "solros",
+          "picture": "🌻"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "bok",
+          "picture": "📕"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "solros",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "ko",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Bok och solros",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? bok. solros."
+    },
+    {
+      "id": "sv-memory-20261122-208",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "myra",
+        "stol"
+      ],
+      "correctAnswer": "stol",
+      "correctPosition": 1,
+      "choices": [
+        "banan",
+        "myra",
+        "stol"
+      ],
+      "pictureChoices": [
+        {
+          "word": "banan",
+          "picture": "🍌"
+        },
+        {
+          "word": "myra",
+          "picture": "🐜"
+        },
+        {
+          "word": "stol",
+          "picture": "🪑"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "banan",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "myra",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Myra och stol",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? myra. stol."
+    },
+    {
+      "id": "sv-memory-20261122-209",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "gitarr",
+        "säng"
+      ],
+      "correctAnswer": "gitarr",
+      "correctPosition": 0,
+      "choices": [
+        "gitarr",
+        "säng",
+        "katt"
+      ],
+      "pictureChoices": [
+        {
+          "word": "gitarr",
+          "picture": "🎸"
+        },
+        {
+          "word": "säng",
+          "picture": "🛏️"
+        },
+        {
+          "word": "katt",
+          "picture": "🐈"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "säng",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "katt",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Gitarr och säng",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? gitarr. säng."
+    },
+    {
+      "id": "sv-memory-20261122-210",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "piano",
+        "ros"
+      ],
+      "correctAnswer": "ros",
+      "correctPosition": 1,
+      "choices": [
+        "ros",
+        "penna",
+        "piano"
+      ],
+      "pictureChoices": [
+        {
+          "word": "ros",
+          "picture": "🌹"
+        },
+        {
+          "word": "penna",
+          "picture": "✏️"
+        },
+        {
+          "word": "piano",
+          "picture": "🎹"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "penna",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "piano",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Piano och ros",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? piano. ros."
+    },
+    {
+      "id": "sv-memory-20261122-211",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "ko",
+        "spegel"
+      ],
+      "correctAnswer": "ko",
+      "correctPosition": 0,
+      "choices": [
+        "tårta",
+        "ko",
+        "spegel"
+      ],
+      "pictureChoices": [
+        {
+          "word": "tårta",
+          "picture": "🎂"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "spegel",
+          "picture": "🪞"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "tårta",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "spegel",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Ko och spegel",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? ko. spegel."
+    },
+    {
+      "id": "sv-memory-20261122-212",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "tåg",
+        "sked"
+      ],
+      "correctAnswer": "sked",
+      "correctPosition": 1,
+      "choices": [
+        "tåg",
+        "sked",
+        "tulpan"
+      ],
+      "pictureChoices": [
+        {
+          "word": "tåg",
+          "picture": "🚆"
+        },
+        {
+          "word": "sked",
+          "picture": "🥄"
+        },
+        {
+          "word": "tulpan",
+          "picture": "🌷"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "tåg",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "tulpan",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Tåg och sked",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? tåg. sked."
+    },
+    {
+      "id": "sv-memory-20261122-213",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "fisk",
+        "gran"
+      ],
+      "correctAnswer": "fisk",
+      "correctPosition": 0,
+      "choices": [
+        "gran",
+        "telefon",
+        "fisk"
+      ],
+      "pictureChoices": [
+        {
+          "word": "gran",
+          "picture": "🌲"
+        },
+        {
+          "word": "telefon",
+          "picture": "☎️"
+        },
+        {
+          "word": "fisk",
+          "picture": "🐟"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "gran",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "telefon",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Fisk och gran",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? fisk. gran."
+    },
+    {
+      "id": "sv-memory-20261122-214",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "buss",
+        "ägg"
+      ],
+      "correctAnswer": "ägg",
+      "correctPosition": 1,
+      "choices": [
+        "hund",
+        "buss",
+        "ägg"
+      ],
+      "pictureChoices": [
+        {
+          "word": "hund",
+          "picture": "🐕"
+        },
+        {
+          "word": "buss",
+          "picture": "🚌"
+        },
+        {
+          "word": "ägg",
+          "picture": "🥚"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "hund",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "buss",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Buss och ägg",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? buss. ägg."
+    },
+    {
+      "id": "sv-memory-20261122-215",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "tårta",
+        "linjal"
+      ],
+      "correctAnswer": "tårta",
+      "correctPosition": 0,
+      "choices": [
+        "tårta",
+        "linjal",
+        "sko"
+      ],
+      "pictureChoices": [
+        {
+          "word": "tårta",
+          "picture": "🎂"
+        },
+        {
+          "word": "linjal",
+          "picture": "📏"
+        },
+        {
+          "word": "sko",
+          "picture": "👟"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "linjal",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "sko",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Tårta och linjal",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? tårta. linjal."
+    },
+    {
+      "id": "sv-memory-20261122-216",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "väska",
+        "fjäril"
+      ],
+      "correctAnswer": "fjäril",
+      "correctPosition": 1,
+      "choices": [
+        "fjäril",
+        "pizza",
+        "väska"
+      ],
+      "pictureChoices": [
+        {
+          "word": "fjäril",
+          "picture": "🦋"
+        },
+        {
+          "word": "pizza",
+          "picture": "🍕"
+        },
+        {
+          "word": "väska",
+          "picture": "👜"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pizza",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "väska",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Väska och fjäril",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? väska. fjäril."
+    },
+    {
+      "id": "sv-memory-20261122-217",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "fjäril",
+        "skål"
+      ],
+      "correctAnswer": "fjäril",
+      "correctPosition": 0,
+      "choices": [
+        "morot",
+        "fjäril",
+        "skål"
+      ],
+      "pictureChoices": [
+        {
+          "word": "morot",
+          "picture": "🥕"
+        },
+        {
+          "word": "fjäril",
+          "picture": "🦋"
+        },
+        {
+          "word": "skål",
+          "picture": "🥣"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "morot",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "skål",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Fjäril och skål",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? fjäril. skål."
+    },
+    {
+      "id": "sv-memory-20261122-218",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "katt",
+        "tallrik"
+      ],
+      "correctAnswer": "tallrik",
+      "correctPosition": 1,
+      "choices": [
+        "katt",
+        "tallrik",
+        "piano"
+      ],
+      "pictureChoices": [
+        {
+          "word": "katt",
+          "picture": "🐈"
+        },
+        {
+          "word": "tallrik",
+          "picture": "🍽️"
+        },
+        {
+          "word": "piano",
+          "picture": "🎹"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "katt",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "piano",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Katt och tallrik",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? katt. tallrik."
+    },
+    {
+      "id": "sv-memory-20261122-219",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "glass",
+        "telefon"
+      ],
+      "correctAnswer": "glass",
+      "correctPosition": 0,
+      "choices": [
+        "telefon",
+        "äpple",
+        "glass"
+      ],
+      "pictureChoices": [
+        {
+          "word": "telefon",
+          "picture": "☎️"
+        },
+        {
+          "word": "äpple",
+          "picture": "🍎"
+        },
+        {
+          "word": "glass",
+          "picture": "🍦"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "telefon",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "äpple",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        }
+      ],
+      "editorialFocus": "Glass och telefon",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? glass. telefon."
+    },
+    {
+      "id": "sv-memory-20261122-220",
+      "theme": "blandat",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "trumma",
+        "båt"
+      ],
+      "correctAnswer": "båt",
+      "correctPosition": 1,
+      "choices": [
+        "banan",
+        "trumma",
+        "båt"
+      ],
+      "pictureChoices": [
+        {
+          "word": "banan",
+          "picture": "🍌"
+        },
+        {
+          "word": "trumma",
+          "picture": "🥁"
+        },
+        {
+          "word": "båt",
+          "picture": "⛵"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "banan",
+          "reason": "Ingår inte i den upplästa sekvensen."
+        },
+        {
+          "word": "trumma",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Trumma och båt",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? trumma. båt."
+    },
+    {
+      "id": "sv-memory-20261122-221",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "kanin",
+        "träd",
+        "säng"
+      ],
+      "correctAnswer": "kanin",
+      "correctPosition": 0,
+      "choices": [
+        "träd",
+        "kanin",
+        "säng"
+      ],
+      "pictureChoices": [
+        {
+          "word": "träd",
+          "picture": "🌳"
+        },
+        {
+          "word": "kanin",
+          "picture": "🐇"
+        },
+        {
+          "word": "säng",
+          "picture": "🛏️"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "träd",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "säng",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Kaninen, trädet och sängen",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? kanin. träd. säng."
+    },
+    {
+      "id": "sv-memory-20261122-222",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "piano",
+        "ko",
+        "buss"
+      ],
+      "correctAnswer": "ko",
+      "correctPosition": 1,
+      "choices": [
+        "buss",
+        "ko",
+        "piano"
+      ],
+      "pictureChoices": [
+        {
+          "word": "buss",
+          "picture": "🚌"
+        },
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "piano",
+          "picture": "🎹"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "buss",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "piano",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Musik, ko och buss",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? piano. ko. buss."
+    },
+    {
+      "id": "sv-memory-20261122-223",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "giraff",
+        "ägg",
+        "nyckel"
+      ],
+      "correctAnswer": "nyckel",
+      "correctPosition": 2,
+      "choices": [
+        "giraff",
+        "nyckel",
+        "ägg"
+      ],
+      "pictureChoices": [
+        {
+          "word": "giraff",
+          "picture": "🦒"
+        },
+        {
+          "word": "nyckel",
+          "picture": "🔑"
+        },
+        {
+          "word": "ägg",
+          "picture": "🥚"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "giraff",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "ägg",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Giraff, ägg och nyckel",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? giraff. ägg. nyckel."
+    },
+    {
+      "id": "sv-memory-20261122-224",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "sol",
+        "penna",
+        "glass"
+      ],
+      "correctAnswer": "sol",
+      "correctPosition": 0,
+      "choices": [
+        "penna",
+        "sol",
+        "glass"
+      ],
+      "pictureChoices": [
+        {
+          "word": "penna",
+          "picture": "✏️"
+        },
+        {
+          "word": "sol",
+          "picture": "☀️"
+        },
+        {
+          "word": "glass",
+          "picture": "🍦"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "penna",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "glass",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Sol, penna och glass",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? sol. penna. glass."
+    },
+    {
+      "id": "sv-memory-20261122-225",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "fisk",
+        "tårta",
+        "cykel"
+      ],
+      "correctAnswer": "tårta",
+      "correctPosition": 1,
+      "choices": [
+        "cykel",
+        "tårta",
+        "fisk"
+      ],
+      "pictureChoices": [
+        {
+          "word": "cykel",
+          "picture": "🚲"
+        },
+        {
+          "word": "tårta",
+          "picture": "🎂"
+        },
+        {
+          "word": "fisk",
+          "picture": "🐟"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "cykel",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "fisk",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Fisk, tårta och cykel",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? fisk. tårta. cykel."
+    },
+    {
+      "id": "sv-memory-20261122-226",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "hund",
+        "ros",
+        "lampa"
+      ],
+      "correctAnswer": "lampa",
+      "correctPosition": 2,
+      "choices": [
+        "hund",
+        "lampa",
+        "ros"
+      ],
+      "pictureChoices": [
+        {
+          "word": "hund",
+          "picture": "🐕"
+        },
+        {
+          "word": "lampa",
+          "picture": "💡"
+        },
+        {
+          "word": "ros",
+          "picture": "🌹"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "hund",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "ros",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Hund, ros och lampa",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? hund. ros. lampa."
+    },
+    {
+      "id": "sv-memory-20261122-227",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "myra",
+        "banan",
+        "spegel"
+      ],
+      "correctAnswer": "myra",
+      "correctPosition": 0,
+      "choices": [
+        "banan",
+        "myra",
+        "spegel"
+      ],
+      "pictureChoices": [
+        {
+          "word": "banan",
+          "picture": "🍌"
+        },
+        {
+          "word": "myra",
+          "picture": "🐜"
+        },
+        {
+          "word": "spegel",
+          "picture": "🪞"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "banan",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "spegel",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Myra, banan och spegel",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? myra. banan. spegel."
+    },
+    {
+      "id": "sv-memory-20261122-228",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "båt",
+        "morot",
+        "trumma"
+      ],
+      "correctAnswer": "morot",
+      "correctPosition": 1,
+      "choices": [
+        "trumma",
+        "båt",
+        "morot"
+      ],
+      "pictureChoices": [
+        {
+          "word": "trumma",
+          "picture": "🥁"
+        },
+        {
+          "word": "båt",
+          "picture": "⛵"
+        },
+        {
+          "word": "morot",
+          "picture": "🥕"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "trumma",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "båt",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Båt, morot och trumma",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? båt. morot. trumma."
+    },
+    {
+      "id": "sv-memory-20261122-229",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "skål",
+        "fjäril",
+        "bok"
+      ],
+      "correctAnswer": "bok",
+      "correctPosition": 2,
+      "choices": [
+        "skål",
+        "fjäril",
+        "bok"
+      ],
+      "pictureChoices": [
+        {
+          "word": "skål",
+          "picture": "🥣"
+        },
+        {
+          "word": "fjäril",
+          "picture": "🦋"
+        },
+        {
+          "word": "bok",
+          "picture": "📕"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "skål",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "fjäril",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Skål, fjäril och bok",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? skål. fjäril. bok."
+    },
+    {
+      "id": "sv-memory-20261122-230",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "piano",
+        "jacka",
+        "träd"
+      ],
+      "correctAnswer": "piano",
+      "correctPosition": 0,
+      "choices": [
+        "jacka",
+        "träd",
+        "piano"
+      ],
+      "pictureChoices": [
+        {
+          "word": "jacka",
+          "picture": "🧥"
+        },
+        {
+          "word": "träd",
+          "picture": "🌳"
+        },
+        {
+          "word": "piano",
+          "picture": "🎹"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "jacka",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "träd",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Piano, jacka och träd",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? piano. jacka. träd."
+    },
+    {
+      "id": "sv-memory-20261122-231",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "tåg",
+        "päron",
+        "räv"
+      ],
+      "correctAnswer": "päron",
+      "correctPosition": 1,
+      "choices": [
+        "räv",
+        "tåg",
+        "päron"
+      ],
+      "pictureChoices": [
+        {
+          "word": "räv",
+          "picture": "🦊"
+        },
+        {
+          "word": "tåg",
+          "picture": "🚆"
+        },
+        {
+          "word": "päron",
+          "picture": "🍐"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "räv",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "tåg",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Tåg, päron och räv",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? tåg. päron. räv."
+    },
+    {
+      "id": "sv-memory-20261122-232",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "glass",
+        "gitarr",
+        "stol"
+      ],
+      "correctAnswer": "stol",
+      "correctPosition": 2,
+      "choices": [
+        "glass",
+        "gitarr",
+        "stol"
+      ],
+      "pictureChoices": [
+        {
+          "word": "glass",
+          "picture": "🍦"
+        },
+        {
+          "word": "gitarr",
+          "picture": "🎸"
+        },
+        {
+          "word": "stol",
+          "picture": "🪑"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "glass",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "gitarr",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Glass, gitarr och stol",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? glass. gitarr. stol."
+    },
+    {
+      "id": "sv-memory-20261122-233",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "katt",
+        "tulpan",
+        "linjal"
+      ],
+      "correctAnswer": "katt",
+      "correctPosition": 0,
+      "choices": [
+        "tulpan",
+        "linjal",
+        "katt"
+      ],
+      "pictureChoices": [
+        {
+          "word": "tulpan",
+          "picture": "🌷"
+        },
+        {
+          "word": "linjal",
+          "picture": "📏"
+        },
+        {
+          "word": "katt",
+          "picture": "🐈"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "tulpan",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "linjal",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Katt, tulpan och linjal",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? katt. tulpan. linjal."
+    },
+    {
+      "id": "sv-memory-20261122-234",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "sked",
+        "duva",
+        "måne"
+      ],
+      "correctAnswer": "duva",
+      "correctPosition": 1,
+      "choices": [
+        "duva",
+        "måne",
+        "sked"
+      ],
+      "pictureChoices": [
+        {
+          "word": "duva",
+          "picture": "🕊️"
+        },
+        {
+          "word": "måne",
+          "picture": "🌙"
+        },
+        {
+          "word": "sked",
+          "picture": "🥄"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "måne",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "sked",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Sked, duva och måne",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? sked. duva. måne."
+    },
+    {
+      "id": "sv-memory-20261122-235",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "björn",
+        "pizza",
+        "väska"
+      ],
+      "correctAnswer": "väska",
+      "correctPosition": 2,
+      "choices": [
+        "väska",
+        "björn",
+        "pizza"
+      ],
+      "pictureChoices": [
+        {
+          "word": "väska",
+          "picture": "👜"
+        },
+        {
+          "word": "björn",
+          "picture": "🐻"
+        },
+        {
+          "word": "pizza",
+          "picture": "🍕"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "björn",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "pizza",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Björn, pizza och väska",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? björn. pizza. väska."
+    },
+    {
+      "id": "sv-memory-20261122-236",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "gran",
+        "klocka",
+        "äpple"
+      ],
+      "correctAnswer": "gran",
+      "correctPosition": 0,
+      "choices": [
+        "gran",
+        "klocka",
+        "äpple"
+      ],
+      "pictureChoices": [
+        {
+          "word": "gran",
+          "picture": "🌲"
+        },
+        {
+          "word": "klocka",
+          "picture": "🕰️"
+        },
+        {
+          "word": "äpple",
+          "picture": "🍎"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "klocka",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "äpple",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Gran, klocka och äpple",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? gran. klocka. äpple."
+    },
+    {
+      "id": "sv-memory-20261122-237",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "buss",
+        "fisk",
+        "säng"
+      ],
+      "correctAnswer": "fisk",
+      "correctPosition": 1,
+      "choices": [
+        "fisk",
+        "säng",
+        "buss"
+      ],
+      "pictureChoices": [
+        {
+          "word": "fisk",
+          "picture": "🐟"
+        },
+        {
+          "word": "säng",
+          "picture": "🛏️"
+        },
+        {
+          "word": "buss",
+          "picture": "🚌"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "säng",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "buss",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Buss, fisk och säng",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? buss. fisk. säng."
+    },
+    {
+      "id": "sv-memory-20261122-238",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "hus",
+        "piano",
+        "gurka"
+      ],
+      "correctAnswer": "gurka",
+      "correctPosition": 2,
+      "choices": [
+        "gurka",
+        "hus",
+        "piano"
+      ],
+      "pictureChoices": [
+        {
+          "word": "gurka",
+          "picture": "🥒"
+        },
+        {
+          "word": "hus",
+          "picture": "🏠"
+        },
+        {
+          "word": "piano",
+          "picture": "🎹"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "hus",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "piano",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Hus, piano och gurka",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? hus. piano. gurka."
+    },
+    {
+      "id": "sv-memory-20261122-239",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "solros",
+        "hund",
+        "tallrik"
+      ],
+      "correctAnswer": "solros",
+      "correctPosition": 0,
+      "choices": [
+        "solros",
+        "hund",
+        "tallrik"
+      ],
+      "pictureChoices": [
+        {
+          "word": "solros",
+          "picture": "🌻"
+        },
+        {
+          "word": "hund",
+          "picture": "🐕"
+        },
+        {
+          "word": "tallrik",
+          "picture": "🍽️"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "hund",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "tallrik",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Solros, hund och tallrik",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? solros. hund. tallrik."
+    },
+    {
+      "id": "sv-memory-20261122-240",
+      "theme": "blandat",
+      "difficulty": "medium",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "bil",
+        "ko",
+        "penna"
+      ],
+      "correctAnswer": "ko",
+      "correctPosition": 1,
+      "choices": [
+        "ko",
+        "penna",
+        "bil"
+      ],
+      "pictureChoices": [
+        {
+          "word": "ko",
+          "picture": "🐄"
+        },
+        {
+          "word": "penna",
+          "picture": "✏️"
+        },
+        {
+          "word": "bil",
+          "picture": "🚗"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "penna",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "bil",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Bil, ko och penna",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? bil. ko. penna."
+    },
+    {
+      "id": "sv-memory-20261122-241",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "fisk",
+        "räv",
+        "björn"
+      ],
+      "correctAnswer": "räv",
+      "correctPosition": 1,
+      "choices": [
+        "räv",
+        "björn",
+        "fisk"
+      ],
+      "pictureChoices": [
+        {
+          "word": "räv",
+          "picture": "🦊"
+        },
+        {
+          "word": "björn",
+          "picture": "🐻"
+        },
+        {
+          "word": "fisk",
+          "picture": "🐟"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "björn",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "fisk",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Tre skilda djur i skog och vatten",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? fisk. räv. björn."
+    },
+    {
+      "id": "sv-memory-20261122-242",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "stol",
+        "säng",
+        "spegel"
+      ],
+      "correctAnswer": "spegel",
+      "correctPosition": 2,
+      "choices": [
+        "spegel",
+        "stol",
+        "säng"
+      ],
+      "pictureChoices": [
+        {
+          "word": "spegel",
+          "picture": "🪞"
+        },
+        {
+          "word": "stol",
+          "picture": "🪑"
+        },
+        {
+          "word": "säng",
+          "picture": "🛏️"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "stol",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "säng",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Tre vardagsmöbler och spegel",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? stol. säng. spegel."
+    },
+    {
+      "id": "sv-memory-20261122-243",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "kaka",
+        "glass",
+        "pizza"
+      ],
+      "correctAnswer": "kaka",
+      "correctPosition": 0,
+      "choices": [
+        "kaka",
+        "glass",
+        "pizza"
+      ],
+      "pictureChoices": [
+        {
+          "word": "kaka",
+          "picture": "🍪"
+        },
+        {
+          "word": "glass",
+          "picture": "🍦"
+        },
+        {
+          "word": "pizza",
+          "picture": "🍕"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "glass",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "pizza",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Fika, efterrätt och maträtt",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? kaka. glass. pizza."
+    },
+    {
+      "id": "sv-memory-20261122-244",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "telefon",
+        "klocka",
+        "piano"
+      ],
+      "correctAnswer": "klocka",
+      "correctPosition": 1,
+      "choices": [
+        "piano",
+        "klocka",
+        "telefon"
+      ],
+      "pictureChoices": [
+        {
+          "word": "piano",
+          "picture": "🎹"
+        },
+        {
+          "word": "klocka",
+          "picture": "🕰️"
+        },
+        {
+          "word": "telefon",
+          "picture": "☎️"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "piano",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "telefon",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Tre föremål med olika ljud",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? telefon. klocka. piano."
+    },
+    {
+      "id": "sv-memory-20261122-245",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "träd",
+        "gran",
+        "tulpan"
+      ],
+      "correctAnswer": "tulpan",
+      "correctPosition": 2,
+      "choices": [
+        "träd",
+        "tulpan",
+        "gran"
+      ],
+      "pictureChoices": [
+        {
+          "word": "träd",
+          "picture": "🌳"
+        },
+        {
+          "word": "tulpan",
+          "picture": "🌷"
+        },
+        {
+          "word": "gran",
+          "picture": "🌲"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "träd",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "gran",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Två träd och en blomma",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? träd. gran. tulpan."
+    },
+    {
+      "id": "sv-memory-20261122-246",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "bil",
+        "tåg",
+        "motorcykel"
+      ],
+      "correctAnswer": "bil",
+      "correctPosition": 0,
+      "choices": [
+        "tåg",
+        "bil",
+        "motorcykel"
+      ],
+      "pictureChoices": [
+        {
+          "word": "tåg",
+          "picture": "🚆"
+        },
+        {
+          "word": "bil",
+          "picture": "🚗"
+        },
+        {
+          "word": "motorcykel",
+          "picture": "🏍️"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "tåg",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "motorcykel",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Tre transportmedel",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? bil. tåg. motorcykel."
+    },
+    {
+      "id": "sv-memory-20261122-247",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "penna",
+        "bok",
+        "väska"
+      ],
+      "correctAnswer": "bok",
+      "correctPosition": 1,
+      "choices": [
+        "väska",
+        "bok",
+        "penna"
+      ],
+      "pictureChoices": [
+        {
+          "word": "väska",
+          "picture": "👜"
+        },
+        {
+          "word": "bok",
+          "picture": "📕"
+        },
+        {
+          "word": "penna",
+          "picture": "✏️"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "väska",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "penna",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Tre skilda skol- och vardagsföremål",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? penna. bok. väska."
+    },
+    {
+      "id": "sv-memory-20261122-248",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du sist?",
+      "spokenSequence": [
+        "katt",
+        "mus",
+        "björn"
+      ],
+      "correctAnswer": "björn",
+      "correctPosition": 2,
+      "choices": [
+        "katt",
+        "mus",
+        "björn"
+      ],
+      "pictureChoices": [
+        {
+          "word": "katt",
+          "picture": "🐈"
+        },
+        {
+          "word": "mus",
+          "picture": "🐭"
+        },
+        {
+          "word": "björn",
+          "picture": "🐻"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "katt",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "mus",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Katt, mus och björn i samma ordminne",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du sist? katt. mus. björn."
+    },
+    {
+      "id": "sv-memory-20261122-249",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du först?",
+      "spokenSequence": [
+        "äpple",
+        "päron",
+        "kaka"
+      ],
+      "correctAnswer": "äpple",
+      "correctPosition": 0,
+      "choices": [
+        "päron",
+        "kaka",
+        "äpple"
+      ],
+      "pictureChoices": [
+        {
+          "word": "päron",
+          "picture": "🍐"
+        },
+        {
+          "word": "kaka",
+          "picture": "🍪"
+        },
+        {
+          "word": "äpple",
+          "picture": "🍎"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "päron",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "kaka",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Två frukter och bakverk",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du först? äpple. päron. kaka."
+    },
+    {
+      "id": "sv-memory-20261122-250",
+      "theme": "blandat",
+      "difficulty": "hard",
+      "visibleQuestion": "Vilket ord hörde du i mitten?",
+      "spokenSequence": [
+        "sked",
+        "tallrik",
+        "kaka"
+      ],
+      "correctAnswer": "tallrik",
+      "correctPosition": 1,
+      "choices": [
+        "kaka",
+        "sked",
+        "tallrik"
+      ],
+      "pictureChoices": [
+        {
+          "word": "kaka",
+          "picture": "🍪"
+        },
+        {
+          "word": "sked",
+          "picture": "🥄"
+        },
+        {
+          "word": "tallrik",
+          "picture": "🍽️"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "kaka",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        },
+        {
+          "word": "sked",
+          "reason": "Hörs på en annan plats än den efterfrågade."
+        }
+      ],
+      "editorialFocus": "Bestick, tallrik och kaka",
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Vilket ord hörde du i mitten? sked. tallrik. kaka."
+    }
+  ]
+}

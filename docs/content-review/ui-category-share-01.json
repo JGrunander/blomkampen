@@ -1,0 +1,84 @@
+{
+  "id": "uiCategoryShare01",
+  "scope": "Ordinary category-sharing GUI and teacher sharing test coverage only;no language-bank,phonology or Bornholmslek content changes.",
+  "changes": [
+    "Key share-control state by the exact URL,so selected categories,word language and clue language get fresh collapsed feedback.",
+    "Ignore asynchronous results from earlier operations or an unmounted link.",
+    "Treat AbortError from native share as cancellation across browser realms.",
+    "Expose expanded state and panel identity to assistive technology.",
+    "Add missing Finnish,Danish,Norwegian sample values to teacher test fixture;typed complete locale map prevents recurrence."
+  ],
+  "findings": [
+    {
+      "id": "stale-category-copy-success",
+      "type": "confirmed",
+      "priority": "P2",
+      "repro": "Expand category sharing,copy the link,change categories or a language;copied status and old expanded state persist. Also start a deferred copy,change support language,complete old copy.",
+      "impact": "Teacher could think the current selection was copied although clipboard contains the previous selection.",
+      "fix": "URL-keyed state and operation generation.",
+      "regression": "Both reproductions failed before the fix and pass after it;late old failure cannot replace newer success."
+    },
+    {
+      "id": "native-share-abort-cross-realm",
+      "type": "confirmed",
+      "priority": "P2",
+      "repro": "navigator.share rejects with DOMException AbortError that is not instanceof the local Error.",
+      "impact": "Normal cancellation was displayed as sharing failure.",
+      "fix": "Recognize the standard error name without realm-sensitive instanceof check.",
+      "regression": "DOMException cancellation test now passes."
+    },
+    {
+      "id": "teacher-sharing-test-locale-fixtures",
+      "type": "confirmed-test-fixture",
+      "priority": "P2",
+      "repro": "teacherWordlists.test.ts loops all12 selectable locales but samples existed for9 only. fi,da,nb passed undefined to entryIssue.",
+      "fix": "OMENA,ÆBLE,EPLE samples and complete typed locale map. No production words altered.",
+      "regression": "All19 teacher wordlist tests pass."
+    }
+  ],
+  "open": [
+    "Normal browser share/clipboard/focus behavior",
+    "Actual iPad Safari system share and clipboard permissions",
+    "Physical QR scan/rotation/fullscreen remain in whole-game review",
+    "Existing broad shared-game clue lookup failure"
+  ],
+  "date": "2026-11-12T17:17:48.139605Z",
+  "baseCommit": "8135dfbf9cb79bbe11150e26ddc8efa36756aeed",
+  "status": "implemented-source-component-production-typecheck-lint-verified;browser-ipad-open",
+  "recoveredFromLibraryFileId": "libfile_29e57c2858788191b84fe7816136778a",
+  "historicalConflict": {
+    "base": "119ef3c64bd4b290276deb9f9b64cf3c63c5e235",
+    "competing": "66996a973855a372cdb5e08d61ea75213c104772",
+    "githubSaved": false
+  },
+  "recovery": "Compared old/current blob SHAs for both existing source files;unchanged. Recovered only3 source/test files. Current workflow/status/history were regenerated from fresh main,not overlaid. Later size UI andsoundPlayFi06 preserved.",
+  "verification": {
+    "baselineProductionBuildPassed": true,
+    "targetedTestsPassed": 41,
+    "targetedTestFiles": 5,
+    "lintPassed": true,
+    "fullTypecheck": "passed-exit0",
+    "finalProductionBuild": "passed-exit0",
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "newCatalogEntries": 0,
+    "linguisticCluePairsReviewed": 0,
+    "languageBankAndLaterLayoutBytePreservation": true,
+    "completedMachineInventories": 2
+  },
+  "next": "Continue ordinary GUI/accessibility and follow up exact70 missing Bokmål lookup directions;no Bornholmslek language work in this stream.",
+  "ordinaryCatalogGitBlob": "e29cab55b155319db35594d45c3d999bd58a9f83",
+  "clueAudit": {
+    "report": "docs/content-review/shared-clue-lookup-inventory-20261112.json",
+    "entries": 8825,
+    "lookups": 105900,
+    "missing": 70,
+    "concepts": 14,
+    "missingClueLanguage": "nb",
+    "shortPairs": 0,
+    "identicalPairs": 0,
+    "meaningReview": false,
+    "nounFilterReachable": 70,
+    "allAndNurseryReachable": 0
+  }
+}

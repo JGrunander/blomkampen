@@ -1,0 +1,18 @@
+/* Native buttons align inline SVGs on the text baseline unless their layout
+   is explicit. Match the flex centering used by the left title-flower button. */
+.word-game-shell .teacher-flower-trigger.title-size-trigger.title-size-trigger-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  vertical-align: middle;
+}
+.word-game-shell .teacher-flower-trigger.title-size-trigger > svg {
+  display: block;
+  flex-shrink: 0;
+}
+.word-game-shell .teacher-flower-trigger .teacher-flower-letter {
+  inset: 0;
+  transform: none;
+  line-height: 1;
+}

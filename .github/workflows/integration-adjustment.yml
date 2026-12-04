@@ -1,0 +1,29 @@
+name: Integration adjustment contract
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/integration-adjustment.cjs'
+      - 'scripts/integration-adjustment.test.cjs'
+      - '.github/workflows/integration-adjustment.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/integration-adjustment.cjs'
+      - 'scripts/integration-adjustment.test.cjs'
+      - '.github/workflows/integration-adjustment.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify self-adjusting integration decisions
+        run: node --test scripts/integration-adjustment.test.cjs

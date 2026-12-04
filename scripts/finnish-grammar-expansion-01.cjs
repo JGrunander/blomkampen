@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),s=require('../content/source/finnish-grammar-expansion-01.json');
+function applyFinnishGrammarExpansion01(bank){for(const r of s.rows){assert.ok(!bank.entries.some(e=>e.entryId===r.entry.entryId));assert.ok(!bank.entries.some(e=>e.language==='fi'&&e.exercisePrompt===r.entry.exercisePrompt));}return{...bank,categories:bank.categories.map(c=>['practice-verbs','practice-agreement'].includes(c.id)?{...c,labels:{...c.labels,fi:c.id==='practice-verbs'?'Verbien taivutus':'Adjektiivin kongruenssi'}}:c),entries:[...bank.entries,...s.rows.map(r=>r.entry)]};}
+function removeFinnishGrammarExpansion01(bank){const ids=new Set(s.rows.map(r=>r.entry.entryId));bank.entries=bank.entries.filter(e=>!ids.has(e.entryId));for(const c of bank.categories)if(['practice-verbs','practice-agreement'].includes(c.id))delete c.labels.fi;return bank;}
+function removeFinnishGrammarLevels01(levels){for(const r of s.rows)delete levels.fi[r.entry.entryId];return levels;}
+module.exports={applyFinnishGrammarExpansion01,removeFinnishGrammarExpansion01,removeFinnishGrammarLevels01};

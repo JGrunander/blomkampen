@@ -1,0 +1,73 @@
+{
+  "id": "soundPlayIs08CrossLexemePictureAndAliasQA",
+  "date": "2026-11-14T03:52:37.461Z",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "is",
+  "prevCheckpoint": "soundPlayIs07CrossMomentPictureIntegrityQA",
+  "baseMain": "e38c5a54a55a4b9e4027de5cbd4e63a189f4d056",
+  "stage": "source-only-cross-lexeme-picture-ambiguity",
+  "changes": {
+    "newPlayableBaseTasks": 0,
+    "newDraftBaseTasks": 0,
+    "existingDraftBaseTasks": 163,
+    "correctedPictureReferences": 4,
+    "correctedDistinctPictureConcepts": 2,
+    "correctedWords": [
+      "matur",
+      "saga"
+    ],
+    "newImageFiles": 0,
+    "newAudioFiles": 0,
+    "provisionalIcons": {
+      "matur": "🍱",
+      "saga": "📜"
+    }
+  },
+  "semanticAliases": {
+    "families": [
+      [
+        "hundur",
+        "hundurinn"
+      ],
+      [
+        "fugl",
+        "fuglinn"
+      ],
+      [
+        "bók",
+        "bókin"
+      ]
+    ],
+    "sharedIconPairs": 3,
+    "allowedAsCompetingAnswers": false,
+    "childAcceptance": false
+  },
+  "executedChecks": {
+    "v8JavascriptAssertions": 1334,
+    "negativeRegressionCases": 3,
+    "failures": 0,
+    "uniquePicturedWords": 54,
+    "momentCounts": {
+      "sentence": 36,
+      "syllables": 47,
+      "onset": 25,
+      "blend": 20,
+      "rhyme": 14,
+      "ending": 21
+    }
+  },
+  "verification": {
+    "sourceV8": true,
+    "nodeProject": false,
+    "vitestCasesAuthored": 2,
+    "vitestExecuted": false,
+    "typescript": false,
+    "productionBuild": false,
+    "actualIsIsTTS": false,
+    "nativeSpeaker": false,
+    "actualObjectClipListening": false,
+    "browser": false,
+    "physicalIPad": false
+  },
+  "remaining": "Isländska 163 oaktiverade källutkast, 0 spelbara. Tre semantiska bildaliasfamiljer får inte bli konkurrerande svar. Nya ikoner är preliminära och behöver barn-/modersmåls- och rättighetsbedömning. Is-IS TTS, fonologisk QA, 10 aktiva sakljud, sound-play-only språkregistrering, Node/Vitest/TSC/produktionsbygge, webbläsare och fysisk iPad återstår."
+}

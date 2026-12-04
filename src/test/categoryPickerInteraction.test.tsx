@@ -1,0 +1,75 @@
+import {fireEvent, render, screen, cleanup} from '@testing-library/react';
+import {afterEach, expect, it, vi} from 'vitest';
+import {soundPlayDisplayName} from '@/content/soundPlayDisplayName';
+import GameCategorySelector from '@/components/GameCategorySelector';
+
+vi.mock('@/content/categoryMenu', async importOriginal => {
+ const actual = await importOriginal<typeof import('@/content/categoryMenu')>();
+ return {...actual, buildCategoryMenu: () => ({classes:[
+  {id:'noun',label:'Substantiv',filter:{type:'wordclass',wordClass:'substantiv'}},
+  {id:'verb',label:'Verb',filter:{type:'wordclass',wordClass:'verb'}},
+ ],grammar:[],themes:[],stories:[],music:[],world:[],early:[],gymnasium:[],signs:[
+  {id:'sign-alphabet',label:'Handalfabetet',filter:{type:'category',categoryKey:'Teckenspråk Alfabet'}},
+  {id:'sign-common',label:'Vanliga tecken',filter:{type:'category',categoryKey:'Teckenspråk Vanliga'}},
+ ]})};
+});
+afterEach(cleanup);
+it('selects multiple categories directly and applies only on confirmation', () => {
+ const onChange=vi.fn();
+ render(<GameCategorySelector language="sv" wordFilter={{type:'all'}} onWordFilterChange={onChange}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ fireEvent.click(screen.getByRole('radio',{name:/Välj en eller flera kategorier/}));
+ fireEvent.click(screen.getByRole('button',{name:'Substantiv'}));
+ fireEvent.click(screen.getByRole('button',{name:'Verb'}));
+ expect(onChange).not.toHaveBeenCalled();
+ expect(screen.getByRole('button',{name:'Substantiv'})).toHaveAttribute('aria-pressed','true');
+ expect(screen.getByRole('button',{name:'Verb'})).toHaveAttribute('aria-pressed','true');
+ fireEvent.click(screen.getByRole('button',{name:'Träna på valda kategorier'}));
+ expect(onChange).toHaveBeenCalledWith({type:'multi',selections:[{type:'wordclass',wordClass:'substantiv'},{type:'wordclass',wordClass:'verb'}]});
+});
+it('removes selections using chips and lets closing discard a draft', () => {
+ const onChange=vi.fn();
+ render(<GameCategorySelector language="sv" wordFilter={{type:'all'}} onWordFilterChange={onChange}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ fireEvent.click(screen.getByRole('radio',{name:/Välj en eller flera kategorier/}));
+ fireEvent.click(screen.getByRole('button',{name:'Substantiv'}));
+ fireEvent.click(screen.getByRole('button',{name:'Verb'}));
+ fireEvent.click(screen.getByRole('button',{name:'Ta bort: Substantiv'}));
+ expect(screen.getByRole('button',{name:'Träna på Verb'})).toBeVisible();
+ fireEvent.click(screen.getByRole('button',{name:'Stäng'}));
+ expect(onChange).not.toHaveBeenCalled();
+ fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ expect(screen.getByRole('button',{name:'Träna på Alla ord'})).toBeVisible();
+});
+
+
+it.each([false,true])('selects either or both sign exercises directly in the category menu (reduced=%s)', reduced => {
+ const onChange=vi.fn();
+ render(<GameCategorySelector reduced={reduced} language="sv" wordFilter={{type:'all'}} onWordFilterChange={onChange}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ expect(screen.getByRole('heading',{name:'Teckenspråk'})).toBeVisible();
+ const alphabet=screen.getByRole('button',{name:/^Handalfabetet$/});
+ const commonSigns=screen.getByRole('button',{name:/^Vanliga tecken$/});
+ fireEvent.click(alphabet);
+ expect(screen.getByRole('button',{name:'Träna på Handalfabetet'})).toBeEnabled();
+ fireEvent.click(commonSigns);
+ expect(alphabet).toHaveAttribute('aria-pressed','true');
+ expect(commonSigns).toHaveAttribute('aria-pressed','true');
+ expect(onChange).not.toHaveBeenCalled();
+ fireEvent.click(screen.getByRole('button',{name:'Träna på valda kategorier'}));
+ expect(onChange).toHaveBeenCalledWith({type:'multi',selections:[
+  {type:'category',categoryKey:'Teckenspråk Alfabet'},
+  {type:'category',categoryKey:'Teckenspråk Vanliga'},
+ ]});
+});
+
+it.each(['sv', 'en', 'fi'] as const)('uses only the localized sound play name in the category menu (%s)', language => {
+ const name = soundPlayDisplayName(language);
+ render(<GameCategorySelector language={language} soundPlay onSoundPlay={vi.fn()}
+  wordFilter={{type:'category', categoryKey:'Mat'}} onWordFilterChange={vi.fn()}/>);
+ const trigger = screen.getByRole('button', {name});
+ expect(trigger.firstElementChild?.innerHTML).toBe(name);
+ fireEvent.click(trigger);
+ const optionTitle = screen.getByRole('radio', {checked:true}).querySelector('strong');
+ expect(optionTitle?.innerHTML).toBe(name);
+});

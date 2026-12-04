@@ -1,0 +1,501 @@
+{
+  "id": "icelandic18",
+  "label": "Stora arbetslistan – xx:16",
+  "date": "2026-11-15T07:31:16.513Z",
+  "baseCommit": "d584dc64bfab1bf18aec8d5a0031b688fd77eded",
+  "complete": false,
+  "stage": "ordinary-source-candidate-not-runtime",
+  "source": "content/source/icelandic-18.json",
+  "report": "docs/content-review/icelandic-source-18.json",
+  "coverageReport": "docs/content-review/icelandic-coverage-18.json",
+  "scope": "32 nya isländska källkandidater: 24 matord och 8 skolord, med individuella lemma-, genus-, tal- och nivåbeslut samt 32 egna direkta/vaga ledtrådspar. 384 befintliga stödpar återanvänds från exakta betydelsereferenser. Totalt 424 källkandidater: 376 vokabulär och 48 grammatik, 5512 källpar. 0 nya spelbara ord; isländska förblir dolt.",
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "publishedIcelandicEntries": 0,
+  "sourceReviewCounters": {
+    "newStagedEntries": 32,
+    "stagedEntries": 424,
+    "vocabularyCandidates": 376,
+    "grammarCandidates": 48,
+    "newNativeModelPairs": 32,
+    "reusedSupportPairs": 384,
+    "newCandidateLookupPairs": 416,
+    "cumulativeCandidateLookupPairs": 5512,
+    "newPrimaryFacts": 4,
+    "cumulativeLimitedVocabularyFacts": 129,
+    "cumulativeOpenVocabularyFacts": 247,
+    "newRuntimeEntries": 0,
+    "newRuntimeReviewedPairs": 0
+  },
+  "reviewMethod": "Varje nytt svar granskas mot exakt referensbetydelse, ordklass, genus, tal, nivå och eget direkt/vagt-par. Alla nya substantiv väljs i singular. Stödparens 12 språk återanvänds från färsk oförändrad bank; de är inte 384 nya oberoende översättningar. Ingen primär definition, exempelmening eller paradigm kopieras. Kumulativ audit tillämpar evidenssupplement13 och17 utan att ändra tidigare daterade observationer.",
+  "newBlockLevelCounts": {
+    "medium": 7,
+    "easy": 8,
+    "hard": 17
+  },
+  "individualReview": [
+    {
+      "entryId": "is.ordinary.18.01",
+      "word": "PITSA",
+      "referenceId": "legacy.en.0090",
+      "referenceAnswer": "PIZZA",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "medium",
+      "levelReason": "Fem bokstäver med ts; valt normerat lånord utan automatisk accentvariant.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.02",
+      "word": "PYLSA",
+      "referenceId": "legacy.en.0091",
+      "referenceAnswer": "SAUSAGE",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "easy",
+      "levelReason": "Fem bokstäver och välbekant konkret matord med y.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.03",
+      "word": "NAMMI",
+      "referenceId": "legacy.en.0096",
+      "referenceAnswer": "CANDY",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "easy",
+      "levelReason": "Fem bokstäver med dubbel-m i vardagligt samlingsord.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.04",
+      "word": "SAFI",
+      "referenceId": "legacy.en.0097",
+      "referenceAnswer": "JUICE",
+      "gender": "masculine",
+      "number": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver med enkel stavelseföljd; dryck från frukt.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.05",
+      "word": "SULTA",
+      "referenceId": "legacy.en.0102",
+      "referenceAnswer": "JAM",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "easy",
+      "levelReason": "Fem bokstäver med lt; konkret pålägg.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.06",
+      "word": "SÚKKULAÐI",
+      "referenceId": "legacy.en.0107",
+      "referenceAnswer": "CHOCOLATE",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Nio bokstäver med ú, dubbel-k och ð.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.07",
+      "word": "VALHNETA",
+      "referenceId": "legacy.en.0115",
+      "referenceAnswer": "WALNUT",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Åtta bokstäver och lh/hn i sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.08",
+      "word": "MANDLA",
+      "referenceId": "legacy.en.0116",
+      "referenceAnswer": "ALMOND",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "medium",
+      "levelReason": "Sex bokstäver och ndl-kluster; vald ätlig kärna.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.09",
+      "word": "GÚRKA",
+      "referenceId": "legacy.en.0119",
+      "referenceAnswer": "CUCUMBER",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "easy",
+      "levelReason": "Fem bokstäver med ú i vanligt konkret grönsaksord.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.10",
+      "word": "SPERGILKÁL",
+      "referenceId": "legacy.en.0121",
+      "referenceAnswer": "BROCCOLI",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Tio bokstäver, sp/rg/lk och á i sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.11",
+      "word": "SALAT",
+      "referenceId": "legacy.en.0122",
+      "referenceAnswer": "LETTUCE",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "easy",
+      "levelReason": "Fem enkla bokstäver; här bladgrönsaken, inte färdig blandrätt.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.12",
+      "word": "PÖNNUKAKA",
+      "referenceId": "legacy.en.0123",
+      "referenceAnswer": "PANCAKE",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Nio bokstäver med ö och dubbel-n i sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.13",
+      "word": "KJÖTBOLLA",
+      "referenceId": "legacy.en.0124",
+      "referenceAnswer": "MEATBALL",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Nio bokstäver, kj, ö och dubbel-l i sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.14",
+      "word": "SAMLOKA",
+      "referenceId": "legacy.en.0125",
+      "referenceAnswer": "SANDWICH",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "medium",
+      "levelReason": "Sju bokstäver i vardagsmatord med ml.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.15",
+      "word": "JARÐARBER",
+      "referenceId": "legacy.en.0126",
+      "referenceAnswer": "STRAWBERRY",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Nio bokstäver med ð och sammansatt bärnamn.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.16",
+      "word": "HINDBER",
+      "referenceId": "legacy.en.0127",
+      "referenceAnswer": "RASPBERRY",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "medium",
+      "levelReason": "Sju bokstäver, nd/b och tydlig bärbetydelse.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.17",
+      "word": "AÐALBLÁBER",
+      "referenceId": "legacy.en.0128",
+      "referenceAnswer": "BILBERRY",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Tio bokstäver med ð, bl och á; exakt artbetydelse för bilberry.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.18",
+      "word": "VATNSMELÓNA",
+      "referenceId": "legacy.en.0129",
+      "referenceAnswer": "WATERMELON",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Elva bokstäver med tns/m och ó i sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.19",
+      "word": "ANANAS",
+      "referenceId": "legacy.en.0130",
+      "referenceAnswer": "PINEAPPLE",
+      "gender": "masculine",
+      "number": "singular",
+      "level": "easy",
+      "levelReason": "Sex bokstäver med upprepad enkel vokalföljd och konkret frukt.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.20",
+      "word": "LÁRPERA",
+      "referenceId": "legacy.en.0131",
+      "referenceAnswer": "AVOCADO",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "medium",
+      "levelReason": "Sju bokstäver med á och rp; valt fruktnamn.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.21",
+      "word": "PAPRIKA",
+      "referenceId": "legacy.en.0132",
+      "referenceAnswer": "BELL PEPPER",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "medium",
+      "levelReason": "Sju bokstäver med pr-kluster; mild grönsak, inte kryddpulver.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.22",
+      "word": "KIRSUBER",
+      "referenceId": "legacy.en.0135",
+      "referenceAnswer": "CHERRY",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Åtta bokstäver med rs och sammansatt fruktnamn.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.23",
+      "word": "FERSKJA",
+      "referenceId": "legacy.en.0136",
+      "referenceAnswer": "PEACH",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Sju bokstäver med rskj-kluster; stenfrukt.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.24",
+      "word": "HAMBORGARI",
+      "referenceId": "legacy.en.0594",
+      "referenceAnswer": "HAMBURGER",
+      "gender": "masculine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Tio bokstäver med mb/rg i välkänt men långt matord.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.25",
+      "word": "TEIKNING",
+      "referenceId": "legacy.en.0280",
+      "referenceAnswer": "DRAWING",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Åtta bokstäver med ei, kn och ng.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.26",
+      "word": "HEIMAVINNA",
+      "referenceId": "legacy.en.0282",
+      "referenceAnswer": "HOMEWORK",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Tio bokstäver med ei och dubbel-n i sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.27",
+      "word": "STUNDASKRÁ",
+      "referenceId": "legacy.en.0283",
+      "referenceAnswer": "SCHEDULE",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Tio bokstäver med st, nd, skr och á.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.28",
+      "word": "NÁMSBÓK",
+      "referenceId": "legacy.en.0285",
+      "referenceAnswer": "TEXTBOOK",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Sju bokstäver med á, ó och msb i sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.29",
+      "word": "ORÐABÓK",
+      "referenceId": "legacy.en.0286",
+      "referenceAnswer": "DICTIONARY",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Sju bokstäver med ð och ó i sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.30",
+      "word": "LANDAKORTABÓK",
+      "referenceId": "legacy.en.0287",
+      "referenceAnswer": "ATLAS",
+      "gender": "feminine",
+      "number": "singular",
+      "level": "hard",
+      "levelReason": "Tretton bokstäver med nd, rt och ó i lång sammansättning.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.31",
+      "word": "KAFLI",
+      "referenceId": "legacy.en.0288",
+      "referenceAnswer": "CHAPTER",
+      "gender": "masculine",
+      "number": "singular",
+      "level": "medium",
+      "levelReason": "Fem bokstäver med fl; avgränsad del av bok.",
+      "independentNativeAcceptance": false
+    },
+    {
+      "entryId": "is.ordinary.18.32",
+      "word": "PRÓF",
+      "referenceId": "legacy.en.0289",
+      "referenceAnswer": "TEST",
+      "gender": "neuter",
+      "number": "singular",
+      "level": "easy",
+      "levelReason": "Fyra bokstäver med ó i vanligt skolord; kunskapskontroll.",
+      "independentNativeAcceptance": false
+    }
+  ],
+  "primaryEvidence": {
+    "newLimitedFacts": 4,
+    "newConfirmationsOpen": 28,
+    "cumulativeLimitedVocabularyFacts": 129,
+    "cumulativeOpenVocabularyFacts": 247,
+    "rows": [
+      {
+        "entryId": "is.ordinary.18.01",
+        "word": "PITSA",
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "primaryLemmaGenderEvidenceSource": "https://malfar.arnastofnun.is/greinar/pitsa?vefir_valmynd_onnur_sofn=lexia.arnastofnun.is",
+        "scope": "Official indexed guidance explicitly labels pitsa feminine and selected Icelandic spelling;direct open returned JavaScript shell. Limited metadata only.",
+        "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
+      },
+      {
+        "entryId": "is.ordinary.18.10",
+        "word": "SPERGILKÁL",
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "primaryLemmaGenderEvidenceSource": "https://islenskordabok.arnastofnun.is/leit/spergilk%C3%A1l?vefir_valmynd_onnur_sofn=idordabanki.arnastofnun.is",
+        "scope": "Official indexed spergilkál no hk;direct page JavaScript shell. Limited lemma/gender only.",
+        "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
+      },
+      {
+        "entryId": "is.ordinary.18.16",
+        "word": "HINDBER",
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "primaryLemmaGenderEvidenceSource": "https://hugtakasafn.utn.stjr.is/hugtak.adp?id=14&leitarord=e&ordrett=o&tungumal=is",
+        "scope": "Icelandic government terminology record explicitly hindber,raspberry,no,hk. Limited lemma/gender mapping only.",
+        "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
+      },
+      {
+        "entryId": "is.ordinary.18.17",
+        "word": "AÐALBLÁBER",
+        "externalEntryRead": false,
+        "primaryLemmaGenderEvidenceRead": true,
+        "primaryLemmaGenderEvidenceSource": "https://enska.arnastofnun.is/is/ord/2226/tungumal/EN",
+        "scope": "Official indexed aðalbláber no hk,Vaccinium myrtillus,bilberry. Limited metadata/sense mapping,not full article/paradigm read.",
+        "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
+      }
+    ],
+    "scope": "PITSA, SPERGILKÁL och AÐALBLÁBER: uttryckliga indexerade primära lemma/genusfält. HINDBER: full HTML-sida med explicita terminologifält för lemma, raspberry, ordklass och neutrum läst. Ingen fullständig ordboks-/paradigm-/ljud- eller oberoende betydelse-/ledtrådsacceptans.",
+    "readLimits": [
+      "Direktöppning av PITSA och SPERGILKÁL gav JavaScript-skal; endast explicit indexerade primärfält räknas.",
+      "AÐALBLÁBER räknas från explicit indexerad officiell lemma-/genus-/artkoppling; full artikel/paradigm inte läst.",
+      "HINDBER-sidans citerade Wikipedia-definition återanvänds inte; endast myndighetens explicita terminologifält stöder den begränsade faktan.",
+      "Övriga 28 nya lemma/genusbekräftelser är öppna. Allmänna användningsträffar eller ändelseregler räknas inte som individuella genusbelägg."
+    ]
+  },
+  "categoryScope": {
+    "newFoodCandidates": 24,
+    "newSchoolCandidates": 8,
+    "newlyRepresentedCategories": 0,
+    "registeredCategoriesNotYetRepresented": 50,
+    "unacceptedEasyVocabularyAnswers": 70,
+    "fullCategoryAcceptance": false
+  },
+  "findings": [
+    {
+      "id": "is18-bilberry-specific-sense",
+      "reproduction": "Engelsk referens legacy.en.0128 avser BILBERRY, medan legacy.en.0590 avser BLUEBERRY. Ett generiskt isländskt BLÁBER skulle dölja artavgränsningen.",
+      "studentTeacherImpact": "Risk för fel svarsbetydelse och tvetydiga ledtrådar vid ett framtida införande. Dolda källkandidater; ingen konstaterad publicerad elevregression.",
+      "scope": "Ny kandidat is.ordinary.18.17; befintliga svar och publicerad bank bevaras.",
+      "rootCause": "Närliggande bärnamn skiljer sig mellan språken och får inte jämställas utifrån engelska huvudordet ensamt.",
+      "fix": "Välj AÐALBLÁBER för Vaccinium myrtillus och knyt till exakt referens 0128. Egen direkt ledtråd anger mörkt fruktkött. Ingen 0590-kandidat införs.",
+      "retest": "Fokuserat test bevarar referensens BILBERRY, avvisar BLÁBER som valt svar och kontrollerar frånvaro av 0590."
+    },
+    {
+      "id": "is18-selected-pitsa-spelling",
+      "reproduction": "Pizza har flera skrivsätt i isländsk användning. Officiell indexerad språkvägledning anger pitsa och femininum; andra stavningar får inte införas genom generell accentnormalisering.",
+      "studentTeacherImpact": "Obegranskade alias kan göra ett framtida bokstavssvar inkonsekvent. Ingen aktuell spelbar fråga ändras.",
+      "scope": "Ny kandidat is.ordinary.18.01 och dess exakta svarsuppslag.",
+      "rootCause": "Lånordsstavning och accepterade svar kräver individuellt beslut; en närliggande stavning är inte automatiskt samma bokstavssvar.",
+      "fix": "Välj PITSA. PÍTSA/PIZZA läggs inte till som automatiska alias. Detta är ett valt svarsbeslut, inte ett påstående att andra brukade stavningar är språkligt omöjliga.",
+      "retest": "Exakt svar, gemener och NFC/NFD verifieras; PÍTSA/PIZZA avvisas av den valda källkandidatens svarsmappning."
+    },
+    {
+      "id": "is18-food-school-sense-and-clue-review",
+      "reproduction": "Referenserna LETTUCE, PEPPER och TEST behöver särskiljas från blandad sallad, kryddpulver respektive andra testbetydelser. Källutkastets NAMMI/SALAT/JARÐARBER-ledtrådar behövde språklig precisering.",
+      "studentTeacherImpact": "Preciserade ledtrådar minskar risken att eleven får fel betydelse eller en onaturlig formulering vid framtida införande. Ingen publicerad regression påstås.",
+      "scope": "32 nya modellgranskade svar och egna par; 12 befintliga stödpar per rad återanvänds.",
+      "rootCause": "Isolerade huvudord anger inte alltid rätt kontext; den nya ledtrådstexten behöver egen språkgranskning.",
+      "fix": "SALAT avser bladgrönsaken, PAPRIKA mild grönsak och PRÓF skolans kunskapskontroll. NAMMI ges godisexempel, SALAT en konkret smörgåssituation och JARÐARBER korrekt frælíkum.",
+      "retest": "Samtliga 416 nya källuppslag kontrolleras, liksom exakta svar, ordklass, genus, explicit singular, nivå, Unicode och oförändrad dold språkstatus. Språklig modellgranskning innebär inte oberoende modersmålsacceptans."
+    }
+  ],
+  "verification": {
+    "initialFreshMainContentBuild": true,
+    "baseCheckpoint": "d584dc64bfab1bf18aec8d5a0031b688fd77eded",
+    "contentBuild": true,
+    "applicationTypecheck": true,
+    "targetedLint": true,
+    "productionBuild": true,
+    "focusedTests": {
+      "passed": 6352,
+      "files": 22,
+      "failed": 0,
+      "newSourceCases": 485
+    },
+    "actualTTS": false,
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "wholeRuntimeBankStructurallyIdentical": true,
+    "visibleIcelandicLanguageOptions": 0,
+    "scope": "Final serial Vitest suite with explicit 15-second per-test budget, app TSC, targeted ESLint and production build passed. Full selected suite includes all new cases after final clue edits. Actual TTS/browser/iPad/native acceptance remain open."
+  },
+  "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 70 enkla vokabulärkandidater är inte uppnått 400-mål. 211 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 och17 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
+  "preservation": "Alla 392 äldre kandidater, svar/par/nivåer och daterade belägg bevaras. Färska Bornholmslek-filer bytebevaras; alla gamla historikrader och ljud-/GUI-statusrötter oförändrade. Ingen layout-/knapp-, ljudbank-/fonologiändring. Runtime 19450, danska 1705, isländska 0. Ingen Cloudflare-prob eller manuell deployment."
+}

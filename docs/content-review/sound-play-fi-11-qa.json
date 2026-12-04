@@ -1,0 +1,49 @@
+{
+  "id": "soundPlayFi11QA",
+  "workstream": "sound-play",
+  "language": "fi",
+  "date": "2026-11-12T21:47:46.771Z",
+  "previous": "soundPlayFi10QA",
+  "baselineMain": "eb48385049f684b761b8c3fdd1c06a3d1eae978c",
+  "testCommit": "bedecbae1e6bee9d04fee559a9a5b2ad7c02378d",
+  "baseTasksBefore": 833,
+  "baseTasksAfter": 833,
+  "derivedVariantsBefore": 3833,
+  "derivedVariantsAfter": 3833,
+  "addedBaseTasks": 0,
+  "correctedBaseTasks": 0,
+  "ordinaryCatalogEntriesChanged": 0,
+  "verification": {
+    "githubSourceAuditExecuted": true,
+    "sourceSentenceRecords": 256,
+    "uniqueSentenceKeys": 256,
+    "sentenceStructureProblems": 0,
+    "sourceSyllableRecords": 236,
+    "uniqueSyllableKeys": 236,
+    "syllableStructureProblems": 0,
+    "quantityQuestions": 16,
+    "quantityContrastPairs": 8,
+    "missingPictureOptions": 0,
+    "identicalPictureChoicesInAnyContrast": 0,
+    "missingDistractorReasons": 0,
+    "checkedSvgAssetPresent": [
+      "matto.svg",
+      "uuni.svg"
+    ],
+    "newRegressionSuiteCommitted": "src/test/finnishWholeBankSoundQA.test.ts",
+    "vitestExecuted": false,
+    "typescriptCheckExecuted": false,
+    "productionBuildExecuted": false,
+    "nativeFinnishPhonologyAccepted": false,
+    "fiTtsPlaybackVerified": false,
+    "browserGameplayVerified": false,
+    "physicalIPadVerified": false
+  },
+  "reviewNotes": [
+    "Källbanksinventering av samtliga tidigare sparade Fi03–Fi10QA-block; inga nya dubbletter eller räknefel i källstrukturerna.",
+    "Åtta kort/lång-kontrastpar granskade strukturellt avseende par, IPA-skillnad, felbildsorsaker och skilda bildval; verkligt fi-FI-uttal har inte provlyssnats.",
+    "Nytt sammanhängande regressionstest bevakar alla 256 meningsfacit, alla 236 stavelsefacit, alla 16 ljudlängdsfrågor och de sju huvudstegens 833 unika uppgifter.",
+    "Ingen säker fullständig språkpedagogisk acceptans på enbart strukturell test: särskilt finska sammansättningar, fonem och TTS behöver verkligt prov."
+  ],
+  "remaining": "Kör nya Vitest-testet, TypeScript-kontroll och produktionsbygge i komplett projektmiljö. Provlyssna fi-FI på de åtta kort/lång-paren, testa hel mening/röst, webbläsare och fysisk iPad. Efter genomförbar finsk QA börjar nästa språk bokmål (nb), utan att räkna uppskjutna enhetsprov som godkända."
+}

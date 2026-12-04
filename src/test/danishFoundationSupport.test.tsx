@@ -1,0 +1,14 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen} from '@testing-library/react';
+import {MemoryRouter} from 'react-router-dom';
+import HangmanGame from '@/components/HangmanGame';
+import {publishedCatalog} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import source from '../../content/source/danish-56.json';
+vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});
+vi.mock('@/hooks/useLetterSounds',()=>({useLetterSounds:()=>({playCorrectSound:vi.fn(),playWrongSound:vi.fn()})}));
+vi.mock('@/components/WordDisplay',()=>({default:(p:{word:string;guessedLetters:Set<string>})=><output data-testid="tense-round">{p.word}:{[...p.guessedLetters].join('')}</output>}));
+afterEach(()=>{cleanup();localStorage.clear();window.history.replaceState({},'','/');});
+it('keeps all49 original native contexts and answers with two independent Danish clues',()=>{expect(source.incomingClues).toHaveLength(49);for(const n of source.incomingClues){const e=publishedCatalog.entries.find(e=>e.entryId===n.entryId)!;expect(e.displayWord).toBe(n.expectedAnswer);expect(e.acceptedAnswers).toEqual(n.acceptedAnswers);const p=exerciseHint(publishedCatalog,e,'da')!;expect(p.hint).toBe(n.pair.hint);expect(p.vagueHint).toBe(n.pair.vagueHint);expect(e.hint).toBe(n.originalHint);expect(e.vagueHint).toBe(n.originalVagueHint);expect(p.hint).not.toBe(p.vagueHint);}});
+it('retains language-specific rules instead of Danish equivalents',()=>{const pair=(id:string)=>source.incomingClues.find(e=>e.entryId===id)!.pair;expect(pair('practice.sv.definite').vagueHint).toContain('bestemthedsendelsen');expect(pair('practice.sr.accusative').hint).toContain('akkusativ');expect(pair('practice.fi.two-apples').hint).toContain('partitiv ental');expect(pair('practice.fi.finished-reading').hint).toContain('denne aktive sætning');expect(pair('practice.fi.street-inside').vagueHint).toContain('t skifter til d');expect(pair('practice.en.article').hint).toContain('vokallyd');});
+it.each(['easy','hard']as const)('plays original Finnish TALOSSA with independent Danish %s clues',(mode)=>{localStorage.setItem('blomkampen.audioIntroSeen','1');window.history.replaceState({},'','/?entry=practice.fi.inside');render(<MemoryRouter><HangmanGame forcedLanguage="fi" forcedHintLanguage="da" initialHintDifficulty={mode}/></MemoryRouter>);expect(screen.getByTestId('tense-round').textContent).toBe('TALOSSA:');expect(screen.getByText(/Asumme ___ talven ajan/)).toBeTruthy();expect(screen.getByText(mode==='easy'?/Bøj det finske ord for hus/:/Personerne bor inde i bygningen/)).toBeTruthy();for(const key of ['t','a','l','o','s'])fireEvent.keyDown(window,{key});expect(screen.getByTestId('tense-round').textContent).toBe('TALOSSA:TALOS');});

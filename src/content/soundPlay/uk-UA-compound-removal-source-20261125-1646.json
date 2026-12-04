@@ -1,0 +1,1736 @@
+{
+  "locale": "uk-UA",
+  "modes": [
+    "blend",
+    "removePart"
+  ],
+  "scope": "Bornholmslek :46 source-only candidates, continuation of #240; no runtime imports",
+  "date": "2026-11-25",
+  "base": "e8771d9fabc615584ea8f6cefb6e5f211fd159f8",
+  "acceptance": {
+    "playable": false,
+    "adapterVerified": false,
+    "actualAudioVerified": false,
+    "nativeReviewVerified": false,
+    "picturesVerified": false
+  },
+  "sources": [
+    "https://ua.izzi.digital/DOS/332534/413695.html",
+    "https://www.goroh.pp.ua/Тлумачення/рак-самітник",
+    "https://www.goroh.pp.ua/Тлумачення/плавунці"
+  ],
+  "notes": [
+    "General orthography reference, not a dictionary verification of each word. Productive compound forms and picture semantics require native and audio review. Preserve literal segments; no claim of independent word for combining forms.",
+    "Eight candidate words withheld because of lexical or visual ambiguity: автопарк, автосалон, фотоапарат, відеодзвінок, відеозапис, радіостанція, зоокуточок, миша-полівка",
+    "Blend and removePart share the same words, count separately by skill, not as distinct vocabulary. Earlier Uk01 not available; global dedup open.",
+    "For specialist animal names and technical objects use hard level only. Generic residuals and alternative picture labels require manual review before activation.",
+    "Eight alternatives replace withheld candidates; 50 hard-level targets, no activation."
+  ],
+  "promptUk": {
+    "blend": "З'єднай частини слова. Що вийде?",
+    "removeFirst": "Забери першу частину слова. Що залишиться?",
+    "removeLast": "Забери останню частину слова. Що залишиться?"
+  },
+  "rows": [
+    {
+      "word": "акула-молот",
+      "parts": [
+        "акула",
+        "молот"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "hammarhaj",
+      "imageBrief": "haj med tydligt hammarformat huvud",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-051",
+        "answer": "акула-молот",
+        "options": [
+          "акула-молот",
+          "диван-ліжко",
+          "електрогітара"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-051",
+        "removeIndex": 1,
+        "removed": "молот",
+        "answer": "акула",
+        "options": [
+          "кит",
+          "акула",
+          "дельфін"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "рак-самітник",
+      "parts": [
+        "рак",
+        "самітник"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "eremitkräfta",
+      "imageBrief": "kräfta med snäckskal; visa inte vanlig krabba som samma motiv",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-052",
+        "answer": "рак-самітник",
+        "options": [
+          "диван-ліжко",
+          "рак-самітник",
+          "електрогітара"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-052",
+        "removeIndex": 1,
+        "removed": "самітник",
+        "answer": "рак",
+        "options": [
+          "метелик",
+          "жаба",
+          "рак"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "жук-плавунець",
+      "parts": [
+        "жук",
+        "плавунець"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "dykarbagge",
+      "imageBrief": "oval vattenlevande skalbagge med paddelformade bakben",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-053",
+        "answer": "жук-плавунець",
+        "options": [
+          "диван-ліжко",
+          "електрогітара",
+          "жук-плавунець"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-053",
+        "removeIndex": 1,
+        "removed": "плавунець",
+        "answer": "жук",
+        "options": [
+          "жук",
+          "муха",
+          "бджола"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "заєць-біляк",
+      "parts": [
+        "заєць",
+        "біляк"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "skogshare",
+      "imageBrief": "hare i vit vinterpäls med mörka öronspetsar",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-054",
+        "answer": "заєць-біляк",
+        "options": [
+          "заєць-біляк",
+          "диван-ліжко",
+          "електрогітара"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-054",
+        "removeIndex": 1,
+        "removed": "біляк",
+        "answer": "заєць",
+        "options": [
+          "лисиця",
+          "заєць",
+          "вовк"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "ведмідь-губач",
+      "parts": [
+        "ведмідь",
+        "губач"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "läppbjörn",
+      "imageBrief": "svart björn med lång nos och ljus bröstfläck",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-055",
+        "answer": "ведмідь-губач",
+        "options": [
+          "диван-ліжко",
+          "ведмідь-губач",
+          "електрогітара"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-055",
+        "removeIndex": 1,
+        "removed": "губач",
+        "answer": "ведмідь",
+        "options": [
+          "тигр",
+          "слон",
+          "ведмідь"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "кіт-рибалка",
+      "parts": [
+        "кіт",
+        "рибалка"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "fiskarkatt",
+      "imageBrief": "vild katt vid vatten; fiskare i separat facitbild",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-056",
+        "answer": "кіт-рибалка",
+        "options": [
+          "диван-ліжко",
+          "електрогітара",
+          "кіт-рибалка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-056",
+        "removeIndex": 0,
+        "removed": "кіт",
+        "answer": "рибалка",
+        "options": [
+          "рибалка",
+          "кухар",
+          "лікар"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "птах-секретар",
+      "parts": [
+        "птах",
+        "секретар"
+      ],
+      "form": "twoFreeWordsHyphen",
+      "meaningSv": "sekreterarfågel",
+      "imageBrief": "långbent fågel med nackplym",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-057",
+        "answer": "птах-секретар",
+        "options": [
+          "птах-секретар",
+          "диван-ліжко",
+          "електрогітара"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-057",
+        "removeIndex": 1,
+        "removed": "секретар",
+        "answer": "птах",
+        "options": [
+          "кінь",
+          "птах",
+          "коза"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "автопричіп",
+      "parts": [
+        "авто",
+        "причіп"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "bilsläp",
+      "imageBrief": "släpvagn med dragstång utan bil",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-058",
+        "answer": "автопричіп",
+        "options": [
+          "риба-меч",
+          "автопричіп",
+          "фотоальбом"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-058",
+        "removeIndex": 0,
+        "removed": "авто",
+        "answer": "причіп",
+        "options": [
+          "літак",
+          "човен",
+          "причіп"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "автомайстерня",
+      "parts": [
+        "авто",
+        "майстерня"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "bilverkstad",
+      "imageBrief": "bil på lyft i verkstad",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-059",
+        "answer": "автомайстерня",
+        "options": [
+          "риба-меч",
+          "фотоальбом",
+          "автомайстерня"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-059",
+        "removeIndex": 0,
+        "removed": "авто",
+        "answer": "майстерня",
+        "options": [
+          "майстерня",
+          "аптека",
+          "бібліотека"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "автонавантажувач",
+      "parts": [
+        "авто",
+        "навантажувач"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "gaffeltruck",
+      "imageBrief": "motordriven truck med gafflar; ordvariant kräver kontroll",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-060",
+        "answer": "автонавантажувач",
+        "options": [
+          "автонавантажувач",
+          "риба-меч",
+          "фотоальбом"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-060",
+        "removeIndex": 0,
+        "removed": "авто",
+        "answer": "навантажувач",
+        "options": [
+          "трактор",
+          "навантажувач",
+          "екскаватор"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "велотренажер",
+      "parts": [
+        "вело",
+        "тренажер"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "motionscykel",
+      "imageBrief": "stationär träningscykel; träningsredskap i separat facit",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-061",
+        "answer": "велотренажер",
+        "options": [
+          "риба-меч",
+          "велотренажер",
+          "фотоальбом"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-061",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "тренажер",
+        "options": [
+          "диван",
+          "ліжко",
+          "тренажер"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "велопричіп",
+      "parts": [
+        "вело",
+        "причіп"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelsläp",
+      "imageBrief": "litet släp bakom cykel; skilj från bilsläp i bildgranskningen",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-062",
+        "answer": "велопричіп",
+        "options": [
+          "риба-меч",
+          "фотоальбом",
+          "велопричіп"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-062",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "причіп",
+        "options": [
+          "причіп",
+          "мотоцикл",
+          "автобус"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "велофара",
+      "parts": [
+        "вело",
+        "фара"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykellampa",
+      "imageBrief": "framlykta monterad på cykel",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-063",
+        "answer": "велофара",
+        "options": [
+          "велофара",
+          "риба-меч",
+          "фотоальбом"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-063",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "фара",
+        "options": [
+          "дзеркало",
+          "фара",
+          "колесо"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "велодзвінок",
+      "parts": [
+        "вело",
+        "дзвінок"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelringklocka",
+      "imageBrief": "ringklocka monterad på styre; facit separat handklocka, alternativ benämning behöver kontrolleras",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-064",
+        "answer": "велодзвінок",
+        "options": [
+          "риба-меч",
+          "велодзвінок",
+          "фотоальбом"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-064",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "дзвінок",
+        "options": [
+          "свисток",
+          "барабан",
+          "дзвінок"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "велокошик",
+      "parts": [
+        "вело",
+        "кошик"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelkorg",
+      "imageBrief": "korg på cykelstyre",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-065",
+        "answer": "велокошик",
+        "options": [
+          "риба-меч",
+          "фотоальбом",
+          "велокошик"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-065",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "кошик",
+        "options": [
+          "кошик",
+          "валіза",
+          "відро"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "фотостудія",
+      "parts": [
+        "фото",
+        "студія"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "fotostudio",
+      "imageBrief": "rum med kamera, studiobelysning och bakgrund",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-066",
+        "answer": "фотостудія",
+        "options": [
+          "фотостудія",
+          "автокран",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-066",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "студія",
+        "options": [
+          "сад",
+          "студія",
+          "гараж"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "фотовиставка",
+      "parts": [
+        "фото",
+        "виставка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "fotoutställning",
+      "imageBrief": "fotografier i utställningslokal",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-067",
+        "answer": "фотовиставка",
+        "options": [
+          "автокран",
+          "фотовиставка",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-067",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "виставка",
+        "options": [
+          "ринок",
+          "пошта",
+          "виставка"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "фотокнига",
+      "parts": [
+        "фото",
+        "книга"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "fotobok",
+      "imageBrief": "öppen tryckt bok med fotografier",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-068",
+        "answer": "фотокнига",
+        "options": [
+          "автокран",
+          "сукня-сорочка",
+          "фотокнига"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-068",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "книга",
+        "options": [
+          "книга",
+          "олівець",
+          "ножиці"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "фотокалендар",
+      "parts": [
+        "фото",
+        "календар"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "fotokalender",
+      "imageBrief": "kalender med fotografi och datumrutor",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-069",
+        "answer": "фотокалендар",
+        "options": [
+          "фотокалендар",
+          "автокран",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-069",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "календар",
+        "options": [
+          "годинник",
+          "календар",
+          "термометр"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "фотопринтер",
+      "parts": [
+        "фото",
+        "принтер"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "fotoskrivare",
+      "imageBrief": "skrivare med fotografi i utmatningen",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-070",
+        "answer": "фотопринтер",
+        "options": [
+          "автокран",
+          "фотопринтер",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-070",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "принтер",
+        "options": [
+          "телевізор",
+          "пилосос",
+          "принтер"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "відеогра",
+      "parts": [
+        "відео",
+        "гра"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "videospel",
+      "imageBrief": "bildskärm med enkelt spel och handkontroll; lek/spel som residual kräver tydlig benämning",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-071",
+        "answer": "відеогра",
+        "options": [
+          "автокран",
+          "сукня-сорочка",
+          "відеогра"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-071",
+        "removeIndex": 0,
+        "removed": "відео",
+        "answer": "гра",
+        "options": [
+          "гра",
+          "пісня",
+          "казка"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "відеоурок",
+      "parts": [
+        "відео",
+        "урок"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "videolektion",
+      "imageBrief": "lärare på skärm vid tavla",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-072",
+        "answer": "відеоурок",
+        "options": [
+          "відеоурок",
+          "автокран",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-072",
+        "removeIndex": 0,
+        "removed": "відео",
+        "answer": "урок",
+        "options": [
+          "перерва",
+          "урок",
+          "прогулянка"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "радіовежа",
+      "parts": [
+        "радіо",
+        "вежа"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "radiomast",
+      "imageBrief": "hög sändarmast med antenner",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-073",
+        "answer": "радіовежа",
+        "options": [
+          "автокран",
+          "радіовежа",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-073",
+        "removeIndex": 0,
+        "removed": "радіо",
+        "answer": "вежа",
+        "options": [
+          "будинок",
+          "міст",
+          "вежа"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "радіотелефон",
+      "parts": [
+        "радіо",
+        "телефон"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "radiotelefon",
+      "imageBrief": "trådlös telefon med basstation",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-074",
+        "answer": "радіотелефон",
+        "options": [
+          "автокран",
+          "сукня-сорочка",
+          "радіотелефон"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-074",
+        "removeIndex": 0,
+        "removed": "радіо",
+        "answer": "телефон",
+        "options": [
+          "телефон",
+          "калькулятор",
+          "компас"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "радіомікрофон",
+      "parts": [
+        "радіо",
+        "мікрофон"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "trådlös mikrofon",
+      "imageBrief": "handmikrofon med mottagare",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-075",
+        "answer": "радіомікрофон",
+        "options": [
+          "радіомікрофон",
+          "автокран",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-075",
+        "removeIndex": 0,
+        "removed": "радіо",
+        "answer": "мікрофон",
+        "options": [
+          "навушники",
+          "мікрофон",
+          "скрипка"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електрочайник",
+      "parts": [
+        "електро",
+        "чайник"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "vattenkokare",
+      "imageBrief": "elektrisk vattenkokare med bas",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-076",
+        "answer": "електрочайник",
+        "options": [
+          "жук-олень",
+          "електрочайник",
+          "велодоріжка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-076",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "чайник",
+        "options": [
+          "каструля",
+          "тарілка",
+          "чайник"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електроплита",
+      "parts": [
+        "електро",
+        "плита"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elspis",
+      "imageBrief": "spis med elektriska kokplattor",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-077",
+        "answer": "електроплита",
+        "options": [
+          "жук-олень",
+          "велодоріжка",
+          "електроплита"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-077",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "плита",
+        "options": [
+          "плита",
+          "холодильник",
+          "шафа"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електробритва",
+      "parts": [
+        "електро",
+        "бритва"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "rakapparat",
+      "imageBrief": "elektrisk rakapparat; residual rakhyvel som separat bild",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-078",
+        "answer": "електробритва",
+        "options": [
+          "електробритва",
+          "жук-олень",
+          "велодоріжка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-078",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "бритва",
+        "options": [
+          "гребінець",
+          "бритва",
+          "щітка"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електромотор",
+      "parts": [
+        "електро",
+        "мотор"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elmotor",
+      "imageBrief": "liten motor med axel och kablar",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-079",
+        "answer": "електромотор",
+        "options": [
+          "жук-олень",
+          "електромотор",
+          "велодоріжка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-079",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "мотор",
+        "options": [
+          "лампа",
+          "батарейка",
+          "мотор"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електрогенератор",
+      "parts": [
+        "електро",
+        "генератор"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elgenerator",
+      "imageBrief": "generator med eluttag; teknisk svårighetsgrad",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-080",
+        "answer": "електрогенератор",
+        "options": [
+          "жук-олень",
+          "велодоріжка",
+          "електрогенератор"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-080",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "генератор",
+        "options": [
+          "генератор",
+          "кран",
+          "насос"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електролічильник",
+      "parts": [
+        "електро",
+        "лічильник"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elmätare",
+      "imageBrief": "väggmonterad mätare med display; residual generisk mätare",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-081",
+        "answer": "електролічильник",
+        "options": [
+          "електролічильник",
+          "жук-олень",
+          "велодоріжка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-081",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "лічильник",
+        "options": [
+          "ключ",
+          "лічильник",
+          "розетка"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електросушарка",
+      "parts": [
+        "електро",
+        "сушарка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk torkapparat",
+      "imageBrief": "elektrisk livsmedelstork med staplade galler; lokal betydelse av сушарка behöver granskas",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-082",
+        "answer": "електросушарка",
+        "options": [
+          "жук-олень",
+          "електросушарка",
+          "велодоріжка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-082",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "сушарка",
+        "options": [
+          "міксер",
+          "тостер",
+          "сушарка"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електропраска",
+      "parts": [
+        "електро",
+        "праска"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektriskt strykjärn",
+      "imageBrief": "strykjärn med sladd",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-083",
+        "answer": "електропраска",
+        "options": [
+          "жук-олень",
+          "велодоріжка",
+          "електропраска"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-083",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "праска",
+        "options": [
+          "праска",
+          "рушник",
+          "вішак"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "електрогриль",
+      "parts": [
+        "електро",
+        "гриль"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elgrill",
+      "imageBrief": "bordsgrill med elkabel",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-084",
+        "answer": "електрогриль",
+        "options": [
+          "електрогриль",
+          "жук-олень",
+          "велодоріжка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-084",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "гриль",
+        "options": [
+          "сковорода",
+          "гриль",
+          "миска"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "кінопроєктор",
+      "parts": [
+        "кіно",
+        "проєктор"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "filmprojektor",
+      "imageBrief": "projektor som visar film på duk",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-085",
+        "answer": "кінопроєктор",
+        "options": [
+          "автокран",
+          "кінопроєктор",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-085",
+        "removeIndex": 0,
+        "removed": "кіно",
+        "answer": "проєктор",
+        "options": [
+          "фен",
+          "радіо",
+          "проєктор"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "кіностудія",
+      "parts": [
+        "кіно",
+        "студія"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "filmstudio",
+      "imageBrief": "filmstudio med kulisser, kamera och klappa",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-086",
+        "answer": "кіностудія",
+        "options": [
+          "автокран",
+          "сукня-сорочка",
+          "кіностудія"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-086",
+        "removeIndex": 0,
+        "removed": "кіно",
+        "answer": "студія",
+        "options": [
+          "студія",
+          "лікарня",
+          "вокзал"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "кінозал",
+      "parts": [
+        "кіно",
+        "зал"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "biosalong",
+      "imageBrief": "rader av biostolar framför filmduk",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-087",
+        "answer": "кінозал",
+        "options": [
+          "кінозал",
+          "автокран",
+          "сукня-сорочка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-087",
+        "removeIndex": 0,
+        "removed": "кіно",
+        "answer": "зал",
+        "options": [
+          "балкон",
+          "зал",
+          "коридор"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "зоопарк",
+      "parts": [
+        "зоо",
+        "парк"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "djurpark",
+      "imageBrief": "djurpark med hägn; residual grön park utan djurhägn",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-088",
+        "answer": "зоопарк",
+        "options": [
+          "кінокамера",
+          "зоопарк",
+          "електросамокат"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-088",
+        "removeIndex": 0,
+        "removed": "зоо",
+        "answer": "парк",
+        "options": [
+          "поле",
+          "пляж",
+          "парк"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "зоомагазин",
+      "parts": [
+        "зоо",
+        "магазин"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "djuraffär",
+      "imageBrief": "butik med djurfoder och tillbehör",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-089",
+        "answer": "зоомагазин",
+        "options": [
+          "кінокамера",
+          "електросамокат",
+          "зоомагазин"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-089",
+        "removeIndex": 0,
+        "removed": "зоо",
+        "answer": "магазин",
+        "options": [
+          "магазин",
+          "музей",
+          "ресторан"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "мінітрактор",
+      "parts": [
+        "міні",
+        "трактор"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "minitraktor",
+      "imageBrief": "liten traktor med förarsäte",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-090",
+        "answer": "мінітрактор",
+        "options": [
+          "мінітрактор",
+          "риба-меч",
+          "фотоальбом"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-090",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "трактор",
+        "options": [
+          "вантажівка",
+          "трактор",
+          "трамвай"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "мініпекарня",
+      "parts": [
+        "міні",
+        "пекарня"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "minibageri",
+      "imageBrief": "litet bageri med bröd i skyltfönstret",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-091",
+        "answer": "мініпекарня",
+        "options": [
+          "кінокамера",
+          "мініпекарня",
+          "електросамокат"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-091",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "пекарня",
+        "options": [
+          "перукарня",
+          "майстерня",
+          "пекарня"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "термочашка",
+      "parts": [
+        "термо",
+        "чашка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "termomugg",
+      "imageBrief": "isolerad mugg med lock",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-092",
+        "answer": "термочашка",
+        "options": [
+          "жук-олень",
+          "велодоріжка",
+          "термочашка"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-092",
+        "removeIndex": 0,
+        "removed": "термо",
+        "answer": "чашка",
+        "options": [
+          "чашка",
+          "пляшка",
+          "глечик"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "аудіокнига",
+      "parts": [
+        "аудіо",
+        "книга"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "ljudbok",
+      "imageBrief": "bok och hörlurar; skilj från tryckt fotobok",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-093",
+        "answer": "аудіокнига",
+        "options": [
+          "аудіокнига",
+          "автокран",
+          "риба-меч"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-093",
+        "removeIndex": 0,
+        "removed": "аудіо",
+        "answer": "книга",
+        "options": [
+          "олівець",
+          "книга",
+          "глобус"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "аудіоплеєр",
+      "parts": [
+        "аудіо",
+        "плеєр"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "ljudspelare",
+      "imageBrief": "bärbar musikspelare med hörlurskontakt",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-094",
+        "answer": "аудіоплеєр",
+        "options": [
+          "автокран",
+          "аудіоплеєр",
+          "риба-меч"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-094",
+        "removeIndex": 0,
+        "removed": "аудіо",
+        "answer": "плеєр",
+        "options": [
+          "фотоапарат",
+          "ліхтар",
+          "плеєр"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "авіаквиток",
+      "parts": [
+        "авіа",
+        "квиток"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "flygbiljett",
+      "imageBrief": "biljett med flygplanssymbol",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-095",
+        "answer": "авіаквиток",
+        "options": [
+          "автокран",
+          "риба-меч",
+          "авіаквиток"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-095",
+        "removeIndex": 0,
+        "removed": "авіа",
+        "answer": "квиток",
+        "options": [
+          "квиток",
+          "конверт",
+          "ключ"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "мініпіца",
+      "parts": [
+        "міні",
+        "піца"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "minipizza",
+      "imageBrief": "liten hel rund pizza på tallrik",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-096",
+        "answer": "мініпіца",
+        "options": [
+          "мініпіца",
+          "електрогітара",
+          "жук-олень"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-096",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "піца",
+        "options": [
+          "яблуко",
+          "піца",
+          "сир"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "мініспідниця",
+      "parts": [
+        "міні",
+        "спідниця"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "minikjol",
+      "imageBrief": "kort kjol utan överdel",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-097",
+        "answer": "мініспідниця",
+        "options": [
+          "електрогітара",
+          "мініспідниця",
+          "жук-олень"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-097",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "спідниця",
+        "options": [
+          "штани",
+          "шапка",
+          "спідниця"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "мінісукня",
+      "parts": [
+        "міні",
+        "сукня"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "miniklänning",
+      "imageBrief": "kort klänning på galge",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-098",
+        "answer": "мінісукня",
+        "options": [
+          "електрогітара",
+          "жук-олень",
+          "мінісукня"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-098",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "сукня",
+        "options": [
+          "сукня",
+          "куртка",
+          "шарф"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "мінібасейн",
+      "parts": [
+        "міні",
+        "басейн"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "minipool",
+      "imageBrief": "liten fristående barnpool",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-099",
+        "answer": "мінібасейн",
+        "options": [
+          "мінібасейн",
+          "кінокамера",
+          "велошолом"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-099",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "басейн",
+        "options": [
+          "гойдалка",
+          "басейн",
+          "пісочниця"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    },
+    {
+      "word": "термоковдра",
+      "parts": [
+        "термо",
+        "ковдра"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "värmefilt",
+      "imageBrief": "isolerande filt; residual en vanlig filt",
+      "blend": {
+        "id": "uk-UA-compound-20261125-1646-100",
+        "answer": "термоковдра",
+        "options": [
+          "кінокамера",
+          "термоковдра",
+          "велошолом"
+        ],
+        "difficulty": "hard"
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261125-1646-100",
+        "removeIndex": 0,
+        "removed": "термо",
+        "answer": "ковдра",
+        "options": [
+          "подушка",
+          "матрац",
+          "ковдра"
+        ],
+        "difficulty": "hard"
+      },
+      "audioReview": "Requires recorded Ukrainian whole word and isolated audible parts; stress and coarticulation may differ. Bound initial element is not an independent word.",
+      "imageReview": "Candidate only; verify actual target, residual and distractor assets and alternative names. No asset supplied."
+    }
+  ]
+}

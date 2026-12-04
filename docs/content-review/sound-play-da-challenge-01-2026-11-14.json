@@ -1,0 +1,36 @@
+{
+  "id": "soundPlayDaChallenge01GameIntegrationQA",
+  "date": "2026-11-14T15:01:13.922Z",
+  "baseCommit": "aa5e381239d0c2d1357e1b380fe4f2b66f604759",
+  "language": "da",
+  "workstream": "sound-play",
+  "scope": "Bornholmslek – xx:46; Danish advanced first sound and compound deletion",
+  "newBaseTasks": {
+    "oddOnset": 16,
+    "removePart": 12,
+    "total": 28
+  },
+  "ordinaryCatalog": {
+    "newEntries": 0,
+    "reviewedPairs": 0
+  },
+  "verification": {
+    "sourceJavascriptAssertions": 181,
+    "sourceFailures": 0,
+    "vitestWritten": true,
+    "vitestExecuted": false,
+    "fullProjectTypecheck": false,
+    "productionBuild": false,
+    "actualDanishTTS": false,
+    "nativeSpeakerStodQA": false,
+    "childPictureApproval": false,
+    "browser": false,
+    "physicalIPad": false
+  },
+  "notes": [
+    "16 individually authored Danish first-sound picture trios and 12 independent compound deletions; no answer permutations counted as base tasks.",
+    "Each round has three distinct existing image keys and an explicit answer/explanation, with a button-started speech prompt.",
+    "No new audio or picture assets, no ordinary catalog updates and no device or language acceptance."
+  ],
+  "remaining": "Run targeted Vitest, full TypeScript and production build in real project; audit da-DK TTS/stød, native phonemes, children understanding/rights of pictograms, full browser flow and both iPad orientations. Re-inventory total playable runtime sound counters rather than extrapolating from historical 397."
+}

@@ -1,0 +1,342 @@
+{
+  "id": "danish156",
+  "date": "2026-11-14T05:27:11.766042Z",
+  "label": "Stora arbetslistan – xx:16",
+  "newEntries": 0,
+  "reviewedPairs": 144,
+  "changedPairs": 24,
+  "changedTexts": 36,
+  "reviewLevel": "Individuell modellbedömning av 144 faktiska par på tolv språk, känt facit. Inte oberoende modersmåls-, blind elev-, verklig TTS-, browser- eller fysisk iPad-acceptans.",
+  "sourceCorrections": [
+    {
+      "targetEntryId": "danish.beginner.89.11",
+      "answer": "CYKLE",
+      "locale": "da",
+      "before": {
+        "hint": "At bevæge sig frem på et køretøj med to hjul ved at træde i pedalerne.",
+        "vagueHint": "Du holder på styret og får hjulene til at dreje med fødderne på pedalerne."
+      },
+      "after": {
+        "hint": "At bevæge sig frem på et køretøj, hvor hjulene drives ved at træde i pedalerne.",
+        "vagueHint": "Du holder på styret og får hjulene til at dreje med fødderne på pedalerne."
+      }
+    },
+    {
+      "targetEntryId": "danish.beginner.89.30",
+      "answer": "BO",
+      "locale": "da",
+      "before": {
+        "hint": "At have sin faste adresse et bestemt sted.",
+        "vagueHint": "Hver aften vender du tilbage til den samme bolig, hvor du har dit værelse."
+      },
+      "after": {
+        "hint": "At have sit hjem og opholde sig et bestemt sted.",
+        "vagueHint": "Efter dagens aktiviteter kommer du hjem til det sted, hvor du plejer at sove."
+      }
+    }
+  ],
+  "baseCommit": "e78852aee66a0b1f5ca74c7da923e48af5bd6c74",
+  "complete": false,
+  "source": "content/source/danish-156.json",
+  "report": "docs/content-review/danish-clues-156.json",
+  "publishedDanishEntries": 1705,
+  "scope": "144 par på tolv ledtrådsspråk för tolv danska verb. 24 par/36 texter förbättrade; inga nya ord.",
+  "findings": [
+    {
+      "id": "unnecessary-wheel-and-home-restrictions",
+      "reproduction": "CYKLE:s tolv definitioner kräver två hjul. BO:s definitioner anger fast adress och de flesta vaga stöd eget rum samt hemkomst varje kväll.",
+      "impact": "Rätt handling kan missförstås för trehjulig/anpassad cykel eller boende utan dessa adress-/rums-/dygnsvillkor.",
+      "rootCause": "Vanliga exempel hade skrivits som nödvändiga betydelsevillkor.",
+      "fix": "Pedaler driver hjul utan exakt hjulantal. Hem och vistelse på plats samt där man brukar sova ersätter fast adress/eget rum/varje kväll.",
+      "scope": "24 par/36 texter i två danska poster; 120 par behålls.",
+      "type": "confirmed-pedagogical-finding",
+      "priority": "P2",
+      "retest": "144 faktiska exerciseHint-/GUI-helperuppslag och tolv exakta svarskontraster; dessa kontrastprov är inte bevis att överlappande betydelser är språkligt omöjliga. Hela runtimebankdiffen kontrolleras."
+    }
+  ],
+  "verification": {
+    "contentBuild": true,
+    "productionBuild": true,
+    "applicationTypecheck": true,
+    "targetedLint": true,
+    "focusedTests": {
+      "passed": 654,
+      "files": 7,
+      "failed": 0,
+      "sharedAcrossCheckpoints": [
+        154,
+        155,
+        156
+      ],
+      "newCasesForThisCheckpoint": 157
+    },
+    "bankDelta": {
+      "changedEntries": [
+        {
+          "entryId": "danish.beginner.89.11",
+          "fields": [
+            "hint",
+            "hintTranslations"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.30",
+          "fields": [
+            "hint",
+            "hintTranslations",
+            "vagueHint"
+          ]
+        }
+      ],
+      "allOtherBankFieldsEntriesAndMetadataPreserved": true,
+      "newRuntimeIds": []
+    },
+    "actualTTS": false,
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "earlierAttempt": {
+      "passed": 653,
+      "failed": 1,
+      "files": 7,
+      "reason": "Sista spanska BO-putsningen jämfördes mot tidigare genererad runtime. Innehållsbanken regenererades och hela urvalet körs om; det tidigare resultatet är inte godkänt."
+    },
+    "nodeSyntaxCheck": true,
+    "wholeDanishClueReachability": {
+      "date": "2026-11-14T05:29:48.223Z",
+      "wordLanguage": "da",
+      "catalogueEntries": 1705,
+      "lookups": 20460,
+      "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+      "byClueLanguage": [
+        {
+          "clueLanguage": "sv",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "en",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "sr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "de",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "es",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "zh-Hans",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ja",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ko",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fi",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "nb",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "da",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "checkpoints": "138–156",
+    "scopedDistinctVerbEntries": 133,
+    "scopedPairs": 1596,
+    "byClueLanguage": {
+      "en": 133,
+      "sr": 133,
+      "zh-Hans": 133,
+      "fi": 133,
+      "ja": 133,
+      "es": 133,
+      "sv": 133,
+      "de": 133,
+      "da": 133,
+      "ko": 133,
+      "fr": 133,
+      "nb": 133
+    },
+    "totalVocabularyVerbs": 133,
+    "outsideScopedGroup": 0,
+    "notWholeDanishBankAcceptance": true,
+    "outsideScopeMeaning": "Inte ett påstående att äldre källgranskning saknas."
+  },
+  "next": "Fortsätt dansk kategori-/tematäckning och fem äldre sångkontexter/Trollmor. Alla 133 aktuella vanliga verbposter är avgränsat modellgranskade på tolv ledtrådsspråk genom 138–156, inte hela språkbanken. Värdera övriga ordklasser och tidigare individuella belägg; därefter isländska enligt huvudkön. Verklig TTS/browser/iPad och oberoende språkacceptans kvarstår.",
+  "inventory": {
+    "publishedEntries": 1705,
+    "byExerciseType": {
+      "vocabulary": 1310,
+      "character-image": 34,
+      "building-image": 55,
+      "grammar-completion": 210,
+      "nursery-lyric": 96
+    },
+    "vocabularyByPartOfSpeech": {
+      "noun": 739,
+      "adjective": 122,
+      "verb": 133,
+      "verbal-expression": 10,
+      "numeral": 45,
+      "proper-noun": 224,
+      "adverbial-expression": 2,
+      "adverb": 26,
+      "interjection": 8,
+      "preposition": 1
+    },
+    "byCategory": {
+      "animals": 92,
+      "food": 92,
+      "legacy-48c3b6677469646572": 34,
+      "nature": 69,
+      "legacy-536b6f6c61": 59,
+      "legacy-53616b6572": 139,
+      "legacy-46c3a472676572": 27,
+      "legacy-4b726f7070656e": 52,
+      "french-expressions": 71,
+      "legacy-4b6cc3a4646572": 35,
+      "legacy-48656d6d61": 58,
+      "legacy-46616d696c6a": 31,
+      "legacy-59726b656e": 29,
+      "legacy-4bc3a46e736c6f72": 24,
+      "legacy-53706f7274": 36,
+      "legacy-48616e646c696e676172": 142,
+      "math-cardinals": 22,
+      "math-large": 3,
+      "math-tens": 7,
+      "properties": 72,
+      "people": 5,
+      "pop-paw-patrol": 6,
+      "pop-music": 10,
+      "pop-disney-lionking": 6,
+      "pop-pixar-toystory": 6,
+      "pop-film": 10,
+      "pop-tv-programs": 24,
+      "pop-tv-series": 10,
+      "legacy-46726f7374": 10,
+      "legacy-4861727279506f74746572": 10,
+      "legacy-536b616e64696e617669656e": 10,
+      "legacy-417369656e": 9,
+      "legacy-4e6f7264616d6572696b61": 8,
+      "legacy-537964616d6572696b61": 8,
+      "legacy-4f6365616e69656e": 4,
+      "math-ordinals": 15,
+      "legacy-426162626c61726e61": 6,
+      "legacy-416672696b61": 40,
+      "legacy-4575726f7061": 80,
+      "famous-buildings": 55,
+      "practice-wordclasses": 210,
+      "legacy-4261726e7669736f72": 96
+    }
+  },
+  "combinedRun": {
+    "checkpoints": [
+      154,
+      155,
+      156
+    ],
+    "reviewedPairs": 432,
+    "changedPairs": 33,
+    "changedTexts": 47,
+    "newEntries": 0,
+    "bankDelta": {
+      "changedEntries": [
+        {
+          "entryId": "danish.beginner.82.19",
+          "fields": [
+            "hintTranslations"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.23",
+          "fields": [
+            "hintTranslations"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.25",
+          "fields": [
+            "hintTranslations"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.27",
+          "fields": [
+            "hintTranslations"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.31",
+          "fields": [
+            "hint",
+            "hintTranslations",
+            "vagueHint"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.11",
+          "fields": [
+            "hint",
+            "hintTranslations"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.30",
+          "fields": [
+            "hint",
+            "hintTranslations",
+            "vagueHint"
+          ]
+        }
+      ],
+      "changedTexts": 47,
+      "newEntries": 0,
+      "allOtherBankFieldsEntriesAndMetadataPreserved": true
+    }
+  }
+}
