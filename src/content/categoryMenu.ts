@@ -88,6 +88,7 @@ export function sharedEditionWords(language: ContentLanguage) {
 
 export function buildCategoryMenu(language: ContentLanguage, reduced = false) {
  const words = reduced ? sharedEditionWords(language) : publishedWords(language);
+ const availableCategoryIds = new Set(words.flatMap(word => word.categoryIds ?? []));
  const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],gymnasium:[],early:[],signs:[]};
  const examples=(filter:WordFilter)=>[...new Set(words.filter(w=>wordMatchesFilter(w,filter)).map(w=>w.word.toLocaleLowerCase(publishedCatalog.languageVariants[language].locale)))].slice(0,2).join(' · ');
  if(!reduced && words.some(word=>wordMatchesFilter(word,characterNames))) groups.themes.push({id:'person-names',label:categoryMenuText(language).names,filter:characterNames});
@@ -101,7 +102,7 @@ export function buildCategoryMenu(language: ContentLanguage, reduced = false) {
   if(words.some(w=>wordMatchesFilter(w,filter)))groups.grammar.push({id:'swedish-sj-sound',label:'Sj-ljudet',example:examples(filter),filter});
  }
  for(const category of publishedCatalog.categories){
-  if(!words.some(w=>w.categoryIds?.includes(category.id)))continue;
+  if(!availableCategoryIds.has(category.id))continue;
   const key=category.filterKey??category.id;
   const exam=examCategory(category.id)??examCategory(key);
   if(exam&&exam.language!==language)continue;
