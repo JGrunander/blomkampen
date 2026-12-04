@@ -1,5 +1,6 @@
 import {test,expect} from "@playwright/test";
 import {readFileSync} from "node:fs";
+import {deckSeedStorageKey,identityDeckSeed,reachExactSoundTask} from "./soundDeckTarget";
 type Row={id:string;cueWord:string;spokenPrompt:string;answer:string;choices:string[]};
 type Spoken={text:string;lang:string};
 const selected=new Set<string>(JSON.parse(readFileSync("src/content/soundPlay/sv-rhyme-reviewed-selection.json","utf8")).ids);
@@ -10,11 +11,12 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   for(const {seed,target} of scenarios){
     test("Reviewed Swedish rhyme: " +route+" seed "+seed+(target?" "+target:""),async({page})=>{
       test.setTimeout(target ? 180000 : 65000);
-      await page.addInitScript(random=>{
+      await page.addInitScript(({random,key})=>{
         localStorage.setItem("blomkampen.audioIntroSeen","1");
         localStorage.setItem("blomkampen.audioMuted","0");
         localStorage.setItem("blomkampen.hideSizeText","1");
-        Math.random=()=>random;
+        const saved=sessionStorage.getItem(key);
+        Math.random=()=>saved===null?random:Number(saved);
         const calls:Spoken[]=[];
         Object.defineProperty(window,"__qaRhymeSpoken",{value:calls});
         const voice={lang:"sv-SE",name:"QA Swedish voice",localService:true,default:true,voiceURI:"qa-sv"};
@@ -23,19 +25,23 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
         Object.assign(synth,{getVoices:()=>[voice],cancel:()=>{},speak:(u:Utterance)=>{calls.push({text:u.text,lang:u.lang});u.onstart?.();u.onend?.();}});
         Object.defineProperty(window,"speechSynthesis",{configurable:true,value:synth});
         Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:Utterance});
-      },seed);
+      },{random:target?identityDeckSeed:seed,key:deckSeedStorageKey});
       const calls=()=>page.evaluate(()=> (window as unknown as {__qaRhymeSpoken:Spoken[]}).__qaRhymeSpoken);
       const identify=(s?:Spoken)=>rows.find(r=>s?.lang==="sv-SE"&&(normal(s.text)===normal(r.cueWord)||normal(s.text).endsWith(normal(r.spokenPrompt))));
-      await page.goto(route);
-      if(route.startsWith("/?")) await page.locator('[data-start-game="sound"]').click();
       const sound=page.locator("[data-sound-play]");
-      await expect(sound).toBeVisible();
-      const settings=page.getByRole("button",{name:"Spelinställningar"});
-      if(await settings.getAttribute("aria-expanded")!=="true") await settings.click();
-      await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Välj träning",exact:true}).click();
-      await page.getByRole("dialog").locator('[data-practice-mode="rhyme"]').click();
-      await expect(sound).toHaveAttribute("lang","sv");
-      await expect(sound).toHaveAttribute("data-answer-kind","pictures");
+      const open=async()=>{
+        await page.goto(route);
+        if(route.startsWith("/?")) await page.locator('[data-start-game="sound"]').click();
+        await expect(sound).toBeVisible();
+        const settings=page.getByRole("button",{name:"Spelinställningar"});
+        if(await settings.getAttribute("aria-expanded")!=="true") await settings.click();
+        await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Välj träning",exact:true}).click();
+        await page.getByRole("dialog").locator('[data-practice-mode="rhyme"]').click();
+        await expect(sound).toHaveAttribute("lang","sv");
+        await expect(sound).toHaveAttribute("data-answer-kind","pictures");
+      };
+      await open();
+      if(target)await reachExactSoundTask(page,sound,open,target,sound.getByRole("button",{name:"Nästa",exact:true}));
       await expect(sound).toHaveAttribute("data-round-count","76");
       const liveIds=(await sound.getAttribute("data-oral-task-ids")??"").split(/\s+/u).filter(Boolean);
       expect(liveIds.sort()).toEqual([...selected].sort());
@@ -44,19 +50,26 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       const hear=sound.getByRole("button",{name:"Hör ordet",exact:true});
       const next=sound.getByRole("button",{name:"Nästa",exact:true});
       let task:Row|undefined;
-      // A fixed seed is a starting point, not a guarantee of the same visible index on both routes.
-      // For an exact-ID scenario, traverse the entire distinct deck, retaining the actual answer checks.
-      const limit=target?Number(await sound.getAttribute("data-round-count")):20;
-      for(let i=0;i<limit;i++){
+      if(target) {
+        task=rows.find(r=>r.id===target);
+        expect(task,"exact source row "+target).toBeTruthy();
+        await expect(sound).toHaveAttribute("data-current-oral-task-id",target);
+        // Wait for the exact active round's autoplay, then verify a fresh replay.
+        await expect.poll(async()=>normal((await calls()).at(-1)?.text??"").split("…").at(-1)?.trim()).toBe(normal(task!.cueWord));
         const before=(await calls()).length;
         await hear.click();
         await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
-        task=identify((await calls()).at(-1));
-        if(task&&(!target||task.id===target))break;
-        task=undefined;
-        await next.click();
+      } else {
+        for(let i=0;i<20;i++){
+          const before=(await calls()).length;
+          await hear.click();
+          await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
+          task=identify((await calls()).at(-1));
+          if(task)break;
+          await next.click();
+        }
       }
-      expect(task,`a real selected source cue ${target??"(any reviewed)"} in ${limit} actual rounds on ${route}`).toBeTruthy();
+      expect(task,"real selected source cue on "+route).toBeTruthy();
       const row=task!;
       if(target)expect(row.id).toBe(target);
       await expect.poll(async()=>normal((await calls()).at(-1)?.text??"")).toBe(normal(row.cueWord));

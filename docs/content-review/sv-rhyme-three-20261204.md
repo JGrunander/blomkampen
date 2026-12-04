@@ -9,3 +9,6 @@ Preserves existing Playwright scenarios and adds specific target scenarios for a
 Production workflow adds rhyme selection trigger and existing rhyme spec, retaining odd-onset and memory checks. Candidate only until mandatory CI, main and exact SHA production proof.
 
 First candidate QA 47262593245: 60/64 browser cases passed; all selected IDs present on both surfaces. Four exact-target searches stopped after 20 rounds. Follow-up preserves all existing assertions, searches the full 76-round rhyme deck for exact targets and up to 200 actual memory rounds, and extends only target-specific timeouts. No bank or runtime changes. Exact updated candidate must pass CI; no claim of production acceptance.
+
+
+2026-12-04 :46: Actions 47269890357 confirmed all deck IDs but 54/64 browser cases, with three exact rhyme and two memory targets failing on both surfaces. Candidate now exposes read-only actual deck positions/current source ID, computes a reproducible constant Fisher–Yates seed, and uses the ordinary Next button to reach the exact source task. It retains all queue membership, speech, wrong/right, stable choices, explanation and Next assertions. No question/answer/selection data is changed by this follow-up. Pending exact-candidate CI and production verification; not a new content delivery.
