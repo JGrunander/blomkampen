@@ -69,6 +69,16 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
         (normal(speech.text) === normal(t.spokenPrompt) || normal(speech.text).endsWith(' … '+normal(t.spokenPrompt))));
       await expect.poll(async () => Boolean(identify((await spokenCalls(page)).at(-1)))).toBe(true);
       const task = identify((await spokenCalls(page)).at(-1))!;
+      // Independent reviewed manifest, not an expectation derived from the runtime.
+      if (group.label === 'corrected sentence 099' || group.label === 'remaining clap late') {
+        const approvedIds = readBank(mode, 0, Number.MAX_SAFE_INTEGER).map(row => row.id);
+        expect(new Set(approvedIds).size).toBe(approvedIds.length);
+        const deckIds = (await sound.getAttribute('data-oral-task-ids') ?? '').split(/\s+/).filter(Boolean);
+        expect(new Set(deckIds).size).toBe(deckIds.length);
+        expect(approvedIds.filter(id => !deckIds.includes(id))).toEqual([]);
+        expect(deckIds.filter(id => id === task.id)).toHaveLength(1);
+        console.log('Verified '+approvedIds.length+' independent reviewed '+mode+' IDs on '+route);
+      }
       const reveal = sound.getByTestId('sound-play-revealed-answer');
       await expect(reveal).toHaveCount(0);
       const beforeReplay = (await spokenCalls(page)).length;
