@@ -1,7 +1,9 @@
 import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
-type PilotRow = {entryId:string;answer:string;swedishId:string;swedishAnswer:string;hints:Record<'is'|'sv',{hint:string;vagueHint:string}>};
+type Level = 'easy'|'medium'|'hard';
+type PilotRow = {entryId:string;answer:string;swedishId:string;swedishAnswer:string;level:Level;answerFormInstructions?:Partial<Record<'is'|'sv',string>>;hints:Record<'is'|'sv',{hint:string;vagueHint:string}>};
+type WordLevels = {sv:Record<string,{level:Level}>};
 
 type Speech = {text:string;lang:string};
 const routes = ['/', '/dela/alla-ord'];
@@ -11,7 +13,8 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
   test(`Icelandic pilot ${route} ${viewport.width} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
     test.setTimeout(60_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
-    expect(bank).toHaveLength(29);
+    const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
+    expect(bank).toHaveLength(50);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -54,6 +57,12 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
       await expect(page.getByRole('button',{name:'Ledtråd på: Íslenska',exact:true})).toBeVisible();
     }
 
+    if (!(await settings.getAttribute('aria-expanded') === 'true')) await settings.click();
+    await page.getByRole('button',{name:/Ändra svårighetsgrad/}).click();
+    await page.getByRole('button',{name:'Alla nivåer',exact:true}).click();
+    await page.keyboard.press('Escape');
+    if (await settings.getAttribute('aria-expanded') === 'true') await settings.click();
+
     const readId = () => active.getAttribute('data-pilot-entry-id');
     const findRow = (id:string|null) => bank.find(row => (wordsInIcelandic ? row.entryId : row.swedishId) === id);
     const stableIds = new Set<string>();
@@ -73,7 +82,13 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     expect([...stableIds].sort()).toEqual(bank.map(row => wordsInIcelandic ? row.entryId : row.swedishId).sort());
 
     const row = findRow(await readId())!;
-    const pair = row.hints[wordsInIcelandic ? 'sv' : 'is'];
+    const clueLanguage = wordsInIcelandic ? 'sv' : 'is';
+    const basePair = row.hints[clueLanguage];
+    const instruction = wordsInIcelandic ? row.answerFormInstructions?.[clueLanguage] : undefined;
+    const pair = instruction ? {
+      hint: `${basePair.hint}\n${instruction}`,
+      vagueHint: `${basePair.vagueHint}\n${instruction}`,
+    } : basePair;
     await expect(clue).toHaveText(pair.hint);
     await page.getByRole('button',{name:'Hör ledtråden',exact:true}).click();
     await expect.poll(async () => (await speech()).some(call =>
@@ -83,8 +98,10 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     const difficulty = page.getByRole('button',{name:/Ändra svårighetsgrad/});
     if (!(await difficulty.isVisible())) await settings.click();
     await difficulty.click();
-    await expect(page.getByRole('button',{name:'Lätt',exact:true})).toBeEnabled();
-    await expect(page.getByRole('button',{name:'Svår',exact:true})).toBeDisabled();
+    const availableLevels = new Set(bank.map(item => wordsInIcelandic ? item.level : levels.sv[item.swedishId].level));
+    for (const [label,level] of [['Lätt','easy'],['Medel','medium'],['Svår','hard']] as const) {
+      await expect(page.getByRole('button',{name:label,exact:true}))[availableLevels.has(level) ? 'toBeEnabled' : 'toBeDisabled']();
+    }
     await page.getByRole('button',{name:'Vaga',exact:true}).click();
     await page.keyboard.press('Escape');
     await expect(clue).toHaveText(pair.vagueHint);
@@ -98,7 +115,10 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
       await page.getByRole('button',{name:'Ledtråd på: Svenska',exact:true}).click();
       await page.getByRole('button',{name:'Íslenska',exact:true}).click();
       await expect.poll(readId).toBe(row.entryId);
-      await expect(clue).toHaveText(row.hints.is.vagueHint);
+      const icelandicInstruction = row.answerFormInstructions?.is;
+      await expect(clue).toHaveText(icelandicInstruction
+        ? `${row.hints.is.vagueHint}\n${icelandicInstruction}`
+        : row.hints.is.vagueHint);
       await expect(firstLetter).toBeDisabled();
       await page.getByRole('button',{name:'Ledtråd på: Íslenska',exact:true}).click();
       await page.getByRole('button',{name:'Svenska',exact:true}).click();

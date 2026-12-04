@@ -2,13 +2,21 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const load = require('./load-content-module.cjs');
 const { planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
-const selection = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
+const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
+const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
+const selection = {
+  entryIds: [...pilotEntryIds, ...linkedEntries.entryIds],
+  swedishLinks: linkedEntries.swedishLinks,
+};
 const catalogue = require('../src/content/published.json');
+const levels = require('../src/content/word-levels.json');
 const { equivalentEntry, exerciseHint } = load('src/content/exercises.ts');
 
 const sources = [
   { sourcePath: 'content/source/icelandic-01.json', rows: require('../content/source/icelandic-01.json').rows },
   { sourcePath: 'content/source/icelandic-02.json', rows: require('../content/source/icelandic-02.json').rows },
+  { sourcePath: 'content/source/icelandic-03.json', rows: require('../content/source/icelandic-03.json').rows },
+  { sourcePath: 'content/source/icelandic-04.json', rows: require('../content/source/icelandic-04.json').rows },
   { sourcePath: 'content/source/icelandic-06.json', rows: require('../content/source/icelandic-06.json').rows },
   { sourcePath: 'content/source/icelandic-07.json', rows: require('../content/source/icelandic-07.json').rows },
   { sourcePath: 'content/source/icelandic-09.json', rows: require('../content/source/icelandic-09.json').rows },
@@ -23,36 +31,43 @@ const swedishIds = [
   'legacy.sv.0035', 'legacy.sv.0154', 'legacy.sv.0149', 'legacy.sv.0297',
   'legacy.sv.0298', 'legacy.sv.0104', 'legacy.sv.0105', 'legacy.sv.0111',
   'legacy.sv.0113',
+  ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the twenty-nine Icelandic pilot IDs retain their Swedish peers and both clue directions', () => {
+test('the fifty Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
   const baseline = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
-  const pilot = selection.map(id => added.get(id) ?? baseline.get(id));
-  assert.deepEqual(pilot.map(entry => entry.entryId), selection);
+  const pilot = selection.entryIds.map(id => added.get(id) ?? baseline.get(id));
+  assert.deepEqual(pilot.map(entry => entry.entryId), selection.entryIds);
   assert.deepEqual(pilot.map(entry => entry.translationEntryIds.sv), swedishIds);
   assert.ok(proposal.additions.every(({ after }) => after.reviewStatus === 'draft'));
-  assert.ok(pilot.every(entry => entry.difficulty === 'easy'));
+  assert.deepEqual(pilot.map(entry => entry.difficulty), selection.entryIds.map(id => levels.is[id].level));
 
   const changes = new Map(proposal.clueChanges.map(({ entryId, after }) => [entryId, after]));
+  const linkChanges = new Map(proposal.translationLinkChanges.map(({ entryId, after }) => [entryId, after]));
   const applied = {
     ...catalogue,
-    entries: [...catalogue.entries, ...added.values()].map(entry => changes.has(entry.entryId)
-      ? { ...entry, hintTranslations: { ...entry.hintTranslations, is: changes.get(entry.entryId) } }
-      : entry),
+    entries: [...catalogue.entries, ...added.values()].map(entry => ({
+      ...entry,
+      ...(changes.has(entry.entryId) && {hintTranslations: {...entry.hintTranslations, is: changes.get(entry.entryId)}}),
+      ...(linkChanges.has(entry.entryId) && {translationEntryIds: {...entry.translationEntryIds, is: linkChanges.get(entry.entryId)}}),
+    })),
   };
-  const repeat = planIcelandicOrdinaryImport(applied, [...sources].reverse(), [...selection].reverse());
+  const repeat = planIcelandicOrdinaryImport(applied, [...sources].reverse(), {
+    ...selection,
+    entryIds: [...selection.entryIds].reverse(),
+  });
   assert.deepEqual(repeat.rejected, []);
   assert.deepEqual(repeat.additions, []);
   assert.deepEqual(repeat.clueChanges, []);
-  assert.deepEqual(repeat.unchanged, selection);
+  assert.deepEqual(repeat.unchanged, [...selection.entryIds].sort());
 
   // Only the in-memory lookup fixture marks the Icelandic entries as published.
   const lookup = {
     ...applied,
-    entries: applied.entries.map(entry => selection.includes(entry.entryId)
+    entries: applied.entries.map(entry => selection.entryIds.includes(entry.entryId)
       ? { ...entry, reviewStatus: 'published' }
       : entry),
   };
@@ -60,15 +75,19 @@ test('the twenty-nine Icelandic pilot IDs retain their Swedish peers and both cl
   const sourceById = new Map(sources.flatMap(source => source.rows).map(row => [row.entryId, row]));
   const apple = sourceById.get('is.ordinary.01.11');
   assert.doesNotMatch(apple.hint, /\bepl[ai]/iu, 'EPLI must not be revealed by its inflected stem');
-  for (const [index, id] of selection.entries()) {
+  for (const [index, id] of selection.entryIds.entries()) {
     const source = sourceById.get(id);
     const icelandic = lookupById.get(id);
     const swedish = lookupById.get(swedishIds[index]);
     assert.deepEqual(icelandic.acceptedAnswers, source.acceptedAnswers, id);
-    assert.equal(swedish.conceptId, source.conceptId, id);
+    assert.equal(swedish.conceptId, linkedEntries.swedishLinks[id]?.targetConceptId ?? source.conceptId, id);
     assert.equal(equivalentEntry(lookup, icelandic, 'sv')?.entryId, swedish.entryId, id);
     assert.equal(equivalentEntry(lookup, swedish, 'is')?.entryId, id);
-    assert.deepEqual(exerciseHint(lookup, icelandic, 'sv'), source.hintTranslations.sv, id);
+    const instruction = source.answerFormInstructions?.sv;
+    assert.deepEqual(exerciseHint(lookup, icelandic, 'sv'), instruction ? {
+      hint: `${source.hintTranslations.sv.hint}\n${instruction}`,
+      vagueHint: `${source.hintTranslations.sv.vagueHint}\n${instruction}`,
+    } : source.hintTranslations.sv, id);
     assert.deepEqual(exerciseHint(lookup, swedish, 'is'), { hint: source.hint, vagueHint: source.vagueHint }, id);
   }
 });

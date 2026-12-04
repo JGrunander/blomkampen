@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar tjugonio befintliga substantiv på Lätt enligt [beslutet i #118](https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7373725191). Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De tjugonio svenska motsvarigheterna finns sedan tidigare. De åtta senast tillagda orden återanvänder samma deterministiska import och båda spelvägarna som de tidigare tjugoen.
+Piloten omfattar femtio befintliga ord: 30 Lätt, 14 Medel och 6 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De femtio svenska motsvarigheterna finns sedan tidigare. De 21 senast tillagda orden återanvänder den deterministiska importen, de uttryckliga svenska länkarna och båda spelvägarna från den tidigare 29-ordspiloten.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -34,7 +34,35 @@ Piloten omfattar tjugonio befintliga substantiv på Lätt enligt [beslutet i #11
 | `is.ordinary.09.10` TE | `legacy.sv.0111` TE | Dryck av blad i varmt vatten; påse, snöre, färg och smak ger indirekt stöd. Grundform neutrum singular. [Yrða](https://yrda.is/te/no-hk) |
 | `is.ordinary.09.12` BOLLA | `legacy.sv.0113` BULLE | Litet mjukt sött bröd; kanel, bakplåt och fikabord avgränsar bakverksbetydelsen. Grundform femininum singular. [Yrða](https://yrda.is/bolla/no-kvk) |
 
-AI-språkgranskning 3–4 december enligt användarens beslut: tjugonio facit och femtioåtta isländska ledtrådar bedömda för Lätt. De åtta senaste orden kontrollerades också mot Yrðas poster från Íslensk nútímamálsorðabók/BÍN. Fysisk iPad och faktiskt uttal verifieras separat.
+## Utökning med 21 redan länkade ord
+
+AI-språkgranskning 4 december 2026 enligt användarens beslut. Facit, ordklass, isländsk grundform, nivå, direkt och vag ledtråd samt svensk motsvarighet har bedömts individuellt. För de tre verben visas infinitivkravet på valt ledtrådsspråk. För de sjutton adjektiven visas positiv stark maskulin nominativ singular, så att eleven vet vilken av isländskans böjda former som efterfrågas. Instruktionen läggs bara till när facit är isländskt; den omvända svenska svarsriktningen behåller sin egen form.
+
+| Isländskt ID och facit | Svenskt facit | Nivå och granskad avgränsning |
+| --- | --- | --- |
+| `is.ordinary.03.26` GANGA | GÅ | Medel. Infinitiv; förflyttning till fots, inte löpning. |
+| `is.ordinary.03.28` BROSA | LE | Medel. Infinitiv; synligt leende utan ljud. |
+| `is.ordinary.03.32` GEFA | GE | Lätt. Infinitiv; låta någon annan få och behålla något. |
+| `is.ordinary.04.01` STÓR | STOR | Medel. Storlek; elefant jämförd med mus. |
+| `is.ordinary.04.03` LANGUR | LÅNG | Medel. Utsträckning från ena änden till den andra. |
+| `is.ordinary.04.04` STUTTUR | KORT | Medel. Liten längd; vässad penna som barnnära exempel. |
+| `is.ordinary.04.05` BREIÐUR | BRED | Svår. Stor utsträckning från sida till sida. |
+| `is.ordinary.04.07` ÞUNNUR | TUNN | Svår. Litet avstånd mellan ytor; pappersark mot bok. |
+| `is.ordinary.04.08` LÉTTUR | LÄTT | Medel. Låg vikt; fjäder mot sten. |
+| `is.ordinary.04.09` LÁGUR | LÅG | Medel. Nära marken; skiljs från låg ljudstyrka. |
+| `is.ordinary.04.13` HEITUR | HET | Medel. Mycket hög temperatur; ugn mot is. |
+| `is.ordinary.04.14` KALDUR | KALL | Medel. Mycket låg temperatur; snöboll i handen. |
+| `is.ordinary.04.15` HLÝR | VARM | Svår. Behaglig värme utan att vara för het. |
+| `is.ordinary.04.17` NÝR | NY | Medel. Nyligen tillverkad eller köpt. |
+| `is.ordinary.04.20` BLAUTUR | VÅT | Medel. Täckt av vatten eller annan vätska. |
+| `is.ordinary.04.21` ÞURR | TORR | Svår. Inte våt; handduk som torkar i solen. |
+| `is.ordinary.04.22` MJÚKUR | MJUK | Svår. Ger efter vid tryck; kudde mot sten. |
+| `is.ordinary.04.23` HARÐUR | HÅRD | Svår. Fast och svår att trycka in; sten mot kudde. |
+| `is.ordinary.04.24` TÓMUR | TOM | Medel. Innehåller inget; urdrucket glas. |
+| `is.ordinary.04.27` VEIKUR | SVAG | Medel. Låg styrka; ledtråden undviker svarsstammen och sjukdomsbetydelsen. |
+| `is.ordinary.06.11` LÆKUR | BÄCK | Medel. Litet naturligt vattendrag som kan gå att kliva över. |
+
+AI-språkgranskning 3–4 december enligt användarens beslut: femtio facit och hundra isländska ledtrådar bedömda. De tidigare 29 substantiven behåller sina dokumenterade belägg; de 21 tillagda posterna följer de sparade form- och länkningsbesluten och har kontrollerats på nytt i denna leverans. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
