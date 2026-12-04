@@ -1,3 +1,5 @@
+import { approvedSoundPlayBankEntries } from "./approvedSoundPlayBanks";
+import { mergeApprovedCountRounds } from "./soundPlayBankRegistry";
 import {reviewedSwedishMemoryRounds} from "./swedishMemoryReviewed";
 import {reviewedSwedishRhymeRounds} from "./swedishRhymeReviewed";
 import {finnishMemoryWords,finnishTapRounds,finnishSentenceRounds,finnishQuantityRounds} from "./finnishListeningPath";
@@ -131,7 +133,7 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
   return rounds;
 }
 
-export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
+function existingSoundPlayRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
   if (language === "sv" && mode === "compounds") return [...guidedRounds("compounds"),...swedishProgressiveBlendRounds()];
   if (language === "sv" && mode === "oddOnset") return swedishOddOnsetRounds;
   if (language === "sv" && mode === "removePart") return swedishRemovePartRounds;
@@ -327,3 +329,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   return rounds;
 }
 
+
+export function playableSoundRounds(language:ContentLanguage,mode:PracticeMode,categoryId?:string):SoundPlayRound[]{
+  return mergeApprovedCountRounds(existingSoundPlayRounds(language,mode),approvedSoundPlayBankEntries,language,mode,categoryId);
+}
