@@ -1,0 +1,1863 @@
+{
+  "locale": "uk-UA",
+  "modes": [
+    "blend",
+    "removePart"
+  ],
+  "scope": "Bornholmslek :46 source-only candidates 251–300; no runtime imports",
+  "date": "2026-11-26",
+  "base": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+  "dependencies": [
+    {
+      "pr": 240,
+      "ref": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-1346.json",
+      "sha": "0f59b4e7b2fc1fc96629f228560f951bad75100e"
+    },
+    {
+      "pr": 255,
+      "ref": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-1646.json",
+      "sha": "9f821f5c0a77505b7d744ca0cfaa6ade8569fc76"
+    },
+    {
+      "pr": 273,
+      "ref": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-2046.json",
+      "sha": "d8f1006df5bcfb4b52f5e5cc9c3e4a61fc1f6f70"
+    },
+    {
+      "pr": 285,
+      "ref": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-2346.json",
+      "sha": "4f0cc4675dd5906505dbcbcf8c8a2acf456eabc8"
+    },
+    {
+      "pr": 345,
+      "ref": "658c3ad6affe97c2a938d2cb5d28ed4133e68778",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261126-1046.json",
+      "sha": "fb6f957943bc953432c997ea5b3a514d4d154455"
+    }
+  ],
+  "acceptance": {
+    "playable": false,
+    "adapterVerified": false,
+    "actualAudioVerified": false,
+    "nativeReviewVerified": false,
+    "picturesVerified": false
+  },
+  "sources": [
+    "https://www.kyivdictionary.com/uk/grammar/uk/pravopys2019-porivniannia/",
+    "https://www.uaredactor.com.ua/https-www-uaredactor-com-ua-zminy-v-novoy-redacciipravopysi/",
+    "https://rozetka.com.ua/ua/605150641/p605150641/"
+  ],
+  "notes": [
+    "50 distinct compound candidates used for two skill types, 100 source exercises. General orthography references and a lexical example of мініпилосос, not individual dictionary attestation. All rows use bound first elements. Before activation check pedagogical appropriateness of 'first part', idiomatic lexical status, and precise subtype pictures. Especially камера (two senses), коляска, парковка, котел, замок, модель, студія and грим require independent residual naming. Reject rather than count unsuitable tasks. No new media or runtime activation. Global Uk01/offline dedup remains open."
+  ],
+  "promptUk": {
+    "blend": "З'єднай частини слова. Що вийде?",
+    "removeFirst": "Забери першу частину слова. Що залишиться?"
+  },
+  "rows": [
+    {
+      "word": "фотоколаж",
+      "parts": [
+        "фото",
+        "колаж"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "fotokollage med flera tydliga fotografier",
+      "imageBrief": "fotokollage med flera tydliga fotografier",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-251",
+        "answer": "фотоколаж",
+        "options": [
+          "фотоколаж",
+          "риба-меч",
+          "суп-пюре"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "fotokollage med flera tydliga fotografier; риба-меч och суп-пюре är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-251",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "колаж",
+        "options": [
+          "груша",
+          "колаж",
+          "черевик"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "колаж ska vara ett självständigt ord; груша och черевик är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. fotokollage med flera tydliga fotografier. Kontrollera exakt underart och självständig bild/benämning för колаж; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "фотолампа",
+      "parts": [
+        "фото",
+        "лампа"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "fotolampa med studiostativ och diffusor",
+      "imageBrief": "fotolampa med studiostativ och diffusor",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-252",
+        "answer": "фотолампа",
+        "options": [
+          "риба-меч",
+          "фотолампа",
+          "суп-пюре"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "fotolampa med studiostativ och diffusor; риба-меч och суп-пюре är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-252",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "лампа",
+        "options": [
+          "поїзд",
+          "морква",
+          "лампа"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "лампа ska vara ett självständigt ord; поїзд och морква är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. fotolampa med studiostativ och diffusor. Kontrollera exakt underart och självständig bild/benämning för лампа; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "фотомагніт",
+      "parts": [
+        "фото",
+        "магніт"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "kylskåpsmagnet med fotografi",
+      "imageBrief": "kylskåpsmagnet med fotografi",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-253",
+        "answer": "фотомагніт",
+        "options": [
+          "риба-меч",
+          "суп-пюре",
+          "фотомагніт"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "kylskåpsmagnet med fotografi; риба-меч och суп-пюре är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-253",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "магніт",
+        "options": [
+          "магніт",
+          "книга",
+          "чашка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "магніт ska vara ett självständigt ord; книга och чашка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. kylskåpsmagnet med fotografi. Kontrollera exakt underart och självständig bild/benämning för магніт; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "фотобрелок",
+      "parts": [
+        "фото",
+        "брелок"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "nyckelring med fotografi i ram",
+      "imageBrief": "nyckelring med fotografi i ram",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-254",
+        "answer": "фотобрелок",
+        "options": [
+          "фотобрелок",
+          "риба-меч",
+          "суп-пюре"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "nyckelring med fotografi i ram; риба-меч och суп-пюре är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-254",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "брелок",
+        "options": [
+          "м'яч",
+          "брелок",
+          "банан"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "брелок ska vara ett självständigt ord; м'яч och банан är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. nyckelring med fotografi i ram. Kontrollera exakt underart och självständig bild/benämning för брелок; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "фоторюкзак",
+      "parts": [
+        "фото",
+        "рюкзак"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "kameraryggsäck med öppna objektivfack",
+      "imageBrief": "kameraryggsäck med öppna objektivfack",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-255",
+        "answer": "фоторюкзак",
+        "options": [
+          "риба-меч",
+          "фоторюкзак",
+          "суп-пюре"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "kameraryggsäck med öppna objektivfack; риба-меч och суп-пюре är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-255",
+        "removeIndex": 0,
+        "removed": "фото",
+        "answer": "рюкзак",
+        "options": [
+          "ложка",
+          "кіт",
+          "рюкзак"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "рюкзак ska vara ett självständigt ord; ложка och кіт är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. kameraryggsäck med öppna objektivfack. Kontrollera exakt underart och självständig bild/benämning för рюкзак; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "велопедаль",
+      "parts": [
+        "вело",
+        "педаль"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelpedal med gängaxel och trampyta",
+      "imageBrief": "cykelpedal med gängaxel och trampyta",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-256",
+        "answer": "велопедаль",
+        "options": [
+          "крісло-мішок",
+          "фотоальбом",
+          "велопедаль"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "cykelpedal med gängaxel och trampyta; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-256",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "педаль",
+        "options": [
+          "педаль",
+          "яблуко",
+          "стілець"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "педаль ska vara ett självständigt ord; яблуко och стілець är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. cykelpedal med gängaxel och trampyta. Kontrollera exakt underart och självständig bild/benämning för педаль; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "велокрісло",
+      "parts": [
+        "вело",
+        "крісло"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "barnsits monterad på cykel",
+      "imageBrief": "barnsits monterad på cykel",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-257",
+        "answer": "велокрісло",
+        "options": [
+          "велокрісло",
+          "крісло-мішок",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "barnsits monterad på cykel; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-257",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "крісло",
+        "options": [
+          "риба",
+          "крісло",
+          "глечик"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "крісло ska vara ett självständigt ord; риба och глечик är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. barnsits monterad på cykel. Kontrollera exakt underart och självständig bild/benämning för крісло; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "велофляга",
+      "parts": [
+        "вело",
+        "фляга"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelflaska i flaskhållare",
+      "imageBrief": "cykelflaska i flaskhållare",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-258",
+        "answer": "велофляга",
+        "options": [
+          "крісло-мішок",
+          "велофляга",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "cykelflaska i flaskhållare; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-258",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "фляга",
+        "options": [
+          "молоток",
+          "шкарпетка",
+          "фляга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "фляга ska vara ett självständigt ord; молоток och шкарпетка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. cykelflaska i flaskhållare. Kontrollera exakt underart och självständig bild/benämning för фляга; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "велотуфлі",
+      "parts": [
+        "вело",
+        "туфлі"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelskor med klossar under sulan",
+      "imageBrief": "cykelskor med klossar under sulan",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-259",
+        "answer": "велотуфлі",
+        "options": [
+          "крісло-мішок",
+          "фотоальбом",
+          "велотуфлі"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "cykelskor med klossar under sulan; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-259",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "туфлі",
+        "options": [
+          "туфлі",
+          "кавун",
+          "ліжко"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "туфлі ska vara ett självständigt ord; кавун och ліжко är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. cykelskor med klossar under sulan. Kontrollera exakt underart och självständig bild/benämning för туфлі; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "велопарковка",
+      "parts": [
+        "вело",
+        "парковка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelparkering med flera cyklar i ställ",
+      "imageBrief": "cykelparkering med flera cyklar i ställ",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-260",
+        "answer": "велопарковка",
+        "options": [
+          "велопарковка",
+          "крісло-мішок",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "cykelparkering med flera cyklar i ställ; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-260",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "парковка",
+        "options": [
+          "парасоля",
+          "парковка",
+          "кавун"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "парковка ska vara ett självständigt ord; парасоля och кавун är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. cykelparkering med flera cyklar i ställ. Kontrollera exakt underart och självständig bild/benämning för парковка; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "велотрос",
+      "parts": [
+        "вело",
+        "трос"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelbromsvajer med ändhylsa",
+      "imageBrief": "cykelbromsvajer med ändhylsa",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-261",
+        "answer": "велотрос",
+        "options": [
+          "крісло-мішок",
+          "велотрос",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "cykelbromsvajer med ändhylsa; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-261",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "трос",
+        "options": [
+          "черепаха",
+          "печиво",
+          "трос"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "трос ska vara ett självständigt ord; черепаха och печиво är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. cykelbromsvajer med ändhylsa. Kontrollera exakt underart och självständig bild/benämning för трос; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "велокамера",
+      "parts": [
+        "вело",
+        "камера"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "cykelinnerslang med ventil, utanför däcket; камера avser innerslang",
+      "imageBrief": "cykelinnerslang med ventil, utanför däcket; камера avser innerslang",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-262",
+        "answer": "велокамера",
+        "options": [
+          "крісло-мішок",
+          "фотоальбом",
+          "велокамера"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "cykelinnerslang med ventil, utanför däcket; камера avser innerslang; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-262",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "камера",
+        "options": [
+          "камера",
+          "груша",
+          "ложка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "камера ska vara ett självständigt ord; груша och ложка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. cykelinnerslang med ventil, utanför däcket; камера avser innerslang. Kontrollera exakt underart och självständig bild/benämning för камера; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "велопокришка",
+      "parts": [
+        "вело",
+        "покришка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "löst cykeldäck med mönster",
+      "imageBrief": "löst cykeldäck med mönster",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-263",
+        "answer": "велопокришка",
+        "options": [
+          "велопокришка",
+          "крісло-мішок",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "löst cykeldäck med mönster; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-263",
+        "removeIndex": 0,
+        "removed": "вело",
+        "answer": "покришка",
+        "options": [
+          "олівець",
+          "покришка",
+          "собака"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "покришка ska vara ett självständigt ord; олівець och собака är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. löst cykeldäck med mönster. Kontrollera exakt underart och självständig bild/benämning för покришка; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мотопричіп",
+      "parts": [
+        "мото",
+        "причіп"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "släpvagn kopplad till motorcykel",
+      "imageBrief": "släpvagn kopplad till motorcykel",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-264",
+        "answer": "мотопричіп",
+        "options": [
+          "крісло-мішок",
+          "мотопричіп",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "släpvagn kopplad till motorcykel; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-264",
+        "removeIndex": 0,
+        "removed": "мото",
+        "answer": "причіп",
+        "options": [
+          "яблуко",
+          "чашка",
+          "причіп"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "причіп ska vara ett självständigt ord; яблуко och чашка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. släpvagn kopplad till motorcykel. Kontrollera exakt underart och självständig bild/benämning för причіп; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мотоколяска",
+      "parts": [
+        "мото",
+        "коляска"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "sidovagn på motorcykel; kontrollera självständig betydelse",
+      "imageBrief": "sidovagn på motorcykel; kontrollera självständig betydelse",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-265",
+        "answer": "мотоколяска",
+        "options": [
+          "крісло-мішок",
+          "фотоальбом",
+          "мотоколяска"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "sidovagn på motorcykel; kontrollera självständig betydelse; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-265",
+        "removeIndex": 0,
+        "removed": "мото",
+        "answer": "коляска",
+        "options": [
+          "коляска",
+          "риба",
+          "олівець"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "коляска ska vara ett självständigt ord; риба och олівець är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. sidovagn på motorcykel; kontrollera självständig betydelse. Kontrollera exakt underart och självständig bild/benämning för коляска; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мотоштани",
+      "parts": [
+        "мото",
+        "штани"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "motorcykelbyxor med knäskydd",
+      "imageBrief": "motorcykelbyxor med knäskydd",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-266",
+        "answer": "мотоштани",
+        "options": [
+          "мотоштани",
+          "крісло-мішок",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "motorcykelbyxor med knäskydd; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-266",
+        "removeIndex": 0,
+        "removed": "мото",
+        "answer": "штани",
+        "options": [
+          "банан",
+          "штани",
+          "книга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "штани ska vara ett självständigt ord; банан och книга är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. motorcykelbyxor med knäskydd. Kontrollera exakt underart och självständig bild/benämning för штани; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "моторукавички",
+      "parts": [
+        "мото",
+        "рукавички"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "motorcykelhandskar med knogskydd",
+      "imageBrief": "motorcykelhandskar med knogskydd",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-267",
+        "answer": "моторукавички",
+        "options": [
+          "крісло-мішок",
+          "моторукавички",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "motorcykelhandskar med knogskydd; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-267",
+        "removeIndex": 0,
+        "removed": "мото",
+        "answer": "рукавички",
+        "options": [
+          "поїзд",
+          "груша",
+          "рукавички"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "рукавички ska vara ett självständigt ord; поїзд och груша är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. motorcykelhandskar med knogskydd. Kontrollera exakt underart och självständig bild/benämning för рукавички; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мотонаколінники",
+      "parts": [
+        "мото",
+        "наколінники"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "motorcykelknäskydd med hårda plattor",
+      "imageBrief": "motorcykelknäskydd med hårda plattor",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-268",
+        "answer": "мотонаколінники",
+        "options": [
+          "крісло-мішок",
+          "фотоальбом",
+          "мотонаколінники"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "motorcykelknäskydd med hårda plattor; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-268",
+        "removeIndex": 0,
+        "removed": "мото",
+        "answer": "наколінники",
+        "options": [
+          "наколінники",
+          "чашка",
+          "кіт"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "наколінники ska vara ett självständigt ord; чашка och кіт är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. motorcykelknäskydd med hårda plattor. Kontrollera exakt underart och självständig bild/benämning för наколінники; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мотобагажник",
+      "parts": [
+        "мото",
+        "багажник"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "bagagehållare på motorcykel",
+      "imageBrief": "bagagehållare på motorcykel",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-269",
+        "answer": "мотобагажник",
+        "options": [
+          "мотобагажник",
+          "крісло-мішок",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "bagagehållare på motorcykel; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-269",
+        "removeIndex": 0,
+        "removed": "мото",
+        "answer": "багажник",
+        "options": [
+          "морква",
+          "багажник",
+          "ложка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "багажник ska vara ett självständigt ord; морква och ложка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. bagagehållare på motorcykel. Kontrollera exakt underart och självständig bild/benämning för багажник; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електроножиці",
+      "parts": [
+        "електро",
+        "ножиці"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk sax med skärblad och motorhus",
+      "imageBrief": "elektrisk sax med skärblad och motorhus",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-270",
+        "answer": "електроножиці",
+        "options": [
+          "вагон-ресторан",
+          "електроножиці",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk sax med skärblad och motorhus; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-270",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "ножиці",
+        "options": [
+          "груша",
+          "черевик",
+          "ножиці"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "ножиці ska vara ett självständigt ord; груша och черевик är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk sax med skärblad och motorhus. Kontrollera exakt underart och självständig bild/benämning för ножиці; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електросковорода",
+      "parts": [
+        "електро",
+        "сковорода"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk stekpanna med sladd och reglage",
+      "imageBrief": "elektrisk stekpanna med sladd och reglage",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-271",
+        "answer": "електросковорода",
+        "options": [
+          "вагон-ресторан",
+          "риба-папуга",
+          "електросковорода"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk stekpanna med sladd och reglage; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-271",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "сковорода",
+        "options": [
+          "сковорода",
+          "поїзд",
+          "шапка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "сковорода ska vara ett självständigt ord; поїзд och шапка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk stekpanna med sladd och reglage. Kontrollera exakt underart och självständig bild/benämning för сковорода; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електронасос",
+      "parts": [
+        "електро",
+        "насос"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk pump med motor och slang",
+      "imageBrief": "elektrisk pump med motor och slang",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-272",
+        "answer": "електронасос",
+        "options": [
+          "електронасос",
+          "вагон-ресторан",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk pump med motor och slang; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-272",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "насос",
+        "options": [
+          "яблуко",
+          "насос",
+          "книга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "насос ska vara ett självständigt ord; яблуко och книга är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk pump med motor och slang. Kontrollera exakt underart och självständig bild/benämning för насос; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електрокотел",
+      "parts": [
+        "електро",
+        "котел"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk väggmonterad värmepanna; котел avser värmepanna",
+      "imageBrief": "elektrisk väggmonterad värmepanna; котел avser värmepanna",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-273",
+        "answer": "електрокотел",
+        "options": [
+          "вагон-ресторан",
+          "електрокотел",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk väggmonterad värmepanna; котел avser värmepanna; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-273",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "котел",
+        "options": [
+          "м'яч",
+          "груша",
+          "котел"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "котел ska vara ett självständigt ord; м'яч och груша är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk väggmonterad värmepanna; котел avser värmepanna. Kontrollera exakt underart och självständig bild/benämning för котел; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електрокип'ятильник",
+      "parts": [
+        "електро",
+        "кип'ятильник"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk doppvärmare med sladd och spiral",
+      "imageBrief": "elektrisk doppvärmare med sladd och spiral",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-274",
+        "answer": "електрокип'ятильник",
+        "options": [
+          "вагон-ресторан",
+          "риба-папуга",
+          "електрокип'ятильник"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk doppvärmare med sladd och spiral; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-274",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "кип'ятильник",
+        "options": [
+          "кип'ятильник",
+          "кіт",
+          "олівець"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "кип'ятильник ska vara ett självständigt ord; кіт och олівець är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk doppvärmare med sladd och spiral. Kontrollera exakt underart och självständig bild/benämning för кип'ятильник; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електролампа",
+      "parts": [
+        "електро",
+        "лампа"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk glödlampa med sockel",
+      "imageBrief": "elektrisk glödlampa med sockel",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-275",
+        "answer": "електролампа",
+        "options": [
+          "електролампа",
+          "вагон-ресторан",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk glödlampa med sockel; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-275",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "лампа",
+        "options": [
+          "банан",
+          "лампа",
+          "стілець"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "лампа ska vara ett självständigt ord; банан och стілець är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk glödlampa med sockel. Kontrollera exakt underart och självständig bild/benämning för лампа; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електросоковижималка",
+      "parts": [
+        "електро",
+        "соковижималка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk juicepress med fruktinmatning",
+      "imageBrief": "elektrisk juicepress med fruktinmatning",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-276",
+        "answer": "електросоковижималка",
+        "options": [
+          "вагон-ресторан",
+          "електросоковижималка",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk juicepress med fruktinmatning; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-276",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "соковижималка",
+        "options": [
+          "шапка",
+          "поїзд",
+          "соковижималка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "соковижималка ska vara ett självständigt ord; шапка och поїзд är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk juicepress med fruktinmatning. Kontrollera exakt underart och självständig bild/benämning för соковижималка; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електровіник",
+      "parts": [
+        "електро",
+        "віник"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk sopborste med roterande borsthuvud",
+      "imageBrief": "elektrisk sopborste med roterande borsthuvud",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-277",
+        "answer": "електровіник",
+        "options": [
+          "вагон-ресторан",
+          "риба-папуга",
+          "електровіник"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk sopborste med roterande borsthuvud; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-277",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "віник",
+        "options": [
+          "віник",
+          "кавун",
+          "черевик"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "віник ska vara ett självständigt ord; кавун och черевик är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk sopborste med roterande borsthuvud. Kontrollera exakt underart och självständig bild/benämning för віник; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електроконвектор",
+      "parts": [
+        "електро",
+        "конвектор"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektriskt konvektorelement med ventilationsgaller",
+      "imageBrief": "elektriskt konvektorelement med ventilationsgaller",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-278",
+        "answer": "електроконвектор",
+        "options": [
+          "електроконвектор",
+          "вагон-ресторан",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektriskt konvektorelement med ventilationsgaller; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-278",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "конвектор",
+        "options": [
+          "чашка",
+          "конвектор",
+          "собака"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "конвектор ska vara ett självständigt ord; чашка och собака är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektriskt konvektorelement med ventilationsgaller. Kontrollera exakt underart och självständig bild/benämning för конвектор; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електрозамок",
+      "parts": [
+        "електро",
+        "замок"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektriskt dörrlås med kabel; замок avser lås, inte slott",
+      "imageBrief": "elektriskt dörrlås med kabel; замок avser lås, inte slott",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-279",
+        "answer": "електрозамок",
+        "options": [
+          "вагон-ресторан",
+          "електрозамок",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektriskt dörrlås med kabel; замок avser lås, inte slott; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-279",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "замок",
+        "options": [
+          "груша",
+          "м'яч",
+          "замок"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "замок ska vara ett självständigt ord; груша och м'яч är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektriskt dörrlås med kabel; замок avser lås, inte slott. Kontrollera exakt underart och självständig bild/benämning för замок; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електродзвінок",
+      "parts": [
+        "електро",
+        "дзвінок"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk ringklocka med knapp och kabel",
+      "imageBrief": "elektrisk ringklocka med knapp och kabel",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-280",
+        "answer": "електродзвінок",
+        "options": [
+          "вагон-ресторан",
+          "риба-папуга",
+          "електродзвінок"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk ringklocka med knapp och kabel; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-280",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "дзвінок",
+        "options": [
+          "дзвінок",
+          "морква",
+          "ліжко"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "дзвінок ska vara ett självständigt ord; морква och ліжко är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. elektrisk ringklocka med knapp och kabel. Kontrollera exakt underart och självständig bild/benämning för дзвінок; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "електроколесо",
+      "parts": [
+        "електро",
+        "колесо"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "hjul med integrerad elektrisk navmotor",
+      "imageBrief": "hjul med integrerad elektrisk navmotor",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-281",
+        "answer": "електроколесо",
+        "options": [
+          "електроколесо",
+          "вагон-ресторан",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "hjul med integrerad elektrisk navmotor; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-281",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "колесо",
+        "options": [
+          "книга",
+          "колесо",
+          "банан"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "колесо ska vara ett självständigt ord; книга och банан är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. hjul med integrerad elektrisk navmotor. Kontrollera exakt underart och självständig bild/benämning för колесо; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "аквагрим",
+      "parts": [
+        "аква",
+        "грим"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "ansiktsmålning med vattenbaserade färger; granska självständigt grimsvar",
+      "imageBrief": "ansiktsmålning med vattenbaserade färger; granska självständigt grimsvar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-282",
+        "answer": "аквагрим",
+        "options": [
+          "автокран",
+          "аквагрим",
+          "електрогітара"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "ansiktsmålning med vattenbaserade färger; granska självständigt grimsvar; автокран och електрогітара är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-282",
+        "removeIndex": 0,
+        "removed": "аква",
+        "answer": "грим",
+        "options": [
+          "поїзд",
+          "яблуко",
+          "грим"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "грим ska vara ett självständigt ord; поїзд och яблуко är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. ansiktsmålning med vattenbaserade färger; granska självständigt grimsvar. Kontrollera exakt underart och självständig bild/benämning för грим; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "аерогриль",
+      "parts": [
+        "аеро",
+        "гриль"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "varmluftsgrill med matbehållare",
+      "imageBrief": "varmluftsgrill med matbehållare",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-283",
+        "answer": "аерогриль",
+        "options": [
+          "вагон-ресторан",
+          "риба-папуга",
+          "аерогриль"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "varmluftsgrill med matbehållare; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-283",
+        "removeIndex": 0,
+        "removed": "аеро",
+        "answer": "гриль",
+        "options": [
+          "гриль",
+          "шкарпетка",
+          "кіт"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "гриль ska vara ett självständigt ord; шкарпетка och кіт är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. varmluftsgrill med matbehållare. Kontrollera exakt underart och självständig bild/benämning för гриль; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "аеросани",
+      "parts": [
+        "аеро",
+        "сани"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "propellerdrivna snösledar",
+      "imageBrief": "propellerdrivna snösledar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-284",
+        "answer": "аеросани",
+        "options": [
+          "аеросани",
+          "крісло-мішок",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "propellerdrivna snösledar; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-284",
+        "removeIndex": 0,
+        "removed": "аеро",
+        "answer": "сани",
+        "options": [
+          "груша",
+          "сани",
+          "ложка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "сани ska vara ett självständigt ord; груша och ложка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. propellerdrivna snösledar. Kontrollera exakt underart och självständig bild/benämning för сани; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "біокамін",
+      "parts": [
+        "біо",
+        "камін"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "bioetanolkamin med brännare",
+      "imageBrief": "bioetanolkamin med brännare",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-285",
+        "answer": "біокамін",
+        "options": [
+          "вагон-ресторан",
+          "біокамін",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "bioetanolkamin med brännare; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-285",
+        "removeIndex": 0,
+        "removed": "біо",
+        "answer": "камін",
+        "options": [
+          "черевик",
+          "яблуко",
+          "камін"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "камін ska vara ett självständigt ord; черевик och яблуко är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. bioetanolkamin med brännare. Kontrollera exakt underart och självständig bild/benämning för камін; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "біотуалет",
+      "parts": [
+        "біо",
+        "туалет"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "fristående portabel biotoalett",
+      "imageBrief": "fristående portabel biotoalett",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-286",
+        "answer": "біотуалет",
+        "options": [
+          "автокран",
+          "електрогітара",
+          "біотуалет"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "fristående portabel biotoalett; автокран och електрогітара är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-286",
+        "removeIndex": 0,
+        "removed": "біо",
+        "answer": "туалет",
+        "options": [
+          "туалет",
+          "поїзд",
+          "банан"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "туалет ska vara ett självständigt ord; поїзд och банан är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. fristående portabel biotoalett. Kontrollera exakt underart och självständig bild/benämning för туалет; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мікрочип",
+      "parts": [
+        "мікро",
+        "чип"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "litet integrerat chip på kretskort",
+      "imageBrief": "litet integrerat chip på kretskort",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-287",
+        "answer": "мікрочип",
+        "options": [
+          "мікрочип",
+          "вагон-ресторан",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "litet integrerat chip på kretskort; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-287",
+        "removeIndex": 0,
+        "removed": "мікро",
+        "answer": "чип",
+        "options": [
+          "груша",
+          "чип",
+          "стілець"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "чип ska vara ett självständigt ord; груша och стілець är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. litet integrerat chip på kretskort. Kontrollera exakt underart och självständig bild/benämning för чип; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мікрокамера",
+      "parts": [
+        "мікро",
+        "камера"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "miniatyrkamera med lins, inte cykelslang",
+      "imageBrief": "miniatyrkamera med lins, inte cykelslang",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-288",
+        "answer": "мікрокамера",
+        "options": [
+          "риба-меч",
+          "мікрокамера",
+          "суп-пюре"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "miniatyrkamera med lins, inte cykelslang; риба-меч och суп-пюре är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-288",
+        "removeIndex": 0,
+        "removed": "мікро",
+        "answer": "камера",
+        "options": [
+          "морква",
+          "м'яч",
+          "камера"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "камера ska vara ett självständigt ord; морква och м'яч är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. miniatyrkamera med lins, inte cykelslang. Kontrollera exakt underart och självständig bild/benämning för камера; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мікроробот",
+      "parts": [
+        "мікро",
+        "робот"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "mycket liten robot bredvid storleksreferens",
+      "imageBrief": "mycket liten robot bredvid storleksreferens",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-289",
+        "answer": "мікроробот",
+        "options": [
+          "вагон-ресторан",
+          "риба-папуга",
+          "мікроробот"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "mycket liten robot bredvid storleksreferens; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-289",
+        "removeIndex": 0,
+        "removed": "мікро",
+        "answer": "робот",
+        "options": [
+          "робот",
+          "яблуко",
+          "шапка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "робот ska vara ett självständigt ord; яблуко och шапка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. mycket liten robot bredvid storleksreferens. Kontrollera exakt underart och självständig bild/benämning för робот; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "телекамера",
+      "parts": [
+        "теле",
+        "камера"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "professionell tv-kamera på stativ",
+      "imageBrief": "professionell tv-kamera på stativ",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-290",
+        "answer": "телекамера",
+        "options": [
+          "телекамера",
+          "риба-меч",
+          "суп-пюре"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "professionell tv-kamera på stativ; риба-меч och суп-пюре är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-290",
+        "removeIndex": 0,
+        "removed": "теле",
+        "answer": "камера",
+        "options": [
+          "груша",
+          "камера",
+          "ложка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "камера ska vara ett självständigt ord; груша och ложка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. professionell tv-kamera på stativ. Kontrollera exakt underart och självständig bild/benämning för камера; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "телестудія",
+      "parts": [
+        "теле",
+        "студія"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "tv-studio med studiobelysning, студія avser inspelningslokal",
+      "imageBrief": "tv-studio med studiobelysning, студія avser inspelningslokal",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-291",
+        "answer": "телестудія",
+        "options": [
+          "риба-меч",
+          "телестудія",
+          "суп-пюре"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "tv-studio med studiobelysning, студія avser inspelningslokal; риба-меч och суп-пюре är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-291",
+        "removeIndex": 0,
+        "removed": "теле",
+        "answer": "студія",
+        "options": [
+          "черевик",
+          "кавун",
+          "студія"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "студія ska vara ett självständigt ord; черевик och кавун är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. tv-studio med studiobelysning, студія avser inspelningslokal. Kontrollera exakt underart och självständig bild/benämning för студія; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "авіамодель",
+      "parts": [
+        "авіа",
+        "модель"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "modellflygplan i miniatyr; модель avser modellföremål",
+      "imageBrief": "modellflygplan i miniatyr; модель avser modellföremål",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-292",
+        "answer": "авіамодель",
+        "options": [
+          "крісло-мішок",
+          "фотоальбом",
+          "авіамодель"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "modellflygplan i miniatyr; модель avser modellföremål; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-292",
+        "removeIndex": 0,
+        "removed": "авіа",
+        "answer": "модель",
+        "options": [
+          "модель",
+          "кіт",
+          "чашка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "модель ska vara ett självständigt ord; кіт och чашка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. modellflygplan i miniatyr; модель avser modellföremål. Kontrollera exakt underart och självständig bild/benämning för модель; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "авіадвигун",
+      "parts": [
+        "авіа",
+        "двигун"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "flygplansmotor med turbinblad",
+      "imageBrief": "flygplansmotor med turbinblad",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-293",
+        "answer": "авіадвигун",
+        "options": [
+          "авіадвигун",
+          "крісло-мішок",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "flygplansmotor med turbinblad; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-293",
+        "removeIndex": 0,
+        "removed": "авіа",
+        "answer": "двигун",
+        "options": [
+          "банан",
+          "двигун",
+          "книга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "двигун ska vara ett självständigt ord; банан och книга är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. flygplansmotor med turbinblad. Kontrollera exakt underart och självständig bild/benämning för двигун; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мініпринтер",
+      "parts": [
+        "міні",
+        "принтер"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "liten portabel skrivare med utmatat papper",
+      "imageBrief": "liten portabel skrivare med utmatat papper",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-294",
+        "answer": "мініпринтер",
+        "options": [
+          "вагон-ресторан",
+          "мініпринтер",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "liten portabel skrivare med utmatat papper; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-294",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "принтер",
+        "options": [
+          "яблуко",
+          "черевик",
+          "принтер"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "принтер ska vara ett självständigt ord; яблуко och черевик är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. liten portabel skrivare med utmatat papper. Kontrollera exakt underart och självständig bild/benämning för принтер; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мініпроєктор",
+      "parts": [
+        "міні",
+        "проєктор"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "liten portabel projektor med synlig lins",
+      "imageBrief": "liten portabel projektor med synlig lins",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-295",
+        "answer": "мініпроєктор",
+        "options": [
+          "вагон-ресторан",
+          "риба-папуга",
+          "мініпроєктор"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "liten portabel projektor med synlig lins; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-295",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "проєктор",
+        "options": [
+          "проєктор",
+          "собака",
+          "ложка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "проєктор ska vara ett självständigt ord; собака och ложка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. liten portabel projektor med synlig lins. Kontrollera exakt underart och självständig bild/benämning för проєктор; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мініпилосос",
+      "parts": [
+        "міні",
+        "пилосос"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "liten bordsdammsugare för smulor",
+      "imageBrief": "liten bordsdammsugare för smulor",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-296",
+        "answer": "мініпилосос",
+        "options": [
+          "мініпилосос",
+          "вагон-ресторан",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "liten bordsdammsugare för smulor; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-296",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "пилосос",
+        "options": [
+          "груша",
+          "пилосос",
+          "шапка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "пилосос ska vara ett självständigt ord; груша och шапка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. liten bordsdammsugare för smulor. Kontrollera exakt underart och självständig bild/benämning för пилосос; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мінідуховка",
+      "parts": [
+        "міні",
+        "духовка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "liten bänkugn med lucka och galler",
+      "imageBrief": "liten bänkugn med lucka och galler",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-297",
+        "answer": "мінідуховка",
+        "options": [
+          "вагон-ресторан",
+          "мінідуховка",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "liten bänkugn med lucka och galler; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-297",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "духовка",
+        "options": [
+          "м'яч",
+          "олівець",
+          "духовка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "духовка ska vara ett självständigt ord; м'яч och олівець är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. liten bänkugn med lucka och galler. Kontrollera exakt underart och självständig bild/benämning för духовка; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мінібульдозер",
+      "parts": [
+        "міні",
+        "бульдозер"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "kompakt bulldozer med schaktblad",
+      "imageBrief": "kompakt bulldozer med schaktblad",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-298",
+        "answer": "мінібульдозер",
+        "options": [
+          "крісло-мішок",
+          "фотоальбом",
+          "мінібульдозер"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "kompakt bulldozer med schaktblad; крісло-мішок och фотоальбом är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-298",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "бульдозер",
+        "options": [
+          "бульдозер",
+          "банан",
+          "чашка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "бульдозер ska vara ett självständigt ord; банан och чашка är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. kompakt bulldozer med schaktblad. Kontrollera exakt underart och självständig bild/benämning för бульдозер; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мініглобус",
+      "parts": [
+        "міні",
+        "глобус"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "liten jordglob på stativ",
+      "imageBrief": "liten jordglob på stativ",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-299",
+        "answer": "мініглобус",
+        "options": [
+          "мініглобус",
+          "автокран",
+          "електрогітара"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "liten jordglob på stativ; автокран och електрогітара är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-299",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "глобус",
+        "options": [
+          "черевик",
+          "глобус",
+          "морква"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "глобус ska vara ett självständigt ord; черевик och морква är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. liten jordglob på stativ. Kontrollera exakt underart och självständig bild/benämning för глобус; avvisa synonym- och betydelseförväxling."
+    },
+    {
+      "word": "мініклавіатура",
+      "parts": [
+        "міні",
+        "клавіатура"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "litet fysiskt datortangentbord",
+      "imageBrief": "litet fysiskt datortangentbord",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1346-300",
+        "answer": "мініклавіатура",
+        "options": [
+          "вагон-ресторан",
+          "мініклавіатура",
+          "риба-папуга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "litet fysiskt datortangentbord; вагон-ресторан och риба-папуга är andra helhetsbegrepp."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1346-300",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "клавіатура",
+        "options": [
+          "яблуко",
+          "риба",
+          "клавіатура"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "клавіатура ska vara ett självständigt ord; яблуко och риба är andra konkreta begrepp."
+      },
+      "audioReview": "Native uk-UA måste kontrollera uttal, betoning och uppläsning av morfemgräns; bunden förled får aldrig bli facit. Ingen TTS provlyssnad.",
+      "imageReview": "Ingen ny bild. litet fysiskt datortangentbord. Kontrollera exakt underart och självständig bild/benämning för клавіатура; avvisa synonym- och betydelseförväxling."
+    }
+  ]
+}
