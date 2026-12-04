@@ -151,6 +151,7 @@ require('./danish-170.cjs').apply(bank);
 require('./danish-171.cjs').apply(bank);
 require('./danish-172.cjs').apply(bank);
 require('./apply-nb-da-clue-repairs.cjs').apply(bank);
+const commonSignClues = require('../content/source/swedish-common-sign-clues.json');
 const { commonSignCards } = loadTS('src/content/media.ts');
 for (const card of commonSignCards) {
  const mediaId = 'sv-word-sign.' + card.word;
@@ -166,8 +167,7 @@ for (const card of commonSignCards) {
   categoryIds: ['legacy-5465636b656e737072c3a56b2056616e6c696761'],
   displayWord: card.word,
   acceptedAnswers: [card.word],
-  hint: card.clue,
-  vagueHint: 'Titta på handformen och rörelsen i teckenbilden.',
+  ...commonSignClues[card.word],
   difficulty: 'easy',
   exerciseType: 'swedish-sign',
   exerciseKey: 'swedish-sign.' + card.word,
@@ -177,6 +177,13 @@ for (const card of commonSignCards) {
   requiredMediaId: mediaId,
   partOfSpeech: card.partOfSpeech,
  });
+}
+for (const entry of bank.entries) {
+ if (entry.exerciseType !== 'swedish-sign' || entry.requiredMediaId !== 'sv-word-sign.' + entry.displayWord) continue;
+ const clues = commonSignClues[entry.displayWord];
+ if (!clues) continue;
+ if (entry.language === 'sv') Object.assign(entry, clues);
+ else entry.hintTranslations = { ...entry.hintTranslations, sv: clues };
 }
 assertValid(bank);
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
