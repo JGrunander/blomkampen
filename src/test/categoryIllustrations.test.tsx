@@ -13,7 +13,10 @@ it('resolves all 15 categories by stable ID in every available language', () => 
       const {container,unmount}=render(<CategoryLabel categoryKey={'id:'+category.id} label={label}/>);
       expect(container.querySelector('svg')?.getAttribute('data-category-icon')).toBe(key);
       expect(container.textContent?.trim()).toBe(label.replace(/^[^\p{L}\p{N}]+/u,'').trim());
-      expect(container.querySelector('svg')?.style.width).toBe('1em');
+      // The bespoke three-block Saker icon was deliberately given a wider
+      // inline box when the compact clue card was introduced; atlas icons
+      // keep the original square box.
+      expect(container.querySelector('svg')?.style.width).toBe(key === 'Saker' ? '1.35em' : '1em');
       unmount();
     }
   }
