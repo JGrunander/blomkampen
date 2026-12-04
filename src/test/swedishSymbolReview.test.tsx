@@ -11,8 +11,15 @@ it.each(['simbassäng','badboll','gaffel','kastrull'])('renders the reviewed con
  expect(img.getAttribute('src')).toBe(swedishPictureOverrides[word]);expect(img.getAttribute('alt')).toBe('');expect(img.getAttribute('aria-hidden')).toBe('true');expect(container.textContent).toBe('');
  const svg=readFileSync('public'+swedishPictureOverrides[word],'utf8');expect(svg).toContain('viewBox="0 0 96 96"');expect(svg).not.toMatch(/<text|<script|<foreignObject|href=/);
 });
-it('keeps all300 legacy words and their compound/sound parts unchanged',()=>{
- const report=JSON.parse(readFileSync('docs/content-review/sound-play-sv-09.json','utf8'));expect(soundPlayWords).toEqual(report.sourcePairs);expect(soundPlayWords).toHaveLength(300);
+it('keeps all 300 legacy words and sound parts, applying only the later reviewed lamb and forest symbols',()=>{
+ const report=JSON.parse(readFileSync('docs/content-review/sound-play-sv-09.json','utf8'));
+ const replacements: Record<string, readonly [string,string]> = {lamm:['🐑🌱','🐑'],skog:['🌲🌲','🌲']};
+ const changed:string[]=[];
+ const expected=report.sourcePairs.map((row:[string,string,...string[]])=>{
+  const replacement=replacements[row[0]];if(!replacement)return row;
+  expect(row[1]).toBe(replacement[0]);changed.push(row[0]);return [row[0],replacement[1],...row.slice(2)];
+ });
+ expect(changed.sort()).toEqual(['lamm','skog']);expect(soundPlayWords).toEqual(expected);expect(soundPlayWords).toHaveLength(300);
 });
 it('does not put ambiguous animal or basket families together in any memory round',()=>{
  for(const [a,b]of [['får','lamm'],['hjort','ren'],['korg','svampkorg']])expect(soundPictureContrastKey(a)).toBe(soundPictureContrastKey(b));
