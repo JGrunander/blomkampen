@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar sjuttio befintliga ord: 50 Lätt, 14 Medel och 6 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De sjuttio svenska motsvarigheterna finns sedan tidigare. De 20 senast tillagda orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 50-ordspiloten.
+Piloten omfattar 125 befintliga ord: 50 Lätt, 53 Medel och 22 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 125 svenska motsvarigheterna finns sedan tidigare. De 55 senast tillagda orden återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 70-ordspiloten.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -89,7 +89,69 @@ AI-språkgranskning 4 december 2026 enligt användarens beslut. Den gamla batche
 | `is.ordinary.11.11` UNGI | KYCKLING | Maskulinum; här nykläckt unge av höna. |
 | `is.ordinary.11.19` UGLA | UGGLA | Femininum; rovfågel med stora framåtriktade ögon. |
 
-Sammanlagt är 70 facit och 280 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 50 behåller sina tidigare dokumenterade belägg och produktionsbevis; de 20 tillagda posterna följer källbankens sparade formbeslut och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+## Utökning med 55 redan författade substantiv från block 01–02
+
+AI-språkgranskning 4 december 2026 enligt användarens beslut. Varje facit har jämförts med sin publicerade svenska vocabulary-post. Grundform, stavning, ordklass, genus där det finns, nivå, direkt och vag ledtråd samt den avsedda konkreta betydelsen har bedömts individuellt. Källbankens exakta isländska och svenska ledtrådstexter bevaras; tabellen dokumenterar utfallet per stabilt ID. Fyra separata poster i block 02 — BLÝANTUR, PAPPÍR, APPELSÍNA och SYKUR — ingår inte eftersom aktuell katalog saknar en entydig svensk vocabulary-länk.
+
+| Isländskt ID och facit | Svenskt facit | Nivå | Individuell granskningsstatus |
+| --- | --- | --- | --- |
+| `is.ordinary.01.01` KÖTTUR | KATT | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.02` HUNDUR | HUND | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.03` HESTUR | HÄST | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.04` FISKUR | FISK | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.05` HÆNA | HÖNA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.08` KÝR | KO | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.09` SVÍN | GRIS | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.10` ÖND | ANKA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.14` VATN | VATTEN | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.16` TUNGL | MÅNE | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.17` TRÉ | TRÄD | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.18` BLÓM | BLOMMA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.19` STEINN | STEN | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.20` SKÝ | MOLN | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.21` REGN | REGN | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.22` SNJÓR | SNÖ | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.23` BRAUÐ | BRÖD | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.01.24` MJÓLK | MJÖLK | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.01` HÖFUÐ | HUVUD | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.03` AUGA | ÖGA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.04` EYRA | ÖRA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.06` MUNNUR | MUN | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.07` TÖNN | TAND | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.08` TUNGA | TUNGA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.09` HÖND | HAND | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.10` FÓTUR | FOT | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.11` HURÐ | DÖRR | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.12` GLUGGI | FÖNSTER | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.13` BORÐ | BORD | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.14` STÓLL | STOL | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.17` KLUKKA | KLOCKA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.18` SPEGILL | SPEGEL | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.19` SKÓLI | SKOLA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.21` PENNI | PENNA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.23` TASKA | VÄSKA | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.24` REGNHLÍF | PARAPLY | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.27` OSTUR | OST | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.28` SMJÖR | SMÖR | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.30` KARTAFLA | POTATIS | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.31` GULRÓT | MOROT | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.32` VÖRUBÍLL | LASTBIL | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.33` BÍLL | BIL | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.34` REIÐHJÓL | CYKEL | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.35` BÁTUR | BÅT | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.36` FLUGVÉL | FLYGPLAN | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.38` BOLTI | BOLL | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.39` GLAS | GLAS | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.40` DISKUR | TALLRIK | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.41` BRÚÐA | DOCKA | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.42` BANGSI | NALLE | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.43` PÚSLUSPIL | PUSSEL | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.44` STROKLEÐUR | SUDD | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.46` TÖLVA | DATOR | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.47` MYNDAVÉL | KAMERA | Svår | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+| `is.ordinary.02.48` BAKPOKI | RYGGSÄCK | Medel | Substantiv; konkret betydelse och två skilda barnanpassade ledtrådar godkända. |
+
+Sammanlagt är 125 facit och 500 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 70 behåller sina tidigare dokumenterade belägg och produktionsbevis; de 55 tillagda posterna följer källbankens sparade formbeslut och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
