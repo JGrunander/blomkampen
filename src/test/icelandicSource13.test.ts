@@ -28,7 +28,7 @@ it('keeps all candidates,levels,clues and dated source evidence intact',()=>{
  expect(result.candidateEntries).toBe(316);expect(result.vocabularyCandidates).toBe(280);expect(result.grammarCandidates).toBe(36);expect(result.candidateCluePairs).toBe(4108);
  expect(result.primaryEvidenceSupplement.facts).toBe(19);
  expect(result.sourceLexicalBeforeSupplement.noun).toEqual({candidates:192,primaryEvidence:47,open:145});
- expect(result.lexical).toEqual({noun:{candidates:192,primaryEvidence:61,open:131},verb:{candidates:32,primaryEvidence:25,open:7},adjective:{candidates:56,primaryEvidence:25,open:31}});
+ expect(result.lexical).toEqual({noun:{candidates:192,primaryEvidence:61,open:131},verb:{candidates:32,primaryEvidence:25,open:7},adjective:{candidates:56,primaryEvidence:33,open:23}});
  expect(result.unacceptedEasyVocabularyAnswers).toBe(52);expect(result.targetAccepted).toBe(false);expect(result.publishedIcelandicEntries).toBe(0);
 });
 it('rejects duplicate or already-counted evidence',()=>{

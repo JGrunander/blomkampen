@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar 229 befintliga ord: 51 Lätt, 100 Medel och 78 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 229 svenska motsvarigheterna finns sedan tidigare. De 15 senast tillagda adjektiven återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 214-ordspiloten.
+Piloten omfattar 237 befintliga ord: 51 Lätt, 101 Medel och 85 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 237 svenska motsvarigheterna finns sedan tidigare. De 23 senast tillagda adjektiven återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 214-ordspiloten.
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -276,9 +276,20 @@ AI-språkgranskning 4 december 2026 enligt användarens beslut. De 15 posterna h
 | `is.ordinary.08.16` HRÆDDUR | `shared.feeling.scared` RÄDD | Svår | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
 | `is.ordinary.08.18` SVANGUR | `shared.feeling.hungry` HUNGRIG | Medel | Positiv, stark maskulin nominativ singular; isländsk form, svensk peer, två isländska och två svenska ledtrådar samt 13 svarsformsinstruktioner granskade. |
 
-Följande åtta självständiga rader ligger kvar parkerade och räknas inte i leveransen eftersom källgranskningen fortfarande har `primarySelectedFormRead=false`: `is.ordinary.08.14` LITRÍKUR, `is.ordinary.08.17` ÞREYTTUR, `is.ordinary.08.19` ÞYRSTUR, `is.ordinary.08.20` SPENNTUR, `is.ordinary.08.21` ÖFUNDSJÚKUR, `is.ordinary.08.22` STOLTUR, `is.ordinary.08.23` TAUGAÓSTYRKUR, `is.ordinary.08.24` ÞAKKLÁTUR. Nästa åtgärd för dem är separat formbekräftelse före aktivering.
+De åtta tidigare parkerade adjektiven har därefter fått separat form- och betydelsebekräftelse. Källorna nedan bekräftar den valda positiva, starka maskulina nominativformen och den betydelse som används i elevledtrådarna. Den dokumenterade AI-granskningen är språkacceptansen enligt användarbeslutet; `independentNativeAcceptance` lämnas fortsatt `false` och påstår ingen separat modersmålsgranskare.
 
-Sammanlagt är 229 facit och 916 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 214 behåller sina dokumenterade belägg och produktionsbevis; de 15 tillagda adjektiven följer källbankens sparade formbeslut, de explicita svarsformsinstruktionerna och den deterministiska importen. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+| Isländskt ID och facit | Svensk publicerad peer | Nivå och språkbelägg |
+| --- | --- | --- |
+| `is.ordinary.08.14` LITRÍKUR | `legacy.sv.0074` FÄRGGLAD | Svår; [språkbelägg](https://yrda.is/e/colourful/lo) och båda isländska/svenska ledtrådsparen granskade. |
+| `is.ordinary.08.17` ÞREYTTUR | `legacy.sv.0545` TRÖTT | Svår; [språkbelägg](https://yrda.is/e/tired/lo) och båda isländska/svenska ledtrådsparen granskade. |
+| `is.ordinary.08.19` ÞYRSTUR | `legacy.sv.0547` TÖRSTIG | Svår; [språkbelägg](https://yrda.is/e/thirsty/lo) och båda isländska/svenska ledtrådsparen granskade. |
+| `is.ordinary.08.20` SPENNTUR | `legacy.sv.0550` FÖRVÄNTANSFULL | Svår; [språkbelägg](https://yrda.is/spenntur/lo) och båda isländska/svenska ledtrådsparen granskade. |
+| `is.ordinary.08.21` ÖFUNDSJÚKUR | `legacy.sv.0551` AVUNDSJUK | Svår; [språkbelägg](https://yrda.is/e/jealous/lo) och båda isländska/svenska ledtrådsparen granskade. |
+| `is.ordinary.08.22` STOLTUR | `legacy.sv.0552` STOLT | Medel; [språkbelägg](https://yrda.is/stoltur/lo) och båda isländska/svenska ledtrådsparen granskade. |
+| `is.ordinary.08.23` TAUGAÓSTYRKUR | `legacy.sv.0553` NERVÖS | Svår; [språkbelägg](https://islex.arnastofnun.is/is/leit/tauga%C3%B3styrkur?vefir_valmynd_onnur_sofn=islenskordabok.arnastofnun.is) och båda isländska/svenska ledtrådsparen granskade. |
+| `is.ordinary.08.24` ÞAKKLÁTUR | `legacy.sv.0557` TACKSAM | Svår; [språkbelägg](https://islex.arnastofnun.is/no/ord/46733) och båda isländska/svenska ledtrådsparen granskade. |
+
+Sammanlagt är 237 facit och 948 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 214 behåller sina dokumenterade belägg och produktionsbevis; de 23 tillagda adjektiven följer källbankens sparade formbeslut, de explicita svarsformsinstruktionerna och den deterministiska importen. Med de 11 redan publicerade grammatikposterna blir den isländska runtime-kön 248 ID; omvänd riktning innehåller 237 vocabulary-ID. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 

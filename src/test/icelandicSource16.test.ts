@@ -71,7 +71,7 @@ it('audits all four grammar blocks with current evidence without duplicate IDs o
  const sources=[s1,s2,s3,s4,s6,s7,s8,s9,s11,s14,s15];
  const result=auditWithEvidence(publishedCatalog,sources,[oldGrammar,previousGrammar,s12,s5],[evidence]);
  expect(result.candidateEntries).toBe(392);expect(result.vocabularyCandidates).toBe(344);expect(result.grammarCandidates).toBe(48);expect(result.candidateCluePairs).toBe(5096);expect(result.grammarLedger).toHaveLength(48);expect(result.unacceptedEasyVocabularyAnswers).toBe(62);
- expect(result.lexical).toEqual({noun:{candidates:256,primaryEvidence:68,open:188},verb:{candidates:32,primaryEvidence:25,open:7},adjective:{candidates:56,primaryEvidence:25,open:31}});
+ expect(result.lexical).toEqual({noun:{candidates:256,primaryEvidence:68,open:188},verb:{candidates:32,primaryEvidence:25,open:7},adjective:{candidates:56,primaryEvidence:33,open:23}});
  expect(()=>auditWithEvidence(publishedCatalog,sources,[oldGrammar,previousGrammar,s12,s5,s5],[evidence])).toThrow();
 });
 it('retains syncretic STÓR and the irregular BROSTI without invented suffixes',()=>{
