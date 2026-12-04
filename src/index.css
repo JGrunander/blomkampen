@@ -2296,3 +2296,8 @@ button.round-graphite:hover { background: #373841; color: white; }
     padding-block: clamp(18px, 3dvh, 26px);
   }
 }
+
+/* Sharpen the scanned outlines only in the hand alphabet zoom dialog. */
+[data-testid="sign-image-zoom"] > img[src^="/sign-language/alphabet/"] {
+  filter: contrast(1.4) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22sharpen%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeConvolveMatrix%20order%3D%223%22%20kernelMatrix%3D%220%20-.2%200%20-.2%201.8%20-.2%200%20-.2%200%22%20edgeMode%3D%22duplicate%22%20preserveAlpha%3D%22true%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#sharpen");
+}
