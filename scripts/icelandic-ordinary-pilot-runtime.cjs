@@ -1,5 +1,8 @@
 const assert = require('node:assert/strict');
 const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
+const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
+const grammarSource = require('../content/source/icelandic-10.json');
+const icelandicAlphabet = require('../content/source/icelandic-07.json').alphabet;
 const baseLevels = require('../src/content/word-levels.json');
 const icelandicPilotExpansion = require('../src/content/word-levels-icelandic-pilot-expansion.json');
 const levels = {...baseLevels, is: {...baseLevels.is, ...icelandicPilotExpansion.is}};
@@ -24,7 +27,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
 
   const swedishEntries = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
   const categories = new Map(catalogue.categories.map(category => [category.id, category]));
-  return proposals.additions.map(({after: entry}) => {
+  const vocabularyRows = proposals.additions.map(({after: entry}) => {
     const peer = swedishEntries.get(entry.translationEntryIds.sv);
     assert(peer?.reviewStatus === 'published' && peer.exerciseType === 'vocabulary', entry.entryId);
     assert.deepEqual(levels.is[entry.entryId], {word:entry.displayWord,level:entry.difficulty}, entry.entryId);
@@ -43,6 +46,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       category: category.labels.sv,
       partOfSpeech: entry.partOfSpeech,
       level: entry.difficulty,
+      exerciseType: 'vocabulary',
       ...(entry.answerFormInstructions && {answerFormInstructions: entry.answerFormInstructions}),
       hints: {
         is: {hint: entry.hint, vagueHint: entry.vagueHint},
@@ -50,6 +54,42 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       },
     };
   });
+
+  const stagedEntries = proposals.additions.map(({after}) => after);
+  const stagedIds = new Set(stagedEntries.map(entry => entry.entryId));
+  const runtimeRows = grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId));
+  const runtimeGrammarSource = {
+    ...grammarSource,
+    rows: runtimeRows,
+    stagedEntries: runtimeRows.length,
+    newNativePairs: runtimeRows.length,
+    newSupportPairs: runtimeRows.length * (grammarSource.clueLocales.length - 1),
+    sourcePairs: runtimeRows.length * grammarSource.clueLocales.length,
+  };
+  const grammar = compileGrammar(runtimeGrammarSource, {
+    entries: stagedEntries,
+    clueLocales: grammarSource.clueLocales,
+    languageDefinition: {alphabet: icelandicAlphabet},
+  }, catalogue);
+  assert.equal(grammar.entries.length, 11);
+  const grammarRows = grammar.entries.map(entry => {
+    const category = categories.get(entry.categoryIds[0]);
+    assert(category?.labels.sv, entry.entryId);
+    return {
+      entryId: entry.entryId,
+      answer: entry.displayWord,
+      categoryIds: entry.categoryIds,
+      category: category.labels.sv,
+      partOfSpeech: entry.partOfSpeech,
+      level: entry.difficulty,
+      exerciseType: 'grammar-completion',
+      hints: {
+        is: {hint: entry.hint, vagueHint: entry.vagueHint},
+        sv: entry.hintTranslations.sv,
+      },
+    };
+  });
+  return [...vocabularyRows, ...grammarRows];
 }
 
 module.exports = {buildIcelandicOrdinaryPilot};

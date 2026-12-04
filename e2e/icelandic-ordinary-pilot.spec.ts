@@ -2,7 +2,7 @@ import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
 type Level = 'easy'|'medium'|'hard';
-type PilotRow = {entryId:string;answer:string;swedishId:string;swedishAnswer:string;level:Level;answerFormInstructions?:Partial<Record<'is'|'sv',string>>;hints:Record<'is'|'sv',{hint:string;vagueHint:string}>};
+type PilotRow = {entryId:string;answer:string;swedishId?:string;swedishAnswer?:string;level:Level;exerciseType:'vocabulary'|'grammar-completion';answerFormInstructions?:Partial<Record<'is'|'sv',string>>;hints:Record<'is'|'sv',{hint:string;vagueHint:string}>};
 type WordLevels = {sv:Record<string,{level:Level}>};
 
 type Speech = {text:string;lang:string};
@@ -14,7 +14,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(229);
+    expect(bank).toHaveLength(240);
+    const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 240 : 229);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -64,14 +66,14 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     if (await settings.getAttribute('aria-expanded') === 'true') await settings.click();
 
     const readId = () => active.getAttribute('data-pilot-entry-id');
-    const findRow = (id:string|null) => bank.find(row => (wordsInIcelandic ? row.entryId : row.swedishId) === id);
+    const findRow = (id:string|null) => playableBank.find(row => (wordsInIcelandic ? row.entryId : row.swedishId) === id);
     const stableIds = new Set<string>();
-    for (let round=0; round<bank.length*2 && stableIds.size<bank.length; round++) {
+    for (let round=0; round<playableBank.length*2 && stableIds.size<playableBank.length; round++) {
       const current = await readId();
       const row = findRow(current);
       expect(row).toBeTruthy();
       stableIds.add(current!);
-      if (stableIds.size < bank.length) {
+      if (stableIds.size < playableBank.length) {
         await page.getByRole('button',{name:'Nytt ord',exact:true}).click();
         await expect.poll(async () => {
           const next = await readId();
@@ -79,7 +81,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
         }).not.toBeNull();
       }
     }
-    expect([...stableIds].sort()).toEqual(bank.map(row => wordsInIcelandic ? row.entryId : row.swedishId).sort());
+    expect([...stableIds].sort()).toEqual(playableBank.map(row => wordsInIcelandic ? row.entryId : row.swedishId!).sort());
 
     let row = findRow(await readId())!;
     if (wordsInIcelandic && new Set(row.answer).size === 1) {
@@ -104,7 +106,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     const difficulty = page.getByRole('button',{name:/Ändra svårighetsgrad/});
     if (!(await difficulty.isVisible())) await settings.click();
     await difficulty.click();
-    const availableLevels = new Set(bank.map(item => wordsInIcelandic ? item.level : levels.sv[item.swedishId].level));
+    const availableLevels = new Set(playableBank.map(item => wordsInIcelandic ? item.level : levels.sv[item.swedishId!].level));
     for (const [label,level] of [['Lätt','easy'],['Medel','medium'],['Svår','hard']] as const) {
       await expect(page.getByRole('button',{name:label,exact:true}))[availableLevels.has(level) ? 'toBeEnabled' : 'toBeDisabled']();
     }
@@ -112,7 +114,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     await page.keyboard.press('Escape');
     await expect(clue).toHaveText(pair.vagueHint);
 
-    const answer = wordsInIcelandic ? row.answer : row.swedishAnswer;
+    const answer = wordsInIcelandic ? row.answer : row.swedishAnswer!;
     const unguessedLetters = Array.from(new Set(answer));
     if (wordsInIcelandic) {
       const firstLetter = page.getByRole('button',{name:unguessedLetters.shift()!,exact:true});
@@ -141,6 +143,6 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     await result.getByRole('button',{name:'Nästa',exact:true}).click();
     await expect(result).toBeHidden();
     await expect.poll(readId).not.toBe(beforeNext);
-    console.log(`Matched ${stableIds.size} stable IDs on ${route}, sample ${row.entryId}/${row.swedishId}.`);
+    console.log(`Matched ${stableIds.size} stable IDs on ${route}, sample ${row.entryId}/${row.swedishId ?? 'grammar'}.`);
   });
 }
