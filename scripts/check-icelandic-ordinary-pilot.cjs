@@ -262,3 +262,24 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
   assert.deepEqual(repeat.pendingAnswerForms, proposal.pendingAnswerForms);
   assert.deepEqual(repeat.unchanged, [...links.entryIds].sort());
 });
+
+
+test('the runtime keeps 229 vocabulary rows and adds the 12 reviewed Icelandic grammar rows', () => {
+  const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
+  const grammarSource = require('../content/source/icelandic-10.json');
+  const rows = buildIcelandicOrdinaryPilot(catalogue);
+  assert.equal(rows.length, 241);
+  assert.equal(rows.filter(row => row.exerciseType === 'vocabulary').length, 229);
+  const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
+  assert.equal(grammar.length, 12);
+  assert.deepEqual(grammar.map(row => row.entryId), grammarSource.rows.map(row => row.entryId));
+  for (const [index, row] of grammar.entries()) {
+    const source = grammarSource.rows[index];
+    assert.equal(row.answer, source.displayWord);
+    assert.equal(row.level, source.level);
+    assert.equal(row.partOfSpeech, source.partOfSpeech);
+    assert.equal(row.swedishId, undefined);
+    assert.equal(row.swedishAnswer, undefined);
+    assert.deepEqual(row.hints, {is: source.pairs.is, sv: source.pairs.sv});
+  }
+});
