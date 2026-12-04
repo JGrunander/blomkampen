@@ -116,6 +116,12 @@ const swedishIds = [
   'legacy.sv.0043',
   'legacy.sv.0044',
   'legacy.sv.0045',
+  'legacy.sv.0060', 'legacy.sv.0061', 'legacy.sv.0063', 'legacy.sv.0064',
+  'legacy.sv.0065', 'legacy.sv.0066', 'legacy.sv.0067', 'legacy.sv.0068',
+  'legacy.sv.0069', 'legacy.sv.0070', 'legacy.sv.0072', 'legacy.sv.0073',
+  'legacy.sv.0543', 'legacy.sv.0544', 'legacy.sv.0546', 'legacy.sv.0074',
+  'legacy.sv.0545', 'legacy.sv.0547', 'legacy.sv.0550', 'legacy.sv.0551',
+  'legacy.sv.0552', 'legacy.sv.0553', 'legacy.sv.0557',
   'legacy.sv.0158',
   'legacy.sv.0164',
   'legacy.sv.0165',
@@ -145,7 +151,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 263 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 304 Icelandic pilot IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -203,9 +209,9 @@ test('the 263 Icelandic pilot IDs retain their Swedish peers, levels and both cl
   }
 });
 
-test('the 21 existing Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
+test('the 62 reviewed Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
   const links = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
-  const linkSources = ['03', '04', '06'].map(block => ({
+  const linkSources = ['03', '04', '06', '14', '15', '18', '19', '22'].map(block => ({
     sourcePath: `content/source/icelandic-${block}.json`,
     rows: require(`../content/source/icelandic-${block}.json`).rows,
   }));
@@ -216,8 +222,18 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
   assert.equal(proposal.clueChanges.length, links.entryIds.length);
   assert.equal(proposal.translationLinkChanges.length, links.entryIds.length);
   const forms = new Map(proposal.pendingAnswerForms.map(form => [form.entryId, form]));
-  assert.equal(forms.size, 20);
+  assert.equal(forms.size, 32);
   assert.equal(forms.get('is.ordinary.03.26').fields.verbForm, 'infinitive');
+  assert.equal(forms.get('is.ordinary.03.02').fields.verbForm, 'infinitive');
+  assert.deepEqual({
+    grammaticalCase: forms.get('is.ordinary.04.30').fields.grammaticalCase,
+    adjectiveDegree: forms.get('is.ordinary.04.30').fields.adjectiveDegree,
+    adjectiveInflection: forms.get('is.ordinary.04.30').fields.adjectiveInflection,
+  }, {
+    grammaticalCase: 'nominative',
+    adjectiveDegree: 'positive',
+    adjectiveInflection: 'strong',
+  });
   const weak = sourceById.get('is.ordinary.04.27');
   assert.equal(weak.displayWord, 'VEIKUR');
   assert.equal(weak.level, 'medium');
@@ -260,7 +276,10 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
     assert.equal(answer.grammaticalGender, source.grammaticalGender, id);
     assert.equal(answer.grammaticalNumber, source.grammaticalNumber, id);
     assert.deepEqual(answer.answerFormInstructions, source.answerFormInstructions, id);
-    assert.notEqual(answer.conceptId, peer.conceptId, id);
+    assert.equal(answer.conceptId, source.conceptId, id);
+    if (source.conceptId !== links.swedishLinks[id].targetConceptId) {
+      assert.notEqual(answer.conceptId, peer.conceptId, id);
+    }
     const { is, ...previousLinks } = peer.translationEntryIds;
     assert.equal(is, id);
     assert.deepEqual(previousLinks, originalById.get(peer.entryId).translationEntryIds ?? {}, id);
@@ -295,13 +314,13 @@ test('the 21 existing Swedish pairing decisions prepare both clue directions on 
 });
 
 
-test('the runtime keeps 263 vocabulary rows and adds the 11 published Icelandic grammar rows', () => {
+test('the runtime keeps 304 vocabulary rows and adds the 11 published Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const grammarSource = require('../content/source/icelandic-10.json');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 274);
+  assert.equal(rows.length, 315);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 263);
+  assert.equal(vocabulary.length, 304);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const compatibleSource = grammarSource.rows.filter(row => vocabularyIds.has(row.baseEntryId));
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
