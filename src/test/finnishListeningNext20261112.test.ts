@@ -20,8 +20,8 @@ it('adds 20 distinct Finnish syllable units including selected diphthongs and le
  for(const [w,units] of [['peura','peu|ra'],['ruoho','ruo|ho'],['joutsen','jout|sen'],['mustikka','mus|tik|ka'],['suola','suo|la']]as const)expect(finnishNextSyllables.find(([x])=>x===w)?.[2].join('|')).toBe(units);
  expect(finnishTapRounds()).toHaveLength(286);
 });
-it('has 1090 Finnish main-round identities with stage counts and preserved separate memory',()=>{
- const bank=playableSoundRounds('fi','all');expect(bank).toHaveLength(4090);
- for(const mode of ['all','course']as const){const deck=createSoundPlayDeck(playableSoundRounds('fi',mode),mode,()=>0.4);expect(deck).toHaveLength(1090);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1090);expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(384);expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(286);expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);}
+it('has 1100 Finnish main-round identities with stage counts and preserved separate memory',()=>{
+ const bank=playableSoundRounds('fi','all');expect(bank).toHaveLength(4100);
+ for(const mode of ['all','course']as const){const deck=createSoundPlayDeck(playableSoundRounds('fi',mode),mode,()=>0.4);expect(deck).toHaveLength(1100);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1100);expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(384);expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(286);expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);}
  expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
 });
