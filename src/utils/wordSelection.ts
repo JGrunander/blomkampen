@@ -1,3 +1,4 @@
+import { commonSignTheme } from '@/content/media';
 import { gameplayWordLevel, selectedWordLevels, type WordLevelSelection } from './wordLevels';
 import type { ContentLanguage } from '@/content/validation';
 import {examCategories} from '@/content/examCategories';
@@ -25,6 +26,9 @@ export function mainGameWordFilter(filter: WordFilter = { type: 'all' }): WordFi
 }
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
+ if (filter.type === 'category' && filter.signTheme) {
+  return word.exerciseType === 'swedish-sign' && commonSignTheme(word.word) === filter.signTheme;
+ }
  if((filter.type==='all'||filter.type==='wordclass')&&(word.categoryIds?.some(id=>explicitOnlyIds.has(id)) || !matchesFilter(word.category,{type:'all'}) && word.exerciseType!=='nursery-lyric'))return false;
  if(filter.type==='category'&&filter.categoryKey==='shuffle-themes'){
   return wordMatchesFilter(word,{type:'all',includeThemes:true}) && isThemeWord(word);

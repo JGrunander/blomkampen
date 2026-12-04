@@ -6,7 +6,7 @@ import GameStartChoice from './GameStartChoice';
 import {useClueTitleWidth} from '@/hooks/useClueTitleWidth';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
-import { buildingMedia } from '@/content/media';
+import { buildingMedia, commonSignTheme, commonSignThemes } from '@/content/media';
 import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
@@ -1039,8 +1039,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     setHintLanguage(next);
   };
 
+  const commonSignsSelected = !hasCustomWords && wordFilter.type === 'category' &&
+    (wordFilter.categoryKey === signCommon.categoryKey ||
+      wordFilter.categoryKey === 'id:legacy-5465636b656e737072c3a56b2056616e6c696761');
+  const availableSignThemes = commonSignsSelected
+    ? new Set(availableWords(language).filter(word => word.exerciseType === 'swedish-sign').map(word => commonSignTheme(word.word)))
+    : null;
+
   // Handle word filter change
-  const handleWordFilterChange = useCallback((selection: WordFilter) => {
+  const handleWordFilterChange = useCallback((selection: WordFilter, keepSignSettings = false) => {
     const newFilter = mainGameWordFilter(selection);
     setWordFilter(newFilter);
     const nextDifficulty: WordLevelSelection = pilotMode ? 'easy' : eligibleGameplayWords(availableWords(language),difficulty,language,newFilter).length ? difficulty : WORD_LEVELS.find(level=>eligibleGameplayWords(availableWords(language),level,language,newFilter).length)??difficulty;
@@ -1050,6 +1057,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
+    if (keepSignSettings) return;
     // Sign exercises use the normal game, with an explicit no-fail option.
     setBabblarnaMistakes(false);
     setSignAlphabetDragMode(true);
@@ -1603,6 +1611,26 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
         {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
+          {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && (
+            <label className="relative z-50 mb-1 flex items-center gap-2 text-sm font-bold text-purple-950">
+              Tema
+              <select
+                className="min-h-11 rounded-full border border-purple-200 bg-white px-3 text-purple-950"
+                value={wordFilter.signTheme ?? ''}
+                onChange={event => {
+                  const value = event.currentTarget.value;
+                  const signTheme = commonSignThemes.find(theme => theme === value);
+                  cancelSpeech();
+                  handleWordFilterChange({ ...wordFilter, signTheme }, true);
+                }}
+              >
+                <option value="">Alla tecken</option>
+                {commonSignThemes.filter(theme => availableSignThemes.has(theme)).map(theme => (
+                  <option key={theme} value={theme}>{theme}</option>
+                ))}
+              </select>
+            </label>
+          )}
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             <HintCard hideWordClass partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}

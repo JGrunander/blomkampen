@@ -1,3 +1,4 @@
+import type { CommonSignTheme } from '@/content/media';
 import { partOfSpeechLabel } from '@/content/grammar';
 import {wordClassExplanations, learningGoalLabels} from '@/content/wordClassExplanations';
 import type {ContentLanguage} from '@/content/validation';
@@ -238,7 +239,7 @@ export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: str
 export type WordFilter = 
   | { type: "all"; includeThemes?: boolean; excludeNursery?: boolean }
   | { type: "wordclass"; wordClass: WordClass }
-  | { type: "category"; categoryKey: string }
+  | { type: "category"; categoryKey: string; signTheme?: CommonSignTheme }
   | { type: "multi"; selections: Array<{ type: "wordclass"; wordClass: WordClass } | { type: "category"; categoryKey: string }> };
 
 /** Extract the thematic category name from category string (strip emoji prefix) */
