@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Pointer, Volume2 } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -179,7 +179,9 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               className={`${actionButtonClass} mt-3 border-[#efb51d] bg-gradient-to-b from-[#ffe47a] to-[#f9c632] !text-[#422454] hover:from-[#ffeb99] hover:to-[#f6bb22] focus-visible:ring-[#9c6508]`}
             >
               <span className="min-w-0">{newWordLabels[language]}</span>
-              <Pointer aria-hidden="true" className="shrink-0 rotate-90 fill-current" />
+              <svg aria-hidden="true" viewBox="0 0 42 28" className="!w-10 !h-7 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+                <path d="M2 9h5c4-3 7-7 12-7 3 0 5 1.5 5 4H20h17a3 3 0 0 1 0 6H21h6a2.6 2.6 0 0 1 0 5h-6 4a2.4 2.4 0 0 1 0 4.8h-4 2c0 3-2 4.2-6 4.2-4 0-7-2-10-3H2Z" />
+              </svg>
             </Button>
           </motion.div>
           </Dialog.Content>
