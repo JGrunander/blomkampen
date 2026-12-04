@@ -7,7 +7,7 @@ import {useClueTitleWidth} from '@/hooks/useClueTitleWidth';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia, commonSignTheme, commonSignThemes } from '@/content/media';
-import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, type WordLevelSelection } from '@/utils/wordLevels';
+import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, wordLevelLabels, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
@@ -63,7 +63,7 @@ import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import {publishedWords} from '@/content/runtime';
 import {languageOptions,isContentLanguage} from '@/content/languages';
-import { eligibleGameplayWords, mainGameWordFilter, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
+import { eligibleGameplayWords, levelsForMixedWordClasses, mainGameWordFilter, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, explanationForFilter, extractCategoryName } from "@/utils/wordClassHelper";
 
@@ -203,6 +203,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const icelandicWord = pilotUsesIcelandicWords(pilotMode);
   const icelandicClue = pilotUsesIcelandicClues(pilotMode);
   const shuffledPicker = useRef(createShuffledWordPicker<WordData>());
+  const shuffledWordClasses = useRef(createShuffledWordPicker<{ word: string; words: WordData[] }>());
 
   // Preserve the exact eligible pool; only the order of its words changes.
   const pickWord = useCallback(
@@ -224,6 +225,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       const pool = (isSharedCategory && !allowDifficultyChange && filter) || usesCategoryWordLevels(filter)
         ? allWords.filter(word => wordMatchesFilter(word, filter!))
         : eligibleGameplayWords(allWords, diff, lang, filter);
+      if (filter?.type === 'multi' && filter.selections.every(item => item.type === 'wordclass')) {
+        const groups = filter.selections
+          .map(item => ({ word: JSON.stringify(item), words: pool.filter(word => wordMatchesFilter(word, item)) }))
+          .filter(group => group.words.length > 0);
+        const group = shuffledWordClasses.current(groups, lang);
+        if (group) {
+          const word = shuffledPicker.current(group.words, 'wordclass:' + lang + ':' + group.word, lastWord);
+          if (word) return word;
+        }
+      }
       return shuffledPicker.current(pool, 'built-in:' + lang, lastWord) ?? emptyWord(lang, selectedWordLevels(diff).includes('hard') ? 'hard' : 'easy');
     },
     [customWords, isSharedCategory, availableWords, allowDifficultyChange, pilotMode],
@@ -482,6 +493,17 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   }, [soundPlay]);
 
   // Word class info overlay
+  const [wordLevelNotice, setWordLevelNotice] = useState('');
+  const wordLevelNoticeRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!wordLevelNotice) return;
+    const dismissOutside = (event: PointerEvent) => {
+      const notice = wordLevelNoticeRef.current;
+      if (notice && event.target instanceof Node && !notice.contains(event.target)) setWordLevelNotice('');
+    };
+    document.addEventListener('pointerdown', dismissOutside, true);
+    return () => document.removeEventListener('pointerdown', dismissOutside, true);
+  }, [wordLevelNotice]);
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
   
   // "BRA JOBBAT!" feedback popup
@@ -954,6 +976,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: WordLevelSelection) => {
     if (!allowDifficultyChange || usesCategoryWordLevels(wordFilter)) return;
+    setWordLevelNotice('');
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
@@ -969,6 +992,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language, nextPilot: IcelandicPilotMode | null = null) => {
     manualLanguageChoice.current = true;
+    setWordLevelNotice('');
     cancelSpeech();
     newWordUndo.clear();
     setPilotMode(nextPilot);
@@ -1050,7 +1074,25 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const handleWordFilterChange = useCallback((selection: WordFilter, keepSignSettings = false) => {
     const newFilter = mainGameWordFilter(selection);
     setWordFilter(newFilter);
-    const nextDifficulty: WordLevelSelection = pilotMode ? 'easy' : eligibleGameplayWords(availableWords(language),difficulty,language,newFilter).length ? difficulty : WORD_LEVELS.find(level=>eligibleGameplayWords(availableWords(language),level,language,newFilter).length)??difficulty;
+    const words = availableWords(language);
+    const matchingLevels = allowDifficultyChange ? levelsForMixedWordClasses(words, difficulty, language, newFilter) : difficulty;
+    const nextDifficulty: WordLevelSelection = pilotMode ? 'easy'
+      : eligibleGameplayWords(words, matchingLevels, language, newFilter).length ? matchingLevels
+      : WORD_LEVELS.find(level => eligibleGameplayWords(words, level, language, newFilter).length) ?? difficulty;
+    const previousLevels = selectedWordLevels(difficulty);
+    const addedLevels = selectedWordLevels(matchingLevels).filter(level =>
+      !previousLevels.includes(level) && selectedWordLevels(nextDifficulty).includes(level));
+    if (language === 'sv' && addedLevels.length && newFilter.type === 'multi') {
+      const includedClasses = newFilter.selections.flatMap(item =>
+        item.type === 'wordclass' && !eligibleGameplayWords(words, difficulty, language, item).length
+          && eligibleGameplayWords(words, nextDifficulty, language, item).length
+          ? [getWordClassLabel(item.wordClass, language).toLocaleLowerCase('sv')] : []);
+      const levelNames = new Intl.ListFormat('sv').format(addedLevels.map(level => wordLevelLabels.sv[level]));
+      const classNames = new Intl.ListFormat('sv').format(includedClasses);
+      setWordLevelNotice(classNames ? `${levelNames} har lagts till så att ${classNames} också kommer med.` : `${levelNames} har lagts till.`);
+    } else {
+      setWordLevelNotice('');
+    }
     setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
@@ -1089,7 +1131,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     }
     // Keep the explanation visible until the child closes it.
     setWordClassInfo(explanationForFilter(newFilter));
-  }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter, hasSharedMistakeSettings, pilotMode, pickWord]);
+  }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter, hasSharedMistakeSettings, pilotMode, pickWord, allowDifficultyChange, availableWords]);
 
   // Apply a shared menu selection once through the same path as a menu click.
   const sharedSelectionApplied = useRef(false);
@@ -1607,6 +1649,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             />
           )}
 </motion.div>
+          {!soundPlay && wordLevelNotice && (
+            <div ref={wordLevelNoticeRef} className="mt-1 flex items-center gap-1 rounded-xl border border-purple-200 bg-white px-2 text-xs text-purple-900 sm:text-sm">
+              <p role="status" className="text-center">{wordLevelNotice}</p>
+              <button type="button" aria-label="Stäng meddelandet" className="grid h-11 w-11 shrink-0 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-purple-600" onClick={() => setWordLevelNotice('')}>
+                <X aria-hidden="true" size={16} />
+              </button>
+            </div>
+          )}
         </div>
 
         {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>

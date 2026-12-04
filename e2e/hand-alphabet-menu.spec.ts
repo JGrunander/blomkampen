@@ -60,3 +60,37 @@ for (const [url, imageId] of [
   await expect(dialog).toBeHidden();
   await expect(image).toHaveAttribute('src',source!);
 });
+
+for (const viewport of [
+  { width: 1024, height: 768 },
+  { width: 390, height: 844 },
+  { width: 1366, height: 768 },
+]) test(`wide word sign fits beside the flower at ${viewport.width}×${viewport.height}`, async ({ page }) => {
+  await page.setViewportSize(viewport);
+  await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen', '1'));
+  await page.goto('/?lang=sv&entry=sv.sign.common.sjohast');
+  const picture = page.getByTestId('word-sign-image');
+  const flower = page.locator('.sign-flower-row .flower-canvas-wrap');
+  const keyboard = page.locator('[data-game-keyboard]');
+  await expect(picture).toBeVisible();
+  await expect(keyboard).toBeVisible();
+  await expect(picture).toHaveAttribute('src', '/sign-language/words/sjohast.webp');
+  await expect.poll(() => picture.evaluate((image: HTMLImageElement) =>
+    image.complete && image.naturalWidth > image.naturalHeight)).toBe(true);
+  await expect.poll(async () => {
+    const [imageBox, flowerBox, keyboardBox] = await Promise.all([
+      picture.boundingBox(), flower.boundingBox(), keyboard.boundingBox(),
+    ]);
+    if (!imageBox || !flowerBox || !keyboardBox) return false;
+    return imageBox.x >= 0 && imageBox.x + imageBox.width <= flowerBox.x + 2
+      && flowerBox.x + flowerBox.width <= viewport.width + 2
+      && imageBox.y + imageBox.height <= keyboardBox.y + 2;
+  }).toBe(true);
+  await page.getByRole('button', { name: 'Förstora teckenbild' }).click();
+  const dialog = page.getByTestId('sign-image-zoom');
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', '/sign-language/words/sjohast.webp');
+  await expect.poll(() => dialog.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight;
+  })).toBe(true);
+});

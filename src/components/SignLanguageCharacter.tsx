@@ -15,7 +15,7 @@ export default function SignLanguageCharacter({word,category,visible}:Props) {
  const card=commonSignCards.find(item => item.word === answer);
  const image=wordImages[answer] ?? (card && `/sign-language/words/${card.image}`);
  if(!image)return null;
- return <ZoomableSignImage key={word} triggerClassName="sign-character mx-2 rounded-xl border-2 border-primary/30 bg-white p-2" data-testid="word-sign-image" src={image} alt="Svenskt ordtecken" className="h-36 w-36 sm:h-48 sm:w-48 object-contain" title="Svenskt ordtecken" zoomAlt="Svenskt ordtecken i förstoring"/>;
+ return <ZoomableSignImage key={word} triggerClassName="common-sign-card rounded-xl border-2 border-primary/30 bg-white p-2" data-testid="word-sign-image" src={image} alt="Svenskt ordtecken" className="common-sign-card-image w-full object-contain" zoomImageClassName="max-w-[min(48rem,calc(100vw-3rem))] p-2" title="Svenskt ordtecken" zoomAlt="Svenskt ordtecken i förstoring"/>;
  }
  if(!visible||!handAlphabetCell(word)||!category.includes('Teckenspråk Alfabet'))return null;
  return <div className="sign-character pointer-events-auto mx-2 w-44 rounded-xl border-2 border-primary/30 bg-white p-2 sm:w-56"><HandAlphabetLetter letter={word} className="h-44 w-full sm:h-52"/></div>;
