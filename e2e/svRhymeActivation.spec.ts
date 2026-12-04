@@ -5,9 +5,10 @@ type Spoken={text:string;lang:string};
 const selected=new Set<string>(JSON.parse(readFileSync("src/content/soundPlay/sv-rhyme-reviewed-selection.json","utf8")).ids);
 const rows:Row[]=JSON.parse(readFileSync("src/content/soundPlay/sv-rhyme-20261123-draft.json","utf8")).tasks.filter((r:{id:string})=>selected.has(r.id)).map((r:{id:string;cue:string;answer:string;distractors:string[]})=>({id:r.id,cueWord:r.cue,spokenPrompt:"Vad rimmar på "+r.cue+"?",answer:r.answer,choices:[r.answer,...r.distractors]}));
 const normal=(s:string)=>s.normalize("NFC").trim().replace(/[.!?]+$/u,"").toLocaleLowerCase("sv");
+const scenarios:{seed:number;target?:string}[]=[{seed:0.04},{seed:0.437},{seed:0.0213,target:"sv-rhyme-20261123-009"},{seed:0.0167,target:"sv-rhyme-20261123-026"},{seed:0.0143,target:"sv-rhyme-20261123-036"}];
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
-  for(const seed of [0.04,0.437]){
-    test("Reviewed Swedish rhyme: "+route+" seed "+seed,async({page})=>{
+  for(const {seed,target} of scenarios){
+    test("Reviewed Swedish rhyme: " +route+" seed "+seed+(target?" "+target:""),async({page})=>{
       test.setTimeout(65000);
       await page.addInitScript(random=>{
         localStorage.setItem("blomkampen.audioIntroSeen","1");
@@ -35,6 +36,10 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       await page.getByRole("dialog").locator('[data-practice-mode="rhyme"]').click();
       await expect(sound).toHaveAttribute("lang","sv");
       await expect(sound).toHaveAttribute("data-answer-kind","pictures");
+      await expect(sound).toHaveAttribute("data-round-count","76");
+      const liveIds=(await sound.getAttribute("data-oral-task-ids")??"").split(/\s+/u).filter(Boolean);
+      expect(liveIds.sort()).toEqual([...selected].sort());
+      console.log("Actual rhyme deck on "+route+": 76 unique rounds, "+selected.size+" reviewed IDs");
       await expect(sound.getByRole("heading",{name:"Vad rimmar på?",exact:true})).toBeVisible();
       const hear=sound.getByRole("button",{name:"Hör ordet",exact:true});
       const next=sound.getByRole("button",{name:"Nästa",exact:true});
@@ -44,11 +49,13 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
         await hear.click();
         await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
         task=identify((await calls()).at(-1));
-        if(task)break;
+        if(task&&(!target||task.id===target))break;
+        task=undefined;
         await next.click();
       }
       expect(task,"a real selected source cue in the actual game queue").toBeTruthy();
       const row=task!;
+      if(target)expect(row.id).toBe(target);
       await expect.poll(async()=>normal((await calls()).at(-1)?.text??"")).toBe(normal(row.cueWord));
       const cards=sound.locator(".sound-play-picture-card");
       const labels=async()=>cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label")));

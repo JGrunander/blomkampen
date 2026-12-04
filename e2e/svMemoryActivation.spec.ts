@@ -14,16 +14,17 @@ const rows:SourceRow[]=names.flatMap(name=>read(name).entries).filter((row:Sourc
 if(rows.length!==250||new Set(rows.map(r=>r.id)).size!==250)throw new Error("Missing Swedish memory source IDs");
 const norm=(s:string)=>s.normalize("NFC").toLocaleLowerCase("sv").trim().replace(/[.!?]+$/u,"");
 type Spoken={text:string;lang:string};
+const scenarios:{seed:number|null;target?:string}[]=[{seed:null},{seed:0.1026,target:"sv-memory-20261118-044"},{seed:0.1507,target:"sv-memory-20261122-199"},{seed:0.2402,target:"sv-memory-20261122-200"},{seed:0.1183,target:"sv-memory-20261122-245"}];
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
- test("Reviewed Swedish two and three word memory: "+route,async({page})=>{
+ for(const {seed:constant,target} of scenarios) test("Reviewed Swedish two and three word memory: "+route+(target?" "+target:""),async({page})=>{
   test.setTimeout(150000);
-  await page.addInitScript(()=>{
+  await page.addInitScript(constant=>{
    localStorage.setItem("blomkampen.audioIntroSeen","1");
    localStorage.setItem("blomkampen.audioMuted","0");
    localStorage.setItem("blomkampen.hideSizeText","1");
    // Reproducible deck, not a bypass of the actual round selector.
    let seed=20261203;
-   Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+   Math.random=constant===null?()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}:()=>constant;
    const calls:Spoken[]=[];
    Object.defineProperty(window,"__qaMemorySpoken",{value:calls});
    const voice={lang:"sv-SE",name:"QA Swedish voice",localService:true,default:true,voiceURI:"qa-sv"};
@@ -32,7 +33,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
    Object.assign(synth,{getVoices:()=>[voice],cancel:()=>{},speak:(u:Utterance)=>{calls.push({text:u.text,lang:u.lang});u.onstart?.();u.onend?.();}});
    Object.defineProperty(window,"speechSynthesis",{configurable:true,value:synth});
    Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:Utterance});
-  });
+  },constant);
   const calls=()=>page.evaluate(()=>(window as unknown as {__qaMemorySpoken:Spoken[]}).__qaMemorySpoken);
   await page.goto(route);
   if(route.startsWith("/?"))await page.locator('[data-start-game="sound"]').click();
@@ -52,14 +53,14 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   const cards=sound.locator(".sound-play-picture-card"),heading=sound.locator(".sound-play-task");
   await expect(hear).toBeVisible();
   const found=new Set<number>();
-  for(let i=0;i<200&&found.size<2;i++){
+  for(let i=0;i<(target?20:200)&&found.size<(target?1:2);i++){
    const before=(await calls()).length;
    await hear.click();
    await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
    const last=(await calls()).at(-1)!;
    expect(last.lang).toBe("sv-SE");
    const words=last.text.split("…").map(norm).filter(w=>w&&!w.includes("?"));
-   const row=rows.find(r=>r.spokenSequence.length===words.length&&r.spokenSequence.every((w,j)=>w===words[j])&&!found.has(words.length));
+   const row=rows.find(r=>r.spokenSequence.length===words.length&&r.spokenSequence.every((w,j)=>w===words[j])&&!found.has(words.length)&&(!target||r.id===target));
    if(row){
     await expect(heading).toHaveText(row.visibleQuestion);
     const replayStart=(await calls()).length;
@@ -84,6 +85,6 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
    await next.click();
    await expect(cards.first()).toBeEnabled();
   }
-  expect([...found].sort()).toEqual([2,3]);
+  expect([...found].sort()).toEqual(target?[rows.find(r=>r.id===target)!.spokenSequence.length]:[2,3]);
  });
 }
