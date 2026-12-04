@@ -242,9 +242,15 @@ export type WordFilter =
   | { type: "multi"; selections: Array<{ type: "wordclass"; wordClass: WordClass } | { type: "category"; categoryKey: string }> };
 
 /** Extract the thematic category name from category string (strip emoji prefix) */
+const categoryNameCache = new Map<string,string>();
 export function extractCategoryName(category: string): string {
+  const cached = categoryNameCache.get(category);
+  if (cached !== undefined) return cached;
   const name = category.replace(/^[^\p{L}]*/u, "").trim();
-  if (["Tempus","Tenses","Времена"].includes(name)) return "Tempus";
+  if (["Tempus","Tenses","Времена"].includes(name)) {
+    categoryNameCache.set(category,"Tempus");
+    return "Tempus";
+  }
   // Stable keys are independent of the label shown in the chosen language.
   const normalized = (value: string) => value.replace(/\s+/g, "").toLowerCase();
   const options = [
@@ -257,9 +263,9 @@ export function extractCategoryName(category: string): string {
   const match = options.find(option =>
     [option.key, option.sv, option.en, option.sr].some(label => normalized(label) === normalized(name))
   );
-  if (match) return match.key;
-  if (["Skandinavien","Scandinavia","Скандинавија"].includes(name)) return "Skandinavien";
-  return name;
+  const result = match?.key ?? (["Skandinavien","Scandinavia","Скандинавија"].includes(name) ? "Skandinavien" : name);
+  categoryNameCache.set(category,result);
+  return result;
 }
 
 export function getWordClass(category: string): WordClass {

@@ -11,6 +11,12 @@ const menuFor = (language: Parameters<typeof buildCategoryMenu>[0]) => {
 };
 
 describe('shared category menu',()=>{
+ it('returns isolated runtime arrays when the catalog cache is reused',()=>{
+  const first=publishedWords('sv');
+  const expectedLength=first.length;
+  first.pop();
+  expect(publishedWords('sv')).toHaveLength(expectedLength);
+ });
  for(const {code} of languageOptions)it(`${code}: retains every available category and only offers playable choices`,()=>{
   const groups=menuFor(code),words=publishedWords(code);
   const options=menuGroupOrder.flatMap(group=>groups[group]);
