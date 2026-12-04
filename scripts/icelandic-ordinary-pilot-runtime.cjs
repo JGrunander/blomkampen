@@ -57,9 +57,14 @@ function buildIcelandicOrdinaryPilot(catalogue) {
 
   const stagedEntries = proposals.additions.map(({after}) => after);
   const stagedIds = new Set(stagedEntries.map(entry => entry.entryId));
+  const runtimeRows = grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId));
   const runtimeGrammarSource = {
     ...grammarSource,
-    rows: grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId)),
+    rows: runtimeRows,
+    stagedEntries: runtimeRows.length,
+    newNativePairs: runtimeRows.length,
+    newSupportPairs: runtimeRows.length * (grammarSource.clueLocales.length - 1),
+    sourcePairs: runtimeRows.length * grammarSource.clueLocales.length,
   };
   const grammar = compileGrammar(runtimeGrammarSource, {
     entries: stagedEntries,
