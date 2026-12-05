@@ -1,10 +1,12 @@
 const assert = require('node:assert/strict');
 const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
+const {adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource} = require('./icelandic-ordinary-source-adapter.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
 const grammarSources = [
   '05', '10', '12', '16', '21',
 ].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
   require('../content/source/icelandic-food-plurals-grammar-20261203.json'),
+  require('../content/source/icelandic-reviewed-plurals-2-20261205.json'),
 );
 const icelandicAlphabet = require('../content/source/icelandic-07.json').alphabet;
 const baseLevels = require('../src/content/word-levels.json');
@@ -20,10 +22,16 @@ const selection = {
 
 const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15', '18', '19', '22'].map(block => {
   const sourcePath = `content/source/icelandic-${block}.json`;
-  return {sourcePath, rows: require('../' + sourcePath).rows};
+  return {sourcePath, rows: adaptIcelandicOrdinarySourceRows(require('../' + sourcePath).rows)};
 }).concat({
   sourcePath: 'content/source/icelandic-food-plurals-parent-20261203.json',
   rows: require('../content/source/icelandic-food-plurals-parent-20261203.json').rows,
+}, {
+  sourcePath: 'content/source/icelandic-reviewed-vocabulary-29-20261205.json',
+  rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-29-20261205.json').rows),
+}, {
+  sourcePath: 'content/source/icelandic-reviewed-vocabulary-6-20261205.json',
+  rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-6-20261205.json').rows),
 });
 
 function buildIcelandicOrdinaryPilot(catalogue) {
@@ -65,7 +73,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
   const stagedEntries = proposals.additions.map(({after}) => after);
   const stagedIds = new Set(stagedEntries.map(entry => entry.entryId));
   const grammarEntries = grammarSources.flatMap(grammarSource => {
-    const runtimeRows = grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId));
+    const runtimeRows = grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId ?? row.sourceEntryId));
     const runtimeGrammarSource = {
       ...grammarSource,
       rows: runtimeRows,
@@ -74,13 +82,18 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       newSupportPairs: runtimeRows.length * (grammarSource.clueLocales.length - 1),
       sourcePairs: runtimeRows.length * grammarSource.clueLocales.length,
     };
-    return compileGrammar(runtimeGrammarSource, {
+    const currentGrammarSource = adaptLegacyNounPluralSource(
+      runtimeGrammarSource,
+      stagedEntries,
+      [...Object.keys(catalogue.languageVariants), 'is'],
+    );
+    return compileGrammar(currentGrammarSource, {
       entries: stagedEntries,
-      clueLocales: grammarSource.clueLocales,
+      clueLocales: currentGrammarSource.clueLocales,
       languageDefinition: {alphabet: icelandicAlphabet},
     }, catalogue).entries;
   });
-  assert.equal(grammarEntries.length, 64);
+  assert.equal(grammarEntries.length, 66);
   assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
   const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);

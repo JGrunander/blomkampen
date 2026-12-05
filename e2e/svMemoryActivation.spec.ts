@@ -140,6 +140,21 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
    if(recent.some(e=>e.button!=="Hör orden")||recent.length!==2)console.log("Replay hit-test mismatch",JSON.stringify({geometry:lastGeometry,recent}));
    expect(recent.map(e=>[e.kind,e.button])).toEqual([["pointerdown","Hör orden"],["click","Hör orden"]]);
    await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
+   // Ren is a two-pictogram fallback, not an atlas tile. When encountered,
+   // assert that the full motif stays in its art square and cannot steal a
+   // pointer click from the separate Hör button. The normal replay checks
+   // above remain unchanged.
+   const reindeer=cards.and(sound.getByRole("button",{name:"Ren",exact:true}));
+   if(await reindeer.count()){
+    const glyph=reindeer.locator('[data-sound-picture-glyph-count]');
+    await expect(glyph).toHaveAttribute("data-sound-picture-glyph-count","2");
+    const size=await glyph.evaluate(element=>({width:element.clientWidth,height:element.clientHeight,scrollWidth:element.scrollWidth,scrollHeight:element.scrollHeight,pointer:getComputedStyle(element).pointerEvents}));
+    expect(size.width).toBeGreaterThan(0);
+    expect(size.height).toBeGreaterThan(0);
+    expect(size.scrollHeight).toBeLessThanOrEqual(size.height+2);
+    expect(size.scrollWidth).toBeLessThanOrEqual(size.width+2);
+    expect(size.pointer).toBe("none");
+   }
   };
   const found=new Set<number>();
   // Exact targets have already been reached through the actual shuffled deck.

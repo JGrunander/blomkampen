@@ -1,0 +1,101 @@
+const nounNominativeSingularInstructions = Object.freeze({
+  is: 'Skrifaðu nafnorðið í nefnifalli eintölu án greinis.',
+  sv: 'Svara med substantivet i obestämd nominativ singular.',
+  en: 'Answer with the noun in indefinite nominative singular.',
+  sr: 'Одговори именицом у неодређеном номинативу једнине.',
+  de: 'Antworte mit dem Substantiv im unbestimmten Nominativ Singular.',
+  es: 'Responde con el sustantivo en nominativo singular indefinido.',
+  'zh-Hans': '请用名词的不定单数主格作答。',
+  ja: '名詞の不定単数主格で答えましょう。',
+  ko: '명사의 부정 단수 주격으로 답하세요.',
+  fr: 'Réponds avec le nom au nominatif singulier indéfini.',
+  fi: 'Vastaa substantiivin epämääräisellä nominatiivin yksiköllä.',
+  nb: 'Svar med substantivet i ubestemt nominativ entall.',
+  da: 'Svar med substantivet i ubestemt nominativ ental.',
+});
+
+function adaptIcelandicOrdinarySourceRows(rows) {
+  return rows.map(row => {
+    const oldNounShape = row.partOfSpeech === 'noun'
+      && row.grammaticalCase === 'nominative'
+      && row.grammaticalNumber === 'singular'
+      && row.definiteness === 'indefinite'
+      && !row.answerFormInstruction
+      && !row.answerFormInstructions;
+    if (!oldNounShape) return row;
+    return {
+      ...row,
+      answerFormInstruction: nounNominativeSingularInstructions.is,
+      answerFormInstructions: {...nounNominativeSingularInstructions},
+    };
+  });
+}
+
+const baseFormLabels = Object.freeze({
+  sv: 'Grundform', en: 'Base form', sr: 'Основни облик', de: 'Grundform', es: 'Forma básica',
+  'zh-Hans': '基本形式', ja: '基本形', ko: '기본형', fr: 'Forme de base', fi: 'Perusmuoto',
+  nb: 'Grunnform', da: 'Grundform', is: 'Grunnmynd',
+});
+
+function adaptLegacyNounPluralSource(source, stagedEntries, clueLocales) {
+  if (source.stage === 'ordinary-grammar-source-candidate-not-runtime') return source;
+  if (source.stage !== 'ordinary-source-candidate-not-runtime') throw new Error(`Unsupported grammar source stage: ${source.stage}`);
+  const parents = new Map(stagedEntries.map(entry => [entry.entryId, entry]));
+  const rows = source.rows.map(row => {
+    const parent = parents.get(row.sourceEntryId);
+    if (!parent) throw new Error(`Missing selected parent for ${row.entryId}`);
+    const sourcePairs = {is: {hint: row.hint, vagueHint: row.vagueHint}, ...row.hintTranslations};
+    const reusedSemanticFragments = Object.fromEntries(clueLocales.map(locale => [
+      locale,
+      locale === 'is' ? parent.vagueHint : parent.hintTranslations[locale].vagueHint,
+    ]));
+    const pairs = Object.fromEntries(clueLocales.map(locale => {
+      const pair = sourcePairs[locale];
+      const base = `${baseFormLabels[locale]}: ${parent.displayWord}.`;
+      return [locale, {
+        hint: `${pair.hint} ${base}`,
+        vagueHint: `${pair.vagueHint} ${reusedSemanticFragments[locale]}`,
+      }];
+    }));
+    const evidence = row.usageEvidence?.sources?.[0];
+    return {
+      entryId: row.entryId,
+      baseEntryId: row.sourceEntryId,
+      parentLemma: parent.displayWord,
+      displayWord: row.displayWord,
+      acceptedAnswers: [...row.acceptedAnswers],
+      partOfSpeech: row.partOfSpeech,
+      exerciseType: 'grammar-completion',
+      kind: 'noun-plural',
+      target: {grammaticalCase: 'nominative', grammaticalNumber: 'plural', definiteness: 'indefinite'},
+      context: row.sentence,
+      level: row.level,
+      levelReason: row.levelReason,
+      pairs,
+      reusedSemanticFragments,
+      primaryFormEvidence: {
+        read: Boolean(evidence?.url),
+        url: evidence?.url,
+        location: `${row.usageEvidence?.inflectionTag ?? 'plural form'} for ${row.usageEvidence?.attestedLemma ?? parent.displayWord}`,
+      },
+      review: 'Older reviewed noun-plural source adapted to the current grammar schema without changing its stable ID or answer.',
+    };
+  });
+  return {
+    ...source,
+    stage: 'ordinary-grammar-source-candidate-not-runtime',
+    wordLanguage: 'is',
+    clueLocales: [...clueLocales],
+    stagedEntries: rows.length,
+    newNativePairs: rows.length,
+    newSupportPairs: rows.length * (clueLocales.length - 1),
+    sourcePairs: rows.length * clueLocales.length,
+    rows,
+  };
+}
+
+module.exports = {
+  adaptIcelandicOrdinarySourceRows,
+  adaptLegacyNounPluralSource,
+  nounNominativeSingularInstructions,
+};
