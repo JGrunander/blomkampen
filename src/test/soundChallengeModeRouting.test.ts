@@ -1,3 +1,4 @@
+import { APPROVED_OBJECT_SOUND_CLIPS, EXCLUDED_OBJECT_SOUND_CLIPS } from "./approvedObjectSoundClips";
 import { describe, expect, it } from "vitest";
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import { objectSoundRounds } from "../content/objectSoundPlay";
@@ -59,12 +60,14 @@ describe("Bornholmslek challenge-mode routing and listening safety", () => {
       expect(ordered.filter(row => soundRoundStage(row) === "removePart")).toHaveLength(removal.length);
       expect(soundRoundStage(ordered[0])).toBe("removePart");
     });
-    it(`${language} excludes natural weather and ticking sounds`, () => {
+    it(`${language} excludes weather, ticking and the retired door sound`, () => {
       const soundRounds = objectSoundRounds(language);
-      expect(soundRounds).toHaveLength(10);
+      expect(soundRounds).toHaveLength(APPROVED_OBJECT_SOUND_CLIPS.length);
+      expect(soundRounds.map(round => round[3]?.clip).sort()).toEqual([...APPROVED_OBJECT_SOUND_CLIPS].sort());
+      expect(playableSoundRounds(language, "listen")).toEqual(soundRounds);
       for (const round of soundRounds) {
         expect(round[3]?.clip).toBeTruthy();
-        expect(["rain", "snowstorm", "ticking"]).not.toContain(round[3]!.clip);
+        expect(EXCLUDED_OBJECT_SOUND_CLIPS).not.toContain(round[3]!.clip);
         expect(round[2]).toHaveLength(3);
         expect(new Set(round[2]).size).toBe(3);
       }
