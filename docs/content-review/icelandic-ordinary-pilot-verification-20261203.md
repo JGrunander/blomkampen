@@ -1,6 +1,6 @@
 # Isländsk ordpilot i Alla ord
 
-Piloten omfattar 399 befintliga ord: 78 Lätt, 147 Medel och 174 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 399 svenska motsvarigheterna finns sedan tidigare. De 26 Lätt-orden, de 41 Medel-orden och det nya 95-ordsblocket återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 237-ordspiloten. Granskningarna dokumenteras i [icelandic-medium-reviewed-41-20261204.md](./icelandic-medium-reviewed-41-20261204.md) och [icelandic-reviewed-95-20261205.md](./icelandic-reviewed-95-20261205.md).
+Piloten omfattar 400 befintliga ord: 78 Lätt, 148 Medel och 174 Svår. Övriga källord och grammatik ligger kvar i källbanken. Samma ID räknas en gång över båda spelytorna. De 400 svenska motsvarigheterna finns sedan tidigare. De 26 Lätt-orden, de 41 Medel-orden, 95-ordsblocket och LAUKUR återanvänder den deterministiska importen och båda spelvägarna från den produktionsverifierade 237-ordspiloten. Granskningarna dokumenteras i [icelandic-medium-reviewed-41-20261204.md](./icelandic-medium-reviewed-41-20261204.md), [icelandic-reviewed-95-20261205.md](./icelandic-reviewed-95-20261205.md) och [icelandic-laukur-laukar-20261205.md](./icelandic-laukur-laukar-20261205.md).
 
 | Isländskt ID och facit | Svenskt ID och facit | Individuell kontroll av ledtrådarnas betydelse |
 | --- | --- | --- |
@@ -289,7 +289,7 @@ De åtta tidigare parkerade adjektiven har därefter fått separat form- och bet
 | `is.ordinary.08.23` TAUGAÓSTYRKUR | `legacy.sv.0553` NERVÖS | Svår; [språkbelägg](https://islex.arnastofnun.is/is/leit/tauga%C3%B3styrkur?vefir_valmynd_onnur_sofn=islenskordabok.arnastofnun.is) och båda isländska/svenska ledtrådsparen granskade. |
 | `is.ordinary.08.24` ÞAKKLÁTUR | `legacy.sv.0557` TACKSAM | Svår; [språkbelägg](https://islex.arnastofnun.is/no/ord/46733) och båda isländska/svenska ledtrådsparen granskade. |
 
-Sammanlagt är 399 vokabulärfacit och 1 596 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 237 behåller sina dokumenterade belägg och produktionsbevis; de 26 tillagda Lätt-orden, de 41 tillagda Medel-orden och de 95 tillagda orden följer den dokumenterade AI-granskningen, befintliga stabila ID:n och den deterministiska importen. Med de 63 granskade grammatikposterna blir den isländska runtime-kön 462 ID; omvänd riktning innehåller fortsatt 399 vocabulary-ID eftersom grammatikuppgifterna tränar isländska svarsformer. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+Sammanlagt är 400 vokabulärfacit och 1 600 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 237 behåller sina dokumenterade belägg och produktionsbevis; de 26 tillagda Lätt-orden, de 41 tillagda Medel-orden, de 95 tillagda orden och LAUKUR följer den dokumenterade AI-granskningen, befintliga stabila ID:n och den deterministiska importen. Med de 64 granskade grammatikposterna blir den isländska runtime-kön 464 ID; omvänd riktning innehåller fortsatt 400 vocabulary-ID eftersom grammatikuppgifterna tränar isländska svarsformer. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
