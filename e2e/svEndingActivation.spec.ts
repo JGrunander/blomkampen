@@ -1,19 +1,22 @@
 import {test,expect} from "@playwright/test";
 import {readFileSync} from "node:fs";
+import {deckSeedStorageKey,identityDeckSeed,reachExactSoundTask} from "./soundDeckTarget";
 type Row={id:string;cueWord:string;spokenPrompt:string;answer:string;choices:string[]};
 type Spoken={text:string;lang:string};
 const selected=new Set<string>(JSON.parse(readFileSync("src/content/soundPlay/sv-ending-reviewed-selection.json","utf8")));
 const rows:Row[]=["101-150","151-200"].flatMap(part=>JSON.parse(readFileSync("src/content/soundPlay/sv-ending-"+part+"-20261122-draft.json","utf8")).entries).filter((row:Row)=>selected.has(row.id));
 const normal=(s:string)=>s.normalize("NFC").trim().replace(/[.!?]+$/u,"").toLocaleLowerCase("sv");
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
-  for(const seed of [0.04,0.437]){
-    test("Reviewed Swedish ending: "+route+" seed "+seed,async({page})=>{
-      test.setTimeout(65000);
-      await page.addInitScript(random=>{
+  const scenarios:{seed:number;target?:string}[]=[{seed:0.04},{seed:0.437},{seed:identityDeckSeed,target:"sv-ending-20261122-120"}];
+  for(const {seed,target} of scenarios){
+    test("Reviewed Swedish ending: "+route+" seed "+seed+(target?" Ren fallback "+target:""),async({page})=>{
+      test.setTimeout(target?300000:65000);
+      await page.addInitScript(({random,key})=>{
         localStorage.setItem("blomkampen.audioIntroSeen","1");
         localStorage.setItem("blomkampen.audioMuted","0");
         localStorage.setItem("blomkampen.hideSizeText","1");
-        Math.random=()=>random;
+        const saved=sessionStorage.getItem(key);
+        Math.random=()=>saved===null?random:Number(saved);
         const calls:Spoken[]=[];
         Object.defineProperty(window,"__qaEndingSpoken",{value:calls});
         const voice={lang:"sv-SE",name:"QA Swedish voice",localService:true,default:true,voiceURI:"qa-sv"};
@@ -22,12 +25,13 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
         Object.assign(synth,{getVoices:()=>[voice],cancel:()=>{},speak:(u:Utterance)=>{calls.push({text:u.text,lang:u.lang});u.onstart?.();u.onend?.();}});
         Object.defineProperty(window,"speechSynthesis",{configurable:true,value:synth});
         Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:Utterance});
-      },seed);
+      },{random:seed,key:deckSeedStorageKey});
       const calls=()=>page.evaluate(()=> (window as unknown as {__qaEndingSpoken:Spoken[]}).__qaEndingSpoken);
       const identify=(s?:Spoken)=>rows.find(r=>s?.lang==="sv-SE"&&(normal(s.text)===normal(r.cueWord)||normal(s.text).endsWith(normal(r.spokenPrompt))));
+      const sound=page.locator("[data-sound-play]");
+      const open=async()=>{
       await page.goto(route);
       if(route.startsWith("/?")) await page.locator('[data-start-game="sound"]').click();
-      const sound=page.locator("[data-sound-play]");
       await expect(sound).toBeVisible();
       const settings=page.getByRole("button",{name:"Spelinställningar"});
       if(await settings.getAttribute("aria-expanded")!=="true") await settings.click();
@@ -36,8 +40,29 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       await expect(sound).toHaveAttribute("lang","sv");
       await expect(sound).toHaveAttribute("data-answer-kind","pictures");
       await expect(sound.getByRole("heading",{name:"Vilket slutar med samma ljud?",exact:true})).toBeVisible();
+      };
+      await open();
       const hear=sound.getByRole("button",{name:"Hör ordet",exact:true});
       const next=sound.getByRole("button",{name:"Nästa",exact:true});
+      if(target){
+        await reachExactSoundTask(page,sound,open,target,next);
+        const ren=sound.getByRole("button",{name:/^ren$/i});
+        await expect(ren).toBeVisible();
+        const glyph=ren.locator("[data-sound-picture-glyph-count]");
+        await expect(glyph).toHaveAttribute("data-sound-picture-glyph-count","2");
+        await expect(glyph).toHaveText("🦌❄️");
+        await expect.poll(async()=>glyph.evaluate(element=>{
+          const box=element.getBoundingClientRect();
+          const parent=element.closest(".sound-play-picture-art")?.getBoundingClientRect();
+          return !!parent&&box.width>0&&box.height>0&&element.scrollWidth<=element.clientWidth+2&&element.scrollHeight<=element.clientHeight+2&&box.left>=parent.left-2&&box.right<=parent.right+2&&box.top>=parent.top-2&&box.bottom<=parent.bottom+2&&getComputedStyle(element).pointerEvents==="none";
+        }),{message:"Ren fallback must fit the actual picture square without capturing pointer input"}).toBe(true);
+        await expect.poll(async()=>hear.evaluate(button=>{
+          const b=button.getBoundingClientRect();
+          const hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);
+          return b.width>0&&b.height>0&&!!hit&&button.contains(hit);
+        }),{message:"Hör ordet must remain an unobstructed hit target with Ren visible"}).toBe(true);
+        console.log("Ren fallback reached and checked on "+route+" at "+target);
+      }
       let task:Row|undefined;
       for(let i=0;i<20;i++){
         const before=(await calls()).length;
@@ -49,6 +74,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       }
       expect(task,"a real selected source cue in the actual game queue").toBeTruthy();
       const row=task!;
+      if(target)expect(row.id).toBe(target);
       await expect.poll(async()=>normal((await calls()).at(-1)?.text??"")).toBe(normal(row.cueWord));
       const cards=sound.locator(".sound-play-picture-card");
       const labels=async()=>cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label")));
