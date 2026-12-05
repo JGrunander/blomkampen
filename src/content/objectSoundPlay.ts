@@ -60,20 +60,41 @@ const distractorClips: Record<string, readonly [string, string]> = {
   guitar: ["dog", "engine"],
   dog: ["piano", "engine"],
 };
-export function objectSoundRounds(language: ContentLanguage): SoundPlayRound[] {
+// Candidate pools: keep alarms apart and avoid similar motor sounds.
+const variedDistractorClips: Record<string, readonly string[]> = {
+  phone: ["drum", "engine", "dog", "guitar"],
+  piano: ["dog", "engine", "siren", "clock"],
+  drum: ["flute", "guitar", "dog", "engine"],
+  clock: ["guitar", "engine", "dog", "flute"],
+  flute: ["engine", "dog", "drum", "clock"],
+  siren: ["piano", "drum", "dog", "guitar"],
+  engine: ["flute", "dog", "piano", "drum"],
+  guitar: ["dog", "engine", "siren", "clock"],
+  dog: ["piano", "engine", "flute", "drum"],
+};
+function shuffled<T>(items: readonly T[], random: () => number): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+// Opt-in randomness: callers must retain the generated round for replay/retry.
+export function objectSoundRounds(language: ContentLanguage, random?: () => number): SoundPlayRound[] {
   // Filter before choosing distractors: excluded sounds must never remain as answer options.
   const active = concepts.map(([clip], index) => ({clip, index}))
     .filter(({clip}) => !excludedListeningClips.has(clip));
   return active.map(({clip, index}, position) => {
     const names = labels[language];
-    const safe = distractorClips[clip];
+    const safe = random ? shuffled(variedDistractorClips[clip], random).slice(0, 2) : distractorClips[clip];
     if (!safe) throw new Error(`Missing reviewed sound distractors for ${clip}`);
     const choices = safe.map(otherClip => {
       const other = active.find(entry => entry.clip === otherClip);
       if (!other) throw new Error(`Unavailable sound distractor: ${otherClip}`);
       return names[other.index];
     });
-    choices.splice(position % 3, 0, names[index]);
+    choices.splice(random ? Math.floor(random() * 3) : position % 3, 0, names[index]);
     return [objectSoundCopy[language].question, names[index], choices, {clip, stage:"listen"}];
   });
 }
