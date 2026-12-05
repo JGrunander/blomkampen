@@ -1,0 +1,7 @@
+# Svenska Språklekar – Ta bort en del, aktiveringskandidat 2026-12-05
+
+Ägare :46. Bas 5abdd791d47c6e46a158cf9b49346df83ffe9068. Återanvänder #56 och #94 (korrigerad #93). Samtliga 188 tidigare författade källrader jämförda med 18 original-ID och dagens bildkarta; 148 utvalda, 40 parkerade med egna ID och orsak i manifestet. Ingen ny uppgift författad. Förväntad nettotillskott 148; kandidatbank 166. 67 från #56, 39 next50c, 42 next51d. Två omvända riktningar (.022 och .026) räknas inte som nya sammansättningar. Originalgrenar och källfiler bevarade; manifest innehåller oförändrade val och spårbara källblobbar.
+
+AI-granskning av svenska självständiga delord, facit, naturliga sammansättningar, befintliga bildord och felalternativ. 740 isolerade källkontroller i JavaScript på exakt hämtade filer. Ingen fysisk iPad, akustisk TTS-kvalitet eller faktisk browser verifierad här. Särskilt kaka/flaska/skog/boll och vissa bundna eller svaga delord är isolerade, inte tyst borttagna. Inga nya bilder eller ljud. Dagens gemensamma layout och knappar återanvänds utan ändring. Befintliga riktade tester bevaras med oberoende explicita manifestförväntningar, nya ID-köprov och sex webbläsarprov för Hör, fel/rätt, facit och Nästa. Befintliga produktionsprov utökas.
+
+Status: kandidat, ej main eller produktion. Ingen ny spelbar mängd bokförs förrän SHA-matchat produktionsprov. Grenskydd/obligatoriska kontroller kvarstår. Ingen konkurrerande main-skrivning.
