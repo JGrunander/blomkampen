@@ -21,6 +21,9 @@ const selection = {
 const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15', '18', '19', '22'].map(block => {
   const sourcePath = `content/source/icelandic-${block}.json`;
   return {sourcePath, rows: require('../' + sourcePath).rows};
+}).concat({
+  sourcePath: 'content/source/icelandic-food-plurals-parent-20261203.json',
+  rows: require('../content/source/icelandic-food-plurals-parent-20261203.json').rows,
 });
 
 function buildIcelandicOrdinaryPilot(catalogue) {
@@ -77,7 +80,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       languageDefinition: {alphabet: icelandicAlphabet},
     }, catalogue).entries;
   });
-  assert.equal(grammarEntries.length, 63);
+  assert.equal(grammarEntries.length, 64);
   assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
   const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);
