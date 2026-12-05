@@ -2383,3 +2383,30 @@ button.round-graphite:hover { background: #373841; color: white; }
     height: clamp(86px, 16dvh, 132px);
   }
 }
+
+/* Shared word-sign alignment; keep alphabet and other image modes unchanged. */
+.word-game-shell .sign-flower-row > .common-sign-card {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  box-sizing: border-box;
+}
+.word-game-shell .common-sign-card-image {
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.word-game-shell .common-sign-card .common-sign-sequence {
+  width: 100%;
+  min-width: 0;
+}
+.word-game-shell .common-sign-card .common-sign-sequence img {
+  height: clamp(80px, 19dvh, 155px);
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell .common-sign-card .common-sign-sequence img {
+    height: clamp(64px, 13dvh, 110px);
+  }
+}
