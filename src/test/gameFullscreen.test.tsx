@@ -58,13 +58,18 @@ it.each(variants)('follows external entry/exit events for %s', (property, event)
   act(() => { state(property, null); document.dispatchEvent(new Event(event)); });
   expect(screen.getByRole('button', { name: 'Helskärm' })).toBeInTheDocument();
 });
-it('exits an existing MS fullscreen session instead of requesting entry again', () => {
+it('confirms before exiting an existing MS fullscreen session and never requests entry again', () => {
   state('msFullscreenElement', document.documentElement);
   const exit = vi.fn().mockResolvedValue(undefined), enter = vi.fn().mockResolvedValue(undefined);
   Object.defineProperty(document, 'msExitFullscreen', { configurable: true, value: exit });
   Object.defineProperty(document.documentElement, 'msRequestFullscreen', { configurable: true, value: enter });
-  game(); fireEvent.click(screen.getByRole('button', { name: /Helskärm|Avsluta helskärm/ }));
-  expect(exit).toHaveBeenCalledOnce(); expect(enter).not.toHaveBeenCalled();
+  game();
+  fireEvent.click(screen.getByRole('button', { name: 'Avsluta helskärm' }));
+  expect(exit).not.toHaveBeenCalled();
+  expect(screen.getByRole('group', { name: 'Lämna helskärm?' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Ja' }));
+  expect(exit).toHaveBeenCalledOnce();
+  expect(enter).not.toHaveBeenCalled();
 });
 it('keeps the enter label after a rejected request and follows the later real change event', async () => {
   state('fullscreenElement', null);
