@@ -2383,3 +2383,22 @@ button.round-graphite:hover { background: #373841; color: white; }
     height: clamp(86px, 16dvh, 132px);
   }
 }
+
+
+/* Compact portrait header: lift the title and both flower controls together.
+   Keep the info badge within the reserved space above the last letter. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .game-title-row,
+  .word-game-shell[data-game-mode="word"] .game-title-row {
+    padding-top: max(4px, env(safe-area-inset-top));
+    --title-gap: 3px;
+  }
+  .word-game-shell .game-title-row .game-info-badge {
+    right: 1px;
+    transform: translate(0, -35%);
+  }
+  .word-game-shell .game-title-row .game-info-badge svg {
+    scale: .8;
+    border-radius: 50%;
+  }
+}
