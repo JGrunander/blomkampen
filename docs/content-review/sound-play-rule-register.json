@@ -419,6 +419,48 @@
       "status": "31 reviewed existing source IDs selected including 2 corrected; candidate QA and production pending",
       "runtimeCountAtBase": 43,
       "baseSha": "442703b024f65be13aa57a39df18adad2fed30c3"
+    },
+    {
+      "language": "sv",
+      "mode": "removePart",
+      "goal": 500,
+      "sourceFormat": "Pinned legacy tuple arrays and draft JSON entries, normalized to explicit reviewed ID manifest",
+      "referenceId": "sv-remove-part-020",
+      "referenceRow": {
+        "id": "sv-remove-part-020",
+        "compoundWord": "tvättbjörn",
+        "removedPart": "tvätt",
+        "answer": "björn",
+        "options": [
+          "björn",
+          "katt",
+          "bil"
+        ],
+        "sourceIndex": 0,
+        "answerExplanation": "Tvättbjörn utan tvätt blir björn."
+      },
+      "sourcePath": "src/content/swedishOralExpansion20261117.ts",
+      "additionalSourcePaths": [
+        "src/content/swedishRemovePartSecond50.ts",
+        "src/content/soundPlay/sv-remove-part-next50c-20261122-draft.json",
+        "src/content/soundPlay/sv-remove-part-next51d-20261122-1757-extra-draft.json"
+      ],
+      "bankPath": "src/content/soundPlay/sv-remove-part-reviewed-selection.json",
+      "baseBank": "src/content/swedishOralChallenges.ts",
+      "answerRule": "Exact independent lexical constituent removal at word edge; one compound counted once in new block, three distinct picture words and exact explanation",
+      "answerOptions": "One correct remaining word, two distinct wrong picture words",
+      "assets": "Existing Swedish picture keys and TTS, no new assets; acoustic and physical iPad acceptance open",
+      "menuQueue": "Current SwedishSoundPlay, direct/removePart, all and course; main and share routes",
+      "facit": "swedishChallengeSpokenPrompt and shortSoundPrompt; current shared challenge feedback",
+      "tests": [
+        "src/test/swedishOralChallenges.test.ts",
+        "src/test/soundPartRemovalBoundaries.test.ts",
+        "e2e/svRemovePartActivation.spec.ts"
+      ],
+      "runtimeCountAtBase": 18,
+      "expectedNet": 148,
+      "baseSha": "5abdd791d47c6e46a158cf9b49346df83ffe9068",
+      "status": "Candidate 148 existing source IDs, 40 held separately; QA, merge and production pending."
     }
   ]
 }
