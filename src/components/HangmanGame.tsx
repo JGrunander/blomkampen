@@ -1412,6 +1412,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         onClick={() => fullscreenActive() ? setConfirmFullscreenExit(v => !v) : void toggleFullscreen()}
         aria-expanded={isFullscreen ? confirmFullscreenExit : undefined}
         className="game-fullscreen-corner fixed top-1 right-1 z-[9999] p-1 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
+        aria-label={isFullscreen ? (gameText(language, "Avsluta helskärm", "Exit fullscreen", "Изађи из целог екрана")) : (gameText(language, "Helskärm", "Fullscreen", "Цео екран"))}
         title={isFullscreen ? (gameText(language, "Avsluta helskärm", "Exit fullscreen", "Изађи из целог екрана")) : (gameText(language, "Helskärm", "Fullscreen", "Цео екран"))}
       >
         {isFullscreen ? (
