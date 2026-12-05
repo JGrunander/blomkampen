@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
-import { beginnerChoices } from "@/content/beginnerWords";
+import { reviewedSwedishBeginnerBanks } from "@/content/beginnerSwedishReviewed";
 import { playBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 
@@ -48,7 +48,7 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(speakText).toHaveBeenCalledWith("SOL", "sv");
     fireEvent.click(result.getByRole("button", { name: "Nästa" }));
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("B__");
   });
 
   it("honors mute when replaying a solved answer", () => {
@@ -60,9 +60,9 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(screen.getByRole("alert").textContent).toContain("Ljudet är avstängt");
   });
 
-  it("keeps three empty slots and exactly five visible keyboard choices", () => {
+  it("prefills only the first slot and exactly five visible keyboard choices", () => {
     render(<BeginnerSoundPlay language="sv" />);
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
     expect(screen.getByTestId("beginner-keys").textContent).toHaveLength(5);
     expect(screen.getByTestId("beginner-flower")).toBeTruthy();
   });
@@ -71,11 +71,11 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     render(<BeginnerSoundPlay language="sv" />);
     fireEvent.keyDown(window, { key: "Z" });
     fireEvent.keyDown(window, { key: "S", ctrlKey: true });
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
-    fireEvent.keyDown(window, { key: "S" });
     expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
+    fireEvent.keyDown(window, { key: "O" });
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("SO_");
     fireEvent.keyDown(window, { key: "Backspace" });
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
   });
 
   it("does not consume keys typed inside an input or dialog", () => {
@@ -86,19 +86,18 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     container.append(input, dialog);
     fireEvent.keyDown(input, { key: "S" });
     fireEvent.keyDown(dialog, { key: "S" });
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
   });
 
   it("undoes the most recent physical distractor without changing the word", () => {
     render(<BeginnerSoundPlay language="sv" />);
-    const wrong = Array.from(beginnerChoices("SOL", Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ")))
-      .find(letter => !"SOL".includes(letter));
+    const wrong = reviewedSwedishBeginnerBanks.easy[0].incorrectKeys[0];
     expect(wrong).toBeDefined();
     fireEvent.keyDown(window, { key: wrong! });
     expect(screen.getByLabelText("1 fel av två möjliga")).toBeTruthy();
     fireEvent.keyDown(window, { key: "Backspace" });
     expect(screen.getByLabelText("0 fel av två möjliga")).toBeTruthy();
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
   });
   it("plays one gentle success tone only when the final correct letter is entered", () => {
     vi.mocked(playBornholmslekSuccessTone).mockClear();
@@ -142,5 +141,20 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(speakText).toHaveBeenCalledTimes(3);
   });
 
+  it("switches levels and restores the current round on undo", () => {
+    render(<BeginnerSoundPlay language="sv" />);
+    const section=document.querySelector("[data-beginner-play]")!;
+    fireEvent.click(screen.getByRole("button",{name:"Medel"}));
+    expect(section.getAttribute("data-beginner-level")).toBe("medium");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    const id=section.getAttribute("data-beginner-current-id");
+    fireEvent.click(screen.getByRole("button",{name:"Nytt ord"}));
+    fireEvent.click(screen.getByRole("button",{name:"Ångra"}));
+    expect(section.getAttribute("data-beginner-current-id")).toBe(id);
+    fireEvent.click(screen.getByRole("button",{name:"Svår"}));
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    fireEvent.click(screen.getByRole("button",{name:"Lätt"}));
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("B__");
+  });
 });
 
