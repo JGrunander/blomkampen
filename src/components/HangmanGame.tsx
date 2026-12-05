@@ -7,7 +7,7 @@ import {useClueTitleWidth} from '@/hooks/useClueTitleWidth';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia, commonSignTheme, commonSignThemes } from '@/content/media';
-import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, wordLevelLabels, type WordLevelSelection } from '@/utils/wordLevels';
+import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, wordLevelLabels, type WordLevel, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
@@ -54,6 +54,7 @@ import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPa
 import WholeGameSearch from "./WholeGameSearch";
 import GameCategorySelector from "./GameCategorySelector";
 import DifficultySettings from "./DifficultySettings";
+import AutomaticWordLevelNotice from "./AutomaticWordLevelNotice";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 import { isCountryCategory, getCountryCode, getCountryCoords } from "@/utils/countryFlagHelper";
@@ -493,18 +494,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     setMuted(false);
   }, [soundPlay]);
 
-  // Word class info overlay
-  const [wordLevelNotice, setWordLevelNotice] = useState('');
-  const wordLevelNoticeRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!wordLevelNotice) return;
-    const dismissOutside = (event: PointerEvent) => {
-      const notice = wordLevelNoticeRef.current;
-      if (notice && event.target instanceof Node && !notice.contains(event.target)) setWordLevelNotice('');
-    };
-    document.addEventListener('pointerdown', dismissOutside, true);
-    return () => document.removeEventListener('pointerdown', dismissOutside, true);
-  }, [wordLevelNotice]);
+  // Automatic level changes are announced without moving the game layout.
+  const [wordLevelNotice, setWordLevelNotice] = useState<{ levels: WordLevel[]; selections: WordClass[] } | null>(null);
+  const closeWordLevelNotice = useCallback(() => setWordLevelNotice(null), []);
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
   
   // "BRA JOBBAT!" feedback popup
@@ -977,7 +969,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: WordLevelSelection) => {
     if (!allowDifficultyChange || usesCategoryWordLevels(wordFilter)) return;
-    setWordLevelNotice('');
+    setWordLevelNotice(null);
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
@@ -993,7 +985,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language, nextPilot: IcelandicPilotMode | null = null) => {
     manualLanguageChoice.current = true;
-    setWordLevelNotice('');
+    setWordLevelNotice(null);
     cancelSpeech();
     newWordUndo.clear();
     setPilotMode(nextPilot);
@@ -1084,19 +1076,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     const previousLevels = selectedWordLevels(difficulty);
     const addedLevels = selectedWordLevels(matchingLevels).filter(level =>
       !previousLevels.includes(level) && selectedWordLevels(nextDifficulty).includes(level));
-    if (language === 'sv' && addedLevels.length && newFilter.type === 'multi') {
+    if (addedLevels.length && newFilter.type === 'multi') {
       const includedClasses = newFilter.selections.flatMap(item =>
         item.type === 'wordclass' && !eligibleGameplayWords(words, difficulty, language, item).length
           && eligibleGameplayWords(words, nextDifficulty, language, item).length
-          ? [getWordClassLabel(item.wordClass, language).toLocaleLowerCase('sv')] : []);
-      const formatSwedishList = (items: string[]) => items.length < 2
-        ? items[0] ?? ''
-        : `${items.slice(0, -1).join(', ')} och ${items[items.length - 1]}`;
-      const levelNames = formatSwedishList(addedLevels.map(level => wordLevelLabels.sv[level]));
-      const classNames = formatSwedishList(includedClasses);
-      setWordLevelNotice(classNames ? `${levelNames} har lagts till så att ${classNames} också kommer med.` : `${levelNames} har lagts till.`);
+          ? [item.wordClass] : []);
+      setWordLevelNotice({ levels: addedLevels, selections: includedClasses });
     } else {
-      setWordLevelNotice('');
+      setWordLevelNotice(null);
     }
     setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
@@ -1548,7 +1535,18 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 handleLanguageChange(value);
                 setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
               }} />}
-              <div className="relative min-w-0 max-w-full">{<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
+              <div className="relative min-w-0 max-w-full">
+              {wordLevelNotice && <AutomaticWordLevelNotice
+                key={wordLevelNotice.levels.join(':') + ':' + wordLevelNotice.selections.join(':')}
+                language={language}
+                levels={wordLevelNotice.levels.map(level => wordLevelLabels[language][level])}
+                selections={wordLevelNotice.selections.map(wordClass => {
+                  const label = getWordClassLabel(wordClass, language);
+                  return language === 'sv' ? label.toLocaleLowerCase('sv-SE') : label;
+                })}
+                onClose={closeWordLevelNotice}
+              />}
+              {<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
 <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
 {mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} reduced={!!sharedEdition} onSelect={target => {
                 setPracticePickerOpen(false);
@@ -1671,14 +1669,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             />
           )}
 </motion.div>
-          {!soundPlay && wordLevelNotice && (
-            <div ref={wordLevelNoticeRef} className="mt-1 flex items-center gap-1 rounded-xl border border-purple-200 bg-white px-2 text-xs text-purple-900 sm:text-sm">
-              <p role="status" className="text-center">{wordLevelNotice}</p>
-              <button type="button" aria-label="Stäng meddelandet" className="grid h-11 w-11 shrink-0 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-purple-600" onClick={() => setWordLevelNotice('')}>
-                <X aria-hidden="true" size={16} />
-              </button>
-            </div>
-          )}
         </div>
 
         {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
