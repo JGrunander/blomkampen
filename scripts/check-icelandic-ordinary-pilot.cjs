@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const load = require('./load-content-module.cjs');
 const { planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
+const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, nounNominativeSingularInstructions } = require('./icelandic-ordinary-source-adapter.cjs');
 const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
 const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
 const selection = {
@@ -17,6 +18,7 @@ const grammarSources = [
   '05', '10', '12', '16', '21',
 ].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
   require('../content/source/icelandic-food-plurals-grammar-20261203.json'),
+  require('../content/source/icelandic-reviewed-plurals-2-20261205.json'),
 );
 
 const sources = [
@@ -35,6 +37,7 @@ const sources = [
   { sourcePath: 'content/source/icelandic-19.json', rows: require('../content/source/icelandic-19.json').rows },
   { sourcePath: 'content/source/icelandic-22.json', rows: require('../content/source/icelandic-22.json').rows },
   { sourcePath: 'content/source/icelandic-food-plurals-parent-20261203.json', rows: require('../content/source/icelandic-food-plurals-parent-20261203.json').rows },
+  { sourcePath: 'content/source/icelandic-reviewed-vocabulary-29-20261205.json', rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-29-20261205.json').rows) },
 ];
 const swedishIds = [
   'legacy.sv.0011', 'legacy.sv.0007', 'legacy.sv.0087', 'legacy.sv.0095',
@@ -157,7 +160,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 400 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 429 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -215,14 +218,17 @@ test('the 400 Icelandic vocabulary IDs retain their Swedish peers, levels and bo
   }
 });
 
-test('the 158 reviewed Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
+test('the 187 reviewed Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
   const links = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
   const linkSources = ['03', '04', '06', '14', '15', '18', '19', '22'].map(block => ({
     sourcePath: `content/source/icelandic-${block}.json`,
-    rows: require(`../content/source/icelandic-${block}.json`).rows,
+    rows: adaptIcelandicOrdinarySourceRows(require(`../content/source/icelandic-${block}.json`).rows),
   })).concat({
     sourcePath: 'content/source/icelandic-food-plurals-parent-20261203.json',
     rows: require('../content/source/icelandic-food-plurals-parent-20261203.json').rows,
+  }, {
+    sourcePath: 'content/source/icelandic-reviewed-vocabulary-29-20261205.json',
+    rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-29-20261205.json').rows),
   });
   const sourceById = new Map(linkSources.flatMap(source => source.rows).map(row => [row.entryId, row]));
   const proposal = planIcelandicOrdinaryImport(catalogue, linkSources, links);
@@ -231,7 +237,7 @@ test('the 158 reviewed Swedish pairing decisions prepare both clue directions on
   assert.equal(proposal.clueChanges.length, links.entryIds.length);
   assert.equal(proposal.translationLinkChanges.length, links.entryIds.length);
   const forms = new Map(proposal.pendingAnswerForms.map(form => [form.entryId, form]));
-  assert.equal(forms.size, 42);
+  assert.equal(forms.size, 71);
   assert.equal(forms.get('is.ordinary.03.26').fields.verbForm, 'infinitive');
   assert.equal(forms.get('is.ordinary.03.02').fields.verbForm, 'infinitive');
   assert.deepEqual({
@@ -323,16 +329,31 @@ test('the 158 reviewed Swedish pairing decisions prepare both clue directions on
 });
 
 
-test('the runtime keeps 400 vocabulary rows and adds the 64 reviewed Icelandic grammar rows', () => {
+test('the legacy noun source adapter preserves the answer and supplies every current clue language', () => {
+  const adapted = sources.flatMap(source => source.rows).find(row => row.entryId === 'is.ordinary.321.01');
+  assert.equal(adapted.displayWord, 'RÓT');
+  assert.equal(adapted.answerFormInstruction, nounNominativeSingularInstructions.is);
+  assert.deepEqual(adapted.answerFormInstructions, nounNominativeSingularInstructions);
+  assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
+});
+
+test('the runtime keeps 429 vocabulary rows and adds the 66 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 464);
+  assert.equal(rows.length, 495);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 400);
+  assert.equal(vocabulary.length, 429);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
-  const compatibleSource = grammarSources.flatMap(source => source.rows).filter(row => vocabularyIds.has(row.baseEntryId));
+  const stagedVocabulary = planIcelandicOrdinaryImport(catalogue, sources, selection).additions.map(({after}) => after);
+  const clueLocales = [...Object.keys(catalogue.languageVariants), 'is'];
+  const compatibleSource = grammarSources.flatMap(source => {
+    const rows = source.rows.filter(row => vocabularyIds.has(row.baseEntryId ?? row.sourceEntryId));
+    if (!rows.length) return [];
+    const selected = {...source, rows};
+    return adaptLegacyNounPluralSource(selected, stagedVocabulary, clueLocales).rows;
+  });
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 64);
+  assert.equal(grammar.length, 66);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];
