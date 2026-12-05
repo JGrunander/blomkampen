@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HangmanGame from '@/components/HangmanGame';
 import BeginnerSoundPlay from '@/pages/BeginnerSoundPlay';
-import { beginnerChoices } from '@/content/beginnerWords';
+import { reviewedSwedishBeginnerBanks } from '@/content/beginnerSwedishReviewed';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/content/runtime', () => ({ publishedCatalog: { categories: [], entries: [], languageVariants: { sv: { locale: 'sv-SE' }, en: { locale: 'en-GB' } } }, publishedWords: () => [{ word: 'SOL', hint: 'En stjärna.', category: 'Natur', difficulty: 'easy' }, { word: 'HUS', hint: 'Här bor man.', category: 'Natur', difficulty: 'easy' }] }));
@@ -43,15 +43,15 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
   it('starts immediately and restores the exact old word, guesses and mistakes within 2 seconds', () => {
     mount();
     const old = word();
-    press(old[0]);
+    press(mode === 'beginner' ? old[1] : old[0]);
     // Use a genuinely visible beginner distractor; main accepts all alphabet keys.
-    press(mode === 'beginner' ? [...beginnerChoices(old, [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'])].find(letter => !old.includes(letter))! : 'Z');
+    press(mode === 'beginner' ? reviewedSwedishBeginnerBanks.easy.find(row=>row.word===old)!.incorrectKeys[0] : 'Z');
     const letters = screen.getByTestId('round').textContent;
     const errors = screen.getByTestId('errors').textContent;
     expect(errors).toBe('1');
     next();
     expect(word()).not.toBe(old);
-    expect(screen.getByTestId('round').textContent).toBe('');
+    expect(screen.getByTestId('round').textContent).toBe(mode === 'beginner' ? word()[0] : '');
     act(() => vi.advanceTimersByTime(1999));
     undo();
     expect(word()).toBe(old);
@@ -63,7 +63,7 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
       expect(screen.getByTestId('errors')).toHaveTextContent('0');
     }
   });
-  it('hides the separate undo button at exactly 2 seconds while New word remains available', () => {
+  it('hides the separate undo button at exactly 3 seconds while New word remains available', () => {
     mount();
     const newWord = screen.getByRole('button', { name: 'Nytt ord' });
     next();
@@ -76,9 +76,9 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
   });
   it('can undo another accidental change after an undo without using an older snapshot', () => {
     mount(); const old = word(); next(); undo();
-    press(old[0]); next(); undo();
+    press(mode === 'beginner' ? old[1] : old[0]); next(); undo();
     expect(word()).toBe(old);
-    expect(screen.getByTestId('round')).toHaveTextContent(old[0]);
+    expect(screen.getByTestId('round')).toHaveTextContent(mode === 'beginner' ? old[1] : old[0]);
   });
 });
 
@@ -97,7 +97,7 @@ it('clears beginner undo on a language switch and cannot restore a Swedish round
   expect(screen.queryByRole('button', { name: 'Ångra' })).not.toBeInTheDocument();
   rerender(<BeginnerSoundPlay language="sv" />);
   expect(screen.queryByRole('button', { name: 'Ångra' })).toBeNull();
-  expect(screen.getByTestId('round').textContent).toBe('');
+  expect(screen.getByTestId('round').textContent).toBe(word()[0]);
 });
 
 it('never renders a Swedish accented answer with the new language alphabet', () => {
@@ -114,7 +114,7 @@ it('never renders a Swedish accented answer with the new language alphabet', () 
     expect(screen.queryByRole('button', { name: /Ångra/ })).toBeNull();
     rerender(<BeginnerSoundPlay language="sv" muted />);
     expect(word()).toBe('SOL');
-    expect(screen.getByTestId('round')).toHaveTextContent(/^$/);
+    expect(screen.getByTestId('round')).toHaveTextContent(/^S$/);
     expect(screen.queryByRole('button', { name: /Ångra/ })).toBeNull();
   } finally { random.mockRestore(); }
 }, 15000);

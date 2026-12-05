@@ -7,6 +7,8 @@ on:
       - 'src/content/soundPlay/sv-odd-onset-reviewed-selection.json'
       - 'src/content/soundPlay/sv-memory-reviewed-selection.json'
       - 'src/content/soundPlay/sv-rhyme-reviewed-selection.json'
+      - 'src/content/beginnerSwedishReviewed.json'
+      - 'src/pages/BeginnerSoundPlay.tsx'
   workflow_dispatch:
 
 permissions:
@@ -25,7 +27,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Verify the deployed SHA and both real game decks
-        run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRhymeActivation.spec.ts
+        run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svBeginnerActivation.spec.ts
       - name: Upload browser failure reports
         if: failure()
         uses: actions/upload-artifact@v4
