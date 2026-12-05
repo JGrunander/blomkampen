@@ -1,6 +1,7 @@
 import selection from "./soundPlay/sv-ending-reviewed-selection.json";
 import first from "./soundPlay/sv-ending-101-150-20261122-draft.json";
 import second from "./soundPlay/sv-ending-151-200-20261122-draft.json";
+import supplement from "./soundPlay/sv-ending-001-026-20261117-source.json";
 import { swedishFinalSound } from "./swedishFinalSounds";
 import { soundPlayPictures, soundPictureContrastKey, type SoundPlayRound } from "./swedishSoundPlayWords";
 
@@ -10,7 +11,7 @@ export const reviewedSwedishEndingIds: readonly string[] = selection;
 const selected = new Set<string>(reviewedSwedishEndingIds);
 
 export function reviewedSwedishEndingRounds(): SoundPlayRound[] {
-  const sources = [...first.entries, ...second.entries];
+  const sources = [...first.entries, ...second.entries, ...supplement.entries];
   const seen = new Set<string>();
   const result: SoundPlayRound[] = [];
   for (const row of sources) {
