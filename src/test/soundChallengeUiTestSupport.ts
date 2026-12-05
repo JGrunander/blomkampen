@@ -15,6 +15,10 @@ export function challengeReplayName(language: ContentLanguage, mode: ChallengeMo
 // The current UI visibly wraps audio status in parentheses and quotes a replay
 // label when present. Match the entire displayed message, not a loose substring.
 export function challengeAudioStatus(language: ContentLanguage, mode: ChallengeMode, message: string): string {
-  const label = challengeReplayName(language, mode);
+  return expectedReplayAudioStatus(message, challengeReplayName(language, mode));
+}
+
+// Common visible audio-status contract for challenge and recorded-sound rounds.
+export function expectedReplayAudioStatus(message: string, label: string): string {
   return "(" + (message.includes(label) ? message.replace(label, value => '"' + value + '"') : message) + ")";
 }
