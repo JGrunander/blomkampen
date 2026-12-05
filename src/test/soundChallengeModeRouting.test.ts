@@ -60,7 +60,7 @@ describe("Bornholmslek challenge-mode routing and listening safety", () => {
       expect(ordered.filter(row => soundRoundStage(row) === "removePart")).toHaveLength(removal.length);
       expect(soundRoundStage(ordered[0])).toBe("removePart");
     });
-    it(`${language} excludes weather, ticking and the retired door sound`, () => {
+    it(`${language} excludes natural weather and ticking sounds`, () => {
       const soundRounds = objectSoundRounds(language);
       expect(soundRounds).toHaveLength(APPROVED_OBJECT_SOUND_CLIPS.length);
       expect(soundRounds.map(round => round[3]?.clip).sort()).toEqual([...APPROVED_OBJECT_SOUND_CLIPS].sort());
