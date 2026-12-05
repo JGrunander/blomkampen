@@ -8,12 +8,17 @@ on:
       - 'content/source/icelandic-02.json'
       - 'content/source/icelandic-03.json'
       - 'content/source/icelandic-04.json'
+      - 'content/source/icelandic-05.json'
       - 'content/source/icelandic-06.json'
       - 'content/source/icelandic-07.json'
       - 'content/source/icelandic-08.json'
       - 'content/source/icelandic-09.json'
       - 'content/source/icelandic-10.json'
       - 'content/source/icelandic-11.json'
+      - 'content/source/icelandic-12.json'
+      - 'content/source/icelandic-16.json'
+      - 'content/source/icelandic-21.json'
+      - 'content/source/icelandic-food-plurals-grammar-20261203.json'
       - 'scripts/icelandic-ordinary-pilot-runtime.cjs'
       - 'scripts/icelandic-grammar-source-05.cjs'
       - 'scripts/check-icelandic-ordinary-pilot.cjs'
@@ -30,12 +35,17 @@ on:
       - 'content/source/icelandic-02.json'
       - 'content/source/icelandic-03.json'
       - 'content/source/icelandic-04.json'
+      - 'content/source/icelandic-05.json'
       - 'content/source/icelandic-06.json'
       - 'content/source/icelandic-07.json'
       - 'content/source/icelandic-08.json'
       - 'content/source/icelandic-09.json'
       - 'content/source/icelandic-10.json'
       - 'content/source/icelandic-11.json'
+      - 'content/source/icelandic-12.json'
+      - 'content/source/icelandic-16.json'
+      - 'content/source/icelandic-21.json'
+      - 'content/source/icelandic-food-plurals-grammar-20261203.json'
       - 'scripts/icelandic-ordinary-pilot-runtime.cjs'
       - 'scripts/icelandic-grammar-source-05.cjs'
       - 'scripts/check-icelandic-ordinary-pilot.cjs'
@@ -63,9 +73,9 @@ jobs:
       - run: npm ci
       - run: npm run content:build
       - run: npx playwright install --with-deps chromium
-      - name: Verify the candidate, 410 Icelandic IDs and both clue directions
+      - name: Verify the candidate, 462 Icelandic IDs and both clue directions
         if: github.event_name == 'pull_request'
         run: npx playwright test e2e/icelandic-ordinary-pilot.spec.ts
-      - name: Verify the deployed version, 410 Icelandic IDs and both clue directions
+      - name: Verify the deployed version, 462 Icelandic IDs and both clue directions
         if: github.event_name != 'pull_request'
         run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/icelandic-ordinary-pilot.spec.ts

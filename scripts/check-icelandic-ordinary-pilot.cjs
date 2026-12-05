@@ -13,6 +13,11 @@ const baseLevels = require('../src/content/word-levels.json');
 const icelandicPilotExpansion = require('../src/content/word-levels-icelandic-pilot-expansion.json');
 const levels = {...baseLevels, is: {...baseLevels.is, ...icelandicPilotExpansion.is}};
 const { equivalentEntry, exerciseHint } = load('src/content/exercises.ts');
+const grammarSources = [
+  '05', '10', '12', '16', '21',
+].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
+  require('../content/source/icelandic-food-plurals-grammar-20261203.json'),
+);
 
 const sources = [
   { sourcePath: 'content/source/icelandic-01.json', rows: require('../content/source/icelandic-01.json').rows },
@@ -314,17 +319,16 @@ test('the 157 reviewed Swedish pairing decisions prepare both clue directions on
 });
 
 
-test('the runtime keeps 399 vocabulary rows and adds the 11 published Icelandic grammar rows', () => {
+test('the runtime keeps 399 vocabulary rows and adds the 63 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
-  const grammarSource = require('../content/source/icelandic-10.json');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 410);
+  assert.equal(rows.length, 462);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
   assert.equal(vocabulary.length, 399);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
-  const compatibleSource = grammarSource.rows.filter(row => vocabularyIds.has(row.baseEntryId));
+  const compatibleSource = grammarSources.flatMap(source => source.rows).filter(row => vocabularyIds.has(row.baseEntryId));
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 11);
+  assert.equal(grammar.length, 63);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];

@@ -289,7 +289,7 @@ De åtta tidigare parkerade adjektiven har därefter fått separat form- och bet
 | `is.ordinary.08.23` TAUGAÓSTYRKUR | `legacy.sv.0553` NERVÖS | Svår; [språkbelägg](https://islex.arnastofnun.is/is/leit/tauga%C3%B3styrkur?vefir_valmynd_onnur_sofn=islenskordabok.arnastofnun.is) och båda isländska/svenska ledtrådsparen granskade. |
 | `is.ordinary.08.24` ÞAKKLÁTUR | `legacy.sv.0557` TACKSAM | Svår; [språkbelägg](https://islex.arnastofnun.is/no/ord/46733) och båda isländska/svenska ledtrådsparen granskade. |
 
-Sammanlagt är 399 facit och 1 596 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 237 behåller sina dokumenterade belägg och produktionsbevis; de 26 tillagda Lätt-orden, de 41 tillagda Medel-orden och de 95 tillagda orden följer den dokumenterade AI-granskningen, befintliga stabila ID:n och den deterministiska importen. Med de 11 redan publicerade grammatikposterna blir den isländska runtime-kön 410 ID; omvänd riktning innehåller 399 vocabulary-ID. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
+Sammanlagt är 399 vokabulärfacit och 1 596 direkta/vaga ledtrådstexter över de två språkriktningarna granskade för pilotbanken. De första 237 behåller sina dokumenterade belägg och produktionsbevis; de 26 tillagda Lätt-orden, de 41 tillagda Medel-orden och de 95 tillagda orden följer den dokumenterade AI-granskningen, befintliga stabila ID:n och den deterministiska importen. Med de 63 granskade grammatikposterna blir den isländska runtime-kön 462 ID; omvänd riktning innehåller fortsatt 399 vocabulary-ID eftersom grammatikuppgifterna tränar isländska svarsformer. Fysisk iPad, akustisk kvalitet och faktiskt uttal verifieras separat.
 
 ## Kör provet
 
