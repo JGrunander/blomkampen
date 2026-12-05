@@ -23,6 +23,7 @@ import sourceIcelandic18 from '../../content/source/icelandic-18.json';
 import sourceIcelandic19 from '../../content/source/icelandic-19.json';
 import sourceIcelandic22 from '../../content/source/icelandic-22.json';
 import sourceIcelandicReviewed29 from '../../content/source/icelandic-reviewed-vocabulary-29-20261205.json';
+import sourceIcelandicReviewed6 from '../../content/source/icelandic-reviewed-vocabulary-6-20261205.json';
 import sourceIcelandicFoodPluralParents from '../../content/source/icelandic-food-plurals-parent-20261203.json';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
 import {gameplayWordLevel,wordLevelDecisions as levels} from '@/utils/wordLevels';
@@ -65,6 +66,7 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandic19.rows,
    ...sourceIcelandic22.rows,
    ...sourceIcelandicReviewed29.rows,
+   ...sourceIcelandicReviewed6.rows,
    ...sourceIcelandicFoodPluralParents.rows,
   ].map(row => [row.entryId,row]));
   for (const id of allPilotIds) {

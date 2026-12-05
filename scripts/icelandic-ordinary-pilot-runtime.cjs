@@ -29,6 +29,9 @@ const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15
 }, {
   sourcePath: 'content/source/icelandic-reviewed-vocabulary-29-20261205.json',
   rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-29-20261205.json').rows),
+}, {
+  sourcePath: 'content/source/icelandic-reviewed-vocabulary-6-20261205.json',
+  rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-6-20261205.json').rows),
 });
 
 function buildIcelandicOrdinaryPilot(catalogue) {
