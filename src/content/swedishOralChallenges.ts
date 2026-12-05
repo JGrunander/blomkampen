@@ -1,3 +1,4 @@
+import {reviewedSwedishRemovePartRounds} from "./swedishRemovePartReviewed";
 import {reviewedSwedishOddOnsetRounds} from "./swedishOddOnsetReviewed";
 import {hasExactPartRemovalBoundary} from "./soundPartRemoval";
 import {soundPlayPictures, type SoundPlayRound} from "./swedishSoundPlayWords";
@@ -11,12 +12,13 @@ const legacySwedishOddOnsetRounds:SoundPlayRound[] = oddRows.map(([first,second,
   answerExplanation:`${capital(first)} och ${second} börjar med ${sameSound}-ljudet. ${capital(odd)} börjar med ${differentSound}-ljudet.`}
 ]);
 export const swedishOddOnsetRounds:SoundPlayRound[]=[...legacySwedishOddOnsetRounds,...reviewedSwedishOddOnsetRounds(legacySwedishOddOnsetRounds)];
-export const swedishRemovePartRounds:SoundPlayRound[] = removalRows.map(([compound,removed,answer,wrong1,wrong2],i):SoundPlayRound=>[
+const legacySwedishRemovePartRounds:SoundPlayRound[] = removalRows.map(([compound,removed,answer,wrong1,wrong2],i):SoundPlayRound=>[
  "Ta bort en del",answer,[answer,wrong1,wrong2],
  {stage:"removePart",oralTaskId:`sv-remove-part-${String(i+1).padStart(3,"0")}`,
   compoundWord:compound,removedPart:removed,
   answerExplanation:`${capital(compound)} utan ${removed} blir ${answer}.`}
 ]);
+export const swedishRemovePartRounds:SoundPlayRound[]=[...legacySwedishRemovePartRounds,...reviewedSwedishRemovePartRounds(legacySwedishRemovePartRounds)];
 export function swedishChallengeSpokenPrompt(round:SoundPlayRound):string|undefined {
  if(round[3]?.stage==="oddOnset")return `${round[2].map(capital).join(" … ")}. Vilket ord börjar annorlunda?`;
  if(round[3]?.stage==="removePart")return `Hör ordet ${round[3].compoundWord}. Ta bort ${round[3].removedPart}. Vilket ord är kvar?`;

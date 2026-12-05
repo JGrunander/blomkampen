@@ -1,3 +1,6 @@
+import removalSelection from "../content/soundPlay/sv-remove-part-reviewed-selection.json";
+import {hasExactPartRemovalBoundary} from "../content/soundPartRemoval";
+import {soundPlayPictures,soundPictureContrastKey} from "../content/swedishSoundPlayWords";
 import {reviewedSwedishOddOnsetIds} from "../content/swedishOddOnsetReviewed";
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 import {describe,expect,it} from "vitest";
@@ -7,7 +10,7 @@ import {createSoundPlayDeck,soundRoundStage} from "../content/soundRoundQueue";
 import {swedishPracticeModes} from "../content/swedishListeningPath";
 describe("svenska nya muntliga moment",()=>{
  it("has 113 distinct odd-sound trios and reads the shuffled words in displayed order",()=>{
-  expect(swedishChallengeSourceIntegrity()).toEqual({odd:113,removal:18});
+  expect(swedishChallengeSourceIntegrity()).toEqual({odd:113,removal:166});
   expect(new Set(swedishOddOnsetRounds.map(r=>r[3]?.oralTaskId)).size).toBe(113);
   for(const r of swedishOddOnsetRounds){
    const choices=[r[2][2],r[2][0],r[2][1]];
@@ -16,8 +19,8 @@ describe("svenska nya muntliga moment",()=>{
    expect(text.toLocaleLowerCase("sv").indexOf(choices[0])).toBeLessThan(text.toLocaleLowerCase("sv").indexOf(choices[1]));
   }
  });
- it("has 18 explicit deletions and explanatory correct answers",()=>{
-  expect(swedishRemovePartRounds).toHaveLength(18);
+ it("preserves 18 original and adds 148 reviewed explicit deletions and explanatory correct answers",()=>{
+  expect(swedishRemovePartRounds).toHaveLength(166);
   for(const r of swedishRemovePartRounds){
    expect(r[3]?.compoundWord?.replace(r[3]?.removedPart??"","")).toBe(r[1]);
    expect(r[3]?.answerExplanation).toContain(r[1]);
@@ -31,7 +34,7 @@ describe("svenska nya muntliga moment",()=>{
   expect(playableSoundRounds("sv","removePart")).toEqual(swedishRemovePartRounds);
   const mixed=createSoundPlayDeck(playableSoundRounds("sv","all"),"all",()=>0.4);
   expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(113);
-  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(18);
+  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(166);
   const course=createSoundPlayDeck(playableSoundRounds("sv","course"),"course",()=>0.4);
   const order=[...new Set(course.map(soundRoundStage))];
   expect(order.indexOf("oddOnset")).toBeGreaterThan(order.indexOf("onset"));
@@ -57,4 +60,33 @@ it("preserves sixteen original rounds and imports all 97 existing source IDs exa
   }
  }
  expect(ids(playableSoundRounds("en","oddOnset")).some(id=>selected.has(id!))).toBe(false);
+});
+
+it("preserves the original 18 removal IDs and includes exactly the independent reviewed manifest in every actual Swedish deck",()=>{
+ const legacy=Array.from({length:18},(_,i)=>"sv-remove-part-"+String(i+1).padStart(3,"0"));
+ const approved=new Set(removalSelection.ids);
+ expect(approved.size).toBe(148);
+ expect(removalSelection.rows.map(r=>r.id).sort()).toEqual([...approved].sort());
+ expect(removalSelection.parked).toHaveLength(40);
+ const expected=[...legacy,...approved].sort();
+ const removedIds=(rounds:typeof swedishRemovePartRounds)=>rounds.filter(r=>soundRoundStage(r)==="removePart").map(r=>r[3]!.oralTaskId!);
+ for(const mode of ["removePart","all","course"] as const){
+  const deck=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.437);
+  expect(removedIds(deck).sort()).toEqual(expected);
+  for(const round of deck.filter(r=>approved.has(r[3]?.oralTaskId??""))){
+   const source=removalSelection.rows.find(r=>r.id===round[3]?.oralTaskId)!;
+   expect(round[1]).toBe(source.answer);
+   expect([...round[2]].sort()).toEqual([...source.options].sort());
+   expect(round[3]?.compoundWord).toBe(source.compoundWord);
+   expect(round[3]?.removedPart).toBe(source.removedPart);
+   expect(round[3]?.answerExplanation).toBe(source.answerExplanation);
+   expect(hasExactPartRemovalBoundary(source.compoundWord,source.removedPart,source.answer)).toBe(true);
+   expect(round[2].every(w=>!!soundPlayPictures[w])).toBe(true);
+   expect(new Set(round[2].map(soundPictureContrastKey)).size).toBe(3);
+   expect(shortSoundPrompt(round,"sv")).toBe(source.compoundWord+" … utan … "+source.removedPart);
+  }
+ }
+ expect(removedIds(playableSoundRounds("en","removePart")).some(id=>approved.has(id))).toBe(false);
+ expect(new Set(removalSelection.rows.map(r=>r.compoundWord)).size).toBe(148);
+ expect(removalSelection.parked.some(r=>approved.has(r.id))).toBe(false);
 });
