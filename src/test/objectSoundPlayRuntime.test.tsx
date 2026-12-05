@@ -2,7 +2,7 @@ import React from "react";
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
 import {act, cleanup, fireEvent, render, screen, waitFor} from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
-import {objectSoundCopy, objectSoundRounds} from "../content/objectSoundPlay";
+import {objectSoundCopy, objectSoundRounds, objectSound} from "../content/objectSoundPlay";
 import type {ContentLanguage} from "../content/validation";
 import {speakText} from "../utils/speechHelper";
 import {isAudioMuted} from "../utils/audioMute";
@@ -94,13 +94,16 @@ describe("picture buttons play object sounds", () => {
       await waitFor(()=>expect(sources).toHaveLength(1));
       expect(sources[0]).toContain("phone.mp3");
       const round=objectSoundRounds(language)[0];
-      const expected=["phone","drum","engine"];
-      for (const [index,word] of round[2].entries()) {
+      const available = objectSoundRounds(language).map(item => item[1]);
+      const visible = available.filter(word => screen.getAllByRole("button").some(button => button.getAttribute("aria-label")?.endsWith(": "+word)));
+      expect(visible).toHaveLength(3);
+      expect(visible).toContain(round[1]);
+      for (const word of visible) {
         vi.mocked(speakText).mockClear();
         const button=screen.getAllByRole("button").find(button=>button.getAttribute("aria-label")?.endsWith(": "+word));
         expect(button).toBeTruthy();
         fireEvent.click(button!);
-        expect(sources.at(-1)).toContain(expected[index]+".mp3");
+        expect(sources.at(-1)).toContain(objectSound(language, word)!.clip+".mp3");
         expect(speakText).not.toHaveBeenCalled();
       }
       expect(pause).toHaveBeenCalled();

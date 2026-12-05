@@ -23,6 +23,7 @@ import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPa
 import { createSoundPlayDeck, soundRoundIdentity, soundRoundStage } from "@/content/soundRoundQueue";
 import {advanceBlendProgress,blendLevelForRound,initialBlendProgress,shortSoundPrompt,type BlendLevel} from "@/content/soundPlayAdaptive";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
+import { objectSoundRounds } from "@/content/objectSoundPlay";
 import {swedishChallengeSpokenPrompt} from "@/content/swedishOralChallenges";
 import {englishChallengeSpokenPrompt} from "@/content/englishOralChallenges";
 import {finnishChallengeSpokenPrompt} from "@/content/finnishOralChallenges";
@@ -161,7 +162,16 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const eligible=adaptiveBlend
       ?bank.filter(item=>blendLevelForRound(item)===blendLevel)
       :bank;
-    const deck = createSoundPlayDeck(eligible, trainingMode, Math.random, lastRoundBeforeShuffle.current);
+    // Generate alternatives once per deck, not on replay or retry.
+    const soundVariants = new Map(eligible.some(round => soundRoundStage(round) === "listen" && round[3]?.clip)
+      ? objectSoundRounds(language, Math.random).map(round => [round[3]?.clip, round] as const)
+      : []);
+    const varied = eligible.map((round): SoundPlayRound => {
+      if (soundRoundStage(round) !== "listen" || !round[3]?.clip) return round;
+      const variant = soundVariants.get(round[3].clip);
+      return variant && variant[1] === round[1] ? [round[0], round[1], variant[2], round[3]] : round;
+    });
+    const deck = createSoundPlayDeck(varied, trainingMode, Math.random, lastRoundBeforeShuffle.current);
     let previousPosition = lastRhymePosition.current?.session === sessionKey
       ? lastRhymePosition.current.position
       : -1;
