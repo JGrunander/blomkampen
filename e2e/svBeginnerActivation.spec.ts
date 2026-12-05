@@ -20,13 +20,13 @@ for(const route of ["/","/dela/spraklekar"]){
    expect(row.level).toBe(level);
    await game.getByRole("button",{name:"Hör ledtråden"}).click();
    await game.getByRole("button",{name:row.incorrectKeys[0],exact:true}).click();
-   await expect(game.getByLabelText("1 fel av två möjliga")).toBeVisible();
+   await expect(game.locator('[aria-label="1 fel av två möjliga"]')).toBeVisible();
    for(const letter of row.word.slice(level==="easy"?1:0)) await game.getByRole("button",{name:letter,exact:true}).click();
    const result=page.getByRole("dialog",{name:/BRA JOBBAT!/});
    await expect(result.getByText(row.word,{exact:true})).toBeVisible();
    await result.getByRole("button",{name:"Nästa"}).click();
    await expect(game).not.toHaveAttribute("data-beginner-current-id",id!);
-   await expect(game.getByLabelText("0 fel av två möjliga")).toBeVisible();
+   await expect(game.locator('[aria-label="0 fel av två möjliga"]')).toBeVisible();
   }
  });
 }
