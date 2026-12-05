@@ -5,21 +5,25 @@ import { objectSoundCopy } from "../content/objectSoundPlay";
 import { isAudioMuted } from "../utils/audioMute";
 import { speakText } from "../utils/speechHelper";
 import type { ContentLanguage } from "../content/validation";
+import { exactAudioStatus, expectedReplayAudioStatus, objectPictureReplayButton } from "./soundChallengeUiTestSupport";
 
 vi.mock("../components/FlowerDisplay", () => ({ default: () => null }));
 vi.mock("../utils/audioMute", () => ({ isAudioMuted: vi.fn(() => false) }));
 vi.mock("../utils/speechHelper", () => ({ cancelSpeech: vi.fn(), speakText: vi.fn() }));
 
 const locales: ContentLanguage[] = ["sv","en","fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"];
-beforeEach(() => { vi.mocked(isAudioMuted).mockReturnValue(false); vi.mocked(speakText).mockReset(); });
-afterEach(() => cleanup());
+const playClip = vi.fn();
+const createClip = vi.fn();
+beforeEach(() => {
+  vi.mocked(isAudioMuted).mockReturnValue(false);
+  vi.mocked(speakText).mockReset();
+  playClip.mockClear(); createClip.mockClear();
+  vi.stubGlobal("Audio", class { constructor() { createClip(); } play = playClip; pause = vi.fn(); });
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 function clickFirstObjectPicture(container: ReturnType<typeof render>) {
-  const replay = container.getAllByRole("button").find(
-    button => (button.getAttribute("aria-label") ?? "").includes(":")
-  );
-  if (!replay) throw new Error("No accessible environmental picture replay control");
-  fireEvent.click(replay);
+  fireEvent.click(objectPictureReplayButton(container.getAllByRole("button")));
 }
 
 describe("Bornholmslek: explicit feedback for muted environmental picture replay", () => {
@@ -27,7 +31,9 @@ describe("Bornholmslek: explicit feedback for muted environmental picture replay
     it(`${language}: gives its own mute message instead of a silent no-op`, () => {
       const result = render(<SwedishSoundPlay language={language} trainingMode="listen" muted />);
       clickFirstObjectPicture(result);
-      expect(result.queryByText(objectSoundCopy[language].muted)).not.toBeNull();
+      expect(exactAudioStatus(result.queryAllByRole("status"), expectedReplayAudioStatus(objectSoundCopy[language].muted, objectSoundCopy[language].play))).not.toBeNull();
+      expect(createClip).not.toHaveBeenCalled();
+      expect(playClip).not.toHaveBeenCalled();
       expect(speakText).not.toHaveBeenCalled();
     });
   }
@@ -35,7 +41,9 @@ describe("Bornholmslek: explicit feedback for muted environmental picture replay
     vi.mocked(isAudioMuted).mockReturnValue(true);
     const result = render(<SwedishSoundPlay language="sv" trainingMode="listen" />);
     clickFirstObjectPicture(result);
-    expect(result.queryByText(objectSoundCopy.sv.muted)).not.toBeNull();
+    expect(exactAudioStatus(result.queryAllByRole("status"), expectedReplayAudioStatus(objectSoundCopy.sv.muted, objectSoundCopy.sv.play))).not.toBeNull();
+    expect(createClip).not.toHaveBeenCalled();
+    expect(playClip).not.toHaveBeenCalled();
     expect(speakText).not.toHaveBeenCalled();
   });
 });
