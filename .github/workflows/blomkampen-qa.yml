@@ -53,6 +53,9 @@ jobs:
       - name: Test progress-history guard
         run: node --test scripts/check-progress-history.test.cjs
 
+      - name: Test Vitest report comparison
+        run: node --test scripts/compare-vitest-reports.test.cjs
+
       - name: Test Git commit activity and provenance
         run: node --test scripts/commit-activity.test.cjs
 

@@ -11,7 +11,7 @@ function inventory(reportPath, checkout) {
   const totals = { passed: 0, failed: 0, skipped: 0, pending: 0, todo: 0 };
   function add(key, status, message = '') {
     const values = items.get(key) || [];
-    const reason = message.replaceAll(root + '/', '').split(/\n\s+at /)[0].trim();
+    const reason = normalizeFailureReason(message, root);
     if (status === 'failed') assert(reason, 'Failure without diagnostic: ' + key);
     values.push({ status, reason });
     items.set(key, values);
@@ -37,6 +37,16 @@ function inventory(reportPath, checkout) {
   return items;
 }
 
+function normalizeFailureReason(message, root) {
+  const reason = message.replaceAll(root + '/', '').split(/\n\s+at /)[0].trim();
+  const diagnosticMarkers = [
+    '\n\nHere are the accessible roles:',
+    '\n\nIgnored nodes:',
+  ];
+  const starts = diagnosticMarkers.map(marker => reason.indexOf(marker)).filter(index => index >= 0);
+  return starts.length ? reason.slice(0, Math.min(...starts)).trim() : reason;
+}
+
 function compare(base, candidate) {
   const findings = [];
   function record(key, problem, value) {
@@ -58,7 +68,12 @@ function compare(base, candidate) {
   return findings;
 }
 
-const [baseFile, candidateFile, baseRoot, candidateRoot] = process.argv.slice(2);
-const findings = compare(inventory(baseFile, baseRoot), inventory(candidateFile, candidateRoot));
-console.log(JSON.stringify({ findings }, null, 2));
-process.exitCode = findings.length ? 1 : 0;
+function main([baseFile, candidateFile, baseRoot, candidateRoot]) {
+  const findings = compare(inventory(baseFile, baseRoot), inventory(candidateFile, candidateRoot));
+  console.log(JSON.stringify({ findings }, null, 2));
+  process.exitCode = findings.length ? 1 : 0;
+}
+
+if (require.main === module) main(process.argv.slice(2));
+
+module.exports = { compare, inventory, normalizeFailureReason };
