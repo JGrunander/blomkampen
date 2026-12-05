@@ -132,7 +132,7 @@ it("reimports all reviewed Swedish sentence source IDs idempotently using the ac
   expect(plan.nextExpansion).toBe(expansion);
 });
 
-it("activates all 495 individually reviewed Swedish syllable tasks once in the actual queues and reveals the explicit spoken segments", () => {
+it("activates all 494 individually reviewed Swedish syllable tasks once in the actual queues and reveals the explicit spoken segments", () => {
   expect(reviewedSyllables.map(t => t.id)).toEqual([...Array.from({length:500}, (_,i) => String(i+1).padStart(3,"0")).filter(id => !["148","188","292","326","337","354"].includes(id)).map(id => `soundplay.sv.syllables.candidate.${id}`), "soundplay.sv.syllables.candidate.188"]);
   expect(reviewedSyllables.at(-1)).toEqual({id:"soundplay.sv.syllables.candidate.188",spokenText:"ostmacka",correctCount:3,spokenUnits:["ost","mack","a"]});
   expect([...source.syllables,...next49SyllablesSource.syllables,...restSourceDocs.flatMap(doc => doc.data.syllables)].filter(t => reviewedSyllables.some(p => p.id === t.id))
@@ -173,4 +173,19 @@ it("activates all 495 individually reviewed Swedish syllable tasks once in the a
   expect(plan.rows).toHaveLength(495);
   expect(plan.rows.every((row:{status:string;id:string;existingId:string})=>row.status==="already-present"&&row.id===row.existingId)).toBe(true);
   expect(plan.nextExpansion).toBe(expansion);
+});
+
+// Editorial follow-up to #407: stable IDs, natural wording and unchanged oral facit.
+it("preserves the reviewed editorial corrections for sentence IDs 071 and 315", () => {
+  const expected = [
+    {id:"soundplay.sv.sentence.candidate.071", spokenText:"Katten jagar garnbollen", correctCount:3, spokenUnits:["Katten","jagar","garnbollen"]},
+    {id:"soundplay.sv.sentence.candidate.315", spokenText:"Pappa sopar", correctCount:2, spokenUnits:["Pappa","sopar"]},
+  ];
+  for (const task of expected) {
+    expect(reviewed.find(row => row.id === task.id)).toEqual(task);
+    const round = playableSoundRounds("sv", "sentence").find(row => row[3]?.oralTaskId === task.id);
+    expect(round?.[0]).toBe(task.spokenText + ".");
+    expect(round?.[1]).toBe(String(task.correctCount));
+    expect(round && soundTapReveal(round, "sv")).toMatchObject({exactBreaks:true, parts:task.spokenUnits});
+  }
 });

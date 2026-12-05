@@ -9,7 +9,7 @@ import source from "../content/soundPlay/sv-rhyme-20261123-draft.json";
 const newerIds = ["sv-rhyme-20261123-009","sv-rhyme-20261123-026","sv-rhyme-20261123-036","sv-rhyme-20261123-038"];
 describe("Reviewed Swedish rhyme source integration",()=>{
   const selected=new Set(reviewedSwedishRhymeIds),added=reviewedSwedishRhymeRounds();
-  it("adds 39 unique source IDs and preserves legacy seeds and 1000 generated variants",()=>{
+  it("adds 38 unique source IDs and preserves legacy seeds and 1000 generated variants",()=>{
     const bank=playableSoundRounds("sv","rhyme");
     const legacy=bank.filter(r=>!r[3]?.oralTaskId);
     const oldSeeds=soundPlayRounds.filter(r=>r[0].startsWith("Vad rimmar på "));

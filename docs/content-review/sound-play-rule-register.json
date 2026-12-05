@@ -85,7 +85,7 @@
         "e2e/svFiveSentenceActivation.spec.ts (syllables pilot on both surfaces)",
         "src/test/swedishTapCompleteCoverage.test.ts"
       ],
-      "status": "100 source IDs verified in production at base; 394 existing source IDs .101–500 in this candidate. Six held for speech/segment review (.148,.188,.292,.326,.337,.354). Candidate QA/production pending.",
+      "status": "Candidate: 494 reviewed source IDs at base, +1 existing source ID .188; 495 reviewed and 633 runtime expected. Five held (.148,.292,.326,.337,.354). QA/production pending.",
       "runtimeCountAtBase": 238,
       "baseSha": "92064674294358cb8d14c1dc1a747ef75c98269e",
       "additionalSourcePaths": [
@@ -130,9 +130,9 @@
         "src/test/soundPlayEndingShortReplay.test.ts",
         "e2e/svEndingActivation.spec.ts"
       ],
-      "status": "79 of 100 existing source rows selected for candidate; 21 held per #118. Candidate QA and production pending.",
-      "runtimeCountAtBase": 24,
-      "baseSha": "d9fa362ff6e3391be6421d6aeb04a3c33967e89e",
+      "status": "79 previously reviewed IDs preserved; #57 supplement 23 explicitly reviewed existing rows, 3 held (ren picture); expected 102 reviewed IDs and 126 distinct tasks, 1000 legacy variants preserved. Candidate QA/production pending.",
+      "runtimeCountAtBase": 103,
+      "baseSha": "5abdd791d47c6e46a158cf9b49346df83ffe9068",
       "heldSourceIds": [
         "sv-ending-20261122-133",
         "sv-ending-20261122-134",
@@ -155,7 +155,8 @@
         "sv-ending-20261122-189",
         "sv-ending-20261122-197",
         "sv-ending-20261122-199"
-      ]
+      ],
+      "supplementSourcePath": "src/content/soundPlay/sv-ending-001-026-20261117-source.json"
     },
     {
       "language": "sv",
@@ -185,9 +186,9 @@
         "src/test/soundPlayRhymeReplayAllLocales.test.ts",
         "e2e/svRhymeActivation.spec.ts"
       ],
-      "status": "Candidate 39 of 50 reviewed source IDs selected; 11 held; +1 awaiting QA and production. Base: 38 reviewed + 38 legacy distinct rounds.",
+      "status": "Candidate: 38 reviewed source IDs at base, +1 existing source ID .038; 39 reviewed of 50 and 77 distinct rounds expected. QA/production pending.",
       "runtimeCountAtBase": 38,
-      "baseSha": "e0d84fb9ad61239353743a986d39d0aec77f111f",
+      "baseSha": "00e4d37766f36d402d695b5a5d2c8bd8b29245f2",
       "heldSourceIds": [
         "sv-rhyme-20261123-011",
         "sv-rhyme-20261123-016",

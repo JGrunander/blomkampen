@@ -1,0 +1,39 @@
+import { describe, it, expect } from "vitest";
+import { objectSoundRounds, objectSoundCopy, objectSound } from "../content/objectSoundPlay";
+import type { ContentLanguage } from "../content/validation";
+
+describe("object sound option variation", () => {
+  for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
+    it(`keeps unique valid choices and varies options in ${language}`, () => {
+      const first = objectSoundRounds(language, () => 0);
+      const second = objectSoundRounds(language, () => 0.99);
+      expect(first).toHaveLength(9);
+      expect(second.map(row => row[1])).toEqual(first.map(row => row[1]));
+      for (const row of [...first, ...second]) {
+        expect(new Set(row[2]).size).toBe(3);
+        expect(row[2].filter(choice => choice === row[1])).toHaveLength(1);
+      }
+      expect(first.map(row => row[2])).not.toEqual(second.map(row => row[2]));
+      const identities = objectSoundRounds(language).map(row => [row[1], row[3]?.clip]);
+      const alarmGroup = new Set(["phone", "clock", "siren"]);
+      const choices = new Map<string, Set<string>>();
+      for (let seed = 1; seed <= 40; seed++) {
+        let state = seed * 947;
+        const random = () => { state = state * 16807 % 2147483647; return state / 2147483647; };
+        const rounds = objectSoundRounds(language, random);
+        expect(rounds.map(row => [row[1], row[3]?.clip])).toEqual(identities);
+        for (const row of rounds) {
+          expect(new Set(row[2]).size).toBe(3);
+          expect(row[2].filter(choice => choice === row[1])).toHaveLength(1);
+          const clips = row[2].map(choice => objectSound(language, choice)?.clip);
+          expect(clips.every(Boolean)).toBe(true);
+          expect(clips.filter(clip => clip && alarmGroup.has(clip)).length).toBeLessThanOrEqual(1);
+          const set = choices.get(row[1]) ?? new Set<string>();
+          set.add(JSON.stringify(row[2].filter(word => word !== row[1]).sort()));
+          choices.set(row[1], set);
+        }
+      }
+      expect([...choices.values()].every(set => set.size > 1)).toBe(true);
+    });
+  }
+});

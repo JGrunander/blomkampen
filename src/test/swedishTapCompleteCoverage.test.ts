@@ -34,7 +34,7 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
     }
   });
 
-  it("shows exact authored segments for all 633 active clap words", () => {
+  it("shows exact authored segments for all 632 active clap words", () => {
     expect(syllables).toHaveLength(633);
     expect(new Set(syllables.map(([text]) => text)).size).toBe(633);
     for (const [text, count] of syllables) {

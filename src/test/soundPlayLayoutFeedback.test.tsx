@@ -27,7 +27,15 @@ it("keeps the instruction visible during feedback and restores the flower on nex
 });
 it("shows a sad face after a wrong picture choice",()=>{
  render(<SwedishSoundPlay trainingMode="listen"/>);
- fireEvent.click(screen.getByRole("button",{name:"Motorcykel"}));
+ const cards=()=>Array.from(document.querySelectorAll<HTMLButtonElement>(".sound-play-picture-card"));
+ const labels=()=>cards().map(button=>button.getAttribute("aria-label"));
+ const before=labels();
+ expect(before).toHaveLength(3);
+ expect(before).toContain("Telefon");
+ const wrong=cards().find(button=>button.getAttribute("aria-label")!=="Telefon");
+ expect(wrong).toBeTruthy();
+ fireEvent.click(wrong!);
+ expect(labels()).toEqual(before);
  expect(screen.getByTestId("flower").getAttribute("data-sad")).toBe("true");
  fireEvent.click(screen.getByRole("button",{name:"Telefon"}));
  expect(screen.getByTestId("flower").getAttribute("data-won")).toBe("true");

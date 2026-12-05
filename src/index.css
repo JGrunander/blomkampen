@@ -537,7 +537,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   grid-template-columns: auto minmax(0, 1fr) auto;
   width: max-content;
   max-width: calc(100% - 24px);
-  padding-top: 18px;
+  padding-top: max(9.5px, env(safe-area-inset-top));
  }
  .word-game-shell .game-title-row .game-about-trigger { width: 100%; min-width: 0; letter-spacing: 0; }
  .word-game-shell .game-title-row .parklek-title span {
@@ -546,7 +546,10 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   animation: none;
  }
  .word-game-shell .game-title-row .game-info-badge {
-  transform: translate(15%, calc(-105% - 1px));
+  transform: translate(-55%, calc(-105% - 1px));
+ }
+ .word-game-shell .game-title-row .game-info-badge svg {
+  scale: .8;
  }
 }
 
@@ -2215,7 +2218,7 @@ button[data-undo-glow="true"] > svg {
   .word-game-shell[data-game-mode="word"] .game-title-row {
     --title-flower-size: clamp(29px, 9.5vw, 43px);
     --title-gap: 4px;
-    padding-top: max(10px, env(safe-area-inset-top));
+    padding-top: max(2.5px, env(safe-area-inset-top));
     max-width: calc(100vw - 80px);
   }
   .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
@@ -2322,7 +2325,7 @@ button.round-graphite:hover { background: #373841; color: white; }
   }
   .word-game-shell .game-title-row .game-info-badge { box-shadow: none; }
   .word-game-shell .game-title-row .game-info-badge svg {
-    scale: .8;
+    scale: .64;
     border-radius: 50%;
     box-shadow: 0 0 4px 1px rgb(35 158 255 / .35);
   }

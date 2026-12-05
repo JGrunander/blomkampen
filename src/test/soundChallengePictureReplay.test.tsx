@@ -1,3 +1,4 @@
+import { challengeReplayName, challengeAudioStatus } from "./soundChallengeUiTestSupport";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
@@ -21,6 +22,7 @@ const modes = ["oddOnset", "removePart"] as const;
 
 beforeEach(() => {
   vi.mocked(speakText).mockReset();
+  vi.mocked(speakText).mockResolvedValue("spoken");
   vi.mocked(cancelSpeech).mockReset();
   vi.mocked(isAudioMuted).mockReturnValue(false);
 });
@@ -29,16 +31,19 @@ afterEach(() => cleanup());
 describe("Bornholmslek: on-demand challenge picture replay", () => {
   for (const language of languages) for (const mode of modes) {
     it(`${language}/${mode}: reports an unavailable picture voice in the local language`, async () => {
-      vi.mocked(speakText).mockResolvedValue("unavailable");
       const { getByRole, queryByText } = render(
         <SwedishSoundPlay language={language} trainingMode={mode} />
       );
+      await act(async () => { await Promise.resolve(); });
+      vi.mocked(speakText).mockClear();
+      vi.mocked(speakText).mockResolvedValueOnce("unavailable");
       fireEvent.click(getByRole("button", {
         name: soundChallengePictureLabel(language, 0, "playPicture"),
       }));
       await waitFor(() =>
-        expect(queryByText(soundChallengeVoiceCopy[language].failed)).not.toBeNull()
+        expect(queryByText(challengeAudioStatus(language, mode, soundChallengeVoiceCopy[language].failed))).not.toBeNull()
       );
+      expect(speakText).toHaveBeenCalledTimes(1);
       expect(speakText).toHaveBeenCalledWith(expect.any(String), language);
     });
     it(`${language}/${mode}: rejects picture speech while muted and explains why`, () => {
@@ -48,28 +53,34 @@ describe("Bornholmslek: on-demand challenge picture replay", () => {
       fireEvent.click(getByRole("button", {
         name: soundChallengePictureLabel(language, 0, "playPicture"),
       }));
-      expect(queryByText(soundChallengeVoiceCopy[language].muted)).not.toBeNull();
+      expect(queryByText(challengeAudioStatus(language, mode, soundChallengeVoiceCopy[language].muted))).not.toBeNull();
       expect(speakText).not.toHaveBeenCalled();
     });
   }
 
   it("ignores an old picture-voice failure after the learner presses Next", async () => {
     let resolveSpeech!: (value: SpeechResult) => void;
-    vi.mocked(speakText).mockImplementation(
-      () => new Promise<SpeechResult>(resolve => { resolveSpeech = resolve; })
-    );
-    const { getByRole, queryByText } = render(
+    const { getByRole, queryByText, container } = render(
       <SwedishSoundPlay language="sv" trainingMode="oddOnset" />
     );
+    await act(async () => { await Promise.resolve(); });
+    vi.mocked(speakText).mockClear();
+    vi.mocked(speakText).mockImplementationOnce(
+      () => new Promise<SpeechResult>(resolve => { resolveSpeech = resolve; })
+    );
+    const taskBefore = container.querySelector("[data-sound-play]")?.getAttribute("data-current-oral-task-id");
     fireEvent.click(getByRole("button", {
       name: soundChallengePictureLabel("sv", 0, "playPicture"),
     }));
-    fireEvent.click(getByRole("button", { name: /Nästa lek/ }));
+    expect(speakText).toHaveBeenCalledTimes(1);
+    expect(taskBefore).toBeTruthy();
+    fireEvent.click(getByRole("button", { name: /^Nästa$/ }));
+    expect(container.querySelector("[data-sound-play]")?.getAttribute("data-current-oral-task-id")).not.toBe(taskBefore);
     await act(async () => {
       resolveSpeech("error");
       await Promise.resolve();
     });
-    expect(queryByText(soundChallengeVoiceCopy.sv.failed)).toBeNull();
+    expect(queryByText(challengeAudioStatus("sv", "oddOnset", soundChallengeVoiceCopy.sv.failed))).toBeNull();
   });
 
   it("respects the shared global mute state for picture replay", () => {
@@ -80,7 +91,7 @@ describe("Bornholmslek: on-demand challenge picture replay", () => {
     fireEvent.click(getByRole("button", {
       name: soundChallengePictureLabel("sv", 0, "playPicture"),
     }));
-    expect(queryByText(soundChallengeVoiceCopy.sv.muted)).not.toBeNull();
+    expect(queryByText(challengeAudioStatus("sv", "removePart", soundChallengeVoiceCopy.sv.muted))).not.toBeNull();
     expect(speakText).not.toHaveBeenCalled();
   });
 });
