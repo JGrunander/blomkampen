@@ -38,6 +38,7 @@ const sources = [
   { sourcePath: 'content/source/icelandic-22.json', rows: require('../content/source/icelandic-22.json').rows },
   { sourcePath: 'content/source/icelandic-food-plurals-parent-20261203.json', rows: require('../content/source/icelandic-food-plurals-parent-20261203.json').rows },
   { sourcePath: 'content/source/icelandic-reviewed-vocabulary-29-20261205.json', rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-29-20261205.json').rows) },
+  { sourcePath: 'content/source/icelandic-reviewed-vocabulary-6-20261205.json', rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-6-20261205.json').rows) },
 ];
 const swedishIds = [
   'legacy.sv.0011', 'legacy.sv.0007', 'legacy.sv.0087', 'legacy.sv.0095',
@@ -160,7 +161,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 429 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 435 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -218,7 +219,7 @@ test('the 429 Icelandic vocabulary IDs retain their Swedish peers, levels and bo
   }
 });
 
-test('the 187 reviewed Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
+test('the 193 reviewed Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
   const links = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
   const linkSources = ['03', '04', '06', '14', '15', '18', '19', '22'].map(block => ({
     sourcePath: `content/source/icelandic-${block}.json`,
@@ -229,6 +230,9 @@ test('the 187 reviewed Swedish pairing decisions prepare both clue directions on
   }, {
     sourcePath: 'content/source/icelandic-reviewed-vocabulary-29-20261205.json',
     rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-29-20261205.json').rows),
+  }, {
+    sourcePath: 'content/source/icelandic-reviewed-vocabulary-6-20261205.json',
+    rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-reviewed-vocabulary-6-20261205.json').rows),
   });
   const sourceById = new Map(linkSources.flatMap(source => source.rows).map(row => [row.entryId, row]));
   const proposal = planIcelandicOrdinaryImport(catalogue, linkSources, links);
@@ -237,7 +241,7 @@ test('the 187 reviewed Swedish pairing decisions prepare both clue directions on
   assert.equal(proposal.clueChanges.length, links.entryIds.length);
   assert.equal(proposal.translationLinkChanges.length, links.entryIds.length);
   const forms = new Map(proposal.pendingAnswerForms.map(form => [form.entryId, form]));
-  assert.equal(forms.size, 71);
+  assert.equal(forms.size, 77);
   assert.equal(forms.get('is.ordinary.03.26').fields.verbForm, 'infinitive');
   assert.equal(forms.get('is.ordinary.03.02').fields.verbForm, 'infinitive');
   assert.deepEqual({
@@ -337,12 +341,12 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 429 vocabulary rows and adds the 66 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 435 vocabulary rows and adds the 66 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 495);
+  assert.equal(rows.length, 501);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 429);
+  assert.equal(vocabulary.length, 435);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const stagedVocabulary = planIcelandicOrdinaryImport(catalogue, sources, selection).additions.map(({after}) => after);
   const clueLocales = [...Object.keys(catalogue.languageVariants), 'is'];
