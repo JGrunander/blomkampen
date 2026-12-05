@@ -32,6 +32,21 @@ it.each(variants)('shows exit immediately when mounted in %s', property => {
   expect(screen.getByRole('button', { name: 'Avsluta helskärm' })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Helskärm' })).not.toBeInTheDocument();
 });
+it('uses the word language for the fullscreen confirmation independently of the hint language', () => {
+  state('fullscreenElement', document.documentElement);
+  localStorage.setItem('blomkampen.audioIntroSeen', '1');
+  render(<MemoryRouter><HangmanGame forcedLanguage="de" forcedHintLanguage="sv" customWords={[
+    { word: 'SONNE', hint: 'En stjärna nära oss.', category: 'Natur', difficulty: 'easy' },
+  ]} /></MemoryRouter>);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Vollbild beenden' }));
+  expect(screen.getByRole('group', { name: 'Vollbild verlassen?' })).toHaveTextContent(
+    'Möchtest du den Vollbildmodus wirklich verlassen?',
+  );
+  expect(screen.getByRole('button', { name: 'Nein' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Ja' })).toBeInTheDocument();
+});
+
 it.each(variants)('follows external entry/exit events for %s', (property, event) => {
   state(property, null); game();
   expect(screen.getByRole('button', { name: 'Helskärm' })).toBeInTheDocument();
