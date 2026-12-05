@@ -1,0 +1,2 @@
+# Svenska Nybörjare – integrationskandidat
+Källa #64, 039f0ee8e7026d57cb3cda7da9beffafb1a36f49; språkgranskning https://github.com/JGrunander/blomkampen/pull/64#issuecomment-7426455567. 50 befintliga Lätt och 100 författade Medel/Svår. Sex granskade källrättningar, explicit valda felalternativ i Lätt. 602 strukturella kontroller, inte full QA. Nya stabila ID:n härleds från källa/nivå/ord. Inga nya ord författade. Produktionsnetto ännu 0. Akustik och fysisk iPad ej verifierade.
