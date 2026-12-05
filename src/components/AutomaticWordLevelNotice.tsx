@@ -112,7 +112,7 @@ export default function AutomaticWordLevelNotice({
       window.clearTimeout(timer);
       document.removeEventListener('pointerdown', dismissOutside, true);
     };
-  }, [levels, selections, onClose]);
+  }, [onClose]);
 
   return (
     <div
