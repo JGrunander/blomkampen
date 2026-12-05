@@ -152,7 +152,15 @@ jobs:
         run: npm ci
 
       - name: Run unit tests
-        run: npm test
+        run: npm test -- --reporter=json --outputFile=vitest-report.json
+
+      - name: Upload complete Vitest JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-full-vitest-report
+          path: vitest-report.json
+          if-no-files-found: error
 
       - name: Build production app
         run: npm run build
