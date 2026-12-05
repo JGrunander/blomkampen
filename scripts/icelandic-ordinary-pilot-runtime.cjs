@@ -1,7 +1,11 @@
 const assert = require('node:assert/strict');
 const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
-const grammarSource = require('../content/source/icelandic-10.json');
+const grammarSources = [
+  '05', '10', '12', '16', '21',
+].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
+  require('../content/source/icelandic-food-plurals-grammar-20261203.json'),
+);
 const icelandicAlphabet = require('../content/source/icelandic-07.json').alphabet;
 const baseLevels = require('../src/content/word-levels.json');
 const icelandicPilotExpansion = require('../src/content/word-levels-icelandic-pilot-expansion.json');
@@ -57,22 +61,25 @@ function buildIcelandicOrdinaryPilot(catalogue) {
 
   const stagedEntries = proposals.additions.map(({after}) => after);
   const stagedIds = new Set(stagedEntries.map(entry => entry.entryId));
-  const runtimeRows = grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId));
-  const runtimeGrammarSource = {
-    ...grammarSource,
-    rows: runtimeRows,
-    stagedEntries: runtimeRows.length,
-    newNativePairs: runtimeRows.length,
-    newSupportPairs: runtimeRows.length * (grammarSource.clueLocales.length - 1),
-    sourcePairs: runtimeRows.length * grammarSource.clueLocales.length,
-  };
-  const grammar = compileGrammar(runtimeGrammarSource, {
-    entries: stagedEntries,
-    clueLocales: grammarSource.clueLocales,
-    languageDefinition: {alphabet: icelandicAlphabet},
-  }, catalogue);
-  assert.equal(grammar.entries.length, 11);
-  const grammarRows = grammar.entries.map(entry => {
+  const grammarEntries = grammarSources.flatMap(grammarSource => {
+    const runtimeRows = grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId));
+    const runtimeGrammarSource = {
+      ...grammarSource,
+      rows: runtimeRows,
+      stagedEntries: runtimeRows.length,
+      newNativePairs: runtimeRows.length,
+      newSupportPairs: runtimeRows.length * (grammarSource.clueLocales.length - 1),
+      sourcePairs: runtimeRows.length * grammarSource.clueLocales.length,
+    };
+    return compileGrammar(runtimeGrammarSource, {
+      entries: stagedEntries,
+      clueLocales: grammarSource.clueLocales,
+      languageDefinition: {alphabet: icelandicAlphabet},
+    }, catalogue).entries;
+  });
+  assert.equal(grammarEntries.length, 63);
+  assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
+  const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);
     assert(category?.labels.sv, entry.entryId);
     return {
