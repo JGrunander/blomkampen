@@ -1537,7 +1537,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
               }} />}
               <div className="relative min-w-0 max-w-full">
-              {wordLevelNotice && <AutomaticWordLevelNotice
+              {!soundPlay && wordLevelNotice && <AutomaticWordLevelNotice
                 key={wordLevelNotice.levels.join(':') + ':' + wordLevelNotice.selections.join(':')}
                 language={language}
                 levels={wordLevelNotice.levels.map(level => wordLevelLabels[language][level])}
