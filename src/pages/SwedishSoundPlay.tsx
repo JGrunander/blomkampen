@@ -52,11 +52,33 @@ const sheets = import.meta.glob<string>("/src/assets/bornholmslek/bilder-*.webp"
   eager: true, import: "default", query: "?url",
 });
 
+// A fallback can contain several distinct pictograms (e.g. ren = 🦌❄️).
+// Treat grapheme clusters, not UTF-16 code units, as visual units. The
+// conservative fallback also supports older browsers without Intl.Segmenter.
+type PictureSegmenter = { segment(value: string): Iterable<unknown> };
+const PictureSegmenterConstructor = (Intl as typeof Intl & {
+  Segmenter?: new (locale?: string, options?: { granularity: "grapheme" }) => PictureSegmenter;
+}).Segmenter;
+const pictureSegmenter = PictureSegmenterConstructor
+  ? new PictureSegmenterConstructor(undefined, { granularity: "grapheme" })
+  : null;
+
+function SoundPictureGlyph({ picture }: { picture?: string }) {
+  const count = Math.max(1, pictureSegmenter
+    ? Array.from(pictureSegmenter.segment(picture ?? "")).length
+    : Array.from((picture ?? "").replace(/[\p{Mark}\u200d\u{1f3fb}-\u{1f3ff}]/gu, "")).length);
+  // Preserve the approved single-glyph size. Multi-glyph motifs must fit on
+  // one row in the same square, with a little room for emoji font bearings.
+  return <span aria-hidden="true" data-sound-picture-glyph-count={count}
+    className={`flex items-center justify-center text-4xl whitespace-nowrap${count > 1 ? " overflow-hidden" : ""}`}
+    style={count > 1 ? { fontSize: `${78 / count}cqw` } : undefined}>{picture}</span>;
+}
+
 export function Picture({ word }: { word: string }) {
   const reviewed = swedishPictureOverrides[word];
   if (reviewed) return <img src={reviewed} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" />;
   const index = pictureIndices.get(word);
-  if (index === undefined) return <span aria-hidden="true" className="flex items-center justify-center text-4xl">{pictures[word]}</span>;
+  if (index === undefined) return <SoundPictureGlyph picture={pictures[word]} />;
   const sheet = sheets[`/src/assets/bornholmslek/bilder-${Math.floor(index / 100)}.webp`];
   const tile = index % 100;
   return <span aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" style={{
@@ -704,8 +726,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
             {solved && word === round[1] && <Check aria-hidden="true" className="absolute right-1 top-1 z-10 h-6 w-6 rounded-full bg-green-700 p-1 text-white" />}
-            <span className="sound-play-picture-art grid aspect-square w-[85%] max-w-36 shrink-0 grid-cols-1 grid-rows-1 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>img]:object-center [&>span]:min-w-0 [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
-            {environmental ? <span aria-hidden="true" className="flex items-center justify-center text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="flex items-center justify-center text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
+            <span className="sound-play-picture-art pointer-events-none grid aspect-square w-[85%] max-w-36 shrink-0 grid-cols-1 grid-rows-1 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>img]:object-center [&>span]:min-w-0 [&>span]:min-h-0 [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
+            {environmental ? <SoundPictureGlyph picture={objectSound(language, word)?.picture} /> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <SoundPictureGlyph picture={pictureFor(word)} />) : <Picture word={word} />}
             </span>
             {(!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>

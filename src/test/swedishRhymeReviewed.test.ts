@@ -6,22 +6,22 @@ import {soundPlayPictures,soundPictureContrastKey,soundPlayRounds} from "../cont
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 import {questionForSoundRound,replayLabelForSoundRound} from "../content/soundPlayQuestionCopy";
 import source from "../content/soundPlay/sv-rhyme-20261123-draft.json";
-const newerIds = ["sv-rhyme-20261123-009","sv-rhyme-20261123-026","sv-rhyme-20261123-036"];
+const newerIds = ["sv-rhyme-20261123-009","sv-rhyme-20261123-026","sv-rhyme-20261123-036","sv-rhyme-20261123-038"];
 describe("Reviewed Swedish rhyme source integration",()=>{
   const selected=new Set(reviewedSwedishRhymeIds),added=reviewedSwedishRhymeRounds();
   it("adds 38 unique source IDs and preserves legacy seeds and 1000 generated variants",()=>{
     const bank=playableSoundRounds("sv","rhyme");
     const legacy=bank.filter(r=>!r[3]?.oralTaskId);
     const oldSeeds=soundPlayRounds.filter(r=>r[0].startsWith("Vad rimmar på "));
-    expect(added).toHaveLength(38);
+    expect(added).toHaveLength(39);
     expect(newerIds.every(id=>selected.has(id))).toBe(true);
     expect(legacy).toHaveLength(oldSeeds.length+1000);
     expect(new Set(legacy.map(soundRoundIdentity)).size).toBe(38);
-    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(76);
-    expect(new Set(bank.map(r=>JSON.stringify([r[0],r[1]]))).size).toBe(76);
+    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(77);
+    expect(new Set(bank.map(r=>JSON.stringify([r[0],r[1]]))).size).toBe(77);
     expect(bank.slice(legacy.length)).toEqual(added);
     expect(new Set(added.map(r=>r[3]?.oralTaskId))).toEqual(selected);
-    expect(source.tasks.filter(r=>!selected.has(r.id))).toHaveLength(12);
+    expect(source.tasks.filter(r=>!selected.has(r.id))).toHaveLength(11);
   });
   it("preserves source facit, spoken cues, pictures and only one correct phonetic option",()=>{
     for(const round of added){
@@ -39,7 +39,7 @@ describe("Reviewed Swedish rhyme source integration",()=>{
     for(const mode of ["rhyme","all","course"] as const){
       const deck=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.5);
       const active=deck.filter(r=>selected.has(r[3]?.oralTaskId??""));
-      expect(active).toHaveLength(38);
+      expect(active).toHaveLength(39);
       expect(new Set(active.map(r=>r[3]?.oralTaskId))).toEqual(selected);
       expect(active.every(r=>soundRoundStage(r)==="rhyme")).toBe(true);
     }

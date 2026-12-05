@@ -35,8 +35,8 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
   });
 
   it("shows exact authored segments for all 632 active clap words", () => {
-    expect(syllables).toHaveLength(632);
-    expect(new Set(syllables.map(([text]) => text)).size).toBe(632);
+    expect(syllables).toHaveLength(633);
+    expect(new Set(syllables.map(([text]) => text)).size).toBe(633);
     for (const [text, count] of syllables) {
       const shown = soundTapReveal(makeRound(text, count, "syllables"), "sv");
       expect(shown?.exactBreaks, text).toBe(true);
@@ -95,11 +95,11 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
 describe("Swedish count runtime retains the independent reviewed manifest", () => {
   for (const [mode, manifest, expected] of [
     ["sentence", reviewedSentences, 500],
-    ["syllables", reviewedSyllables, 494],
+    ["syllables", reviewedSyllables, 495],
   ] as const) {
     it(`exposes every reviewed ${mode} ID exactly once with its original prompt and answer`, () => {
       const rounds = tapRounds(mode);
-      expect(rounds).toHaveLength(632);
+      expect(rounds).toHaveLength(mode === "sentence" ? 632 : 633);
       expect(manifest).toHaveLength(expected);
       const actual = rounds.flatMap(round => round[3]?.oralTaskId ? [[round[3].oralTaskId, round] as const] : []);
       expect(actual).toHaveLength(expected);

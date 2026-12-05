@@ -5,7 +5,7 @@ type Row={id:string;cueWord:string;spokenPrompt:string;answer:string;choices:str
 type Spoken={text:string;lang:string};
 const selected=new Set<string>(JSON.parse(readFileSync("src/content/soundPlay/sv-ending-reviewed-selection.json","utf8")));
 const rows:Row[]=["sv-ending-101-150-20261122-draft.json","sv-ending-151-200-20261122-draft.json","sv-ending-001-026-20261117-source.json"].flatMap(file=>JSON.parse(readFileSync("src/content/soundPlay/"+file,"utf8")).entries).filter((row:Row)=>selected.has(row.id));
-const scenarios:{seed:number;target?:string}[]=[{seed:0.04},{seed:0.437},{seed:0.04,target:"sv-ending-20261117-001"},{seed:0.04,target:"sv-ending-20261117-011"},{seed:0.04,target:"sv-ending-20261117-024"}];
+const scenarios:{seed:number;target?:string}[]=[{seed:0.04},{seed:0.437},{seed:0.04,target:"sv-ending-20261117-001"},{seed:0.04,target:"sv-ending-20261117-011"},{seed:0.04,target:"sv-ending-20261117-024"},{seed:0.04,target:"sv-ending-20261122-120"}];
 const normal=(s:string)=>s.normalize("NFC").trim().replace(/[.!?]+$/u,"").toLocaleLowerCase("sv");
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   for(const {seed,target} of scenarios){
@@ -48,6 +48,24 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       await expect(sound.getByRole("heading",{name:"Vilket slutar med samma ljud?",exact:true})).toBeVisible();
       const hear=sound.getByRole("button",{name:"Hör ordet",exact:true});
       const next=sound.getByRole("button",{name:"Nästa",exact:true});
+      if(target==="sv-ending-20261122-120"){
+        const ren=sound.getByRole("button",{name:/^ren$/i});
+        await expect(ren).toBeVisible();
+        const glyph=ren.locator("[data-sound-picture-glyph-count]");
+        await expect(glyph).toHaveAttribute("data-sound-picture-glyph-count","2");
+        await expect(glyph).toHaveText("🦌❄️");
+        await expect.poll(async()=>glyph.evaluate(element=>{
+          const box=element.getBoundingClientRect();
+          const parent=element.closest(".sound-play-picture-art")?.getBoundingClientRect();
+          return !!parent&&box.width>0&&box.height>0&&element.scrollWidth<=element.clientWidth+2&&element.scrollHeight<=element.clientHeight+2&&box.left>=parent.left-2&&box.right<=parent.right+2&&box.top>=parent.top-2&&box.bottom<=parent.bottom+2&&getComputedStyle(element).pointerEvents==="none";
+        }),{message:"Ren fallback must fit the actual picture square without capturing pointer input"}).toBe(true);
+        await expect.poll(async()=>hear.evaluate(button=>{
+          const b=button.getBoundingClientRect();
+          const hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);
+          return b.width>0&&b.height>0&&!!hit&&button.contains(hit);
+        }),{message:"Hör ordet must remain an unobstructed hit target with Ren visible"}).toBe(true);
+        console.log("Ren fallback reached and checked on "+route+" at "+target);
+      }
       let task:Row|undefined;
       if(target){
         task=rows.find(row=>row.id===target);
