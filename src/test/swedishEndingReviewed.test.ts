@@ -16,25 +16,33 @@ describe("Swedish reviewed final-sound source integration",()=>{
   const bank=guidedRounds("ending");
   const added=reviewedSwedishEndingRounds();
   it("adds 102 independent existing IDs, keeping the 24 original tasks and 1000 variants",()=>{
-    expect(bank).toHaveLength(1126);
+    expect(bank).toHaveLength(1129);
     const legacy=bank.slice(0,1024);
     expect(new Set(legacy.map(soundRoundIdentity)).size).toBe(24);
     expect(bank.slice(1024)).toEqual(added);
-    expect(added).toHaveLength(102);
-    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(126);
-    expect(new Set(bank.map(r=>r[0])).size).toBe(126);
+    expect(added).toHaveLength(105);
+    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(129);
+    expect(new Set(bank.map(r=>r[0])).size).toBe(129);
     expect(new Set(added.map(r=>r[3]?.oralTaskId))).toEqual(selected);
-    expect(rows.filter(r=>!selected.has(r.id))).toHaveLength(24);
+    expect(rows.filter(r=>!selected.has(r.id))).toHaveLength(21);
   });
   it("keeps all 79 earlier selected IDs and activates only the 23 explicitly reviewed #57 rows",()=>{
     const earlier=[...first.entries,...second.entries].filter(row=>selected.has(row.id));
     expect(earlier).toHaveLength(79);
     expect(supplement.entries).toHaveLength(26);
-    expect(supplement.selectedIds).toHaveLength(23);
-    expect(supplement.parked).toHaveLength(3);
+    expect(supplement.selectedIds).toHaveLength(26);
+    expect(supplement.parked).toHaveLength(0);
     expect(supplement.entries.filter(row=>selected.has(row.id)).map(row=>row.id)).toEqual(supplement.selectedIds);
     expect(supplement.parked.every(row=>!selected.has(row.id))).toBe(true);
     expect(new Set(supplement.entries.map(row=>row.cueWord)).size).toBe(26);
+    // Keep historical test names for full-report identity comparison; assert the explicit +3 delta.
+    const reactivated=[["sv-ending-20261117-015","päron"],["sv-ending-20261117-018","lejon"],["sv-ending-20261117-025","svan"]] as const;
+    for(const [id,cue] of reactivated){
+      const row=supplement.entries.find(r=>r.id===id)!;
+      expect(row).toMatchObject({cueWord:cue,answer:"ren",cueFinalPhoneme:"n",answerFinalPhoneme:"n"});
+      expect(selected.has(id)).toBe(true);
+      expect(added.filter(r=>r[3]?.oralTaskId===id)).toHaveLength(1);
+    }
   });
   it("checks source identity, actual pictures, explicit phoneme facit and short speech",()=>{
     for(const round of added){
@@ -53,7 +61,7 @@ describe("Swedish reviewed final-sound source integration",()=>{
     for(const mode of ["ending","all","course"] as const){
       const queue=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.5);
       const active=queue.filter(r=>selected.has(r[3]?.oralTaskId??""));
-      expect(active).toHaveLength(102);
+      expect(active).toHaveLength(105);
       expect(new Set(active.map(r=>r[3]?.oralTaskId))).toEqual(selected);
       expect(active.every(r=>soundRoundStage(r)==="ending")).toBe(true);
     }

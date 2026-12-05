@@ -5,7 +5,7 @@ type Row={id:string;cueWord:string;spokenPrompt:string;answer:string;choices:str
 type Spoken={text:string;lang:string};
 const selected=new Set<string>(JSON.parse(readFileSync("src/content/soundPlay/sv-ending-reviewed-selection.json","utf8")));
 const rows:Row[]=["sv-ending-101-150-20261122-draft.json","sv-ending-151-200-20261122-draft.json","sv-ending-001-026-20261117-source.json"].flatMap(file=>JSON.parse(readFileSync("src/content/soundPlay/"+file,"utf8")).entries).filter((row:Row)=>selected.has(row.id));
-const scenarios:{seed:number;target?:string}[]=[{seed:0.04},{seed:0.437},{seed:0.04,target:"sv-ending-20261117-001"},{seed:0.04,target:"sv-ending-20261117-011"},{seed:0.04,target:"sv-ending-20261117-024"},{seed:0.04,target:"sv-ending-20261122-120"}];
+const scenarios:{seed:number;target?:string}[]=[{seed:0.04},{seed:0.437},{seed:0.04,target:"sv-ending-20261117-001"},{seed:0.04,target:"sv-ending-20261117-011"},{seed:0.04,target:"sv-ending-20261117-024"},{seed:0.04,target:"sv-ending-20261122-120"},{seed:0.04,target:"sv-ending-20261117-015"},{seed:0.04,target:"sv-ending-20261117-018"},{seed:0.04,target:"sv-ending-20261117-025"}];
 const normal=(s:string)=>s.normalize("NFC").trim().replace(/[.!?]+$/u,"").toLocaleLowerCase("sv");
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   for(const {seed,target} of scenarios){
@@ -42,13 +42,13 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       };
       await open();
       if(target)await reachExactSoundTask(page,sound,open,target,sound.getByRole("button",{name:"Nästa",exact:true}));
-      await expect(sound).toHaveAttribute("data-round-count","126");
+      await expect(sound).toHaveAttribute("data-round-count","129");
       const liveIds=(await sound.getAttribute("data-oral-task-ids")??"").split(/\s+/u).filter(Boolean);
       expect(liveIds.sort()).toEqual([...selected].sort());
       await expect(sound.getByRole("heading",{name:"Vilket slutar med samma ljud?",exact:true})).toBeVisible();
       const hear=sound.getByRole("button",{name:"Hör ordet",exact:true});
       const next=sound.getByRole("button",{name:"Nästa",exact:true});
-      if(target==="sv-ending-20261122-120"){
+      if(target && ["sv-ending-20261122-120","sv-ending-20261117-015","sv-ending-20261117-018","sv-ending-20261117-025"].includes(target)){
         const ren=sound.getByRole("button",{name:/^ren$/i});
         await expect(ren).toBeVisible();
         const glyph=ren.locator("[data-sound-picture-glyph-count]");
