@@ -13,6 +13,8 @@ out.mkdir(exist_ok=True)
 report = {}
 preview = out / "preview"
 preview.mkdir(exist_ok=True)
+preview = out / "preview"
+preview.mkdir(exist_ok=True)
 for name in ("phone", "piano", "drum", "clock", "flute", "siren", "engine", "guitar", "dog"):
     path = root / (name + ".mp3")
     try:
