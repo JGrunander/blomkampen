@@ -378,7 +378,7 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   // Reviewed source soundplay.sv.sentence.candidate.070
   ["Båten flyter",2],
   // Reviewed source soundplay.sv.sentence.candidate.071
-  ["Katten jagar garn",3],
+  ["Katten jagar garnbollen",3],
   // Reviewed source soundplay.sv.sentence.candidate.072
   ["Solen värmer oss",3],
   // Reviewed source soundplay.sv.sentence.candidate.073
@@ -864,7 +864,7 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   // Reviewed source soundplay.sv.sentence.candidate.314
   ["Papperet prasslar",2],
   // Reviewed source soundplay.sv.sentence.candidate.315
-  ["Sopborsten sopar",2],
+  ["Pappa sopar",2],
   // Reviewed source soundplay.sv.sentence.candidate.316
   ["Tåget tutar",2],
   // Reviewed source soundplay.sv.sentence.candidate.317

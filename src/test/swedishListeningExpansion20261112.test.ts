@@ -173,3 +173,18 @@ it("activates all 494 individually reviewed Swedish syllable tasks once in the a
   expect(plan.rows.every((row:{status:string;id:string;existingId:string})=>row.status==="already-present"&&row.id===row.existingId)).toBe(true);
   expect(plan.nextExpansion).toBe(expansion);
 });
+
+// Editorial follow-up to #407: stable IDs, natural wording and unchanged oral facit.
+it("preserves the reviewed editorial corrections for sentence IDs 071 and 315", () => {
+  const expected = [
+    {id:"soundplay.sv.sentence.candidate.071", spokenText:"Katten jagar garnbollen", correctCount:3, spokenUnits:["Katten","jagar","garnbollen"]},
+    {id:"soundplay.sv.sentence.candidate.315", spokenText:"Pappa sopar", correctCount:2, spokenUnits:["Pappa","sopar"]},
+  ];
+  for (const task of expected) {
+    expect(reviewed.find(row => row.id === task.id)).toEqual(task);
+    const round = playableSoundRounds("sv", "sentence").find(row => row[3]?.oralTaskId === task.id);
+    expect(round?.[0]).toBe(task.spokenText + ".");
+    expect(round?.[1]).toBe(String(task.correctCount));
+    expect(round && soundTapReveal(round, "sv")).toMatchObject({exactBreaks:true, parts:task.spokenUnits});
+  }
+});
