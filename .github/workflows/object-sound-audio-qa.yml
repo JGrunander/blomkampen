@@ -1,0 +1,23 @@
+name: Object sound audio QA
+on:
+  pull_request:
+    paths:
+      - 'scripts/prepare-object-sound.py'
+      - 'scripts/audit-object-sounds.py'
+      - '.github/workflows/object-sound-audio-qa.yml'
+      - 'src/assets/bornholmslek/ljud/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python3 scripts/audit-object-sounds.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: object-sound-audio-audit
+          path: audio-audit/
