@@ -74,7 +74,7 @@ describe("Bornholmslek: on-demand challenge picture replay", () => {
     }));
     expect(speakText).toHaveBeenCalledTimes(1);
     expect(taskBefore).toBeTruthy();
-    fireEvent.click(getByRole("button", { name: "Nästa", exact: true }));
+    fireEvent.click(getByRole("button", { name: /^Nästa$/ }));
     expect(container.querySelector("[data-sound-play]")?.getAttribute("data-current-oral-task-id")).not.toBe(taskBefore);
     await act(async () => {
       resolveSpeech("error");
