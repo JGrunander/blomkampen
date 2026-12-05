@@ -103,6 +103,35 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
     },{message:"Hör orden must become a stable, unobstructed hit target after round change"}).toBe(true);
    } catch(error) {
     console.log("Replay geometry failed to settle",JSON.stringify(lastGeometry));
+    // Read layout evidence only when the existing hit-target check fails.
+    // No styling, scrolling, synthetic click or random-state change.
+    const layout = await hear.evaluate(button => {
+      const round = button.closest("[data-sound-play]");
+      const canvas = button.closest(".game-content");
+      const shell = button.closest(".word-game-shell");
+      const r = button.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+      const describe = (element: Element | null | undefined) => {
+        if (!element) return null;
+        const b=element.getBoundingClientRect(), c=getComputedStyle(element);
+        return {tag:element.tagName,cls:element.getAttribute("class"),label:element.getAttribute("aria-label"),
+          rect:{x:b.x,y:b.y,w:b.width,h:b.height,bottom:b.bottom,top:b.top},
+          scrollHeight:element.scrollHeight,clientHeight:element.clientHeight,
+          style:{display:c.display,position:c.position,zIndex:c.zIndex,overflow:c.overflow,flex:c.flex,
+            flexShrink:c.flexShrink,minHeight:c.minHeight,height:c.height,maxHeight:c.maxHeight,
+            marginTop:c.marginTop,marginBottom:c.marginBottom,gap:c.gap,transform:c.transform,
+            gridTemplateRows:c.gridTemplateRows,alignItems:c.alignItems,justifyContent:c.justifyContent}};
+      };
+      return {viewport:{w:innerWidth,h:innerHeight},sizeMode:shell?.getAttribute("data-size-mode"),
+        screenLayout:shell?.getAttribute("data-screen-layout"),roundIndex:round?.getAttribute("data-round-index"),
+        anchor:canvas?getComputedStyle(canvas).getPropertyValue("--game-anchor-height"):null,
+        canvas:describe(canvas),round:describe(round),hear:describe(button),hit:describe(hit),
+        hitCard:describe(hit?.closest(".sound-play-picture-card")),
+        hitOption:describe(hit?.closest(".sound-play-picture-option")),
+        children:round?Array.from(round.children).map(describe):[],
+        cards:round?Array.from(round.querySelectorAll(".sound-play-picture-card")).map(describe):[]};
+    });
+    console.log("Replay layout evidence",JSON.stringify(layout));
     throw error;
    }
    const before=(await calls()).length;
