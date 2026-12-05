@@ -1,6 +1,7 @@
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import { replayLabelForSoundRound } from "../content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "../content/validation";
+import { objectSoundCopy } from "../content/objectSoundPlay";
 
 export type ChallengeMode = "oddOnset" | "removePart";
 
@@ -21,4 +22,21 @@ export function challengeAudioStatus(language: ContentLanguage, mode: ChallengeM
 // Common visible audio-status contract for challenge and recorded-sound rounds.
 export function expectedReplayAudioStatus(message: string, label: string): string {
   return "(" + (message.includes(label) ? message.replace(label, value => '"' + value + '"') : message) + ")";
+}
+
+// Recorded sound failures include an icon in the Swedish visible message.
+// Compare the entire normalized status text, including its punctuation.
+export function objectSoundErrorStatus(language: ContentLanguage): string {
+  return language === "sv" ? "(Ljudet kunde inte spelas – tryck på ” Hör” igen)"
+    : expectedReplayAudioStatus(objectSoundCopy[language].error, objectSoundCopy[language].play);
+}
+
+export function exactAudioStatus(statuses: HTMLElement[], expected: string): HTMLElement | null {
+  return statuses.find(status => status.textContent?.replace(/\s+/g, " ").trim() === expected) ?? null;
+}
+
+export function objectPictureReplayButton(buttons: HTMLElement[]): HTMLElement {
+  const button = buttons.find(item => item.classList.contains("sound-play-picture-replay") && (item.getAttribute("aria-label") ?? "").includes(":"));
+  if (!button) throw new Error("No accessible environmental picture replay control");
+  return button;
 }

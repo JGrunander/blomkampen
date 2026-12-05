@@ -5,6 +5,7 @@ import { objectSoundCopy } from "../content/objectSoundPlay";
 import { isAudioMuted } from "../utils/audioMute";
 import { speakText } from "../utils/speechHelper";
 import type { ContentLanguage } from "../content/validation";
+import { exactAudioStatus, objectSoundErrorStatus, objectPictureReplayButton } from "./soundChallengeUiTestSupport";
 
 vi.mock("../components/FlowerDisplay", () => ({ default: () => null }));
 vi.mock("../utils/audioMute", () => ({ isAudioMuted: vi.fn(() => false) }));
@@ -28,11 +29,7 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.clearAllMocks(); vi.unstubAllGlobals(); });
 function playPicture() {
-  const button = screen.getAllByRole("button").find(
-    item => (item.getAttribute("aria-label") ?? "").includes(":")
-  );
-  if (!button) throw new Error("No object-sound picture replay control");
-  fireEvent.click(button);
+  fireEvent.click(objectPictureReplayButton(screen.getAllByRole("button")));
 }
 describe("Bornholmslek: recorded audio error lifecycle", () => {
   for (const language of languages) for (const entry of ["primary", "picture"] as const) {
@@ -49,7 +46,7 @@ describe("Bornholmslek: recorded audio error lifecycle", () => {
         await Promise.resolve();
       });
       act(() => pending[0].clip.onerror?.());
-      expect(screen.queryByText(objectSoundCopy[language].error)).toBeNull();
+      expect(exactAudioStatus(screen.queryAllByRole("status"), objectSoundErrorStatus(language))).toBeNull();
     });
   }
   it("keeps useful errors when the clip actually fails while audio is on", async () => {
@@ -57,16 +54,16 @@ describe("Bornholmslek: recorded audio error lifecycle", () => {
     playPicture();
     await waitFor(() => expect(pending).toHaveLength(1));
     act(() => pending[0].clip.onerror?.());
-    expect(screen.queryByText(objectSoundCopy.sv.error)).not.toBeNull();
+    expect(exactAudioStatus(screen.queryAllByRole("status"), objectSoundErrorStatus("sv"))).not.toBeNull();
   });
   it("clears an existing error after component mute becomes true", async () => {
     const view = render(<SwedishSoundPlay language="sv" trainingMode="listen" />);
     playPicture();
     await waitFor(() => expect(pending).toHaveLength(1));
     act(() => pending[0].clip.onerror?.());
-    expect(screen.queryByText(objectSoundCopy.sv.error)).not.toBeNull();
+    expect(exactAudioStatus(screen.queryAllByRole("status"), objectSoundErrorStatus("sv"))).not.toBeNull();
     view.rerender(<SwedishSoundPlay language="sv" trainingMode="listen" muted />);
-    expect(screen.queryByText(objectSoundCopy.sv.error)).toBeNull();
+    expect(exactAudioStatus(screen.queryAllByRole("status"), objectSoundErrorStatus("sv"))).toBeNull();
     expect(pending[0].clip.pause).toHaveBeenCalled();
   });
   it("stops the pending clip and clears errors when exercise mode changes", async () => {
@@ -74,9 +71,9 @@ describe("Bornholmslek: recorded audio error lifecycle", () => {
     playPicture();
     await waitFor(() => expect(pending).toHaveLength(1));
     act(() => pending[0].clip.onerror?.());
-    expect(screen.queryByText(objectSoundCopy.sv.error)).not.toBeNull();
+    expect(exactAudioStatus(screen.queryAllByRole("status"), objectSoundErrorStatus("sv"))).not.toBeNull();
     view.rerender(<SwedishSoundPlay language="sv" trainingMode="oddOnset" />);
-    expect(screen.queryByText(objectSoundCopy.sv.error)).toBeNull();
+    expect(exactAudioStatus(screen.queryAllByRole("status"), objectSoundErrorStatus("sv"))).toBeNull();
     expect(pending[0].clip.pause).toHaveBeenCalled();
   });
 });
