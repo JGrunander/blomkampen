@@ -384,9 +384,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const [aboutOpen, setAboutOpen] = useState(false);
   const [startDialogOpen, setStartDialogOpen] = useState(false);
   const [teacherInfoOpen, setTeacherInfoOpen] = useState(false);
-  const [muted, setMuted] = useState<boolean>(false);
-  // Every new app opening starts with sound enabled; the player can still mute it.
-  useEffect(() => { setAudioMuted(false); setMuted(false); }, []);
+  const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
   const firstAudioVisit = useAudioFirstVisit();
   const [audioIntroActive, setAudioIntroActive] = useState(firstAudioVisit);
   const [audioIntroMuted, setAudioIntroMuted] = useState(false);

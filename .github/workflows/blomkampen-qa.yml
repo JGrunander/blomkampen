@@ -90,7 +90,7 @@ jobs:
         run: npx playwright test e2e/svBeginnerActivation.spec.ts
 
       - name: Run targeted Swedish sound-play browser tests on both routes
-        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts
+        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRemovePartActivation.spec.ts
 
       - name: Verify Finnish count tasks on both routes
         run: npx playwright test e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts
@@ -152,7 +152,15 @@ jobs:
         run: npm ci
 
       - name: Run unit tests
-        run: npm test
+        run: npm test -- --reporter=json --outputFile=vitest-report.json
+
+      - name: Upload complete Vitest JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-full-vitest-report
+          path: vitest-report.json
+          if-no-files-found: error
 
       - name: Build production app
         run: npm run build
