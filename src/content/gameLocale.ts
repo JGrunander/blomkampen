@@ -15,6 +15,10 @@ SOUND ON|TON AN|SONIDO ACTIVADO|声音开启|サウンド オン|소리 켜짐|S
 SOUND OFF|TON AUS|SONIDO DESACTIVADO|声音关闭|サウンド オフ|소리 꺼짐|SON COUPÉ
 Exit fullscreen|Vollbild beenden|Salir de pantalla completa|退出全屏|全画面を終了|전체 화면 종료|Quitter le plein écran
 Fullscreen|Vollbild|Pantalla completa|全屏|全画面|전체 화면|Plein écran
+Leave fullscreen?|Vollbild verlassen?|¿Salir de pantalla completa?|退出全屏？|全画面表示を終了しますか？|전체 화면을 종료할까요?|Quitter le plein écran ?
+Are you sure you want to leave fullscreen?|Möchtest du den Vollbildmodus wirklich verlassen?|¿Seguro que quieres salir del modo de pantalla completa?|确定要退出全屏模式吗？|全画面表示を終了してもよいですか？|전체 화면 모드를 종료하시겠습니까?|Voulez-vous vraiment quitter le mode plein écran ?
+Yes|Ja|Sí|是|はい|예|Oui
+No|Nein|No|否|いいえ|아니요|Non
 Page|Seite|Página|页面|画面|화면|Page
 Rows|Reihen|Filas|行数|行数|줄 수|Rangées
 Letters|Zeichen|Letras|字符|文字|글자|Lettres
@@ -105,6 +109,10 @@ const finnish: Record<string,string> = {
   "SOUND OFF": "ÄÄNET POIS",
   "Exit fullscreen": "Poistu koko näytöstä",
   "Fullscreen": "Koko näyttö",
+  "Leave fullscreen?": "Poistutaanko koko näytöstä?",
+  "Are you sure you want to leave fullscreen?": "Haluatko varmasti poistua koko näytön tilasta?",
+  "Yes": "Kyllä",
+  "No": "Ei",
   "Page": "Koko peli",
   "Rows": "Rivit",
   "Letters": "Kirjaimet",
@@ -194,6 +202,10 @@ const norwegian: Record<string,string> = {
   "SOUND OFF": "LYD AV",
   "Exit fullscreen": "Avslutt fullskjerm",
   "Fullscreen": "Fullskjerm",
+  "Leave fullscreen?": "Avslutte fullskjerm?",
+  "Are you sure you want to leave fullscreen?": "Er du sikker på at du vil avslutte fullskjerm?",
+  "Yes": "Ja",
+  "No": "Nei",
   "Page": "Hele spillet",
   "Rows": "Rader",
   "Letters": "Bokstaver",
@@ -277,6 +289,10 @@ const danish:Record<string,string>={
   "Keyboard": "Tastatur",
   "Fullscreen": "Fuld skærm",
   "Exit fullscreen": "Forlad fuld skærm",
+  "Leave fullscreen?": "Forlad fuld skærm?",
+  "Are you sure you want to leave fullscreen?": "Er du sikker på, at du vil forlade fuldskærmstilstand?",
+  "Yes": "Ja",
+  "No": "Nej",
   "Unmute": "Slå lyd til",
   "Mute": "Slå lyd fra",
   "SOUND ON": "LYD TIL",
