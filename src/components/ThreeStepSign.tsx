@@ -13,16 +13,16 @@ export default function ThreeStepSign({ src }: { src: string }) {
   const small = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
   const [step, setStep] = useState(0);
   const next = () => setStep(i => (i + 1) % 3);
-  const zoom = <DialogTrigger aria-label="Förstora tecknet" className="grid size-10 place-items-center text-blue-700"><Search /></DialogTrigger>;
+  const zoom = <DialogTrigger aria-label="Förstora tecknet" className="grid size-10 border-l border-purple-100 place-items-center text-blue-700"><Search /></DialogTrigger>;
   function view(large: boolean) {
-    const height = large ? 'min(60dvh, 80vw, 42rem)' : 'clamp(64px, 17dvh, 165px)';
+    const height = large ? 'min(60dvh, 88vw, 42rem)' : 'clamp(64px, 17dvh, 165px)';
     if (!small) return <span className="block">
       <img src={src} alt="Tecknets tre steg" className="w-full object-contain" style={{maxHeight:large?'65dvh':'20dvh'}}/>
     </span>;
     return <>
       <button type="button" onClick={next} aria-label={'Steg '+(step+1)+' av 3, visa nästa'}
         className="block mx-auto max-w-full aspect-square" style={{width:height, backgroundImage:'url(/sign-language/blackfisk-mobile.webp)', backgroundPosition:step*50+'% center', backgroundSize:'300% 100%', backgroundRepeat:'no-repeat'}} />
-      <div className="flex items-center justify-center text-blue-700">
+      <div className={large ? "flex items-center justify-evenly rounded-full bg-purple-100 py-1 text-blue-700 [&>button>svg]:text-purple-800" : "flex items-center justify-evenly text-blue-700"}>
         {large && <button aria-label="Föregående steg" onClick={()=>setStep((step+2)%3)}><ChevronLeft/></button>}
         {[0,1,2].map(i => <button type="button" key={i} aria-pressed={step===i} onClick={()=>setStep(i)}
           className="w-10 h-10 min-w-0 font-bold"><span className="inline-block rounded-full border border-blue-700 w-7 leading-7"
@@ -32,10 +32,10 @@ export default function ThreeStepSign({ src }: { src: string }) {
     </>;
   }
   return <Dialog>
-    <div data-testid="word-sign-image" className="common-sign-card pointer-events-auto rounded-xl border-2 border-purple-600 bg-white p-1 text-center">
+    <div data-testid="word-sign-image" className="common-sign-card pointer-events-auto rounded-3xl border-2 border-purple-800 bg-white p-1 text-center">
       {small ? view(false) : <DialogTrigger aria-label="Förstora tecknet" className="w-full">{view(false)}</DialogTrigger>}
     </div>
-    <DialogContent aria-describedby={undefined} className="w-[94vw] max-w-4xl rounded-xl bg-white pt-10 pb-2 text-center">
+    <DialogContent aria-describedby={undefined} className="w-[94vw] max-w-4xl rounded-3xl border-2 border-purple-800 bg-white px-2 pt-10 pb-2 text-center [&>button]:rounded-full [&>button]:border [&>button]:border-purple-800 [&>button]:p-1 [&>button]:text-purple-800">
       <DialogTitle className="sr-only">Svenskt ordtecken</DialogTitle>
       <div>{view(true)}</div>
     </DialogContent>
