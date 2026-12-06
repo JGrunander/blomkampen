@@ -546,7 +546,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   animation: none;
  }
  .word-game-shell .game-title-row .game-info-badge {
-  transform: translate(-55%, calc(-105% - 1px));
+  transform: translate(0, calc(-100% - 2px));
  }
  .word-game-shell .game-title-row .game-info-badge svg {
   scale: .8;
@@ -2218,7 +2218,7 @@ button[data-undo-glow="true"] > svg {
   .word-game-shell[data-game-mode="word"] .game-title-row {
     --title-flower-size: clamp(29px, 9.5vw, 43px);
     --title-gap: 4px;
-    padding-top: max(2.5px, env(safe-area-inset-top));
+    padding-top: max(9.5px, env(safe-area-inset-top));
     max-width: calc(100vw - 80px);
   }
   .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
@@ -2385,4 +2385,22 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell .common-sign-card-image {
     height: clamp(86px, 16dvh, 132px);
   }
+}
+
+/* Manual mobile fit: reserve the complete sign and flower inside the upper area. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell .game-title-row { flex-shrink: 0; }
+  .word-game-shell .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
+    --common-sign-flower-scale: .30;
+    gap: 4px;
+  }
+  .word-game-shell .common-sign-card-image {
+    height: clamp(64px, 12dvh, 99px);
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .word-game-shell .sign-flower-row:has(> .common-sign-card) > .flower-canvas-wrap.sign-flower-wrap {
+    height: calc(256px * var(--common-sign-flower-scale));
+  }
+  .word-game-shell .sign-flower-row:has(> .common-sign-card) .game-flower-scale.game-flower-scale { top: 0; }
 }
