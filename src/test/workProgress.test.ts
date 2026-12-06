@@ -121,6 +121,18 @@ it('projects the user-completed sound/fullscreen block without certifying device
  expect(progressFor(changed).stages.find((s:{title:string})=>s.title.includes('Ljud-')).status).toBe('Planerat');
 });
 
+it('shows the approved ordinary language queue and omits the retired Babblarna work',()=>{
+ const progress=progressFor(currentWork);
+ const planned=['uk','ar','prs','ps','so','ti'];
+ expect(Object.keys(progress.languages).slice(-7)).toEqual(['en-AU',...planned]);
+ expect(currentWork.languageContinuation.order).toEqual(currentWork.activeLanguageSequence.orderedLocales);
+ for(const code of planned) expect(progress.languages[code].status).toBe('Planerat');
+ expect(progress.stages.some((stage:{title:string})=>stage.title.includes('Babblarna'))).toBe(false);
+ expect(progress.stages.find((stage:{title:string})=>stage.title.startsWith('Stor slutöversyn')).remaining)
+  .toBe('Efter språkbygget. Öppna röst- och enhetskontroller ingår.');
+ expect(currentWork.fullReviewAfterControls.afterTask).toBe('activeLanguageSequence');
+});
+
 it('enforces explicit Bornholmslek counters in every saved historical row, not only the latest',()=>{
  const runs=JSON.parse(readFileSync('docs/content-review/overview-runs.json','utf8'));
  const oral=runs.filter((run:HistoryIdentity)=>run.workstream==='sound-play');

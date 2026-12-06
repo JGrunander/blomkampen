@@ -44,7 +44,7 @@ function progressFor(work, history = []) {
    remaining=`${grammar.remainingNewEntries} planerade nya grammatikövningar återstår. Ursprunglig finsk omfattning är separat klar; enhetskontroller återstår.`; date=grammar.acceptanceDate ?? work.finnishGrammarExpansion03?.date ?? work.finnishGrammarExpansion01?.date ?? null;
   } else if (code === 'da' && active !== 'da' && work.danish175?.handoff?.nextOrdinaryLocale === 'is') {
    status='Underlag sammanfört – uppföljning återstår';
-   remaining='Fem äldre exakta sångsammanhang, Trollmor och faktisk språk-/röst-/enhetsacceptans är fortsatt öppna. Nästa vanliga språkbygge är isländska.';
+   remaining='Fem äldre exakta sångsammanhang, Trollmor och faktisk språk-/röst-/enhetsacceptans är fortsatt öppna.';
    date=work.danish175.date;
   } else if (code === 'da' && work.danish75 && active !== 'da') {
    status=work.newLanguageGrammarExpansion?.norwegian?.contentComplete ? 'Pågår – nästa innehållsspråk' : 'Pågår – fortsätter efter finska/norska';remaining=work.danish75.next;date=work.danish75.date;
@@ -67,9 +67,9 @@ function progressFor(work, history = []) {
  }
  const stages = [
   ['babblarnaVisualCluesAfterLanguages', 'Babblarna: nya bildledtrådar', 'Efter samtliga planerade språk.'],
-  ['controlsSizeAfterBabblarna', 'Ljud-, fullskärms- och storleksknappar', 'Efter Babblarna.'],
-  ['fullReviewAfterControls', 'Stor slutöversyn och testlista', 'Efter språkbygget och Babblarnas bildledtrådar; omfattar även öppna röst- och enhetskontroller.'],
- ].map(([key, title, remaining]) => {
+  ['controlsSizeAfterBabblarna', 'Ljud-, fullskärms- och storleksknappar', 'Kontrollera funktionerna i slutöversynen.'],
+  ['fullReviewAfterControls', 'Stor slutöversyn och testlista', 'Efter språkbygget. Öppna röst- och enhetskontroller ingår.'],
+ ].filter(([key]) => work[key]?.status !== 'removed-from-active-plan').map(([key, title, remaining]) => {
   if (key === 'controlsSizeAfterBabblarna' && work[key]?.status === 'manually-completed-by-user-removed-from-remaining-work') return {
    title: 'Ljud- och fullskärmsknappar', status: 'Manuellt klart',
    remaining: 'Klart enligt användaren 2026-11-13. Ingen ny procent-/designändring planeras; verkliga flöden ingår i slutöversynen.',

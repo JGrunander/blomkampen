@@ -5,7 +5,7 @@ vi.mock('@/utils/wordSelection',()=>({eligibleGameplayWords:()=>[]}));
 const { overviewState } = vi.hoisted(() => ({
  overviewState: { vocabulary: 0, grammar: 0, levels: { easy: 0, medium: 0, hard: 0 } },
 }));
-vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null},it:{status:'Planerat',remaining:'Väntar',date:null}},icelandicOrdinary:overviewState,runs:[{id:'ui-sample',date:'2026-11-17T09:00:00Z',workstream:'ui',language:'sv',outcome:'Kodad',summary:'Knapparna fick större träffytor.',remaining:'Testa på iPad',newEntries:0,reviewedPairs:0,commit:null}],stages:[],counters:[],gitActivity:{head:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',coverage:'limited',commits:[{sha:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',date:'2026-11-20T12:00:00Z',subject:'Fixa mobilens knappar',area:'Design och gränssnitt',filesChanged:2}]},gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
+vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null},it:{status:'Planerat',remaining:'Väntar',date:null},uk:{status:'Planerat',remaining:'Väntar',date:null},prs:{status:'Planerat',remaining:'Väntar',date:null}},icelandicOrdinary:overviewState,runs:[{id:'ui-sample',date:'2026-11-17T09:00:00Z',workstream:'ui',language:'sv',outcome:'Kodad',summary:'Knapparna fick större träffytor.',remaining:'Testa på iPad',newEntries:0,reviewedPairs:0,commit:null}],stages:[],counters:[],gitActivity:{head:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',coverage:'limited',commits:[{sha:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',date:'2026-11-20T12:00:00Z',subject:'Fixa mobilens knappar',area:'Design och gränssnitt',filesChanged:2}]},gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
 import ProgressOverview from '@/pages/dev/ProgressOverview';
 afterEach(()=>{
  Object.assign(overviewState, { vocabulary: 0, grammar: 0 });
@@ -34,6 +34,9 @@ it('shows the playable Icelandic pilot with verified counts per level',async()=>
  const planned=screen.getByRole('region',{name:'Kommande språk i arbetslistan'});
  expect(within(planned).queryByText('Íslenska')).toBeNull();
  expect(within(planned).getByText('Italiano')).toBeInTheDocument();
+ expect(within(planned).getByText('Ukrainska (українська)')).toBeInTheDocument();
+ expect(within(planned).getByText('Dari')).toBeInTheDocument();
+ expect(screen.getAllByRole('option').some(option=>['uk','prs'].includes((option as HTMLOptionElement).value))).toBe(false);
  await screen.findByText('Den inlästa versionen matchar serverns version.');
 });
 it('offers reload when server version differs without reloading or clearing drafts',async()=>{

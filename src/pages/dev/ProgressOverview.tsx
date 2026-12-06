@@ -13,7 +13,10 @@ import {Button} from '@/components/ui/button';
 
 // Source this overview entirely from the built game, never localStorage/catalog.
 const languageCodes = Object.keys(publishedCatalog.languageVariants) as ContentLanguage[];
-const plannedNames: Record<string,string> = {'is':'Íslenska',it:'Italiano','en-US':'English (USA)','en-CA':'English (Kanada)','en-AU':'English (Australien)'};
+const plannedNames: Record<string,string> = {
+ is: 'Íslenska', it: 'Italiano', 'en-US': 'English (USA)', 'en-CA': 'English (Kanada)', 'en-AU': 'English (Australien)',
+ uk: 'Ukrainska (українська)', ar: 'Arabiska', prs: 'Dari', ps: 'Pashto', so: 'Somaliska', ti: 'Tigrinja',
+};
 const soundModeNames: Record<string,string> = {listen:'Känn igen ljudet',rhyme:'Rim',sentence:'Räkna orden',syllables:'Klappa stavelser',compounds:'Sätt ihop ord',onset:'Första ljudet',ending:'Sista ljudet',phonemes:'Ljuda ihop',all:'Blandat huvudspår',course:'Stegvis huvudspår',memory:'Separat lyssningsminne'};
 const rows = languageCodes.map(code=>{
  const language = code as ContentLanguage;

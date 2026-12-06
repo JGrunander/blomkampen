@@ -1933,7 +1933,13 @@
       "it",
       "en-US",
       "en-CA",
-      "en-AU"
+      "en-AU",
+      "uk",
+      "ar",
+      "prs",
+      "ps",
+      "so",
+      "ti"
     ],
     "current": "is",
     "scheduled": "hourly",
@@ -5324,7 +5330,9 @@
   },
   "babblarnaVisualCluesAfterLanguages": {
     "decisionDate": "2026-11-07",
-    "status": "planned-not-started",
+    "status": "removed-from-active-plan",
+    "removedFromActivePlanOn": "2026-11-26",
+    "currentScope": "Den tidigare bildplanen är historik. Befintlig kategori och dess innehåll ligger kvar tills borttagning beställs separat.",
     "afterLocale": "en-AU",
     "startCondition": "All planned languages fully implemented and verified, with en-AU last. This task is next after languages.",
     "task": "Replace existing direct Babblarna character images with reworked visual clues; do not retain exact character images as the final result.",
@@ -5765,17 +5773,23 @@
       "it",
       "en-US",
       "en-CA",
-      "en-AU"
+      "en-AU",
+      "uk",
+      "ar",
+      "prs",
+      "ps",
+      "so",
+      "ti"
     ],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
-    "completionCondition": "Vanliga språk enligt huvudkön, därefter Babblarnas omarbetade bildledtrådar och full helspelsgranskning med svensk rapport/manuell checklista. Ljud/fullskärm-knappar manuellt klara enligt användaren2026-11-13. Bornholmslek ägs separat och är ingen väntespärr.",
+    "completionCondition": "Vanliga språk enligt huvudkön, därefter full helspelsgranskning med svensk rapport och manuell checklista. Ljud/fullskärm-knappar manuellt klara enligt användaren2026-11-13. Bornholmslek ägs separat och är ingen väntespärr.",
     "activeLocale": "is",
     "verificationPolicy": "Latest 2026-11-08 decision: finish independent language implementation in order while environment/device/audio checks are explicitly deferred to fullReviewAfterControls; none are marked passed."
   },
   "fullReviewAfterControls": {
     "decisionDate": "2026-11-08",
     "status": "planned-not-started",
-    "afterTask": "babblarnaVisualCluesAfterLanguages",
+    "afterTask": "activeLanguageSequence",
     "scope": [
       "All languages: spelling, translations, accepted answers, duplicates and coverage",
       "Direct/vague clues, categories and difficulty levels",
