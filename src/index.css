@@ -2404,3 +2404,27 @@ button.round-graphite:hover { background: #373841; color: white; }
   }
   .word-game-shell .sign-flower-row:has(> .common-sign-card) .game-flower-scale.game-flower-scale { top: 0; }
 }
+
+/* Compact fixed corner controls on small portrait screens only. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell.word-game-shell {
+    --corner-control-size: 28px;
+    --corner-icon-size: 13.6px;
+  }
+  .word-game-shell .game-audio-corner.game-audio-corner {
+    position: fixed;
+    top: max(4px, env(safe-area-inset-top));
+    left: max(4px, env(safe-area-inset-left));
+  }
+  .word-game-shell .game-fullscreen-corner.game-fullscreen-corner {
+    position: fixed;
+    top: max(4px, env(safe-area-inset-top));
+    right: max(4px, env(safe-area-inset-right));
+  }
+  .word-game-shell :is(.game-audio-corner > button, .game-fullscreen-corner)::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+  }
+}
