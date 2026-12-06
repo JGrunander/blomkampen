@@ -1,5 +1,5 @@
 import {test, expect} from "@playwright/test";
-const answers: Record<string,string> = {phone:"Telefon",piano:"Piano",drum:"Trumma",clock:"Väckarklocka",flute:"Flöjt",siren:"Ambulans",engine:"Motorcykel",guitar:"Gitarr",dog:"Hund"};
+const answers: Record<string,string> = {phone:"Telefon",piano:"Piano",drum:"Trumma",clock:"Väckarklocka",flute:"Flöjt",siren:"Ambulans",engine:"Motorcykel",guitar:"Gitarr",dog:"Hund","cat": "Katt", "cow": "Ko", "sheep": "Får", "horse": "Häst", "duck": "Anka", "bird": "Fågel", "waves": "Hav", "keys": "Nycklar", "clap": "Handklappning", "bee": "Bi"};
 const alarms = new Set(["Telefon","Väckarklocka","Ambulans"]);
 for (const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]) {
   test("Object sounds: stable choices, complete shuffled deck and real answer flow on "+route, async ({page})=>{
@@ -35,15 +35,15 @@ for (const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]) {
     if(await settings.getAttribute("aria-expanded")!=="true") await settings.click();
     await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Välj träning",exact:true}).click();
     await page.getByRole("dialog").locator('[data-practice-mode="listen"]').click();
-    await expect(sound).toHaveAttribute("data-round-count","9");
+    await expect(sound).toHaveAttribute("data-round-count","19");
     const cards=sound.locator(".sound-play-picture-card");
     const labels=()=>cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label")??""));
     const hear=sound.getByRole("button",{name:"Hör ljudet",exact:true});
     const next=sound.getByRole("button",{name:"Nästa",exact:true});
     const seen=new Set<string>();
     let last="";
-    for(let i=0;i<10;i++){
-      await expect(sound).toHaveAttribute("data-round-index",String(i%9));
+    for(let i=0;i<20;i++){
+      await expect(sound).toHaveAttribute("data-round-index",String(i%19));
       const before=(await clips()).length;
       await hear.click();
       await expect.poll(async()=> (await clips()).length).toBeGreaterThan(before);
@@ -52,7 +52,7 @@ for (const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]) {
       expect(clip,"recorded sound request").toBeTruthy();
       const answer=answers[clip!];
       expect(answer).not.toBe(last);
-      if(i<9){expect(seen.has(answer)).toBe(false);seen.add(answer);}
+      if(i<19){expect(seen.has(answer)).toBe(false);seen.add(answer);}
       const options=await labels();
       expect(new Set(options).size).toBe(3);
       expect(options).toContain(answer);
@@ -66,8 +66,8 @@ for (const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]) {
       await sound.getByRole("button",{name:answer,exact:true}).click();
       await expect(sound.getByText("Rätt!",{exact:true})).toBeVisible();
       last=answer;
-      if(i<9) await next.click();
+      if(i<19) await next.click();
     }
-    expect(seen.size).toBe(9);
+    expect(seen.size).toBe(19);
   });
 }

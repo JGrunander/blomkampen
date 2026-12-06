@@ -12,9 +12,9 @@ describe("Bornholmslek object-sound activity source integrity", () => {
     expect(new Set(languages).size).toBe(languages.length);
   });
 
-  it.each(languages)("%s has nine independent questions with resolved distractor clips", language => {
+  it.each(languages)("%s has nineteen independent questions with resolved distractor clips", language => {
     const rounds = objectSoundRounds(language);
-    expect(rounds).toHaveLength(9);
+    expect(rounds).toHaveLength(19);
     expect(new Set(rounds.map(round => round[3]?.clip)).size).toBe(rounds.length);
     for (const round of rounds) {
       const clip = round[3]?.clip;

@@ -39,3 +39,22 @@ describe("object sound option variation", () => {
     });
   }
 });
+
+it("mixes the original and new pictures in both directions across decks", () => {
+  const original = new Set<string>(APPROVED_OBJECT_SOUND_CLIPS.slice(0, 9));
+  const crossed = new Set<string>();
+  let seed = 739;
+  for (let i = 0; i < 100; i++) {
+    const rounds = objectSoundRounds("sv", () => (seed = seed * 16807 % 2147483647) / 2147483647);
+    const shown = new Set<string>();
+    for (const [, answer, options, meta] of rounds) {
+      for (const other of options.filter(word => word !== answer)) {
+        const id = objectSound("sv", other)!.clip;
+        shown.add(id);
+        if (original.has(id) !== original.has(meta!.clip!)) crossed.add(meta!.clip!);
+      }
+    }
+    expect(shown.size).toBe(19);
+  }
+  expect(crossed.size).toBe(19);
+});

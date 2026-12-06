@@ -1,3 +1,4 @@
+import { APPROVED_OBJECT_SOUND_CLIPS } from './approvedObjectSoundClips';
 import { exactRoleName } from './soundChallengeUiTestSupport';
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
 import {act, cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react';
@@ -79,13 +80,13 @@ it('resets a progressed same-mode session when the language changes', async () =
 // Preserve the historical test identity for exact regression comparisons.
 // User decisions superseded its old ten-clip and manual-only assumptions:
 // nine distinct active sound sources, autoplay and explicit replay both work.
-it('keeps ten listening tasks and requires explicit playback', async () => {
+it('keeps nineteen listening tasks and requires explicit playback', async () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
   const clips:string[]=[],play = vi.fn().mockResolvedValue(undefined), pause = vi.fn();
   vi.stubGlobal('Audio', class {play = play; pause = pause;constructor(src:string){clips.push(src);}});
   const deck = createSoundPlayDeck(playableSoundRounds('sv', 'listen'), 'listen', () => 0);
-  expect(deck).toHaveLength(9);
-  expect(deck.map(round=>round[3]?.clip).sort()).toEqual(['clock','dog','drum','engine','flute','guitar','phone','piano','siren']);
+  expect(deck).toHaveLength(19);
+  expect(deck.map(round=>round[3]?.clip).sort()).toEqual([...APPROVED_OBJECT_SOUND_CLIPS].sort());
   const view = render(<SwedishSoundPlay trainingMode="listen"/>);
   const heard:string[]=[];
   for(let i=0;i<deck.length;i++){
@@ -96,9 +97,9 @@ it('keeps ten listening tasks and requires explicit playback', async () => {
     expect(clips[2*i+1]).toBe(heard[i]);
     click('Nästa');
   }
-  expect(new Set(heard).size).toBe(9);
-  await waitFor(()=>expect(clips).toHaveLength(19));
-  expect(clips[18]).not.toBe(heard[8]); // no immediate repeat across deck boundary
+  expect(new Set(heard).size).toBe(19);
+  await waitFor(()=>expect(clips).toHaveLength(2*deck.length+1));
+  expect(clips[2*deck.length]).not.toBe(heard[deck.length-1]); // no immediate repeat across deck boundary
   expect(speakText).toHaveBeenCalledTimes(1);
   expect(cards(view.container)).toHaveLength(3);
   expect(cards(view.container).every(button=>!button.disabled)).toBe(true);
