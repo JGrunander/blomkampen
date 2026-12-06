@@ -73,6 +73,7 @@ it('plays an English instruction before the same environmental clip on replay',a
   await act(async()=>finish('spoken'));
   expect(play).toHaveBeenCalledTimes(1);
   hear('Hear the sound');
+  await act(async()=>finish('spoken'));
   await waitFor(()=>expect(play).toHaveBeenCalledTimes(2));
   expect(speakText).toHaveBeenCalledTimes(2); // manual replay includes the instruction
   expect(clips).toHaveLength(2);expect(clips[0]).toBe(clips[1]);expect(pause).toHaveBeenCalled();
