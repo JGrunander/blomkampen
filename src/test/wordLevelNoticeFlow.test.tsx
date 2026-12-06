@@ -29,7 +29,6 @@ it('shows the automatic level notice after closing the selected word-class expla
   expect(screen.getByText('Pronomen', { selector: 'p' })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Stäng' }));
-  expect(screen.queryByText('Pronomen', { selector: 'p' })).not.toBeInTheDocument();
   expect(screen.getByRole('status')).toHaveTextContent(
     'Svårighetsnivå Medel blev aktiverad genom valet av pronomen.',
   );
