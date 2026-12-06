@@ -1,3 +1,4 @@
+import { APPROVED_OBJECT_SOUND_CLIPS } from "./approvedObjectSoundClips";
 import {objectSound} from "../content/objectSoundPlay";
 import { describe, expect, it } from "vitest";
 import {germanSentenceSource,germanSyllableSource,germanModes} from "../content/germanListeningPath";
@@ -46,7 +47,7 @@ describe("the playable sound game", () => {
             if (stage === "listen") {
               // User-approved exclusion of door, rain, snowstorm and ticking;
               // do not restore an ambiguous clip to satisfy an obsolete count.
-              const activeClips = ["phone","piano","drum","clock","flute","siren","engine","guitar","dog"];
+              const activeClips = APPROVED_OBJECT_SOUND_CLIPS;
               expect(bank.map(round => round[3]?.clip).sort()).toEqual([...activeClips].sort());
               expect(new Set(bank.map(key)).size).toBe(activeClips.length);
               expect(bank.every(round => round[2].every(word => Boolean(objectSound(code, word))))).toBe(true);
@@ -83,7 +84,7 @@ describe("the playable sound game", () => {
       }
       const memory = (["first","middle","last"] as const).flatMap(stage => playableSoundRounds(code,stage));
       expect(playableSoundRounds(code,"memory")).toEqual(memory);
-      const clips = ["phone","piano","drum","clock","flute","siren","engine","guitar","dog"];
+      const clips = APPROVED_OBJECT_SOUND_CLIPS;
       expect(playableSoundRounds(code,"listen").map(round=>round[3]?.clip).sort()).toEqual([...clips].sort());
       for (const mode of ["removePart","oddOnset"] as const) {
         const bank = playableSoundRounds(code,mode);
@@ -116,11 +117,11 @@ it("preserves explicit German word and syllable oral facit and de-DE mode select
   expect(germanModes.some(mode=>mode.value==="memory")).toBe(true);
   const mixed=playableSoundRounds("de","all");
   const memory=playableSoundRounds("de","memory");
-  expect(mixed).toHaveLength(3418 - 1 + 43);
+  expect(mixed).toHaveLength(3470);
   expect(memory).toHaveLength(5306);
   const deck=createSoundPlayDeck(mixed,"all",()=>0.39);
-  expect(deck).toHaveLength(418 - 1 + 43);
-  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(418 - 1 + 43);
+  expect(deck).toHaveLength(470);
+  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(470);
   expect(deck.every(row=>soundRoundStage(row)!=="memory")).toBe(true);
   for (const mode of ["sentence","syllables"] as const) {
     const bank=playableSoundRounds("de",mode);
@@ -159,11 +160,11 @@ it("checks explicit Serbian Cyrillic speech counts and distinct memory vs main t
   expect(serbianModes.some(mode=>mode.value==="memory")).toBe(true);
   const main=playableSoundRounds("sr","all");
   const memory=playableSoundRounds("sr","memory");
-  expect(main).toHaveLength(3434 - 1 + 38);
+  expect(main).toHaveLength(3481);
   expect(memory).toHaveLength(5306);
   const deck=createSoundPlayDeck(main,"all",()=>0.39);
-  expect(deck).toHaveLength(434 - 1 + 38);
-  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(434 - 1 + 38);
+  expect(deck).toHaveLength(481);
+  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(481);
   expect(deck.every(round=>soundRoundStage(round)!=="memory")).toBe(true);
   for(const mode of ["sentence","syllables"] as const){
     const rows=playableSoundRounds("sr",mode);
@@ -262,7 +263,7 @@ it("checks Mandarin explicit word tokens and pinyin syllables",()=>{
   expect(bank).toHaveLength(mode==="sentence"?36:42);
   expect(bank.every(r=>r[2].length===0&&r[3]?.taps===Number(r[1])&&r[3]?.stage===mode)).toBe(true);
  }
- expect(playableSoundRounds("zh-Hans","all")).toHaveLength(3400 - 1 + 64);
- expect(createSoundPlayDeck(playableSoundRounds("zh-Hans","all"),"all",()=>0.39)).toHaveLength(400 - 1 + 64);
+ expect(playableSoundRounds("zh-Hans","all")).toHaveLength(3473);
+ expect(createSoundPlayDeck(playableSoundRounds("zh-Hans","all"),"all",()=>0.39)).toHaveLength(473);
  expect(playableSoundRounds("zh-Hans","memory")).toHaveLength(5306);
 });
