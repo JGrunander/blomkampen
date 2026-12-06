@@ -26,6 +26,39 @@ describe('automatic word-level notice', () => {
     },
   );
 
+  it('waits to start dismissal until a covering category explanation has closed', () => {
+    vi.useFakeTimers();
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <AutomaticWordLevelNotice
+        language="sv"
+        levels={['Medel']}
+        selections={['pronomen']}
+        onClose={onClose}
+        suspended
+      />,
+    );
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    fireEvent.pointerDown(document.body);
+    act(() => vi.advanceTimersByTime(10000));
+    expect(onClose).not.toHaveBeenCalled();
+
+    rerender(
+      <AutomaticWordLevelNotice
+        language="sv"
+        levels={['Medel']}
+        selections={['pronomen']}
+        onClose={onClose}
+      />,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('Svårighetsnivå Medel');
+    act(() => vi.advanceTimersByTime(9999));
+    expect(onClose).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
   it('closes after ten seconds without moving focus', () => {
     vi.useFakeTimers();
     const onClose = vi.fn();
