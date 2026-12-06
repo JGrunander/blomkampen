@@ -10,8 +10,8 @@ import {finnishPictures} from "../content/finnishListeningPath";
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 describe("Finnish oral challenges",()=>{
  it("validates legacy and reviewed unique phoneme trios and compound deletions",()=>{
-  expect(finnishChallengeSourceIntegrity()).toEqual({odd:48,removal:49});
-  expect(new Set([...finnishOddOnsetRounds,...finnishRemovePartRounds].map(r=>r[3]?.oralTaskId)).size).toBe(97);
+  expect(finnishChallengeSourceIntegrity()).toEqual({odd:48,removal:52});
+  expect(new Set([...finnishOddOnsetRounds,...finnishRemovePartRounds].map(r=>r[3]?.oralTaskId)).size).toBe(100);
   for(const r of finnishOddOnsetRounds){
    const order=[r[2][2],r[2][0],r[2][1]];
    const text=finnishChallengeSpokenPrompt([r[0],r[1],order,r[3]])!.toLocaleLowerCase("fi-FI");
@@ -32,7 +32,7 @@ describe("Finnish oral challenges",()=>{
   expect(playableSoundRounds("fi","removePart")).toEqual(finnishRemovePartRounds);
   const mixed=createSoundPlayDeck(playableSoundRounds("fi","all"),"all",()=>0.4);
   expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(48);
-  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(49);
+  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(52);
   const course=createSoundPlayDeck(playableSoundRounds("fi","course"),"course",()=>0.4);
   const stages=[...new Set(course.map(soundRoundStage))];
   expect(stages.indexOf("oddOnset")).toBeGreaterThan(stages.indexOf("onset"));
@@ -43,7 +43,7 @@ describe("Finnish oral challenges",()=>{
 it("preserves all approved source IDs, exact facit, language isolation, images and both queues",()=>{
  const accepted=new Set([...selection.oddOnset,...selection.removePart]);
  const active=[...finnishOddOnsetRounds,...finnishRemovePartRounds];
- expect(accepted.size).toBe(67);
+ expect(accepted.size).toBe(70);
  const fixes=new Map(selection.corrections.map(c=>[c.id,c] as const));
  expect(fixes.size).toBe(10);
  const added = ["fi-remove-part-draft-20261122-2000-021","fi-remove-part-draft-20261122-2000-032","fi-remove-part-draft-20261122-2000-033","fi-remove-part-draft-20261122-2000-034"];
@@ -80,4 +80,12 @@ it("preserves each original facit while correcting ten ambiguous picture-label s
   for(const {from,to} of c.replacements){expect(round[2]).not.toContain(from);expect(round[2]).toContain(to);expect(finnishPictures[to]).toBeTruthy();}
   expect(round[3]?.answerExplanation).toBe(c.answerExplanation);
  }
+});
+
+it("activates exactly the three re-reviewed generic remaining words without changing their source facit",()=>{
+ const expected = [["suihkulähde","lähde","suihku"],["hammasratas","ratas","hammas"],["rullaluistin","rulla","luistin"]];
+ const ids = ["fi-remove-part-draft-20261122-2000-023","fi-remove-part-draft-20261122-2000-026","fi-remove-part-draft-20261122-2000-030"];
+ const active=finnishRemovePartRounds.filter(r=>ids.includes(r[3]?.oralTaskId??""));
+ expect(active.map(r=>[r[3]?.compoundWord,r[3]?.removedPart,r[1]])).toEqual(expected);
+ expect(active.map(r=>r[3]?.oralTaskId)).toEqual(ids);
 });

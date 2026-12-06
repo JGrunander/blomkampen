@@ -103,14 +103,14 @@ describe('Finnish Bornholmslek: all retained source tasks', () => {
   it('selects 1114 unique main tasks without losing any of the nine Finnish practice stages', () => {
     const stages = {
       listen:19,rhyme:24,sentence:384,syllables:286,
-      quantity:16,compounds:24,onset:264,oddOnset:48,removePart:49,
+      quantity:16,compounds:24,onset:264,oddOnset:48,removePart:52,
     } as const;
     for (const mode of ['all','course'] as const) {
       const rounds=playableSoundRounds('fi',mode);
-      expect(rounds).toHaveLength(4114);
+      expect(rounds).toHaveLength(4117);
       const deck=createSoundPlayDeck(rounds,mode,()=>0.4);
-      expect(deck).toHaveLength(1114);
-      expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1114);
+      expect(deck).toHaveLength(1117);
+      expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1117);
       for (const [stage,count] of Object.entries(stages)) {
         expect(deck.filter(row=>soundRoundStage(row)===stage),stage).toHaveLength(count);
       }

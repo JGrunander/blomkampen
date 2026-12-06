@@ -64,9 +64,12 @@
     "fi-remove-part-draft-20261122-2000-019",
     "fi-remove-part-draft-20261122-2000-020",
     "fi-remove-part-draft-20261122-2000-021",
+    "fi-remove-part-draft-20261122-2000-023",
     "fi-remove-part-draft-20261122-2000-025",
+    "fi-remove-part-draft-20261122-2000-026",
     "fi-remove-part-draft-20261122-2000-028",
     "fi-remove-part-draft-20261122-2000-029",
+    "fi-remove-part-draft-20261122-2000-030",
     "fi-remove-part-draft-20261122-2000-031",
     "fi-remove-part-draft-20261122-2000-032",
     "fi-remove-part-draft-20261122-2000-033",
@@ -99,20 +102,8 @@
       "reason": "helmitaulu abacus vs framed picture"
     },
     {
-      "id": "fi-remove-part-draft-20261122-2000-023",
-      "reason": "suihkulähde fountain vs shower image"
-    },
-    {
       "id": "fi-remove-part-draft-20261122-2000-024",
       "reason": "soittokello bell vs wristwatch image"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-026",
-      "reason": "hammasratas gear tooth vs human tooth; child semantic review needed"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-030",
-      "reason": "rullaluistin roller skate vs ice-skate glyph"
     },
     {
       "id": "fi-remove-part-draft-20261122-2000-039",
@@ -128,9 +119,9 @@
     "oddOnsetBefore": 16,
     "oddOnsetAfter": 48,
     "removePartBefore": 14,
-    "removePartAfter": 49,
+    "removePartAfter": 52,
     "previousPublishedOddOnset": 40,
-    "previousPublishedRemovePart": 45
+    "previousPublishedRemovePart": 49
   },
   "corrections": [
     {
@@ -276,5 +267,42 @@
       "https://android.googlesource.com/platform/external/cldr/+/refs/heads/upstream-release-cldr/common/annotations/fi.xml",
       "https://www.suomisanakirja.fi/sekuntikello"
     ]
+  },
+  "activation20261206Second": {
+    "baseSha": "e1c86f0849c479ddf3741ecf098d9b7984adf203",
+    "addedIds": [
+      "fi-remove-part-draft-20261122-2000-023",
+      "fi-remove-part-draft-20261122-2000-026",
+      "fi-remove-part-draft-20261122-2000-030"
+    ],
+    "priorParking": [
+      {
+        "id": "fi-remove-part-draft-20261122-2000-023",
+        "reason": "suihkulähde fountain vs shower image"
+      },
+      {
+        "id": "fi-remove-part-draft-20261122-2000-026",
+        "reason": "hammasratas gear tooth vs human tooth; child semantic review needed"
+      },
+      {
+        "id": "fi-remove-part-draft-20261122-2000-030",
+        "reason": "rullaluistin roller skate vs ice-skate glyph"
+      }
+    ],
+    "expected": {
+      "reviewedRemovePartBefore": 35,
+      "reviewedRemovePartAfter": 38,
+      "allReviewedBefore": 67,
+      "allReviewedAfter": 70,
+      "removePartBefore": 49,
+      "removePartAfter": 52,
+      "oddOnset": 48,
+      "uniqueMixedBefore": 1114,
+      "uniqueMixedAfter": 1117,
+      "rawMixedBefore": 4114,
+      "rawMixedAfter": 4117,
+      "remainingParked": 7
+    },
+    "review": "AI review: word-part deletion asks for generic remaining independent word, not original compound image. suihku (shower/jet), hammas (tooth), luistin (skate) are correctly pictured as familiar standalone words; no original source or distractor changed. Acoustic TTS and physical iPad remain open."
   }
 }
