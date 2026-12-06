@@ -1083,8 +1083,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       : eligibleGameplayWords(words, matchingLevels, language, newFilter).length ? matchingLevels
       : WORD_LEVELS.find(level => eligibleGameplayWords(words, level, language, newFilter).length) ?? difficulty;
     const previousLevels = selectedWordLevels(difficulty);
-    const addedLevels = selectedWordLevels(matchingLevels).filter(level =>
-      !previousLevels.includes(level) && selectedWordLevels(nextDifficulty).includes(level));
+    const addedLevels = selectedWordLevels(nextDifficulty).filter(level =>
+      !previousLevels.includes(level));
     if (addedLevels.length) {
       const includedClasses = newFilter.type === 'wordclass'
         ? (!eligibleGameplayWords(words, difficulty, language, newFilter).length
