@@ -39,11 +39,11 @@ it('fi06 has twenty unique Finnish syllable words with explicit auditable units'
 
 it('fi06 preserves main versus memory decks and counts distinct tasks, not answer permutations',()=>{
   const main=playableSoundRounds('fi','all');
-  expect(main).toHaveLength(4100);
+  expect(main).toHaveLength(4104);
   for(const mode of ['all','course'] as const){
     const deck=createSoundPlayDeck(playableSoundRounds('fi',mode),mode,()=>0.31);
-    expect(deck).toHaveLength(1100);
-    expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1100);
+    expect(deck).toHaveLength(1104);
+    expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1104);
     expect(deck.filter(round=>soundRoundStage(round)==='sentence')).toHaveLength(384);
     expect(deck.filter(round=>soundRoundStage(round)==='syllables')).toHaveLength(286);
     expect(deck.filter(round=>soundRoundStage(round)==='quantity')).toHaveLength(16);
