@@ -66,10 +66,11 @@ it('audits three grammar blocks without duplicate IDs or contexts',()=>{
 it('repairs only the unmeasured regional report total without granting sound acceptance',async()=>{
  const {default:work}=await import('../../docs/content-review/current-workstream.json');
  const {default:history}=await import('../../docs/content-review/overview-runs.json');
+ const {default:icelandicPilot}=await import('@/content/icelandic-ordinary-pilot.json');
  const {assertRunMatches}=require('../../scripts/build-progress.cjs');
  const row=history.find(r=>r.id==='soundPlayEnUS01RegionalChallengeReviewQueueQA');
  expect(row?.baseTasks).toBe(null);expect(row?.inheritedEnglishBaseTasks).toBe(34);expect(row?.regionAcceptedBaseTasks).toBe(0);
  expect(work.soundPlayContinuation.languages['en-US'].actualAudioVerified).toBe(false);
  expect(work.soundPlayContinuation.languages['en-US'].complete).toBe(false);
- expect(()=>assertRunMatches(work,history,publishedCatalog)).not.toThrow();
+ expect(()=>assertRunMatches(work,history,publishedCatalog,icelandicPilot)).not.toThrow();
 });

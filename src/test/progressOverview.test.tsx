@@ -2,9 +2,16 @@ import {render,screen,within,fireEvent} from '@testing-library/react';
 import {vi,afterEach,it,expect} from 'vitest';
 vi.mock('@/content/runtime',()=>({publishedCatalog:{entries:[{language:'da',displayWord:'HUND',categoryIds:['animals']}],languageVariants:{sv:{name:'Svenska'},fi:{name:'Suomi'},nb:{name:'Norsk bokmål'},da:{name:'Dansk'}}},publishedWords:()=>[]}));
 vi.mock('@/utils/wordSelection',()=>({eligibleGameplayWords:()=>[]}));
-vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null}},runs:[{id:'ui-sample',date:'2026-11-17T09:00:00Z',workstream:'ui',language:'sv',outcome:'Kodad',summary:'Knapparna fick större träffytor.',remaining:'Testa på iPad',newEntries:0,reviewedPairs:0,commit:null}],stages:[],counters:[],gitActivity:{head:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',coverage:'limited',commits:[{sha:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',date:'2026-11-20T12:00:00Z',subject:'Fixa mobilens knappar',area:'Design och gränssnitt',filesChanged:2}]},gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
+const { overviewState } = vi.hoisted(() => ({
+ overviewState: { vocabulary: 0, grammar: 0, levels: { easy: 0, medium: 0, hard: 0 } },
+}));
+vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null},it:{status:'Planerat',remaining:'Väntar',date:null}},icelandicOrdinary:overviewState,runs:[{id:'ui-sample',date:'2026-11-17T09:00:00Z',workstream:'ui',language:'sv',outcome:'Kodad',summary:'Knapparna fick större träffytor.',remaining:'Testa på iPad',newEntries:0,reviewedPairs:0,commit:null}],stages:[],counters:[],gitActivity:{head:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',coverage:'limited',commits:[{sha:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',date:'2026-11-20T12:00:00Z',subject:'Fixa mobilens knappar',area:'Design och gränssnitt',filesChanged:2}]},gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
 import ProgressOverview from '@/pages/dev/ProgressOverview';
-afterEach(()=>{vi.unstubAllGlobals();localStorage.clear();});
+afterEach(()=>{
+ Object.assign(overviewState, { vocabulary: 0, grammar: 0 });
+ vi.unstubAllGlobals();
+ localStorage.clear();
+});
 it('shows built languages while displaying planned Icelandic only outside playable language selector',async()=>{
  localStorage.setItem('blomkampen.content.draft.v1',JSON.stringify({bank:{languageVariants:{sv:{name:'Old'}}}}));
  vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'current'})}));
@@ -16,6 +23,18 @@ it('shows built languages while displaying planned Icelandic only outside playab
  expect(screen.getByText('Klart för överenskommen omfattning')).toBeInTheDocument();expect(screen.getByText('Infört – slutkontroller återstår')).toBeInTheDocument();
  await screen.findByText('Den inlästa versionen matchar serverns version.');
  expect(JSON.parse(localStorage.getItem('blomkampen.content.draft.v1')!).bank.languageVariants.sv.name).toBe('Old');
+});
+it('shows the playable Icelandic pilot with verified counts per level',async()=>{
+ Object.assign(overviewState, { vocabulary: 438, grammar: 68, levels: { easy: 110, medium: 153, hard: 175 } });
+ vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'current'})}));
+ render(<ProgressOverview/>);
+ const pilot=screen.getByRole('region',{name:'Isländska i Alla ord'});
+ expect(pilot).toHaveTextContent('438 unika ordsvar och 68 grammatikövningar');
+ expect(pilot).toHaveTextContent('Lätt 110, Medel 153, Svår 175');
+ const planned=screen.getByRole('region',{name:'Kommande språk i arbetslistan'});
+ expect(within(planned).queryByText('Íslenska')).toBeNull();
+ expect(within(planned).getByText('Italiano')).toBeInTheDocument();
+ await screen.findByText('Den inlästa versionen matchar serverns version.');
 });
 it('offers reload when server version differs without reloading or clearing drafts',async()=>{
  vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'new'})}));

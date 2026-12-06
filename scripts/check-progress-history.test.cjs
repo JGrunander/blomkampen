@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { progressFor } = require('./build-progress.cjs');
+const { progressFor, assertRunMatches } = require('./build-progress.cjs');
 const { checkProgressHistory } = require('./check-progress-history.cjs');
 const root = path.resolve(__dirname, '..');
 const history = JSON.parse(fs.readFileSync(path.join(root, 'docs/content-review/overview-runs.json'), 'utf8'));
@@ -17,6 +17,17 @@ test('the complete saved history passes without mutation', () => {
   assert.doesNotThrow(() => progressFor(work, history));
   assert.equal(JSON.stringify(history), before);
   assert.equal(checkProgressHistory(root).soundRows, history.filter(row => row.workstream === 'sound-play').length);
+});
+test('validates the Icelandic ordinary checkpoint against the built pilot bank', () => {
+  const checkpoint = { id: 'ice', language: 'is', workstream: 'icelandic-ordinary-pilot', publishedEntries: 2 };
+  const work = { languageContinuation: { current: 'is', latestCheckpoint: checkpoint.id } };
+  const catalogue = { entries: [{ language: 'sv' }] };
+  const pilot = [{ entryId: 'is.word' }, { entryId: 'is.grammar' }];
+  assert.doesNotThrow(() => assertRunMatches(work, [checkpoint], catalogue, pilot));
+  assert.throws(() => assertRunMatches(work, [checkpoint], catalogue), /byggda isländska ordspelsbanken/);
+  assert.throws(() => assertRunMatches(work, [{ ...checkpoint, publishedEntries: 0 }], catalogue, pilot), /antal stämmer inte/);
+  const source = { ...checkpoint, workstream: 'ordinary-source', publishedEntries: 0 };
+  assert.doesNotThrow(() => assertRunMatches(work, [source], catalogue, pilot));
 });
 test('the repeat-cue checkpoint preserves reviewed task counts without inventing runtime totals', () => {
   const row = history.find(row => row.id === 'soundPlayEnAURepeatCue23QA');

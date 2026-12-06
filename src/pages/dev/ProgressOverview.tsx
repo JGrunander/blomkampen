@@ -147,6 +147,11 @@ function ActivityFeed() {
 }
 
 export default function ProgressOverview(){
+ const icelandicOrdinary = progress.icelandicOrdinary;
+ const hasIcelandicOrdinary = icelandicOrdinary.vocabulary > 0;
+ const plannedLanguages = Object.entries(progress.languages).filter(([code]) =>
+  !languageCodes.includes(code as ContentLanguage) && (code !== 'is' || !hasIcelandicOrdinary),
+ );
  const [versionCheck,setVersionCheck] = useState('');
  const [newer,setNewer] = useState(false);
  async function checkVersion(){
@@ -182,11 +187,17 @@ export default function ProgressOverview(){
    <p className="text-xs text-muted-foreground">Redovisas separat från ordkatalogens och ljudlekarnas antal. En GUI-kontroll godkänner inte språk, uppläsning eller fysisk enhetskontroll.</p>
   </aside>}
   <div className="overflow-x-auto rounded-xl border"><table className="w-full text-left text-sm"><caption className="p-3 text-left font-semibold">Språk: innehåll och återstående arbete</caption><thead className="bg-muted"><tr>{['Språk','Arbetsstatus','Godkända poster','Bornholmsleken · unika ord','Unika ord totalt','Lätt','Medel','Svår','Kategorier','Återstår / senast kontrollerat'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.code} className="border-t align-top"><th className="p-3">{row.name}</th><td className="p-3 font-semibold">{row.status}</td><td className="p-3 tabular-nums">{row.entries || '—'}</td><td className="p-3 tabular-nums">{row.soundWords}</td><td className="p-3 tabular-nums font-semibold">{row.allWords}</td>{WORD_LEVELS.map(level=><td key={level} className="p-3 tabular-nums">{row.entries ? row.levels[level] : '—'}</td>)}<td className="p-3">{row.entries ? row.categories : '—'}</td><td className="min-w-64 p-3">{row.remaining}{row.date&&<span className="mt-1 block text-xs text-muted-foreground">Kontrollerat {date(row.date)}</span>}</td></tr>)}</tbody></table></div>
-  <div className="rounded-xl border p-4 space-y-2"><h3 className="font-bold">Kommande språk i arbetslistan</h3>
+  {hasIcelandicOrdinary && <section aria-label="Isländska i Alla ord" className="rounded-xl border p-4 space-y-2 text-sm">
+   <h3 className="font-bold">Íslenska · Alla ord</h3>
+   <p>{icelandicOrdinary.vocabulary} unika ordsvar och {icelandicOrdinary.grammar} grammatikövningar i den byggda isländska spelbanken.</p>
+   <p>Unika ordsvar per nivå: Lätt {icelandicOrdinary.levels.easy}, Medel {icelandicOrdinary.levels.medium}, Svår {icelandicOrdinary.levels.hard}.</p>
+   <p className="text-muted-foreground">{progress.languages.is?.remaining}</p>
+  </section>}
+  <section aria-labelledby="planned-languages-heading" className="rounded-xl border p-4 space-y-2"><h3 id="planned-languages-heading" className="font-bold">Kommande språk i arbetslistan</h3>
    <p className="text-sm text-muted-foreground">Dessa språk saknas ännu i den byggda spelbankens språklista. De visas som planerade eller pågående utvecklingsarbeten, inte som valbara elevspråk.</p>
-   {Object.entries(progress.languages as Record<string,{status:string;remaining:string;date:string|null}>).filter(([code])=>!languageCodes.includes(code as ContentLanguage)).length===0 ? <p className="text-sm">Inga ytterligare språk registrerade i arbetslistan.</p> :
-    <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Språk</th><th className="p-2">Arbetsstatus</th><th className="p-2">Återstår</th></tr></thead><tbody>{Object.entries(progress.languages as Record<string,{status:string;remaining:string;date:string|null}>).filter(([code])=>!languageCodes.includes(code as ContentLanguage)).map(([code,row])=><tr className="border-t" key={code}><th className="p-2">{plannedNames[code]??code}</th><td className="p-2">{row.status}</td><td className="p-2">{row.remaining}</td></tr>)}</tbody></table></div>}
-  </div>
+   {plannedLanguages.length===0 ? <p className="text-sm">Inga ytterligare språk registrerade i arbetslistan.</p> :
+    <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Språk</th><th className="p-2">Arbetsstatus</th><th className="p-2">Återstår</th></tr></thead><tbody>{plannedLanguages.map(([code,row])=><tr className="border-t" key={code}><th className="p-2">{plannedNames[code]??code}</th><td className="p-2">{row.status}</td><td className="p-2">{row.remaining}</td></tr>)}</tbody></table></div>}
+  </section>
   <p className="text-sm text-muted-foreground">Bornholmsleken räknar orden i språkets bildbank. Unika ord totalt räknar varje ord en gång per språk i Bornholmsleken och de godkända listorna tillsammans. Lätt, Medel och Svår räknar unika spelbara svar per nivå, inklusive Barnvisor. Prov, Babblarna och teckenspråk ingår inte. Antal poster eller kategorier innebär inte att ett språk är färdiggranskat. ”Klart för överenskommen omfattning” gäller språkarbetet; den gemensamma slutöversynen redovisas separat.</p>
   {progress.counters.length>0&&<div className="rounded-xl border p-4"><h3 className="font-bold">Pågående språk: avgränsad återstående granskning</h3><ul className="list-disc pl-5 text-sm">{progress.counters.map(text=><li key={text}>{text}</li>)}</ul><p className="mt-2 text-sm text-muted-foreground">Detta är ett kontrollurval, inte ett totalmått eller en procent för hela språkets färdigställande.</p></div>}
   <div className="overflow-x-auto rounded-xl border"><table className="w-full text-left text-sm"><caption className="p-3 text-left font-bold">Prioriterade ljudlekar · separat från ordkatalogen</caption><thead className="bg-muted"><tr>{['Språk','Status','Grunduppgifter','Kvarvarande kontroller'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{(progress.soundPlay?.languages ?? []).filter(row=>languageCodes.includes(row.code as ContentLanguage)).map(row=><tr key={row.code} className="border-t align-top"><th className="p-3">{publishedCatalog.languageVariants[row.code as ContentLanguage]?.name ?? plannedNames[row.code] ?? row.code}</th><td className="p-3">{row.status}</td><td className="p-3">{row.baseTasks ?? 'Ej inventerat'}</td><td className="p-3 min-w-64">{row.remaining}</td></tr>)}</tbody></table><p className="p-3 text-sm">Grunduppgifter, bildvarianter och katalogposter är olika mått. En bildbank eller ett godkänt datatest innebär inte att uttal, språk och fysisk iPad är verifierade.</p></div>
