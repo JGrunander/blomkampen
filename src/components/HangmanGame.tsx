@@ -1085,11 +1085,17 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     const previousLevels = selectedWordLevels(difficulty);
     const addedLevels = selectedWordLevels(matchingLevels).filter(level =>
       !previousLevels.includes(level) && selectedWordLevels(nextDifficulty).includes(level));
-    if (addedLevels.length && newFilter.type === 'multi') {
-      const includedClasses = newFilter.selections.flatMap(item =>
-        item.type === 'wordclass' && !eligibleGameplayWords(words, difficulty, language, item).length
-          && eligibleGameplayWords(words, nextDifficulty, language, item).length
-          ? [item.wordClass] : []);
+    if (addedLevels.length) {
+      const includedClasses = newFilter.type === 'wordclass'
+        ? (!eligibleGameplayWords(words, difficulty, language, newFilter).length
+          && eligibleGameplayWords(words, nextDifficulty, language, newFilter).length
+          ? [newFilter.wordClass] : [])
+        : newFilter.type === 'multi'
+          ? newFilter.selections.flatMap(item =>
+            item.type === 'wordclass' && !eligibleGameplayWords(words, difficulty, language, item).length
+              && eligibleGameplayWords(words, nextDifficulty, language, item).length
+              ? [item.wordClass] : [])
+          : [];
       const notice = { levels: addedLevels, selections: includedClasses };
       if (!keepSignSettings && explanationForFilter(newFilter)) {
         setPendingWordLevelNotice(notice);
