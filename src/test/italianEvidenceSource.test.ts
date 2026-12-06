@@ -64,7 +64,7 @@ describe("It16 Bornholmslek: Italian source↔review evidence synchronization",(
       if(p.word==="tappi")p.visualBrief="Tre capsule metalliche per bottiglia";
   })).toThrow(/removePart tappi cork semantics/));
   it("rejects repeated-answer image brief drift",()=>expect(()=>run(d=>{
-    d.banks["remove-part"].tasks[11].pictures[1].visualBrief="Tre scatole diverse";
+    d.banks["remove-part"].tasks[11].pictures[1].visualBrief="Tre scatole diverse per contenere piccoli oggetti";
   })).toThrow(/removePart visual brief drift/));
   it("rejects removal that does not leave the asserted answer",()=>expect(()=>run(d=>{
     d.banks["remove-part"].tasks[0].remainingWord="sapone";
