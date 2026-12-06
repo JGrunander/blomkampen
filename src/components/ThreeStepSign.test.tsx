@@ -2,17 +2,17 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import { it, expect, vi, afterEach } from 'vitest';
 import Sign from './SignLanguageCharacter';
 afterEach(()=>vi.unstubAllGlobals());
-for(const route of ['/','/dela']) for(const small of [true,false]) {
-  it(route+' tre steg, mobil='+small,()=>{
+for(const [word,id] of [["SJÖSTJÄRNA","sjostjarna"],["BLÄCKFISK","blackfisk"]]) for(const route of ['/','/dela']) for(const small of [true,false]) {
+  it(word+route+' tre steg, mobil='+small,()=>{
     history.replaceState({},'',route);
     vi.stubGlobal('matchMedia',()=>({matches:small,addEventListener:vi.fn(),removeEventListener:vi.fn()}));
-    render(<Sign category="Teckenspråk Vanliga" visible word="BLÄCKFISK"/>);
-    if (small) expect(screen.getByLabelText(/Steg 1 av/).style.backgroundImage).toContain('blackfisk-mobile');
-    else expect(screen.getByAltText('Tecknets tre steg').getAttribute('src')).toContain('words/blackfisk.webp');
+    render(<Sign category="Teckenspråk Vanliga" visible word={word}/>);
+    if (small) expect(screen.getByLabelText(/Steg 1 av/).style.backgroundImage).toContain(id+"-mobile");
+    else expect(screen.getByAltText('Tecknets tre steg').getAttribute('src')).toContain("words/"+id+".webp");
     if(small) fireEvent.click(screen.getByLabelText(/Steg 1 av/));
     fireEvent.click(screen.getByLabelText('Förstora tecknet'));
     const dialog=within(screen.getByRole('dialog'));
-    if (small) expect(dialog.getByLabelText(/Steg 2 av/).style.backgroundImage).toContain('blackfisk-mobile');
+    if (small) expect(dialog.getByLabelText(/Steg 2 av/).style.backgroundImage).toContain(id+"-mobile");
     if(!small) return expect(dialog.getByAltText('Tecknets tre steg')).toBeTruthy();
     expect(dialog.getByLabelText(/Steg 2 av/)).toBeTruthy();
     fireEvent.click(dialog.getByText('3'));
@@ -21,3 +21,11 @@ for(const route of ['/','/dela']) for(const small of [true,false]) {
     expect(screen.getByLabelText(/Steg 1 av/)).toBeTruthy();
   });
 }
+it('byter mobilbild och börjar på första steget vid nytt ord',()=>{
+  vi.stubGlobal('matchMedia',()=>({matches:true,addEventListener:vi.fn(),removeEventListener:vi.fn()}));
+  const card=(word:string)=><Sign category="Teckenspråk Vanliga" visible word={word}/>;
+  const {rerender}=render(card("BLÄCKFISK"));
+  fireEvent.click(screen.getByLabelText(/Steg 1 av/));
+  rerender(card("SJÖSTJÄRNA"));
+  expect(screen.getByLabelText(/Steg 1 av/).style.backgroundImage).toContain("sjostjarna-mobile");
+});

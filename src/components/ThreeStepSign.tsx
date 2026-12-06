@@ -9,7 +9,7 @@ function subscribe(update: () => void) {
   return () => media.removeEventListener('change', update);
 }
 
-export default function ThreeStepSign({ src }: { src: string }) {
+export default function ThreeStepSign({ src, mobileSrc }: { src: string; mobileSrc: string }) {
   const small = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
   const [step, setStep] = useState(0);
   const next = () => setStep(i => (i + 1) % 3);
@@ -21,7 +21,7 @@ export default function ThreeStepSign({ src }: { src: string }) {
     </span>;
     return <>
       <button type="button" onClick={next} aria-label={'Steg '+(step+1)+' av 3, visa nästa'}
-        className="block mx-auto max-w-full aspect-square" style={{width:height, backgroundImage:'url(/sign-language/blackfisk-mobile.webp)', backgroundPosition:step*50+'% center', backgroundSize:'300% 100%', backgroundRepeat:'no-repeat'}} />
+        className="block mx-auto max-w-full aspect-square" style={{width:height, backgroundImage:`url(${mobileSrc})`, backgroundPosition:step*50+'% center', backgroundSize:'300% 100%', backgroundRepeat:'no-repeat'}} />
       <div className={large ? "flex items-center justify-evenly rounded-full bg-purple-100 py-1 text-blue-700 [&>button>svg]:text-purple-800" : "flex items-center justify-evenly text-blue-700"}>
         {large && <button aria-label="Föregående steg" onClick={()=>setStep((step+2)%3)}><ChevronLeft/></button>}
         {[0,1,2].map(i => <button type="button" key={i} aria-pressed={step===i} onClick={()=>setStep(i)}
