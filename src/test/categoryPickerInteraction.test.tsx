@@ -73,3 +73,18 @@ it.each(['sv', 'en', 'fi'] as const)('uses only the localized sound play name in
  const optionTitle = screen.getByRole('radio', {checked:true}).querySelector('strong');
  expect(optionTitle?.innerHTML).toBe(name);
 });
+
+it.each([false,true])('selects one or more sound categories and starts only on confirmation (reduced=%s)', reduced => {
+ const onSoundCategories=vi.fn(),onSoundPlay=vi.fn(),onWordFilterChange=vi.fn();
+ render(<GameCategorySelector reduced={reduced} language="sv" wordFilter={{type:'all'}} onSoundPlay={onSoundPlay} onSoundCategories={onSoundCategories} onWordFilterChange={onWordFilterChange}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ fireEvent.click(screen.getByRole('radio',{name:'Välj en kategori inom Språklekar'}));
+ const apply=screen.getByRole('button',{name:'Träna på valda kategorier'});
+ expect(apply).toBeDisabled();
+ fireEvent.click(screen.getByRole('button',{name:'Hitta rim',exact:true}));
+ fireEvent.click(screen.getByRole('button',{name:'Första ljudet',exact:true}));
+ expect(onSoundCategories).not.toHaveBeenCalled();
+ expect(apply).toBeEnabled();fireEvent.click(apply);
+ expect(onSoundCategories).toHaveBeenCalledWith([{mode:'rhyme'},{mode:'onset'}]);
+ expect(onSoundPlay).not.toHaveBeenCalled();expect(onWordFilterChange).not.toHaveBeenCalled();
+});
