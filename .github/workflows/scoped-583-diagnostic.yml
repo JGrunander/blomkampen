@@ -1,0 +1,46 @@
+name: Scoped regression diagnosis for PR 583
+on:
+  push:
+    branches: [work/spraklekar-583-timeout-diagnostic-20261206]
+    paths: ['.github/workflows/scoped-583-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  compare-five-failures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: base
+            sha: '0b687dbf08164f0763d76c2ac973b8516c45e8ad'
+          - label: candidate
+            sha: '42e727865322d3a1a63674097f10ed2e5f399af7'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Confirm exact checkout
+        env:
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          git rev-parse HEAD
+          node --version
+          npm --version
+      - run: npm ci
+      - name: Run exact five original assertions with unchanged timeouts
+        run: |
+          npm test -- src/test/characterInput.test.tsx src/test/frenchCoverage.test.ts src/test/grammarFoundation.test.ts src/test/norwegianGeographyOrthography.test.tsx --maxWorkers=1 --reporter=default --reporter=json --outputFile=vitest-scoped-report.json -t 'reaches every Chinese key across pages and retains guesses after navigation|rejects dangling and grammatical translation links at the content boundary|labels every reviewed unit and separates recall from sentence completion|renders every (nb|fi) input key in both the alphabetical and QWERTY layouts'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-583-${{ matrix.label }}
+          path: vitest-scoped-report.json
+          if-no-files-found: error
