@@ -1,0 +1,46 @@
+name: Scoped regression diagnosis for PR 585
+on:
+  push:
+    branches: [work/spraklekar-585-timeout-diagnostic-20261206]
+    paths: ['.github/workflows/scoped-585-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  compare-three-failures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: base
+            sha: 'f42c6c838c7ac815b2f15e0eff8a6bd34c262a38'
+          - label: candidate
+            sha: '806848652a5bdeb1049bb185228b375c75e143af'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Confirm exact checkout
+        env:
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          git rev-parse HEAD
+          node --version
+          npm --version
+      - run: npm ci
+      - name: Run exact three original assertions with unchanged timeouts
+        run: |
+          npm test -- src/test/grammarFoundation.test.ts src/test/norwegianGeographyOrthography.test.tsx --maxWorkers=1 --reporter=default --reporter=json --outputFile=vitest-scoped-report.json -t 'labels every reviewed unit and separates recall from sentence completion|renders every (nb|fi) input key in both the alphabetical and QWERTY layouts'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-585-${{ matrix.label }}
+          path: vitest-scoped-report.json
+          if-no-files-found: error
