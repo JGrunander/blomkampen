@@ -332,7 +332,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       }).catch(() => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         pendingIntroduction.current = null;
-        introducedCategories.current.delete(categoryKey);
+        // A failed manual replay must not erase a successful introduction.
         setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : spanish ? "No se pudo leer la instrucción en voz alta. La grabación todavía se puede reproducir." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : korean ? "안내 음성은 사용할 수 없지만 녹음은 재생할 수 있어요." : japanese ? "説明の音声が使えませんが、録音は再生できます。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       });
@@ -495,7 +495,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     playRound(round);
     // The new cue follows the task rather than unrelated feedback state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [round, language, muted]);
+  }, [round, language, muted, sessionKey]);
   useEffect(() => {
     if (muted) {
       stopPlayback();
