@@ -225,7 +225,7 @@ const supported={sv:'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ',en:'ABCDEFGHIJKLMNOPQRS
 for(const e of entries)if(supported[e.language]){const alphabet=supported[e.inputAlphabetId];if(!alphabet||e.acceptedAnswers.some(a=>[...a].some(c=>!alphabet.includes(c)&&c!==' '&&c!=='-')))throw Error(`Unsupported input in existing alphabet game: ${e.entryId}`);}
 const ids=new Set(entries.flatMap(e=>e.categoryIds));
 const published={schemaVersion:1,clueSets:bank.clueSets,languageVariants:bank.languageVariants,categories:bank.categories.filter(c=>ids.has(c.id)),entries};
-// Build the eight reviewed Icelandic words for both game routes.
+// Build the Icelandic ordinary game bank for both game routes.
 const pilot = require('./icelandic-ordinary-pilot-runtime.cjs').buildIcelandicOrdinaryPilot(published);
 fs.writeFileSync(path.join(root,'src/content/icelandic-ordinary-pilot.json'),JSON.stringify(pilot)+'\n');
 fs.writeFileSync(path.join(root,'src/content/published.json'),JSON.stringify(published)+'\n');
@@ -236,5 +236,5 @@ console.log(`Content: ${entries.length} published, ${bank.entries.length-entries
 
 
 
-require('./build-progress.cjs').writeProgress(root, published);
+require('./build-progress.cjs').writeProgress(root, published, pilot);
 
