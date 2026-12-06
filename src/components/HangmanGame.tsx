@@ -495,9 +495,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   }, [soundPlay]);
 
   // Automatic level changes are announced without moving the game layout.
-  const [wordLevelNotice, setWordLevelNotice] = useState<{ levels: WordLevel[]; selections: WordClass[] } | null>(null);
+  type WordLevelNotice = { levels: WordLevel[]; selections: WordClass[] };
+  const [wordLevelNotice, setWordLevelNotice] = useState<WordLevelNotice | null>(null);
+  const [pendingWordLevelNotice, setPendingWordLevelNotice] = useState<WordLevelNotice | null>(null);
   const closeWordLevelNotice = useCallback(() => setWordLevelNotice(null), []);
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
+  const closeWordClassInfo = useCallback(() => {
+    setWordClassInfo(null);
+    setWordLevelNotice(pendingWordLevelNotice);
+    setPendingWordLevelNotice(null);
+  }, [pendingWordLevelNotice]);
   
   // "BRA JOBBAT!" feedback popup
   const [showBraJobbat, setShowBraJobbat] = useState(false);
@@ -970,6 +977,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const handleDifficultyChange = useCallback((newDifficulty: WordLevelSelection) => {
     if (!allowDifficultyChange || usesCategoryWordLevels(wordFilter)) return;
     setWordLevelNotice(null);
+    setPendingWordLevelNotice(null);
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
@@ -986,6 +994,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const handleLanguageChange = useCallback((newLanguage: Language, nextPilot: IcelandicPilotMode | null = null) => {
     manualLanguageChoice.current = true;
     setWordLevelNotice(null);
+    setPendingWordLevelNotice(null);
     cancelSpeech();
     newWordUndo.clear();
     setPilotMode(nextPilot);
@@ -1074,15 +1083,29 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       : eligibleGameplayWords(words, matchingLevels, language, newFilter).length ? matchingLevels
       : WORD_LEVELS.find(level => eligibleGameplayWords(words, level, language, newFilter).length) ?? difficulty;
     const previousLevels = selectedWordLevels(difficulty);
-    const addedLevels = selectedWordLevels(matchingLevels).filter(level =>
-      !previousLevels.includes(level) && selectedWordLevels(nextDifficulty).includes(level));
-    if (addedLevels.length && newFilter.type === 'multi') {
-      const includedClasses = newFilter.selections.flatMap(item =>
-        item.type === 'wordclass' && !eligibleGameplayWords(words, difficulty, language, item).length
-          && eligibleGameplayWords(words, nextDifficulty, language, item).length
-          ? [item.wordClass] : []);
-      setWordLevelNotice({ levels: addedLevels, selections: includedClasses });
+    const addedLevels = selectedWordLevels(nextDifficulty).filter(level =>
+      !previousLevels.includes(level));
+    if (addedLevels.length) {
+      const includedClasses = newFilter.type === 'wordclass'
+        ? (!eligibleGameplayWords(words, difficulty, language, newFilter).length
+          && eligibleGameplayWords(words, nextDifficulty, language, newFilter).length
+          ? [newFilter.wordClass] : [])
+        : newFilter.type === 'multi'
+          ? newFilter.selections.flatMap(item =>
+            item.type === 'wordclass' && !eligibleGameplayWords(words, difficulty, language, item).length
+              && eligibleGameplayWords(words, nextDifficulty, language, item).length
+              ? [item.wordClass] : [])
+          : [];
+      const notice = { levels: addedLevels, selections: includedClasses };
+      if (!keepSignSettings && explanationForFilter(newFilter)) {
+        setPendingWordLevelNotice(notice);
+        setWordLevelNotice(null);
+      } else {
+        setPendingWordLevelNotice(null);
+        setWordLevelNotice(notice);
+      }
     } else {
+      setPendingWordLevelNotice(null);
       setWordLevelNotice(null);
     }
     setDifficulty(nextDifficulty);
@@ -2127,7 +2150,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             >
               <div className="relative backdrop-blur-md border-2 border-white/30 rounded-2xl shadow-2xl px-6 sm:px-12 py-12 max-w-lg w-[94vw] max-h-[85dvh] overflow-y-auto text-center pointer-events-auto" style={{ background: '#4D96FFee' }}>
                 <button
-                  onClick={() => setWordClassInfo(null)}
+                  onClick={closeWordClassInfo}
                   className="absolute top-3 right-3 text-white hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/20 text-3xl font-extrabold"
                   aria-label="Stäng"
                 >
