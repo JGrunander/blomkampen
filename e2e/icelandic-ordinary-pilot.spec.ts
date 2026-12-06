@@ -2,7 +2,8 @@ import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
 type Level = 'easy'|'medium'|'hard';
-type PilotRow = {entryId:string;answer:string;swedishId?:string;swedishAnswer?:string;level:Level;exerciseType:'vocabulary'|'grammar-completion';answerFormInstructions?:Partial<Record<'is'|'sv',string>>;hints:Record<'is'|'sv',{hint:string;vagueHint:string}>};
+type Hint = {hint:string;vagueHint:string};
+type PilotRow = {entryId:string;answer:string;swedishId?:string;swedishAnswer?:string;level:Level;exerciseType:'vocabulary'|'grammar-completion';answerFormInstructions?:Partial<Record<'is'|'sv',string>>;swedishAnswerClue?:Hint;hints:Record<'is'|'sv',Hint>};
 type WordLevels = {sv:Record<string,{level:Level}>};
 
 type Speech = {text:string;lang:string};
@@ -72,6 +73,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
       const current = await readId();
       const row = findRow(current);
       expect(row).toBeTruthy();
+      if (!wordsInIcelandic && row?.swedishAnswerClue) {
+        await expect(clue).toHaveText(row.swedishAnswerClue.hint);
+      }
       if (wordsInIcelandic && current === 'is.grammar.251.06' && !stableIds.has(current)) {
         expect(row!.exerciseType).toBe('grammar-completion');
         await expect(clue).toContainText('Tvö ___ blómstruðu við girðinguna í ágúst.');
@@ -106,7 +110,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
       row = findRow(await readId())!;
     }
     const clueLanguage = wordsInIcelandic ? 'sv' : 'is';
-    const basePair = row.hints[clueLanguage];
+    const basePair = wordsInIcelandic ? row.hints.sv : row.swedishAnswerClue ?? row.hints.is;
     const instruction = wordsInIcelandic ? row.answerFormInstructions?.[clueLanguage] : undefined;
     const pair = instruction ? {
       hint: `${basePair.hint}\n${instruction}`,

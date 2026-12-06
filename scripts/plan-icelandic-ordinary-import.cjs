@@ -117,14 +117,20 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       continue;
     }
     const [peer] = peers;
+    const reverse = row.swedishAnswerClue;
+    if (reverse !== undefined && (!validPair(reverse) || reverse.swedishEntryId !== peer.entryId || reverse.answer !== peer.acceptedAnswers[0])) {
+      reject('Icelandic reverse clue no longer matches the published Swedish answer', {sourcePath, peer: peer.entryId});
+      continue;
+    }
+    const reverseCluePair = reverse === undefined ? cluePair : {hint: reverse.hint, vagueHint: reverse.vagueHint};
     const previousLink = peer.translationEntryIds?.is ?? null;
     if (previousLink !== null && previousLink !== entryId) {
       reject('Swedish word already links to a different Icelandic entry', {sourcePath, peer: peer.entryId, before: previousLink});
       continue;
     }
     const clueBefore = peer.hintTranslations?.is ?? null;
-    if (clueBefore && !isDeepStrictEqual(clueBefore, cluePair)) {
-      reject('Existing Icelandic clue on the Swedish word needs review', { sourcePath, peer: peer.entryId, before: clueBefore, after: cluePair });
+    if (clueBefore && !isDeepStrictEqual(clueBefore, reverseCluePair)) {
+      reject('Existing Icelandic clue on the Swedish word needs review', { sourcePath, peer: peer.entryId, before: clueBefore, after: reverseCluePair });
       continue;
     }
     const candidate = {
@@ -140,19 +146,19 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Stable ID already has different catalogue content', { sourcePath });
       continue;
     }
-    proposed.push({ entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink, answerForm });
+    proposed.push({ entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, reverseCluePair, peer, existing, decision, previousLink, answerForm });
   }
   const proposalsByAnswer = groupBy(proposed, item => normalized(item.candidate.acceptedAnswers[0]));
   const proposalsByPeer = groupBy(proposed, item => item.peer.entryId);
   for (const entry of proposed) {
-    const { entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, peer, existing, decision, previousLink, answerForm } = entry;
+    const { entryId, sourcePath, sourceRowSha256, supportSources, candidate, clueBefore, reverseCluePair, peer, existing, decision, previousLink, answerForm } = entry;
     const answerKey = normalized(candidate.acceptedAnswers[0]);
     const conflicts = [...new Set([...(proposalsByAnswer.get(answerKey) ?? []), ...(byAnswer.get(answerKey) ?? []), ...(proposalsByPeer.get(peer.entryId) ?? [])].map(item => item.entryId))].filter(id => id !== entryId).sort();
     if (conflicts.length) { report.rejected.push({ entryId, sourcePath, reason: 'Primary answer or Swedish link needs deduplication', matches: conflicts }); continue; }
     if (Object.keys(answerForm).length) report.pendingAnswerForms.push({entryId, sourcePath, fields: answerForm});
     if (existing.length) report.unchanged.push(entryId);
     else report.additions.push({ entryId, sourcePath, sourceRowSha256, supportSources, before: null, after: candidate });
-    if (!clueBefore) report.clueChanges.push({ entryId: peer.entryId, sourceEntryId: entryId, before: null, after: { hint: candidate.hint, vagueHint: candidate.vagueHint } });
+    if (!clueBefore) report.clueChanges.push({ entryId: peer.entryId, sourceEntryId: entryId, before: null, after: reverseCluePair });
     if (decision && previousLink === null) report.translationLinkChanges.push({entryId: peer.entryId, language: 'is', before: null, after: entryId, reviewReference: decision.reviewReference});
   }
   if (report.pendingAnswerForms.length) report.blockers.push('Verify the mapped answer-form instructions in gameplay before activation');

@@ -218,7 +218,8 @@ test('the 438 Icelandic vocabulary IDs retain their Swedish peers, levels and bo
       hint: `${source.hintTranslations.sv.hint}\n${instruction}`,
       vagueHint: `${source.hintTranslations.sv.vagueHint}\n${instruction}`,
     } : source.hintTranslations.sv, id);
-    assert.deepEqual(exerciseHint(lookup, swedish, 'is'), { hint: source.hint, vagueHint: source.vagueHint }, id);
+    const reverse = source.swedishAnswerClue ?? source;
+    assert.deepEqual(exerciseHint(lookup, swedish, 'is'), {hint: reverse.hint, vagueHint: reverse.vagueHint}, id);
   }
 });
 

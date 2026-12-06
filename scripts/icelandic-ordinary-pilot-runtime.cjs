@@ -53,6 +53,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
 
   const swedishEntries = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
   const categories = new Map(catalogue.categories.map(category => [category.id, category]));
+  const reverseClues = new Map(proposals.clueChanges.map(change => [change.sourceEntryId, change.after]));
   const vocabularyRows = proposals.additions.map(({after: entry}) => {
     const peer = swedishEntries.get(entry.translationEntryIds.sv);
     assert(peer?.reviewStatus === 'published' && peer.exerciseType === 'vocabulary', entry.entryId);
@@ -63,6 +64,8 @@ function buildIcelandicOrdinaryPilot(catalogue) {
     assert.equal(entry.displayWord, entry.acceptedAnswers[0], entry.entryId);
     const category = categories.get(entry.categoryIds[0]);
     assert(category?.labels.sv, entry.entryId);
+    const swedishAnswerClue = reverseClues.get(entry.entryId);
+    assert(swedishAnswerClue, entry.entryId);
     return {
       entryId: entry.entryId,
       answer: entry.displayWord,
@@ -74,6 +77,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       level: entry.difficulty,
       exerciseType: 'vocabulary',
       ...(entry.answerFormInstructions && {answerFormInstructions: entry.answerFormInstructions}),
+      ...((swedishAnswerClue.hint !== entry.hint || swedishAnswerClue.vagueHint !== entry.vagueHint) && {swedishAnswerClue}),
       hints: {
         is: {hint: entry.hint, vagueHint: entry.vagueHint},
         sv: entry.hintTranslations.sv,
