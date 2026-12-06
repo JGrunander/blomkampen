@@ -5,7 +5,10 @@ import HangmanGame from '@/components/HangmanGame';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async importOriginal => ({
+  ...(await importOriginal<typeof import('@/content/runtime')>()),
+  publishedWords: () => [],
+}));
 const variants = [
   ['fullscreenElement', 'fullscreenchange'],
   ['webkitFullscreenElement', 'webkitfullscreenchange'],
@@ -32,6 +35,21 @@ it.each(variants)('shows exit immediately when mounted in %s', property => {
   expect(screen.getByRole('button', { name: 'Avsluta helskärm' })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Helskärm' })).not.toBeInTheDocument();
 });
+it('uses the word language for the fullscreen confirmation independently of the hint language', () => {
+  state('fullscreenElement', document.documentElement);
+  localStorage.setItem('blomkampen.audioIntroSeen', '1');
+  render(<MemoryRouter><HangmanGame forcedLanguage="de" forcedHintLanguage="sv" customWords={[
+    { word: 'SONNE', hint: 'En stjärna nära oss.', category: 'Natur', difficulty: 'easy' },
+  ]} /></MemoryRouter>);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Vollbild beenden' }));
+  expect(screen.getByRole('group', { name: 'Vollbild verlassen?' })).toHaveTextContent(
+    'Möchtest du den Vollbildmodus wirklich verlassen?',
+  );
+  expect(screen.getByRole('button', { name: 'Nein' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Ja' })).toBeInTheDocument();
+});
+
 it.each(variants)('follows external entry/exit events for %s', (property, event) => {
   state(property, null); game();
   expect(screen.getByRole('button', { name: 'Helskärm' })).toBeInTheDocument();
@@ -40,13 +58,18 @@ it.each(variants)('follows external entry/exit events for %s', (property, event)
   act(() => { state(property, null); document.dispatchEvent(new Event(event)); });
   expect(screen.getByRole('button', { name: 'Helskärm' })).toBeInTheDocument();
 });
-it('exits an existing MS fullscreen session instead of requesting entry again', () => {
+it('confirms before exiting an existing MS fullscreen session and never requests entry again', () => {
   state('msFullscreenElement', document.documentElement);
   const exit = vi.fn().mockResolvedValue(undefined), enter = vi.fn().mockResolvedValue(undefined);
   Object.defineProperty(document, 'msExitFullscreen', { configurable: true, value: exit });
   Object.defineProperty(document.documentElement, 'msRequestFullscreen', { configurable: true, value: enter });
-  game(); fireEvent.click(screen.getByRole('button', { name: /Helskärm|Avsluta helskärm/ }));
-  expect(exit).toHaveBeenCalledOnce(); expect(enter).not.toHaveBeenCalled();
+  game();
+  fireEvent.click(screen.getByRole('button', { name: 'Avsluta helskärm' }));
+  expect(exit).not.toHaveBeenCalled();
+  expect(screen.getByRole('group', { name: 'Lämna helskärm?' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Ja' }));
+  expect(exit).toHaveBeenCalledOnce();
+  expect(enter).not.toHaveBeenCalled();
 });
 it('keeps the enter label after a rejected request and follows the later real change event', async () => {
   state('fullscreenElement', null);
