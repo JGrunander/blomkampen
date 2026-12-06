@@ -11,6 +11,7 @@ vi.mock('@/hooks/useLetterSounds', () => ({
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  sessionStorage.clear();
   window.history.replaceState({}, '', '/');
 });
 
@@ -18,6 +19,7 @@ it('shows the automatic level notice after closing the selected word-class expla
   localStorage.setItem('blomkampen.audioIntroSeen', '1');
   render(<MemoryRouter><HangmanGame forcedLanguage="sv" /></MemoryRouter>);
 
+  fireEvent.click(screen.getByRole('button', { name: /Blomkampen Lätt/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Alla ord' }));
   fireEvent.click(screen.getByRole('radio', { name: /Välj en eller flera kategorier/ }));
   fireEvent.click(screen.getByRole('button', { name: /^Pronomen/ }));
