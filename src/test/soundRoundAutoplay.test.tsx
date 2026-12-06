@@ -24,8 +24,10 @@ for(const language of languages)for(const mode of (['rhyme','sentence','syllable
  await waitFor(()=>expect(speakText).toHaveBeenCalledTimes(1));await act(async()=>{});
  const first=vi.mocked(speakText).mock.calls[0];expect(first[1]).toBe(language);expect(first[0].length).toBeGreaterThan(0);
  next(language);await waitFor(()=>expect(speakText).toHaveBeenCalledTimes(2));
- const brief=shortSoundPrompt(rounds[1],language);
- expect(vi.mocked(speakText).mock.calls[1]).toEqual([brief??rounds[1][0],language]);
+ const brief=shortSoundPrompt(rounds[1],language)??rounds[1][0];
+ const question=questionForSoundRound(language,rounds[1],mode);
+ const changedQuestion=question!==questionForSoundRound(language,rounds[0],mode);
+ expect(vi.mocked(speakText).mock.calls[1]).toEqual([changedQuestion&&question!==brief?question+' … '+brief:brief,language]);
 });
 for(const language of languages)it(language+': automatically introduces recorded sounds only once',async()=>{
  render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
