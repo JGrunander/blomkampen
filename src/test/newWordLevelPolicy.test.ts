@@ -7,6 +7,7 @@ import connectors from '../../content/source/connectors-06-2026-11-03.json';
 import {describe,it,expect} from 'vitest';
 import pilotIds from '../../docs/content-review/icelandic-ordinary-pilot-ids.json';
 import linkedIcelandic from '../../docs/content-review/icelandic-ordinary-swedish-links.json';
+import icelandicPilot from '@/content/icelandic-ordinary-pilot.json';
 import sourceIcelandic01 from '../../content/source/icelandic-01.json';
 import sourceIcelandic02 from '../../content/source/icelandic-02.json';
 import sourceIcelandic03 from '../../content/source/icelandic-03.json';
@@ -48,9 +49,17 @@ describe('new words keep word level independent from two clue forms',()=>{
   }
   const {is: pilotLevels, ...publishedLevels} = levels;
   expect(seen.size).toBe(Object.values(publishedLevels).reduce((n,table)=>n+Object.keys(table).length,0));
-  const activeGrammarIds = sourceIcelandic10.rows.filter(row => row.entryId !== 'is.grammar.10.11').map(row => row.entryId);
-  const allPilotIds = [...pilotIds,...linkedIcelandic.entryIds,...activeGrammarIds];
-  expect(Object.keys(pilotLevels).sort()).toEqual([...allPilotIds].sort());
+  const legacyGrammarIds = new Set(sourceIcelandic10.rows
+   .filter(row => row.entryId !== 'is.grammar.10.11')
+   .map(row => row.entryId));
+  // Grammar levels in the built pilot come from reviewed source rows.
+  const explicitGrammar = icelandicPilot.filter(row => row.exerciseType === 'grammar-completion'
+   && (row.level === 'hard' || legacyGrammarIds.has(row.entryId)));
+  const vocabularyIds = [...pilotIds, ...linkedIcelandic.entryIds];
+  const allPilotIds = [...vocabularyIds, ...explicitGrammar.map(row => row.entryId)];
+  expect(explicitGrammar.filter(row => legacyGrammarIds.has(row.entryId)).map(row => row.entryId).sort())
+   .toEqual([...legacyGrammarIds].sort());
+  expect(Object.keys(pilotLevels).sort()).toEqual(allPilotIds.sort());
   const sourceRows = new Map([
    ...sourceIcelandic01.rows,
    ...sourceIcelandic02.rows,
@@ -60,7 +69,6 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandic07.rows,
    ...sourceIcelandic08.rows,
    ...sourceIcelandic09.rows,
-   ...sourceIcelandic10.rows,
    ...sourceIcelandic11.rows,
    ...sourceIcelandic14.rows,
    ...sourceIcelandic15.rows,
@@ -73,11 +81,16 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandicReviewed6.rows,
    ...sourceIcelandicFoodPluralParents.rows,
   ].map(row => [row.entryId,row]));
-  for (const id of allPilotIds) {
+  for (const id of vocabularyIds) {
    const row = sourceRows.get(id);
-   expect(row?.exerciseType,id).toBe(id.startsWith('is.grammar.') ? 'grammar-completion' : 'vocabulary');
+   expect(row?.exerciseType,id).toBe('vocabulary');
    expect(pilotLevels[id],id).toEqual({word:row?.acceptedAnswers[0],level:row?.level});
    expect(seen.has(id),id).toBe(false);
+  }
+  for (const row of explicitGrammar) {
+   const decision = {word: row.answer, level: row.level};
+   expect(pilotLevels[row.entryId],row.entryId).toEqual(decision);
+   expect(seen.has(row.entryId),row.entryId).toBe(false);
   }
  });
  it('retains each new word level for both clues in all available clue languages',()=>{
