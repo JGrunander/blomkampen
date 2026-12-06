@@ -1,5 +1,5 @@
 import {afterEach,expect,it,vi} from 'vitest';
-import {cleanup,fireEvent,render,screen} from '@testing-library/react';
+import {cleanup,fireEvent,render,screen,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import Keyboard from '@/components/Keyboard';
 import HangmanGame from '@/components/HangmanGame';
@@ -23,12 +23,16 @@ it('keeps published alphabet metadata and the valid input alphabets synchronized
  expect(guessLetters('S','nb')).toEqual(['S']);expect(guessLetters('A','fi')).toEqual(['A']);expect(guessLetters('I','nb')).toEqual(['I']);
 });
 it.each(['nb','fi']as const)('renders every %s input key in both the alphabetical and QWERTY layouts',language=>{
- renderKeyboard(language);const expected=Array.from(alphabetFor(language));
- for(const letter of expected)expect(screen.getByRole('button',{name:letter})).toBeTruthy();
- expect(screen.getAllByTestId('letter-row').flatMap(row=>Array.from(row.querySelectorAll('button')))).toHaveLength(35);
- fireEvent.click(screen.getByRole('button',{name:/ABCD/}));
- for(const letter of expected)expect(screen.getByRole('button',{name:letter})).toBeTruthy();
- expect(screen.getAllByTestId('letter-row').flatMap(row=>Array.from(row.querySelectorAll('button')))).toHaveLength(35);
+ renderKeyboard(language);
+ const expected = [...alphabetFor(language)].sort();
+ for (const layout of ['alphabetical', 'qwerty']) {
+  const rows = screen.getAllByTestId('letter-row');
+  const keys = rows.flatMap(row => within(row).getAllByRole('button'));
+  expect(rows.flatMap(row => Array.from(row.querySelectorAll('button')))).toHaveLength(35);
+  expect(keys.map(key => key.getAttribute('aria-label')).sort()).toEqual(expected);
+  for (const key of keys) expect(key).toHaveAccessibleName(key.getAttribute('aria-label')!);
+  if (layout === 'alphabetical') fireEvent.click(screen.getByRole('button',{name:/ABCD/}));
+ }
 });
 it.each(['nb','fi']as const)('accepts actual Unicode key events and on-screen place-name letters in a %s round',language=>{
  localStorage.setItem('blomkampen.audioIntroSeen','1');
