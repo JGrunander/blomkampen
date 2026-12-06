@@ -1,0 +1,1246 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "uk-UA",
+  "mode": "rhyme",
+  "baseCommit": "1d1ae674aea715ed3274577e439725d6cd81d87f",
+  "scope": "50 distinct cues and unordered rhyme pairs; source-only, not runtime.",
+  "priorSource": [
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-1246.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "261735a3bb0e139600ce3bb6c7db7c5bd7988bf3"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-1546.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "7a3fa00e6d2be2bd6ca81b58919e9ca849454249"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-1946.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "2e359321efedb860d62d3057c3c76e605d4c98f4"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-2246.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "974ddfc86586428f424e5a371a0439fb4be67941"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261126-0946.json",
+      "ref": "c5ce1169370a350a26f5016447d88b921fe48789",
+      "blob": "3a5d3c730445581be575bc9a7cc0b4fcee2e7981"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261126-251-300.json",
+      "ref": "5d975c0d32ab555e5c5d5aaa3856fbc3c0e4b6cf",
+      "blob": "0d2473ff7ed779b0d1ba6fc77043defe24fea579"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261126-1546.json",
+      "ref": "df085743473d6d83a6e828ed66cd4ec823f0a779",
+      "blob": "f9376704db9c3b06eeeefd567cb1be6dec773e54"
+    }
+  ],
+  "oralRule": "Match stressed vowel and following phonemes. Broad /o~ɔ/, /e~ɛ/ annotation normalization is for source comparison only. Independent native stress, actual TTS and image labels are required before activation.",
+  "editorialNotes": [
+    "Individually selected pairs; seven pinned banks checked. New stress and broad rhyme annotations are editorial, not native-verified. No media."
+  ],
+  "acceptance": {
+    "playable": false,
+    "actualAudioVerified": false,
+    "picturesVerified": false,
+    "independentNativeAcceptance": false,
+    "runtimeVerified": false,
+    "physicalIPadVerified": false,
+    "olderUk01Compared": false
+  },
+  "words": {
+    "куб": {
+      "meaningSv": "kub",
+      "rhyme": "ub",
+      "stressed": "ку́б"
+    },
+    "дуб": {
+      "stressed": "ду́б",
+      "meaningSv": "ek",
+      "rhyme": "ub"
+    },
+    "кіт": {
+      "stressed": "кі́т",
+      "meaningSv": "katt",
+      "rhyme": "it"
+    },
+    "м'яч": {
+      "stressed": "м'я́ч",
+      "meaningSv": "boll",
+      "rhyme": "ɑtʃ"
+    },
+    "парад": {
+      "meaningSv": "parad",
+      "rhyme": "ɑd",
+      "stressed": "пара́д"
+    },
+    "рак": {
+      "stressed": "ра́к",
+      "meaningSv": "kräfta",
+      "rhyme": "ɑk",
+      "finalPhone": "k"
+    },
+    "сад": {
+      "stressed": "са́д",
+      "meaningSv": "trädgård",
+      "rhyme": "ɑd",
+      "finalPhone": "d"
+    },
+    "риба": {
+      "stressed": "ри́ба",
+      "meaningSv": "fisk",
+      "rhyme": "ɪbɑ"
+    },
+    "мопед": {
+      "meaningSv": "moped",
+      "rhyme": "ɛd",
+      "stressed": "мопе́д"
+    },
+    "слон": {
+      "stressed": "сло́н",
+      "meaningSv": "elefant",
+      "rhyme": "on"
+    },
+    "квітка": {
+      "stressed": "кві́тка",
+      "meaningSv": "blomma",
+      "rhyme": "itkɑ",
+      "finalPhone": "ɑ"
+    },
+    "мед": {
+      "stressed": "ме́д",
+      "meaningSv": "honung",
+      "rhyme": "ɛd"
+    },
+    "смола": {
+      "meaningSv": "kåda",
+      "rhyme": "ɑ",
+      "stressed": "смола́"
+    },
+    "коза": {
+      "stressed": "коза́",
+      "meaningSv": "get",
+      "rhyme": "ɑ",
+      "finalPhone": "ɑ"
+    },
+    "торт": {
+      "stressed": "то́рт",
+      "meaningSv": "tårta",
+      "rhyme": "ort"
+    },
+    "сковорода": {
+      "meaningSv": "stekpanna",
+      "rhyme": "ɑ",
+      "stressed": "сковорода́"
+    },
+    "сова": {
+      "stressed": "сова́",
+      "meaningSv": "uggla",
+      "rhyme": "ɑ",
+      "finalPhone": "ɑ"
+    },
+    "піч": {
+      "meaningSv": "ugn",
+      "rhyme": "itʃ",
+      "stressed": "пі́ч"
+    },
+    "верба": {
+      "meaningSv": "pilträd",
+      "rhyme": "ɑ",
+      "stressed": "верба́"
+    },
+    "сіль": {
+      "stressed": "сі́ль",
+      "meaningSv": "salt",
+      "rhyme": "ilʲ"
+    },
+    "трава": {
+      "meaningSv": "gräs",
+      "rhyme": "ɑ",
+      "stressed": "трава́"
+    },
+    "арка": {
+      "stressed": "а́рка",
+      "meaningSv": "valvbåge",
+      "rhyme": "ɑrkɑ"
+    },
+    "хмарка": {
+      "stressed": "хма́рка",
+      "meaningSv": "litet moln",
+      "rhyme": "ɑrkɑ",
+      "finalPhone": "ɑ"
+    },
+    "тачка": {
+      "stressed": "та́чка",
+      "meaningSv": "skottkärra",
+      "rhyme": "ɑtʃkɑ",
+      "finalPhone": "ɑ"
+    },
+    "пачка": {
+      "stressed": "па́чка",
+      "meaningSv": "paket",
+      "rhyme": "ɑtʃkɑ"
+    },
+    "квочка": {
+      "stressed": "кво́чка",
+      "meaningSv": "ruvande höna",
+      "rhyme": "ɔtʃkɑ",
+      "finalPhone": "ɑ",
+      "imageReview": "Use hen on a nest or hen with chicks; verify label квочка, not only курка. Do not activate until actual picture wording is accepted."
+    },
+    "точка": {
+      "stressed": "то́чка",
+      "meaningSv": "punkt",
+      "rhyme": "otʃkɑ"
+    },
+    "лапка": {
+      "stressed": "ла́пка",
+      "meaningSv": "liten tass",
+      "rhyme": "ɑpkɑ",
+      "finalPhone": "ɑ"
+    },
+    "крапка": {
+      "stressed": "кра́пка",
+      "meaningSv": "punkt",
+      "rhyme": "ɑpkɑ"
+    },
+    "плющ": {
+      "meaningSv": "murgröna",
+      "rhyme": "uʃtʃ",
+      "stressed": "плю́щ"
+    },
+    "хрущ": {
+      "stressed": "хру́щ",
+      "meaningSv": "ollonborre",
+      "rhyme": "uʃtʃ"
+    },
+    "плуг": {
+      "stressed": "плу́г",
+      "meaningSv": "plog",
+      "rhyme": "uɦ"
+    },
+    "друг": {
+      "meaningSv": "vän",
+      "rhyme": "uɦ",
+      "stressed": "дру́г"
+    },
+    "метро": {
+      "meaningSv": "tunnelbana",
+      "rhyme": "ɔ",
+      "stressed": "метро́"
+    },
+    "вікно": {
+      "meaningSv": "fönster",
+      "rhyme": "ɔ",
+      "stressed": "вікно́"
+    },
+    "лопата": {
+      "meaningSv": "spade",
+      "rhyme": "ɑtɑ",
+      "stressed": "лопа́та"
+    },
+    "м'ята": {
+      "meaningSv": "mynta",
+      "rhyme": "ɑtɑ",
+      "stressed": "м'я́та"
+    },
+    "альбом": {
+      "meaningSv": "album",
+      "rhyme": "ɔm",
+      "stressed": "альбо́м"
+    },
+    "сом": {
+      "meaningSv": "mal",
+      "rhyme": "om",
+      "stressed": "со́м"
+    },
+    "лис": {
+      "meaningSv": "räv",
+      "rhyme": "ɪs",
+      "stressed": "ли́с"
+    },
+    "нарцис": {
+      "meaningSv": "narciss",
+      "rhyme": "ɪs",
+      "stressed": "нарци́с"
+    },
+    "кипарис": {
+      "meaningSv": "cypress",
+      "rhyme": "ɪs",
+      "stressed": "кипари́с"
+    },
+    "рис": {
+      "meaningSv": "ris",
+      "rhyme": "ɪs",
+      "stressed": "ри́с"
+    },
+    "трофей": {
+      "stressed": "трофе́й",
+      "meaningSv": "trofé",
+      "rhyme": "ɛj"
+    },
+    "клей": {
+      "meaningSv": "lim",
+      "rhyme": "ɛj",
+      "stressed": "кле́й"
+    },
+    "кавун": {
+      "meaningSv": "vattenmelon",
+      "rhyme": "un",
+      "stressed": "каву́н"
+    },
+    "бігун": {
+      "stressed": "бігу́н",
+      "meaningSv": "löpare",
+      "rhyme": "un"
+    },
+    "корона": {
+      "meaningSv": "krona",
+      "rhyme": "onɑ",
+      "stressed": "коро́на"
+    },
+    "крона": {
+      "meaningSv": "trädkrona",
+      "rhyme": "onɑ",
+      "stressed": "кро́на"
+    },
+    "гайка": {
+      "meaningSv": "mutter",
+      "rhyme": "ɑjkɑ",
+      "stressed": "га́йка"
+    },
+    "майка": {
+      "meaningSv": "linne",
+      "rhyme": "ɑjkɑ",
+      "stressed": "ма́йка"
+    },
+    "балалайка": {
+      "meaningSv": "balalajka",
+      "rhyme": "ɑjkɑ",
+      "stressed": "балала́йка"
+    },
+    "чайка": {
+      "meaningSv": "mås",
+      "rhyme": "ɑjkɑ",
+      "stressed": "ча́йка"
+    },
+    "блокнот": {
+      "meaningSv": "anteckningsblock",
+      "rhyme": "ot",
+      "stressed": "блокно́т"
+    },
+    "бегемот": {
+      "meaningSv": "flodhäst",
+      "rhyme": "ot",
+      "stressed": "бегемо́т"
+    },
+    "компот": {
+      "meaningSv": "fruktkompott",
+      "rhyme": "ot",
+      "stressed": "компо́т"
+    },
+    "єнот": {
+      "meaningSv": "tvättbjörn",
+      "rhyme": "ot",
+      "stressed": "єно́т"
+    },
+    "хом'як": {
+      "stressed": "хом'я́к",
+      "meaningSv": "hamster",
+      "rhyme": "ɑk"
+    },
+    "літак": {
+      "stressed": "літа́к",
+      "meaningSv": "flygplan",
+      "rhyme": "ɑk",
+      "finalPhone": "k"
+    },
+    "будяк": {
+      "stressed": "будя́к",
+      "meaningSv": "tistel",
+      "rhyme": "ɑk"
+    },
+    "їжак": {
+      "stressed": "їжа́к",
+      "meaningSv": "igelkott",
+      "rhyme": "ɑk",
+      "finalPhone": "k"
+    },
+    "моряк": {
+      "stressed": "моря́к",
+      "meaningSv": "sjöman",
+      "rhyme": "ɑk"
+    },
+    "рюкзак": {
+      "stressed": "рюкза́к",
+      "meaningSv": "ryggsäck",
+      "rhyme": "ɑk",
+      "finalPhone": "k"
+    },
+    "вітряк": {
+      "stressed": "вітря́к",
+      "meaningSv": "väderkvarn",
+      "rhyme": "ɑk"
+    },
+    "мак": {
+      "stressed": "ма́к",
+      "meaningSv": "vallmo",
+      "rhyme": "ɑk"
+    },
+    "слимак": {
+      "stressed": "слима́к",
+      "meaningSv": "snigel",
+      "rhyme": "ɑk"
+    },
+    "рибак": {
+      "stressed": "риба́к",
+      "meaningSv": "fiskare",
+      "rhyme": "ɑk"
+    },
+    "гусак": {
+      "stressed": "гуса́к",
+      "meaningSv": "gåskarl",
+      "rhyme": "ɑk"
+    },
+    "дитсадок": {
+      "stressed": "дитсадо́к",
+      "meaningSv": "förskola",
+      "rhyme": "ɔk"
+    },
+    "молоток": {
+      "meaningSv": "hammare",
+      "rhyme": "ɔk",
+      "stressed": "молото́к"
+    },
+    "рушничок": {
+      "stressed": "рушничо́к",
+      "meaningSv": "liten handduk",
+      "rhyme": "ɔk"
+    },
+    "грибок": {
+      "meaningSv": "liten svamp",
+      "rhyme": "ɔk",
+      "stressed": "грибо́к"
+    },
+    "язичок": {
+      "stressed": "язичо́к",
+      "meaningSv": "liten tunga",
+      "rhyme": "ɔk"
+    },
+    "пиріжок": {
+      "stressed": "пиріжо́к",
+      "meaningSv": "liten pirog",
+      "rhyme": "ɔk"
+    },
+    "черв'ячок": {
+      "stressed": "черв'ячо́к",
+      "meaningSv": "liten mask",
+      "rhyme": "ɔk"
+    },
+    "дзвінок": {
+      "meaningSv": "klocka",
+      "rhyme": "ɔk",
+      "stressed": "дзвіно́к"
+    },
+    "черевичок": {
+      "stressed": "черевичо́к",
+      "meaningSv": "liten sko",
+      "rhyme": "ɔk"
+    },
+    "пісок": {
+      "stressed": "пісо́к",
+      "meaningSv": "sand",
+      "rhyme": "ɔk",
+      "finalPhone": "k"
+    },
+    "чобіток": {
+      "stressed": "чобіто́к",
+      "meaningSv": "liten stövel",
+      "rhyme": "ɔk"
+    },
+    "листок": {
+      "meaningSv": "litet blad",
+      "rhyme": "ok",
+      "stressed": "листо́к"
+    },
+    "кульок": {
+      "stressed": "кульо́к",
+      "meaningSv": "strut eller påse",
+      "rhyme": "ɔk"
+    },
+    "мішок": {
+      "meaningSv": "säck",
+      "rhyme": "ɔk",
+      "stressed": "мішо́к"
+    },
+    "млинок": {
+      "stressed": "млино́к",
+      "meaningSv": "liten kvarn",
+      "rhyme": "ɔk"
+    },
+    "гачок": {
+      "meaningSv": "liten krok",
+      "rhyme": "ɔk",
+      "stressed": "гачо́к"
+    },
+    "кілок": {
+      "stressed": "кіло́к",
+      "meaningSv": "påle",
+      "rhyme": "ɔk"
+    },
+    "клубок": {
+      "stressed": "клубо́к",
+      "meaningSv": "garnnystan",
+      "rhyme": "ɔk"
+    },
+    "совок": {
+      "stressed": "сово́к",
+      "meaningSv": "sopskyffel",
+      "rhyme": "ɔk"
+    },
+    "місток": {
+      "meaningSv": "liten bro",
+      "rhyme": "ɔk",
+      "stressed": "місто́к"
+    },
+    "візок": {
+      "stressed": "візо́к",
+      "meaningSv": "vagn",
+      "rhyme": "ɔk"
+    },
+    "сніжок": {
+      "meaningSv": "snöboll",
+      "rhyme": "ɔk",
+      "stressed": "сніжо́к"
+    },
+    "ранок": {
+      "stressed": "ра́нок",
+      "meaningSv": "morgon",
+      "rhyme": "ɑnɔk"
+    },
+    "ґанок": {
+      "stressed": "ґа́нок",
+      "meaningSv": "veranda",
+      "rhyme": "ɑnɔk"
+    },
+    "світанок": {
+      "stressed": "світа́нок",
+      "meaningSv": "gryning",
+      "rhyme": "ɑnɔk"
+    },
+    "сніданок": {
+      "stressed": "сніда́нок",
+      "meaningSv": "frukost",
+      "rhyme": "ɑnɔk"
+    },
+    "склянка": {
+      "stressed": "скля́нка",
+      "meaningSv": "dricksglas",
+      "rhyme": "ɑnkɑ"
+    },
+    "банка": {
+      "stressed": "ба́нка",
+      "meaningSv": "burk",
+      "rhyme": "ɑnkɑ"
+    },
+    "панама": {
+      "stressed": "пана́ма",
+      "meaningSv": "solhatt",
+      "rhyme": "ɑmɑ"
+    },
+    "рама": {
+      "stressed": "ра́ма",
+      "meaningSv": "ram",
+      "rhyme": "ɑmɑ"
+    },
+    "лама": {
+      "stressed": "ла́ма",
+      "meaningSv": "lama",
+      "rhyme": "ɑmɑ"
+    },
+    "мир": {
+      "stressed": "ми́р",
+      "meaningSv": "fred",
+      "rhyme": "ɪr"
+    },
+    "сир": {
+      "stressed": "си́р",
+      "meaningSv": "ost",
+      "rhyme": "ɪr"
+    },
+    "жир": {
+      "stressed": "жи́р",
+      "meaningSv": "fett",
+      "rhyme": "ɪr"
+    },
+    "маска": {
+      "stressed": "ма́ска",
+      "meaningSv": "mask",
+      "rhyme": "ɑskɑ"
+    },
+    "каска": {
+      "stressed": "ка́ска",
+      "meaningSv": "skyddshjälm",
+      "rhyme": "ɑskɑ"
+    }
+  },
+  "rows": [
+    {
+      "id": "uk-UA-rhyme-20261126-day-351",
+      "cue": "куб",
+      "answer": "дуб",
+      "options": [
+        "дуб",
+        "кіт",
+        "м'яч"
+      ],
+      "rhyme": "ub",
+      "difficulty": "medium",
+      "editorialNote": "kub → ek; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-352",
+      "cue": "парад",
+      "answer": "сад",
+      "options": [
+        "рак",
+        "сад",
+        "риба"
+      ],
+      "rhyme": "ɑd",
+      "difficulty": "medium",
+      "editorialNote": "parad → trädgård; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-353",
+      "cue": "мопед",
+      "answer": "мед",
+      "options": [
+        "слон",
+        "квітка",
+        "мед"
+      ],
+      "rhyme": "ɛd",
+      "difficulty": "medium",
+      "editorialNote": "moped → honung; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-354",
+      "cue": "смола",
+      "answer": "коза",
+      "options": [
+        "коза",
+        "дуб",
+        "торт"
+      ],
+      "rhyme": "ɑ",
+      "difficulty": "medium",
+      "editorialNote": "kåda → get; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-355",
+      "cue": "сковорода",
+      "answer": "сова",
+      "options": [
+        "кіт",
+        "сова",
+        "піч"
+      ],
+      "rhyme": "ɑ",
+      "difficulty": "medium",
+      "editorialNote": "stekpanna → uggla; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-356",
+      "cue": "верба",
+      "answer": "трава",
+      "options": [
+        "рак",
+        "сіль",
+        "трава"
+      ],
+      "rhyme": "ɑ",
+      "difficulty": "medium",
+      "editorialNote": "pilträd → gräs; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-357",
+      "cue": "арка",
+      "answer": "хмарка",
+      "options": [
+        "хмарка",
+        "мед",
+        "слон"
+      ],
+      "rhyme": "ɑrkɑ",
+      "difficulty": "medium",
+      "editorialNote": "valvbåge → litet moln; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-358",
+      "cue": "тачка",
+      "answer": "пачка",
+      "options": [
+        "дуб",
+        "пачка",
+        "кіт"
+      ],
+      "rhyme": "ɑtʃkɑ",
+      "difficulty": "medium",
+      "editorialNote": "skottkärra → paket; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-359",
+      "cue": "квочка",
+      "answer": "точка",
+      "options": [
+        "рак",
+        "сова",
+        "точка"
+      ],
+      "rhyme": "ɔtʃkɑ",
+      "difficulty": "medium",
+      "editorialNote": "ruvande höna → punkt; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-360",
+      "cue": "лапка",
+      "answer": "крапка",
+      "options": [
+        "крапка",
+        "торт",
+        "риба"
+      ],
+      "rhyme": "ɑpkɑ",
+      "difficulty": "medium",
+      "editorialNote": "liten tass → punkt; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-361",
+      "cue": "плющ",
+      "answer": "хрущ",
+      "options": [
+        "кіт",
+        "хрущ",
+        "сіль"
+      ],
+      "rhyme": "uʃtʃ",
+      "difficulty": "medium",
+      "editorialNote": "murgröna → ollonborre; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-362",
+      "cue": "плуг",
+      "answer": "друг",
+      "options": [
+        "сова",
+        "кіт",
+        "друг"
+      ],
+      "rhyme": "uɦ",
+      "difficulty": "medium",
+      "editorialNote": "plog → vän; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-363",
+      "cue": "метро",
+      "answer": "вікно",
+      "options": [
+        "вікно",
+        "м'яч",
+        "торт"
+      ],
+      "rhyme": "ɔ",
+      "difficulty": "medium",
+      "editorialNote": "tunnelbana → fönster; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-364",
+      "cue": "лопата",
+      "answer": "м'ята",
+      "options": [
+        "слон",
+        "м'ята",
+        "дуб"
+      ],
+      "rhyme": "ɑtɑ",
+      "difficulty": "medium",
+      "editorialNote": "spade → mynta; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-365",
+      "cue": "альбом",
+      "answer": "сом",
+      "options": [
+        "кіт",
+        "квітка",
+        "сом"
+      ],
+      "rhyme": "ɔm",
+      "difficulty": "medium",
+      "editorialNote": "album → mal; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-366",
+      "cue": "лис",
+      "answer": "нарцис",
+      "options": [
+        "нарцис",
+        "дуб",
+        "м'яч"
+      ],
+      "rhyme": "ɪs",
+      "difficulty": "medium",
+      "editorialNote": "räv → narciss; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-367",
+      "cue": "кипарис",
+      "answer": "рис",
+      "options": [
+        "торт",
+        "рис",
+        "сіль"
+      ],
+      "rhyme": "ɪs",
+      "difficulty": "medium",
+      "editorialNote": "cypress → ris; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-368",
+      "cue": "трофей",
+      "answer": "клей",
+      "options": [
+        "рак",
+        "сова",
+        "клей"
+      ],
+      "rhyme": "ɛj",
+      "difficulty": "medium",
+      "editorialNote": "trofé → lim; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-369",
+      "cue": "кавун",
+      "answer": "бігун",
+      "options": [
+        "бігун",
+        "кіт",
+        "торт"
+      ],
+      "rhyme": "un",
+      "difficulty": "medium",
+      "editorialNote": "vattenmelon → löpare; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-370",
+      "cue": "корона",
+      "answer": "крона",
+      "options": [
+        "рак",
+        "крона",
+        "риба"
+      ],
+      "rhyme": "onɑ",
+      "difficulty": "medium",
+      "editorialNote": "krona → trädkrona; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-371",
+      "cue": "гайка",
+      "answer": "майка",
+      "options": [
+        "сіль",
+        "дуб",
+        "майка"
+      ],
+      "rhyme": "ɑjkɑ",
+      "difficulty": "medium",
+      "editorialNote": "mutter → linne; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-372",
+      "cue": "балалайка",
+      "answer": "чайка",
+      "options": [
+        "чайка",
+        "мед",
+        "кіт"
+      ],
+      "rhyme": "ɑjkɑ",
+      "difficulty": "medium",
+      "editorialNote": "balalajka → mås; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-373",
+      "cue": "блокнот",
+      "answer": "бегемот",
+      "options": [
+        "рак",
+        "бегемот",
+        "сіль"
+      ],
+      "rhyme": "ot",
+      "difficulty": "medium",
+      "editorialNote": "anteckningsblock → flodhäst; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-374",
+      "cue": "компот",
+      "answer": "єнот",
+      "options": [
+        "торт",
+        "кіт",
+        "єнот"
+      ],
+      "rhyme": "ot",
+      "difficulty": "medium",
+      "editorialNote": "fruktkompott → tvättbjörn; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-375",
+      "cue": "хом'як",
+      "answer": "літак",
+      "options": [
+        "літак",
+        "дуб",
+        "квітка"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "hamster → flygplan; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-376",
+      "cue": "будяк",
+      "answer": "їжак",
+      "options": [
+        "торт",
+        "їжак",
+        "риба"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "tistel → igelkott; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-377",
+      "cue": "моряк",
+      "answer": "рюкзак",
+      "options": [
+        "кіт",
+        "сова",
+        "рюкзак"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "sjöman → ryggsäck; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-378",
+      "cue": "вітряк",
+      "answer": "мак",
+      "options": [
+        "мак",
+        "сіль",
+        "слон"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "väderkvarn → vallmo; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-379",
+      "cue": "слимак",
+      "answer": "рак",
+      "options": [
+        "торт",
+        "рак",
+        "дуб"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "snigel → kräfta; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-380",
+      "cue": "рибак",
+      "answer": "гусак",
+      "options": [
+        "кіт",
+        "м'яч",
+        "гусак"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "fiskare → gåskarl; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-381",
+      "cue": "дитсадок",
+      "answer": "молоток",
+      "options": [
+        "молоток",
+        "риба",
+        "сіль"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "förskola → hammare; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-382",
+      "cue": "рушничок",
+      "answer": "грибок",
+      "options": [
+        "слон",
+        "грибок",
+        "сова"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten handduk → liten svamp; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-383",
+      "cue": "язичок",
+      "answer": "пиріжок",
+      "options": [
+        "кіт",
+        "дуб",
+        "пиріжок"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten tunga → liten pirog; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-384",
+      "cue": "черв'ячок",
+      "answer": "дзвінок",
+      "options": [
+        "дзвінок",
+        "мед",
+        "квітка"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten mask → klocka; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-385",
+      "cue": "черевичок",
+      "answer": "пісок",
+      "options": [
+        "сіль",
+        "пісок",
+        "слон"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten sko → sand; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-386",
+      "cue": "чобіток",
+      "answer": "листок",
+      "options": [
+        "рак",
+        "торт",
+        "листок"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten stövel → litet blad; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-387",
+      "cue": "кульок",
+      "answer": "мішок",
+      "options": [
+        "мішок",
+        "дуб",
+        "сова"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "strut eller påse → säck; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-388",
+      "cue": "млинок",
+      "answer": "гачок",
+      "options": [
+        "кіт",
+        "гачок",
+        "сіль"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten kvarn → liten krok; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-389",
+      "cue": "кілок",
+      "answer": "клубок",
+      "options": [
+        "мед",
+        "риба",
+        "клубок"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "påle → garnnystan; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-390",
+      "cue": "совок",
+      "answer": "місток",
+      "options": [
+        "місток",
+        "торт",
+        "дуб"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "sopskyffel → liten bro; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-391",
+      "cue": "візок",
+      "answer": "сніжок",
+      "options": [
+        "кіт",
+        "сніжок",
+        "квітка"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "vagn → snöboll; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-392",
+      "cue": "ранок",
+      "answer": "ґанок",
+      "options": [
+        "рак",
+        "сова",
+        "ґанок"
+      ],
+      "rhyme": "ɑnɔk",
+      "difficulty": "medium",
+      "editorialNote": "morgon → veranda; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-393",
+      "cue": "світанок",
+      "answer": "ґанок",
+      "options": [
+        "ґанок",
+        "мед",
+        "сіль"
+      ],
+      "rhyme": "ɑnɔk",
+      "difficulty": "medium",
+      "editorialNote": "gryning → veranda; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-394",
+      "cue": "сніданок",
+      "answer": "ґанок",
+      "options": [
+        "кіт",
+        "ґанок",
+        "слон"
+      ],
+      "rhyme": "ɑnɔk",
+      "difficulty": "medium",
+      "editorialNote": "frukost → veranda; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-395",
+      "cue": "склянка",
+      "answer": "банка",
+      "options": [
+        "торт",
+        "дуб",
+        "банка"
+      ],
+      "rhyme": "ɑnkɑ",
+      "difficulty": "medium",
+      "editorialNote": "dricksglas → burk; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-396",
+      "cue": "панама",
+      "answer": "рама",
+      "options": [
+        "рама",
+        "сіль",
+        "кіт"
+      ],
+      "rhyme": "ɑmɑ",
+      "difficulty": "medium",
+      "editorialNote": "solhatt → ram; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-397",
+      "cue": "лама",
+      "answer": "рама",
+      "options": [
+        "рак",
+        "рама",
+        "м'яч"
+      ],
+      "rhyme": "ɑmɑ",
+      "difficulty": "medium",
+      "editorialNote": "lama → ram; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-398",
+      "cue": "мир",
+      "answer": "сир",
+      "options": [
+        "слон",
+        "квітка",
+        "сир"
+      ],
+      "rhyme": "ɪr",
+      "difficulty": "medium",
+      "editorialNote": "fred → ost; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-399",
+      "cue": "жир",
+      "answer": "сир",
+      "options": [
+        "сир",
+        "дуб",
+        "сова"
+      ],
+      "rhyme": "ɪr",
+      "difficulty": "medium",
+      "editorialNote": "fett → ost; exact image label, stress and spoken rhyme pending."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-400",
+      "cue": "маска",
+      "answer": "каска",
+      "options": [
+        "рак",
+        "каска",
+        "квітка"
+      ],
+      "rhyme": "ɑskɑ",
+      "difficulty": "medium",
+      "editorialNote": "mask → skyddshjälm; exact image label, stress and spoken rhyme pending."
+    }
+  ]
+}
