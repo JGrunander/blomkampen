@@ -7,20 +7,30 @@ const concepts = [
   ["clock", "⏰"], ["flute", "🪈"], ["siren", "🚑"], ["engine", "🏍️"],
   ["rain", "🌧️"], ["guitar", "🎸"], ["ticking", "🕰️"], ["dog", "🐕"],
   ["snowstorm", "🌨️💨"],
+  ["cat", "🐈"],
+  ["cow", "🐄"],
+  ["sheep", "🐑"],
+  ["horse", "🐎"],
+  ["duck", "🦆"],
+  ["bird", "🐦"],
+  ["waves", "🌊"],
+  ["keys", "🔑"],
+  ["clap", "👏"],
+  ["bee", "🐝"],
 ] as const;
 const labels: Record<ContentLanguage, string[]> = {
-  sv: ["Dörr","Telefon","Piano","Trumma","Väckarklocka","Flöjt","Ambulans","Motorcykel","Regn","Gitarr","Klocka","Hund","Snöstorm"],
-  en: ["Door","Telephone","Piano","Drum","Alarm clock","Flute","Ambulance","Motorcycle","Rain","Guitar","Clock","Dog","Snowstorm"],
-  fi: ["Ovi","Puhelin","Piano","Rumpu","Herätyskello","Huilu","Ambulanssi","Moottoripyörä","Sade","Kitara","Kello","Koira","Lumimyrsky"],
-  nb: ["Dør","Telefon","Piano","Tromme","Vekkerklokke","Fløyte","Ambulanse","Motorsykkel","Regn","Gitar","Klokke","Hund","Snøstorm"],
-  da: ["Dør","Telefon","Klaver","Tromme","Vækkeur","Fløjte","Ambulance","Motorcykel","Regn","Guitar","Ur","Hund","Snestorm"],
-  de: ["Tür","Telefon","Klavier","Trommel","Wecker","Flöte","Krankenwagen","Motorrad","Regen","Gitarre","Uhr","Hund","Schneesturm"],
-  es: ["Puerta","Teléfono","Piano","Tambor","Despertador","Flauta","Ambulancia","Motocicleta","Lluvia","Guitarra","Reloj","Perro","Tormenta de nieve"],
-  fr: ["Porte","Téléphone","Piano","Tambour","Réveil","Flûte","Ambulance","Moto","Pluie","Guitare","Horloge","Chien","Tempête de neige"],
-  sr: ["Врата","Телефон","Клавир","Бубањ","Будилник","Флаута","Хитна помоћ","Мотоцикл","Киша","Гитара","Сат","Пас","Снежна олуја"],
-  "zh-Hans": ["门","电话","钢琴","鼓","闹钟","长笛","救护车","摩托车","雨","吉他","时钟","狗","暴风雪"],
-  ja: ["ドア","電話","ピアノ","太鼓","目覚まし時計","フルート","救急車","オートバイ","雨","ギター","時計","犬","吹雪"],
-  ko: ["문","전화기","피아노","북","알람 시계","플루트","구급차","오토바이","비","기타","시계","개","눈보라"],
+  sv: ["Dörr","Telefon","Piano","Trumma","Väckarklocka","Flöjt","Ambulans","Motorcykel","Regn","Gitarr","Klocka","Hund","Snöstorm","Katt", "Ko", "Får", "Häst", "Anka", "Fågel", "Hav", "Nycklar", "Handklappning", "Bi"],
+  en: ["Door","Telephone","Piano","Drum","Alarm clock","Flute","Ambulance","Motorcycle","Rain","Guitar","Clock","Dog","Snowstorm","Cat", "Cow", "Sheep", "Horse", "Duck", "Bird", "Sea", "Keys", "Clapping", "Bee"],
+  fi: ["Ovi","Puhelin","Piano","Rumpu","Herätyskello","Huilu","Ambulanssi","Moottoripyörä","Sade","Kitara","Kello","Koira","Lumimyrsky","Kissa", "Lehmä", "Lammas", "Hevonen", "Ankka", "Lintu", "Meri", "Avaimet", "Taputus", "Mehiläinen"],
+  nb: ["Dør","Telefon","Piano","Tromme","Vekkerklokke","Fløyte","Ambulanse","Motorsykkel","Regn","Gitar","Klokke","Hund","Snøstorm","Katt", "Ku", "Sau", "Hest", "And", "Fugl", "Hav", "Nøkler", "Klapping", "Bie"],
+  da: ["Dør","Telefon","Klaver","Tromme","Vækkeur","Fløjte","Ambulance","Motorcykel","Regn","Guitar","Ur","Hund","Snestorm","Kat", "Ko", "Får", "Hest", "And", "Fugl", "Hav", "Nøgler", "Håndklap", "Bi"],
+  de: ["Tür","Telefon","Klavier","Trommel","Wecker","Flöte","Krankenwagen","Motorrad","Regen","Gitarre","Uhr","Hund","Schneesturm","Katze", "Kuh", "Schaf", "Pferd", "Ente", "Vogel", "Meer", "Schlüssel", "Händeklatschen", "Biene"],
+  es: ["Puerta","Teléfono","Piano","Tambor","Despertador","Flauta","Ambulancia","Motocicleta","Lluvia","Guitarra","Reloj","Perro","Tormenta de nieve","Gato", "Vaca", "Oveja", "Caballo", "Pato", "Pájaro", "Mar", "Llaves", "Aplausos", "Abeja"],
+  fr: ["Porte","Téléphone","Piano","Tambour","Réveil","Flûte","Ambulance","Moto","Pluie","Guitare","Horloge","Chien","Tempête de neige","Chat", "Vache", "Mouton", "Cheval", "Canard", "Oiseau", "Mer", "Clés", "Applaudissements", "Abeille"],
+  sr: ["Врата","Телефон","Клавир","Бубањ","Будилник","Флаута","Хитна помоћ","Мотоцикл","Киша","Гитара","Сат","Пас","Снежна олуја","Мачка", "Крава", "Овца", "Коњ", "Патка", "Птица", "Море", "Кључеви", "Пљескање", "Пчела"],
+  "zh-Hans": ["门","电话","钢琴","鼓","闹钟","长笛","救护车","摩托车","雨","吉他","时钟","狗","暴风雪","猫", "牛", "绵羊", "马", "鸭子", "鸟", "大海", "钥匙", "拍手", "蜜蜂"],
+  ja: ["ドア","電話","ピアノ","太鼓","目覚まし時計","フルート","救急車","オートバイ","雨","ギター","時計","犬","吹雪","猫", "牛", "羊", "馬", "アヒル", "鳥", "海", "鍵", "拍手", "ハチ"],
+  ko: ["문","전화기","피아노","북","알람 시계","플루트","구급차","오토바이","비","기타","시계","개","눈보라","고양이", "소", "양", "말", "오리", "새", "바다", "열쇠", "박수", "벌"],
 };
 export const objectSoundCopy: Record<ContentLanguage, {mode: string; play: string; question: string; error: string; muted: string}> = {
   sv: {mode:"Lyssna på ljud",play:"Hör ljudet",question:"Vad hör du?",error:"Ljudet kunde inte spelas. Tryck på Hör ljudet igen.",muted:"Ljudet är avstängt. Slå på ljudet och tryck på Hör ljudet igen."},
@@ -59,19 +69,34 @@ const distractorClips: Record<string, readonly [string, string]> = {
   engine: ["flute", "dog"],
   guitar: ["dog", "engine"],
   dog: ["piano", "engine"],
+  cat: ["dog", "guitar"],
+  cow: ["dog", "guitar"],
+  sheep: ["dog", "guitar"],
+  horse: ["dog", "guitar"],
+  duck: ["dog", "guitar"],
+  bird: ["dog", "guitar"],
+  waves: ["dog", "guitar"],
+  keys: ["dog", "guitar"],
+  clap: ["dog", "guitar"],
+  bee: ["dog", "guitar"],
 };
-// Candidate pools: keep alarms apart and avoid similar motor sounds.
-const variedDistractorClips: Record<string, readonly string[]> = {
-  phone: ["drum", "engine", "dog", "guitar"],
-  piano: ["dog", "engine", "siren", "drum"],
-  drum: ["flute", "guitar", "dog", "engine"],
-  clock: ["guitar", "engine", "dog", "flute"],
-  flute: ["engine", "dog", "drum", "clock"],
-  siren: ["piano", "drum", "dog", "guitar"],
-  engine: ["flute", "dog", "piano", "drum"],
-  guitar: ["dog", "engine", "clock", "drum"],
-  dog: ["piano", "engine", "flute", "drum"],
-};
+// Apply exclusions between every pair, including the two wrong answers.
+const confusable = [
+  ["phone", "clock", "siren"], ["engine", "bee"], ["clap", "drum"],
+  ["flute", "bird"], ["guitar", "piano"], ["keys", "phone", "clock"],
+];
+function compatible(a: string, b: string) {
+  return a !== b && !confusable.some(group => group.includes(a) && group.includes(b));
+}
+function chooseOthers(clip: string, pool: string[], uses: Map<string, number>, random: () => number) {
+  const candidates = shuffled(pool.filter(other => compatible(clip, other)), random)
+    .sort((a, b) => (uses.get(a) ?? 0) - (uses.get(b) ?? 0));
+  const first = candidates[0];
+  const second = candidates.find(other => compatible(first, other));
+  if (!second) throw new Error("Missing distinct sound choices");
+  for (const id of [first, second]) uses.set(id, (uses.get(id) ?? 0) + 1);
+  return [first, second];
+}
 function shuffled<T>(items: readonly T[], random: () => number): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -85,9 +110,11 @@ export function objectSoundRounds(language: ContentLanguage, random?: () => numb
   // Filter before choosing distractors: excluded sounds must never remain as answer options.
   const active = concepts.map(([clip], index) => ({clip, index}))
     .filter(({clip}) => !excludedListeningClips.has(clip));
+  const uses = new Map<string, number>();
+  const pool = active.map(entry => entry.clip);
   return active.map(({clip, index}, position) => {
     const names = labels[language];
-    const safe = random ? shuffled(variedDistractorClips[clip], random).slice(0, 2) : distractorClips[clip];
+    const safe = random ? chooseOthers(clip, pool, uses, random) : distractorClips[clip];
     if (!safe) throw new Error(`Missing reviewed sound distractors for ${clip}`);
     const choices = safe.map(otherClip => {
       const other = active.find(entry => entry.clip === otherClip);
