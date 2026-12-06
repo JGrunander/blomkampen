@@ -178,7 +178,7 @@ export function soundPracticeDescription(language: ContentLanguage, mode: SoundP
   } satisfies Record<Exclude<ContentLanguage,"sv" | "en">, Partial<Record<SoundPlayMode,string>>>;
   return byLocale[language]?.[mode] ?? "";
 }
-export default function SoundPlayModePicker({ language = "sv", value, categoryId, onChange, open: controlledOpen, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void; language?: ContentLanguage; value: SoundPlayMode; categoryId?: string; onChange: (mode: SoundPlayMode, categoryId?: string) => void }) {
+export default function SoundPlayModePicker({ language = "sv", value, categoryId, categorySelections, onChange, open: controlledOpen, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void; language?: ContentLanguage; value: SoundPlayMode; categoryId?: string; categorySelections?: readonly SoundCategorySelection[]; onChange: (mode: SoundPlayMode, categoryId?: string) => void }) {
   const [localOpen, setLocalOpen] = useState(false);
   const open = controlledOpen ?? localOpen;
   const setOpen = onOpenChange ?? setLocalOpen;
@@ -201,7 +201,7 @@ export default function SoundPlayModePicker({ language = "sv", value, categoryId
   const title = korean ? "연습을 골라요" : japanese ? "れんしゅうをえらぶ" : chinese ? "选择练习" : serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : spanish ? "Elige un ejercicio" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
     const description = soundPracticeDescription(language, mode.value as SoundPlayMode);
-    const selected = !categoryId && value === mode.value;
+    const selected = categorySelections?.length ? categorySelections.some(c=>c.mode===mode.value&&!c.categoryId) : !categoryId && value === mode.value;
     return <button key={mode.value} type="button" data-practice-mode={mode.value} aria-pressed={selected}
       onClick={() => { onChange(mode.value); setOpen(false); }}
       className={`sound-mode-card flex min-h-20 w-full items-start gap-3 rounded-2xl border-2 p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 ${selected ? "border-purple-500 bg-purple-100 text-purple-950" : "border-purple-100 bg-white/80 text-purple-950 hover:border-purple-300 hover:bg-purple-50"}`}>
@@ -216,7 +216,7 @@ export default function SoundPlayModePicker({ language = "sv", value, categoryId
       <span aria-hidden="true">{icons[value] ?? "👂"}</span>
       <span className="flex min-w-0 flex-col items-start leading-tight">
         <span className="text-[10px] font-normal">{title}</span>
-        <span>{categories.find(c=>c.id===categoryId)?.label ?? soundPracticeLabel(language, value)}</span>
+        <span>{categorySelections?.length ? categorySelections.map(selection=>soundCategoryOptions(language).find(option=>soundCategorySelectionKey(option)===soundCategorySelectionKey(selection))?.label ?? soundPracticeLabel(language,selection.mode)).join(", ") : categories.find(c=>c.id===categoryId)?.label ?? soundPracticeLabel(language, value)}</span>
       </span>
       <ChevronDown aria-hidden="true" className="bornholm-picker-chevron" />
     </Dialog.Trigger>
@@ -238,7 +238,7 @@ export default function SoundPlayModePicker({ language = "sv", value, categoryId
           <div className="sound-mode-exercises">
             {modes.filter(mode => mode.value !== "course" && mode.value !== "all" && mode.value !== "beginner" && mode.value !== "oddOnset")
               .flatMap(mode => mode.value === "onset" && harderOnset ? [mode, harderOnset] : [mode]).map(card)}
-            {categories.map(category => <button key={category.id} type="button" data-practice-category={category.id} aria-pressed={categoryId === category.id}
+            {categories.map(category => <button key={category.id} type="button" data-practice-category={category.id} aria-pressed={categorySelections?.length ? categorySelections.some(c=>c.categoryId===category.id) : categoryId === category.id}
               className="sound-mode-card min-h-20 rounded-2xl border-2 border-purple-200 p-3 text-left font-extrabold text-purple-950 aria-pressed:bg-purple-100"
               onClick={() => { onChange(category.mode, category.id); setOpen(false); }}>{category.label}</button>)}
           </div>
