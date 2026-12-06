@@ -353,13 +353,28 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 438 vocabulary rows and adds the 68 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 438 vocabulary rows and adds the 69 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 506);
+  assert.equal(rows.length, 507);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
   assert.equal(vocabulary.length, 438);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
+  const cucumber = grammarSources.flatMap(source => source.rows).find(row => row.entryId === 'is.ordinary.24.12');
+  const original = require('../content/source/icelandic-24-food-plurals-20261122.json').rows.find(row => row.entryId === 'is.ordinary.24.12');
+  assert.equal(original.singular, 'AGÚRKA');
+  assert.deepEqual(original.acceptedAnswers, ['AGÚRKUR']);
+  assert.equal(cucumber.baseEntryId, 'is.ordinary.18.09');
+  assert.equal(vocabulary.find(row => row.entryId === cucumber.baseEntryId)?.answer, 'GÚRKA');
+  assert.equal(cucumber.context, 'Í grænmetiskörfunni eru tvær ___.');
+  assert.deepEqual(cucumber.acceptedAnswers, ['GÚRKUR']);
+  assert.deepEqual(icelandicPilotExpansion.is[cucumber.entryId], {word:'GÚRKUR', level:'medium'});
+  for (const pair of Object.values(cucumber.pairs)) {
+    for (const clue of Object.values(pair)) {
+      assert.match(clue, /GÚRKA/u);
+      assert.doesNotMatch(clue, /GÚRKUR/iu);
+    }
+  }
   const stagedVocabulary = planIcelandicOrdinaryImport(catalogue, sources, selection).additions.map(({after}) => after);
   const clueLocales = [...Object.keys(catalogue.languageVariants), 'is'];
   const compatibleSource = grammarSources.flatMap(source => {
@@ -375,7 +390,7 @@ test('the runtime keeps 438 vocabulary rows and adds the 68 reviewed Icelandic g
   assert.equal(sunflower.context, 'Tvö ___ blómstruðu við girðinguna í ágúst.');
   compatibleSource.push(sunflower);
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 68);
+  assert.equal(grammar.length, 69);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];

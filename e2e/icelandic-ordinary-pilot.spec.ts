@@ -9,15 +9,19 @@ type WordLevels = {sv:Record<string,{level:Level}>};
 type Speech = {text:string;lang:string};
 const routes = ['/', '/dela/alla-ord'];
 const devices = [{width:1280,height:800}, {width:1024,height:768}, {width:390,height:844}];
+const grammarRoundChecks = new Map([
+  ['is.grammar.251.06', {answer:'SÓLBLÓM', prompt:'Tvö ___ blómstruðu við girðinguna í ágúst.', category:'Natur'}],
+  ['is.ordinary.24.12', {answer:'GÚRKUR', prompt:'Í grænmetiskörfunni eru tvær ___.', category:'Mat'}],
+]);
 
 for (const route of routes) for (const viewport of devices) for (const wordsInIcelandic of [true,false]) {
   test(`Icelandic pilot ${route} ${viewport.width} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(506);
+    expect(bank).toHaveLength(507);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 506 : 438);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 507 : 438);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -76,15 +80,17 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
       if (!wordsInIcelandic && row?.swedishAnswerClue) {
         await expect(clue).toHaveText(row.swedishAnswerClue.hint);
       }
-      if (wordsInIcelandic && current === 'is.grammar.251.06' && !stableIds.has(current)) {
+      const grammarRound = current ? grammarRoundChecks.get(current) : undefined;
+      if (wordsInIcelandic && current && grammarRound && !stableIds.has(current)) {
         expect(row!.exerciseType).toBe('grammar-completion');
-        await expect(clue).toContainText('Tvö ___ blómstruðu við girðinguna í ágúst.');
-        await expect(clue).not.toContainText(/sólblóm/iu);
-        for (const letter of new Set('SÓLBLÓM')) {
+        await expect(page.locator('.hint-category-label')).toContainText(grammarRound.category);
+        await expect(clue).toContainText(grammarRound.prompt);
+        await expect(clue).not.toContainText(grammarRound.answer, {ignoreCase:true});
+        for (const letter of new Set(grammarRound.answer)) {
           await page.getByRole('button',{name:letter,exact:true}).click();
         }
         const answer = page.getByRole('dialog');
-        await expect(answer.getByText('SÓLBLÓM',{exact:true})).toBeVisible();
+        await expect(answer.getByText(grammarRound.answer,{exact:true})).toBeVisible();
         await answer.getByRole('button',{name:'Nästa',exact:true}).click();
         await expect(answer).toBeHidden();
         await expect.poll(readId).not.toBe(current);
@@ -154,6 +160,12 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
       await expect(firstLetter).toBeDisabled();
     }
     for (const letter of unguessedLetters) await page.getByRole('button',{name:letter,exact:true}).click();
+    if (wordsInIcelandic) {
+      const challenge = page.getByRole('dialog',{name:'3 rätt i rad!'});
+      await expect(challenge).toBeVisible();
+      await challenge.getByRole('button',{name:'Fortsätt spela',exact:true}).click();
+      await expect(challenge).toBeHidden();
+    }
     const result = page.getByRole('dialog');
     await expect(result.getByText(answer,{exact:true})).toBeVisible();
     await result.getByRole('button',{name:'Läs upp igen',exact:true}).click();
