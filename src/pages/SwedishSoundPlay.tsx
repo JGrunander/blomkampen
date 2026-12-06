@@ -23,6 +23,9 @@ import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPa
 import { createSoundPlayDeck, soundRoundIdentity, soundRoundStage } from "@/content/soundRoundQueue";
 import {advanceBlendProgress,blendLevelForRound,initialBlendProgress,shortSoundPrompt,type BlendLevel} from "@/content/soundPlayAdaptive";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
+import { approvedSoundPlayBankEntries } from "@/content/approvedSoundPlayBanks";
+import type { SoundCategorySelection } from "@/components/SoundPlayModePicker";
+const approvedCategoryByTask = new Map(approvedSoundPlayBankEntries.filter(e=>e.category).map(e=>[e.round[3]?.oralTaskId,e.category!.id] as const));
 import { objectSoundRounds } from "@/content/objectSoundPlay";
 import {swedishChallengeSpokenPrompt} from "@/content/swedishOralChallenges";
 import {englishChallengeSpokenPrompt} from "@/content/englishOralChallenges";
@@ -118,7 +121,7 @@ const countHintButton: Record<ContentLanguage, string> = {
   sr: "Прикажи наговештај", "zh-Hans": "显示提示", ja: "ヒントを見る", ko: "힌트 보기",
 };
 
-export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", categoryId, onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; onCourseComplete?: () => void }) {
+export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", categoryId, categorySelections, onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; categorySelections?: readonly SoundCategorySelection[]; onCourseComplete?: () => void }) {
   const swedish = language === "sv";
   const english = language === "en";
   const finnish = language === "fi";
@@ -143,7 +146,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   // One short playback command per language, including the accessible button name.
   const challengeVoice = soundChallengeVoiceCopy[language];
   const [cycle,setCycle]=useState(0);
-  const sessionKey=categoryId === undefined ? language+":"+trainingMode : JSON.stringify([language,trainingMode,categoryId]);
+  const sessionKey=categorySelections?.length ? JSON.stringify([language,trainingMode,categorySelections]) : categoryId === undefined ? language+":"+trainingMode : JSON.stringify([language,trainingMode,categoryId]);
   const adaptiveBlend=language==="sv"&&trainingMode==="compounds";
   const [blendLevel,setBlendLevel]=useState<BlendLevel>("easy");
   const blendProgress=useRef({...initialBlendProgress});
@@ -178,7 +181,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const lastRoundBeforeShuffle=useRef<string | null>(null);
   const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
   const generatedRounds=useMemo(()=>{
-    const bank=categoryId === undefined ? playableSoundRounds(language,trainingMode) : playableSoundRounds(language,trainingMode,categoryId);
+    const bank=categorySelections?.length ? categorySelections.flatMap(selection=>playableSoundRounds(language,selection.mode,selection.categoryId)) : categoryId === undefined ? playableSoundRounds(language,trainingMode) : playableSoundRounds(language,trainingMode,categoryId);
     // Choose the child's actual level before shuffling, otherwise a different
     // level may occupy the full deck's first position and bypass repeat protection
     // for the first *visible* question in the adaptive level.
@@ -213,7 +216,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       previousPosition = nextPosition;
       return [round[0], round[1], choices, round[3]];
     });
-  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey,categoryId]);
+  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey,categoryId,categorySelections]);
   const deckKey = JSON.stringify([sessionKey, cycle, blendLevel]);
   const [restoredDeck, setRestoredDeck] = useState<{key: string; rounds: SoundPlayRound[]} | null>(null);
   const rounds = restoredDeck?.key === deckKey ? restoredDeck.rounds : generatedRounds;
@@ -278,7 +281,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
 
   function introductionCategory(item: SoundPlayRound) {
     const activity = item[3];
-    return [language,soundRoundStage(item),activity?.unit??"",adaptiveBlend?(activity?.spokenSegments?.length?"syllable-blend":"compound-blend"):"",categoryId??""].join(":");
+    return [language,soundRoundStage(item),activity?.unit??"",adaptiveBlend?(activity?.spokenSegments?.length?"syllable-blend":"compound-blend"):"",categoryId??approvedCategoryByTask.get(activity?.oralTaskId)??"",questionForSoundRound(language,item,trainingMode)].join(":");
   }
   function enterIntroductionCategory(item: SoundPlayRound) {
     const key = introductionCategory(item);
