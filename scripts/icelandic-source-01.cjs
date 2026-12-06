@@ -13,22 +13,22 @@ const reviewedSupportRevisions = new Map([
   reviewed: "En varm tröja kan börja sin resa när ullen klipps på ängen.",
  }],
  ['is.ordinary.03.21/sv/hint', {
-  referenceId: 'legacy.sv.0361',
+  referenceId: 'legacy.en.0361',
   reference: "Göra rent och snyggt.",
   reviewed: "Ta bort smuts i ett rum eller på en plats.",
  }],
  ['is.ordinary.03.21/en/hint', {
-  referenceId: 'legacy.sv.0361',
+  referenceId: 'legacy.en.0361',
   reference: "Make things neat and tidy.",
   reviewed: "Remove dirt from a room or place.",
  }],
  ['is.ordinary.03.21/fi/hint', {
-  referenceId: 'legacy.sv.0361',
+  referenceId: 'legacy.en.0361',
   reference: "Poistaa likaa ja laittaa tavaroita järjestykseen.",
   reviewed: "Poistaa likaa huoneesta tai paikasta.",
  }],
  ['is.ordinary.03.21/fi/vagueHint', {
-  referenceId: 'legacy.sv.0361',
+  referenceId: 'legacy.en.0361',
   reference: "Tämän jälkeen huone voi näyttää siistiltä.",
   reviewed: "Työn jälkeen pöydän alla ei ole murusia, ja liina täytyy huuhdella.",
  }],
