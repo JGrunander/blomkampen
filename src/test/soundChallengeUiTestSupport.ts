@@ -40,3 +40,9 @@ export function objectPictureReplayButton(buttons: HTMLElement[]): HTMLElement {
   if (!button) throw new Error("No accessible environmental picture replay control");
   return button;
 }
+
+// ByRoleOptions uses an accessible-name matcher, not the unsupported `exact` option.
+// A predicate keeps the full equality check explicit for every localized button.
+export function exactRoleName(expected: string): (accessibleName: string) => boolean {
+  return accessibleName => accessibleName === expected;
+}

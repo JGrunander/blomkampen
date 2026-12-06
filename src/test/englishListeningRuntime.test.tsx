@@ -1,3 +1,4 @@
+import { exactRoleName } from './soundChallengeUiTestSupport';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import SwedishSoundPlay from '@/pages/SwedishSoundPlay';
@@ -11,7 +12,7 @@ beforeEach(()=>{vi.mocked(speakText).mockResolvedValue('spoken');vi.spyOn(Math,'
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.clearAllMocks();vi.unstubAllGlobals();});
 const label=(word:string)=>word.charAt(0).toUpperCase()+word.slice(1);
 const positions=(root:HTMLElement)=>Array.from(root.querySelectorAll('.sound-play-picture-card'),b=>b.getAttribute('aria-label'));
-const hear=(name:string)=>fireEvent.click(screen.getByRole('button',{name,exact:true}));
+const hear=(name:string)=>fireEvent.click(screen.getByRole('button',{name:exactRoleName(name)}));
 const flush=()=>act(async()=>{});
 // The counter itself is a native output, independent of status badge text.
 const counter=(root:HTMLElement)=>root.querySelector('output');

@@ -1,3 +1,4 @@
+import { exactRoleName } from './soundChallengeUiTestSupport';
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
 import {act, cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import SwedishSoundPlay from '@/pages/SwedishSoundPlay';
@@ -11,7 +12,7 @@ vi.mock('@/components/FlowerDisplay', () => ({default: () => <div/>}));
 vi.mock('@/utils/speechHelper', () => ({speakText: vi.fn(), cancelSpeech: vi.fn()}));
 beforeEach(() => {vi.mocked(speakText).mockResolvedValue("spoken");});
 afterEach(() => {cleanup(); vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllGlobals();});
-const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name,exact:true}));
+const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name:exactRoleName(name)}));
 const flush=()=>act(async()=>{});
 const cards=(root:HTMLElement)=>Array.from(root.querySelectorAll<HTMLButtonElement>('.sound-play-picture-card'));
 const positions=(root:HTMLElement)=>cards(root).map(button=>button.getAttribute('aria-label'));
