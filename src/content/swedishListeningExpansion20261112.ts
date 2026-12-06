@@ -2517,4 +2517,6 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
   ["rullskridskorna",4,"rull|skrid|skor|na"],
   // Reviewed source soundplay.sv.syllables.candidate.500
   ["äppelkakan",4,"äp|pel|ka|kan"],
+  // Reviewed source soundplay.sv.syllables.candidate.188
+  ["ostmacka",3,"ost|mack|a"],
 ];

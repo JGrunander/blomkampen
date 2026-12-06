@@ -38,3 +38,6 @@ Befintligt stabilt käll-ID `soundplay.sv.sentence.candidate.099`, korrigerat fr
 
 ### Redaktionellt återbruk från #407 (5 december)
 Två redan aktiva, stabila käll-ID med oförändrat antal: .071 `Katten jagar garn` → `Katten jagar garnbollen` (3 ord); .315 `Sopborsten sopar` → `Pappa sopar` (2 ord). Barnnära naturligt språk; exakt segmentfacit, källrad, granskat manifest och runtime hålls överensstämmande. .099 bevarar senare beslut `Pappa fyller glaset med vatten`. Inga nya ID, 500 granskade meningar/632 runtime kvar; 0 nya tillgångar. Riktade käll-, kö-, facit-, återimport- och tvåyteprov; godkännande av kandidat och produktion redovisas separat.
+
+### Återupptagen befintlig klappuppgift .188 (5 december)
+Bas `ac0a2809b76ae6caba4a6fe1a9a00358b76b1df5`; källa #535, stabilt ID `soundplay.sv.syllables.candidate.188`, ostmacka, tre hörbara vokalkärnor, synlig indelning ost|mack|a enligt befintlig ck-konvention. Tidigare AI-språkgranskad; inga nya tillgångar. Förväntat 494→495 granskade klapp-ID, 632→633 klapprundor, 632 meningar bevarade inklusive #560. Rim .038 från #536 samtestas. QA och produktion på denna kandidat återstår.
