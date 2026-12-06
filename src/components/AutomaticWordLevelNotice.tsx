@@ -91,6 +91,7 @@ interface AutomaticWordLevelNoticeProps {
   levels: readonly string[];
   selections: readonly string[];
   onClose: () => void;
+  suspended?: boolean;
 }
 
 export default function AutomaticWordLevelNotice({
@@ -98,10 +99,12 @@ export default function AutomaticWordLevelNotice({
   levels,
   selections,
   onClose,
+  suspended = false,
 }: AutomaticWordLevelNoticeProps) {
   const noticeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (suspended) return;
     const timer = window.setTimeout(onClose, 10000);
     const dismissOutside = (event: PointerEvent) => {
       const notice = noticeRef.current;
@@ -112,7 +115,9 @@ export default function AutomaticWordLevelNotice({
       window.clearTimeout(timer);
       document.removeEventListener('pointerdown', dismissOutside, true);
     };
-  }, [onClose]);
+  }, [onClose, suspended]);
+
+  if (suspended) return null;
 
   return (
     <div
