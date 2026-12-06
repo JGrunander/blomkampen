@@ -54,7 +54,7 @@ it("mixes the original and new pictures in both directions across decks", () => 
         if (original.has(id) !== original.has(meta!.clip!)) crossed.add(meta!.clip!);
       }
     }
-    expect(shown.size).toBe(19);
+    expect(shown.size).toBe(29);
   }
-  expect(crossed.size).toBe(19);
+  expect(crossed.size).toBe(29);
 });
