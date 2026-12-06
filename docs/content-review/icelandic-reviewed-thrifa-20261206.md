@@ -22,3 +22,6 @@ De isländska direkta/vaga ledtrådarna och de tolv stödspråken har lästs mot
 AI-granskningen godkänner stavning, böjningskategori, betydelse, direkt/vag ledtråd och Svår-nivå för denna rad. Röst/akustisk kvalitet och fysisk iPad är separata slutprov och blockerar inte det oberoende innehållsblocket.
 
 Förväntat netto efter publicering och spelprov: **+1 isländskt vocabulary-ID**.
+## Upplåst befintlig grammatik
+
+När grundposten aktiveras blir den redan färdigförfattade och språkgranskade grammatikposten `is.grammar.21.12` **ÞREIF** spelbar. Leveransens korrekta netto är därför **2 stabila ID**: 1 vokabulärpost och 1 grammatikpost. Kandidatens förväntade runtime är 505 isländska ID: 438 vokabulär och 67 grammatik.

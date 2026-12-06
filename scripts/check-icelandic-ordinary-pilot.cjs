@@ -349,10 +349,10 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 438 vocabulary rows and adds the 66 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 438 vocabulary rows and adds the 67 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 504);
+  assert.equal(rows.length, 505);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
   assert.equal(vocabulary.length, 438);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
@@ -365,7 +365,7 @@ test('the runtime keeps 438 vocabulary rows and adds the 66 reviewed Icelandic g
     return adaptLegacyNounPluralSource(selected, stagedVocabulary, clueLocales).rows;
   });
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 66);
+  assert.equal(grammar.length, 67);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];
