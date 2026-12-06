@@ -19,6 +19,7 @@ on:
       - 'content/source/icelandic-16.json'
       - 'content/source/icelandic-21.json'
       - 'content/source/icelandic-250.json'
+      - 'content/source/icelandic-251.json'
       - 'content/source/icelandic-252.json'
       - 'content/source/icelandic-reviewed-vocabulary-29-20261205.json'
       - 'content/source/icelandic-reviewed-vocabulary-6-20261205.json'
@@ -53,6 +54,7 @@ on:
       - 'content/source/icelandic-16.json'
       - 'content/source/icelandic-21.json'
       - 'content/source/icelandic-250.json'
+      - 'content/source/icelandic-251.json'
       - 'content/source/icelandic-252.json'
       - 'content/source/icelandic-reviewed-vocabulary-29-20261205.json'
       - 'content/source/icelandic-reviewed-vocabulary-6-20261205.json'
@@ -86,10 +88,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run content:build
+      - run: node --test scripts/check-icelandic-ordinary-pilot.cjs
       - run: npx playwright install --with-deps chromium
-      - name: Verify the candidate, 505 Icelandic IDs and both clue directions
+      - name: Verify the candidate, reviewed Icelandic IDs and both clue directions
         if: github.event_name == 'pull_request'
         run: npx playwright test e2e/icelandic-ordinary-pilot.spec.ts
-      - name: Verify the deployed version, 505 Icelandic IDs and both clue directions
+      - name: Verify the deployed version, reviewed Icelandic IDs and both clue directions
         if: github.event_name != 'pull_request'
         run: node scripts/verify-production.cjs "$GITHUB_SHA" e2e/icelandic-ordinary-pilot.spec.ts

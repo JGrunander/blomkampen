@@ -2,11 +2,16 @@ const assert = require('node:assert/strict');
 const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
 const {adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource} = require('./icelandic-ordinary-source-adapter.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
+const naturePlurals = require('../content/source/icelandic-251.json');
 const grammarSources = [
   '05', '10', '12', '16', '21',
 ].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
   require('../content/source/icelandic-food-plurals-grammar-20261203.json'),
   require('../content/source/icelandic-reviewed-plurals-2-20261205.json'),
+  {
+    ...naturePlurals,
+    rows: naturePlurals.rows.filter(row => row.entryId === 'is.grammar.251.06'),
+  },
 );
 const icelandicAlphabet = require('../content/source/icelandic-07.json').alphabet;
 const baseLevels = require('../src/content/word-levels.json');
@@ -99,7 +104,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       languageDefinition: {alphabet: icelandicAlphabet},
     }, catalogue).entries;
   });
-  assert.equal(grammarEntries.length, 67);
+  assert.equal(grammarEntries.length, 68);
   assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
   const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);

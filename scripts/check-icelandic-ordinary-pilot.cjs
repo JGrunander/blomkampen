@@ -249,7 +249,9 @@ test('the 196 reviewed Swedish pairing decisions prepare both clue directions on
   assert.equal(proposal.clueChanges.length, links.entryIds.length);
   assert.equal(proposal.translationLinkChanges.length, links.entryIds.length);
   const forms = new Map(proposal.pendingAnswerForms.map(form => [form.entryId, form]));
-  assert.equal(forms.size, 77);
+  // #582 added ÞRÍFA, an infinitive, to the reviewed answer-form contract.
+  assert.equal(forms.size, 77 + 1);
+  assert.equal(forms.get('is.ordinary.03.21').fields.verbForm, 'infinitive');
   assert.equal(forms.get('is.ordinary.03.26').fields.verbForm, 'infinitive');
   assert.equal(forms.get('is.ordinary.03.02').fields.verbForm, 'infinitive');
   assert.deepEqual({
@@ -349,10 +351,10 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 438 vocabulary rows and adds the 67 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 438 vocabulary rows and adds the 68 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 505);
+  assert.equal(rows.length, 506);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
   assert.equal(vocabulary.length, 438);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
@@ -364,8 +366,14 @@ test('the runtime keeps 438 vocabulary rows and adds the 67 reviewed Icelandic g
     const selected = {...source, rows};
     return adaptLegacyNounPluralSource(selected, stagedVocabulary, clueLocales).rows;
   });
+  const sunflower = require('../content/source/icelandic-251.json').rows.find(row => row.entryId === 'is.grammar.251.06');
+  assert.equal(sunflower.baseEntryId, 'is.ordinary.250.05');
+  assert(vocabularyIds.has(sunflower.baseEntryId));
+  assert.equal(sunflower.displayWord, 'SÓLBLÓM');
+  assert.equal(sunflower.context, 'Tvö ___ blómstruðu við girðinguna í ágúst.');
+  compatibleSource.push(sunflower);
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 67);
+  assert.equal(grammar.length, 68);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];

@@ -14,9 +14,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(505);
+    expect(bank).toHaveLength(506);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 505 : 438);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 506 : 438);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -72,6 +72,21 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
       const current = await readId();
       const row = findRow(current);
       expect(row).toBeTruthy();
+      if (wordsInIcelandic && current === 'is.grammar.251.06' && !stableIds.has(current)) {
+        expect(row!.exerciseType).toBe('grammar-completion');
+        await expect(clue).toContainText('Tvö ___ blómstruðu við girðinguna í ágúst.');
+        await expect(clue).not.toContainText(/sólblóm/iu);
+        for (const letter of new Set('SÓLBLÓM')) {
+          await page.getByRole('button',{name:letter,exact:true}).click();
+        }
+        const answer = page.getByRole('dialog');
+        await expect(answer.getByText('SÓLBLÓM',{exact:true})).toBeVisible();
+        await answer.getByRole('button',{name:'Nästa',exact:true}).click();
+        await expect(answer).toBeHidden();
+        await expect.poll(readId).not.toBe(current);
+        stableIds.add(current);
+        continue;
+      }
       stableIds.add(current!);
       if (stableIds.size < playableBank.length) {
         await page.getByRole('button',{name:'Nytt ord',exact:true}).click();
