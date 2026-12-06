@@ -23,7 +23,7 @@ it('shows the automatic level notice after closing the selected word-class expla
   fireEvent.click(screen.getByRole('button', { name: 'Alla ord' }));
   fireEvent.click(screen.getByRole('radio', { name: /Välj en eller flera kategorier/ }));
   fireEvent.click(screen.getByRole('button', { name: /^Pronomen/ }));
-  fireEvent.click(screen.getByRole('button', { name: /Öva Pronomen/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Träna på Pronomen/ }));
 
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
   expect(screen.getByText('Pronomen', { selector: 'p' })).toBeInTheDocument();
