@@ -9,9 +9,9 @@ const corrected=(t:any,options:string[]):Row=>({...t,options:options.map(w=>fixe
 const sourceOdd:Row[]=read("fi-odd-onset-draft-20261122").tasks.filter((t:any)=>selected.oddOnset.includes(t.id)).map((t:any)=>corrected(t,t.spokenWords));
 const sourceRemoval:Row[]=read("fi-remove-part-44-draft-20261122-2000").tasks.filter((t:any)=>selected.removePart.includes(t.id)).map((t:any)=>corrected(t,t.choices));
 const norm=(s:string)=>s.normalize("NFC").toLocaleLowerCase("fi-FI").trim().replace(/[.!?]+$/u,"");
-for(const group of [{mode:"oddOnset",rows:sourceOdd,base:16,total:48,heading:"Mikä alkaa eri äänteellä?",prefix:"fi-odd-onset-"},{mode:"removePart",rows:sourceRemoval,base:14,total:49,heading:"Mikä sana jää jäljelle?",prefix:"fi-remove-part-"}] as const)
+for(const group of [{mode:"oddOnset",rows:sourceOdd,base:16,total:48,heading:"Mikä alkaa eri äänteellä?",prefix:"fi-odd-onset-"},{mode:"removePart",rows:sourceRemoval,base:14,total:52,heading:"Mikä sana jää jäljelle?",prefix:"fi-remove-part-"}] as const)
 for(const route of ["/?lang=fi","/dela/spraklekar?lang=fi"])
-for(const selectionCase of [{correctedOnly:false,targetId:""},{correctedOnly:true,targetId:""},...(group.mode==="removePart"?["fi-remove-part-draft-20261122-2000-021","fi-remove-part-draft-20261122-2000-032","fi-remove-part-draft-20261122-2000-033","fi-remove-part-draft-20261122-2000-034"].map(targetId=>({correctedOnly:false,targetId})):[])]){
+for(const selectionCase of [{correctedOnly:false,targetId:""},{correctedOnly:true,targetId:""},...(group.mode==="removePart"?["fi-remove-part-draft-20261122-2000-021","fi-remove-part-draft-20261122-2000-032","fi-remove-part-draft-20261122-2000-033","fi-remove-part-draft-20261122-2000-034","fi-remove-part-draft-20261122-2000-023","fi-remove-part-draft-20261122-2000-026","fi-remove-part-draft-20261122-2000-030"].map(targetId=>({correctedOnly:false,targetId})):[])]){
  const {correctedOnly,targetId}=selectionCase;
  test("Reviewed Finnish "+group.mode+": "+route+(correctedOnly?" corrected source ID":"")+(targetId?" exact "+targetId:""),async({page})=>{
   test.setTimeout(150000);
