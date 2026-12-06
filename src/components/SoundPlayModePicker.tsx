@@ -150,6 +150,21 @@ export function soundPracticeLabel(language: ContentLanguage, mode: string) {
   const copy = details[mode as SoundPlayMode];
   return copy && (language === "sv" || language === "en") ? copy[language === "en" ? 2 : 0] : fallback;
 }
+export type SoundCategorySelection = { mode: SoundPlayMode; categoryId?: string };
+export function soundCategorySelectionKey(selection: SoundCategorySelection) {
+  return JSON.stringify([selection.mode, selection.categoryId ?? null]);
+}
+// Use the same published locale modes and approved bank registry as the in-game picker.
+export function soundCategoryOptions(language: ContentLanguage): (SoundCategorySelection & {label: string})[] {
+  const modes: readonly {value: SoundPlayMode; label: string}[] =
+    localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
+  const individual = modes.filter(m => !["course", "all", "beginner"].includes(m.value));
+  const options = individual.map(m => ({mode:m.value,label:soundPracticeLabel(language,m.value)}));
+  const categories = approvedCategoriesFor(language)
+    .filter(c => !modes.some(m => m.label === c.label) && soundPracticeLabel(language,c.mode) !== c.label)
+    .map(c => ({mode:c.mode,categoryId:c.id,label:c.label}));
+  return [...options,...categories];
+}
 // Skill explanations must follow the spoken language rather than letters on screen.
 export function soundPracticeDescription(language: ContentLanguage, mode: SoundPlayMode): string {
   const copy = details[mode];
