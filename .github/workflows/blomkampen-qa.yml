@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'public/**'
       - 'src/**'
       - 'content/**'
       - 'scripts/**'
@@ -17,6 +18,7 @@ on:
       - '.github/workflows/blomkampen-qa.yml'
   pull_request:
     paths:
+      - 'public/**'
       - 'src/**'
       - 'content/**'
       - 'e2e/**'
