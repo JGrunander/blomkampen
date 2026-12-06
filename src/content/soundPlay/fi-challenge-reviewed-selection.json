@@ -63,10 +63,14 @@
     "fi-remove-part-draft-20261122-2000-016",
     "fi-remove-part-draft-20261122-2000-019",
     "fi-remove-part-draft-20261122-2000-020",
+    "fi-remove-part-draft-20261122-2000-021",
     "fi-remove-part-draft-20261122-2000-025",
     "fi-remove-part-draft-20261122-2000-028",
     "fi-remove-part-draft-20261122-2000-029",
     "fi-remove-part-draft-20261122-2000-031",
+    "fi-remove-part-draft-20261122-2000-032",
+    "fi-remove-part-draft-20261122-2000-033",
+    "fi-remove-part-draft-20261122-2000-034",
     "fi-remove-part-draft-20261122-2000-035",
     "fi-remove-part-draft-20261122-2000-036",
     "fi-remove-part-draft-20261122-2000-037",
@@ -111,38 +115,22 @@
       "reason": "rullaluistin roller skate vs ice-skate glyph"
     },
     {
-      "id": "fi-remove-part-draft-20261122-2000-032",
-      "reason": "gondolihissi cable-car lift vs elevator image; less familiar compound"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-033",
-      "reason": "herätyskello alarm clock vs wristwatch image"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-034",
-      "reason": "sekuntikello stopwatch vs wristwatch image"
-    },
-    {
       "id": "fi-remove-part-draft-20261122-2000-039",
       "reason": "pelastusrengas lifebuoy vs tyre glyph"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-021",
-      "reason": "Excluded from #381 registry before this pass; preserve for lexical review"
     },
     {
       "id": "fi-remove-part-draft-20261122-2000-027",
       "reason": "Excluded from #381 registry before this pass; preserve for lexical review"
     }
   ],
-  "review": "AI reviewed standard Finnish initial phonemes, literal word-part boundaries, explanation, existing emoji semantics and child-familiar vocabulary. Exact source ID and options preserved. Native audio, physical iPad and child picture acceptance remain open. 2026-12-04: 10 previously parked IDs re-reviewed; replace ambiguous pictures/labels only, keep exact answers and compound boundaries. Original source blobs preserved. AI Finnish text/phoneme/semantic review; real audio/physical iPad separately open.",
+  "review": "AI reviewed standard Finnish initial phonemes, literal word-part boundaries, explanation, existing emoji semantics and child-familiar vocabulary. Exact source ID and options preserved. Native audio, physical iPad and child picture acceptance remain open. 2026-12-04: 10 previously parked IDs re-reviewed; replace ambiguous pictures/labels only, keep exact answers and compound boundaries. Original source blobs preserved. AI Finnish text/phoneme/semantic review; real audio/physical iPad separately open. 2026-12-06: four previously parked source IDs reviewed for exact compound-part deletion and generic remaining-word pictures, not compound illustrations. Original source blobs, facit, choices and existing picture mappings retained; no acoustic or physical device acceptance.",
   "counts": {
     "oddOnsetBefore": 16,
     "oddOnsetAfter": 48,
     "removePartBefore": 14,
-    "removePartAfter": 45,
+    "removePartAfter": 49,
     "previousPublishedOddOnset": 40,
-    "previousPublishedRemovePart": 43
+    "previousPublishedRemovePart": 45
   },
   "corrections": [
     {
@@ -259,5 +247,34 @@
       "answerExplanation": "Kun sanasta tulivuori poistetaan tuli, jäljelle jää vuori.",
       "originalParkingReason": "kello wristwatch may be named rannekello"
     }
-  ]
+  ],
+  "activation20261206": {
+    "baseSha": "34399f5b59f7f08c9caeab0916b2c4b17252fffc",
+    "addedIds": [
+      "fi-remove-part-draft-20261122-2000-021",
+      "fi-remove-part-draft-20261122-2000-032",
+      "fi-remove-part-draft-20261122-2000-033",
+      "fi-remove-part-draft-20261122-2000-034"
+    ],
+    "expected": {
+      "reviewedRemovePartBefore": 31,
+      "reviewedRemovePartAfter": 35,
+      "allReviewedBefore": 63,
+      "allReviewedAfter": 67,
+      "removePartBefore": 45,
+      "removePartAfter": 49,
+      "oddOnset": 48,
+      "uniqueMixedBefore": 1100,
+      "uniqueMixedAfter": 1104,
+      "rawMixedBefore": 4100,
+      "rawMixedAfter": 4104,
+      "remainingParked": 10
+    },
+    "reviewSources": [
+      "https://www.soitinasema.fi/category/494/congarummut",
+      "https://www.suomisanakirja.fi/congarumpu",
+      "https://android.googlesource.com/platform/external/cldr/+/refs/heads/upstream-release-cldr/common/annotations/fi.xml",
+      "https://www.suomisanakirja.fi/sekuntikello"
+    ]
+  }
 }
