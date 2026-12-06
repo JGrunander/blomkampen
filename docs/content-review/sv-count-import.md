@@ -41,3 +41,6 @@ Två redan aktiva, stabila käll-ID med oförändrat antal: .071 `Katten jagar g
 
 ### Återupptagen befintlig klappuppgift .188 (5 december)
 Bas `ac0a2809b76ae6caba4a6fe1a9a00358b76b1df5`; källa #535, stabilt ID `soundplay.sv.syllables.candidate.188`, ostmacka, tre hörbara vokalkärnor, synlig indelning ost|mack|a enligt befintlig ck-konvention. Tidigare AI-språkgranskad; inga nya tillgångar. Förväntat 494→495 granskade klapp-ID, 632→633 klapprundor, 632 meningar bevarade inklusive #560. Rim .038 från #536 samtestas. QA och produktion på denna kandidat återstår.
+
+### Återupptagen befintlig klappuppgift .326 (6 december)
+Bas `b662523c37c1a669ca1f93a83d7ec48568d82fc8`; källa #148/#65, stabilt ID `soundplay.sv.syllables.candidate.326`. Kakao: tre hörbara vokalkärnor, ka|ka|o (AI-språkgranskning, stöduppslag https://www.orddeling.no/sv/ord/kakao; faktisk sv-SE-röst separat). Befintlig importörs rena planfunktion på exakta main-filer i V8: 633→634 klapprundor, 632 meningar bevarade, ett proposed, noll rejected; återimport already-present och identisk expansion. 495→496 granskade käll-ID, ingen ny källrad eller media. Browserprovet kontrollerar även två synliga ka-segment och det sista o; alla tidigare prov kvar. Fyra hållna käll-ID .148/.292/.337/.354 lämnas orörda. Projekt-QA, main och liveprov kvar.
