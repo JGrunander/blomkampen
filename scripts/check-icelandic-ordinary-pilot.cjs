@@ -368,7 +368,7 @@ test('the runtime keeps 438 vocabulary rows and adds the 69 reviewed Icelandic g
   assert.equal(vocabulary.find(row => row.entryId === cucumber.baseEntryId)?.answer, 'GÚRKA');
   assert.equal(cucumber.context, 'Í grænmetiskörfunni eru tvær ___.');
   assert.deepEqual(cucumber.acceptedAnswers, ['GÚRKUR']);
-  assert.deepEqual(icelandicPilotExpansion.is[cucumber.entryId], {word:'GÚRKUR', level:'medium'});
+  assert.equal(cucumber.level, 'medium');
   for (const pair of Object.values(cucumber.pairs)) {
     for (const clue of Object.values(pair)) {
       assert.match(clue, /GÚRKA/u);
