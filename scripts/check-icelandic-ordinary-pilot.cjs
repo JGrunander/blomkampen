@@ -14,6 +14,7 @@ const baseLevels = require('../src/content/word-levels.json');
 const icelandicPilotExpansion = require('../src/content/word-levels-icelandic-pilot-expansion.json');
 const levels = {...baseLevels, is: {...baseLevels.is, ...icelandicPilotExpansion.is}};
 const { equivalentEntry, exerciseHint } = load('src/content/exercises.ts');
+const { gameplayWordLevel } = load('src/utils/wordLevels.ts');
 const grammarSources = [
   '05', '10', '12', '16', '21',
 ].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
@@ -379,6 +380,12 @@ test('the runtime keeps 438 vocabulary rows and adds the 68 reviewed Icelandic g
     const source = compatibleSource[index];
     assert.equal(row.answer, source.displayWord);
     assert.equal(row.level, source.level);
+    assert.equal(gameplayWordLevel({
+      entryId: row.entryId,
+      word: row.answer,
+      exerciseType: row.exerciseType,
+      categoryIds: row.categoryIds,
+    }, 'is'), source.level, row.entryId);
     assert.equal(row.partOfSpeech, source.partOfSpeech);
     assert.equal(row.swedishId, undefined);
     assert.equal(row.swedishAnswer, undefined);
