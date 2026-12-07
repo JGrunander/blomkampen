@@ -24,7 +24,7 @@ const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef, useId } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
-import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, Volume2, VolumeOff, Settings, ChevronDown } from "lucide-react";
+import { Search, ArrowLeft, LayoutGrid, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, Volume2, VolumeOff, Settings, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
@@ -1592,6 +1592,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               }} />}
 {!sharedExercise && <GameCategorySelector
                 reduced={!!sharedEdition}
+                allWordsTriggerLabel={gameText(language, "Välj träning", "Choose practice", "Изабери вежбу")}
                 signShareDefaults={{ withoutFailure: signWithoutFailure, maxWrong: maxWrongGuesses }}
                 language={language}
                 hintLanguage={hintLanguage}
@@ -1630,6 +1631,32 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                       ? gameText(language, "🔤 Alfabet", "🔤 Alphabet", "🔤 Азбука")
                       : gameText(language, "🤟 Vanliga tecken", "🤟 Common signs", "🤟 Уобичајени знакови")}
                 </span>
+              )}
+              {!soundPlay && availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && (
+                <label className="bornholm-picker-pill bornholm-mode-trigger relative ring-2 ring-purple-700 focus-within:ring-offset-2">
+                  <LayoutGrid size={18} aria-hidden="true" className="shrink-0" />
+                  <span className="flex min-w-0 flex-col items-start leading-tight" aria-hidden="true">
+                    <span className="text-[10px] font-normal">{gameText(language, "Välj tema", "Choose theme", "Изабери тему")}</span>
+                    <span>{wordFilter.signTheme ?? gameText(language, "Alla teman", "All themes", "Све теме")}</span>
+                  </span>
+                  <ChevronDown aria-hidden="true" className="bornholm-picker-chevron" />
+                  <select
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    aria-label={gameText(language, "Välj tema", "Choose theme", "Изабери тему")}
+                    value={wordFilter.signTheme ?? ''}
+                    onChange={event => {
+                      const value = event.currentTarget.value;
+                      const signTheme = commonSignThemes.find(theme => theme === value);
+                      cancelSpeech();
+                      handleWordFilterChange({ ...wordFilter, signTheme }, true);
+                    }}
+                  >
+                    <option value="">{gameText(language, "Alla teman", "All themes", "Све теме")}</option>
+                    {commonSignThemes.filter(theme => availableSignThemes.has(theme)).map(theme => (
+                      <option key={theme} value={theme}>{theme}</option>
+                    ))}
+                  </select>
+                </label>
               )}
               {sharedExercise ? (
                 <button type="button" className="category-picker-trigger" onClick={() => {
@@ -1716,26 +1743,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
         {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
-          {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && (
-            <label className="relative z-50 mb-1 flex items-center gap-2 text-sm font-bold text-purple-950">
-              Tema
-              <select
-                className="min-h-11 rounded-full border border-purple-200 bg-white px-3 text-purple-950"
-                value={wordFilter.signTheme ?? ''}
-                onChange={event => {
-                  const value = event.currentTarget.value;
-                  const signTheme = commonSignThemes.find(theme => theme === value);
-                  cancelSpeech();
-                  handleWordFilterChange({ ...wordFilter, signTheme }, true);
-                }}
-              >
-                <option value="">Alla tecken</option>
-                {commonSignThemes.filter(theme => availableSignThemes.has(theme)).map(theme => (
-                  <option key={theme} value={theme}>{theme}</option>
-                ))}
-              </select>
-            </label>
-          )}
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             <HintCard hideWordClass partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
