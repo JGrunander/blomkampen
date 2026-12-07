@@ -312,6 +312,7 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
    }
    await expect(page.locator('[data-game-keyboard]')).toBeVisible();
    await check();
+   if([0,9,25,26,27,28].includes(i)) await page.screenshot({path:`test-results/sign-abc-${viewport.width}-${i}-normal.png`});
    if(i===0){
     const src=await image.getAttribute('src');
     await image.click();
@@ -324,6 +325,7 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
    await page.getByRole('button',{name:'Helskärm',exact:true}).click();
    await expect(page.getByRole('button',{name:'Avsluta helskärm',exact:true})).toBeVisible();
    await check();
+   if([0,9,25,26,27,28].includes(i)) await page.screenshot({path:`test-results/sign-abc-${viewport.width}-${i}-fullscreen.png`});
    await page.getByRole('button',{name:'Avsluta helskärm',exact:true}).click();
    await page.getByRole('button',{name:'Ja',exact:true}).click();
    await expect(page.getByRole('button',{name:'Helskärm',exact:true})).toBeVisible();
@@ -348,7 +350,7 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024
    }).toBe(true);
    await check();
    const stacked = stepCount>1 && viewport.width<=480;
-   const checkSteps=async()=>{
+   const checkSteps=async(mode:'normal'|'fullscreen')=>{
     const scroll=card.getByTestId('portrait-sign-scroll');
     await expect(scroll.locator('[data-sign-step]')).toHaveCount(stepCount);
     await expect(scroll.locator('.portrait-sign-transition')).toHaveCount(stepCount-1);
@@ -367,12 +369,13 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024
       return a.top>=b.top-2&&a.bottom<=b.bottom+2&&svg.width>0&&svg.height>0;
      })).toBe(true);
      await check();
+     await page.screenshot({path:`test-results/sign-${entry}-${viewport.width}-${mode}-step${n}.png`});
     }
     const after=await keyboard.boundingBox();
     expect(after!.y).toBeCloseTo(before!.y,0);
    };
    if(stacked){
-    await checkSteps();
+    await checkSteps('normal');
     await card.getByRole('button',{name:/Förstora teckenbild|Förstora tecknet/}).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
@@ -381,11 +384,13 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024
     const inner=card.locator('img');
     const image=await card.evaluate(el=>el.tagName==='IMG')?card:inner;
     await expect.poll(()=>image.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+    await page.screenshot({path:`test-results/sign-${entry}-${viewport.width}-normal.png`});
    }
    await page.getByRole('button',{name:'Helskärm',exact:true}).click();
    await expect(page.getByRole('button',{name:'Avsluta helskärm',exact:true})).toBeVisible();
    await check();
-   if(stacked)await checkSteps();
+   if(stacked)await checkSteps('fullscreen');
+   else await page.screenshot({path:`test-results/sign-${entry}-${viewport.width}-fullscreen.png`});
   });
  }
 }
