@@ -20,6 +20,9 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   const infoButton=page.getByRole('button',{name:'Om Blomkampen',exact:true});
   const info=await infoButton.boundingBox();
   expect(info!.y+info!.height).toBeLessThan(title!.y);
+  expect(info!.y).toBeGreaterThanOrEqual(0);
+  expect(info!.x).toBeGreaterThanOrEqual(0);
+  expect(info!.x+info!.width).toBeLessThanOrEqual(viewport.width);
   expect(info!.width).toBeLessThanOrEqual(21);
   expect(Math.abs(info!.x+info!.width-(title!.x+title!.width))).toBeLessThan(info!.width);
   await infoButton.click();
