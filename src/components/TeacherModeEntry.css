@@ -19,56 +19,47 @@
 
 .teacher-entry-choices.teacher-entry-choices {
   grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 100%;
-  max-height: 60dvh;
+  width: 13rem;
   gap: 6px;
   padding: 8px;
-  border: 1px solid hsl(var(--border));
+  border: 1px solid #e4dcc8;
   border-radius: 20px;
   background: hsl(var(--background));
-  box-shadow: 0 3px 12px rgb(0 0 0 / .18);
+  box-shadow: 0 3px 8px rgb(0 0 0 / .12);
 }
-.word-game-shell .title-menu-group:has(.teacher-entry-choices) {
-  z-index: 110;
-}
-.word-game-shell .title-menu-group > [data-radix-popper-content-wrapper]:has(> .teacher-entry-choices) {
-  position: absolute !important;
-  inset: auto 0 auto auto !important;
-  top: 100% !important;
-  transform: none !important;
-  width: min(38%, 160px);
-  min-width: 0 !important;
-  z-index: 11000 !important;
-}
+
 .teacher-entry-choices.teacher-entry-choices > :is(button, a) {
-  min-height: 38px;
+  min-height: 44px;
   padding: .5rem .65rem;
   border-radius: 1rem;
   box-shadow: none;
   font-size: .9rem;
 }
+
 .teacher-entry-choices.teacher-entry-choices svg {
   width: 18px;
   height: 18px;
 }
-@media (min-width: 1024px) {
-  .word-game-shell .title-menu-group > [data-radix-popper-content-wrapper]:has(> .teacher-entry-choices) {
-    top: clamp(82px, 8.5vw, 112px) !important;
-    width: 192px;
-    max-width: 192px;
+
+@media (min-width: 1100px) {
+  .teacher-entry-choices.teacher-entry-choices {
+    position: relative;
+    left: calc(100% + 12px);
   }
 }
+
 @media (max-width: 767px) {
   .teacher-entry-choices.teacher-entry-choices {
-    padding: 8px;
-    border-radius: 1rem;
+    width: 9.5rem;
+    padding: 6px;
   }
+
   .teacher-entry-choices.teacher-entry-choices > :is(button, a) {
     gap: .35rem;
     padding: .45rem .4rem;
     font-size: .8rem;
   }
+
   .teacher-entry-choices.teacher-entry-choices svg {
     width: 15px;
     height: 15px;

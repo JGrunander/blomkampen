@@ -41,7 +41,7 @@ export function TeacherModeEntry({ language, colors, onInfoOpenChange }: {
      <span aria-hidden="true" className="teacher-flower-letter">{Array.from(label)[0]}</span>
     </button>
    </Popover.Trigger>
-   <Popover.Portal container={triggerRef.current?.closest<HTMLElement>('.title-menu-group') ?? undefined}>
+   <Popover.Portal>
     <Popover.Content className="teacher-entry-choices" side="bottom" align="end" sideOffset={8} collisionPadding={12}
      onCloseAutoFocus={event => { if (openingHelp.current) { event.preventDefault(); openingHelp.current = false; } }}>
      <button type="button" className="teacher-entry-info" onClick={() => openHelp('text')}><InfoSymbol className="teacher-info-symbol" /><span>{copy.title}</span><ChevronRight aria-hidden="true" className="teacher-entry-chevron" /></button>
