@@ -38,8 +38,8 @@ test('settings show the active game and the exercise opened by the beginner shor
   const overlay = page.locator('[data-game-settings-overlay]');
 
   await settings.click();
-  await expect(overlay.getByRole('heading', {name: 'Blomkampen', exact: true})).toBeVisible();
-  await overlay.getByRole('button', {name: 'Alla ord', exact: true}).click();
+  await expect(overlay.getByRole('button', {name: 'Alla ord', exact: true})).toBeVisible();
+  await overlay.getByRole('button', {name: 'Blomkampen', exact: true}).click();
   const categories = page.getByRole('dialog');
   await categories.getByRole('radio', {name: 'Blomkampen för nybörjare'}).click();
   await categories.locator('.category-picker-apply').click();

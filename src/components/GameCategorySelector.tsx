@@ -6,7 +6,7 @@ import CategoryLabel from './CategoryLabel';
 import {soundCategoryOptions, soundCategorySelectionKey, type SoundCategorySelection} from './SoundPlayModePicker';
 import ShareCategories from './ShareCategories';
 import {selectionIds, type SharedSignSettings} from '@/utils/categorySharing';
-import {Fragment, useId, useMemo, useState} from 'react';
+import {Fragment, useId, useMemo, useRef, useState} from 'react';
 import {ArrowDown, ArrowRight, Check, ChevronDown, Puzzle, Search, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
@@ -27,6 +27,8 @@ const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
 function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerActive,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
+ const categoryTrigger = useRef<HTMLButtonElement>(null);
+ const openedFromCategory = useRef(false);
  const [query,setQuery]=useState('');
  const [shareOpen,setShareOpen]=useState(false);
  const shareHeadingId = useId();
@@ -89,9 +91,33 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerAct
     </section>
  );
  return <Dialog.Root open={open} onOpenChange={changeOpen}>
-  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger"><span>{soundPlay ? soundPlayName : <CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/>}</span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
+  <Dialog.Trigger asChild>
+   <button type="button" className="category-picker-trigger">
+    <span>{soundPlay ? soundPlayName : language === 'sv' ? 'Blomkampen' : gameTitles[language]}</span>
+    <ChevronDown size={16} aria-hidden="true"/>
+   </button>
+  </Dialog.Trigger>
+  {!soundPlay && (
+   <button ref={categoryTrigger} type="button" className="category-picker-trigger category-picker-active-category"
+    aria-haspopup="dialog" aria-expanded={open && openedFromCategory.current}
+    onClick={() => {
+     openedFromCategory.current = true;
+     changeOpen(true);
+    }}>
+    <span><CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span>
+    <ChevronDown size={16} aria-hidden="true"/>
+   </button>
+  )}
   <Dialog.Portal>
-   <Dialog.Content className="category-picker-panel" style={{position: "fixed", inset: 0, margin: "auto", height: "fit-content"}}>
+   <Dialog.Content className="category-picker-panel" style={{position: "fixed", inset: 0, margin: "auto", height: "fit-content"}}
+    onCloseAutoFocus={event => {
+     if (!openedFromCategory.current) return;
+     openedFromCategory.current = false;
+     if (categoryTrigger.current?.getClientRects().length) {
+      event.preventDefault();
+      categoryTrigger.current.focus();
+     }
+    }}>
    <div className="category-picker-head"><div><Dialog.Title>{text.title}</Dialog.Title><Dialog.Description className={reduced ? 'sr-only' : undefined}>{reduced ? text.title : text.subtitle}</Dialog.Description></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
    <div className="category-picker-scroll">
     <div className="category-picker-all" role="radiogroup" aria-label={text.title}>{[...(onSoundPlay?[{id:'sound',active:draftSoundPlay&&!draftSoundCustom&&!draftBeginner,title:soundPlayName,notice:local?.ui[5] ?? (language==='en'?'Listen and choose the matching picture.':'Lyssna och välj bilden som passar.'),activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(false);setDraftBeginner(false);setCustom(false);}}]:[]), ...(onSoundCategories&&soundOptions.length?[{id:'sound-custom',active:draftSoundPlay&&draftSoundCustom,title:soundCustomLabel,notice:'',activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(true);setDraftBeginner(false);setCustom(false);}}]:[]), ...(showBeginner ? [{id:'beginner',active:draftSoundPlay&&draftBeginner,title:beginnerLabel,notice:language === 'sv' ? 'Ord med tre bokstäver' : 'Three-letter words',activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(false);setDraftBeginner(true);setCustom(false);}}] : []), {id:'all',active:!draftSoundPlay&&!custom&&!shuffle,title:text.all,notice:text.allNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft({type:'all'});}}, ...(!reduced ? [{active:!draftSoundPlay&&shuffle,title:text.themeMode,notice:text.themeNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft(shuffleThemes);}}] : []), {id:'custom',active:!draftSoundPlay&&custom,title:reduced && language === 'sv' ? 'Välj en kategori inom Alla ord' : text.multiple,notice:reduced && language === 'sv' ? 'Träna på en eller flera kategorier av vanliga ord.' : text.trainingNotice,activate:()=>{setDraftSoundPlay(false);if(!custom)setDraft({type:'all'});setCustom(true);}}].map((mode,index)=>{
