@@ -75,7 +75,7 @@ for (const route of ['/?lang=fi', '/dela/spraklekar?lang=fi']) {
       const beforeReplay = (await spokenCalls(page)).length;
       await sound.getByRole('button',{name:mode==='sentence'?'Kuuntele lause':'Kuuntele sana',exact:true}).click();
       await expect.poll(async () => (await spokenCalls(page)).length).toBeGreaterThan(beforeReplay);
-      await expect.poll(async () => normal((await spokenCalls(page)).at(-1)?.text ?? '')).toBe(normal(task.spokenPrompt));
+      await expect.poll(async () => normal((await spokenCalls(page)).at(-1)?.text ?? '')).toBe(normal(heading+' … '+task.spokenPrompt));
       const tap = sound.locator('.sound-play-count-tap');
       const check = sound.getByRole('button',{name:'Tarkista vastaus',exact:true});
       const wrong = task.answer === 1 ? 2 : 1;
