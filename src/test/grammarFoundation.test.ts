@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import {describe,it,expect} from 'vitest';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {buildCategoryMenu} from '@/content/categoryMenu';
@@ -39,21 +40,24 @@ describe('language-specific grammar foundation',()=>{
   expect(wordMatchesFilter(words.find(w=>w.entryId===entry('ko','나중에').entryId)!,{type:'wordclass',wordClass:'adverb'})).toBe(false);
  });
  it('labels every reviewed unit and separates recall from sentence completion',()=>{
-  const reviewed=publishedCatalog.entries.filter(e=>e.entryId.startsWith('wordclass.')||e.entryId.startsWith('wordclass.foundation.'));
+  const reviewed = publishedCatalog.entries.filter(entry => entry.entryId.startsWith('wordclass.'));
   expect(reviewed.length).toBeGreaterThanOrEqual(4103);
-  for(const e of reviewed){
-   for(const language of languages){
-    expect(partOfSpeechLabel(e.partOfSpeech,language),e.entryId).toBeTruthy();
-    const clue=exerciseHint(publishedCatalog,e,language);
-    expect(clue?.hint,e.entryId).toBeTruthy();expect(clue?.vagueHint,e.entryId).toBeTruthy();
-    expect(clue?.hint).not.toBe(clue?.vagueHint);
-    if(e.practiceKind==='sentence-completion'){
-     expect(e.exercisePrompt).not.toBe('___');
-     expect(clue?.hint.endsWith('\n'+e.exercisePrompt)).toBe(true);
-     expect(clue?.vagueHint?.endsWith('\n'+e.exercisePrompt)).toBe(true);
+  for (const entry of reviewed) {
+   const completesSentence = entry.exercisePrompt !== '___';
+   assert.equal(entry.practiceKind, completesSentence ? 'sentence-completion' : 'word-recall', entry.entryId);
+   const sentenceSuffix = '\n' + entry.exercisePrompt;
+   for (const language of languages) {
+    const context = `${entry.entryId} (${language})`;
+    assert.ok(partOfSpeechLabel(entry.partOfSpeech, language), `${context}: missing word-class label`);
+    const clue = exerciseHint(publishedCatalog, entry, language);
+    assert.ok(clue?.hint, `${context}: missing direct hint`);
+    assert.ok(clue.vagueHint, `${context}: missing vague hint`);
+    assert.notEqual(clue.hint, clue.vagueHint, `${context}: identical hints`);
+    if (completesSentence) {
+     assert.ok(clue.hint.endsWith(sentenceSuffix), `${context}: direct hint is missing the sentence prompt`);
+     assert.ok(clue.vagueHint.endsWith(sentenceSuffix), `${context}: vague hint is missing the sentence prompt`);
     }
    }
-   expect(e.practiceKind).toBe(e.exercisePrompt==='___'?'word-recall':'sentence-completion');
   }
  });
  it('keeps companionship distinct from instrumental use on every clue language',()=>{

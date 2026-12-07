@@ -7,12 +7,15 @@ const saved = require('../content/source/icelandic-food-plurals-grammar-20261203
 const parent = require('../content/source/icelandic-food-plurals-parent-20261203.json');
 const { vocabulary, grammar } = compileIcelandicFoodPluralsDraft(bank);
 
-test('compiles the twelve saved exercises with original IDs and thirteen clue languages', () => {
+test('compiles the saved food-plural exercises with original IDs and thirteen clue languages', () => {
   assert.deepEqual(grammar.entries.map(entry => entry.entryId), [
     'is.grammar.137.07', 'is.grammar.188.02', 'is.grammar.189.09', 'is.grammar.189.11',
     'is.grammar.190.02', 'is.grammar.205.02', 'is.grammar.205.04', 'is.grammar.205.05',
     'is.grammar.32.24', 'is.grammar.33.06', 'is.grammar.33.16', 'is.grammar.33.17',
+    'is.ordinary.24.12',
   ]);
+  assert(candidateAnswerMatches(grammar, 'is.ordinary.24.12', 'GÚRKUR'));
+  assert(!candidateAnswerMatches(grammar, 'is.ordinary.24.12', 'GÚRKA'));
   assert.equal(grammar.clueLocales.length, 13);
   for (const row of saved.rows) {
     const entry = grammar.entries.find(candidate => candidate.entryId === row.entryId);
