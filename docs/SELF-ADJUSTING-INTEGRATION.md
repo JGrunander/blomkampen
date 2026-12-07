@@ -23,6 +23,7 @@ node scripts/integration-adjustment.cjs path/to/manifest.json
 
 - `integrate`: main och beroenden är oförändrade, manifestet stämmer och alla obligatoriska testbevis gäller exakt head.
 - `rebase-and-retest`: main eller ett beroende har ändrats, eller testbeviset gäller annan SHA. Blocket parkeras inte; det ombaseras säkert och testas på den nya exakta kandidaten.
+- `await-checks` betyder att obligatoriska kontroller för aktuell kandidat väntar på resultat. Återuppta de väntande jobben via deras sparade jobb-ID och läs av status igen före integration.
 - `park-block`: samma fil har ändrats i kandidaten och main. Endast blocket parkeras med ägare och återupptagningsvillkor; oberoende filer redovisas separat.
 - `block-regression`: ett godkänt ID saknas, ett icke godkänt ID har tillkommit eller ett obligatoriskt test saknas/misslyckas. Testförväntningar sänks aldrig till faktiskt utfall.
 

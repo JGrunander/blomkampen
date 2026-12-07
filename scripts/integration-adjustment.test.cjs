@@ -131,6 +131,40 @@ test('unchanged dependencies and complete exact-head evidence are reusable', () 
   assert.equal(result.parked, null);
 });
 
+test('waiting required checks prevent integration without reporting a failure', () => {
+  const result = analyzeIntegration(fixture({tests: [
+    {id: 'content', sha: SHA.head, status: 'queued'},
+    {id: 'production', sha: SHA.head, status: 'in_progress'},
+  ]}));
+  assert.equal(result.action, 'await-checks');
+  assert.deepEqual(result.reasons, ['required-check-pending']);
+  assert.deepEqual(result.checks.pending, ['content', 'production']);
+  assert.deepEqual(result.checks.failed, []);
+  assert.deepEqual(result.checks.reusable, []);
+  assert.equal(result.parked, null);
+});
+
+test('waiting checks on an older SHA still require a fresh candidate check', () => {
+  const result = analyzeIntegration(fixture({tests: [
+    {id: 'content', sha: SHA.head, status: 'success'},
+    {id: 'production', sha: SHA.base, status: 'in_progress'},
+  ]}));
+  assert.equal(result.action, 'rebase-and-retest');
+  assert.deepEqual(result.checks.stale, ['production']);
+  assert.deepEqual(result.checks.reusable, []);
+});
+
+test('waiting does not hide a different required check failure', () => {
+  const result = analyzeIntegration(fixture({tests: [
+    {id: 'content', sha: SHA.head, status: 'queued'},
+    {id: 'production', sha: SHA.head, status: 'failure'},
+  ]}));
+  assert.equal(result.action, 'block-regression');
+  assert.deepEqual(result.checks.pending, ['content']);
+  assert.deepEqual(result.checks.failed, ['production']);
+  assert.deepEqual(result.checks.reusable, []);
+});
+
 test('rejects duplicate or outcome-shaped expected manifests', () => {
   assert.throws(() => analyzeIntegration(fixture({
     expectedManifest: {ids: ['is.grammar.10.01', 'is.grammar.10.01'], net: 2},
