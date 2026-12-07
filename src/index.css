@@ -2223,7 +2223,8 @@ button[data-undo-glow="true"] > svg {
     inset: -8px;
     border-radius: 50%;
   }
-  .word-game-shell .title-menu-group { row-gap: 2px; flex-shrink: 0; }
+  .word-game-shell .title-menu-group { row-gap: 0; flex-shrink: 0; }
+  .word-game-shell .title-menu-group .menu-row { margin-block: 0; }
   .word-game-shell .game-title-row {
     /* Reserve the badge's own height rather than moving it into the title. */
     padding-top: max(10px, env(safe-area-inset-top));
@@ -2266,9 +2267,9 @@ button[data-undo-glow="true"] > svg {
     container: portrait-word-upper / size;
   }
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
-    --portrait-flower-scale: .5;
+    --portrait-flower-scale: .46;
     min-height: 0;
-    padding-block: .375rem;
+    padding-block: .125rem;
   }
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
     --portrait-settings-scale: 1;
@@ -2290,12 +2291,12 @@ button[data-undo-glow="true"] > svg {
   }
   @container portrait-word-upper (max-height: 245px) {
     .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
-      --portrait-flower-scale: .42;
+      --portrait-flower-scale: .43;
     }
   }
   @container portrait-word-upper (max-height: 190px) {
     .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
-      --portrait-flower-scale: .35;
+      --portrait-flower-scale: .39;
     }
   }
   .word-game-shell .hint-flower-group > .hint-shell.hint-shell {
@@ -2330,9 +2331,14 @@ button[data-undo-glow="true"] > svg {
     width: 100%;
     max-width: none;
   }
-  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > button:first-child {
-    min-height: 51px;
-    font-size: 1.25rem;
+  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > :first-child {
+    min-height: clamp(51px, 7.5dvh, 58px);
+    font-size: 1.35rem;
+  }
+  .word-game-shell[data-fullscreen][data-size-mode="auto"]
+    [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > :first-child {
+    min-height: clamp(54px, 8dvh, 62px);
+    font-size: 1.4rem;
   }
 }
 
@@ -2360,7 +2366,7 @@ button.round-graphite:hover { background: #373841; color: white; }
     margin-block-start: 0;
   }
   .word-game-shell[data-size-mode="auto"] .main-keyboard-controls {
-    padding-block: clamp(18px, 3dvh, 26px);
+    padding-block: 6px;
   }
 }
 
@@ -2426,4 +2432,71 @@ button.round-graphite:hover { background: #373841; color: white; }
     height: calc(256px * var(--common-sign-flower-scale));
   }
   .word-game-shell .sign-flower-row:has(> .common-sign-card) .game-flower-scale.game-flower-scale { top: 0; }
+}
+
+/* Unified portrait auto layout: reserve header and keyboard before sizing artwork. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .game-content.game-content:has([data-game-keyboard]) {
+    height: var(--game-anchor-height, 100dvh);
+    min-height: 0;
+    box-sizing: border-box;
+    justify-content: flex-start;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .game-content:has([data-game-keyboard]) > :is(.title-menu-group, .word-game-play-area, [data-testid="flower-word-class"]) { flex-shrink: 0; }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .hint-flower-group:has(.sign-flower-row > :is(.sign-character,.common-sign-card)) {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    container: portrait-artwork / size;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row.sign-flower-row:has(> :is(.sign-character,.common-sign-card)) {
+    --artwork-flower-scale: .5;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    width: 96%;
+    margin: 0 auto;
+    gap: 4px;
+    flex-shrink: 0;
+    max-height: 100cqh;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row > :is(.sign-character,.common-sign-card) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 2px;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row :is(.common-sign-card-image,[data-testid="hand-alphabet-letter"]) {
+    display: block;
+    width: 100%;
+    height: min(165px, max(1px, calc(100cqh - 12px)));
+    object-fit: contain;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row > .flower-canvas-wrap.sign-flower-wrap {
+    position: relative;
+    width: calc(192px * var(--artwork-flower-scale));
+    height: calc(256px * var(--artwork-flower-scale));
+    margin: 0;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row .game-flower-scale.game-flower-scale {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scale(var(--artwork-flower-scale));
+    transform-origin: top left !important;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row > .word-help-slot:empty { display: none; }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row .sign-pose-preview {
+    max-width: min(100%, max(1px, calc(100cqh - 38px)));
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row .sign-pose-navigation > button { height: 28px; min-height: 28px; }
+}
+
+@media (max-width:480px) and (orientation:portrait) {
+  @container portrait-artwork (max-height:160px) { .word-game-shell[data-size-mode="auto"] .sign-flower-row.sign-flower-row { --artwork-flower-scale: .43; } }
+  @container portrait-artwork (max-height:120px) { .word-game-shell[data-size-mode="auto"] .sign-flower-row.sign-flower-row { --artwork-flower-scale: .32; } }
+  @container portrait-artwork (max-height:85px) { .word-game-shell[data-size-mode="auto"] .sign-flower-row.sign-flower-row { --artwork-flower-scale: .22; } }
 }
