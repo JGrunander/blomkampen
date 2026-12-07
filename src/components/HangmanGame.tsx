@@ -29,6 +29,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
+import { useSmallSignScreen } from "./ThreeStepSign";
 import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
@@ -734,6 +735,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const buildingId = currentWord.exerciseType === 'building-image' ? (currentWord.requiredMediaId ?? currentWord.entryId?.replace(/\.[^.]+$/, '')) : undefined;
   const buildingImage = buildingId ? buildingMedia[buildingId] : undefined;
   const characterId = portraitIdForMedia(currentWord.requiredMediaId) ?? (currentWord.exerciseType === "character-image" ? portraitIdForEntry(currentWord.entryId) : undefined);
+  const compactSign = useSmallSignScreen() && currentWord.category.includes("Teckenspråk Vanliga");
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
   const useWordMistakeMode = !isCurrentWordSpecial && !useSharedMistakeMode;
   const withoutFailure = useNoMistakesToggle ? signWithoutFailure
@@ -1623,7 +1625,27 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={value => { setToddlerInputMode(value); setMobileGameSettingsOpen(false); }}
               />}
-              {sharedExercise && isSignCategory && (
+              {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && (
+            <label className="relative z-50 mb-1 flex items-center gap-2 text-sm font-bold text-purple-950">
+              Tema
+              <select
+                className="min-h-11 rounded-full border border-purple-200 bg-white px-3 text-purple-950"
+                value={wordFilter.signTheme ?? ''}
+                onChange={event => {
+                  const value = event.currentTarget.value;
+                  const signTheme = commonSignThemes.find(theme => theme === value);
+                  cancelSpeech();
+                  handleWordFilterChange({ ...wordFilter, signTheme }, true);
+                }}
+              >
+                <option value="">Alla tecken</option>
+                {commonSignThemes.filter(theme => availableSignThemes.has(theme)).map(theme => (
+                  <option key={theme} value={theme}>{theme}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {sharedExercise && isSignCategory && (
                 <span className="category-picker-trigger" style={{ cursor: "default" }}>
                   {wordFilter.type === "multi"
                     ? gameText(language, "Teckenspråk", "Sign language", "Знаковни језик")
@@ -1717,29 +1739,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
         {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
-          {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && (
-            <label className="relative z-50 mb-1 flex items-center gap-2 text-sm font-bold text-purple-950">
-              Tema
-              <select
-                className="min-h-11 rounded-full border border-purple-200 bg-white px-3 text-purple-950"
-                value={wordFilter.signTheme ?? ''}
-                onChange={event => {
-                  const value = event.currentTarget.value;
-                  const signTheme = commonSignThemes.find(theme => theme === value);
-                  cancelSpeech();
-                  handleWordFilterChange({ ...wordFilter, signTheme }, true);
-                }}
-              >
-                <option value="">Alla tecken</option>
-                {commonSignThemes.filter(theme => availableSignThemes.has(theme)).map(theme => (
-                  <option key={theme} value={theme}>{theme}</option>
-                ))}
-              </select>
-            </label>
-          )}
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
-            <HintCard hideWordClass partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
+            <HintCard signAction={compactSign && !gameOver && isCurrentWordSpecial ? <SignLanguageCharacter key={currentWord.word} word={currentWord.word} category={currentWord.category} visible actionLabel={gameText(language,"Visa bild","Show image","Прикажи слику")} /> : undefined} hideWordClass partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
               lyricPrompt={currentWord.exerciseType==='nursery-lyric'?renderLyricGap(currentWord.lyricPrompt,currentWord.word,guessedLetters,gameOver):undefined}
               lyricSongTitle={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricSongTitle:undefined}
               lyricLanguage={inputLanguage}
@@ -1761,7 +1763,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
-            <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
+            <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!compactSign && !gameOver && isCurrentWordSpecial} />
             {(buildingImage || characterId) && <div aria-hidden="true" className="w-[5.5rem] shrink-0 sm:w-28 md:w-36 lg:w-44" />}
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
             {isGeographyQuestion && geographyViewMode && (() => {

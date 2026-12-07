@@ -27,6 +27,7 @@ const clueLabels = {
 } as const;
 
 interface HintCardProps {
+  signAction?: React.ReactNode;
   partOfSpeech?: string;
   characterId?: PortraitId;
   lyricPrompt?: string;
@@ -48,7 +49,7 @@ interface HintCardProps {
   compactLandscape?: boolean;
 }
 
-const HintCard = ({ 
+const HintCard = ({ signAction, 
   hint, partOfSpeech, geoEntityId, characterId, lyricPrompt, lyricSongTitle, lyricLanguage,
   category, categoryId,
   language = "sv", 
@@ -252,6 +253,7 @@ const HintCard = ({
           </p>
         </div>
       )}
+      {signAction && <div className="flex w-full justify-end px-2 pb-1 pt-1">{signAction}</div>}
     </motion.div>
   );
 };

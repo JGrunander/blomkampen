@@ -6,6 +6,7 @@ import { handAlphabetCell } from '@/content/handAlphabet';
 type ZoomableSignImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   title: string;
   zoomAlt: string;
+  action?: React.ReactElement;
   triggerClassName?: string;
   zoomImageClassName?: string;
   compactZoom?: boolean;
@@ -13,17 +14,17 @@ type ZoomableSignImageProps = ImgHTMLAttributes<HTMLImageElement> & {
 };
 
 // Keep the game mounted. The portal avoids clipping by the scaled game frame.
-export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', zoomImageClassName = '', compactZoom = false, zoomImageStyle, ...imageProps}: ZoomableSignImageProps) {
+export function ZoomableSignImage({action, title, zoomAlt, triggerClassName = 'w-full', zoomImageClassName = '', compactZoom = false, zoomImageStyle, ...imageProps}: ZoomableSignImageProps) {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <button type="button" aria-label="Förstora teckenbild"
+        {action ?? <button type="button" aria-label="Förstora teckenbild"
           className={'relative block cursor-zoom-in pointer-events-auto ' + triggerClassName}>
           <img {...imageProps}/>
           <span aria-hidden="true" className={`pointer-events-none absolute bottom-1 right-1 grid ${compactZoom ? "h-4 w-4" : "h-8 w-8"} place-items-center rounded-full border border-slate-300 bg-white/95 text-slate-800 shadow`}>
             <Search className={compactZoom ? "h-2.5 w-2.5" : "h-5 w-5"}/>
           </span>
-        </button>
+        </button>}
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay data-testid="sign-image-zoom-overlay" className="fixed inset-0 z-[11000] bg-black/80"/>

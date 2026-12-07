@@ -4,13 +4,17 @@ import { Dialog, DialogTrigger, DialogContent, DialogTitle } from './ui/dialog';
 
 const query = '(max-width: 599px), (max-height: 499px) and (max-width: 960px) and (pointer: coarse)';
 function subscribe(update: () => void) {
+  if (!window.matchMedia) return () => {};
   const media = window.matchMedia(query);
   media.addEventListener('change', update);
   return () => media.removeEventListener('change', update);
 }
 
-export default function ThreeStepSign({ src, mobileSrc }: { src: string; mobileSrc: string }) {
-  const small = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+export function useSmallSignScreen() {
+  return useSyncExternalStore(subscribe, () => !!window.matchMedia?.(query).matches, () => false);
+}
+export default function ThreeStepSign({ src, mobileSrc, action }: { action?: React.ReactElement; src: string; mobileSrc: string }) {
+  const small = useSyncExternalStore(subscribe, () => !!window.matchMedia?.(query).matches);
   const [step, setStep] = useState(0);
   const next = () => setStep(i => (i + 1) % 3);
   const zoom = <DialogTrigger aria-label="Förstora tecknet" className="grid size-10 border-l border-purple-100 place-items-center text-blue-700"><Search /></DialogTrigger>;
@@ -32,9 +36,9 @@ export default function ThreeStepSign({ src, mobileSrc }: { src: string; mobileS
     </>;
   }
   return <Dialog>
-    <div data-testid="word-sign-image" className="common-sign-card pointer-events-auto rounded-3xl border-2 border-purple-800 bg-white p-1 text-center">
+    {action ? <DialogTrigger asChild>{action}</DialogTrigger> : <div data-testid="word-sign-image" className="common-sign-card pointer-events-auto rounded-3xl border-2 border-purple-800 bg-white p-1 text-center">
       {small ? view(false) : <DialogTrigger aria-label="Förstora tecknet" className="w-full">{view(false)}</DialogTrigger>}
-    </div>
+    </div>}
     <DialogContent aria-describedby={undefined} className="w-[94vw] max-w-4xl rounded-3xl border-2 border-purple-800 bg-white px-2 pt-10 pb-2 text-center [&>button]:rounded-full [&>button]:border [&>button]:border-purple-800 [&>button]:p-1 [&>button]:text-purple-800">
       <DialogTitle className="sr-only">Svenskt ordtecken</DialogTitle>
       <div>{view(true)}</div>
