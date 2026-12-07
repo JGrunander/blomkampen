@@ -78,7 +78,7 @@ it('shows Språklekar on the trigger when the beginner shortcut is active', () =
  render(<GameCategorySelector language="sv" soundPlay beginnerActive onSoundCategories={vi.fn()}
   wordFilter={{type:'all'}} onWordFilterChange={vi.fn()}/>);
  fireEvent.click(screen.getByRole('button',{name:'Språklekar'}));
- expect(screen.getByRole('radio',{name:'Blomkampen för nybörjare',checked:true})).toBeVisible();
+ expect(screen.getByRole('radio',{name:'Blomkampen för nybörjare',checked:true})).toHaveAccessibleDescription('Ord med tre bokstäver');
 });
 
 it.each([false,true])('selects one or more sound categories and starts only on confirmation (reduced=%s)', reduced => {
