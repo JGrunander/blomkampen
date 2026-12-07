@@ -465,6 +465,41 @@
       "expectedNet": 163,
       "baseSha": "5abdd791d47c6e46a158cf9b49346df83ffe9068",
       "status": "Candidate 148 existing source IDs, 40 held separately; QA, merge and production pending. Subsequent 15 previously held original rows individually re-reviewed on f5f648247c57f4e9fdc6a267fe591fe3b8e2004b, 163 selected and 181 unique direct expected; 25 remain held. Candidate QA/production pending."
+    },
+    {
+      "language": "en",
+      "mode": "beginner",
+      "goal": 150,
+      "sourceFormat": "50 existing three-letter word/clue candidates; reviewed independent Easy manifest with stable IDs and exact two distractors",
+      "referenceId": "beginner.en.easy.sun",
+      "referenceRow": {
+        "id": "beginner.en.easy.sun",
+        "level": "easy",
+        "word": "SUN",
+        "clue": "The bright star that gives us light in the daytime.",
+        "incorrectKeys": [
+          "Q",
+          "X"
+        ]
+      },
+      "sourcePath": "src/content/beginnerEnglishDraft.ts",
+      "bankPath": "src/content/beginnerEnglishReviewed.json",
+      "baseBank": "src/content/beginnerWords.ts",
+      "answerRule": "3 distinct A-Z letters, Easy prefilled first, two clearly unrelated distractors. No Medium/Hard until independently reviewed.",
+      "answerOptions": "Existing shared ABC keyboard; five allowed keys; wrong feedback, undo, result and next.",
+      "assets": "Shared flower and controls; English TTS via existing speechHelper; no new clips/images.",
+      "menuQueue": "SoundPlayModePicker, WholeGameSearch, beginnerCourseDestination, BeginnerSoundPlay on / and /dela/spraklekar; shuffled without replacement.",
+      "facit": "src/content/beginnerEnglishReviewed.ts and beginnerThreeLevelPolicy.ts",
+      "tests": [
+        "src/test/beginnerWords.test.ts",
+        "src/test/beginnerKeyboardPhysical.test.tsx",
+        "src/test/newWordUndo.test.tsx",
+        "e2e/svBeginnerActivation.spec.ts"
+      ],
+      "status": "Candidate: 50 previously authored English Easy words individually AI reviewed, 16 clues clarified, 0 newly authored targets. Candidate required QA and production verification pending; Medium/Hard and acoustic/physical iPad open.",
+      "runtimeCountAtBase": 0,
+      "expectedNewIds": 50,
+      "baseSha": "0cd7593b90e2ab2250ef83b05a1ccb2f83c4b680"
     }
   ]
 }

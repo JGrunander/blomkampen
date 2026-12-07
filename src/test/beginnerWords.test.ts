@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { beginnerChoices, beginnerSwedishWords, beginnerCourseDestination } from "@/content/beginnerWords";
+import { beginnerChoices, beginnerSwedishWords, beginnerCourseDestination, beginnerWords } from "@/content/beginnerWords";
 
+import { beginnerEnglishDraft } from "@/content/beginnerEnglishDraft";
+import manifest from "@/content/beginnerEnglishReviewed.json";
+import { reviewedEnglishBeginnerWords, reviewedEnglishBeginnerIds } from "@/content/beginnerEnglishReviewed";
+import { beginnerVisibleKeys, firstLetterRevealed } from "@/content/beginnerThreeLevelPolicy";
 const alphabet = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ");
 
 describe("Blomkampen nybörjare – Swedish source integrity", () => {
@@ -62,9 +66,29 @@ describe("Blomkampen nybörjare – Swedish source integrity", () => {
 describe("Bornholmslek – final guided course destination", () => {
   it("goes to Blomkampen nybörjare only when a reviewed language bank is enabled", () => {
     expect(beginnerCourseDestination("sv")).toBe("beginner");
-    for (const locale of ["en","fi","nb","da","es","fr","de","sr","zh-Hans","ja","ko"] as const) {
+    expect(beginnerCourseDestination("en")).toBe("beginner");
+    for (const locale of ["fi","nb","da","es","fr","de","sr","zh-Hans","ja","ko"] as const) {
       expect(beginnerCourseDestination(locale)).toBe("all");
     }
   });
 });
 
+
+describe("Reviewed English Easy beginner activation", () => {
+  it("preserves all 50 authored source targets and exactly the independent reviewed ID manifest", () => {
+    expect(beginnerWords.en).toBe(reviewedEnglishBeginnerWords);
+    expect(reviewedEnglishBeginnerWords.map(row => row.word)).toEqual(beginnerEnglishDraft.map(row => row.word));
+    expect(reviewedEnglishBeginnerIds).toEqual(manifest.rows.map(row => row.id));
+    expect(new Set(reviewedEnglishBeginnerIds).size).toBe(50);
+    expect(new Set(reviewedEnglishBeginnerWords.map(row => row.clue)).size).toBe(50);
+    for (const row of reviewedEnglishBeginnerWords) {
+      expect(row.level).toBe("easy");
+      expect([...firstLetterRevealed(row)]).toEqual([row.word[0]]);
+      expect(row.clue.toUpperCase()).not.toContain(row.word);
+      const keys = [...beginnerVisibleKeys(row)];
+      expect(keys).toHaveLength(5);
+      expect(keys.every(key => /^[A-Z]$/.test(key))).toBe(true);
+      expect(keys.filter(key => !row.word.includes(key))).toEqual([...row.incorrectKeys]);
+    }
+  });
+});

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { beginnerEnglishDraft } from "@/content/beginnerEnglishDraft";
-import { beginnerChoices } from "@/content/beginnerWords";
+import { reviewedEnglishBeginnerWords } from "@/content/beginnerEnglishReviewed";
+import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
 
 const alphabet = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
 
@@ -30,9 +31,11 @@ describe("Blomkampen nybörjare – independent English draft, NOT playable", ()
   });
 
   it("keeps this bank unpublished until native voice and language acceptance", () => {
-    // The public registry deliberately contains only the approved Swedish bank.
-    // This test does not imply that the English words have passed TTS or child testing.
+    // Historical draft stays separate from the independently AI-reviewed runtime bank.
+    // Actual TTS/physical iPad acceptance is still separate from language acceptance.
     expect(beginnerEnglishDraft).toHaveLength(50);
+    expect(beginnerWords.en).not.toBe(beginnerEnglishDraft);
+    expect(beginnerWords.en).toBe(reviewedEnglishBeginnerWords);
   });
 });
 
