@@ -63,7 +63,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
    await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
    const last=(await calls()).at(-1)!;
    expect(last.lang).toBe("sv-SE");
-   words=last.text.split("…").map(norm).filter(Boolean);
+   words=last.text.split("…").filter(w=>!w.includes("?")).map(norm).filter(Boolean);
    row=rows.find(r=>words.length===3&&r.options.every(w=>words.includes(w)));
    if(row)break;
    await next.click();
