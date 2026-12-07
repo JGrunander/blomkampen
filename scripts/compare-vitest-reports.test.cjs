@@ -26,6 +26,8 @@ function report(testResults) {
     numTotalTests: assertions.length,
     numFailedTests: assertions.filter(item => item.status === 'failed').length,
     numPassedTests: assertions.filter(item => item.status === 'passed').length,
+    numPendingTests: assertions.filter(item => ['pending', 'skipped'].includes(item.status)).length,
+    numTodoTests: assertions.filter(item => item.status === 'todo').length,
   };
 }
 
@@ -108,4 +110,32 @@ test('rejects an incomplete Vitest report', () => {
     ], 'pending'),
   ]));
   assert.throws(() => inventory(file, checkout), /Incomplete suite/);
+});
+
+test('rejects an unfinished test even when Vitest marks its file passed', () => {
+  const checkout = fs.mkdtempSync(path.join(os.tmpdir(), 'vitest-report-'));
+  const file = writeReport(checkout, 'pending.json', report([
+    result(path.join(checkout, 'src/test/flow.test.tsx'), [
+      { name: 'opens the exercise', status: 'passed' },
+      { name: 'advances to the next task', status: 'pending' },
+    ], 'passed'),
+  ]));
+  assert.throws(() => inventory(file, checkout), /Incomplete test in .*advances to the next task/);
+});
+
+test('accepts completed reports with explicit skipped and todo tests and checks their counts', () => {
+  const checkout = fs.mkdtempSync(path.join(os.tmpdir(), 'vitest-report-'));
+  const complete = report([
+    result(path.join(checkout, 'src/test/flow.test.tsx'), [
+      { name: 'opens the exercise', status: 'passed' },
+      { name: 'skips a test', status: 'skipped' },
+      { name: 'records a todo', status: 'todo' },
+    ], 'passed'),
+  ]);
+  assert.doesNotThrow(() => inventory(writeReport(checkout, 'complete.json', complete), checkout));
+
+  const wrongSkipped = { ...complete, numPendingTests: 0 };
+  const wrongTodo = { ...complete, numTodoTests: 0 };
+  assert.throws(() => inventory(writeReport(checkout, 'wrong-skipped.json', wrongSkipped), checkout), /Skipped test count/);
+  assert.throws(() => inventory(writeReport(checkout, 'wrong-todo.json', wrongTodo), checkout), /Todo test count/);
 });

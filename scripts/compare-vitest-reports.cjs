@@ -8,7 +8,7 @@ function inventory(reportPath, checkout) {
   const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
   const root = path.resolve(checkout);
   const items = new Map();
-  const totals = { passed: 0, failed: 0, skipped: 0, pending: 0, todo: 0 };
+  const totals = { passed: 0, failed: 0, skipped: 0, todo: 0 };
   function add(key, status, message = '') {
     const values = items.get(key) || [];
     const reason = normalizeFailureReason(message, root);
@@ -25,6 +25,7 @@ function inventory(reportPath, checkout) {
     const suiteError = suite.status === 'failed' && (suite.message || !failedTests);
     add(JSON.stringify([file]), suiteError ? 'failed' : 'passed', suite.message);
     for (const test of suite.assertionResults) {
+      assert(test.status !== 'pending', 'Incomplete test in ' + file + ': ' + test.fullName);
       assert(Object.hasOwn(totals, test.status), 'Unknown status ' + test.status);
       totals[test.status]++;
       const messages = test.failureMessages.map(m => m.split(/\n\s+at /)[0]).sort();
@@ -34,6 +35,8 @@ function inventory(reportPath, checkout) {
   assert.equal(Object.values(totals).reduce((a,b) => a+b), report.numTotalTests);
   assert.equal(totals.failed, report.numFailedTests);
   assert.equal(totals.passed, report.numPassedTests);
+  assert.equal(totals.skipped, report.numPendingTests, 'Skipped test count differs from Vitest summary');
+  assert.equal(totals.todo, report.numTodoTests, 'Todo test count differs from Vitest summary');
   return items;
 }
 
