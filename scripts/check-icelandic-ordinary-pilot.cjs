@@ -164,7 +164,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 440 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 444 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -225,7 +225,7 @@ test('the 440 Icelandic vocabulary IDs retain their Swedish peers, levels and bo
 
 test('the reviewed Swedish pairing decisions prepare both clue directions on the current catalogue', () => {
   const links = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
-  const linkSources = ['03', '04', '06', '07', '14', '15', '18', '19', '22'].map(block => ({
+  const linkSources = ['02', '03', '04', '06', '07', '14', '15', '18', '19', '22'].map(block => ({
     sourcePath: `content/source/icelandic-${block}.json`,
     rows: adaptIcelandicOrdinarySourceRows(require(`../content/source/icelandic-${block}.json`).rows),
   })).concat({
@@ -389,6 +389,36 @@ test('the two new clothing pairs use exact Swedish answers and keep their origin
   }
 });
 
+test('the School and Food pairs use exact answers and do not reveal the answer in either direction', () => {
+  const { buildIcelandicOrdinaryPilot } = require('./icelandic-ordinary-pilot-runtime.cjs');
+  const rows = new Map(buildIcelandicOrdinaryPilot(catalogue).map(row => [row.entryId, row]));
+  const approved = [
+    ['is.ordinary.02.20', 'BLÝANTUR', 'subject.school.graphite-pencil.sv', 'BLYERTSPENNA', 'legacy-536b6f6c61', 'hard', 'medium'],
+    ['is.ordinary.02.22', 'PAPPÍR', 'subject.school.paper-material.sv', 'PAPPER', 'legacy-536b6f6c61', 'medium', 'easy'],
+    ['is.ordinary.02.26', 'APPELSÍNA', 'subject.food.orange-fruit.sv', 'APELSIN', 'food', 'hard', 'easy'],
+    ['is.ordinary.02.29', 'SYKUR', 'subject.food.sugar.sv', 'SOCKER', 'food', 'medium', 'easy'],
+  ];
+  for (const [id, answer, swedishId, swedishAnswer, category, isLevel, svLevel] of approved) {
+    const row = rows.get(id);
+    assert.deepEqual([row.answer, row.swedishId, row.swedishAnswer, row.categoryIds[0], row.level],
+      [answer, swedishId, swedishAnswer, category, isLevel]);
+    assert.deepEqual(levels.sv[swedishId], {word: swedishAnswer, level: svLevel});
+    const matchingSwedish = catalogue.entries.filter(entry => entry.language === 'sv' && entry.reviewStatus === 'published'
+      && entry.exerciseType === 'vocabulary' && entry.acceptedAnswers.includes(swedishAnswer));
+    assert.deepEqual(matchingSwedish.map(entry => entry.entryId), [swedishId]);
+    const pairs = linkedEntries.swedishLinks[id].reviewedClues.hintTranslations;
+    assert.deepEqual(Object.keys(pairs).sort(), Object.keys(catalogue.languageVariants).sort());
+    for (const {hint, vagueHint} of [row.hints.is, ...Object.values(pairs)]) {
+      assert.notEqual(hint, vagueHint);
+      const tokens = (hint + ' ' + vagueHint).normalize('NFC').toUpperCase().match(/[\p{L}\p{M}]+/gu);
+      assert(!tokens.includes(answer) && !tokens.includes(swedishAnswer), id);
+    }
+  }
+  assert.doesNotMatch(rows.get('is.ordinary.02.26').hints.is.hint, /appelsín/iu);
+  const pen = rows.get('is.ordinary.02.21');
+  assert.deepEqual([pen.answer, pen.swedishId, pen.swedishAnswer], ['PENNI', 'legacy.sv.0202', 'PENNA']);
+});
+
 test('the legacy noun source adapter preserves the answer and supplies every current clue language', () => {
   const adapted = sources.flatMap(source => source.rows).find(row => row.entryId === 'is.ordinary.321.01');
   assert.equal(adapted.displayWord, 'RÓT');
@@ -397,12 +427,12 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 440 vocabulary rows and adds the 69 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 444 vocabulary rows and adds the 69 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 509);
+  assert.equal(rows.length, 513);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 440);
+  assert.equal(vocabulary.length, 444);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const cucumber = grammarSources.flatMap(source => source.rows).find(row => row.entryId === 'is.ordinary.24.12');
   const original = require('../content/source/icelandic-24-food-plurals-20261122.json').rows.find(row => row.entryId === 'is.ordinary.24.12');

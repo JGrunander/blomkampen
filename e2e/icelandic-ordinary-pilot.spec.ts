@@ -19,9 +19,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(509);
+    expect(bank).toHaveLength(513);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 509 : 440);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 513 : 444);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -178,14 +178,19 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
   });
 }
 
-const clothingSurfaces = [
+const reviewedCategories = [
+  {name:'clothing', category:'Kläder', ids:['is.ordinary.07.17','is.ordinary.19.12']},
+  {name:'school', category:'Skola', ids:['is.ordinary.02.20','is.ordinary.02.22']},
+  {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
+];
+const reviewedSurfaces = [
   {route:'/', viewport:{width:1024,height:768}, categoryChoice:/Välj en eller flera kategorier/},
   {route:'/dela/alla-ord', viewport:{width:390,height:844}, categoryChoice:/Välj en kategori inom Alla ord/},
 ];
 
-for (const {route,viewport,categoryChoice} of clothingSurfaces) for (const wordsInIcelandic of [true,false]) {
-  test(`reviewed clothing ${route} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
-    test.setTimeout(60_000);
+for (const {name,category,ids} of reviewedCategories) for (const {route,viewport,categoryChoice} of reviewedSurfaces) for (const wordsInIcelandic of [true,false]) {
+  test(`reviewed ${name} ${route} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
+    test.setTimeout(120_000);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -202,9 +207,9 @@ for (const {route,viewport,categoryChoice} of clothingSurfaces) for (const words
     await page.locator('.category-picker-trigger').click();
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('radio',{name:categoryChoice}).click();
-    await dialog.getByRole('searchbox',{name:'Sök kategori…'}).fill('Kläder');
-    await dialog.getByRole('button',{name:/^Kläder\b/}).click();
-    await dialog.getByRole('button',{name:/^Träna på .*Kläder$/}).click();
+    await dialog.getByRole('searchbox',{name:'Sök kategori…'}).fill(category);
+    await dialog.getByRole('button',{name:new RegExp(`^${category}\\b`)}).click();
+    await dialog.getByRole('button',{name:new RegExp(`^Träna på .*${category}$`)}).click();
     await expect(dialog).toBeHidden();
     const difficulty = page.getByRole('button',{name:/Ändra svårighetsgrad/});
     if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
@@ -214,8 +219,8 @@ for (const {route,viewport,categoryChoice} of clothingSurfaces) for (const words
     if(await settings.getAttribute('aria-expanded') === 'true') await settings.click();
 
     const all: PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
-    const targets = all.filter(row => ['is.ordinary.07.17','is.ordinary.19.12'].includes(row.entryId));
-    expect(targets).toHaveLength(2);
+    const targets = all.filter(row => ids.includes(row.entryId));
+    expect(targets).toHaveLength(ids.length);
     const remaining = new Map(targets.map(row => [(wordsInIcelandic ? row.entryId : row.swedishId!), row]));
     const currentId = () => page.locator('[data-pilot-entry-id]').getAttribute('data-pilot-entry-id');
     const clue = page.locator('.hint-clue-text');
@@ -231,7 +236,7 @@ for (const {route,viewport,categoryChoice} of clothingSurfaces) for (const words
       const answer = wordsInIcelandic ? row.answer : row.swedishAnswer!;
       const pair = wordsInIcelandic ? row.hints.sv : row.hints.is;
       await expect(clue).toHaveText(pair.hint);
-      await expect(page.locator('.hint-category-label')).toContainText('Kläder');
+      await expect(page.locator('.hint-category-label')).toContainText(category);
       if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
       await difficulty.click();
       await page.getByRole('button',{name:'Vaga',exact:true}).click();

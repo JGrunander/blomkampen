@@ -55,7 +55,7 @@ function addReviewedSwedishPeerEntries(catalogue) {
     const source = sourceRows.get(approved.sourceId);
     assert(source && approved.decision.reviewedClues, `Missing reviewed Icelandic source: ${approved.sourceId}`);
     const row = applyReviewedLinkClues(source, approved.decision);
-    assert(row, `Clothing review does not match the source: ${approved.sourceId}`);
+    assert(row, `Clue review does not match the source: ${approved.sourceId}`);
     assert.equal(entry.conceptId, approved.decision.targetConceptId);
     assert.equal(entry.displayWord, approved.decision.targetPrimaryAnswer);
     assert.deepEqual(entry.acceptedAnswers, [entry.displayWord]);
