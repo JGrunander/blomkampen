@@ -19,7 +19,17 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   const title=await page.locator('.game-about-trigger').boundingBox();
   const infoButton=page.getByRole('button',{name:'Om Blomkampen',exact:true});
   const info=await infoButton.boundingBox();
-  expect(info!.y+info!.height).toBeLessThan(title!.y);
+  await expect(infoButton).toBeVisible();
+  expect(info!.y).toBeGreaterThanOrEqual(0);
+  expect(info!.x).toBeGreaterThanOrEqual(0);
+  expect(info!.x+info!.width).toBeLessThanOrEqual(viewport.width);
+  expect(info!.y+info!.height).toBeLessThanOrEqual(viewport.height);
+  expect(Math.abs(info!.y-title!.y)).toBeLessThanOrEqual(info!.height);
+  const textBounds=await page.locator('.game-about-trigger span').first().boundingBox();
+  expect(textBounds).not.toBeNull();
+  const overlapX=Math.min(info!.x+info!.width,textBounds!.x+textBounds!.width)-Math.max(info!.x,textBounds!.x);
+  const overlapY=Math.min(info!.y+info!.height,textBounds!.y+textBounds!.height)-Math.max(info!.y,textBounds!.y);
+  expect(overlapX<=0 || overlapY<=0).toBe(true);
   expect(info!.width).toBeLessThanOrEqual(21);
   expect(Math.abs(info!.x+info!.width-(title!.x+title!.width))).toBeLessThan(info!.width);
   await infoButton.click();
