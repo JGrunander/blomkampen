@@ -61,10 +61,14 @@
     "fi-remove-part-draft-20261122-2000-014",
     "fi-remove-part-draft-20261122-2000-015",
     "fi-remove-part-draft-20261122-2000-016",
+    "fi-remove-part-draft-20261122-2000-017",
+    "fi-remove-part-draft-20261122-2000-018",
     "fi-remove-part-draft-20261122-2000-019",
     "fi-remove-part-draft-20261122-2000-020",
     "fi-remove-part-draft-20261122-2000-021",
+    "fi-remove-part-draft-20261122-2000-022",
     "fi-remove-part-draft-20261122-2000-023",
+    "fi-remove-part-draft-20261122-2000-024",
     "fi-remove-part-draft-20261122-2000-025",
     "fi-remove-part-draft-20261122-2000-026",
     "fi-remove-part-draft-20261122-2000-028",
@@ -78,6 +82,7 @@
     "fi-remove-part-draft-20261122-2000-036",
     "fi-remove-part-draft-20261122-2000-037",
     "fi-remove-part-draft-20261122-2000-038",
+    "fi-remove-part-draft-20261122-2000-039",
     "fi-remove-part-draft-20261122-2000-040",
     "fi-remove-part-draft-20261122-2000-041",
     "fi-remove-part-draft-20261122-2000-042",
@@ -90,38 +95,18 @@
       "reason": "lauta is pictured as a log, not a board; peura may be named kauris"
     },
     {
-      "id": "fi-remove-part-draft-20261122-2000-017",
-      "reason": "jakoavain means wrench; key image does not convey that constituent sense clearly to children"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-018",
-      "reason": "pesusieni sponge vs mushroom image"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-022",
-      "reason": "helmitaulu abacus vs framed picture"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-024",
-      "reason": "soittokello bell vs wristwatch image"
-    },
-    {
-      "id": "fi-remove-part-draft-20261122-2000-039",
-      "reason": "pelastusrengas lifebuoy vs tyre glyph"
-    },
-    {
       "id": "fi-remove-part-draft-20261122-2000-027",
       "reason": "Excluded from #381 registry before this pass; preserve for lexical review"
     }
   ],
-  "review": "AI reviewed standard Finnish initial phonemes, literal word-part boundaries, explanation, existing emoji semantics and child-familiar vocabulary. Exact source ID and options preserved. Native audio, physical iPad and child picture acceptance remain open. 2026-12-04: 10 previously parked IDs re-reviewed; replace ambiguous pictures/labels only, keep exact answers and compound boundaries. Original source blobs preserved. AI Finnish text/phoneme/semantic review; real audio/physical iPad separately open. 2026-12-06: four previously parked source IDs reviewed for exact compound-part deletion and generic remaining-word pictures, not compound illustrations. Original source blobs, facit, choices and existing picture mappings retained; no acoustic or physical device acceptance.",
+  "review": "AI reviewed standard Finnish initial phonemes, literal word-part boundaries, explanation, existing emoji semantics and child-familiar vocabulary. Exact source ID and options preserved. Native audio, physical iPad and child picture acceptance remain open. 2026-12-04: 10 previously parked IDs re-reviewed; replace ambiguous pictures/labels only, keep exact answers and compound boundaries. Original source blobs preserved. AI Finnish text/phoneme/semantic review; real audio/physical iPad separately open. 2026-12-06: four previously parked source IDs reviewed for exact compound-part deletion and generic remaining-word pictures, not compound illustrations. Original source blobs, facit, choices and existing picture mappings retained; no acoustic or physical device acceptance. 2026-12-06 third review: five independent generic remaining-word pictures accepted, no source changes or acoustic/device acceptance.",
   "counts": {
     "oddOnsetBefore": 16,
     "oddOnsetAfter": 48,
     "removePartBefore": 14,
-    "removePartAfter": 52,
+    "removePartAfter": 57,
     "previousPublishedOddOnset": 40,
-    "previousPublishedRemovePart": 49
+    "previousPublishedRemovePart": 52
   },
   "corrections": [
     {
@@ -304,5 +289,52 @@
       "remainingParked": 7
     },
     "review": "AI review: word-part deletion asks for generic remaining independent word, not original compound image. suihku (shower/jet), hammas (tooth), luistin (skate) are correctly pictured as familiar standalone words; no original source or distractor changed. Acoustic TTS and physical iPad remain open."
+  },
+  "activation20261206Third": {
+    "baseSha": "24c569e87e9cf31856b6a58a1563ccb61957d946",
+    "addedIds": [
+      "fi-remove-part-draft-20261122-2000-017",
+      "fi-remove-part-draft-20261122-2000-018",
+      "fi-remove-part-draft-20261122-2000-022",
+      "fi-remove-part-draft-20261122-2000-024",
+      "fi-remove-part-draft-20261122-2000-039"
+    ],
+    "priorParking": [
+      {
+        "id": "fi-remove-part-draft-20261122-2000-017",
+        "reason": "jakoavain means wrench; key image does not convey that constituent sense clearly to children"
+      },
+      {
+        "id": "fi-remove-part-draft-20261122-2000-018",
+        "reason": "pesusieni sponge vs mushroom image"
+      },
+      {
+        "id": "fi-remove-part-draft-20261122-2000-022",
+        "reason": "helmitaulu abacus vs framed picture"
+      },
+      {
+        "id": "fi-remove-part-draft-20261122-2000-024",
+        "reason": "soittokello bell vs wristwatch image"
+      },
+      {
+        "id": "fi-remove-part-draft-20261122-2000-039",
+        "reason": "pelastusrengas lifebuoy vs tyre glyph"
+      }
+    ],
+    "expected": {
+      "reviewedRemovePartBefore": 38,
+      "reviewedRemovePartAfter": 43,
+      "allReviewedBefore": 70,
+      "allReviewedAfter": 75,
+      "removePartBefore": 52,
+      "removePartAfter": 57,
+      "oddOnset": 48,
+      "uniqueMixedBefore": 1117,
+      "uniqueMixedAfter": 1122,
+      "rawMixedBefore": 4117,
+      "rawMixedAfter": 4122,
+      "remainingParked": 2
+    },
+    "review": "AI lexical review: avain = key (🔑), sieni = mushroom (🍄), taulu = framed picture (🖼️), kello = timepiece including wristwatch (⌚), rengas = ring/tyre (🛞). The task asks for the independent rest word; a narrower subtype or alternative sense of the original compound is not the answer. All other pictures are distinct. Acoustic TTS and physical iPad remain open."
   }
 }
