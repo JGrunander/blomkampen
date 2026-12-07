@@ -1597,12 +1597,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
+                beginnerActive={soundPlayMode === "beginner"}
                 soundCategories={soundCategorySelections}
                 onSoundCategories={soundPlayEligible ? selections => {
                   if (!selections.length) return;
                   if (pilotMode) handleLanguageChange(language);
                   const single = selections.length === 1 ? selections[0] : undefined;
-                  setSoundCategorySelections(selections);
+                  setSoundCategorySelections(single?.mode === "beginner" ? [] : selections);
                   setSoundCategory(single?.categoryId ? {language, mode:single.mode, id:single.categoryId} : undefined);
                   setSoundPlayMode(single?.mode ?? "all");
                   setSoundPlaySelected(true);
