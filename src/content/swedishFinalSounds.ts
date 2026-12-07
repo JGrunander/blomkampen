@@ -8,6 +8,8 @@ export const swedishFinalSounds:Record<string,string>={
  fin:'n',ren:'n',ben:'n',svan:'n',vän:'n',banan:'n',päron:'n',citron:'n',melon:'n',lejon:'n',
  kniv:'v',brev:'v',räv:'v',löv:'v',jacka:'a',mössa:'a',apa:'a',groda:'a',duva:'a',myra:'a',fluga:'a',panda:'a',lama:'a',papegoja:'a',krabba:'a',räka:'a',gurka:'a',uggla:'a',
  ko:'u',sko:'u',bro:'u',bi:'i',kiwi:'i',drake:'e',ö:'ö',snö:'ö',hund:'d',tåg:'g',
+ // Reviewed #386 replacement cues, not the held retroflex originals.
+ persikan:'n',nyckeln:'n',
  // Explicit classes for the reviewed .101–200 selection; existing classes unchanged.
  adress:'s',
  ananas:'s',
