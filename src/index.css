@@ -2404,3 +2404,261 @@ button.round-graphite:hover { background: #373841; color: white; }
   }
   .word-game-shell .sign-flower-row:has(> .common-sign-card) .game-flower-scale.game-flower-scale { top: 0; }
 }
+
+/* Portrait sign rounds: the fixed header and input controls retain their space.
+   The row is a size container for the actual remaining (unscaled) game height.
+   The upper group can scroll only when the content cannot physically fit. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content.game-content:has(> .hint-flower-group .sign-flower-row > :is(.sign-character, .common-sign-card)) {
+    height: var(--game-anchor-height, 100dvh);
+    min-height: 0;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    padding-bottom: max(3px, env(safe-area-inset-bottom));
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content:has(> .hint-flower-group .sign-flower-row > :is(.sign-character, .common-sign-card))
+  > :is(.title-menu-group, .word-game-play-area, [data-testid="flower-word-class"]) {
+    flex-shrink: 0;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content.game-content > .hint-flower-group.hint-flower-group:has(.sign-flower-row > :is(.sign-character, .common-sign-card)) {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .hint-flower-group:has(.sign-flower-row > :is(.sign-character, .common-sign-card)) > :not(.contents) {
+    flex-shrink: 0;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row.sign-flower-row:has(> :is(.sign-character, .common-sign-card)) {
+    container: portrait-sign-row / size;
+    flex: 1 1 0;
+    min-height: 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    width: 96%;
+    margin: 0 auto;
+    gap: 4px;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row.sign-flower-row:has(> .common-sign-card > button[aria-label^="Steg "]) {
+    min-height: 96px;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row > .sign-character.sign-character {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: min(176px, 100%);
+    min-width: 0;
+    justify-self: center;
+    margin-inline: 0;
+    padding: 4px;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-character [data-testid="hand-alphabet-letter"] {
+    display: block;
+    width: 100%;
+    height: min(176px, max(1px, calc(100cqh - 12px)));
+    object-fit: contain;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row > .common-sign-card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 4px;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row .common-sign-card-image {
+    width: 100%;
+    height: min(185px, max(1px, calc(100cqh - 12px)));
+    object-fit: contain;
+  }
+  /* Three-step cards retain their existing step switcher and zoom. Reserve
+     the navigation row before sizing the square frame, not after. */
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row .common-sign-card > button[aria-label^="Steg "] {
+    max-width: min(100%, max(1px, calc(100cqh - 54px)));
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .flower-canvas-wrap.sign-flower-wrap {
+    --portrait-sign-flower-scale: .62;
+    position: relative;
+    width: calc(192px * var(--portrait-sign-flower-scale));
+    height: calc(256px * var(--portrait-sign-flower-scale));
+    margin: 0;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) .game-flower-scale.game-flower-scale {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scale(var(--portrait-sign-flower-scale));
+    transform-origin: top left !important;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .word-help-slot:empty {
+    display: none;
+  }
+  @container portrait-sign-row (max-height: 160px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .flower-canvas-wrap.sign-flower-wrap { --portrait-sign-flower-scale: .50; }
+  }
+  @container portrait-sign-row (max-height: 130px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .flower-canvas-wrap.sign-flower-wrap { --portrait-sign-flower-scale: .40; }
+  }
+  @container portrait-sign-row (max-height: 105px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .flower-canvas-wrap.sign-flower-wrap { --portrait-sign-flower-scale: .30; }
+  }
+}
+
+/* Short upright screens: keep the complete image and flower inside the
+   actual remaining row instead of enforcing a minimum visual size. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content.game-content:has(> .hint-flower-group .sign-flower-row > :is(.sign-character, .common-sign-card)):has([data-game-keyboard]) {
+    min-height: 0;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content:has([data-game-keyboard]) > .hint-flower-group.hint-flower-group:has(.sign-flower-row > :is(.sign-character, .common-sign-card)) > .flower-row {
+    margin-block: 0;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row.sign-flower-row:has(> :is(.sign-character, .common-sign-card)) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row > :is(.sign-character, .common-sign-card) {
+    max-height: 100%;
+    align-self: center;
+  }
+  @container portrait-sign-row (max-height: 78px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .flower-canvas-wrap.sign-flower-wrap { --portrait-sign-flower-scale: .22; }
+  }
+}
+
+/* On short portrait sign rounds, the picture must start inside the scrollport.
+   Keep clues/theme controls available by scrolling only the upper area. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content.game-content > .hint-flower-group.hint-flower-group:has(.sign-flower-row > :is(.sign-character, .common-sign-card)) {
+    container: portrait-sign-upper / size;
+    overscroll-behavior-y: contain;
+  }
+  @container portrait-sign-upper (max-height: 180px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row.sign-flower-row:has(> :is(.sign-character, .common-sign-card)) {
+      order: -1;
+      flex: 0 0 min(100cqh, 104px);
+      min-height: 0;
+      margin-block: 0;
+    }
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row.sign-flower-row:has(> .common-sign-card > button[aria-label^="Steg "]) {
+      min-height: 0;
+    }
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row > .common-sign-card:has(> button[aria-label^="Steg "]) {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row .common-sign-card > button[aria-label^="Steg "] {
+      flex: 0 1 auto;
+      max-width: min(42%, max(1px, calc(100cqh - 12px)));
+      margin-inline: 0;
+    }
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row .common-sign-card:has(> button[aria-label^="Steg "]) > div {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+}
+
+/* Stacked multi-step cards on small portrait screens. Scroll only the image
+   sequence; the flower, header, keyboard and zoom control stay in place. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row.sign-flower-row > .portrait-sign-sequence {
+    display: flex;
+    flex-direction: column;
+    height: min(100%, 185px);
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+    padding: 2px;
+  }
+  .word-game-shell:not([data-size-mode="auto"]) .sign-flower-row > .portrait-sign-sequence {
+    display: flex; flex-direction: column; height: min(185px, 24dvh); min-height: 0; overflow: hidden; padding: 2px;
+  }
+  .portrait-sign-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y proximity;
+  }
+  .portrait-sign-step-group { display: contents; }
+  .portrait-sign-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+    width: 100%;
+    scroll-snap-align: start;
+  }
+  .portrait-sign-step svg { display: block; flex: 1 1 0; min-width: 0; height: 100%; }
+  .portrait-sign-number {
+    flex: 0 0 auto; display: grid; place-items: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    color: white; background: #0876cc; font-size: 12px; font-weight: bold;
+  }
+  .portrait-sign-transition { display: grid; place-items: center; height: 20px; color: #7e22ce; }
+  .portrait-sign-transition svg { width: 18px; height: 18px; }
+  .portrait-sign-zoom { flex: 0 0 auto; display: flex; justify-content: center; }
+  .portrait-sign-zoom > button { height: 28px; min-height: 28px; padding: 0 5px; font-size: 12px; }
+  .portrait-sign-zoom-button { color: #1d4ed8; }
+  .portrait-sign-zoom svg { width: 18px; height: 18px; }
+}
+
+
+/* Make the complete current pose legible before reserving room for navigation.
+   The zoom action uses a side rail instead of reducing the available height.
+   A visible down arrow follows each non-final pose; scroll remains inside the card. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row.sign-flower-row > .portrait-sign-sequence,
+  .word-game-shell:not([data-size-mode="auto"]) .sign-flower-row > .portrait-sign-sequence {
+    --portrait-transition-height: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .portrait-sign-scroll { height: 100%; }
+  .portrait-sign-step { height: max(1px, calc(100% - var(--portrait-transition-height, 16px))); }
+  .portrait-sign-step-group:last-child > .portrait-sign-step { height: 100%; }
+  .portrait-sign-transition { height: var(--portrait-transition-height, 16px); }
+  .portrait-sign-transition svg { width: 14px; height: 14px; }
+  .portrait-sign-zoom { align-self: end; min-width: 0; }
+  .portrait-sign-zoom > button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  @container portrait-sign-upper (max-height: 180px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row.sign-flower-row:has(> .portrait-sign-sequence) {
+      flex: 0 0 100cqh;
+    }
+  }
+}

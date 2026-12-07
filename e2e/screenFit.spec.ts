@@ -281,3 +281,123 @@ for (const mode of ['listen', 'syllables'] as const) {
     });
   }
 }
+
+/* Actual published hand PNGs, not mock dimensions. Exercise each round in
+   normal and fullscreen portrait with the keyboard selected. */
+for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430,height:932}]) {
+ test(`all 29 alphabet images fit the portrait round at ${viewport.width}px`,async({page})=>{
+  test.setTimeout(360_000);
+  await page.setViewportSize(viewport);
+  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+  const check=async()=>{
+   await expect.poll(()=>page.locator('.sign-flower-row').evaluate(row=>{
+    const image=row.querySelector<HTMLImageElement>('[data-testid="hand-alphabet-letter"]');
+    const flower=row.querySelector<HTMLElement>('.game-flower-scale');
+    const upper=row.closest('.hint-flower-group');
+    const keyboard=document.querySelector('[data-game-keyboard]');
+    const title=document.querySelector('.title-menu-group');
+    if(!image||!flower||!upper||!keyboard||!title||!image.complete||!image.naturalWidth)return false;
+    const a=image.getBoundingClientRect(),b=flower.getBoundingClientRect(),u=upper.getBoundingClientRect(),k=keyboard.getBoundingClientRect(),t=title.getBoundingClientRect();
+    const inside=(r:DOMRect)=>r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=Math.max(u.top,t.bottom)-2&&r.bottom<=Math.min(u.bottom,k.top)+2;
+    const ok=inside(a)&&inside(b)&&a.right<=b.left+2&&getComputedStyle(image).objectFit==='contain';
+    return ok || JSON.stringify({image:a.toJSON(),flower:b.toJSON(),upper:u.toJSON(),keyboard:k.toJSON(),title:t.toJSON(),row:row.getBoundingClientRect().toJSON(),objectFit:getComputedStyle(image).objectFit});
+   })).toBe(true);
+  };
+  for (const [i,letter] of [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'].entries()){
+   await page.goto('/?lang=sv&entry=legacy.sv.'+String(622+i).padStart(4,'0'));
+   const image=page.getByTestId('hand-alphabet-letter');
+   await expect(image).toHaveAttribute('data-letter',letter);
+   if(!await page.locator('[data-game-keyboard]').isVisible()){
+    await page.getByRole('button',{name:'⌨️ Tangentbord',exact:true}).click();
+   }
+   await expect(page.locator('[data-game-keyboard]')).toBeVisible();
+   await check();
+   if([0,9,25,26,27,28].includes(i)) await page.screenshot({path:`test-results/sign-abc-${viewport.width}-${i}-normal.png`});
+   if(i===0){
+    const src=await image.getAttribute('src');
+    await image.click();
+    const zoom=page.getByTestId('sign-image-zoom');
+    await expect(zoom.locator('img')).toHaveAttribute('src',src!);
+    await zoom.getByRole('button',{name:'Stäng förstoring'}).click();
+    await expect(zoom).toBeHidden();
+    await check();
+   }
+   await page.getByRole('button',{name:'Helskärm',exact:true}).click();
+   await expect(page.getByRole('button',{name:'Avsluta helskärm',exact:true})).toBeVisible();
+   await check();
+   if([0,9,25,26,27,28].includes(i)) await page.screenshot({path:`test-results/sign-abc-${viewport.width}-${i}-fullscreen.png`});
+   await page.getByRole('button',{name:'Avsluta helskärm',exact:true}).click();
+   await page.getByRole('button',{name:'Ja',exact:true}).click();
+   await expect(page.getByRole('button',{name:'Helskärm',exact:true})).toBeVisible();
+  }
+ });
+}
+for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024,height:768},{width:1366,height:768}]){
+ for(const [entry,stepCount] of [['legacy.sv.0616',1],['sv.sign.common.hav',2],['sv.sign.common.blackfisk',3]] as const){
+  test(`published sign card ${entry} fits at ${viewport.width}px`,async({page})=>{
+   await page.setViewportSize(viewport);
+   await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+   await page.goto('/?lang=sv&entry='+entry);
+   const card=page.getByTestId('word-sign-image');
+   const flower=page.locator('.sign-flower-row .flower-canvas-wrap');
+   const keyboard=page.locator('[data-game-keyboard]');
+   await expect(card).toBeVisible();
+   await expect(keyboard).toBeVisible();
+   const check=async()=>await expect.poll(async()=>{
+    const [a,b,k]=await Promise.all([card.boundingBox(),flower.boundingBox(),keyboard.boundingBox()]);
+    const ok=!!a&&!!b&&!!k&&a.x>=-1&&a.x+a.width<=b.x+2&&b.x+b.width<=viewport.width+2&&a.y+a.height<=k.y+2&&b.y+b.height<=k.y+2;
+    return ok || JSON.stringify({card:a,flower:b,keyboard:k});
+   }).toBe(true);
+   await check();
+   const stacked = stepCount>1 && viewport.width<=480;
+   const checkSteps=async(mode:'normal'|'fullscreen')=>{
+    const scroll=card.getByTestId('portrait-sign-scroll');
+    await expect(scroll.locator('[data-sign-step]')).toHaveCount(stepCount);
+    await expect(scroll.locator('.portrait-sign-transition')).toHaveCount(stepCount-1);
+    const source=await card.getAttribute('data-sign-source');
+    expect(source).toBeTruthy();
+    await expect.poll(()=>page.evaluate(src=>new Promise<boolean>(resolve=>{
+     const image=new Image();image.onload=()=>resolve(image.naturalWidth>0);image.onerror=()=>resolve(false);image.src=src!;
+    }),source)).toBe(true);
+    const before=await keyboard.boundingBox();
+    for(let n=1;n<=stepCount;n++){
+     const step=scroll.locator(`[data-sign-step="${n}"]`);
+     await step.evaluate(el=>el.scrollIntoView({block:'start'}));
+     await expect.poll(()=>step.evaluate(el=>{
+      const a=el.getBoundingClientRect(),b=el.closest('[data-testid="portrait-sign-scroll"]')!.getBoundingClientRect();
+      const svg=el.querySelector('svg')!.getBoundingClientRect();
+      return a.top>=b.top-2&&a.bottom<=b.bottom+2&&svg.width>0&&svg.height>0;
+     })).toBe(true);
+     await check();
+     if(n<stepCount) await expect.poll(()=>step.evaluate(el=>{
+      const arrow=el.parentElement?.nextElementSibling?.querySelector('.portrait-sign-transition');
+      const scroll=el.closest('[data-testid="portrait-sign-scroll"]')!;
+      if(!arrow)return false;
+      const a=arrow.getBoundingClientRect(),b=scroll.getBoundingClientRect();
+      return a.height>0&&a.top>=b.top-2&&a.bottom<=b.bottom+2;
+     })).toBe(true);
+     await page.screenshot({path:`test-results/sign-${entry}-${viewport.width}-${mode}-step${n}.png`,animations:'disabled'});
+    }
+    const after=await keyboard.boundingBox();
+    expect(after!.y).toBeCloseTo(before!.y,0);
+   };
+   if(stacked){
+    await checkSteps('normal');
+    await card.getByRole('button',{name:/Förstora teckenbild|Förstora tecknet/}).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+   }else{
+    const inner=card.locator('img');
+    const image=await card.evaluate(el=>el.tagName==='IMG')?card:inner;
+    await expect.poll(()=>image.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+    await page.screenshot({path:`test-results/sign-${entry}-${viewport.width}-normal.png`});
+   }
+   await page.getByRole('button',{name:'Helskärm',exact:true}).click();
+   await expect(page.getByRole('button',{name:'Avsluta helskärm',exact:true})).toBeVisible();
+   await check();
+   if(stacked)await checkSteps('fullscreen');
+   else await page.screenshot({path:`test-results/sign-${entry}-${viewport.width}-fullscreen.png`});
+  });
+ }
+}
