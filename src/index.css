@@ -2579,3 +2579,48 @@ button.round-graphite:hover { background: #373841; color: white; }
     }
   }
 }
+
+/* Stacked multi-step cards on small portrait screens. Scroll only the image
+   sequence; the flower, header, keyboard and zoom control stay in place. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row.sign-flower-row > .portrait-sign-sequence {
+    display: flex;
+    flex-direction: column;
+    height: min(100%, 185px);
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+    padding: 2px;
+  }
+  .portrait-sign-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y proximity;
+  }
+  .portrait-sign-step-group { display: contents; }
+  .portrait-sign-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+    width: 100%;
+    scroll-snap-align: start;
+  }
+  .portrait-sign-step svg { display: block; flex: 1 1 0; min-width: 0; height: 100%; }
+  .portrait-sign-number {
+    flex: 0 0 auto; display: grid; place-items: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    color: white; background: #0876cc; font-size: 12px; font-weight: bold;
+  }
+  .portrait-sign-transition { display: grid; place-items: center; height: 20px; color: #7e22ce; }
+  .portrait-sign-transition svg { width: 18px; height: 18px; }
+  .portrait-sign-zoom { flex: 0 0 auto; display: flex; justify-content: center; }
+  .portrait-sign-zoom > button { height: 28px; min-height: 28px; padding: 0 5px; font-size: 12px; }
+  .portrait-sign-zoom-button { color: #1d4ed8; }
+  .portrait-sign-zoom svg { width: 18px; height: 18px; }
+}

@@ -347,13 +347,36 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024
     return ok || JSON.stringify({card:a,flower:b,keyboard:k});
    }).toBe(true);
    await check();
-   if(stepCount===3&&viewport.width<=480){
-    const step=card.getByRole('button',{name:/Steg .* av 3, visa nästa/});
-    for(const n of [1,2,3]){
-     await expect(step).toHaveAttribute('aria-label',`Steg ${n} av 3, visa nästa`);
+   const stacked = stepCount>1 && viewport.width<=480;
+   const checkSteps=async()=>{
+    const scroll=card.getByTestId('portrait-sign-scroll');
+    await expect(scroll.locator('[data-sign-step]')).toHaveCount(stepCount);
+    await expect(scroll.locator('.portrait-sign-transition')).toHaveCount(stepCount-1);
+    const source=await card.getAttribute('data-sign-source');
+    expect(source).toBeTruthy();
+    await expect.poll(()=>page.evaluate(src=>new Promise<boolean>(resolve=>{
+     const image=new Image();image.onload=()=>resolve(image.naturalWidth>0);image.onerror=()=>resolve(false);image.src=src!;
+    }),source)).toBe(true);
+    const before=await keyboard.boundingBox();
+    for(let n=1;n<=stepCount;n++){
+     const step=scroll.locator(`[data-sign-step="${n}"]`);
+     await step.evaluate(el=>el.scrollIntoView({block:'start'}));
+     await expect.poll(()=>step.evaluate(el=>{
+      const a=el.getBoundingClientRect(),b=el.closest('[data-testid="portrait-sign-scroll"]')!.getBoundingClientRect();
+      const svg=el.querySelector('svg')!.getBoundingClientRect();
+      return a.top>=b.top-2&&a.bottom<=b.bottom+2&&svg.width>0&&svg.height>0;
+     })).toBe(true);
      await check();
-     await step.click();
     }
+    const after=await keyboard.boundingBox();
+    expect(after!.y).toBeCloseTo(before!.y,0);
+   };
+   if(stacked){
+    await checkSteps();
+    await card.getByRole('button',{name:/Förstora teckenbild|Förstora tecknet/}).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
    }else{
     const inner=card.locator('img');
     const image=await card.evaluate(el=>el.tagName==='IMG')?card:inner;
@@ -362,6 +385,7 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024
    await page.getByRole('button',{name:'Helskärm',exact:true}).click();
    await expect(page.getByRole('button',{name:'Avsluta helskärm',exact:true})).toBeVisible();
    await check();
+   if(stacked)await checkSteps();
   });
  }
 }
