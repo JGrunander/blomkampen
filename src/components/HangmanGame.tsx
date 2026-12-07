@@ -1590,13 +1590,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   handleWordFilterChange(target.filter);
                 }
               }} />}
+{!sharedExercise && !soundPlay && (
+                <h2 className="text-sm font-bold">{language === "sv" ? "Blomkampen" : gameTitles[language]}</h2>
+              )}}
 {!sharedExercise && <GameCategorySelector
                 reduced={!!sharedEdition}
                 signShareDefaults={{ withoutFailure: signWithoutFailure, maxWrong: maxWrongGuesses }}
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
-                soundPlay={soundPlaySelected && soundPlayEligible}
+                soundPlay={soundPlay}
                 beginnerActive={soundPlayMode === "beginner"}
                 soundCategories={soundCategorySelections}
                 onSoundCategories={soundPlayEligible ? selections => {
