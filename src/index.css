@@ -2411,11 +2411,13 @@ button.round-graphite:hover { background: #373841; color: white; }
 .word-game-shell .game-title-row { flex-shrink: 0; }
 @media (max-width: 767px) and (orientation: portrait) {
   .word-game-shell .game-content.game-content { justify-content: flex-start; }
+  /* Prevent the entry animation from sliding the fixed portrait heading above the viewport. */
+  .word-game-shell .title-block { transform: none !important; }
   .word-game-shell .game-title-row .game-info-badge {
     right: 0;
     top: 0;
     /* Keep the complete badge above the title, as in the passing portrait layout. */
-    transform: translate(0, calc(-100% - 2px));
+    transform: translate(0, calc(-100% - 3px));
   }
-  .word-game-shell .game-title-row { padding-top: max(10px, env(safe-area-inset-top)); }
+  .word-game-shell .game-title-row { padding-top: max(12px, env(safe-area-inset-top)); }
 }

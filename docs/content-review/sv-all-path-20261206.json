@@ -189,8 +189,8 @@
     },
     {
       "mode": "ending",
-      "rawRows": 1129,
-      "source": "24 original + 1000 variants + 102 base + 3 independently selected #57 IDs"
+      "rawRows": 1131,
+      "source": "24 original + 1000 variants + 102 base + 3 independently selected #57 IDs + 2 reviewed #386 replacement IDs (154/164), held originals preserved"
     },
     {
       "mode": "phonemes",
@@ -202,5 +202,33 @@
   "expectedCandidateMax": 1129,
   "expectedRawAllDelta": 30,
   "expectedUniqueIdDelta": 3,
-  "proof": "Counts from source manifests and existing targeted tests, not the observed all-mode output. Current all path is checked against the exact ordered independent direct-bank projection, including the sorted-option identity digest. Historical digest remains in the historical report."
+  "proof": "Counts from source manifests and existing targeted tests, not the observed all-mode output. Current all path is checked against the exact ordered independent direct-bank projection, including the sorted-option identity digest. Historical digest remains in the historical report.",
+  "replacementAdditions": [
+    {
+      "id": "sv-ending-20261127-replacement-154",
+      "oldId": "sv-ending-20261122-154",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som persikan?",
+      "answer": "banan",
+      "choices": [
+        "banan",
+        "tiger",
+        "katt"
+      ]
+    },
+    {
+      "id": "sv-ending-20261127-replacement-164",
+      "oldId": "sv-ending-20261122-164",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som nyckeln?",
+      "answer": "svan",
+      "choices": [
+        "kniv",
+        "svan",
+        "fluga"
+      ]
+    }
+  ],
+  "expectedReplacementMax": 1131,
+  "expectedReplacementRawAllDelta": 20,
+  "expectedReplacementRawCourseDelta": 0,
+  "expectedReplacementUniqueIdDelta": 2
 }
