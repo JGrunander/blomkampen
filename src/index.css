@@ -2479,14 +2479,14 @@ button.round-graphite:hover { background: #373841; color: white; }
 
 @media (max-width: 599px), (max-height: 499px) and (max-width: 960px) and (pointer: coarse) {
   .word-game-shell .sign-flower-row > button.common-sign-card:has(img.common-sign-card-image) {
-    width: var(--card-width,100%); max-width: 100%; overflow: hidden;
+    width: var(--card-width,100%); max-width: 100%; overflow: hidden; padding-right: 26px; background: white;
     height: auto; align-self: center;
   }
   .word-game-shell .sign-flower-row > button.common-sign-card img.common-sign-card-image {
     width: var(--art-width,100%); max-width: none; height: auto;
-    margin-left: var(--art-offset,0px);
+    margin-left: var(--art-offset,0px); clip-path: inset(0 max(0px, calc(100% - var(--card-width,100%) + 32px + var(--art-offset,0px))) 0 0);
   }
   .word-game-shell .sign-flower-row > button.common-sign-card:has(img.common-sign-card-image) > span[aria-hidden] {
-    width: 1rem; height: 1rem; right: 1px; bottom: 1px;
+    width: 22px; height: 22px; right: 2px; bottom: 50%; transform: translateY(50%); background: white;
   }
 }

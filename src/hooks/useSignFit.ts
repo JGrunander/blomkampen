@@ -104,9 +104,9 @@ export function useSignFit(ref: RefObject<HTMLElement | null>, active: boolean, 
       if (img?.naturalWidth && img.naturalHeight) {
         measure(img);
         const ratio = img.naturalWidth / img.naturalHeight;
-        const maxArt = Math.max(1,row.offsetWidth-192*factor-12);
+        const maxArt = Math.max(1,row.offsetWidth-192*factor-36);
         const width = Math.min(Math.max(1,height-8)*ratio,maxArt/bounds.width);
-        const card = Math.ceil(width*bounds.width)+8;
+        const card = Math.ceil(width*bounds.width)+32;
         root.style.setProperty('--art-width',width+'px');
         root.style.setProperty('--art-offset',(-bounds.left*width)+'px');
         root.style.setProperty('--card-width',card+'px');
