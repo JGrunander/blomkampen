@@ -20,9 +20,11 @@ export default function ThreeStepSign({ src, mobileSrc }: { src: string; mobileS
       <img src={src} alt="Tecknets tre steg" className="w-full object-contain" style={{maxHeight:large?'65dvh':'20dvh'}}/>
     </span>;
     return <>
-      <button type="button" onClick={next} aria-label={'Steg '+(step+1)+' av 3, visa nästa'}
-        className="block mx-auto max-w-full aspect-square" style={{width:height, backgroundImage:`url(${mobileSrc})`, backgroundPosition:step*50+'% center', backgroundSize:'300% 100%', backgroundRepeat:'no-repeat'}} />
-      <div className={large ? "flex items-center justify-evenly rounded-full bg-purple-100 py-1 text-blue-700 [&>button>svg]:text-purple-800" : "flex items-center justify-evenly text-blue-700"}>
+      {large ? <button type="button" onClick={next} aria-label={'Steg '+(step+1)+' av 3, visa nästa'}
+        className="block mx-auto max-w-full aspect-square" style={{width:height, backgroundImage:`url(${mobileSrc})`, backgroundPosition:step*50+'% center', backgroundSize:'300% 100%', backgroundRepeat:'no-repeat'}} /> :
+        <DialogTrigger aria-label={'Förstora steg '+(step+1)+' av 3'}
+          className="sign-pose-preview block mx-auto max-w-full aspect-square cursor-zoom-in" style={{width:height, backgroundImage:`url(${mobileSrc})`, backgroundPosition:step*50+'% center', backgroundSize:'300% 100%', backgroundRepeat:'no-repeat'}} />}
+      <div className={large ? "flex items-center justify-evenly rounded-full bg-purple-100 py-1 text-blue-700 [&>button>svg]:text-purple-800" : "sign-pose-navigation flex items-center justify-evenly text-blue-700"}>
         {large && <button aria-label="Föregående steg" onClick={()=>setStep((step+2)%3)}><ChevronLeft/></button>}
         {[0,1,2].map(i => <button type="button" key={i} aria-pressed={step===i} onClick={()=>setStep(i)}
           className="w-10 h-10 min-w-0 font-bold"><span className="inline-block rounded-full border border-blue-700 w-7 leading-7"
