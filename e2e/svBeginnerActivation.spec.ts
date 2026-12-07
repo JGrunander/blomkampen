@@ -30,3 +30,40 @@ for(const route of ["/","/dela/spraklekar"]){
   }
  });
 }
+
+const englishManifest = JSON.parse(readFileSync(new URL("../src/content/beginnerEnglishReviewed.json", import.meta.url), "utf8")) as {rows: {id:string; word:string; incorrectKeys:string[]}[]};
+for(const route of ["/","/dela/spraklekar"]){
+ test("English beginner Easy exact IDs and shared game flow "+route,async({page})=>{
+  await page.goto(route+"?lang=en");
+  if(route==="/") await page.locator('[data-start-game="sound"]').click();
+  await page.getByRole("button",{name:"Game settings",exact:true}).click();
+  await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Choose your practice",exact:true}).click();
+  const dialog=page.getByRole("dialog");
+  const beginner=dialog.locator('[data-practice-mode="beginner"]');
+  await expect(beginner).toContainText("Blomkampen beginner");
+  expect(await dialog.locator('[data-practice-mode]').last().getAttribute("data-practice-mode")).toBe("beginner");
+  await beginner.click();
+  const game=page.locator("[data-beginner-play]");
+  await expect(game).toBeVisible();
+  await expect(game).toHaveAttribute("lang","en");
+  await expect(game).toHaveAttribute("data-beginner-level","easy");
+  const ids=englishManifest.rows.map(r=>r.id).sort();
+  expect((await game.getAttribute("data-beginner-task-ids"))?.split(" ").sort()).toEqual(ids);
+  expect((await game.getAttribute("data-beginner-level-ids"))?.split(" ").sort()).toEqual(ids);
+  await expect(game.getByRole("button",{name:"Medium",exact:true})).toHaveCount(0);
+  await expect(game.getByRole("button",{name:"Hard",exact:true})).toHaveCount(0);
+  const id=await game.getAttribute("data-beginner-current-id");
+  const row=englishManifest.rows.find(r=>r.id===id)!;
+  expect(row).toBeDefined();
+  await game.getByRole("button",{name:"Hear the clue"}).click();
+  await game.getByRole("button",{name:row.incorrectKeys[0],exact:true}).click();
+  await expect(game.locator('[aria-label="1 wrong out of 2"]')).toBeVisible();
+  for(const letter of row.word.slice(1)) await game.getByRole("button",{name:letter,exact:true}).click();
+  const result=page.getByRole("dialog",{name:/GREAT JOB!/});
+  await expect(result.getByText(row.word,{exact:true})).toBeVisible();
+  await result.getByRole("button",{name:"Listen",exact:true}).click();
+  await result.getByRole("button",{name:"New word",exact:true}).click();
+  await expect(game).not.toHaveAttribute("data-beginner-current-id",id!);
+  await expect(game.locator('[aria-label="0 wrong out of 2"]')).toBeVisible();
+ });
+}

@@ -1,6 +1,7 @@
-// Bornholmslek > Blomkampen nybörjare. Initial Swedish editorial bank.
+// Bornholmslek > Blomkampen nybörjare. Reviewed language starter banks.
 // Only enable a language after its fifty own words and clues are reviewed.
 import type { ContentLanguage } from "./validation";
+import { reviewedEnglishBeginnerWords } from "./beginnerEnglishReviewed";
 
 export type BeginnerWord = {readonly word: string; readonly clue: string};
 
@@ -207,7 +208,7 @@ export const beginnerSwedishWords: readonly BeginnerWord[] = [
   }
 ];
 
-export const beginnerWords: Partial<Record<ContentLanguage,readonly BeginnerWord[]>> = {sv:beginnerSwedishWords};
+export const beginnerWords: Partial<Record<ContentLanguage,readonly BeginnerWord[]>> = {sv:beginnerSwedishWords,en:reviewedEnglishBeginnerWords};
 
 /** Three distinct answer letters plus two unrelated visible ABC keyboard letters. */
 export function beginnerChoices(word:string, alphabet:readonly string[], variant=0):ReadonlySet<string> {
