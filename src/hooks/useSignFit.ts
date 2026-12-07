@@ -16,7 +16,10 @@ export function useSignFit(ref: RefObject<HTMLElement | null>, active: boolean, 
     const mobile = window.matchMedia(query);
     const find = (q:string) => root.querySelector<HTMLElement>(q);
     let frame = 0;
+    let centered: HTMLElement | null = null;
     const reset = () => {
+      centered?.style.removeProperty('translate');
+      centered = null;
       const text = find('.hint-clue-text');
       text?.style.removeProperty('font-size');
       text?.style.removeProperty('line-height');
@@ -54,6 +57,9 @@ export function useSignFit(ref: RefObject<HTMLElement | null>, active: boolean, 
       const row = find('.sign-flower-row');
       const bottom = find('[data-testid="flower-word-class"]') ?? find('.word-game-play-area');
       if (!row || !bottom || !row.offsetWidth) return;
+      if (centered !== row) centered?.style.removeProperty('translate');
+      centered = row;
+      row.style.removeProperty('translate');
       const box = row.getBoundingClientRect();
       if (!box.width) return;
       const scale = box.width / row.offsetWidth;
@@ -69,12 +75,21 @@ export function useSignFit(ref: RefObject<HTMLElement | null>, active: boolean, 
       const factor = height / 256;
       root.style.setProperty('--sign-fit-scale',String(factor));
       root.style.setProperty('--sign-fit-height',Math.floor(height)+'px');
+      // Measure after sizing. Translation does not move the keyboard or the clue.
+      const upper = Math.max(hint.getBoundingClientRect().bottom,
+        find('.menu-row')?.getBoundingClientRect().bottom ?? 0);
+      const lower = bottom.getBoundingClientRect().top;
+      const fitted = row.getBoundingClientRect();
+      if (lower > upper && fitted.height > 0) {
+        const dy = ((upper + lower) - (fitted.top + fitted.bottom)) / (2 * scale);
+        row.style.setProperty('translate', '0 ' + dy + 'px');
+      }
     }
     const schedule = () => { cancelAnimationFrame(frame); frame=requestAnimationFrame(fit); };
     fit();
     const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
     resize?.observe(root);
-    root.querySelectorAll('.hint-flower-group,.hint-shell,.word-game-play-area,.menu-row,.game-title-row').forEach(el => resize?.observe(el));
+    root.querySelectorAll('.sign-flower-row,[data-testid="flower-word-class"],.hint-flower-group,.hint-shell,.word-game-play-area,.menu-row,.game-title-row').forEach(el => resize?.observe(el));
     const changes = new MutationObserver(schedule);
     changes.observe(root,{subtree:true,childList:true,characterData:true});
     window.addEventListener('resize',schedule);
