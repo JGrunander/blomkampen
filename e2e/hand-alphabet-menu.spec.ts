@@ -94,3 +94,27 @@ for (const viewport of [
     return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight;
   })).toBe(true);
 });
+
+test('common signs theme picker is part of Game Settings', async ({page}) => {
+ await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+ await page.goto('/?lang=sv');
+ await page.locator('[data-start-game="word"]').click();
+ const settings=page.getByRole('button',{name:'Spelinställningar',exact:true});
+ await settings.click();
+ const allWords=page.getByRole('button',{name:'Alla ord',exact:true});
+ await expect(allWords).toContainText('Välj träning');
+ await allWords.click();
+ const categories=page.getByRole('dialog',{name:'Vad vill du träna?'});
+ await categories.getByRole('button',{name:/^Vanliga tecken$/}).click();
+ await categories.getByRole('button',{name:/Träna på Vanliga tecken/}).click();
+ const theme=page.getByRole('combobox',{name:'Välj tema',exact:true});
+ await expect(theme).toBeHidden();
+ await settings.click();
+ await expect(theme).toBeVisible();
+ await expect(theme).toHaveValue('');
+ await expect(theme.getByRole('option',{name:'Alla teman',exact:true})).toHaveCount(1);
+ await theme.selectOption({index:1});
+ await expect(theme).not.toHaveValue('');
+ await theme.selectOption('');
+ await expect(theme).toHaveValue('');
+});
