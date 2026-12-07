@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {catalog,publishedWords} from '@/content/catalog';
+import {publishedCatalog as catalog,publishedWords} from '@/content/runtime';
 import {exerciseHint,equivalentEntry} from '@/content/exercises';
 import {languageOptions} from '@/content/languages';
 import {getHintInLanguage} from '@/utils/hintLanguageHelper';
@@ -23,6 +23,7 @@ describe('reviewed food variants and further meanings',()=>{
   expect(wordMatchesFilter(compound,{type:'wordclass',wordClass:'särskrivning'})).toBe(true);
  });
  it('links the five new meanings to precise words in all nine languages',()=>{
+  // Keep the original test ID and include languages added after the initial review.
   for(const suffix of ['0091','0128','0129','0133','0134']){
    const source=byId('legacy.sv.'+suffix);
    for(const {code} of languageOptions){const target=equivalentEntry(catalog,source,code);expect(target).not.toBeNull();expect(target!.conceptId).toBe(source.conceptId);expect(exerciseHint(catalog,source,code)?.hint).toBe(target!.hint);}
