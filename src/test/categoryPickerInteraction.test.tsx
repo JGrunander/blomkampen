@@ -81,8 +81,8 @@ it.each([false,true])('selects one or more sound categories and starts only on c
  fireEvent.click(screen.getByRole('radio',{name:'Välj en kategori inom Språklekar'}));
  const apply=screen.getByRole('button',{name:'Träna på valda kategorier'});
  expect(apply).toBeDisabled();
- fireEvent.click(screen.getByRole('button',{name:'Hitta rim',exact:true}));
- fireEvent.click(screen.getByRole('button',{name:'Första ljudet',exact:true}));
+ fireEvent.click(screen.getByRole('button',{name:'Hitta rim'}));
+ fireEvent.click(screen.getByRole('button',{name:'Första ljudet'}));
  expect(onSoundCategories).not.toHaveBeenCalled();
  expect(apply).toBeEnabled();fireEvent.click(apply);
  expect(onSoundCategories).toHaveBeenCalledWith([{mode:'rhyme'},{mode:'onset'}]);
