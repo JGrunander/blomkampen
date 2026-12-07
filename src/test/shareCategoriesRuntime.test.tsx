@@ -67,6 +67,12 @@ it('keeps native share cancellation quiet and shares the correct independent lan
 });
 it('does not offer sharing for an empty or disabled selection',()=>{
  const {rerender}=render(<ShareCategories {...props} ids={[]}/>);
- expect(screen.getByRole('button')).toBeDisabled();
- rerender(<ShareCategories {...props} disabled/>);expect(screen.getByRole('button')).toBeDisabled();
+ for(const name of ['Dela valda kategorier','Visa QR-kod']){
+  expect(screen.getByRole('button',{name})).toBeDisabled();
+ }
+ rerender(<ShareCategories {...props} disabled/>);
+ for(const name of ['Dela valda kategorier','Visa QR-kod']){
+  expect(screen.getByRole('button',{name})).toBeDisabled();
+ }
+ expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
 });
