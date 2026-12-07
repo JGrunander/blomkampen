@@ -48,6 +48,7 @@ export default function HandAlphabetLetter({letter,showLabel=false,className}:{l
  if(!cell)return null;
  const slug=({'Å':'aa','Ä':'ae','Ö':'oe'} as Record<string,string>)[cell.letter]??cell.letter.toLowerCase();
  const alt=showLabel?'Svenska handalfabetet: '+cell.letter:'Handform ur det svenska handalfabetet';
+ const extension = cell.letter === 'Ö' ? 'svg' : 'png';
  const filter = `url(#${filterId}) contrast(1.12)`;
  return (
    <>
@@ -60,7 +61,7 @@ export default function HandAlphabetLetter({letter,showLabel=false,className}:{l
        </defs>
      </svg>
      <ZoomableSignImage key={cell.letter} data-testid="hand-alphabet-letter"
-       data-letter={cell.letter} className={className} src={'/sign-language/alphabet/'+slug+'.png'}
+       data-letter={cell.letter} className={className} src={`/sign-language/alphabet/${slug}.${extension}`}
        width={512} height={512} style={{objectFit:'contain', filter}} alt={alt}
        title="Svenskt handalfabet" zoomImageClassName="w-[min(calc(100vw-3rem),30rem)]"
        zoomImageStyle={{filter}} zoomAlt={alt+' i förstoring'}/>
