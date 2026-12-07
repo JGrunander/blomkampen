@@ -38,3 +38,28 @@ test('landscape uses the unified hint scale while portrait retains its compositi
  await expect(page.locator('.hint-shell')).toHaveCSS('zoom','1');
 });
 
+
+for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430,height:932}]) {
+ test(`fullscreen corner matches word and sound at ${viewport.width}px`, async ({page}) => {
+  await page.setViewportSize(viewport);
+  await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
+  const dimensions=async()=> {
+   const b=page.getByRole('button',{name:'Helskärm',exact:true});
+   await expect(b).toBeVisible();
+   return b.evaluate(el=>{
+    const r=el.getBoundingClientRect(),s=getComputedStyle(el),i=getComputedStyle(el.querySelector('svg')!),hit=getComputedStyle(el,'::after');
+    return {width:r.width,height:r.height,top:r.top,right:innerWidth-r.right,iconWidth:i.width,iconHeight:i.height,position:s.position,hit:hit.inset};
+   });
+  };
+  await page.goto('/?lang=sv&entry=legacy.sv.0000');
+  await expect(page.locator('.word-game-shell')).toHaveAttribute('data-game-mode','word');
+  const word=await dimensions();
+  expect(word).toMatchObject({width:28,height:28,top:4,right:4,position:'fixed',hit:'-8px'});
+  await page.goto('/dela/spraklekar?lang=sv');
+  await expect(page.locator('.word-game-shell')).toHaveAttribute('data-game-mode','sound');
+  await expect(page.locator('[data-sound-play]')).toBeVisible();
+  expect(await dimensions()).toEqual(word);
+  await page.getByRole('button',{name:'Helskärm',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Avsluta helskärm',exact:true})).toBeVisible();
+ });
+}
