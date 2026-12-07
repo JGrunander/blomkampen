@@ -2232,7 +2232,7 @@ button[data-undo-glow="true"] > svg {
   .word-game-shell .game-title-row .game-info-badge {
     width: 16px;
     height: 16px;
-    transform: translateY(-100%);
+    transform: translateY(calc(-100% - 1px));
   }
   .word-game-shell[data-game-mode="word"] .game-title-row {
     --title-flower-size: clamp(29px, 9.5vw, 43px);
