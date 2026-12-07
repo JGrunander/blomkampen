@@ -90,7 +90,7 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerAct
     </section>
  );
  return <Dialog.Root open={open} onOpenChange={changeOpen}>
-  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger"><span>{soundPlay ? (showBeginner&&beginnerActive ? beginnerLabel : soundPlayName) : <CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/>}</span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
+  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger"><span>{soundPlay ? soundPlayName : <CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/>}</span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
   <Dialog.Portal>
    <Dialog.Content className="category-picker-panel" style={{position: "fixed", inset: 0, margin: "auto", height: "fit-content"}}>
    <div className="category-picker-head"><div><Dialog.Title>{text.title}</Dialog.Title><Dialog.Description className={reduced ? 'sr-only' : undefined}>{reduced ? text.title : text.subtitle}</Dialog.Description></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
