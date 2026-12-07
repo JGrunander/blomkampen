@@ -258,7 +258,7 @@ export const commonSignCards = [
     "partOfSpeech": "adjective",
     "theme": "Färger"
   }
-] as const;
+,{"word":"MAMMA","image":"mamma.webp","partOfSpeech":"noun","theme":"Vardag"}] as const;
 const signThemesByWord = new Map<string, CommonSignTheme>(commonSignCards.map(card => [card.word, card.theme]));
 
 export function commonSignTheme(word: string): CommonSignTheme {
