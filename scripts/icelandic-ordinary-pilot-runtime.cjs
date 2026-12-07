@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
+const {applyReviewedLinkClues, planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
 const {adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource} = require('./icelandic-ordinary-source-adapter.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
 const naturePlurals = require('../content/source/icelandic-251.json');
@@ -52,8 +52,10 @@ function addReviewedSwedishPeerEntries(catalogue) {
   for (const entry of linkedEntries.swedishPeerEntries ?? []) {
     const approved = approvals.get(entry.entryId);
     assert(approved, `Missing Swedish peer approval: ${entry.entryId}`);
-    const row = sourceRows.get(approved.sourceId);
-    assert(row, `Missing Icelandic source: ${approved.sourceId}`);
+    const source = sourceRows.get(approved.sourceId);
+    assert(source && approved.decision.reviewedClues, `Missing reviewed Icelandic source: ${approved.sourceId}`);
+    const row = applyReviewedLinkClues(source, approved.decision);
+    assert(row, `Clothing review does not match the source: ${approved.sourceId}`);
     assert.equal(entry.conceptId, approved.decision.targetConceptId);
     assert.equal(entry.displayWord, approved.decision.targetPrimaryAnswer);
     assert.deepEqual(entry.acceptedAnswers, [entry.displayWord]);

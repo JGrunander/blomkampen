@@ -20,6 +20,18 @@ const answerFormFields = [
   'answerFormInstruction', 'answerFormInstructions',
 ];
 
+function applyReviewedLinkClues(row, decision) {
+  const review = decision?.reviewedClues;
+  if (!review) return row;
+  if (decision.sourceConceptId !== row.conceptId || review.sourceAnswer !== row.displayWord) return undefined;
+  return {
+    ...row,
+    hint: review.primary?.hint,
+    vagueHint: review.primary?.vagueHint,
+    hintTranslations: review.hintTranslations,
+  };
+}
+
 function planIcelandicOrdinaryImport(catalogue, sources, selection) {
   const { entryIds: selected, swedishLinks = {} } = Array.isArray(selection) ? {entryIds: selection} : (selection ?? {});
   if (!Array.isArray(selected) || !swedishLinks || typeof swedishLinks !== 'object' || Array.isArray(swedishLinks)) {
@@ -50,8 +62,15 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       continue;
     }
     if (!matches.length) { reject('Selected ID is missing from source'); continue; }
-    const { row, sourcePath } = matches[0];
-    const sourceRowSha256 = digest(row);
+    const { row: original, sourcePath } = matches[0];
+    const sourceRowSha256 = digest(original);
+    const hasDecision = Object.hasOwn(swedishLinks, entryId);
+    const decision = swedishLinks[entryId];
+    const row = applyReviewedLinkClues(original, decision);
+    if (!row) {
+      reject('Reviewed clues no longer match the source concept and answer', { sourcePath });
+      continue;
+    }
     const cluePair = { hint: row.hint, vagueHint: row.vagueHint };
     const validPair = pair => plainText(pair?.hint) && plainText(pair?.vagueHint) && pair.hint.trim() !== pair.vagueHint.trim();
     if (row.language !== 'is' || row.exerciseType !== 'vocabulary' || !plainText(row.conceptId)
@@ -100,8 +119,6 @@ function planIcelandicOrdinaryImport(catalogue, sources, selection) {
       reject('Missing catalogue category', { sourcePath, categoryIds: row.categoryIds ?? null });
       continue;
     }
-    const hasDecision = Object.hasOwn(swedishLinks, entryId);
-    const decision = swedishLinks[entryId];
     let peers = swedishByConcept.get(row.conceptId) ?? [];
     if (hasDecision) {
       peers = swedishById.get(decision?.targetEntryId) ?? [];
@@ -182,4 +199,4 @@ if (require.main === module) {
   if (result.rejected.length) process.exitCode = 1;
 }
 
-module.exports = { planIcelandicOrdinaryImport };
+module.exports = { applyReviewedLinkClues, planIcelandicOrdinaryImport };

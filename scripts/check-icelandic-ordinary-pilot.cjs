@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const load = require('./load-content-module.cjs');
-const { planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
+const { applyReviewedLinkClues, planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
 const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, nounNominativeSingularInstructions } = require('./icelandic-ordinary-source-adapter.cjs');
 const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
 const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
@@ -206,7 +206,7 @@ test('the 440 Icelandic vocabulary IDs retain their Swedish peers, levels and bo
   const apple = sourceById.get('is.ordinary.01.11');
   assert.doesNotMatch(apple.hint, /\bepl[ai]/iu, 'EPLI must not be revealed by its inflected stem');
   for (const [index, id] of selection.entryIds.entries()) {
-    const source = sourceById.get(id);
+    const source = applyReviewedLinkClues(sourceById.get(id), linkedEntries.swedishLinks[id]);
     const icelandic = lookupById.get(id);
     const swedish = lookupById.get(swedishIds[index]);
     assert.deepEqual(icelandic.acceptedAnswers, source.acceptedAnswers, id);
@@ -295,7 +295,7 @@ test('the reviewed Swedish pairing decisions prepare both clue directions on the
   const lookupById = new Map(lookup.entries.map(entry => [entry.entryId, entry]));
   const originalById = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
   for (const id of links.entryIds) {
-    const source = sourceById.get(id);
+    const source = applyReviewedLinkClues(sourceById.get(id), links.swedishLinks[id]);
     const draft = additions.get(id);
     const answer = lookupById.get(id);
     const peer = lookupById.get(links.swedishLinks[id].targetEntryId);
@@ -362,11 +362,16 @@ test('the two new clothing pairs use exact Swedish answers and keep their origin
   assert.throws(() => addReviewedSwedishPeerEntries(collision), /Swedish vocabulary answer already exists: HANDSKAR/);
   for (const [id, answer, swedishId, swedishAnswer, number, icelandicLevel, swedishLevel] of expected) {
     const row = rows.get(id);
-    const source = sources.flatMap(group => group.rows).find(entry => entry.entryId === id);
+    const original = sources.flatMap(group => group.rows).find(entry => entry.entryId === id);
+    const approval = linkedEntries.swedishLinks[id];
+    const source = applyReviewedLinkClues(original, approval);
     const peer = catalogue.entries.find(entry => entry.entryId === swedishId);
+    assert.notDeepEqual(source.hintTranslations.sv, original.hintTranslations.sv);
+    assert.equal(applyReviewedLinkClues({...original, displayWord: 'ANNAD'}, approval), undefined);
     assert.deepEqual([row.answer, row.swedishId, row.swedishAnswer, row.level], [answer, swedishId, swedishAnswer, icelandicLevel]);
     assert.equal(source.grammaticalNumber, number);
     assert.equal(peer.grammaticalNumber, number);
+    assert.deepEqual(peer.categoryIds, ['legacy-4b6cc3a4646572']);
     assert.deepEqual(peer.acceptedAnswers, [swedishAnswer]);
     assert.equal(levels.sv[swedishId].level, swedishLevel);
     assert.equal(catalogue.entries.filter(entry => entry.language === 'sv' && entry.exerciseType === 'vocabulary' && entry.acceptedAnswers.includes(swedishAnswer)).length, 1);

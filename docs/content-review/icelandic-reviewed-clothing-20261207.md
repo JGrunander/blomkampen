@@ -13,4 +13,6 @@ BINDI är obestämd nominativ singular, neutrum. Ledtrådarna avgränsar halspla
 
 AI-granskningen omfattar stavning, böjning, åldersnivå och båda ledtrådstyperna i de två spelriktningarna. Samtliga 26 unika ledtrådspar har granskats. De svenska posterna återanvänder de granskade paren där betydelsen och frågevinkeln är densamma. Svensk och isländsk alfabetinmatning behåller respektive exakt facit.
 
+De granskade ledtrådarna finns vid de båda länkarna i `icelandic-ordinary-swedish-links.json`. Importen kontrollerar källans koncept och svar före användning. Källfilerna för block 07 och 19 bevarar de äldre texterna och referenserna för den historiska källgranskningen.
+
 Förväntan före test är +2 isländska och +2 svenska vokabulär-ID. Isländsk spelväg 438 → 440 ord och samma 69 grammatikkort. Svensk spelväg med isländska ledtrådar 438 → 440. SAMLOKA, KJÖTBOLLA och BAÐSLOPPUR står kvar i rättningskön. Fysisk iPad och akustisk uppläsning följs i slutproven.
