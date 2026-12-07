@@ -5682,11 +5682,40 @@
     "date": "2026-12-06T21:26:00.000Z",
     "language": "is",
     "workstream": "icelandic-ordinary-pilot",
-    "outcome": "En befintlig pluraluppgift anpassad till den etablerade isländska spelbanken.",
+    "outcome": "En isländsk pluralövning införd och verifierad i båda spelytorna.",
     "newEntries": 1,
     "reviewedPairs": 13,
     "publishedEntries": 507,
-    "summary": "Den byggda kandidaten återanvänder käll-ID is.ordinary.24.12 med grundformen GÚRKA och nominativ plural GÚRKUR. Båda ledtrådstyperna anger vilken variant eleven ska böja. Bankens nya byggmål är 438 ordsvar och 69 grammatikövningar. Svenska ord med isländska ledtrådar behåller 438 ID.",
-    "remaining": "Verifiera rätt produktionsversion, kategori, ledtråd, svar, facit och Nästa på båda spelytorna. Fysisk iPad och akustisk uppläsning följs separat."
+    "summary": "Den byggda kandidaten återanvänder käll-ID is.ordinary.24.12 med grundformen GÚRKA och nominativ plural GÚRKUR. Båda ledtrådstyperna anger vilken variant eleven ska böja. Bankens nya byggmål är 438 ordsvar och 69 grammatikövningar. Svenska ord med isländska ledtrådar behåller 438 ID. Den 7 december verifierade fyra prov båda språkriktningarna i 81ac861ebd315602e397667adc4816f4699d790e. Ny kontroll på 0cd7593b90e2ab2250ef83b05a1ccb2f83c4b680: Mat, ledtråd, GÚRKUR, facit och Nästa fungerade på / och /dela/alla-ord.",
+    "remaining": "Fysisk iPad och akustisk uppläsning följs separat.",
+    "commit": "a1adefb284d130a725e14909600f516d2f829640"
+  },
+  {
+    "id": "uiOrdinaryTestCoverage20261207",
+    "label": "Stora arbetslistan – xx:16",
+    "date": "2026-12-07T07:51:11.000Z",
+    "language": "sv",
+    "workstream": "ui",
+    "commit": "0cd7593b90e2ab2250ef83b05a1ccb2f83c4b680",
+    "outcome": "Sex testfiler införda och de berörda elevflödena verifierade i produktion.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "summary": "PR #614. 68 riktade Vitest och åtta Node-prov passerade. Komplett jämförelse mot samma testmiljö visade noll nya, ändrade eller saknade regressionsresultat. Fyra testfiler kunde åter köras och gav 62 godkända fall. I produktion verifierades ordmaskering, hjälpartikelns fokus, tangentbordszoom och två isländska spelprov med kategori, svar, facit och Nästa på / och /dela/alla-ord.",
+    "remaining": "Kategoridelning med QR följs separat i PR #617. Fysisk iPad och akustisk uppläsning återstår."
+  },
+  {
+    "id": "uiCategorySharingQr20261207",
+    "label": "Stora arbetslistan – xx:16",
+    "date": "2026-12-07T08:18:37.000Z",
+    "language": "sv",
+    "workstream": "ui",
+    "commit": "37eeecad744fcfb7ee0ad154c9e4a0047fc90dae",
+    "outcome": "Kategoridelningen med QR verifierad på båda spelytorna.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "summary": "PR #617. Båda obligatoriska kontrollerna och Cloudflare-bygget passerade. Två riktade Chromium-prov på exakt publicerad SHA verifierade QR-länk, borttagning och tomt urval i 1024 × 768 och 390 × 844. Ett kompletterande spelprov per yta valde Substantiv, gav rätt svar, visade facit och gick vidare till ett nytt substantiv. Noll nya innehålls-ID.",
+    "remaining": "Den separata manuella mobilrättningen följs i PR #619. Fysisk iPad och akustisk kvalitet ingår i slutproven."
   }
 ]
