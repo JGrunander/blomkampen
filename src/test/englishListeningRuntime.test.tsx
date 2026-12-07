@@ -1,3 +1,4 @@
+import { exactRoleName } from './soundChallengeUiTestSupport';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import SwedishSoundPlay from '@/pages/SwedishSoundPlay';
@@ -11,7 +12,7 @@ beforeEach(()=>{vi.mocked(speakText).mockResolvedValue('spoken');vi.spyOn(Math,'
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.clearAllMocks();vi.unstubAllGlobals();});
 const label=(word:string)=>word.charAt(0).toUpperCase()+word.slice(1);
 const positions=(root:HTMLElement)=>Array.from(root.querySelectorAll('.sound-play-picture-card'),b=>b.getAttribute('aria-label'));
-const hear=(name:string)=>fireEvent.click(screen.getByRole('button',{name,exact:true}));
+const hear=(name:string)=>fireEvent.click(screen.getByRole('button',{name:exactRoleName(name)}));
 const flush=()=>act(async()=>{});
 // The counter itself is a native output, independent of status badge text.
 const counter=(root:HTMLElement)=>root.querySelector('output');
@@ -31,7 +32,7 @@ it('shows the reviewed English card labels, names each picture aloud and retains
   expect(speakText).toHaveBeenLastCalledWith(label(task[2][0]),'en');
   hear(label(task[2].find(w=>w!==task[1])!));
   expect(positions(view.container)).toEqual(before);
-  hear('Hear the word');expect(speakText).toHaveBeenLastCalledWith(cue,'en');
+  hear('Hear the word');expect(speakText).toHaveBeenLastCalledWith('Which ends with the same sound? … '+cue,'en');
   expect(positions(view.container)).toEqual(before);
 });
 
@@ -49,7 +50,7 @@ it('counts and retries the same English sentence without showing its text',async
   expect(counter(view.container)).toHaveTextContent('0 times');
   expect(screen.getByText('Try again')).toBeVisible();
   expect(screen.queryByTestId('sound-play-revealed-answer')).toBeNull();
-  hear('Hear the sentence');expect(speakText).toHaveBeenLastCalledWith('Dogs bark.','en');
+  hear('Hear the sentence');expect(speakText).toHaveBeenLastCalledWith(expect.stringMatching(/^.+ … Dogs bark\.$/),'en');
   await flush();
   tap();tap();const calls=vi.mocked(speakText).mock.calls.length;done();
   const reveal=screen.getByTestId('sound-play-revealed-answer');
@@ -72,8 +73,9 @@ it('plays an English instruction before the same environmental clip on replay',a
   await act(async()=>finish('spoken'));
   expect(play).toHaveBeenCalledTimes(1);
   hear('Hear the sound');
+  await act(async()=>finish('spoken'));
   await waitFor(()=>expect(play).toHaveBeenCalledTimes(2));
-  expect(speakText).toHaveBeenCalledTimes(1); // only the first instruction is spoken
+  expect(speakText).toHaveBeenCalledTimes(2); // manual replay includes the instruction
   expect(clips).toHaveLength(2);expect(clips[0]).toBe(clips[1]);expect(pause).toHaveBeenCalled();
 });
 
@@ -107,7 +109,7 @@ it('replays the unchanged multiword memory sequence and card placements after an
   const wrong=task[2].find(w=>w!==task[1])!;
   hear(label(wrong));expect(positions(view.container)).toEqual(before);
   hear('Hear the words');
-  expect(speakText).toHaveBeenLastCalledWith(task[3]!.sequence!.join(' … '),'en');expect(positions(view.container)).toEqual(before);
+  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining(' … '+task[3]!.sequence!.join(' … ')),'en');expect(positions(view.container)).toEqual(before);
   hear('Play: Bald man');
   expect(speakText).toHaveBeenLastCalledWith('Bald man','en');expect(positions(view.container)).toEqual(before);
 });

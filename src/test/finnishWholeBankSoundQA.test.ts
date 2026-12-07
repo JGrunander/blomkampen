@@ -100,17 +100,17 @@ describe('Finnish Bornholmslek: all retained source tasks', () => {
     expect(finnishQuantityRounds()).toHaveLength(16);
   });
 
-  it('selects 1100 unique main tasks without losing any of the nine Finnish practice stages', () => {
+  it('selects 1114 unique main tasks without losing any of the nine Finnish practice stages', () => {
     const stages = {
-      listen:9,rhyme:24,sentence:384,syllables:286,
-      quantity:16,compounds:24,onset:264,oddOnset:48,removePart:45,
+      listen:19,rhyme:24,sentence:384,syllables:286,
+      quantity:16,compounds:24,onset:264,oddOnset:48,removePart:57,
     } as const;
     for (const mode of ['all','course'] as const) {
       const rounds=playableSoundRounds('fi',mode);
-      expect(rounds).toHaveLength(4100);
+      expect(rounds).toHaveLength(4122);
       const deck=createSoundPlayDeck(rounds,mode,()=>0.4);
-      expect(deck).toHaveLength(1100);
-      expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1100);
+      expect(deck).toHaveLength(1122);
+      expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1122);
       for (const [stage,count] of Object.entries(stages)) {
         expect(deck.filter(row=>soundRoundStage(row)===stage),stage).toHaveLength(count);
       }

@@ -44,7 +44,7 @@ function progressFor(work, history = []) {
    remaining=`${grammar.remainingNewEntries} planerade nya grammatikövningar återstår. Ursprunglig finsk omfattning är separat klar; enhetskontroller återstår.`; date=grammar.acceptanceDate ?? work.finnishGrammarExpansion03?.date ?? work.finnishGrammarExpansion01?.date ?? null;
   } else if (code === 'da' && active !== 'da' && work.danish175?.handoff?.nextOrdinaryLocale === 'is') {
    status='Underlag sammanfört – uppföljning återstår';
-   remaining='Fem äldre exakta sångsammanhang, Trollmor och faktisk språk-/röst-/enhetsacceptans är fortsatt öppna. Nästa vanliga språkbygge är isländska.';
+   remaining='Fem äldre exakta sångsammanhang, Trollmor och faktisk språk-/röst-/enhetsacceptans är fortsatt öppna.';
    date=work.danish175.date;
   } else if (code === 'da' && work.danish75 && active !== 'da') {
    status=work.newLanguageGrammarExpansion?.norwegian?.contentComplete ? 'Pågår – nästa innehållsspråk' : 'Pågår – fortsätter efter finska/norska';remaining=work.danish75.next;date=work.danish75.date;
@@ -67,9 +67,9 @@ function progressFor(work, history = []) {
  }
  const stages = [
   ['babblarnaVisualCluesAfterLanguages', 'Babblarna: nya bildledtrådar', 'Efter samtliga planerade språk.'],
-  ['controlsSizeAfterBabblarna', 'Ljud-, fullskärms- och storleksknappar', 'Efter Babblarna.'],
-  ['fullReviewAfterControls', 'Stor slutöversyn och testlista', 'Efter språkbygget och Babblarnas bildledtrådar; omfattar även öppna röst- och enhetskontroller.'],
- ].map(([key, title, remaining]) => {
+  ['controlsSizeAfterBabblarna', 'Ljud-, fullskärms- och storleksknappar', 'Kontrollera funktionerna i slutöversynen.'],
+  ['fullReviewAfterControls', 'Stor slutöversyn och testlista', 'Efter språkbygget. Öppna röst- och enhetskontroller ingår.'],
+ ].filter(([key]) => work[key]?.status !== 'removed-from-active-plan').map(([key, title, remaining]) => {
   if (key === 'controlsSizeAfterBabblarna' && work[key]?.status === 'manually-completed-by-user-removed-from-remaining-work') return {
    title: 'Ljud- och fullskärmsknappar', status: 'Manuellt klart',
    remaining: 'Klart enligt användaren 2026-11-13. Ingen ny procent-/designändring planeras; verkliga flöden ingår i slutöversynen.',
@@ -104,20 +104,27 @@ function progressFor(work, history = []) {
  }
  return {languages, stages, active, checkpoint: work.languageContinuation?.latestCheckpoint ?? null, reviewedAt: checkpoint.date ?? null, counters, runs: runs.filter(run => run.workstream !== 'sound-play'), soundPlay, gui};
 }
-function writeProgress(root, published) {
+function writeProgress(root, published, icelandicPilot) {
  const source = fs.readFileSync(path.join(root, 'docs/content-review/current-workstream.json'), 'utf8');
  const history = JSON.parse(fs.readFileSync(path.join(root, 'docs/content-review/overview-runs.json'), 'utf8'));
  const work = JSON.parse(source);
- assertRunMatches(work, history, published);
+ assertRunMatches(work, history, published, icelandicPilot);
+ const words = icelandicPilot.filter(row => row.exerciseType === 'vocabulary');
+ const countAnswers = rows => new Set(rows.map(row => row.answer.trim().normalize('NFC').toLocaleLowerCase('is'))).size;
+ const icelandicOrdinary = {
+  vocabulary: countAnswers(words),
+  grammar: icelandicPilot.filter(row => row.exerciseType === 'grammar-completion').length,
+  levels: Object.fromEntries(['easy', 'medium', 'hard'].map(level => [level, countAnswers(words.filter(row => row.level === level))])),
+ };
  const gitActivity = readGitActivity(root);
  const commit = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || gitActivity.head || null;
  // A GUI-only commit must produce a new fingerprint even when the word bank is unchanged.
- const fingerprint = createHash('sha256').update(JSON.stringify(published)).update(source).update(JSON.stringify(history)).update(commit || 'unknown').digest('hex').slice(0, 12);
- const progress = {...progressFor(JSON.parse(source), history), gitActivity, fingerprint, builtAt: new Date().toISOString(), commit};
+ const fingerprint = createHash('sha256').update(JSON.stringify(published)).update(JSON.stringify(icelandicOrdinary)).update(source).update(JSON.stringify(history)).update(commit || 'unknown').digest('hex').slice(0, 12);
+ const progress = {...progressFor(work, history), icelandicOrdinary, gitActivity, fingerprint, builtAt: new Date().toISOString(), commit};
  fs.writeFileSync(path.join(root, 'src/content/progress.generated.json'), JSON.stringify(progress, null, 2)+'\n');
  fs.writeFileSync(path.join(root, 'public/build-info.json'), JSON.stringify({fingerprint, builtAt: progress.builtAt, commit: progress.commit, gitCoverage: gitActivity.coverage})+'\n');
 }
-function assertRunMatches(work, history, published) {
+function assertRunMatches(work, history, published, icelandicPilot) {
  assertSoundRunCounters(history);
  const checkpoint = work.languageContinuation?.latestCheckpoint;
  const run = history.find(row=>row.id===checkpoint);
@@ -130,7 +137,11 @@ function assertRunMatches(work, history, published) {
   && published.entries.some(entry => entry.language === run.language)
   && work.ordinaryWorkstream20261112?.latestCheckpoint === checkpoint;
  if (run.language !== active && !independentRepair) throw new Error('Senaste ordkörningens språk matchar inte aktuellt arbetsspråk.');
- const total = published.entries.filter(e=>e.language===run.language).length;
+ const usesIcelandicPilot = run.workstream === 'icelandic-ordinary-pilot';
+ if (usesIcelandicPilot && (run.language !== 'is' || !Array.isArray(icelandicPilot) || !icelandicPilot.length)) {
+  throw new Error('Statushistoriken kräver den byggda isländska ordspelsbanken.');
+ }
+ const total = usesIcelandicPilot ? icelandicPilot.length : published.entries.filter(e=>e.language===run.language).length;
  if (run.publishedEntries !== total) throw new Error('Statushistorikens antal stämmer inte med den byggda spelbanken. Uppdatera senaste körningens publishedEntries.');
  if (work.soundPlayContinuation) {
   const sound = work.soundPlayContinuation;

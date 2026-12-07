@@ -10,7 +10,7 @@ import {createSoundPlayDeck,soundRoundStage} from "../content/soundRoundQueue";
 import {swedishPracticeModes} from "../content/swedishListeningPath";
 describe("svenska nya muntliga moment",()=>{
  it("has 113 distinct odd-sound trios and reads the shuffled words in displayed order",()=>{
-  expect(swedishChallengeSourceIntegrity()).toEqual({odd:113,removal:166});
+  expect(swedishChallengeSourceIntegrity()).toEqual({odd:113,removal:181});
   expect(new Set(swedishOddOnsetRounds.map(r=>r[3]?.oralTaskId)).size).toBe(113);
   for(const r of swedishOddOnsetRounds){
    const choices=[r[2][2],r[2][0],r[2][1]];
@@ -20,7 +20,7 @@ describe("svenska nya muntliga moment",()=>{
   }
  });
  it("preserves 18 original and adds 148 reviewed explicit deletions and explanatory correct answers",()=>{
-  expect(swedishRemovePartRounds).toHaveLength(166);
+  expect(swedishRemovePartRounds).toHaveLength(181);
   for(const r of swedishRemovePartRounds){
    expect(r[3]?.compoundWord?.replace(r[3]?.removedPart??"","")).toBe(r[1]);
    expect(r[3]?.answerExplanation).toContain(r[1]);
@@ -34,7 +34,7 @@ describe("svenska nya muntliga moment",()=>{
   expect(playableSoundRounds("sv","removePart")).toEqual(swedishRemovePartRounds);
   const mixed=createSoundPlayDeck(playableSoundRounds("sv","all"),"all",()=>0.4);
   expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(113);
-  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(166);
+  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(181);
   const course=createSoundPlayDeck(playableSoundRounds("sv","course"),"course",()=>0.4);
   const order=[...new Set(course.map(soundRoundStage))];
   expect(order.indexOf("oddOnset")).toBeGreaterThan(order.indexOf("onset"));
@@ -65,9 +65,9 @@ it("preserves sixteen original rounds and imports all 97 existing source IDs exa
 it("preserves the original 18 removal IDs and includes exactly the independent reviewed manifest in every actual Swedish deck",()=>{
  const legacy=Array.from({length:18},(_,i)=>"sv-remove-part-"+String(i+1).padStart(3,"0"));
  const approved=new Set(removalSelection.ids);
- expect(approved.size).toBe(148);
+ expect(approved.size).toBe(163);
  expect(removalSelection.rows.map(r=>r.id).sort()).toEqual([...approved].sort());
- expect(removalSelection.parked).toHaveLength(40);
+ expect(removalSelection.parked).toHaveLength(25);
  const expected=[...legacy,...approved].sort();
  const removedIds=(rounds:typeof swedishRemovePartRounds)=>rounds.filter(r=>soundRoundStage(r)==="removePart").map(r=>r[3]!.oralTaskId!);
  for(const mode of ["removePart","all","course"] as const){
@@ -87,6 +87,23 @@ it("preserves the original 18 removal IDs and includes exactly the independent r
   }
  }
  expect(removedIds(playableSoundRounds("en","removePart")).some(id=>approved.has(id))).toBe(false);
- expect(new Set(removalSelection.rows.map(r=>r.compoundWord)).size).toBe(148);
+ expect(new Set(removalSelection.rows.map(r=>r.compoundWord)).size).toBe(163);
  expect(removalSelection.parked.some(r=>approved.has(r.id))).toBe(false);
+});
+
+it("activates exactly fifteen re-reviewed standalone ball and cookie rest-word IDs without counting permutations",()=>{
+ const expected=["sv-remove-part-023","sv-remove-part-024","sv-remove-part-025","sv-remove-part-062","sv-remove-part-063","sv-remove-part-064","sv-remove-part-065","sv-remove-part-next50c-20261122-013","sv-remove-part-next50c-20261122-014","sv-remove-part-next51d-20261122-033","sv-remove-part-next51d-20261122-034","sv-remove-part-next51d-20261122-036","sv-remove-part-next51d-20261122-037","sv-remove-part-next51d-20261122-038","sv-remove-part-next51d-20261122-039"];
+ const delta=removalSelection.activation20261207;
+ expect(delta.addedIds).toEqual(expected);
+ expect(delta.priorParking.map(r=>r.id)).toEqual(expected);
+ expect(removalSelection.ids.filter(id=>!expected.includes(id))).toHaveLength(148);
+ expect(removalSelection.parked.every(r=>!expected.includes(r.id))).toBe(true);
+ for(const mode of ["removePart","all","course"] as const){
+  const deck=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.437);
+  const added=deck.filter(r=>expected.includes(r[3]?.oralTaskId??""));
+  expect(added.map(r=>r[3]?.oralTaskId).sort()).toEqual([...expected].sort());
+  expect(added.filter(r=>r[1]==="boll")).toHaveLength(13);
+  expect(added.filter(r=>r[1]==="kaka")).toHaveLength(2);
+  expect(new Set(added.map(r=>r[3]?.compoundWord)).size).toBe(15);
+ }
 });

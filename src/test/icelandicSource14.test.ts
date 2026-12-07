@@ -77,7 +77,8 @@ it('keeps the water spring sense and explicit plural answers',()=>{
 it('documents the unmeasured cross-locale report total without changing audio acceptance',async()=>{
  const {default:work}=await import('../../docs/content-review/current-workstream.json');
  const {default:history}=await import('../../docs/content-review/overview-runs.json');
+ const {default:icelandicPilot}=await import('@/content/icelandic-ordinary-pilot.json');
  const row=history.find(r=>r.id==='soundPlayCrossLocaleChallengeVoice01QA');
  expect(row?.baseTasks).toBe(null);expect(row?.counterScope).toContain('not measured');expect(row?.machineStructureAuditedExistingChallengeBaseTasks).toBe(465);expect(row?.actualAudioVerified).toBe(false);
- expect(()=>require('../../scripts/build-progress.cjs').assertRunMatches(work,history,publishedCatalog)).not.toThrow();
+ expect(()=>require('../../scripts/build-progress.cjs').assertRunMatches(work,history,publishedCatalog,icelandicPilot)).not.toThrow();
 });

@@ -5,7 +5,10 @@ import HangmanGame from '@/components/HangmanGame';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 
 function game() {
   return render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[
@@ -65,9 +68,10 @@ describe('actual game size settings', () => {
     expect(panel()).toHaveAttribute('data-visible', 'false');
   });
 
-  it('keeps the flower opener usable after hiding the reminder', () => {
+  it('keeps the flower opener usable for players who hid the former reminder', () => {
+    localStorage.setItem('blomkampen.hideSizeText', '1');
     game();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Visa inte denna text igen' }));
+    expect(screen.queryByRole('checkbox', { name: 'Visa inte denna text igen' })).not.toBeInTheDocument();
     expect(openers()).toHaveLength(1);
     fireEvent.click(openers()[0]);
     expect(panel()).toHaveAttribute('data-visible', 'true');

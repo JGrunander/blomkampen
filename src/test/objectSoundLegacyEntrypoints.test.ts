@@ -16,12 +16,12 @@ describe("Bornholmslek: no legacy nature/clock sound routes",()=>{
   expect(guidedRounds("listen")).toEqual(objectSoundRounds("sv"));
   expect(englishGuidedRounds("listen")).toEqual(objectSoundRounds("en"));
  });
- it("keeps 10 distinct allowed sounds and 3 unmistakable source pictures in all 12 languages",()=>{
+ it("keeps 19 distinct allowed sounds and 3 unmistakable source pictures in all 12 languages",()=>{
   for(const language of locales){
    const bank=playableSoundRounds(language,"listen");
    expect(bank).toEqual(objectSoundRounds(language));
-   expect(bank).toHaveLength(10);
-   expect(new Set(bank.map(r=>r[3]?.clip)).size).toBe(10);
+   expect(bank).toHaveLength(19);
+   expect(new Set(bank.map(r=>r[3]?.clip)).size).toBe(19);
    for(const [,answer,choices,meta] of bank){
     expect(meta?.stage).toBe("listen");
     expect(removed.has(meta?.clip??"")).toBe(false);

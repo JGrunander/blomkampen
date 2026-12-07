@@ -15,6 +15,7 @@ type PilotRow = {
   level:'easy'|'medium'|'hard';
   exerciseType:'vocabulary'|'grammar-completion';
   answerFormInstructions?:Partial<Record<PilotLanguage,string>>;
+  swedishAnswerClue?:Hint;
   hints:Record<PilotLanguage,Hint>;
 };
 
@@ -32,7 +33,7 @@ export const icelandicPilotRounds = Object.fromEntries(
     const grammar = row.exerciseType === 'grammar-completion';
     const icelandic = grammar || pilotUsesIcelandicWords(mode);
     const clueLanguage = pilotUsesIcelandicClues(mode) ? 'is' : 'sv';
-    const baseClue = row.hints[clueLanguage];
+    const baseClue = mode === 'sv-is' && row.swedishAnswerClue ? row.swedishAnswerClue : row.hints[clueLanguage];
     const instruction = icelandic ? row.answerFormInstructions?.[clueLanguage] : undefined;
     const clue = instruction ? {
       hint: `${baseClue.hint}\n${instruction}`,

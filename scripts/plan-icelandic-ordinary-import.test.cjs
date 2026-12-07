@@ -30,6 +30,32 @@ test('rerunning an already mapped entry and clue yields a no-op', () => {
   assert.deepEqual(result.clueChanges, []);
 });
 
+test('preserves the native clue and validates a separate clue for the exact Swedish answer', () => {
+  const reversePair = {hint:'Móðir móður þinnar.', vagueHint:'Hún á dóttur sem er mamma þín.'};
+  const sourceRow = {
+    ...row,
+    swedishAnswerClue:{swedishEntryId:peer.entryId, answer:peer.acceptedAnswers[0], ...reversePair},
+  };
+  const sources = [{...source, rows:[sourceRow]}];
+  const first = plan({sources});
+  assert.deepEqual(first.rejected, []);
+  assert.equal(first.additions[0].after.hint, row.hint);
+  assert.equal(first.additions[0].after.vagueHint, row.vagueHint);
+  assert.deepEqual(first.clueChanges[0].after, reversePair);
+
+  const withClue = {...peer, hintTranslations:{is:reversePair}};
+  const repeat = plan({sources, base:{...catalogue, entries:[withClue, first.additions[0].after]}});
+  assert.deepEqual(repeat.rejected, []);
+  assert.deepEqual(repeat.unchanged, [row.entryId]);
+  assert.deepEqual(repeat.clueChanges, []);
+
+  const stalePeer = {...peer, acceptedAnswers:['PÄRON']};
+  const stale = plan({sources, base:{...catalogue, entries:[stalePeer]}});
+  assert.match(stale.rejected[0].reason, /no longer matches the published Swedish answer/);
+  assert.deepEqual(stale.additions, []);
+  assert.deepEqual(stale.clueChanges, []);
+});
+
 test('a repeated ID never produces a partial candidate', () => {
   assert.match(plan({ids:[row.entryId,row.entryId]}).rejected[0].reason,/Duplicate stable ID/);
   assert.deepEqual(plan({sources:[source, source]}).additions, []);

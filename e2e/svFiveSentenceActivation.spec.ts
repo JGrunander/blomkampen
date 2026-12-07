@@ -84,7 +84,7 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       const beforeReplay = (await spokenCalls(page)).length;
       await sound.getByRole('button',{name:mode==='sentence'?'Hör meningen':'Hör ordet',exact:true}).click();
       await expect.poll(async () => (await spokenCalls(page)).length).toBeGreaterThan(beforeReplay);
-      await expect.poll(async () => normal((await spokenCalls(page)).at(-1)?.text ?? '')).toBe(normal(task.spokenPrompt));
+      await expect.poll(async () => normal((await spokenCalls(page)).at(-1)?.text ?? '')).toBe(normal(heading+' … '+task.spokenPrompt));
       const tap = sound.locator('.sound-play-count-tap');
       const check = sound.getByRole('button',{name:'Kolla svaret',exact:true});
       const wrong = task.answer === 1 ? 2 : 1;

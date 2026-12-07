@@ -9,6 +9,7 @@ const CATEGORY_RULES = [
   ['reporting', path => path.startsWith('docs/content-review/') || /overview|progress/i.test(path)],
   ['configuration', path => /(^|\/)(package-lock\.json|package\.json|tsconfig|vite|playwright)/.test(path)],
 ];
+const PENDING_CHECK_STATUSES = new Set(['queued', 'in_progress', 'requested', 'waiting', 'pending']);
 
 const unique = values => [...new Set(values ?? [])].sort();
 
@@ -52,7 +53,10 @@ function analyzeIntegration(input) {
 
   const checks = new Map((input.tests ?? []).map(test => [test.id, test]));
   const missingChecks = requiredChecks.filter(id => !checks.has(id));
-  const failedChecks = requiredChecks.filter(id => checks.has(id) && checks.get(id).status !== 'success');
+  const pendingChecks = requiredChecks.filter(id => PENDING_CHECK_STATUSES.has(checks.get(id)?.status));
+  const failedChecks = requiredChecks.filter(id =>
+    checks.has(id) && checks.get(id).status !== 'success' && !pendingChecks.includes(id)
+  );
   const staleChecks = requiredChecks.filter(id => checks.has(id) && checks.get(id).sha !== input.candidate.headSha);
 
   const regression = missingIds.length > 0 || unexpectedIds.length > 0 || missingChecks.length > 0 || failedChecks.length > 0;
@@ -60,6 +64,7 @@ function analyzeIntegration(input) {
   if (regression) action = 'block-regression';
   else if (overlapFiles.length) action = 'park-block';
   else if (mainMoved || changedDependencies.length || staleChecks.length) action = 'rebase-and-retest';
+  else if (pendingChecks.length) action = 'await-checks';
 
   const canReuseTests = action === 'integrate' && !mainMoved && changedDependencies.length === 0 && overlapFiles.length === 0;
   const reusableChecks = canReuseTests
@@ -72,6 +77,7 @@ function analyzeIntegration(input) {
   if (changedDependencies.length) reasons.push('dependency-changed');
   if (staleChecks.length) reasons.push('test-sha-stale');
   if (missingChecks.length) reasons.push('required-check-missing');
+  if (pendingChecks.length) reasons.push('required-check-pending');
   if (failedChecks.length) reasons.push('required-check-failed');
   if (missingIds.length) reasons.push('approved-id-missing');
   if (unexpectedIds.length) reasons.push('unapproved-id-observed');
@@ -117,6 +123,7 @@ function analyzeIntegration(input) {
       required: requiredChecks,
       reusable: reusableChecks,
       missing: missingChecks,
+      pending: pendingChecks,
       failed: failedChecks,
       stale: staleChecks,
     },

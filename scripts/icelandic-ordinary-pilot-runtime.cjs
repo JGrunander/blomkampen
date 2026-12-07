@@ -2,11 +2,16 @@ const assert = require('node:assert/strict');
 const {planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
 const {adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource} = require('./icelandic-ordinary-source-adapter.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
+const naturePlurals = require('../content/source/icelandic-251.json');
 const grammarSources = [
   '05', '10', '12', '16', '21',
 ].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
   require('../content/source/icelandic-food-plurals-grammar-20261203.json'),
   require('../content/source/icelandic-reviewed-plurals-2-20261205.json'),
+  {
+    ...naturePlurals,
+    rows: naturePlurals.rows.filter(row => row.entryId === 'is.grammar.251.06'),
+  },
 );
 const icelandicAlphabet = require('../content/source/icelandic-07.json').alphabet;
 const baseLevels = require('../src/content/word-levels.json');
@@ -40,6 +45,35 @@ const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15
   rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-252.json').rows),
 });
 
+function addReviewedSwedishPeerEntries(catalogue) {
+  const approvals = new Map(Object.entries(linkedEntries.swedishLinks).map(([sourceId, decision]) => [decision.targetEntryId, {sourceId, decision}]));
+  const sourceRows = new Map(sources.flatMap(source => source.rows.map(row => [row.entryId, row])));
+  const existing = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
+  for (const entry of linkedEntries.swedishPeerEntries ?? []) {
+    const approved = approvals.get(entry.entryId);
+    assert(approved, `Missing Swedish peer approval: ${entry.entryId}`);
+    const row = sourceRows.get(approved.sourceId);
+    assert(row, `Missing Icelandic source: ${approved.sourceId}`);
+    assert.equal(entry.conceptId, approved.decision.targetConceptId);
+    assert.equal(entry.displayWord, approved.decision.targetPrimaryAnswer);
+    assert.deepEqual(entry.acceptedAnswers, [entry.displayWord]);
+    assert.equal(entry.grammaticalNumber, row.grammaticalNumber);
+    assert.equal(entry.partOfSpeech, row.partOfSpeech);
+    assert.deepEqual(Object.keys(row.hintTranslations).sort(), Object.keys(catalogue.languageVariants).sort());
+    const {sv, ...hintTranslations} = row.hintTranslations;
+    const published = {...entry, ...sv, hintTranslations};
+    if (existing.has(entry.entryId)) {
+      assert.deepEqual(existing.get(entry.entryId), published);
+      continue;
+    }
+    const duplicate = catalogue.entries.some(peer => peer.language === 'sv' && peer.exerciseType === 'vocabulary'
+      && peer.reviewStatus === 'published' && peer.acceptedAnswers.some(answer => answer.normalize('NFC').toLocaleUpperCase('sv-SE') === entry.displayWord));
+    assert(!duplicate, `Swedish vocabulary answer already exists: ${entry.displayWord}`);
+    catalogue.entries.push(published);
+    existing.set(entry.entryId, published);
+  }
+}
+
 function buildIcelandicOrdinaryPilot(catalogue) {
   const proposals = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposals.rejected, []);
@@ -48,6 +82,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
 
   const swedishEntries = new Map(catalogue.entries.map(entry => [entry.entryId, entry]));
   const categories = new Map(catalogue.categories.map(category => [category.id, category]));
+  const reverseClues = new Map(proposals.clueChanges.map(change => [change.sourceEntryId, change.after]));
   const vocabularyRows = proposals.additions.map(({after: entry}) => {
     const peer = swedishEntries.get(entry.translationEntryIds.sv);
     assert(peer?.reviewStatus === 'published' && peer.exerciseType === 'vocabulary', entry.entryId);
@@ -58,6 +93,8 @@ function buildIcelandicOrdinaryPilot(catalogue) {
     assert.equal(entry.displayWord, entry.acceptedAnswers[0], entry.entryId);
     const category = categories.get(entry.categoryIds[0]);
     assert(category?.labels.sv, entry.entryId);
+    const swedishAnswerClue = reverseClues.get(entry.entryId);
+    assert(swedishAnswerClue, entry.entryId);
     return {
       entryId: entry.entryId,
       answer: entry.displayWord,
@@ -69,6 +106,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       level: entry.difficulty,
       exerciseType: 'vocabulary',
       ...(entry.answerFormInstructions && {answerFormInstructions: entry.answerFormInstructions}),
+      ...((swedishAnswerClue.hint !== entry.hint || swedishAnswerClue.vagueHint !== entry.vagueHint) && {swedishAnswerClue}),
       hints: {
         is: {hint: entry.hint, vagueHint: entry.vagueHint},
         sv: entry.hintTranslations.sv,
@@ -99,7 +137,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       languageDefinition: {alphabet: icelandicAlphabet},
     }, catalogue).entries;
   });
-  assert.equal(grammarEntries.length, 67);
+  assert.equal(grammarEntries.length, 69);
   assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
   const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);
@@ -121,4 +159,4 @@ function buildIcelandicOrdinaryPilot(catalogue) {
   return [...vocabularyRows, ...grammarRows];
 }
 
-module.exports = {buildIcelandicOrdinaryPilot};
+module.exports = {addReviewedSwedishPeerEntries, buildIcelandicOrdinaryPilot};

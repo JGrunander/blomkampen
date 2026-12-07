@@ -24,7 +24,7 @@ const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef, useId } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
-import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, Volume2, VolumeOff, Settings, ChevronDown } from "lucide-react";
+import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, Volume2, VolumeOff, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
@@ -49,7 +49,7 @@ import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerWords, beginnerCourseDestination } from "@/content/beginnerWords";
-import SoundPlayModePicker from "./SoundPlayModePicker";
+import SoundPlayModePicker, {type SoundCategorySelection} from "./SoundPlayModePicker";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import WholeGameSearch from "./WholeGameSearch";
 import GameCategorySelector from "./GameCategorySelector";
@@ -298,6 +298,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   );
   const [soundPlaySelection, setSoundPlaySelection] = useState(0);
   const [soundCategory, setSoundCategory] = useState<{language: Language; mode: SoundPlayMode; id: string}>();
+  const [soundCategorySelections,setSoundCategorySelections]=useState<SoundCategorySelection[]>([]);
   const soundCategoryId = soundCategory?.language === language && soundCategory.mode === soundPlayMode ? soundCategory.id : undefined;
 
   const urlLangLocked = (() => {
@@ -999,7 +1000,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     newWordUndo.clear();
     setPilotMode(nextPilot);
     setLanguage(newLanguage);
-    setSoundCategory(undefined);
+    setSoundCategory(undefined); setSoundCategorySelections([]);
     // A language with no reviewed beginner bank must not inherit an unplayable mode.
     setSoundPlayMode(mode => mode === "beginner" && beginnerWords[newLanguage]?.length !== 50 ? "all" : mode);
     // Hints follow the words language ("Ord på") by default
@@ -1390,7 +1391,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         onOpenChange={setStartDialogOpen}
         onChoose={game => {
           setSoundPlaySelected(game === 'sound');
-          setSoundCategory(undefined);
+          setSoundCategory(undefined); setSoundCategorySelections([]);
           if (game === 'sound') {
             setSoundPlayMode(language === 'sv' || language === 'en' || language === 'fi' ? 'course' : 'all');
           } else {
@@ -1571,19 +1572,20 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 onClose={closeWordLevelNotice}
                 suspended={!!wordClassInfo}
               />}
-              {<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
+              {<button type="button" className="inline-flex items-center justify-center gap-1 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#ffa06c] to-[#a63b16] h-12 px-3 sm:h-14 sm:px-4 shrink-0 text-white shadow-[0_4px_8px_#0003]" aria-label={gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" className="h-7 w-7 drop-shadow-[0_1px_1px_#63250e] sm:h-8 sm:w-8" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"><path d="M7 8h18M7 16h18M7 24h18"/></svg><ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 drop-shadow-[0_1px_1px_#63250e] transition-transform sm:h-5 sm:w-5 ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
 <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
 {mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} reduced={!!sharedEdition} onSelect={target => {
                 setPracticePickerOpen(false);
                 setMobileGameSettingsOpen(false);
                 if ('mode' in target) {
+                  setSoundCategorySelections([]);
                   setSoundCategory(target.categoryId ? {language, mode:target.mode, id:target.categoryId} : undefined);
                   if (pilotMode) handleLanguageChange(language);
                   setSoundPlaySelected(true);
                   setSoundPlayMode(target.mode);
                   setSoundPlaySelection(value => value + 1);
                 } else {
-                  setSoundCategory(undefined);
+                  setSoundCategory(undefined); setSoundCategorySelections([]);
                   setSoundPlaySelected(false);
                   handleWordFilterChange(target.filter);
                 }
@@ -1595,13 +1597,29 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
+                beginnerActive={soundPlayMode === "beginner"}
+                soundCategories={soundCategorySelections}
+                onSoundCategories={soundPlayEligible ? selections => {
+                  if (!selections.length) return;
+                  if (pilotMode) handleLanguageChange(language);
+                  const single = selections.length === 1 ? selections[0] : undefined;
+                  setSoundCategorySelections(single?.mode === "beginner" ? [] : selections);
+                  setSoundCategory(single?.categoryId ? {language, mode:single.mode, id:single.categoryId} : undefined);
+                  setSoundPlayMode(single?.mode ?? "all");
+                  setSoundPlaySelected(true);
+                  setSoundPlaySelection(selection => selection + 1);
+                  setPracticePickerOpen(false);
+                  setMobileGameSettingsOpen(false);
+                } : undefined}
                 onSoundPlay={soundPlayEligible ? () => {
                   if (pilotMode) handleLanguageChange(language);
+                  setSoundCategorySelections([]);
+                  setSoundCategory(undefined);
                   setMobileGameSettingsOpen(true);
                   setSoundPlaySelected(true);
                   setPracticePickerOpen(true);
                 } : undefined}
-                onWordFilterChange={filter => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); setSoundCategory(undefined); handleWordFilterChange(filter); }}
+                onWordFilterChange={filter => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); setSoundCategory(undefined); setSoundCategorySelections([]); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={value => { setToddlerInputMode(value); setMobileGameSettingsOpen(false); }}
               />}
@@ -1631,7 +1649,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   handleWordFilterChange(mainGameWordFilter());
                 }}>{gameText(language, "Till huvudmenyn", "Main menu", "Главни мени")}</button>
               )}
-              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} categoryId={soundCategoryId} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={(mode, categoryId) => {
+              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={(mode, categoryId) => {
+                setSoundCategorySelections([]);
                 setSoundCategory(categoryId ? {language, mode, id:categoryId} : undefined);
                 setMobileGameSettingsOpen(false);
                 setSoundPlayMode(mode);
@@ -1696,7 +1715,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 </motion.div>
         </div>
 
-        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
+        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && (
             <label className="relative z-50 mb-1 flex items-center gap-2 text-sm font-bold text-purple-950">

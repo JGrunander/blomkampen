@@ -7,14 +7,17 @@ import { parse } from 'postcss';
 import { GameAbout } from '@/components/GameAbout';
 import { TeacherModeEntry } from '@/components/TeacherModeEntry';
 import HangmanGame from '@/components/HangmanGame';
-import { aboutGame } from '@/content/aboutGame';
+import { aboutGame, aboutSwedishWordGame } from '@/content/aboutGame';
 import { teacherInfo } from '@/content/aboutTeacher';
 import { teacherText } from '@/content/teacherLocale';
 import { languageOptions } from '@/content/languages';
 import type { ContentLanguage } from '@/content/validation';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 afterEach(() => { cleanup(); localStorage.clear(); });
 function About({ language }: { language: ContentLanguage }) {
@@ -24,7 +27,8 @@ function About({ language }: { language: ContentLanguage }) {
 function openInformation(kind: 'game' | 'teacher', language: ContentLanguage) {
   if (kind === 'game') {
     render(<About language={language} />);
-    const copy = aboutGame[language]; const opener = screen.getByRole('button', { name: copy.title });
+    const copy = language === 'sv' ? aboutSwedishWordGame : aboutGame[language];
+    const opener = screen.getByRole('button', { name: copy.title });
     fireEvent.click(opener); return { copy, opener };
   }
   render(<MemoryRouter><TeacherModeEntry language={language} colors={['pink', 'blue']} onInfoOpenChange={vi.fn()} /></MemoryRouter>);
@@ -81,10 +85,10 @@ it('does not spend guesses while the article has focus in the actual game', () =
   render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[
     { word: 'SOL', hint: 'En stjärna', category: 'Natur', difficulty: 'easy' },
   ]} /></MemoryRouter>);
-  fireEvent.click(screen.getByRole('button', { name: aboutGame.sv.title }));
-  const region = screen.getByRole('region', { name: aboutGame.sv.title }); act(() => region.focus());
+  fireEvent.click(screen.getByRole('button', { name: aboutSwedishWordGame.title }));
+  const region = screen.getByRole('region', { name: aboutSwedishWordGame.title }); act(() => region.focus());
   fireEvent.keyDown(region, { key: 's' }); fireEvent.keyDown(region, { key: 'b' });
-  fireEvent.click(within(screen.getByRole('dialog')).getAllByRole('button', { name: aboutGame.sv.back })[1]);
+  fireEvent.click(within(screen.getByRole('dialog')).getAllByRole('button', { name: aboutSwedishWordGame.back })[1]);
   expect(screen.getByRole('img', { name: 'Ord: dolt tecken, dolt tecken, dolt tecken' })).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Fel: 0 / 6' })).toBeInTheDocument();
   fireEvent.keyDown(window, { key: 's' });

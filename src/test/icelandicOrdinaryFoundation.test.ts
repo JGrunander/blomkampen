@@ -6,6 +6,7 @@ import {
 } from '@/content/icelandicOrdinaryActivation';
 import {isScriptGuess, normalizeLetter} from '@/utils/letterInput';
 import {getBestVoice, getLangTag} from '@/utils/speechHelper';
+import {icelandicPilotRounds} from '@/content/icelandicOrdinaryPilot';
 
 const matchingDefinition = {
   locale: ICELANDIC_ORDINARY_ACTIVATION.locale,
@@ -17,6 +18,23 @@ const publishedEntry = {language: 'is', exerciseType: 'vocabulary', reviewStatus
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Icelandic ordinary-game foundation', () => {
+  it('uses the specific family relationship when answering in Swedish', () => {
+    const cases = [
+      ['.03', 'grandmother', 'MORMOR', 'Móðir móður þinnar.', 'Hún á dóttur sem er mamma þín.'],
+      ['.04', 'grandfather', 'MORFAR', 'Faðir móður þinnar.', 'Hann á dóttur sem er mamma þín.'],
+      ['.08', 'greatgrandmother', 'EN FARFÖRÄLDERS MOR', 'Móðir ömmu eða afa í föðurætt þinni.', 'Pabbi þinn er barnabarn hennar.'],
+      ['.09', 'greatgrandfather', 'EN FARFÖRÄLDERS FAR', 'Faðir ömmu eða afa í föðurætt þinni.', 'Pabbi þinn er barnabarn hans.'],
+    ];
+    for (const [suffix, concept, word, hint, vagueHint] of cases) {
+      const reverse = icelandicPilotRounds['sv-is'].find(round => round.entryId === `shared.extra.${concept}.sv`);
+      expect(reverse).toMatchObject({word, hint, vagueHint});
+      const native = icelandicPilotRounds['is-is'].find(round => round.entryId === `is.ordinary.07${suffix}`);
+      expect(native).toBeDefined();
+      expect(native?.hint).not.toBe(hint);
+      expect(native?.vagueHint).not.toBe(vagueHint);
+    }
+  });
+
   it('keeps the existing menus closed and returns one identity only for matching published runtime content', () => {
     expect(languageOptions.some(option => option.code === ('is' as never))).toBe(false);
     expect(icelandicOrdinaryLanguageOption({})).toBeUndefined();
