@@ -2421,7 +2421,7 @@ button.round-graphite:hover { background: #373841; color: white; }
     top: max(4px, env(safe-area-inset-top));
     right: max(4px, env(safe-area-inset-right));
   }
-  .word-game-shell :is(.game-audio-corner > button, .game-fullscreen-corner)::after {
+  .word-game-shell.word-game-shell :is(.game-audio-corner > button, .game-fullscreen-corner)::after {
     content: "";
     position: absolute;
     inset: -8px;
