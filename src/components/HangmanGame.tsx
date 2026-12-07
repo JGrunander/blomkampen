@@ -1538,7 +1538,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             <GameAbout soundPlay={soundPlay} language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
 
 
-            {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
+            {!hasCustomWords ? <TeacherModeEntry language={language} panelScale={activeViewScale / 100} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
           </div>
           {smallScreen && sizePanel}
         </motion.div>
@@ -1596,7 +1596,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
-                soundPlay={soundPlaySelected && soundPlayEligible}
+                soundPlay={soundPlay}
                 beginnerActive={soundPlayMode === "beginner"}
                 soundCategories={soundCategorySelections}
                 onSoundCategories={soundPlayEligible ? selections => {

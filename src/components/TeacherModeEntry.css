@@ -19,7 +19,9 @@
 
 .teacher-entry-choices.teacher-entry-choices {
   grid-template-columns: minmax(0, 1fr);
-  width: 13rem;
+  width: min(calc(var(--game-side-panel-width) * var(--teacher-panel-scale, 1)), calc(100vw - 24px));
+  min-height: min(calc(var(--game-side-panel-height) * var(--teacher-panel-scale, 1)), var(--radix-popover-content-available-height, 100dvh));
+  grid-auto-rows: 1fr;
   gap: 6px;
   padding: 8px;
   border: 1px solid #e4dcc8;
@@ -50,8 +52,7 @@
 
 @media (max-width: 767px) {
   .teacher-entry-choices.teacher-entry-choices {
-    width: 9.5rem;
-    padding: 6px;
+    width: var(--game-side-panel-mobile-width);
   }
 
   .teacher-entry-choices.teacher-entry-choices > :is(button, a) {

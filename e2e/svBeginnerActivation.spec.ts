@@ -30,3 +30,23 @@ for(const route of ["/","/dela/spraklekar"]){
   }
  });
 }
+test('settings show the active game and the exercise opened by the beginner shortcut', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/?lang=sv');
+  await page.locator('[data-start-game="word"]').click();
+  const settings = page.getByRole('button', {name: 'Spelinställningar'});
+  const overlay = page.locator('[data-game-settings-overlay]');
+
+  await settings.click();
+  await expect(overlay.getByRole('button', {name: 'Alla ord', exact: true})).toBeVisible();
+  await overlay.getByRole('button', {name: 'Blomkampen', exact: true}).click();
+  const categories = page.getByRole('dialog');
+  await categories.getByRole('radio', {name: 'Blomkampen för nybörjare'}).click();
+  await categories.locator('.category-picker-apply').click();
+
+  await expect(page.locator('[data-beginner-play]')).toBeVisible();
+  await settings.click();
+  await expect(overlay.getByRole('button', {name: 'Språklekar', exact: true})).toBeVisible();
+  await expect(overlay.getByText('Blomkampen nybörjare', {exact: true})).toBeVisible();
+  await expect(overlay.getByText('Blomkampen för nybörjare', {exact: true})).toHaveCount(0);
+});

@@ -1,5 +1,5 @@
 import "./TeacherModeEntry.css";
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Link } from 'react-router-dom';
@@ -10,8 +10,8 @@ import { teacherInfo } from '@/content/aboutTeacher';
 import { teacherText } from '@/content/teacherLocale';
 import type { ContentLanguage } from '@/content/validation';
 
-export function TeacherModeEntry({ language, colors, onInfoOpenChange }: {
- language: ContentLanguage; colors: string[]; onInfoOpenChange: (open: boolean) => void;
+export function TeacherModeEntry({ language, colors, panelScale = 1, onInfoOpenChange }: {
+ language: ContentLanguage; colors: string[]; panelScale?: number; onInfoOpenChange: (open: boolean) => void;
 }) {
  const [expanded, setExpanded] = useState(false);
  const [help, setHelp] = useState<'text' | 'video' | null>(null);
@@ -43,6 +43,7 @@ export function TeacherModeEntry({ language, colors, onInfoOpenChange }: {
    </Popover.Trigger>
    <Popover.Portal>
     <Popover.Content className="teacher-entry-choices" side="bottom" align="end" sideOffset={8} collisionPadding={12}
+     style={{ '--teacher-panel-scale': panelScale } as CSSProperties}
      onCloseAutoFocus={event => { if (openingHelp.current) { event.preventDefault(); openingHelp.current = false; } }}>
      <button type="button" className="teacher-entry-info" onClick={() => openHelp('text')}><InfoSymbol className="teacher-info-symbol" /><span>{copy.title}</span><ChevronRight aria-hidden="true" className="teacher-entry-chevron" /></button>
      <button type="button" className="teacher-entry-info" onClick={() => openHelp('video')}>

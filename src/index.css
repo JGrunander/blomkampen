@@ -48,6 +48,9 @@
     --ring: 45 95% 55%;
 
     --radius: 1rem;
+    --game-side-panel-width: 192px;
+    --game-side-panel-height: 194px;
+    --game-side-panel-mobile-width: min(38vw, 160px);
     --gradient-size-control: linear-gradient(135deg, #F5A623, #E09500);
     --size-control-foreground: 0 0% 100%;
 
@@ -1112,8 +1115,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
     position: absolute;
     top: clamp(82px, 8.5vw, 112px);
     left: 0;
-    width: 192px;
-    max-width: 192px;
+    width: var(--game-side-panel-width);
+    max-width: var(--game-side-panel-width);
     margin: 0;
     z-index: 110;
   }
@@ -1298,7 +1301,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .word-game-shell .flower-panel-layout > * { grid-area: 1 / 1; }
   .word-game-shell .flower-panel-layout > .flower-row { justify-self: center; }
   .word-game-shell .flower-panel-layout > .size-panel {
-    width: min(38%, 160px);
+    width: min(38%, var(--game-side-panel-mobile-width));
     justify-self: start;
   }
   .word-game-shell .flower-panel-layout input[type="range"] { width: 100%; min-width: 0; }
