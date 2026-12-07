@@ -158,3 +158,54 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
   });
 });
 
+
+
+describe("English beginner Easy uses the existing shared game", () => {
+  it("prefills, hears, answers, restores undo, and advances through the reviewed English deck", () => {
+    vi.mocked(speakText).mockClear();
+    render(<BeginnerSoundPlay language="en" />);
+    const game = document.querySelector("[data-beginner-play]")!;
+    expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.easy.sun");
+    expect(game.getAttribute("data-beginner-task-ids")?.split(" ")).toHaveLength(50);
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
+    expect(screen.getByTestId("beginner-keys").textContent).toBe("NQSUX");
+    expect(screen.getByRole("heading", { name: "Blomkampen beginner" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Medium" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Hard" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Hear the clue" }));
+    expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("bright star"), "en");
+    fireEvent.keyDown(window, { key: "Q" });
+    expect(screen.getByLabelText("1 wrong out of 2")).toBeTruthy();
+    fireEvent.keyDown(window, { key: "Backspace" });
+    expect(screen.getByLabelText("0 wrong out of 2")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "New word" }));
+    expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.easy.cat");
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.easy.sun");
+    fireEvent.keyDown(window, { key: "U" });
+    fireEvent.keyDown(window, { key: "N" });
+    const result = within(screen.getByRole("dialog", { name: /GREAT JOB!/ }));
+    expect(result.getByText("SUN")).toBeTruthy();
+    fireEvent.click(result.getByRole("button", { name: "Listen" }));
+    expect(speakText).toHaveBeenLastCalledWith("SUN", "en");
+    fireEvent.click(result.getByRole("button", { name: "New word" }));
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("C__");
+    expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.easy.cat");
+  });
+  it("exhausts all 50 distinct Easy words before reshuffling without immediate repetition", () => {
+    render(<BeginnerSoundPlay language="en" muted />);
+    const game = document.querySelector("[data-beginner-play]")!;
+    const seen = new Set<string>();
+    for (let i=0; i<50; i++) {
+      const id = game.getAttribute("data-beginner-current-id")!;
+      expect(seen.has(id)).toBe(false);
+      seen.add(id);
+      const slots = screen.getByTestId("beginner-slots").textContent!;
+      expect(slots).toMatch(/^[A-Z]__$/);
+      fireEvent.click(screen.getByRole("button", {name:"New word"}));
+      expect(game.getAttribute("data-beginner-current-id")).not.toBe(id);
+    }
+    expect(seen.size).toBe(50);
+    expect([...seen].sort()).toEqual(game.getAttribute("data-beginner-task-ids")!.split(" ").sort());
+  }, 15000);
+});

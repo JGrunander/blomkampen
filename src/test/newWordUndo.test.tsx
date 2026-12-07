@@ -95,6 +95,9 @@ it('clears beginner undo on a language switch and cannot restore a Swedish round
   const { rerender } = render(<BeginnerSoundPlay language="sv" />);
   next(); rerender(<BeginnerSoundPlay language="en" />);
   expect(screen.queryByRole('button', { name: 'Ångra' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument();
+  expect(word()).toMatch(/^[A-Z]{3}$/);
+  expect(screen.getByTestId('round').textContent).toBe(word()[0]);
   rerender(<BeginnerSoundPlay language="sv" />);
   expect(screen.queryByRole('button', { name: 'Ångra' })).toBeNull();
   expect(screen.getByTestId('round').textContent).toBe(word()[0]);
@@ -109,6 +112,10 @@ it('never renders a Swedish accented answer with the new language alphabet', () 
     expect(word()).toBe('TÅG');
     expect(screen.getByRole('button', { name: 'Ångra' })).toBeInTheDocument();
     rerender(<BeginnerSoundPlay language="en" muted />);
+    expect(word()).toBe('SUN');
+    expect(screen.getByTestId('round')).toHaveTextContent(/^S$/);
+    expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull();
+    rerender(<BeginnerSoundPlay language="fi" muted />);
     expect(screen.getByRole('status')).toHaveTextContent('granskas fortfarande');
     expect(screen.queryByTestId('round')).toBeNull();
     expect(screen.queryByRole('button', { name: /Ångra/ })).toBeNull();
