@@ -5,21 +5,21 @@ import {soundCategoryOptions, soundCategorySelectionKey, type SoundCategorySelec
 import ShareCategories from './ShareCategories';
 import {selectionIds, type SharedSignSettings} from '@/utils/categorySharing';
 import {Fragment, useId, useMemo, useState} from 'react';
-import {ArrowDown, ArrowRight, Check, ChevronDown, Puzzle, Search, X} from 'lucide-react';
+import {ArrowDown, ArrowRight, BookOpen, Check, ChevronDown, Puzzle, Search, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
 import type {WordFilter} from '@/utils/wordClassHelper';
 import * as Dialog from '@radix-ui/react-dialog';
 import './GameCategorySelector.css';
 
-type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;soundPlay?:boolean;onSoundPlay?:()=>void;onSoundCategories?:(selections:SoundCategorySelection[])=>void;soundCategories?:readonly SoundCategorySelection[];language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
+type Props={allWordsTriggerLabel?:string;signShareDefaults?:SharedSignSettings;reduced?:boolean;soundPlay?:boolean;onSoundPlay?:()=>void;onSoundCategories?:(selections:SoundCategorySelection[])=>void;soundCategories?:readonly SoundCategorySelection[];language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
 export default function GameCategorySelector(props:Props){
  // Remount only the picker on a language change, clearing unconfirmed choices.
  return <CategoryPicker key={props.language} {...props}/>;
 }
 const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
-function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
+function CategoryPicker({allWordsTriggerLabel,signShareDefaults,reduced = false,soundPlay,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const [query,setQuery]=useState('');
  const [shareOpen,setShareOpen]=useState(false);
@@ -78,7 +78,20 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,onSoundPlay
     </section>
  );
  return <Dialog.Root open={open} onOpenChange={changeOpen}>
-  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger"><span>{soundPlay ? soundPlayName : <CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/>}</span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
+  <Dialog.Trigger asChild>
+   {!soundPlay && wordFilter.type==='all' && allWordsTriggerLabel ? (
+    <button type="button" className="bornholm-picker-pill bornholm-mode-trigger ring-2 ring-purple-700" aria-label={text.all}>
+     <BookOpen size={18} aria-hidden="true" className="shrink-0"/>
+     <span className="flex min-w-0 flex-col items-start leading-tight">
+      <span className="text-[10px] font-normal">{allWordsTriggerLabel}</span>
+      <span>{text.all}</span>
+     </span>
+     <ChevronDown aria-hidden="true" className="bornholm-picker-chevron"/>
+    </button>
+   ) : (
+    <button type="button" className="category-picker-trigger"><span>{soundPlay ? soundPlayName : <CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/>}</span><ChevronDown size={16} aria-hidden="true"/></button>
+   )}
+  </Dialog.Trigger>
   <Dialog.Portal>
    <Dialog.Content className="category-picker-panel" style={{position: "fixed", inset: 0, margin: "auto", height: "fit-content"}}>
    <div className="category-picker-head"><div><Dialog.Title>{text.title}</Dialog.Title><Dialog.Description className={reduced ? 'sr-only' : undefined}>{reduced ? text.title : text.subtitle}</Dialog.Description></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
