@@ -88,3 +88,25 @@ it.each([false,true])('selects one or more sound categories and starts only on c
  expect(onSoundCategories).toHaveBeenCalledWith([{mode:'rhyme'},{mode:'onset'}]);
  expect(onSoundPlay).not.toHaveBeenCalled();expect(onWordFilterChange).not.toHaveBeenCalled();
 });
+
+it('offers beginner Blomkampen separately and starts it on confirmation', () => {
+ const onSoundCategories=vi.fn();
+ const onSoundPlay=vi.fn();
+ const onWordFilterChange=vi.fn();
+ render(<GameCategorySelector language="sv" wordFilter={{type:'all'}}
+  onSoundPlay={onSoundPlay} onSoundCategories={onSoundCategories} onWordFilterChange={onWordFilterChange}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ const sound=screen.getByRole('radio',{name:'Språklekar'});
+ const beginner=screen.getByRole('radio',{name:'Blomkampen för nybörjare'});
+ const allWords=screen.getByRole('radio',{name:'Alla ord'});
+ expect(sound.compareDocumentPosition(beginner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ expect(beginner.compareDocumentPosition(allWords) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ fireEvent.click(beginner);
+ expect(beginner).toBeChecked();
+ expect(sound).not.toBeChecked();
+ expect(onSoundCategories).not.toHaveBeenCalled();
+ fireEvent.click(screen.getByRole('dialog').querySelector('.category-picker-apply')!);
+ expect(onSoundCategories).toHaveBeenCalledWith([{mode:'beginner'}]);
+ expect(onSoundPlay).not.toHaveBeenCalled();
+ expect(onWordFilterChange).not.toHaveBeenCalled();
+});
