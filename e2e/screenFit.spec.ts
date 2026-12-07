@@ -281,3 +281,85 @@ for (const mode of ['listen', 'syllables'] as const) {
     });
   }
 }
+
+/* Actual published hand PNGs, not mock dimensions. Exercise each round in
+   normal and fullscreen portrait with the keyboard selected. */
+for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430,height:932}]) {
+ test(`all 29 alphabet images fit the portrait round at ${viewport.width}px`,async({page})=>{
+  test.setTimeout(360_000);
+  await page.setViewportSize(viewport);
+  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+  const check=async()=>{
+   await expect.poll(()=>page.locator('.sign-flower-row').evaluate(row=>{
+    const image=row.querySelector<HTMLImageElement>('[data-testid="hand-alphabet-letter"]');
+    const flower=row.querySelector<HTMLElement>('.game-flower-scale');
+    const upper=row.closest('.hint-flower-group');
+    const keyboard=document.querySelector('[data-game-keyboard]');
+    const title=document.querySelector('.title-menu-group');
+    if(!image||!flower||!upper||!keyboard||!title||!image.complete||!image.naturalWidth)return false;
+    const a=image.getBoundingClientRect(),b=flower.getBoundingClientRect(),u=upper.getBoundingClientRect(),k=keyboard.getBoundingClientRect(),t=title.getBoundingClientRect();
+    const inside=(r:DOMRect)=>r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=Math.max(u.top,t.bottom)-2&&r.bottom<=Math.min(u.bottom,k.top)+2;
+    return inside(a)&&inside(b)&&a.right<=b.left+2&&getComputedStyle(image).objectFit==='contain';
+   })).toBe(true);
+  };
+  for (const [i,letter] of [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'].entries()){
+   await page.goto('/?lang=sv&entry=legacy.sv.'+String(622+i).padStart(4,'0'));
+   const image=page.getByTestId('hand-alphabet-letter');
+   await expect(image).toHaveAttribute('data-letter',letter);
+   if(!await page.locator('[data-game-keyboard]').isVisible()){
+    await page.getByRole('button',{name:'⌨️ Tangentbord',exact:true}).click();
+   }
+   await expect(page.locator('[data-game-keyboard]')).toBeVisible();
+   await check();
+   if(i===0){
+    const src=await image.getAttribute('src');
+    await image.click();
+    const zoom=page.getByTestId('sign-image-zoom');
+    await expect(zoom.getByRole('img')).toHaveAttribute('src',src!);
+    await zoom.getByRole('button',{name:'Stäng förstoring'}).click();
+    await expect(zoom).toBeHidden();
+    await check();
+   }
+   await page.getByRole('button',{name:'Helskärm',exact:true}).click();
+   await expect(page.getByRole('button',{name:'Avsluta helskärm',exact:true})).toBeVisible();
+   await check();
+   await page.getByRole('button',{name:'Avsluta helskärm',exact:true}).click();
+   await page.getByRole('button',{name:'Ja',exact:true}).click();
+   await expect(page.getByRole('button',{name:'Helskärm',exact:true})).toBeVisible();
+  }
+ });
+}
+for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024,height:768},{width:1366,height:768}]){
+ for(const [entry,stepCount] of [['legacy.sv.0616',1],['sv.sign.common.hav',2],['sv.sign.common.blackfisk',3]] as const){
+  test(`published sign card ${entry} fits at ${viewport.width}px`,async({page})=>{
+   await page.setViewportSize(viewport);
+   await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+   await page.goto('/?lang=sv&entry='+entry);
+   const card=page.getByTestId('word-sign-image');
+   const flower=page.locator('.sign-flower-row .flower-canvas-wrap');
+   const keyboard=page.locator('[data-game-keyboard]');
+   await expect(card).toBeVisible();
+   await expect(keyboard).toBeVisible();
+   const check=async()=>await expect.poll(async()=>{
+    const [a,b,k]=await Promise.all([card.boundingBox(),flower.boundingBox(),keyboard.boundingBox()]);
+    return !!a&&!!b&&!!k&&a.x>=-1&&a.x+a.width<=b.x+2&&b.x+b.width<=viewport.width+2&&a.y+a.height<=k.y+2&&b.y+b.height<=k.y+2;
+   }).toBe(true);
+   await check();
+   if(stepCount===3&&viewport.width<=480){
+    const step=card.getByRole('button',{name:/Steg .* av 3, visa nästa/});
+    for(const n of [1,2,3]){
+     await expect(step).toHaveAttribute('aria-label',`Steg ${n} av 3, visa nästa`);
+     await check();
+     await step.click();
+    }
+   }else{
+    const inner=card.locator('img');
+    const image=await card.evaluate(el=>el.tagName==='IMG')?card:inner;
+    await expect.poll(()=>image.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+   }
+   await page.getByRole('button',{name:'Helskärm',exact:true}).click();
+   await expect(page.getByRole('button',{name:'Avsluta helskärm',exact:true})).toBeVisible();
+   await check();
+  });
+ }
+}
