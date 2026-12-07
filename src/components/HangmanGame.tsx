@@ -1,3 +1,4 @@
+import { useSignFit } from "@/hooks/useSignFit";
 import RoundWordActions from "@/components/RoundWordActions";
 import SignRoundBack from "./SignRoundBack";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
@@ -714,7 +715,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const inputLanguage = exerciseInputLanguage(currentWord, language);
   const answerLanguage = icelandicWord ? 'is' : inputLanguage;
   const isEmptyWord = currentWord.word.length === 0;
-  const keepAnswerTogether = currentWord.categoryIds?.includes("hogskoleprovet-sv") ||
+  const commonSignRound = currentWord.category?.includes("Teckenspråk Vanliga");
+  const keepAnswerTogether = commonSignRound || currentWord.categoryIds?.includes("hogskoleprovet-sv") ||
     Array.from(currentWord.word.normalize("NFC")).length > 24;
   const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,answerLanguage).some(candidate=>currentWord.word.includes(candidate))));
   const hasWordsAtLevel = (level: typeof WORD_LEVELS[number]) => customWords?.length
@@ -734,6 +736,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const buildingId = currentWord.exerciseType === 'building-image' ? (currentWord.requiredMediaId ?? currentWord.entryId?.replace(/\.[^.]+$/, '')) : undefined;
   const buildingImage = buildingId ? buildingMedia[buildingId] : undefined;
   const characterId = portraitIdForMedia(currentWord.requiredMediaId) ?? (currentWord.exerciseType === "character-image" ? portraitIdForEntry(currentWord.entryId) : undefined);
+  useSignFit(gameContentRef, !!commonSignRound && !soundPlay, currentWord.word);
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
   const useWordMistakeMode = !isCurrentWordSpecial && !useSharedMistakeMode;
   const withoutFailure = useNoMistakesToggle ? signWithoutFailure
