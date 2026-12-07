@@ -1,4 +1,4 @@
-import { act, cleanup, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { readFileSync } from 'node:fs';
@@ -6,12 +6,15 @@ import { parse } from 'postcss';
 import HangmanGame from '@/components/HangmanGame';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
-vi.mock('@/content/runtime', () => ({ publishedWords: () => [] }));
+vi.mock('@/content/runtime', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/content/runtime')>(),
+  publishedWords: () => [],
+}));
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); });
 
 describe('ordinary game reduced motion scope', () => {
-  it('updates the live page transition without resetting zoom', () => {
+  it('preserves manual zoom when the motion preference changes', () => {
     let matches = false;
     const listeners = new Set<() => void>();
     vi.spyOn(window, 'matchMedia').mockImplementation(() => ({ get matches() { return matches; }, media: '', onchange: null,
@@ -22,12 +25,16 @@ describe('ordinary game reduced motion scope', () => {
       { word: 'SOL', hint: 'En stjärna.', category: 'Natur', difficulty: 'easy' },
     ]} /></MemoryRouter>);
     const content = container.querySelector<HTMLElement>('.game-content')!;
+    fireEvent.click(screen.getByRole('button', { name: 'Ändra storlek på spelet' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Helsida' }));
+    fireEvent.change(screen.getByRole('slider', { name: 'Helsidans storlek' }), { target: { value: '95' } });
     const zoom = content.style.transform;
-    expect(content.style.transition).toContain('transform');
+    expect(zoom).toBe('scale(var(--page-preview-scale, 0.95))');
+    expect(content.style.transition).toBe('none');
     act(() => { matches = true; listeners.forEach(fn => fn()); });
     expect(content.style.transition).toBe('none'); expect(content.style.transform).toBe(zoom);
     act(() => { matches = false; listeners.forEach(fn => fn()); });
-    expect(content.style.transition).toContain('transform'); expect(content.style.transform).toBe(zoom);
+    expect(content.style.transition).toBe('none'); expect(content.style.transform).toBe(zoom);
   });
 
   it('has scoped media rules stopping CSS animation and transition without resetting layout', () => {
