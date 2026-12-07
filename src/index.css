@@ -2453,3 +2453,26 @@ button.round-graphite:hover { background: #373841; color: white; }
     max-width: 100%;
   }
 }
+
+@media (max-width: 599px), (max-height: 499px) and (max-width: 960px) and (pointer: coarse) {
+  .word-game-shell .compact-sign-answer.answer-fit-row {
+    display: flex; flex-wrap: nowrap; min-width: 0; max-width: 100%; gap: 4px;
+  }
+  .compact-sign-answer .answer-fit-container { flex: 1 1 0%; min-width: 0; }
+  .compact-sign-answer .answer-fit-container .answer-fit-letters {
+    --sign-cell: min(28px, calc(100cqw / var(--answer-length) * .94));
+    display: flex; flex-wrap: nowrap !important; width: 100%; gap: 0; padding-inline: 0;
+  }
+  .compact-sign-answer .answer-fit-letters > div {
+    flex: 0 0 var(--sign-cell); width: var(--sign-cell); min-width: 0;
+    height: calc(var(--sign-cell) * 1.2857); min-height: 0; padding: 0;
+    margin-inline: calc(var(--sign-cell) * .025); box-sizing: border-box;
+    border-bottom-width: min(3px, calc(var(--sign-cell) * .1));
+  }
+  .compact-sign-answer .answer-fit-letters > div > span {
+    font-size: calc(var(--sign-cell) * .64); line-height: 1;
+  }
+  .word-game-shell .hint-flower-group:has(.common-sign-card) > .sign-flower-row.sign-flower-row {
+    margin-block: auto; align-items: center;
+  }
+}

@@ -1,4 +1,4 @@
-import { useSignFit } from "@/hooks/useSignFit";
+import { useCompactSignScreen, useSignFit } from "@/hooks/useSignFit";
 import RoundWordActions from "@/components/RoundWordActions";
 import SignRoundBack from "./SignRoundBack";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
@@ -715,7 +715,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const inputLanguage = exerciseInputLanguage(currentWord, language);
   const answerLanguage = icelandicWord ? 'is' : inputLanguage;
   const isEmptyWord = currentWord.word.length === 0;
-  const commonSignRound = currentWord.category?.includes("Teckenspråk Vanliga");
+  const commonSignRound = useCompactSignScreen() && currentWord.category?.includes("Teckenspråk Vanliga");
   const keepAnswerTogether = commonSignRound || currentWord.categoryIds?.includes("hogskoleprovet-sv") ||
     Array.from(currentWord.word.normalize("NFC")).length > 24;
   const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,answerLanguage).some(candidate=>currentWord.word.includes(candidate))));
@@ -2042,7 +2042,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               <>
                 {/* Word Display + Wrong guesses counter - hidden when sign alphabet drag mode is active */}
                 {!(currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode) && (
-                <div className={`answer-and-mistakes flex items-center gap-2 sm:gap-4 ${keepAnswerTogether ? "answer-fit-row" : ""}`}>
+                <div className={`answer-and-mistakes ${commonSignRound ? "compact-sign-answer" : ""} flex items-center gap-2 sm:gap-4 ${keepAnswerTogether ? "answer-fit-row" : ""}`}>
                   <WordDisplay icelandicWord={icelandicWord} language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
                   {/* Wrong guesses counter - hidden for special categories */}
