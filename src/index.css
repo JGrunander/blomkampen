@@ -2404,3 +2404,14 @@ button.round-graphite:hover { background: #373841; color: white; }
   }
   .word-game-shell .sign-flower-row:has(> .common-sign-card) .game-flower-scale.game-flower-scale { top: 0; }
 }
+
+/* Shared upright-phone header, including fullscreen. */
+@media (max-width: 480px) and (orientation: portrait) {
+ .word-game-shell.word-game-shell { --corner-control-size: 28px; --corner-icon-size: 13.6px; }
+ .word-game-shell.word-game-shell .game-audio-corner > button, .word-game-shell.word-game-shell .game-fullscreen-corner { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
+ .word-game-shell.word-game-shell :is(.game-audio-corner > button, .game-fullscreen-corner) > svg { width: 13.6px; height: 13.6px; }
+ .word-game-shell .game-audio-corner { top: max(3px, env(safe-area-inset-top)); left: max(4px, env(safe-area-inset-left)); }
+ .word-game-shell .game-fullscreen-corner { top: max(3px, env(safe-area-inset-top)); right: max(4px, env(safe-area-inset-right)); }
+ .word-game-shell.word-game-shell .game-title-row { padding-top: max(0px, env(safe-area-inset-top)); position: relative; top: -5px; }
+ .word-game-shell.word-game-shell .game-title-row .game-info-badge { transform: translate(0, -25%); }
+}
