@@ -2204,21 +2204,39 @@ button[data-undo-glow="true"] > svg {
 /* Upright phones: reserve the lower controls and let the clue and flower scroll
    independently when the round needs more than the available height. */
 @media (max-width: 480px) and (orientation: portrait) {
-  .word-game-shell[data-game-mode="word"] {
-    --corner-control-size: 35px;
-    --corner-icon-size: 17px;
+  .word-game-shell {
+    /* Main already renders the word-game controls at 35/17px. */
+    --corner-control-size: 28px;
+    --corner-icon-size: 13.6px;
   }
-  .word-game-shell[data-game-mode="word"] :is(.game-audio-corner > button, .game-fullscreen-corner)::after {
+  .word-game-shell .game-audio-corner {
+    top: max(4px, env(safe-area-inset-top));
+    left: max(4px, env(safe-area-inset-left));
+  }
+  .word-game-shell .game-fullscreen-corner {
+    top: max(4px, env(safe-area-inset-top));
+    right: max(4px, env(safe-area-inset-right));
+  }
+  .word-game-shell :is(.game-audio-corner > button, .game-fullscreen-corner)::after {
     content: "";
     position: absolute;
-    inset: -5px;
+    inset: -8px;
     border-radius: 50%;
   }
-  .word-game-shell[data-game-mode="word"] .title-menu-group { row-gap: 2px; }
+  .word-game-shell .title-menu-group { row-gap: 2px; flex-shrink: 0; }
+  .word-game-shell .game-title-row {
+    /* Reserve the badge's own height rather than moving it into the title. */
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  .word-game-shell .game-title-row .game-info-badge {
+    width: 16px;
+    height: 16px;
+    transform: translate(0, calc(-100% - 1px));
+  }
   .word-game-shell[data-game-mode="word"] .game-title-row {
     --title-flower-size: clamp(29px, 9.5vw, 43px);
     --title-gap: 4px;
-    padding-top: max(9.5px, env(safe-area-inset-top));
+    padding-top: max(10px, env(safe-area-inset-top));
     max-width: calc(100vw - 80px);
   }
   .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
