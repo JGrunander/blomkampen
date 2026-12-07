@@ -2414,7 +2414,8 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell .game-title-row .game-info-badge {
     right: 0;
     top: 0;
-    transform: translate(0, -35%);
+    /* Keep the complete badge above the title, as in the passing portrait layout. */
+    transform: translate(0, calc(-100% - 2px));
   }
   .word-game-shell .game-title-row { padding-top: max(10px, env(safe-area-inset-top)); }
 }
