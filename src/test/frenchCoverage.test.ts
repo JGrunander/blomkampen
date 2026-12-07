@@ -45,11 +45,19 @@ describe('complete French vocabulary and native grammar',()=>{
   for(const entry of fr.filter(e=>e.exerciseType==='grammar-completion'))expect(equivalentEntry(catalog,entry,'sv')).toBeNull();
  });
  it('rejects dangling and grammatical translation links at the content boundary',()=>{
-  const bank=structuredClone(catalog) as ContentPackage;
-  bank.entries.find(e=>e.entryId==='extension.fr.sv.0089')!.translationEntryIds={en:'missing'};
-  expect(validatePackage(bank).issues.some(i=>i.field==='translationEntryIds')).toBe(true);
-  bank.entries.find(e=>e.entryId==='extension.fr.sv.0089')!.translationEntryIds={en:'practice.en.past'};
-  expect(validatePackage(bank).issues.some(i=>i.field==='translationEntryIds')).toBe(true);
+  const source={...get('extension.fr.sv.0089')};
+  const english={...get('legacy.en.0089'),translationEntryIds:undefined};
+  const grammar=get('practice.en.past');
+  const bank:ContentPackage={...catalog,entries:[source,english,grammar]};
+  const linkIssues=()=>validatePackage(bank).issues.filter(issue=>
+    issue.entryId===source.entryId&&issue.field==='translationEntryIds');
+
+  source.translationEntryIds={en:english.entryId};
+  expect(linkIssues()).toEqual([]);
+  source.translationEntryIds={en:'missing'};
+  expect(linkIssues()).toHaveLength(1);
+  source.translationEntryIds={en:grammar.entryId};
+  expect(linkIssues()).toHaveLength(1);
  });
  it('keeps French colour agreement, irregular plurals and accents exact',()=>{
   for(const [id,correct,wrong] of [

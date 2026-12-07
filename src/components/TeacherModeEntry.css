@@ -16,3 +16,52 @@
   transform: none;
   line-height: 1;
 }
+
+.teacher-entry-choices.teacher-entry-choices {
+  grid-template-columns: minmax(0, 1fr);
+  width: 13rem;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #e4dcc8;
+  border-radius: 20px;
+  background: hsl(var(--background));
+  box-shadow: 0 3px 8px rgb(0 0 0 / .12);
+}
+
+.teacher-entry-choices.teacher-entry-choices > :is(button, a) {
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border-radius: 1rem;
+  box-shadow: none;
+  font-size: .9rem;
+}
+
+.teacher-entry-choices.teacher-entry-choices svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 1100px) {
+  .teacher-entry-choices.teacher-entry-choices {
+    position: relative;
+    left: calc(100% + 12px);
+  }
+}
+
+@media (max-width: 767px) {
+  .teacher-entry-choices.teacher-entry-choices {
+    width: 9.5rem;
+    padding: 6px;
+  }
+
+  .teacher-entry-choices.teacher-entry-choices > :is(button, a) {
+    gap: .35rem;
+    padding: .45rem .4rem;
+    font-size: .8rem;
+  }
+
+  .teacher-entry-choices.teacher-entry-choices svg {
+    width: 15px;
+    height: 15px;
+  }
+}

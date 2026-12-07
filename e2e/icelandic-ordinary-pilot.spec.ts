@@ -19,9 +19,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(507);
+    expect(bank).toHaveLength(513);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 507 : 438);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 513 : 444);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -175,5 +175,86 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     await expect(result).toBeHidden();
     await expect.poll(readId).not.toBe(beforeNext);
     console.log(`Matched ${stableIds.size} stable IDs on ${route}, sample ${row.entryId}/${row.swedishId ?? 'grammar'}.`);
+  });
+}
+
+const reviewedCategories = [
+  {name:'clothing', category:'Kläder', ids:['is.ordinary.07.17','is.ordinary.19.12']},
+  {name:'school', category:'Skola', ids:['is.ordinary.02.20','is.ordinary.02.22']},
+  {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
+];
+const reviewedSurfaces = [
+  {route:'/', viewport:{width:1024,height:768}, categoryChoice:/Välj en eller flera kategorier/},
+  {route:'/dela/alla-ord', viewport:{width:390,height:844}, categoryChoice:/Välj en kategori inom Alla ord/},
+];
+
+for (const {name,category,ids} of reviewedCategories) for (const {route,viewport,categoryChoice} of reviewedSurfaces) for (const wordsInIcelandic of [true,false]) {
+  test(`reviewed ${name} ${route} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      localStorage.setItem('blomkampen.audioIntroSeen','1');
+      localStorage.setItem('blomkampen.audioMuted','1');
+    });
+    await page.goto(`${route}?lang=sv`);
+    await page.locator('[data-start-game="word"]').click();
+    const settings = page.getByRole('button',{name:'Spelinställningar',exact:true});
+    const chosen = wordsInIcelandic ? 'Ord på:' : 'Ledtråd på:';
+    if(wordsInIcelandic) await settings.click();
+    await page.getByRole('button',{name:`${chosen} Svenska`,exact:true}).click();
+    await page.getByRole('button',{name:'Íslenska',exact:true}).click();
+    if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
+    await page.locator('.category-picker-trigger').click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('radio',{name:categoryChoice}).click();
+    await dialog.getByRole('searchbox',{name:'Sök kategori…'}).fill(category);
+    await dialog.getByRole('button',{name:new RegExp(`^${category}\\b`)}).click();
+    await dialog.getByRole('button',{name:new RegExp(`^Träna på .*${category}$`)}).click();
+    await expect(dialog).toBeHidden();
+    const difficulty = page.getByRole('button',{name:/Ändra svårighetsgrad/});
+    if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
+    await difficulty.click();
+    await page.getByRole('button',{name:'Alla nivåer',exact:true}).click();
+    await page.keyboard.press('Escape');
+    if(await settings.getAttribute('aria-expanded') === 'true') await settings.click();
+
+    const all: PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
+    const targets = all.filter(row => ids.includes(row.entryId));
+    expect(targets).toHaveLength(ids.length);
+    const remaining = new Map(targets.map(row => [(wordsInIcelandic ? row.entryId : row.swedishId!), row]));
+    const currentId = () => page.locator('[data-pilot-entry-id]').getAttribute('data-pilot-entry-id');
+    const clue = page.locator('.hint-clue-text');
+    const nextWord = page.getByRole('button',{name:'Nytt ord',exact:true});
+    for (let attempt = 0; attempt < all.length && remaining.size; attempt++) {
+      const id = (await currentId())!;
+      const row = remaining.get(id);
+      if(!row) {
+        await nextWord.click();
+        await expect.poll(currentId).not.toBe(id);
+        continue;
+      }
+      const answer = wordsInIcelandic ? row.answer : row.swedishAnswer!;
+      const pair = wordsInIcelandic ? row.hints.sv : row.hints.is;
+      await expect(clue).toHaveText(pair.hint);
+      await expect(page.locator('.hint-category-label')).toContainText(category);
+      if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
+      await difficulty.click();
+      await page.getByRole('button',{name:'Vaga',exact:true}).click();
+      await page.keyboard.press('Escape');
+      await expect(clue).toHaveText(pair.vagueHint);
+      if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
+      await difficulty.click();
+      await page.getByRole('button',{name:'Tydliga',exact:true}).click();
+      await page.keyboard.press('Escape');
+      if(await settings.getAttribute('aria-expanded') === 'true') await settings.click();
+      const keyboard = page.locator('[data-game-keyboard]');
+      for(const letter of new Set(answer)) await keyboard.getByRole('button',{name:letter,exact:true}).click();
+      await expect(dialog.getByText(answer,{exact:true})).toBeVisible();
+      await dialog.getByRole('button',{name:'Nästa',exact:true}).click();
+      await expect(dialog).toBeHidden();
+      await expect.poll(currentId).not.toBe(id);
+      remaining.delete(id);
+    }
+    expect([...remaining.keys()]).toEqual([]);
   });
 }

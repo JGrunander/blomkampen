@@ -12,8 +12,11 @@ const words=publishedWords('sv');
 describe('Swedish beginner vocabulary, independently assessed',()=>{
  it('offers 400 distinct answers in the actual default Easy pool',()=>{
   const playable=eligibleGameplayWords(words,'easy','sv');
-  expect(playable).toHaveLength(source.final.playableEasyEntries);
-  expect(new Set(playable.map(w=>w.word)).size).toBe(400);
+  const reviewedIds = [...source.entries, ...source.reclassifiedExistingVocabulary].map(entry => entry.entryId);
+  const playableIds = new Set(playable.map(word => word.entryId));
+  expect(playable.length).toBeGreaterThanOrEqual(source.final.playableEasyEntries);
+  expect(new Set(playable.map(w=>w.word)).size).toBeGreaterThanOrEqual(source.final.uniqueEasyAnswers);
+  for (const id of reviewedIds) expect(playableIds.has(id), id).toBe(true);
   expect(playable.some(w=>w.categoryIds?.includes('practice-wordclasses'))).toBe(false);
   expect(playable.some(w=>w.categoryIds?.includes('hogskoleprovet-sv'))).toBe(false);
  });

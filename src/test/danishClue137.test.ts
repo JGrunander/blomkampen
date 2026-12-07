@@ -5,12 +5,20 @@ import {getHintInLanguage} from '@/utils/hintLanguageHelper';
 import {formatHintText} from '@/content/hintOrthography';
 import type {ContentLanguage} from '@/content/validation';
 import source from '../../content/source/danish-137.json';
+import laterReview from '../../content/source/danish-153.json';
+
 for(const r of source.rows)it('retains usable independent '+r.locale+' clues for '+r.entryId,()=>{
  const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;
  const l=r.locale as ContentLanguage;expect(e.displayWord).toBe(r.answer);
- expect(exerciseHint(publishedCatalog,e,l)).toEqual(r.after);
+ const successor=laterReview.rows.find(row=>row.entryId===r.entryId&&row.locale===r.locale);
+ if(successor){
+  expect(successor.answer).toBe(r.answer);
+  expect(successor.before).toEqual(r.after);
+ }
+ const reviewedPair=successor?.after??r.after;
+ expect(exerciseHint(publishedCatalog,e,l)).toEqual(reviewedPair);
  const w=publishedWords('da').find(w=>w.entryId===r.entryId)!;const shown=getHintInLanguage(w,'da',l);
- expect(shown.hint).toBe(formatHintText(r.after.hint,l));expect(shown.vagueHint).toBe(formatHintText(r.after.vagueHint,l));
+ expect(shown.hint).toBe(formatHintText(reviewedPair.hint,l));expect(shown.vagueHint).toBe(formatHintText(reviewedPair.vagueHint,l));
  expect(shown.hint).not.toBe(shown.vagueHint);
  expect((shown.hint+' '+shown.vagueHint).toLocaleUpperCase('da')).not.toContain(r.answer);
 });

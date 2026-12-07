@@ -1,15 +1,25 @@
 import {describe,it,expect} from 'vitest';
+import {readFileSync} from 'node:fs';
 import {publishedCatalog} from '@/content/runtime';
 import {exerciseHint} from '@/content/exercises';
-import {languageOptions} from '@/content/languages';
 const bank=publishedCatalog;
 const category=bank.categories.find(c=>c.filterKey==='Kläder')!.id;
 const clothes=bank.entries.filter(e=>e.categoryIds.includes(category));
 describe('reviewed clothing in the existing letter game',()=>{
  it('keeps all 27 concepts and nine support languages reachable with distinct clue levels',()=>{
-  expect(clothes).toHaveLength(243);
-  expect(new Set(clothes.map(e=>e.conceptId)).size).toBe(27);
-  for(const e of clothes)for(const {code} of languageOptions){
+  const legacyConcepts = readFileSync('content/source/shared-clothes.psv', 'utf8')
+   .split('\n').filter(line => line && !line.startsWith('#'))
+   .map(line => 'subject.clothing.' + line.split('|')[1].toLowerCase().replace(/ /g, '-'));
+  const concepts = [...legacyConcepts, 'shared.expression.tshirt'];
+  const languages = ['sv', 'en', 'sr', 'de', 'es', 'zh-Hans', 'ja', 'ko', 'fr'] as const;
+  expect(new Set(concepts).size).toBe(27);
+  for (const concept of concepts) for (const code of languages) {
+   const matches = clothes.filter(e => e.conceptId === concept && e.language === code);
+   expect(matches, `${concept} / ${code}`).toHaveLength(1);
+  }
+  const reviewed = clothes.filter(e => concepts.includes(e.conceptId) && languages.some(code => code === e.language));
+  expect(reviewed).toHaveLength(243);
+  for(const e of reviewed)for(const code of languages){
    const clue=exerciseHint(bank,e,code);
    expect(clue,e.entryId+' '+code).toBeTruthy();
    expect(clue!.hint.trim()).not.toBe(clue!.vagueHint?.trim());
