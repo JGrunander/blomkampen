@@ -27,7 +27,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
         Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:Utterance});
       },{random:target?identityDeckSeed:seed,key:deckSeedStorageKey});
       const calls=()=>page.evaluate(()=> (window as unknown as {__qaEndingSpoken:Spoken[]}).__qaEndingSpoken);
-      const identify=(s?:Spoken)=>rows.find(r=>s?.lang==="sv-SE"&&(normal(s.text)===normal(r.cueWord)||normal(s.text).endsWith(normal(r.spokenPrompt))));
+      const identify=(s?:Spoken)=>rows.find(r=>s?.lang==="sv-SE"&&(normal(s.text)===normal(r.cueWord)||normal(s.text).endsWith(normal(r.spokenPrompt))||normal(s.text)===normal('Vilket slutar med samma ljud? … '+r.cueWord)));
       const sound=page.locator("[data-sound-play]");
       const open=async()=>{
       await page.goto(route);
@@ -85,7 +85,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       }
       expect(task,"a real selected source cue in the actual game queue").toBeTruthy();
       const row=task!;
-      await expect.poll(async()=>normal((await calls()).at(-1)?.text??"")).toBe(normal(row.cueWord));
+      await expect.poll(async()=>normal((await calls()).at(-1)?.text??"")).toBe(normal('Vilket slutar med samma ljud? … '+row.cueWord));
       const cards=sound.locator(".sound-play-picture-card");
       const labels=async()=>cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label")));
       const beforeLabels=await labels();
