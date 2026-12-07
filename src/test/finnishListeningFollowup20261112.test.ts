@@ -27,9 +27,9 @@ it('adds 40 different Finnish syllable words with locally specified spoken unit 
  expect(finnishTapRounds()).toHaveLength(286);
 });
 it('exhausts 1100 Finnish main tasks and preserves contrast and separate memory modes',()=>{
- const all=playableSoundRounds('fi','all');expect(all).toHaveLength(4117);
- const deck=createSoundPlayDeck(all,'all',()=>0.25);expect(deck).toHaveLength(1117);
- expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1117);
+ const all=playableSoundRounds('fi','all');expect(all).toHaveLength(4122);
+ const deck=createSoundPlayDeck(all,'all',()=>0.25);expect(deck).toHaveLength(1122);
+ expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1122);
  expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(384);
  expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(286);
  expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);

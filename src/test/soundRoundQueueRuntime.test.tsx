@@ -48,7 +48,7 @@ it('keeps the real shuffled task and picture positions on wrong answer and repla
   const before = positions(view.container);expect(before).toEqual(options.map(soundPlayText));
   click(soundPlayText(options.find(word => word !== answer)!));
   expect(positions(view.container)).toEqual(before);
-  click('Hör ordet');expect(speakText).toHaveBeenLastCalledWith(cue,'sv');
+  click('Hör ordet');expect(speakText).toHaveBeenLastCalledWith('Vilket slutar med samma ljud? … '+cue,'sv');
   expect(positions(view.container)).toEqual(before);
   await flush();
   const calls=vi.mocked(speakText).mock.calls.length;
@@ -100,7 +100,7 @@ it('keeps nineteen listening tasks and requires explicit playback', async () => 
   expect(new Set(heard).size).toBe(19);
   await waitFor(()=>expect(clips).toHaveLength(2*deck.length+1));
   expect(clips[2*deck.length]).not.toBe(heard[deck.length-1]); // no immediate repeat across deck boundary
-  expect(speakText).toHaveBeenCalledTimes(1);
+  expect(speakText).toHaveBeenCalledTimes(deck.length+1);
   expect(cards(view.container)).toHaveLength(3);
   expect(cards(view.container).every(button=>!button.disabled)).toBe(true);
   view.rerender(<SwedishSoundPlay muted trainingMode="listen"/>);
