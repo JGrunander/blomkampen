@@ -369,7 +369,14 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024
       return a.top>=b.top-2&&a.bottom<=b.bottom+2&&svg.width>0&&svg.height>0;
      })).toBe(true);
      await check();
-     await page.screenshot({path:`test-results/sign-${entry}-${viewport.width}-${mode}-step${n}.png`});
+     if(n<stepCount) await expect.poll(()=>step.evaluate(el=>{
+      const arrow=el.parentElement?.nextElementSibling?.querySelector('.portrait-sign-transition');
+      const scroll=el.closest('[data-testid="portrait-sign-scroll"]')!;
+      if(!arrow)return false;
+      const a=arrow.getBoundingClientRect(),b=scroll.getBoundingClientRect();
+      return a.height>0&&a.top>=b.top-2&&a.bottom<=b.bottom+2;
+     })).toBe(true);
+     await page.screenshot({path:`test-results/sign-${entry}-${viewport.width}-${mode}-step${n}.png`,animations:'disabled'});
     }
     const after=await keyboard.boundingBox();
     expect(after!.y).toBeCloseTo(before!.y,0);

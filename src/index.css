@@ -2627,3 +2627,38 @@ button.round-graphite:hover { background: #373841; color: white; }
   .portrait-sign-zoom-button { color: #1d4ed8; }
   .portrait-sign-zoom svg { width: 18px; height: 18px; }
 }
+
+
+/* Make the complete current pose legible before reserving room for navigation.
+   The zoom action uses a side rail instead of reducing the available height.
+   A visible down arrow follows each non-final pose; scroll remains inside the card. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row.sign-flower-row > .portrait-sign-sequence,
+  .word-game-shell:not([data-size-mode="auto"]) .sign-flower-row > .portrait-sign-sequence {
+    --portrait-transition-height: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .portrait-sign-scroll { height: 100%; }
+  .portrait-sign-step { height: max(1px, calc(100% - var(--portrait-transition-height, 16px))); }
+  .portrait-sign-step-group:last-child > .portrait-sign-step { height: 100%; }
+  .portrait-sign-transition { height: var(--portrait-transition-height, 16px); }
+  .portrait-sign-transition svg { width: 14px; height: 14px; }
+  .portrait-sign-zoom { align-self: end; min-width: 0; }
+  .portrait-sign-zoom > button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  @container portrait-sign-upper (max-height: 180px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row.sign-flower-row:has(> .portrait-sign-sequence) {
+      flex: 0 0 100cqh;
+    }
+  }
+}

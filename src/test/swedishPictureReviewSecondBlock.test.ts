@@ -55,19 +55,26 @@ it('keeps the historical main path unchanged',()=>{
  for(const [i,bank] of banks.entries())expect(bank.length,stages[i]).toBe(plan.stages[i].rawRows);
  const ending=banks[8];
  const addedIds=plan.additions.map((row:{id:string})=>row.id);
- const expectedIds=[...plan.expectedBaseEndingIds,...addedIds];
+ const replacementIds=plan.replacementAdditions.map((row:{id:string})=>row.id);
+ expect(replacementIds).toEqual(["sv-ending-20261127-replacement-154","sv-ending-20261127-replacement-164"]);
+ const expectedIds=[...plan.expectedBaseEndingIds,...addedIds,...replacementIds];
  expect(plan.expectedBaseEndingIds).toHaveLength(102);
  expect(addedIds).toEqual(['sv-ending-20261117-015','sv-ending-20261117-018','sv-ending-20261117-025']);
- expect(new Set(expectedIds).size).toBe(105);
+ expect(new Set(expectedIds).size).toBe(107);
+ expect(replacementIds.every((id:string)=>!addedIds.includes(id))).toBe(true);
+ expect(expectedIds).not.toContain('sv-ending-20261122-154');
+ expect(expectedIds).not.toContain('sv-ending-20261122-164');
  expect(ending.slice(plan.legacyEndingRows).map(r=>r[3]?.oralTaskId).sort()).toEqual(expectedIds.sort());
- for(const row of plan.additions){
+ for(const row of [...plan.additions,...plan.replacementAdditions]){
   const matches=ending.filter(r=>r[3]?.oralTaskId===row.id);
   expect(matches,row.id).toHaveLength(1);
   expect(matches[0].slice(0,3)).toEqual([row.spokenPrompt,row.answer,row.choices]);
  }
- const oldEnding=ending.filter(r=>!addedIds.includes(r[3]?.oralTaskId));
+ const intermediateEnding=ending.filter(r=>!replacementIds.includes(r[3]?.oralTaskId));
+ const oldEnding=intermediateEnding.filter(r=>!addedIds.includes(r[3]?.oralTaskId));
  expect(oldEnding).toHaveLength(plan.expectedBaseMax);
- expect(ending).toHaveLength(plan.expectedCandidateMax);
+ expect(intermediateEnding).toHaveLength(plan.expectedCandidateMax);
+ expect(ending).toHaveLength(plan.expectedReplacementMax);
  const reference=(source:typeof banks,max:number,block:number)=>{
   const rows:typeof ending=[];
   for(let offset=0;offset<max;offset+=block){
@@ -77,16 +84,23 @@ it('keeps the historical main path unchanged',()=>{
  };
  const baseBanks=banks.map((bank,i)=>i===8?oldEnding:bank);
  expect(Math.max(...baseBanks.map(b=>b.length))).toBe(plan.expectedBaseMax);
- expect(Math.max(...banks.map(b=>b.length))).toBe(plan.expectedCandidateMax);
+ const intermediateBanks=banks.map((bank,i)=>i===8?intermediateEnding:bank);
+ expect(Math.max(...intermediateBanks.map(b=>b.length))).toBe(plan.expectedCandidateMax);
+ expect(Math.max(...banks.map(b=>b.length))).toBe(plan.expectedReplacementMax);
  const key=(r:typeof ending[number])=>JSON.stringify([r[0],r[1],[...r[2]].sort()]);
  const baseKeys=new Set(baseBanks.flatMap(b=>b.map(key)));
  const candidateKeys=new Set(banks.flatMap(b=>b.map(key)));
- expect([...baseKeys].every(k=>candidateKeys.has(k))).toBe(true);
- expect(candidateKeys.size-baseKeys.size).toBe(plan.expectedUniqueIdDelta);
+ const intermediateKeys=new Set(intermediateBanks.flatMap(b=>b.map(key)));
+ expect([...baseKeys].every(k=>intermediateKeys.has(k))).toBe(true);
+ expect(intermediateKeys.size-baseKeys.size).toBe(plan.expectedUniqueIdDelta);
+ expect([...intermediateKeys].every(k=>candidateKeys.has(k))).toBe(true);
+ expect(candidateKeys.size-intermediateKeys.size).toBe(plan.expectedReplacementUniqueIdDelta);
  for(const [mode,block] of [['all',1],['course',3]] as const){
-  const expected=reference(banks,plan.expectedCandidateMax,block);
+  const expected=reference(banks,plan.expectedReplacementMax,block);
+  const intermediate=reference(intermediateBanks,plan.expectedCandidateMax,block);
   const old=reference(baseBanks,plan.expectedBaseMax,block);
-  expect(expected.length-old.length).toBe(plan.expectedRawAllDelta);
+  expect(intermediate.length-old.length).toBe(plan.expectedRawAllDelta);
+  expect(expected.length-intermediate.length).toBe(mode==='all'?plan.expectedReplacementRawAllDelta:plan.expectedReplacementRawCourseDelta);
   const actual=playableSoundRounds('sv',mode);
   const keys=actual.map(key),expectedKeys=expected.map(key);
   expect(actual).toHaveLength(expected.length);

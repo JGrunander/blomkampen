@@ -1,4 +1,5 @@
 import ThreeStepSign from "./ThreeStepSign";
+import { Search } from 'lucide-react';
 import PortraitSignSequence, { usePortraitSignSequence } from './PortraitSignSequence';
 import { commonSignCards } from '@/content/media';
 import hej from '@/assets/teckensprak/hej_new.png';
@@ -25,7 +26,7 @@ export default function SignLanguageCharacter({word,category,visible}:Props) {
    source={image} sourceWidth={1536} sourceHeight={864} embeddedNumbers
    frames={[{x:80,y:24,width:610,height:804},{x:840,y:24,width:610,height:804}]}
    zoom={<ZoomableSignImage src={image} alt="Svenskt ordtecken" title="Svenskt ordtecken" zoomAlt="Svenskt ordtecken i förstoring"
-     triggerClassName="portrait-sign-zoom-button" triggerContent={<span>Förstora</span>}
+     triggerClassName="portrait-sign-zoom-button" triggerContent={<Search aria-hidden="true"/>}
      zoomImageClassName="max-w-[min(48rem,calc(100vw-3rem))] p-2"/>}/>;
  if(card && ["blackfisk.webp","sjostjarna.webp"].includes(card.image))return <ThreeStepSign key={word} src={image} mobileSrc={`/sign-language/${card.image.replace(".webp","-mobile.webp")}`}/>;
  return <ZoomableSignImage key={word} triggerClassName="common-sign-card rounded-xl border-2 border-primary/30 bg-white p-2" data-testid="word-sign-image" src={image} alt="Svenskt ordtecken" className="common-sign-card-image w-full object-contain" zoomImageClassName="max-w-[min(48rem,calc(100vw-3rem))] p-2" title="Svenskt ordtecken" zoomAlt="Svenskt ordtecken i förstoring"/>;
