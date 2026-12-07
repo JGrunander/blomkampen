@@ -4,11 +4,11 @@ import {deckSeedStorageKey,identityDeckSeed,reachExactSoundTask} from "./soundDe
 type Row={id:string;compoundWord:string;removedPart:string;answer:string;options:string[];answerExplanation:string};
 type Spoken={text:string;lang:string};
 const selection=JSON.parse(readFileSync("src/content/soundPlay/sv-remove-part-reviewed-selection.json","utf8")) as {ids:string[];rows:Row[]};
-if(selection.ids.length!==148||new Set(selection.ids).size!==148||selection.rows.length!==148)throw new Error("Invalid approved removal ID manifest");
+if(selection.ids.length!==163||new Set(selection.ids).size!==163||selection.rows.length!==163)throw new Error("Invalid approved removal ID manifest");
 const norm=(s:string)=>s.normalize("NFC").toLocaleLowerCase("sv").trim().replace(/[.!?]+$/u,"");
 const legacy=Array.from({length:18},(_,i)=>"sv-remove-part-"+String(i+1).padStart(3,"0"));
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"])
-for(const target of ["sv-remove-part-020","sv-remove-part-next50c-20261122-001","sv-remove-part-next51d-20261122-051"]){
+for(const target of ["sv-remove-part-020","sv-remove-part-next50c-20261122-001","sv-remove-part-next51d-20261122-051","sv-remove-part-023","sv-remove-part-next50c-20261122-013","sv-remove-part-next51d-20261122-034"]){
  test("Reviewed Swedish part removal: "+route+" "+target,async({page})=>{
   test.setTimeout(150000);
   await page.addInitScript(({key,identity})=>{
@@ -37,7 +37,7 @@ for(const target of ["sv-remove-part-020","sv-remove-part-next50c-20261122-001",
   await open();
   const next=sound.getByRole("button",{name:"Nästa",exact:true}),hear=sound.getByRole("button",{name:"Hör orden",exact:true});
   await expect(sound).toHaveAttribute("data-answer-kind","pictures");
-  await expect(sound).toHaveAttribute("data-round-count","166");
+  await expect(sound).toHaveAttribute("data-round-count","181");
   const live=(await sound.getAttribute("data-oral-task-ids")??"").split(/\s+/u).filter(Boolean);
   expect(live.sort()).toEqual([...legacy,...selection.ids].sort());
   await reachExactSoundTask(page,sound,open,target,next);
