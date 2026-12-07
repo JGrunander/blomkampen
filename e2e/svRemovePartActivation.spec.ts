@@ -45,7 +45,7 @@ for(const target of ["sv-remove-part-020","sv-remove-part-next50c-20261122-001",
   await expect(sound.getByRole("heading",{name:"Vad blir kvar?",exact:true})).toBeVisible();
   const before=(await calls()).length;await hear.click();
   const cue=norm(row.compoundWord+" … utan … "+row.removedPart);
-  await expect.poll(async()=> (await calls()).slice(before).some(c=>c.lang==="sv-SE"&&norm(c.text)===cue)).toBe(true);
+  await expect.poll(async()=> (await calls()).slice(before).some(c=>c.lang==="sv-SE"&&norm(c.text)===norm("Vad blir kvar? … "+row.compoundWord+" … utan … "+row.removedPart))).toBe(true);
   const cards=sound.locator(".sound-play-picture-card"),replays=sound.locator(".sound-play-picture-replay");
   await expect(cards).toHaveCount(3);
   const words:string[]=[];

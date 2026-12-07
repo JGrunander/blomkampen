@@ -65,14 +65,14 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
    if(target){
     const exact=rows.find(r=>r.id===target)!;
     await expect(sound).toHaveAttribute("data-current-oral-task-id",target);
-    await expect.poll(async()=> (await calls()).at(-1)?.text.split("…").map(norm).filter(w=>w&&!w.includes("?"))).toEqual(exact.spokenSequence);
+    await expect.poll(async()=> (await calls()).at(-1)?.text.split("…").filter(w=>!w.includes("?")).map(norm).filter(Boolean)).toEqual(exact.spokenSequence);
    }
    const before=(await calls()).length;
    await hear.click();
    await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
    const last=(await calls()).at(-1)!;
    expect(last.lang).toBe("sv-SE");
-   const words=last.text.split("…").map(norm).filter(w=>w&&!w.includes("?"));
+   const words=last.text.split("…").filter(w=>!w.includes("?")).map(norm).filter(Boolean);
    const row=rows.find(r=>r.spokenSequence.length===words.length&&r.spokenSequence.every((w,j)=>w===words[j])&&!found.has(words.length)&&(!target||r.id===target));
    if(target)expect(row?.id,"captured exact corrected sequence for "+target).toBe(target);
    if(row){
@@ -80,7 +80,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
     const replayStart=(await calls()).length;
     await hear.click();
     await expect.poll(async()=> (await calls()).length).toBeGreaterThan(replayStart);
-    expect((await calls()).at(-1)!.text).toBe(row.spokenSequence.join(" … "));
+    expect((await calls()).at(-1)!.text).toBe(row.visibleQuestion+" … "+row.spokenSequence.join(" … "));
     await expect(cards).toHaveCount(3);
     const labels=await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label")||""));
     const names=labels.map(norm);
