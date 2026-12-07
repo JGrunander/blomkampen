@@ -2437,7 +2437,7 @@ button.round-graphite:hover { background: #373841; color: white; }
   .sign-flower-row.sign-flower-row:has(> :is(.sign-character, .common-sign-card)) {
     container: portrait-sign-row / size;
     flex: 1 1 0;
-    min-height: 84px;
+    min-height: 64px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -2447,7 +2447,7 @@ button.round-graphite:hover { background: #373841; color: white; }
   }
   .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
   .sign-flower-row.sign-flower-row:has(> .common-sign-card > button[aria-label^="Steg "]) {
-    min-height: 124px;
+    min-height: 96px;
   }
   .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
   .sign-flower-row > .sign-character.sign-character {
@@ -2512,5 +2512,30 @@ button.round-graphite:hover { background: #373841; color: white; }
   }
   @container portrait-sign-row (max-height: 105px) {
     .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .flower-canvas-wrap.sign-flower-wrap { --portrait-sign-flower-scale: .30; }
+  }
+}
+
+/* Short upright screens: keep the complete image and flower inside the
+   actual remaining row instead of enforcing a minimum visual size. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content.game-content:has(> .hint-flower-group .sign-flower-row > :is(.sign-character, .common-sign-card)):has([data-game-keyboard]) {
+    min-height: 0;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content:has([data-game-keyboard]) > .hint-flower-group.hint-flower-group:has(.sign-flower-row > :is(.sign-character, .common-sign-card)) > .flower-row {
+    margin-block: 0;
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row.sign-flower-row:has(> :is(.sign-character, .common-sign-card)) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .sign-flower-row > :is(.sign-character, .common-sign-card) {
+    max-height: 100%;
+    align-self: center;
+  }
+  @container portrait-sign-row (max-height: 78px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .flower-canvas-wrap.sign-flower-wrap { --portrait-sign-flower-scale: .22; }
   }
 }

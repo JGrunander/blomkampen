@@ -299,7 +299,8 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
     if(!image||!flower||!upper||!keyboard||!title||!image.complete||!image.naturalWidth)return false;
     const a=image.getBoundingClientRect(),b=flower.getBoundingClientRect(),u=upper.getBoundingClientRect(),k=keyboard.getBoundingClientRect(),t=title.getBoundingClientRect();
     const inside=(r:DOMRect)=>r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=Math.max(u.top,t.bottom)-2&&r.bottom<=Math.min(u.bottom,k.top)+2;
-    return inside(a)&&inside(b)&&a.right<=b.left+2&&getComputedStyle(image).objectFit==='contain';
+    const ok=inside(a)&&inside(b)&&a.right<=b.left+2&&getComputedStyle(image).objectFit==='contain';
+    return ok || JSON.stringify({image:a.toJSON(),flower:b.toJSON(),upper:u.toJSON(),keyboard:k.toJSON(),title:t.toJSON(),row:row.getBoundingClientRect().toJSON(),objectFit:getComputedStyle(image).objectFit});
    })).toBe(true);
   };
   for (const [i,letter] of [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'].entries()){
@@ -315,7 +316,7 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
     const src=await image.getAttribute('src');
     await image.click();
     const zoom=page.getByTestId('sign-image-zoom');
-    await expect(zoom.getByRole('img')).toHaveAttribute('src',src!);
+    await expect(zoom.locator('img')).toHaveAttribute('src',src!);
     await zoom.getByRole('button',{name:'Stäng förstoring'}).click();
     await expect(zoom).toBeHidden();
     await check();
@@ -342,7 +343,8 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024
    await expect(keyboard).toBeVisible();
    const check=async()=>await expect.poll(async()=>{
     const [a,b,k]=await Promise.all([card.boundingBox(),flower.boundingBox(),keyboard.boundingBox()]);
-    return !!a&&!!b&&!!k&&a.x>=-1&&a.x+a.width<=b.x+2&&b.x+b.width<=viewport.width+2&&a.y+a.height<=k.y+2&&b.y+b.height<=k.y+2;
+    const ok=!!a&&!!b&&!!k&&a.x>=-1&&a.x+a.width<=b.x+2&&b.x+b.width<=viewport.width+2&&a.y+a.height<=k.y+2&&b.y+b.height<=k.y+2;
+    return ok || JSON.stringify({card:a,flower:b,keyboard:k});
    }).toBe(true);
    await check();
    if(stepCount===3&&viewport.width<=480){
