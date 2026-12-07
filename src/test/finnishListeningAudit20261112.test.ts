@@ -34,13 +34,13 @@ it('Fi09: 24 unique Finnish syllable units, not derived from letter counts',()=>
 });
 it('Fi09 main deck keeps 1100 independent tasks, 4100 variants, 5306 separate memories',()=>{
  for(const mode of ['all','course'] as const){const bank=playableSoundRounds('fi',mode),deck=createSoundPlayDeck(bank,mode,()=>0.4);
-  expect(bank).toHaveLength(4117);expect(deck).toHaveLength(1117);
-  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1117);
+  expect(bank).toHaveLength(4122);expect(deck).toHaveLength(1122);
+  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(1122);
   expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(384);
   expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(286);
   expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);
   expect(deck.filter(r=>soundRoundStage(r)==='oddOnset')).toHaveLength(48);
-  expect(deck.filter(r=>soundRoundStage(r)==='removePart')).toHaveLength(52);
+  expect(deck.filter(r=>soundRoundStage(r)==='removePart')).toHaveLength(57);
  }
  expect(finnishQuantityRounds()).toHaveLength(16);
  expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
