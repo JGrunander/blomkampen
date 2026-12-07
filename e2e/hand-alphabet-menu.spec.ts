@@ -36,8 +36,12 @@ for (const [url, imageId] of [
   await page.setViewportSize({width:1024,height:768});
   await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
   await page.goto(url);
-  const image=page.getByTestId(imageId).first();
+  const alphabetReference = url.endsWith('/referens') || url === '/teckensprak';
+  const image = alphabetReference
+    ? page.getByTestId(imageId).and(page.locator('[data-letter="Ö"]'))
+    : page.getByTestId(imageId).first();
   await expect(image).toBeVisible();
+  if (alphabetReference) await expect(image).toHaveAttribute('src', '/sign-language/alphabet/oe.svg');
   const source=await image.getAttribute('src');
   await image.click();
   const dialog=page.getByTestId('sign-image-zoom');
