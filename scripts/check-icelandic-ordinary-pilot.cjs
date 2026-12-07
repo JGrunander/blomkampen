@@ -420,6 +420,35 @@ test('the School and Food pairs use exact answers and do not reveal the answer i
   assert.deepEqual([pen.answer, pen.swedishId, pen.swedishAnswer], ['PENNI', 'legacy.sv.0202', 'PENNA']);
 });
 
+test('the 14 reviewed Swedish clue pairs describe their intended Icelandic vocabulary answers', () => {
+  const { buildIcelandicOrdinaryPilot } = require('./icelandic-ordinary-pilot-runtime.cjs');
+  const rows = new Map(buildIcelandicOrdinaryPilot(catalogue).map(row => [row.entryId, row]));
+  const approved = [
+    ['334.02', 'NÅL', /syr|tråden/i], ['334.03', 'TRÅD', /syr|tygbitar/i],
+    ['334.08', 'MORGONROCK', /plagg|duschen/i], ['334.10', 'KAM', /håret/i],
+    ['336.03', 'SPIK', /hammare|brädorna/i], ['336.10', 'LJUS', /veke|stearin/i],
+    ['337.09', 'GRÖT', /gryn|kanel/i], ['339.03', 'DUK', /bordet|bordsskivan/i],
+    ['339.04', 'BAND', /remsa|rosett/i], ['339.07', 'KLOSS', /stapla|torn/i],
+    ['340.05', 'REP', /snöre|bryggan/i], ['340.06', 'GUNGA', /sits|lekplatsen/i],
+    ['341.03', 'LOCK', /kastrull|grytan/i], ['341.08', 'GÅRD', /intill ett hus|utanför huset/i],
+  ];
+  for (const [suffix, swedishAnswer, distinguishingDetail] of approved) {
+    const id = `is.ordinary.${suffix}`;
+    const row = rows.get(id);
+    assert.ok(row, id);
+    assert.equal(row.swedishAnswer, swedishAnswer, id);
+    const {hint, vagueHint} = row.hints.sv;
+    assert.ok(hint.trim() && vagueHint.trim(), id);
+    assert.notEqual(hint, vagueHint, id);
+    assert.match(`${hint} ${vagueHint}`, distinguishingDetail, id);
+    for (const clue of [hint, vagueHint]) {
+      assert.doesNotMatch(clue, /^(ordet betyder|när kan man använda eller hitta)\b/iu, id);
+      const tokens = clue.normalize('NFC').toUpperCase().match(/[\p{L}\p{M}]+/gu) ?? [];
+      assert.ok(!tokens.includes(row.answer) && !tokens.includes(swedishAnswer), id);
+    }
+  }
+});
+
 test('the legacy noun source adapter preserves the answer and supplies every current clue language', () => {
   const adapted = sources.flatMap(source => source.rows).find(row => row.entryId === 'is.ordinary.321.01');
   assert.equal(adapted.displayWord, 'RÓT');
