@@ -2223,10 +2223,11 @@ button[data-undo-glow="true"] > svg {
     inset: -8px;
     border-radius: 50%;
   }
-  .word-game-shell .title-menu-group { row-gap: 2px; flex-shrink: 0; }
+  .word-game-shell .title-menu-group { row-gap: 0; flex-shrink: 0; }
+  .word-game-shell .title-menu-group .menu-row { margin-block: 0; }
   .word-game-shell .game-title-row {
     /* Reserve the badge's own height rather than moving it into the title. */
-    padding-top: max(10px, env(safe-area-inset-top));
+    padding-top: max(8px, env(safe-area-inset-top));
   }
   .word-game-shell .game-title-row .game-info-badge {
     width: 16px;
@@ -2241,7 +2242,7 @@ button[data-undo-glow="true"] > svg {
   .word-game-shell[data-game-mode="word"] .game-title-row {
     --title-flower-size: clamp(29px, 9.5vw, 43px);
     --title-gap: 4px;
-    padding-top: max(10px, env(safe-area-inset-top));
+    padding-top: max(8px, env(safe-area-inset-top));
     max-width: calc(100vw - 80px);
   }
   .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
@@ -2266,9 +2267,9 @@ button[data-undo-glow="true"] > svg {
     container: portrait-word-upper / size;
   }
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
-    --portrait-flower-scale: .5;
+    --portrait-flower-scale: .46;
     min-height: 0;
-    padding-block: .375rem;
+    padding-block: .125rem;
   }
   .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
     --portrait-settings-scale: 1;
@@ -2290,12 +2291,12 @@ button[data-undo-glow="true"] > svg {
   }
   @container portrait-word-upper (max-height: 245px) {
     .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
-      --portrait-flower-scale: .42;
+      --portrait-flower-scale: .43;
     }
   }
   @container portrait-word-upper (max-height: 190px) {
     .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .text-word-layout .flower-row.flower-row {
-      --portrait-flower-scale: .35;
+      --portrait-flower-scale: .39;
     }
   }
   .word-game-shell .hint-flower-group > .hint-shell.hint-shell {
@@ -2330,9 +2331,14 @@ button[data-undo-glow="true"] > svg {
     width: 100%;
     max-width: none;
   }
-  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > button:first-child {
-    min-height: 51px;
-    font-size: 1.25rem;
+  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > :first-child {
+    min-height: clamp(51px, 7.5dvh, 58px);
+    font-size: 1.35rem;
+  }
+  .word-game-shell[data-fullscreen][data-size-mode="auto"]
+    [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > :first-child {
+    min-height: clamp(54px, 8dvh, 62px);
+    font-size: 1.4rem;
   }
 }
 
@@ -2360,7 +2366,7 @@ button.round-graphite:hover { background: #373841; color: white; }
     margin-block-start: 0;
   }
   .word-game-shell[data-size-mode="auto"] .main-keyboard-controls {
-    padding-block: clamp(18px, 3dvh, 26px);
+    padding-block: 6px;
   }
 }
 
