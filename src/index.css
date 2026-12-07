@@ -2539,3 +2539,43 @@ button.round-graphite:hover { background: #373841; color: white; }
     .word-game-shell[data-size-mode="auto"][data-game-mode="word"] .sign-flower-row:has(> :is(.sign-character, .common-sign-card)) > .flower-canvas-wrap.sign-flower-wrap { --portrait-sign-flower-scale: .22; }
   }
 }
+
+/* On short portrait sign rounds, the picture must start inside the scrollport.
+   Keep clues/theme controls available by scrolling only the upper area. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+  .game-content.game-content > .hint-flower-group.hint-flower-group:has(.sign-flower-row > :is(.sign-character, .common-sign-card)) {
+    container: portrait-sign-upper / size;
+    overscroll-behavior-y: contain;
+  }
+  @container portrait-sign-upper (max-height: 180px) {
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row.sign-flower-row:has(> :is(.sign-character, .common-sign-card)) {
+      order: -1;
+      flex: 0 0 min(100cqh, 104px);
+      min-height: 0;
+      margin-block: 0;
+    }
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row.sign-flower-row:has(> .common-sign-card > button[aria-label^="Steg "]) {
+      min-height: 0;
+    }
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row > .common-sign-card:has(> button[aria-label^="Steg "]) {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row .common-sign-card > button[aria-label^="Steg "] {
+      flex: 0 1 auto;
+      max-width: min(42%, max(1px, calc(100cqh - 12px)));
+      margin-inline: 0;
+    }
+    .word-game-shell[data-size-mode="auto"][data-game-mode="word"]
+    .sign-flower-row .common-sign-card:has(> button[aria-label^="Steg "]) > div {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+}
