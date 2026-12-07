@@ -63,12 +63,26 @@ for (const viewport of [{ width: 1024, height: 650 }, { width: 1366, height: 680
     await page.evaluate(() => document.fonts.ready);
     const nextWord = page.getByRole('button', { name: 'Nytt ord', exact: true });
     const clue = page.locator('.hint-clue-text');
-    for (let round = 0; round < 3; round++) {
-      const previousClue = await clue.textContent();
+    const minimumClueLength = 55;
+    const searchLimit = 32;
+    const advanceRound = async () => {
+      const previousClue = await clue.innerText();
       await nextWord.click();
-      await expect(clue).not.toHaveText(previousClue ?? '');
+      await expect(clue).not.toHaveText(previousClue);
+      await expect(clue).toBeVisible();
+    };
+    for (let round = 0; round < 3; round++) {
+      await advanceRound();
     }
-    await expect(clue).toHaveText('En maskin som kan utföra uppgifter efter instruktioner.');
+    // Sample a clue at least as long as the original 55-character layout fixture.
+    // Adding words can move that particular clue to a different round.
+    let clueLength = (await clue.innerText()).trim().length;
+    for (let attempt = 0; clueLength < minimumClueLength && attempt < searchLimit; attempt++) {
+      await advanceRound();
+      clueLength = (await clue.innerText()).trim().length;
+    }
+    expect(clueLength, 'a long clue is reachable from the shared word queue')
+      .toBeGreaterThanOrEqual(minimumClueLength);
     await expectReachable(page, true);
   });
 }
