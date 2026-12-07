@@ -101,11 +101,14 @@ it('offers beginner Blomkampen separately and starts it on confirmation', () => 
  const allWords=screen.getByRole('radio',{name:'Alla ord'});
  expect(sound.compareDocumentPosition(beginner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
  expect(beginner.compareDocumentPosition(allWords) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ expect(beginner).toHaveAccessibleDescription('Ord med tre bokstäver');
+ expect(screen.getByRole('heading', {name:'Blomkampen', exact:true})).toBeVisible();
+ expect(screen.getByText('7 år och uppåt')).toBeVisible();
  fireEvent.click(beginner);
  expect(beginner).toBeChecked();
  expect(sound).not.toBeChecked();
  expect(onSoundCategories).not.toHaveBeenCalled();
- fireEvent.click(screen.getByRole('dialog').querySelector('.category-picker-apply')!);
+ fireEvent.click(screen.getByRole('button', {name:'Starta Blomkampen för nybörjare'}));
  expect(onSoundCategories).toHaveBeenCalledWith([{mode:'beginner'}]);
  expect(onSoundPlay).not.toHaveBeenCalled();
  expect(onWordFilterChange).not.toHaveBeenCalled();
