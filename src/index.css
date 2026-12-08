@@ -2423,14 +2423,30 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
     --common-sign-flower-scale: .30;
     gap: 4px;
+    width: 100%;
+  }
+  .word-game-shell .sign-flower-row > .common-sign-card {
+    padding-inline: 4px 20px;
   }
   .word-game-shell .common-sign-card-image {
     height: clamp(64px, 12dvh, 99px);
     max-width: 100%;
-    object-fit: contain;
+    object-position: left center;
   }
   .word-game-shell .sign-flower-row:has(> .common-sign-card) > .flower-canvas-wrap.sign-flower-wrap {
     height: calc(256px * var(--common-sign-flower-scale));
   }
   .word-game-shell .sign-flower-row:has(> .common-sign-card) .game-flower-scale.game-flower-scale { top: 0; }
+}
+
+.word-game-shell .sign-flower-row > .common-sign-card:has(> .common-sign-card-image--tack) {
+  padding-right: 1.625rem;
+}
+.word-game-shell .common-sign-card:has(> .common-sign-card-image--tack) > span {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.word-game-shell .common-sign-card:has(> .common-sign-card-image--tack) > span svg {
+  width: .75rem;
+  height: .75rem;
 }
