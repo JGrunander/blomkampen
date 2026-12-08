@@ -2,8 +2,84 @@ import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useState, type ReactElement } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { ContentLanguage } from '@/content/validation';
-import { gameTitles } from '@/content/gameLocale';
 import { aboutGame } from '@/content/aboutGame';
+
+// The original MP4s have a video track only. Do not label them as dubbed or subtitled.
+const mediaCopy = {
+  "sv": [
+    "Se hur Blomkampen fungerar",
+    "Svenskt original · utan berättarröst",
+    "Lokaliserad animation · utan berättarröst",
+    "Originalfilmen är på svenska. Berättarröst och undertexter saknas ännu."
+  ],
+  "en": [
+    "See how Blomkampen works",
+    "Swedish original · no narration",
+    "Localised animation · no narration",
+    "The original video is in Swedish. Narration and subtitles are not available yet."
+  ],
+  "fi": [
+    "Katso, miten Blomkampen toimii",
+    "Ruotsinkielinen alkuperäinen · ei kertojaääntä",
+    "Käännetty animaatio · ei kertojaääntä",
+    "Alkuperäinen video on ruotsinkielinen. Kertojaääntä ja tekstitystä ei vielä ole."
+  ],
+  "nb": [
+    "Se hvordan Blomkampen fungerer",
+    "Svensk original · uten fortellerstemme",
+    "Lokalisert animasjon · uten fortellerstemme",
+    "Originalfilmen er på svensk. Fortellerstemme og undertekster mangler foreløpig."
+  ],
+  "da": [
+    "Se, hvordan Blomkampen fungerer",
+    "Svensk original · uden fortællerstemme",
+    "Lokaliseret animation · uden fortællerstemme",
+    "Originalfilmen er på svensk. Fortællerstemme og undertekster mangler endnu."
+  ],
+  "de": [
+    "So funktioniert Blomkampen",
+    "Schwedisches Original · ohne Sprecherstimme",
+    "Lokalisierte Animation · ohne Sprecherstimme",
+    "Das Originalvideo ist auf Schwedisch. Sprecherstimme und Untertitel fehlen noch."
+  ],
+  "fr": [
+    "Découvre Blomkampen",
+    "Version originale suédoise · sans narration",
+    "Animation localisée · sans narration",
+    "La vidéo originale est en suédois. La narration et les sous-titres ne sont pas encore disponibles."
+  ],
+  "es": [
+    "Descubre cómo funciona Blomkampen",
+    "Original en sueco · sin narración",
+    "Animación localizada · sin narración",
+    "El vídeo original está en sueco. La narración y los subtítulos aún no están disponibles."
+  ],
+  "sr": [
+    "Погледај како ради Blomkampen",
+    "Шведски оригинал · без нарације",
+    "Локализована анимација · без нарације",
+    "Оригинални видео је на шведском. Нарација и титлови још нису доступни."
+  ],
+  "zh-Hans": [
+    "看看 Blomkampen 怎么玩",
+    "瑞典语原版 · 无旁白",
+    "本地化动画 · 无旁白",
+    "原版视频为瑞典语。目前尚无旁白和字幕。"
+  ],
+  "ja": [
+    "Blomkampen の遊び方",
+    "スウェーデン語の原版・ナレーションなし",
+    "翻訳したアニメーション・ナレーションなし",
+    "元の動画はスウェーデン語です。ナレーションと字幕はまだありません。"
+  ],
+  "ko": [
+    "Blomkampen 하는 방법",
+    "스웨덴어 원본 · 내레이션 없음",
+    "현지화 애니메이션 · 내레이션 없음",
+    "원본 영상은 스웨덴어입니다. 내레이션과 자막은 아직 없습니다."
+  ]
+} satisfies Record<ContentLanguage,[string,string,string,string]>;
+export function demoMediaStatus(language: ContentLanguage, soundPlay = false) { return mediaCopy[language][soundPlay ? 2 : 1]; }
 
 
 const soundDemoCopy: Record<string, string[]> = {
@@ -278,35 +354,16 @@ function LocalSoundDemo({language}: {language: ContentLanguage}) {
  </div>;
 }
 
-// The original MP4 contains Swedish on-screen text. Until reviewed language
-// versions exist, localize the surrounding UI without mislabeling the media.
-const originalNotice: Record<ContentLanguage, string> = {
- sv: 'Originalfilm med svensk bildtext. Berättarröst och separata undertexter saknas.',
- en: 'Original video with Swedish on-screen text. Narration and separate subtitles are not available.',
- fi: 'Alkuperäinen video, jossa on ruotsinkielinen teksti. Kertojaääntä ja erillisiä tekstityksiä ei ole.',
- nb: 'Originalfilm med svensk tekst i bildet. Fortellerstemme og separate undertekster mangler.',
- da: 'Originalfilm med svensk tekst i billedet. Fortællerstemme og separate undertekster mangler.',
- de: 'Originalvideo mit schwedischem Bildtext. Sprecherstimme und separate Untertitel fehlen.',
- es: 'Vídeo original con texto en sueco en pantalla. No hay narración ni subtítulos separados.',
- fr: 'Vidéo originale avec du texte en suédois à l’écran. La narration et les sous-titres séparés ne sont pas disponibles.',
- sr: 'Оригинални видео са шведским текстом на екрану. Нема нарације ни посебних титлова.',
- 'zh-Hans': '原始视频中的文字为瑞典语，暂无旁白和独立字幕。',
- ja: '映像内の文字はスウェーデン語です。ナレーションと個別の字幕はありません。',
- ko: '원본 영상의 화면 글자는 스웨덴어입니다. 내레이션과 별도 자막은 없습니다.',
-};
-
 export function wordGameDemoLabel(language: ContentLanguage, soundPlay = false) {
  if (soundPlay) { const c = soundCopy(language); return c[1].replace('%', c[0]); }
- if (language === 'sv') return 'Se hur Blomkampen fungerar';
- if (language === 'en') return 'See how Blomkampen works (SV)';
- return soundCopy(language)[1].replace('%', gameTitles[language]) + ' (SV)';
+ return mediaCopy[language][0];
 }
+
 export function WordGameDemo({ language, children, soundPlay = false }: { language: ContentLanguage; children: ReactElement; soundPlay?: boolean }) {
- const swedish = language === 'sv';
  const label = wordGameDemoLabel(language, soundPlay);
  const video = 'blomkampen-demo.mp4';
  const c = soundCopy(language);
- const description = soundPlay ? c[12] : originalNotice[language];
+ const description = soundPlay ? c[12] : mediaCopy[language][3];
  return <Dialog.Root>
   <Dialog.Trigger asChild>{children}</Dialog.Trigger>
   <Dialog.Portal>
@@ -319,17 +376,14 @@ export function WordGameDemo({ language, children, soundPlay = false }: { langua
       {c[2]}
      </Dialog.Close>
     </header>
-    <Dialog.Description className={soundPlay ? 'sr-only' : 'mb-3 text-sm'}>{description}</Dialog.Description>
+    <Dialog.Description className="mb-2 text-sm">{description}</Dialog.Description>
+    <p className="mb-2 text-sm font-semibold">{demoMediaStatus(language,soundPlay)}</p>
     {soundPlay ? <LocalSoundDemo language={language} /> : <video lang="sv" controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-[#fff8ed]" aria-label={label}>
      <source src={`${import.meta.env.BASE_URL}${video}`} type="video/mp4" />
     </video>}
     <details className="mt-3 text-sm">
      <summary className="cursor-pointer font-semibold">{c[3]}</summary>
-     <p className="mt-2">{soundPlay
-      ? c[12]
-      : swedish
-      ? 'Läs ledtråden och välj en bokstav. Finns bokstaven i ordet fylls alla rätta platser i. Vid en felgissning tappar blomman ett blad. När du hittar hela ordet kan du trycka på Nytt ord och spela igen.'
-      : aboutGame[language].sections[0][1]}</p>
+     <p className="mt-2">{soundPlay ? c[12] : aboutGame[language].sections[0][1]}</p>
     </details>
    </Dialog.Content>
   </Dialog.Portal>
