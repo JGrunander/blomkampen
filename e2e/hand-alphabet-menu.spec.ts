@@ -24,7 +24,13 @@ for(const [i,word] of ['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA'].entries()
  await page.goto('/?lang=sv&entry=legacy.sv.'+String(616+i).padStart(4,'0'));
  const picture=page.getByTestId('word-sign-image');await expect(picture).toBeVisible();
  expect(await picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
- await page.getByRole('button',{name:'Förstora teckenbild'}).click();await expect(page.getByRole('dialog').getByRole('img',{name:'Svenskt ordtecken i förstoring'})).toBeVisible();
+ const zoomAlt = word === 'TACK'
+   ? 'L-handen rör vid hakan och förs framåt.'
+   : 'Svenskt ordtecken i förstoring';
+ await page.getByRole('button',{name:'Förstora teckenbild'}).click();
+ const enlargedImage = page.getByTestId('sign-image-zoom').getByRole('img',{name:zoomAlt,exact:true});
+ await expect(enlargedImage).toBeVisible();
+ await expect(enlargedImage).toHaveAttribute('src',(await picture.getAttribute('src'))!);
 });
 
 for (const [url, imageId] of [
