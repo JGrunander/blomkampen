@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {assertCandidate,beginnerVisibleKeys,countUniqueBeginnerTargets,firstLetterRevealed,makeBeginnerLevelBanks,type Candidate} from "../content/beginnerThreeLevelPolicy";
-import {beginnerAdvance,beginnerCurrent,beginnerPreFilled,newBeginnerSession} from "../content/beginnerSession";
+import {activeBeginnerLevels,beginnerAdvance,beginnerCurrent,beginnerPreFilled,newBeginnerSession} from "../content/beginnerSession";
 
 const alphabet="ABCDEFGHJKLMNPQRSTUV";
 function source(prefix:string):Candidate[] {
@@ -71,5 +71,54 @@ describe("Beginner three-level queue",()=>{
    seen.add(beginnerCurrent(state,banks).word);
   }
   expect(seen.size).toBe(50);
+ });
+});
+
+import { reviewedEnglishBeginnerBanks } from "../content/beginnerEnglishReviewed";
+describe("Partial reviewed beginner registration",()=>{
+ it("uses the actual English Easy bank without exposing empty later levels",()=>{
+  const banks=reviewedEnglishBeginnerBanks;
+  expect(activeBeginnerLevels(banks)).toEqual(["easy"]);
+  let state=newBeginnerSession(banks,()=>0.17);
+  const seen=new Set<string>();
+  for(let n=0;n<150;n++){
+   const word=beginnerCurrent(state,banks).word;
+   expect(seen.has(word)).toBe(false);
+   seen.add(word);
+   expect(beginnerPreFilled(state,banks).size).toBe(1);
+   const next=beginnerAdvance(state,banks,"easy",()=>0.17);
+   expect(beginnerCurrent(next,banks).word).not.toBe(word);
+   state=next;
+   if((n+1)%50===0){expect(seen.size).toBe(50);seen.clear();}
+  }
+  expect(()=>beginnerAdvance(state,banks,"medium")).toThrow(/Inactive beginner level/);
+  expect(()=>beginnerAdvance(state,banks,"hard")).toThrow(/Inactive beginner level/);
+ });
+ it("enables complete Medium independently of unapproved Hard and preserves the Easy queue",()=>{
+  const full=mockBanks(true);
+  const banks={...full,hard:[]};
+  expect(activeBeginnerLevels(banks)).toEqual(["easy","medium"]);
+  let state=newBeginnerSession(banks,()=>0.19);
+  for(let n=0;n<150;n++){
+   const easyBag=state.bags.easy;
+   const previous=beginnerCurrent(state,banks).word;
+   state=beginnerAdvance(state,banks,"medium",()=>0.19);
+   expect(state.bags.easy).toBe(easyBag);
+   expect(beginnerCurrent(state,banks).word).not.toBe(previous);
+   expect(beginnerPreFilled(state,banks).size).toBe(0);
+   const mediumBag=state.bags.medium;
+   state=beginnerAdvance(state,banks,"easy",()=>0.19);
+   expect(state.bags.medium).toBe(mediumBag);
+   expect(beginnerPreFilled(state,banks).size).toBe(1);
+  }
+  expect(()=>beginnerAdvance(state,banks,"hard")).toThrow(/Inactive beginner level/);
+ });
+ it("rejects incomplete active banks, repeated words, wrong level support and invalid keys",()=>{
+  const full=mockBanks(true);
+  expect(()=>newBeginnerSession({...full,easy:[]})).toThrow();
+  expect(()=>newBeginnerSession({...full,medium:full.medium.slice(1)})).toThrow();
+  expect(()=>newBeginnerSession({...full,medium:[full.medium[0],...full.medium.slice(0,49)]})).toThrow();
+  expect(()=>newBeginnerSession({...full,medium:full.easy})).toThrow();
+  expect(()=>newBeginnerSession({...full,medium:[{...full.medium[0],incorrectKeys:["X","X"]},...full.medium.slice(1)]})).toThrow();
  });
 });

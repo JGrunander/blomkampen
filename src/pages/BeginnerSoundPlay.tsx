@@ -3,13 +3,10 @@ import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
-import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
 import { reviewedSwedishBeginnerBanks, reviewedSwedishBeginnerIds, beginnerTaskId } from "@/content/beginnerSwedishReviewed";
-import { reviewedEnglishBeginnerIds, reviewedEnglishBeginnerRound, beginnerEnglishTaskId } from "@/content/beginnerEnglishReviewed";
-import { beginnerVisibleKeys, firstLetterRevealed, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
-import { newBeginnerSession, beginnerCurrent, beginnerAdvance, beginnerPreFilled, type BeginnerSession } from "@/content/beginnerSession";
-import { shuffled } from "@/content/soundRoundQueue";
-import { alphabetFor } from "@/utils/gameLanguageRules";
+import { reviewedEnglishBeginnerBanks, beginnerEnglishTaskId } from "@/content/beginnerEnglishReviewed";
+import { beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
+import { activeBeginnerLevels, newBeginnerSession, beginnerCurrent, beginnerAdvance, beginnerPreFilled, type BeginnerSession } from "@/content/beginnerSession";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
@@ -42,10 +39,8 @@ function BeginnerSoundPlaySession({
   potType,
   muted,
 }: BeginnerSoundPlayProps) {
-  const initialBank = useMemo(() => shuffled(beginnerWords[language] ?? []), [language]);
-  const [bank, setBank] = useState(initialBank);
-  const [roundIndex, setRoundIndex] = useState(0);
-  const banks = language === "sv" ? reviewedSwedishBeginnerBanks : null;
+  const banks = language === "sv" ? reviewedSwedishBeginnerBanks : language === "en" ? reviewedEnglishBeginnerBanks : null;
+  const availableLevels = banks ? activeBeginnerLevels(banks) : [];
   const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
   const level = session?.level ?? "easy";
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
@@ -55,15 +50,14 @@ function BeginnerSoundPlaySession({
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const newWordUndo = useNewWordUndo<{
-    bank: typeof bank; roundIndex: number; session: BeginnerSession | null; guessedLetters: Set<string>; wrongGuesses: number;
+    session: BeginnerSession | null; guessedLetters: Set<string>; wrongGuesses: number;
     guessHistory: string[]; audioIssue: string;
   }>(language);
-  const current = banks && session ? beginnerCurrent(session,banks) : bank.length ? bank[roundIndex % bank.length] : undefined;
-  const englishRound = language === "en" && current ? reviewedEnglishBeginnerRound(current.word) : null;
+  const current = banks && session ? beginnerCurrent(session,banks) : undefined;
   const english = language === "en";
   const title = english ? "Blomkampen beginner" : "Blomkampen nybörjare";
   const displayGuesses = useMemo(() => new Set([...guessedLetters,
-    ...(banks && session ? beginnerPreFilled(session,banks) : englishRound ? firstLetterRevealed(englishRound) : [])]), [guessedLetters,banks,session,englishRound]);
+    ...(banks && session ? beginnerPreFilled(session,banks) : [])]), [guessedLetters,banks,session]);
   const answer = current?.word ?? "";
   const correctLetters = useMemo(
     () => new Set([...displayGuesses].filter(letter => answer.includes(letter))),
@@ -71,13 +65,11 @@ function BeginnerSoundPlaySession({
   );
   const won = Boolean(answer) && [...answer].every(letter => displayGuesses.has(letter));
   const choices = useMemo(
-    () => banks && session ? beginnerVisibleKeys(beginnerCurrent(session,banks)) : englishRound ? beginnerVisibleKeys(englishRound) : current ? beginnerChoices(current.word, Array.from(language === 'sv' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' : alphabetFor(language)), roundIndex) : new Set<string>(),
-    [current, language, roundIndex, banks, session, englishRound],
+    () => banks && session ? beginnerVisibleKeys(beginnerCurrent(session,banks)) : new Set<string>(),
+    [banks, session],
   );
 
   useEffect(() => {
-    setBank(initialBank);
-    setRoundIndex(0);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
@@ -86,7 +78,7 @@ function BeginnerSoundPlaySession({
     cancelSpeech();
     stopBornholmslekSuccessTone();
     return () => { cancelSpeech(); stopBornholmslekSuccessTone(); };
-  }, [initialBank]);
+  }, [language]);
 
   const next = (nextLevel: BeginnerLevel = level) => {
     playbackToken.current++;
@@ -95,17 +87,7 @@ function BeginnerSoundPlaySession({
     setAudioIssue("");
     if (banks && session) {
       setSession(beginnerAdvance(session,banks,nextLevel));
-    } else if (bank.length > 1 && (roundIndex + 1) % bank.length === 0) {
-      const nextBank = shuffled(bank);
-      if (nextBank[0].word === answer) {
-        const alternative = nextBank.findIndex(entry => entry.word !== answer);
-        if (alternative > 0) {
-          [nextBank[0], nextBank[alternative]] = [nextBank[alternative], nextBank[0]];
-        }
-      }
-      setBank(nextBank);
     }
-    setRoundIndex(roundIndex + 1);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
@@ -117,8 +99,6 @@ function BeginnerSoundPlaySession({
       playbackToken.current++;
       cancelSpeech();
       stopBornholmslekSuccessTone();
-      setBank(previous.bank);
-      setRoundIndex(previous.roundIndex);
       setSession(previous.session);
       setGuessedLetters(previous.guessedLetters);
       setWrongGuesses(previous.wrongGuesses);
@@ -129,7 +109,7 @@ function BeginnerSoundPlaySession({
   };
 
   const handleNewWord = () => {
-    newWordUndo.remember({ bank, roundIndex, session, guessedLetters: new Set(guessedLetters),
+    newWordUndo.remember({ session, guessedLetters: new Set(guessedLetters),
       wrongGuesses, guessHistory: [...guessHistory], audioIssue });
     next();
   };
@@ -236,20 +216,23 @@ function BeginnerSoundPlaySession({
     </div>;
   }
 
+  const taskId = (rowLevel: BeginnerLevel, word: string) => english ? beginnerEnglishTaskId(word,rowLevel) : beginnerTaskId(rowLevel,word);
+  const taskIds = english && banks ? availableLevels.flatMap(rowLevel=>banks[rowLevel].map(row=>taskId(rowLevel,row.word))) : reviewedSwedishBeginnerIds;
+  const levelLabels: Record<BeginnerLevel,string> = english ? { easy:"Easy", medium:"Medium", hard:"Hard" } : { easy:"Lätt", medium:"Medel", hard:"Svår" };
   return <section data-beginner-play="" data-beginner-level={level}
-    data-beginner-task-ids={banks ? reviewedSwedishBeginnerIds.join(" ") : englishRound ? reviewedEnglishBeginnerIds.join(" ") : undefined}
-    data-beginner-level-ids={banks ? banks[level].map(row=>beginnerTaskId(level,row.word)).join(" ") : englishRound ? reviewedEnglishBeginnerIds.join(" ") : undefined}
-    data-beginner-current-id={banks ? beginnerTaskId(level,current.word) : englishRound ? beginnerEnglishTaskId(englishRound.word) : undefined} lang={language} aria-label={title} className="mx-auto w-full max-w-4xl flex flex-col items-center gap-3 px-2 text-center">
+    data-beginner-task-ids={taskIds.join(" ")}
+    data-beginner-level-ids={banks ? banks[level].map(row=>taskId(level,row.word)).join(" ") : undefined}
+    data-beginner-current-id={taskId(level,current.word)} lang={language} aria-label={title} className="mx-auto w-full max-w-4xl flex flex-col items-center gap-3 px-2 text-center">
     <div className="beginner-hint hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-left text-xl font-black text-foreground sm:text-2xl">{title}</h2>
-        {englishRound && <span className="text-sm font-bold">Easy</span>}
-        {banks && <div role="group" aria-label="Välj nivå" className="flex flex-wrap justify-center gap-1">
-          {([["easy","Lätt"],["medium","Medel"],["hard","Svår"]] as const).map(([value,label]) =>
+        {availableLevels.length === 1 && <span className="text-sm font-bold">{levelLabels[level]}</span>}
+        {availableLevels.length > 1 && <div role="group" aria-label={english ? "Choose level" : "Välj nivå"} className="flex flex-wrap justify-center gap-1">
+          {availableLevels.map(value =>
             <button type="button" key={value} aria-pressed={level === value}
               className={"min-h-11 rounded-xl border-2 px-2.5 py-1 text-sm font-bold " +
                 (level === value ? "border-emerald-700 bg-emerald-100 text-emerald-900" : "border-slate-300 bg-white text-foreground")}
-              onClick={() => { if (level !== value) { newWordUndo.clear(); next(value); } }}>{label}</button>)}
+              onClick={() => { if (level !== value) { newWordUndo.clear(); next(value); } }}>{levelLabels[value]}</button>)}
         </div>}
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
