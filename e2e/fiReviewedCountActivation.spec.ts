@@ -47,7 +47,7 @@ for (const route of ['/?lang=fi', '/dela/spraklekar?lang=fi']) {
       if (route.startsWith('/?')) await page.locator('[data-start-game="sound"]').click();
       const sound = page.locator('[data-sound-play]');
       await expect(sound).toBeVisible();
-      const settings = page.locator('div:has(> [data-game-settings-overlay]) > button[aria-expanded]').first();
+      const settings = page.getByRole('button', { name: 'Game settings', exact: true });
       await expect(settings).toBeVisible();
       if (await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
       const picker = page.locator('[data-game-settings-overlay]').getByRole('button',{name:'Valitse harjoitus',exact:true});
