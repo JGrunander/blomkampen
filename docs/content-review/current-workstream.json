@@ -1948,21 +1948,21 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandicSchoolDevices20261208",
+    "latestCheckpoint": "icelandicSchoolTechnologyFinal20261208",
     "latestVerifiedRun": {
-      "id": "icelandicHomeEntryPairsProduction20261208",
+      "id": "icelandicFoodSchoolProduction20261208",
       "label": "Stora arbetslistan – xx:16",
-      "date": "2026-12-08T13:51:42.000Z",
-      "baseCommit": "d7d8b0a6551a7be5a4510b542258807a77d0553b",
-      "commit": "aa328fbcf902135bb43395e8df66b88fa8be6cf9",
-      "complete": false,
+      "date": "2026-12-08T17:32:57.000Z",
+      "baseCommit": "2c3f87f7775f6770cdf4459e2eeb45e4fa22bd7e",
+      "commit": "0e4840b22e3c92ca32cce63ddb6ada4346084987",
       "stage": "production-verified",
+      "complete": false,
       "source": "docs/content-review/icelandic-ordinary-swedish-links.json",
-      "scope": "Två isländska och två svenska ord i Hemma på Medel. 34 av 34 produktionsprov passerade i run 48072631539, jobb 147499233467. Exakt SHA före och efter, båda språkriktningarna och båda spelytorna. Ledtrådsparen bokfördes i tidigare granskningsrad.",
-      "newEntries": 2,
+      "scope": "Sex isländska och sex svenska grundord samt två isländska pluralövningar i Mat och Skola. Samtliga 44 produktionsprov i run 48116234800, jobb 147654273682, passerade med samma SHA före och efter och alla 14 ID på huvud- och delningssidan. Granskade ledtrådspar finns i respektive tidigare granskningsrad.",
+      "newEntries": 8,
       "reviewedPairs": 0,
-      "publishedIcelandicEntries": 520,
-      "next": "Slutför GitHub-kontrollerna på exakt Mat-kandidat och provspela grundord och pluralformer på huvud- och delningssidan i den publicerade versionen."
+      "publishedIcelandicEntries": 528,
+      "next": "Färdigställ återstående åtta källord i Skola. Fysisk iPad och akustisk uppläsning återstår till slutproven."
     },
     "next": "Färdigställ sammanhållen QA och verifiera Mat och Skola på båda spelytorna före produktionsbokföring.",
     "checkpoints": {
@@ -2931,6 +2931,35 @@
         "reviewedPairs": 52,
         "publishedIcelandicEntries": 528,
         "next": "Färdigställ sammanhållen QA och verifiera Mat och Skola på båda spelytorna före produktionsbokföring."
+      },
+      "icelandicFoodSchoolProduction20261208": {
+        "id": "icelandicFoodSchoolProduction20261208",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-08T17:32:57.000Z",
+        "baseCommit": "2c3f87f7775f6770cdf4459e2eeb45e4fa22bd7e",
+        "commit": "0e4840b22e3c92ca32cce63ddb6ada4346084987",
+        "stage": "production-verified",
+        "complete": false,
+        "source": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "scope": "Sex isländska och sex svenska grundord samt två isländska pluralövningar i Mat och Skola. Samtliga 44 produktionsprov i run 48116234800, jobb 147654273682, passerade med samma SHA före och efter och alla 14 ID på huvud- och delningssidan. Granskade ledtrådspar finns i respektive tidigare granskningsrad.",
+        "newEntries": 8,
+        "reviewedPairs": 0,
+        "publishedIcelandicEntries": 528,
+        "next": "Färdigställ återstående åtta källord i Skola. Fysisk iPad och akustisk uppläsning återstår till slutproven."
+      },
+      "icelandicSchoolTechnologyFinal20261208": {
+        "id": "icelandicSchoolTechnologyFinal20261208",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-08T18:30:54.000Z",
+        "baseCommit": "db7c0fa2f159db9805cac809dfb11510bbb988b4",
+        "stage": "ordinary-source-candidate-not-runtime",
+        "complete": false,
+        "source": "docs/content-review/icelandic-school-technology-final-2026-12-08.md",
+        "scope": "Åtta författade isländska substantiv och deras svenska motsvarigheter har kopplats in i en kandidat för Alla ord → Skola. Nominativ singular och genus har kontrollerats mot BÍN, med individuella nivåer och 13 ledtrådspar per källord.",
+        "newEntries": 0,
+        "reviewedPairs": 104,
+        "publishedIcelandicEntries": 536,
+        "next": "Slutför GitHub-kontrollerna på exakt kandidat och provspela den publicerade ordkön i båda riktningarna. Fysisk iPad och akustisk uppläsning följs i slutproven."
       }
     }
   },

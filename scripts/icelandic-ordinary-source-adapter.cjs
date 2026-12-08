@@ -41,6 +41,14 @@ const reviewedSchoolTechnologyNumber = {
   'is.ordinary.23.06': 'singular',
   'is.ordinary.23.07': 'singular',
   'is.ordinary.23.08': 'singular',
+  'is.ordinary.23.09': 'singular',
+  'is.ordinary.23.10': 'singular',
+  'is.ordinary.23.11': 'singular',
+  'is.ordinary.23.12': 'singular',
+  'is.ordinary.23.13': 'singular',
+  'is.ordinary.23.14': 'singular',
+  'is.ordinary.23.15': 'singular',
+  'is.ordinary.23.16': 'singular',
 };
 
 const reviewedSchoolTechnologySource = {

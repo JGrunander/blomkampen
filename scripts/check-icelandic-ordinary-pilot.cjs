@@ -168,7 +168,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 456 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 464 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -409,6 +409,14 @@ test('the reviewed School, Food and Home pairs use exact answers and do not reve
     ['is.ordinary.23.06', 'SNJALLSÍMI', 'school.technology.smartphone.sv', 'SMARTMOBIL', 'legacy-536b6f6c61', 'hard', 'medium'],
     ['is.ordinary.23.07', 'HLEÐSLUTÆKI', 'school.technology.charger.sv', 'LADDARE', 'legacy-536b6f6c61', 'hard', 'medium'],
     ['is.ordinary.23.08', 'RAFHLAÐA', 'school.technology.battery.sv', 'BATTERI', 'legacy-536b6f6c61', 'medium', 'easy'],
+    ['is.ordinary.23.09', 'TÖLVUMÚS', 'school.technology.computer-mouse.sv', 'DATORMUS', 'legacy-536b6f6c61', 'hard', 'medium'],
+    ['is.ordinary.23.10', 'VEFMYNDAVÉL', 'school.technology.webcam.sv', 'WEBBKAMERA', 'legacy-536b6f6c61', 'hard', 'medium'],
+    ['is.ordinary.23.11', 'NETBEINIR', 'school.technology.router.sv', 'ROUTER', 'legacy-536b6f6c61', 'hard', 'hard'],
+    ['is.ordinary.23.12', 'MINNISLYKILL', 'school.technology.usb-memory.sv', 'USB-MINNE', 'legacy-536b6f6c61', 'hard', 'medium'],
+    ['is.ordinary.23.13', 'HÁTALARI', 'school.technology.loudspeaker.sv', 'HÖGTALARE', 'legacy-536b6f6c61', 'medium', 'medium'],
+    ['is.ordinary.23.14', 'FORRIT', 'school.technology.program.sv', 'PROGRAM', 'legacy-536b6f6c61', 'medium', 'medium'],
+    ['is.ordinary.23.15', 'VEFSÍÐA', 'school.technology.web-page.sv', 'WEBBSIDA', 'legacy-536b6f6c61', 'medium', 'medium'],
+    ['is.ordinary.23.16', 'SNERTISKJÁR', 'school.technology.touchscreen.sv', 'PEKSKÄRM', 'legacy-536b6f6c61', 'hard', 'medium'],
     ['is.ordinary.294.01', 'BRÉFALÚGA', 'ordinary.common.home-door-letter-slot.sv', 'BREVINKAST', 'legacy-48656d6d61', 'medium', 'medium'],
     ['is.ordinary.294.02', 'DYRASÍMI', 'ordinary.common.home-entrance-two-way-intercom.sv', 'PORTTELEFON', 'legacy-48656d6d61', 'medium', 'medium'],
     ['is.ordinary.food-plum', 'PLÓMA', 'ordinary.food.plum-fruit.sv', 'PLOMMON', 'food', 'medium', 'medium'],
@@ -442,6 +450,14 @@ test('the reviewed School, Food and Home pairs use exact answers and do not reve
     'school.technology.smartphone.sv': 'singular',
     'school.technology.charger.sv': 'singular',
     'school.technology.battery.sv': 'singular',
+    'school.technology.computer-mouse.sv': 'singular',
+    'school.technology.webcam.sv': 'singular',
+    'school.technology.router.sv': 'singular',
+    'school.technology.usb-memory.sv': 'singular',
+    'school.technology.loudspeaker.sv': 'singular',
+    'school.technology.program.sv': 'singular',
+    'school.technology.web-page.sv': 'singular',
+    'school.technology.touchscreen.sv': 'singular',
     'ordinary.common.home-door-letter-slot.sv': 'singular',
     'ordinary.common.home-entrance-two-way-intercom.sv': 'singular',
   })) {
@@ -488,12 +504,12 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 456 vocabulary rows and the 72 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 464 vocabulary rows and the 72 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 528);
+  assert.equal(rows.length, 536);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 456);
+  assert.equal(vocabulary.length, 464);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const orangePlural = grammarSources.at(-1).rows.find(row => row.entryId === 'is.grammar.33.15');
   assert.equal(orangePlural.baseEntryId, 'is.ordinary.02.26');

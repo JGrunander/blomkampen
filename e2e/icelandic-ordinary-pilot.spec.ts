@@ -19,9 +19,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(528);
+    expect(bank).toHaveLength(536);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 528 : 456);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 536 : 464);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -140,7 +140,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     await expect(clue).toHaveText(pair.vagueHint);
 
     const answer = wordsInIcelandic ? row.answer : row.swedishAnswer!;
-    const unguessedLetters = Array.from(new Set(answer));
+    const unguessedLetters = [...new Set(answer)].filter(letter => letter !== '-');
     if (wordsInIcelandic) {
       const firstLetter = page.getByRole('button',{name:unguessedLetters.shift()!,exact:true});
       await firstLetter.click();
@@ -189,6 +189,8 @@ const reviewedCategories = [
   {name:'school', category:'Skola', ids:['is.ordinary.02.20','is.ordinary.02.22']},
   {name:'school technology', category:'Skola', ids:['is.ordinary.23.01','is.ordinary.23.02','is.ordinary.23.03','is.ordinary.23.04']},
   {name:'school devices', category:'Skola', ids:['is.ordinary.23.05','is.ordinary.23.06','is.ordinary.23.07','is.ordinary.23.08']},
+  {name:'school computer accessories', category:'Skola', ids:['is.ordinary.23.09','is.ordinary.23.10','is.ordinary.23.11','is.ordinary.23.12']},
+  {name:'school sound, software and displays', category:'Skola', ids:['is.ordinary.23.13','is.ordinary.23.14','is.ordinary.23.15','is.ordinary.23.16']},
   {name:'home entry', category:'Hemma', ids:['is.ordinary.294.01','is.ordinary.294.02'], mediumOnly:true},
   {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
   {name:'food-plural', category:'Mat', ids:['is.grammar.33.15'], onlyIcelandic:true, mediumOnly:true},
@@ -279,7 +281,11 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly} of reviewedCategories) f
       }
       if(await settings.getAttribute('aria-expanded') === 'true') await settings.click();
       const keyboard = page.locator('[data-game-keyboard]');
-      for(const letter of new Set(answer)) await keyboard.getByRole('button',{name:letter,exact:true}).click();
+      if (answer === 'USB-MINNE') {
+        await expect(page.getByText('-', {exact:true})).toBeVisible();
+        await expect(keyboard.getByRole('button',{name:'-',exact:true})).toHaveCount(0);
+      }
+      for(const letter of [...new Set(answer)].filter(letter => letter !== '-')) await keyboard.getByRole('button',{name:letter,exact:true}).click();
       if (ids.length - remaining.size === 2) {
         const challenge = page.getByRole('dialog',{name:'3 rätt i rad!'});
         await expect(challenge).toBeVisible();
