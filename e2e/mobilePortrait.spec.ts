@@ -17,10 +17,10 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   expect(bounds!.x).toBeGreaterThanOrEqual(0);
   expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(viewport.width);
   await expect(page.locator('.game-title-row .game-info-badge')).toBeHidden();
-  const title = await page.locator('.game-title-row').boundingBox();
-  const menu = await page.locator('.menu-row').boundingBox();
-  expect(menu!.y - (title!.y + title!.height)).toBeGreaterThanOrEqual(0);
-  expect(menu!.y - (title!.y + title!.height)).toBeLessThanOrEqual(3);
+  await expect.poll(() => page.locator('.menu-row').evaluate(menu => {
+   const title = menu.parentElement!.querySelector('.game-title-row')!;
+   return Math.round(menu.getBoundingClientRect().top - title.getBoundingClientRect().bottom);
+  })).toBe(2);
   const keyboard = await page.locator('[data-game-keyboard]').boundingBox();
   expect(keyboard!.y + keyboard!.height).toBeLessThanOrEqual(viewport.height + 1);
   await expect(page.locator('.size-magnifier')).toBeVisible();

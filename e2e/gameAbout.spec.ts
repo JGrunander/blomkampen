@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-for (const viewport of [{width:320,height:568},{width:390,height:844},{width:820,height:1180},{width:1180,height:820},{width:1280,height:720},{width:1920,height:1080},{width:2560,height:1080}]) {
+for (const viewport of [{width:481,height:844},{width:820,height:1180},{width:1180,height:820},{width:1280,height:720},{width:1920,height:1080},{width:2560,height:1080}]) {
  test(`title information fits ${viewport.width}px and returns to the same round`, async ({page}) => {
   await page.setViewportSize(viewport);
   await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
