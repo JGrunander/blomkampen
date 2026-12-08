@@ -1,7 +1,8 @@
 import manifest from "./beginnerEnglishReviewed.json";
 import { beginnerEnglishDraft } from "./beginnerEnglishDraft";
-import { assertCandidate, type BeginnerRound } from "./beginnerThreeLevelPolicy";
-export const beginnerEnglishTaskId = (word: string) => "beginner.en.easy." + word.normalize("NFC").toLocaleLowerCase("en");
+import { assertCandidate, type BeginnerRound, type BeginnerLevel } from "./beginnerThreeLevelPolicy";
+import type { BeginnerBanks } from "./beginnerSession";
+export const beginnerEnglishTaskId = (word: string, level: BeginnerLevel = "easy") => "beginner.en." + level + "." + word.normalize("NFC").toLocaleLowerCase("en");
 export const reviewedEnglishBeginnerIds = manifest.rows.map(row => row.id);
 export const reviewedEnglishBeginnerWords: readonly BeginnerRound[] = manifest.rows.map(row => {
   if (row.id !== beginnerEnglishTaskId(row.word) || row.level !== "easy" || !/^[A-Z]{3}$/.test(row.word) ||
@@ -24,3 +25,6 @@ export function reviewedEnglishBeginnerRound(word: string): BeginnerRound {
   if (!round) throw new Error("Unknown reviewed English beginner word: " + word);
   return round;
 }
+
+/** Only Easy is approved today; future levels require their own reviewed manifest. */
+export const reviewedEnglishBeginnerBanks: BeginnerBanks = { easy: reviewedEnglishBeginnerWords, medium: [], hard: [] };
