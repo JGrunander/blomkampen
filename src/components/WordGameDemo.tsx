@@ -83,7 +83,7 @@ const mediaCopy = {
 export function demoMediaStatus(language: ContentLanguage, soundPlay = false) { return mediaCopy[language][soundPlay ? 2 : 1]; }
 
 
-const soundDemoCopy: Record<string, string[]> = {
+const soundDemoCopy: Record<ContentLanguage | 'is' | 'it' | 'uk', string[]> = {
   "sv": [
     "Språklekar",
     "Se hur % fungerar",
@@ -340,7 +340,7 @@ const soundDemoCopy: Record<string, string[]> = {
     "두 어절"
   ]
 };
-const soundCopy = (language: ContentLanguage) => [soundPlayDisplayName(language), ...(soundDemoCopy[language] ?? soundDemoCopy.en).slice(1)];
+const soundCopy = (language: ContentLanguage) => [soundPlayDisplayName(language), ...soundDemoCopy[language].slice(1)];
 function LocalSoundDemo({language}: {language: ContentLanguage}) {
  const c = soundCopy(language);
  const [step, setStep] = useState(0);

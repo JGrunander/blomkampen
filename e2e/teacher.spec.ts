@@ -13,6 +13,9 @@ const samples: Record<ContentLanguage, string> = {
   "zh-Hans": "苹果",
   ja: "ねこ",
   ko: "사과",
+  fi: "OMENA",
+  nb: "EPLE",
+  da: "ÆBLE",
 };
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() =>

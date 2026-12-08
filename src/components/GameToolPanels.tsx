@@ -16,7 +16,7 @@ export default function GameToolPanels(props: Props) {
   const id = useId();
   const [active, setActive] = useState<Key | null>(null);
   return (
-    <div className="flex w-full min-w-0 flex-col items-center text-slate-900">
+    <div className="flex w-full min-w-0 flex-col items-center text-blue-950">
       {(["about", "teacher", "zoom"] as const).map(key => {
         const panel = props[key];
         if (!panel) return null;

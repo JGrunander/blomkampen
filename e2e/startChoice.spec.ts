@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import { encodeWordlist, type Wordlist } from '../src/utils/teacherWordlists';
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://ipapi.co/json/', route => route.fulfill({ json: { country_code: 'SE' } }));
@@ -107,4 +108,71 @@ test('unknown IP defaults the age choice and regular word language to English', 
   await expect(page.getByRole('button',{name:'Word in: English',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Game settings',exact:true}).click();
   await expect(page.getByRole('button',{name:'About the game',exact:true})).toBeVisible();
+});
+
+
+/** Hold only geo requests; model a response delivered even after cancellation. */
+async function holdGeo(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('blomkampen.audioIntroSeen','1');
+    const w=window as Window & { releaseGeo:()=>void; geoRequests:number; geoResponses:number };
+    const gate=new Promise<void>(resolve=>{w.releaseGeo=()=>resolve();});
+    w.geoRequests=0; w.geoResponses=0;
+    const fetchOriginal=window.fetch.bind(window);
+    window.fetch=async (input,init)=>{
+      const url=typeof input==='string'?input:input instanceof URL?input.href:input.url;
+      if(url==='https://ipapi.co/json/' || url==='https://ipwho.is/'){
+        w.geoRequests++; await gate; w.geoResponses++;
+        return new Response(JSON.stringify({country_code:'SE'}),{status:200,headers:{'Content-Type':'application/json'}});
+      }
+      return fetchOriginal(input,init);
+    };
+  });
+}
+async function releaseGeo(page: Page) {
+  await expect.poll(()=>page.evaluate(()=>(window as Window & {geoRequests:number}).geoRequests)).toBeGreaterThan(0);
+  await page.evaluate(()=>(window as Window & {releaseGeo:()=>void}).releaseGeo());
+  await expect.poll(()=>page.evaluate(()=>(window as Window & {geoResponses:number}).geoResponses)).toBeGreaterThan(0);
+}
+
+test('late Swedish IP cannot replace an explicit Spanish word language',async({page})=>{
+  await holdGeo(page);
+  await page.goto('/');
+  await expect(page.getByRole('button',{name:'Word in: English',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Word in: English',exact:true}).click();
+  await page.getByRole('button',{name:'Español',exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('lang','es');
+  await releaseGeo(page);
+  // First-visit age choice follows IP even when the word language was selected sooner.
+  await expect(page.getByRole('dialog',{name:'Hur gammal är du?'})).toBeVisible();
+  await page.locator('[data-start-game="word"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang','es');
+  await expect(page.getByRole('button',{name:'Palabra en: Español',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Ajustes del juego',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Acerca del juego',exact:true})).toBeVisible();
+});
+
+test('late Swedish IP cannot override a locked Spanish pupil list or expose teacher tools',async({page})=>{
+  await holdGeo(page);
+  const list:Wordlist={id:'geo-race-es',name:'Palabras',lang:'es',hintLang:'es',maxWrongGuesses:4,hintDifficulty:'easy',createdAt:1,words:[{word:'GATO',hint:'Un animal que maúlla.',difficulty:'easy'}]};
+  await page.goto('/spela?lang=es#lista='+encodeWordlist(list));
+  await expect(page.getByText('Un animal que maúlla.',{exact:true})).toBeVisible();
+  await releaseGeo(page);
+  await expect(page.locator('html')).toHaveAttribute('lang','es');
+  await expect(page.getByText('Un animal que maúlla.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.getByRole('button',{name:'Ajustes del juego',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Modo docente',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Acerca del juego',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Leer Modo docente',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Leer RETO FLORAL',exact:true})).toBeVisible();
+});
+
+test('missing country at both geo endpoints defaults to English',async({page})=>{
+  await page.route('https://ipapi.co/json/',route=>route.fulfill({json:{}}));
+  await page.route('https://ipwho.is/',route=>route.fulfill({json:{success:true}}));
+  await page.goto('/');
+  await expect(page.getByRole('dialog',{name:'How old are you?'})).toBeVisible();
+  await page.locator('[data-start-game="word"]').click();
+  await expect(page.getByRole('button',{name:'Word in: English',exact:true})).toBeVisible();
 });

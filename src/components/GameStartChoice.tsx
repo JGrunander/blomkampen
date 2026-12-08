@@ -7,7 +7,7 @@ import type { ContentLanguage } from '@/content/validation';
 export type StartGame = 'word' | 'sound';
 export const START_CHOICE_KEY = 'blomkampen.startChoice.v1';
 type Copy = { title: string; description: string; young: string; older: string; soundHelp: string; word: string; wordHelp: string; suggested: string; remember: string };
-const copies: Record<string, Copy> = {
+const copies: Record<ContentLanguage, Copy> = {
   sv: { title: 'Hur gammal är du?', description: 'Välj hur du vill börja. Du kan alltid byta spel i kategorimenyn.', young: 'Under 7 år', older: '7 år eller äldre', soundHelp: 'Lyssna och välj. Börja med enklare lekar.', word: 'Blomkampen Lätt', wordHelp: 'Gissa ord med bokstäver.', suggested: 'Förslag för dig', remember: 'Kom ihåg mitt spelval på den här enheten' },
   en: { title: 'How old are you?', description: 'Choose where to start. You can always switch games in the category menu.', young: 'Under 7', older: '7 or older', soundHelp: 'Listen and choose. Start with easier activities.', word: 'Bloombattle Easy', wordHelp: 'Guess words with letters.', suggested: 'Suggested for you', remember: 'Remember my game choice on this device' },
   fi: { title: 'Kuinka vanha olet?', description: 'Valitse peli. Voit vaihtaa peliä luokkavalikosta.', young: 'Alle 7 vuotta', older: '7 vuotta tai vanhempi', soundHelp: 'Kuuntele ja valitse. Aloita helpoista leikeistä.', word: 'Blomkampen – Helppo', wordHelp: 'Arvaa sanoja kirjaimilla.', suggested: 'Ehdotus sinulle', remember: 'Muista pelivalintani tällä laitteella' },
@@ -42,7 +42,7 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
   const initialized = useRef(false);
   const chooseRef = useRef(onChoose);
   chooseRef.current = onChoose;
-  const copy = copies[language] ?? copies.en;
+  const copy = copies[language];
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;

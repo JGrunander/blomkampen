@@ -48,7 +48,7 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
  const title = teacherText(language,"title");
  const opener = useRef<HTMLButtonElement | null>(null);
  const [article,setArticle] = useState<number|null>(null);
- const [intro,beginner,first,sign,gesture,settings] = guides[language] ?? guides.en;
+ const [intro,beginner,first,sign,gesture,settings] = guides[language];
  const game = language==="sv" ? aboutSwedishWordGame : aboutGame[language];
  const short = (name:string, body:string) => ({name,copy:{title:name,back:game.back,intro:body,sections:[]}});
  const rows = [
