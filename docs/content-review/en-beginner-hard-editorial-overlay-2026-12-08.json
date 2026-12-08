@@ -1,0 +1,2654 @@
+{
+  "schemaVersion": 1,
+  "scope": "Machine-readable editorial consolidation of 50 existing Hard source IDs. Not a runtime bank or activation approval. Original source and sidecars unchanged.",
+  "sourcePR": 168,
+  "sourceHead": "d61a4b2cf904d2a9c8fecfa11a75895f70fb8ce6",
+  "sourceBankBlob": "0b77aa0aa194108032be16f18e76d7550622eb01",
+  "sourceReviewBlob": "4875a3b906793e56be38baa1bee32273988e340d",
+  "reviewedAgainstMain": "4ab586ae722a2c62dc1bac41b7b32acb85be0a89",
+  "keyboardBlob": "7e2eebcdc83042c4b71706a5a4e566b87cf52fcb",
+  "reviewDate": "2026-12-08",
+  "positionConvention": "One-based Unicode NFC uppercase character positions.",
+  "reviewNotes": [
+    "Only consolidates earlier individually documented review proposals; no new words or pupil-error frequencies.",
+    "Full-word phonemic transcription from prior AI editorial appendix; not a new dictionary lookup or acoustic test for every word. Actual voice choice and other English locale fallback remain open.",
+    "For digraph spellings EAR, HOW, JAW, DYE, BYE the candidate is contextual, not a claimed independently pronounced letter. BOW/ROW remain held for homograph speech acceptance.",
+    "All 50 rows provisional; do not activate or import until actual voice, glyph and shared validator checks pass."
+  ],
+  "referenceComments": [
+    7510147477,
+    7507598718,
+    7524008944,
+    7525974760,
+    7527549803,
+    7530930865
+  ],
+  "counts": {
+    "existingRows": 50,
+    "proposedPairsChangedFromPreviousSidecar": 17,
+    "clueProposalsChanged": 6,
+    "pronunciationFields": 150,
+    "structuralAssertions": 1854,
+    "keyboardCombinations": 250,
+    "activated": 0,
+    "newTargets": 0
+  },
+  "rows": [
+    {
+      "sourceId": "en-au-beginner-hard-001",
+      "proposedRuntimeId": "beginner.en.hard.cot",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "COT",
+      "clue": "A small bed for a baby or a light folding bed for camping.",
+      "spokenAnswerProposal": "cot",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "kɑt",
+        "en-GB": "kɒt",
+        "en-AU": "kɔt"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "Initial C /k/ before O; K represents that sound. Z /z/ is distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "regional clue meaning and child comprehension"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-002",
+      "proposedRuntimeId": "beginner.en.hard.age",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "AGE",
+      "clue": "How many years old you are.",
+      "spokenAnswerProposal": "age",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "J",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "J",
+        "X"
+      ],
+      "sourceIncorrectKeys": [
+        "J",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "eɪdʒ",
+        "en-GB": "eɪdʒ",
+        "en-AU": "æɪdʒ"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "G",
+        "candidate": "J",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "G before E represents /dʒ/; J is the same consonant; X /ks/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "X",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-003",
+      "proposedRuntimeId": "beginner.en.hard.ape",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "APE",
+      "clue": "A gorilla is this kind of animal. It has no tail.",
+      "spokenAnswerProposal": "ape",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "B",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "B",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "B",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "eɪp",
+        "en-GB": "eɪp",
+        "en-AU": "æɪp"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "P",
+        "candidate": "B",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "P /p/ and B /b/ differ primarily in voicing; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-004",
+      "proposedRuntimeId": "beginner.en.hard.ate",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "ATE",
+      "clue": "What you did to your lunch when you finished eating it yesterday.",
+      "spokenAnswerProposal": "ate",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "D",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "D",
+        "Q"
+      ],
+      "sourceIncorrectKeys": [
+        "D",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "eɪt",
+        "en-GB": "eɪt|et",
+        "en-AU": "æɪt"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "T",
+        "candidate": "D",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "T /t/ and D /d/ share alveolar stop articulation; M /m/ distinct. UK vowel varies."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-005",
+      "proposedRuntimeId": "beginner.en.hard.bow",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "BOW",
+      "clue": "A looped knot made with a ribbon.",
+      "spokenAnswerProposal": "bow",
+      "contextSpeechTestProposal": "a ribbon bow",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "P",
+        "H"
+      ],
+      "previousProposedIncorrectKeys": [
+        "P",
+        "X"
+      ],
+      "sourceIncorrectKeys": [
+        "P",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "boʊ",
+        "en-GB": "bəʊ",
+        "en-AU": "bəʉ"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "B",
+        "candidate": "P",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "B /b/ versus P /p/; H /h/ distinct; ribbon noun GOAT reading."
+      },
+      "clearChoice": {
+        "candidate": "H",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "GOAT rather than MOUTH: try ribbon context only as a test proposal"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-006",
+      "proposedRuntimeId": "beginner.en.hard.cod",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "COD",
+      "clue": "A fish with pale flesh that people cook and eat.",
+      "spokenAnswerProposal": "cod",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "kɑd",
+        "en-GB": "kɒd",
+        "en-AU": "kɔd"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "Initial C /k/ before O; K represents that sound. Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-007",
+      "proposedRuntimeId": "beginner.en.hard.dye",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "DYE",
+      "clue": "A substance used to change the colour of cloth.",
+      "spokenAnswerProposal": "dye",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "I",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "I",
+        "Q"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "daɪ",
+        "en-GB": "daɪ",
+        "en-AU": "dɑe"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "Y",
+        "candidate": "I",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "Y in YE versus I in IE, compare homophones DYE/DIE; M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-008",
+      "proposedRuntimeId": "beginner.en.hard.ear",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "EAR",
+      "clue": "The body part on the side of your head that picks up sounds.",
+      "spokenAnswerProposal": "ear",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "I",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "F",
+        "M"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "B"
+      ],
+      "pronunciation": {
+        "en-US": "ɪr",
+        "en-GB": "ɪə",
+        "en-AU": "ɪə"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "A",
+        "candidate": "I",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "A within EAR versus I within EIR, compare rhyme of EAR/WEIR in GB/US; AU requires exact WEIR voice. Not independent A/I sounds. M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "AU WEIR vowel comparison and actual voice unconfirmed; contextual digraph candidate"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-009",
+      "proposedRuntimeId": "beginner.en.hard.one",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "ONE",
+      "clue": "The number that comes just before two.",
+      "spokenAnswerProposal": "one",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "Q"
+      ],
+      "sourceIncorrectKeys": [
+        "W",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "wʌn",
+        "en-GB": "wʌn",
+        "en-AU": "wɐn"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "N",
+        "candidate": "M",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "N /n/ versus M /m/ nasal place contrast; K /k/ distinct from /w,ʌ,n/ or AU /w,ɐ,n/."
+      },
+      "clearChoice": {
+        "candidate": "K",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-010",
+      "proposedRuntimeId": "beginner.en.hard.two",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "TWO",
+      "clue": "The number of shoes in a pair.",
+      "spokenAnswerProposal": "two",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "D",
+        "J"
+      ],
+      "previousProposedIncorrectKeys": [
+        "D",
+        "J"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "F"
+      ],
+      "pronunciation": {
+        "en-US": "tuː",
+        "en-GB": "tuː",
+        "en-AU": "tʉː"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "T",
+        "candidate": "D",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "T /t/ versus D /d/ alveolar stop voicing; J /dʒ/ distinct; W silent."
+      },
+      "clearChoice": {
+        "candidate": "J",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-011",
+      "proposedRuntimeId": "beginner.en.hard.who",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "WHO",
+      "clue": "The question word you use to ask which person did something.",
+      "spokenAnswerProposal": "who",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "U",
+        "B"
+      ],
+      "previousProposedIncorrectKeys": [
+        "U",
+        "B"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "B"
+      ],
+      "pronunciation": {
+        "en-US": "huː",
+        "en-GB": "huː",
+        "en-AU": "hʉː"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "O",
+        "candidate": "U",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "O within spelling WHO gives /uː/ or AU /ʉː/; compare U in FLU; B /b/ distinct. WH not two independent sounds."
+      },
+      "clearChoice": {
+        "candidate": "B",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "pronoun rather than acronym; actual voice"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-012",
+      "proposedRuntimeId": "beginner.en.hard.why",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "WHY",
+      "clue": "The question word you use to ask for a reason.",
+      "spokenAnswerProposal": "why",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "I",
+        "B"
+      ],
+      "previousProposedIncorrectKeys": [
+        "I",
+        "M"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "M"
+      ],
+      "pronunciation": {
+        "en-US": "waɪ",
+        "en-GB": "waɪ",
+        "en-AU": "wɑe"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "Y",
+        "candidate": "I",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "Y represents PRICE vowel; I in HI represents same vowel; B /b/ distinct. WH dialect variation."
+      },
+      "clearChoice": {
+        "candidate": "B",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-013",
+      "proposedRuntimeId": "beginner.en.hard.how",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "HOW",
+      "clue": "The question word you use to ask the way something is done.",
+      "spokenAnswerProposal": "how",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "U",
+        "B"
+      ],
+      "previousProposedIncorrectKeys": [
+        "V",
+        "B"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "haʊ",
+        "en-GB": "haʊ",
+        "en-AU": "hæɔ"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "W",
+        "candidate": "U",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "W within OW versus U within OU; HOW/HOUSE share /aʊ/ or AU /hæɔ/; B /b/ distinct. Not independent W sound."
+      },
+      "clearChoice": {
+        "candidate": "B",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "OW/OU context, actual variant and voice"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-014",
+      "proposedRuntimeId": "beginner.en.hard.new",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "NEW",
+      "clue": "The opposite of old when something has just been made.",
+      "spokenAnswerProposal": "new",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "B"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "B"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "B"
+      ],
+      "pronunciation": {
+        "en-US": "nuː",
+        "en-GB": "njuː",
+        "en-AU": "njʉː"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "N",
+        "candidate": "M",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "N /n/ versus M /m/ nasal place contrast; B /b/ distinct; US yod loss allowed."
+      },
+      "clearChoice": {
+        "candidate": "B",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-015",
+      "proposedRuntimeId": "beginner.en.hard.few",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "FEW",
+      "clue": "A small number, the opposite of many.",
+      "spokenAnswerProposal": "few",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "V",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "V",
+        "Q"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "P"
+      ],
+      "pronunciation": {
+        "en-US": "fjuː",
+        "en-GB": "fjuː",
+        "en-AU": "fjʉː"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "F",
+        "candidate": "V",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "F /f/ versus V /v/ labiodental voicing; K /k/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "K",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-016",
+      "proposedRuntimeId": "beginner.en.hard.cut",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "CUT",
+      "clue": "Use scissors to divide a piece of paper.",
+      "spokenAnswerProposal": "cut",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "kʌt",
+        "en-GB": "kʌt",
+        "en-AU": "kɐt"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "C /k/ before U; K represents that sound; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-017",
+      "proposedRuntimeId": "beginner.en.hard.cob",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "COB",
+      "clue": "The middle part of an ear of corn that holds the kernels.",
+      "spokenAnswerProposal": "cob",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "X"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "kɑb",
+        "en-GB": "kɒb",
+        "en-AU": "kɔb"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "C /k/ before O; K represents that sound; Z /z/ distinct; X rejected as containing /k/."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-018",
+      "proposedRuntimeId": "beginner.en.hard.tow",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "TOW",
+      "clue": "Pull a broken vehicle behind another vehicle.",
+      "spokenAnswerProposal": "tow",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "toʊ",
+        "en-GB": "təʊ",
+        "en-AU": "təʉ"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "T",
+        "candidate": "D",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "T /t/ versus D /d/ alveolar stop voicing; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-019",
+      "proposedRuntimeId": "beginner.en.hard.row",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "ROW",
+      "clue": "A straight line of seats in a classroom.",
+      "spokenAnswerProposal": "row",
+      "contextSpeechTestProposal": "a row of seats",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "L",
+        "F"
+      ],
+      "previousProposedIncorrectKeys": [
+        "L",
+        "F"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "F"
+      ],
+      "pronunciation": {
+        "en-US": "roʊ",
+        "en-GB": "rəʊ",
+        "en-AU": "ɹəʉ"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "R",
+        "candidate": "L",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "R /r/ versus L /l/ in ROW/LOW; F /f/ distinct; seats meaning GOAT reading."
+      },
+      "clearChoice": {
+        "candidate": "F",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "GOAT rather than MOUTH: try seats context only as a test proposal"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-020",
+      "proposedRuntimeId": "beginner.en.hard.low",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "LOW",
+      "clue": "The opposite of high.",
+      "spokenAnswerProposal": "low",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "R",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "R",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "F"
+      ],
+      "pronunciation": {
+        "en-US": "loʊ",
+        "en-GB": "ləʊ",
+        "en-AU": "ləʉ"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "L",
+        "candidate": "R",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "L /l/ versus R /r/ in LOW/ROW; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-021",
+      "proposedRuntimeId": "beginner.en.hard.raw",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "RAW",
+      "clue": "How food is described before it has been cooked.",
+      "spokenAnswerProposal": "raw",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "L",
+        "T"
+      ],
+      "previousProposedIncorrectKeys": [
+        "L",
+        "T"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "P"
+      ],
+      "pronunciation": {
+        "en-US": "rɔ~rɑ",
+        "en-GB": "rɔː",
+        "en-AU": "ɹoː"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "R",
+        "candidate": "L",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "R /r/ versus L /l/ in RAW/LAW; T /t/ distinct; dialectal vowel variation does not change contrast."
+      },
+      "clearChoice": {
+        "candidate": "T",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-022",
+      "proposedRuntimeId": "beginner.en.hard.cab",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "CAB",
+      "clue": "A car that you pay to take you somewhere, another word for taxi.",
+      "spokenAnswerProposal": "cab",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "kæb",
+        "en-GB": "kæb",
+        "en-AU": "kæb"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "C /k/ before A; K represents that sound; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-023",
+      "proposedRuntimeId": "beginner.en.hard.saw",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "SAW",
+      "clue": "A tool with teeth that you use to divide wood.",
+      "spokenAnswerProposal": "saw",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "Z",
+        "P"
+      ],
+      "previousProposedIncorrectKeys": [
+        "Z",
+        "P"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "P"
+      ],
+      "pronunciation": {
+        "en-US": "sɔ~sɑ",
+        "en-GB": "sɔː",
+        "en-AU": "soː"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "S",
+        "candidate": "Z",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "S /s/ versus Z /z/ alveolar fricative voicing; P /p/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "P",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-024",
+      "proposedRuntimeId": "beginner.en.hard.paw",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "PAW",
+      "clue": "The foot of a cat or dog.",
+      "spokenAnswerProposal": "paw",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "B",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "B",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "pɔ~pɑ",
+        "en-GB": "pɔː",
+        "en-AU": "poː"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "P",
+        "candidate": "B",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "P /p/ versus B /b/ bilabial stop voicing; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-025",
+      "proposedRuntimeId": "beginner.en.hard.jaw",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "JAW",
+      "clue": "The bone that moves when you open your mouth.",
+      "spokenAnswerProposal": "jaw",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "U",
+        "P"
+      ],
+      "previousProposedIncorrectKeys": [
+        "V",
+        "P"
+      ],
+      "sourceIncorrectKeys": [
+        "U",
+        "P"
+      ],
+      "pronunciation": {
+        "en-US": "dʒɔ~dʒɑ",
+        "en-GB": "dʒɔː",
+        "en-AU": "dʒoː"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "W",
+        "candidate": "U",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "W within AW versus U within AU, compare JAW/CAUSE vowel; account for cot-caught variation and actual AU reading. P /p/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "P",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "AW/AU context, cot-caught and actual variant"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-026",
+      "proposedRuntimeId": "beginner.en.hard.toe",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "TOE",
+      "clue": "One of the five little parts at the end of your foot.",
+      "spokenAnswerProposal": "toe",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "toʊ",
+        "en-GB": "təʊ",
+        "en-AU": "təʉ"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "T",
+        "candidate": "D",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "T /t/ versus D /d/ alveolar stop voicing; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-027",
+      "proposedRuntimeId": "beginner.en.hard.can",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "CAN",
+      "clue": "A round metal container for a soft drink.",
+      "spokenAnswerProposal": "can",
+      "contextSpeechTestProposal": "a metal can",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "J"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "V"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "V"
+      ],
+      "pronunciation": {
+        "en-US": "kæn",
+        "en-GB": "kæn",
+        "en-AU": "kæn"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "C /k/ before A in noun CAN; K same sound; J /dʒ/ distinct. Avoid V/A angle similarity."
+      },
+      "clearChoice": {
+        "candidate": "J",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "noun rather than unstressed auxiliary; actual voice"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-028",
+      "proposedRuntimeId": "beginner.en.hard.buy",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "BUY",
+      "clue": "Pay money to get something.",
+      "spokenAnswerProposal": "buy",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "P",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "P",
+        "X"
+      ],
+      "sourceIncorrectKeys": [
+        "P",
+        "F"
+      ],
+      "pronunciation": {
+        "en-US": "baɪ",
+        "en-GB": "baɪ",
+        "en-AU": "bɑe"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "B",
+        "candidate": "P",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "B /b/ versus P /p/ bilabial stop voicing; X /ks/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "X",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-029",
+      "proposedRuntimeId": "beginner.en.hard.bye",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "BYE",
+      "clue": "A word you say when someone is leaving.",
+      "spokenAnswerProposal": "bye",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "I",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "I",
+        "Q"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "F"
+      ],
+      "pronunciation": {
+        "en-US": "baɪ",
+        "en-GB": "baɪ",
+        "en-AU": "bɑe"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "Y",
+        "candidate": "I",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "Y within YE versus I within IE PRICE vowel, compare DYE/DIE spelling pattern; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-030",
+      "proposedRuntimeId": "beginner.en.hard.try",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "TRY",
+      "clue": "Make an effort to do something.",
+      "spokenAnswerProposal": "try",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "I",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "traɪ",
+        "en-GB": "traɪ",
+        "en-AU": "tɹɑe"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "T",
+        "candidate": "D",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "T /t/ versus D /d/ in TRY/DRY; affrication in TR/DR may occur; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-031",
+      "proposedRuntimeId": "beginner.en.hard.cry",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "CRY",
+      "clue": "Let tears come from your eyes when you feel upset.",
+      "spokenAnswerProposal": "cry",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "kraɪ",
+        "en-GB": "kraɪ",
+        "en-AU": "kɹɑe"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "C /k/ before R; K represents same sound; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-032",
+      "proposedRuntimeId": "beginner.en.hard.dry",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "DRY",
+      "clue": "The opposite of wet.",
+      "spokenAnswerProposal": "dry",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "T",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "T",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "T",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "draɪ",
+        "en-GB": "draɪ",
+        "en-AU": "dɹɑe"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "D",
+        "candidate": "T",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "D /d/ versus T /t/ in DRY/TRY; affrication in DR/TR may occur; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-033",
+      "proposedRuntimeId": "beginner.en.hard.fry",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "FRY",
+      "clue": "Cook food in a little hot oil in a pan.",
+      "spokenAnswerProposal": "fry",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "L",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "I",
+        "Q"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "fraɪ",
+        "en-GB": "fraɪ",
+        "en-AU": "fɹɑe"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "R",
+        "candidate": "L",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "R /r/ versus L /l/ in FRY/FLY; M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-034",
+      "proposedRuntimeId": "beginner.en.hard.fly",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "FLY",
+      "clue": "Move through the air like a bird.",
+      "spokenAnswerProposal": "fly",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "R",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "I",
+        "Q"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "flaɪ",
+        "en-GB": "flaɪ",
+        "en-AU": "flɑe"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "L",
+        "candidate": "R",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "L /l/ versus R /r/ in FLY/FRY; M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-035",
+      "proposedRuntimeId": "beginner.en.hard.shy",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "SHY",
+      "clue": "How someone might feel when nervous about meeting people.",
+      "spokenAnswerProposal": "shy",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "I",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "I",
+        "M"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "M"
+      ],
+      "pronunciation": {
+        "en-US": "ʃaɪ",
+        "en-GB": "ʃaɪ",
+        "en-AU": "ʃɑe"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "Y",
+        "candidate": "I",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "Final Y PRICE vowel compared with I in HI, not a claim that SHI is a correct word; M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-036",
+      "proposedRuntimeId": "beginner.en.hard.spy",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "SPY",
+      "clue": "A person who secretly finds out information.",
+      "spokenAnswerProposal": "spy",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "I",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "I",
+        "M"
+      ],
+      "sourceIncorrectKeys": [
+        "I",
+        "M"
+      ],
+      "pronunciation": {
+        "en-US": "spaɪ",
+        "en-GB": "spaɪ",
+        "en-AU": "spɑe"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "Y",
+        "candidate": "I",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "Final Y PRICE vowel compared with I in HI; M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-037",
+      "proposedRuntimeId": "beginner.en.hard.gym",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "GYM",
+      "clue": "A room or building where people exercise and play sports.",
+      "spokenAnswerProposal": "gym",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "J",
+        "F"
+      ],
+      "previousProposedIncorrectKeys": [
+        "J",
+        "F"
+      ],
+      "sourceIncorrectKeys": [
+        "J",
+        "F"
+      ],
+      "pronunciation": {
+        "en-US": "dʒɪm",
+        "en-GB": "dʒɪm",
+        "en-AU": "dʒɪm"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "G",
+        "candidate": "J",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "G before Y represents /dʒ/; J same consonant; F /f/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "F",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-038",
+      "proposedRuntimeId": "beginner.en.hard.gem",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "GEM",
+      "clue": "A pretty stone such as a ruby.",
+      "spokenAnswerProposal": "gem",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "J",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "J",
+        "X"
+      ],
+      "sourceIncorrectKeys": [
+        "J",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "dʒɛm",
+        "en-GB": "dʒɛm",
+        "en-AU": "dʒem"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "G",
+        "candidate": "J",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "G before E represents /dʒ/; J same consonant; X /ks/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "X",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-039",
+      "proposedRuntimeId": "beginner.en.hard.gel",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "GEL",
+      "clue": "A thick jelly-like substance you can use to style your hair.",
+      "spokenAnswerProposal": "gel",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "J",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "J",
+        "X"
+      ],
+      "sourceIncorrectKeys": [
+        "J",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "dʒɛl",
+        "en-GB": "dʒɛl",
+        "en-AU": "dʒel"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "G",
+        "candidate": "J",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "G before E represents /dʒ/; J same consonant; X /ks/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "X",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-040",
+      "proposedRuntimeId": "beginner.en.hard.gas",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "GAS",
+      "clue": "Fuel that can come through a pipe to a stove.",
+      "spokenAnswerProposal": "gas",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "Z",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "Z",
+        "M"
+      ],
+      "sourceIncorrectKeys": [
+        "Z",
+        "M"
+      ],
+      "pronunciation": {
+        "en-US": "ɡæs",
+        "en-GB": "ɡæs",
+        "en-AU": "ɡæs"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "S",
+        "candidate": "Z",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "S /s/ versus Z /z/ alveolar fricative voicing; M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-041",
+      "proposedRuntimeId": "beginner.en.hard.zip",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "ZIP",
+      "clue": "Pull a jacket's fastener closed.",
+      "spokenAnswerProposal": "zip",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "S",
+        "H"
+      ],
+      "previousProposedIncorrectKeys": [
+        "S",
+        "Q"
+      ],
+      "sourceIncorrectKeys": [
+        "S",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "zɪp",
+        "en-GB": "zɪp",
+        "en-AU": "zɪp"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "Z",
+        "candidate": "S",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "Z /z/ versus S /s/ alveolar fricative voicing; H /h/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "H",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "verify verb clue in selected English region"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-042",
+      "proposedRuntimeId": "beginner.en.hard.mix",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "MIX",
+      "clue": "Stir different ingredients together in a bowl.",
+      "spokenAnswerProposal": "mix",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "N",
+        "H"
+      ],
+      "previousProposedIncorrectKeys": [
+        "N",
+        "H"
+      ],
+      "sourceIncorrectKeys": [
+        "N",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "mɪks",
+        "en-GB": "mɪks",
+        "en-AU": "mɪks"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "M",
+        "candidate": "N",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "M /m/ versus N /n/ nasal place contrast; H /h/ distinct in sound, form remains to be checked."
+      },
+      "clearChoice": {
+        "candidate": "H",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-043",
+      "proposedRuntimeId": "beginner.en.hard.six",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "SIX",
+      "clue": "The number that comes after five.",
+      "spokenAnswerProposal": "six",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "Z",
+        "P"
+      ],
+      "previousProposedIncorrectKeys": [
+        "Z",
+        "P"
+      ],
+      "sourceIncorrectKeys": [
+        "Z",
+        "P"
+      ],
+      "pronunciation": {
+        "en-US": "sɪks",
+        "en-GB": "sɪks",
+        "en-AU": "sɪks"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "S",
+        "candidate": "Z",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "S /s/ versus Z /z/ alveolar fricative voicing; P /p/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "P",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-044",
+      "proposedRuntimeId": "beginner.en.hard.fix",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "FIX",
+      "clue": "Make something work again after it has broken.",
+      "spokenAnswerProposal": "fix",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "V",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "V",
+        "M"
+      ],
+      "sourceIncorrectKeys": [
+        "V",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "fɪks",
+        "en-GB": "fɪks",
+        "en-AU": "fɪks"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "F",
+        "candidate": "V",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "F /f/ versus V /v/ labiodental voicing; M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-045",
+      "proposedRuntimeId": "beginner.en.hard.wax",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "WAX",
+      "clue": "The material a candle is usually made from.",
+      "spokenAnswerProposal": "wax",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "E",
+        "P"
+      ],
+      "previousProposedIncorrectKeys": [
+        "E",
+        "P"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "P"
+      ],
+      "pronunciation": {
+        "en-US": "wæks",
+        "en-GB": "wæks",
+        "en-AU": "wæks"
+      },
+      "near": {
+        "targetPosition": 2,
+        "targetUnit": "A",
+        "candidate": "E",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "A /æ/ versus E /ɛ~e/ in WET, neighbouring front vowels; P /p/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "P",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-046",
+      "proposedRuntimeId": "beginner.en.hard.axe",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "AXE",
+      "clue": "A tool with a heavy blade used to chop wood.",
+      "spokenAnswerProposal": "axe",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "U",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "M"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "M"
+      ],
+      "pronunciation": {
+        "en-US": "æks",
+        "en-GB": "æks",
+        "en-AU": "æks"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "A",
+        "candidate": "U",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "A /æ/ versus U /ʌ/ in TUX (AU /ɐ/), with following /ks/; M /m/ distinct. US AX spelling alternative remains a separate review."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces",
+        "US AX spelling alternative and vowel contrast; review clue and actual voice"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-047",
+      "proposedRuntimeId": "beginner.en.hard.cue",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "CUE",
+      "clue": "A signal that tells you when to start a game or performance.",
+      "spokenAnswerProposal": "cue",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "kjuː",
+        "en-GB": "kjuː",
+        "en-AU": "kjʉː"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "C /k/ before UE; K represents same sound; Z /z/ distinct. QU/UE are not single extra keys."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-048",
+      "proposedRuntimeId": "beginner.en.hard.kit",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "KIT",
+      "clue": "A set of things you need for a particular activity.",
+      "spokenAnswerProposal": "kit",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "D",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "C",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "kɪt",
+        "en-GB": "kɪt",
+        "en-AU": "kɪt"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "T",
+        "candidate": "D",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "T /t/ versus D /d/ in KIT/KID; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-049",
+      "proposedRuntimeId": "beginner.en.hard.kid",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "KID",
+      "clue": "An informal word for a child.",
+      "spokenAnswerProposal": "kid",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "T",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "T",
+        "M"
+      ],
+      "sourceIncorrectKeys": [
+        "C",
+        "M"
+      ],
+      "pronunciation": {
+        "en-US": "kɪd",
+        "en-GB": "kɪd",
+        "en-AU": "kɪd"
+      },
+      "near": {
+        "targetPosition": 3,
+        "targetUnit": "D",
+        "candidate": "T",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "D /d/ versus T /t/ in KID/KIT; M /m/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "M",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    },
+    {
+      "sourceId": "en-au-beginner-hard-050",
+      "proposedRuntimeId": "beginner.en.hard.cub",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "hard",
+      "word": "CUB",
+      "clue": "A young bear or lion.",
+      "spokenAnswerProposal": "cub",
+      "contextSpeechTestProposal": null,
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "sourceIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "kʌb",
+        "en-GB": "kʌb",
+        "en-AU": "kɐb"
+      },
+      "near": {
+        "targetPosition": 1,
+        "targetUnit": "C",
+        "candidate": "K",
+        "type": "sound",
+        "evidenceKind": "editorial-provisional",
+        "contextualReason": "C /k/ before U; K same sound; Z /z/ distinct."
+      },
+      "clearChoice": {
+        "candidate": "Z",
+        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+      },
+      "evidence": [
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+      ],
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "openChecks": [
+        "actual rendered font and five-key interaction",
+        "actual selected locale voice; unreviewed fallback must be checked",
+        "shared metadata/level validator and both game surfaces"
+      ],
+      "activationApproved": false
+    }
+  ]
+}
