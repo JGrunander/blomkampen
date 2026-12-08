@@ -32,7 +32,7 @@ beforeEach(() => {
   localStorage.clear();
   localStorage.setItem('blomkampen.audioIntroSeen', '1');
 });
-afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); localStorage.clear(); });
+afterEach(() => { cleanup(); if (vi.isFakeTimers()) vi.clearAllTimers(); vi.useRealTimers(); localStorage.clear(); });
 
 describe('actual game size settings', () => {
   it('toggles from the menu without an outside press closing and reopening the panel', () => {
