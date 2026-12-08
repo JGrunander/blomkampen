@@ -96,12 +96,18 @@ jobs:
 
       - name: Verify beginner game on both routes
         run: npx playwright test e2e/svBeginnerActivation.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
 
       - name: Run targeted Swedish sound-play browser tests on both routes
         run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRemovePartActivation.spec.ts e2e/objectSoundVariation.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
 
       - name: Verify Finnish count tasks on both routes
         run: npx playwright test e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
 
       - name: Upload browser failure reports
         if: failure()
