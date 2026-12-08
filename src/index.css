@@ -2244,6 +2244,13 @@ button[data-undo-glow="true"] > svg {
     padding-top: max(10px, env(safe-area-inset-top));
     max-width: calc(100vw - 80px);
   }
+  .word-game-shell[data-game-mode="word"] .game-title-row .game-info-badge {
+    display: none;
+  }
+  /* Close the space left by the upward offset of the title block. */
+  .word-game-shell[data-game-mode="word"] .title-menu-group > .title-block {
+    margin-block-end: -6px;
+  }
   .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
     display: flex;
     align-items: center;
