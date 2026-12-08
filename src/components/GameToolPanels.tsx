@@ -24,7 +24,7 @@ export default function GameToolPanels(props: Props) {
         const open = active === key;
         const name = id + key;
         return (
-          <section key={key} className={`max-w-full rounded-lg border border-slate-200 motion-safe:transition-[width,background-color] duration-200 ${open ? "w-full bg-sky-50" : "w-[65%] min-w-[min(100%,14rem)] bg-white"}`}>
+          <section key={key} className={`max-w-full rounded-lg border border-slate-200 motion-safe:transition-[width,background-color] duration-200 ${open ? "w-full bg-sky-50" : "w-[65%] min-w-0 bg-white"}`}>
             <button type="button" id={name} aria-expanded={open} aria-controls={name + "-body"}
               className={`flex min-h-11 w-full items-center gap-2 px-3 py-1 text-start font-semibold ${open ? "text-[1.1rem]" : "text-[0.85rem]"}`}
               onClick={() => {
