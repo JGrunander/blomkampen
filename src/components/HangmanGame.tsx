@@ -29,7 +29,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
-import SignLanguageCharacter from "./SignLanguageCharacter";
+import SignLanguageCharacter, { usesThreeStepSign } from "./SignLanguageCharacter";
+import { useThreeStepPortraitHint } from "./ThreeStepSign";
 import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
@@ -861,6 +862,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     .filter(letter => !isWordSeparator(letter) && !guessedLetters.has(letter)).length;
   const canOfferCurrentHelp = hintOfferType !== "revealLetter" || emptyLetterFields > 2;
   const shouldShowOffer = shouldOfferHelp && canOfferCurrentHelp;
+  const portraitSignHint = useThreeStepPortraitHint();
+  const letterHintVisible = showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette;
+  const centeredLetterHint = !toddlerMode && !soundPlay && portraitSignHint
+    && hintOfferType === "revealLetter" && letterHintVisible
+    && usesThreeStepSign(currentWord.word, currentWord.category);
 
   // Trigger hint offer when conditions are met
   useEffect(() => {
@@ -1178,7 +1184,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Keyboard support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (soundPlay || aboutOpen || teacherInfoOpen || startDialogOpen) return;
+      if (soundPlay || aboutOpen || teacherInfoOpen || startDialogOpen || centeredLetterHint) return;
       // Settings own their keyboard input; adjusting them must not spend guesses.
       if (event.target instanceof Node && sizePanelRef.current?.contains(event.target)) return;
       if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
@@ -1190,7 +1196,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleGuess, inputLanguage, icelandicWord, aboutOpen, teacherInfoOpen, startDialogOpen, soundPlay]);
+  }, [handleGuess, inputLanguage, icelandicWord, aboutOpen, teacherInfoOpen, startDialogOpen, soundPlay, centeredLetterHint]);
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
@@ -1760,6 +1766,24 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             
           </div>
           <div className="contents">
+          {centeredLetterHint && (
+            <ChallengeDialog.Root open onOpenChange={open => {
+              if (open) return;
+              setShowHintOffer(false);
+              setHintOfferShown(true);
+            }}>
+              <ChallengeDialog.Portal container={document.fullscreenElement as HTMLElement | null}>
+                <ChallengeDialog.Overlay className="fixed inset-0 z-[10000] bg-black/35" />
+                <ChallengeDialog.Content aria-describedby={undefined}
+                  className="fixed left-1/2 top-1/2 z-[10001] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-4 shadow-xl">
+                  <ChallengeDialog.Title className="sr-only">
+                    {gameText(language, "Bokstavsledtråd", "Letter hint", "Помоћ око слова")}
+                  </ChallengeDialog.Title>
+                  <HintOffer show type="revealLetter" language={language} onAccept={handleHintOfferAccept} />
+                </ChallengeDialog.Content>
+              </ChallengeDialog.Portal>
+            </ChallengeDialog.Root>
+          )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
@@ -1885,7 +1909,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             {!toddlerMode && (
               <div className={`word-help-slot pointer-events-auto flex-shrink-0 -ml-[3mm] ${showSilhouette ? "flower-side-silhouette" : ""}`}>
                 <HintOffer
-                  show={showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette}
+                  show={letterHintVisible && !centeredLetterHint}
                   type={hintOfferType}
                   language={language}
                   onAccept={handleHintOfferAccept}
