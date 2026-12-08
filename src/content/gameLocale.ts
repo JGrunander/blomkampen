@@ -1,6 +1,7 @@
 import type {ContentLanguage} from './validation';
 export const gameTitles:Record<ContentLanguage,string>={sv:'BLOMKAMPEN',en:'BLOOMBATTLE',sr:'БЛОМКАМПЕН',de:'BLUMENDUELL',es:'RETO FLORAL','zh-Hans':'花朵挑战',ja:'お花チャレンジ',ko:'꽃 도전',fr:'DUEL FLORAL',fi:'KUKKAKISA',nb:'BLOMSTERKAMPEN',da:'BLOMSTERKAMPEN'};
-const rows=`Close|Schließen|Cerrar|关闭|閉じる|닫기|Fermer
+const rows=`Game settings|Spieleinstellungen|Ajustes del juego|游戏设置|ゲーム設定|게임 설정|Paramètres du jeu
+Close|Schließen|Cerrar|关闭|閉じる|닫기|Fermer
 Move to the next word level|Wechsle zur nächsten Wortstufe|Pasa al siguiente nivel de palabras|尝试下一个词语难度|言葉の難しさを一段上げる|다음 단어 난이도로 넘어가기|Passe au niveau de mots suivant
 Medium|Mittel|Medio|中等|ふつう|보통|Moyen
 Turn hints off entirely|Schalte die Hinweise ganz aus|Desactiva todas las pistas|完全关闭提示|ヒントをすべてオフにする|힌트를 완전히 끄기|Désactive tous les indices
@@ -94,6 +95,7 @@ Hint unavailable|Hinweis nicht verfügbar|Pista no disponible|暂无此语言提
 const extra=['de','es','zh-Hans','ja','ko','fr'] as const;
 export const translations=Object.fromEntries(rows.split('\n').map(row=>{const [key,...values]=row.split('|');return [key,Object.fromEntries(extra.map((l,i)=>[l,values[i]]))];})) as Record<string,Record<typeof extra[number],string>>;
 const finnish: Record<string,string> = {
+  "Game settings": "Peliasetukset",
   "Close": "Sulje",
   "Move to the next word level": "Siirry seuraavalle sanatasolle",
   "Medium": "Keskitaso",
@@ -187,6 +189,7 @@ const finnish: Record<string,string> = {
   "Hint unavailable": "Vihje puuttuu"
 };
 const norwegian: Record<string,string> = {
+  "Game settings": "Spillinnstillinger",
   "Close": "Lukk",
   "Move to the next word level": "Gå til neste ordnivå",
   "Medium": "Middels",
@@ -280,6 +283,7 @@ const norwegian: Record<string,string> = {
   "Hint unavailable": "Hint mangler"
 };
 const danish:Record<string,string>={
+  "Game settings": "Spilindstillinger",
   "Close": "Luk",
   "Word in:": "Ord på:",
   "Hint in:": "Ledetråd på:",
