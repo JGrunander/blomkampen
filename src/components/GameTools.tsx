@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "react-router-dom";
 import GameToolPanels from "./GameToolPanels";
-import { GameInfoDialog } from "./GameInfoDialog";
+import { GameInfoDialog, type InfoCopy } from "./GameInfoDialog";
+import { overviewGuide } from "@/content/overviewGuide";
 import { WordGameDemo, demoMediaStatus } from "./WordGameDemo";
 import { teacherInfo } from "@/content/aboutTeacher";
 import { teacherText } from "@/content/teacherLocale";
@@ -40,6 +41,9 @@ const guides = {
  "zh-Hans":["游戏介绍","初学者","选择字母或将其拖到正确的方框中，组成单词。","手语","观察手势。点按图片将其放大，然后选择对应的字母或单词。","游戏设置"]
 } satisfies Record<ContentLanguage | 'it' | 'is' | 'uk',string[]>;
 
+type GuideId = "intro" | "word" | "beginner" | "sound" | "sign" | "teacher" | "settings";
+type GuideRow = {id: GuideId; name: string; copy: InfoCopy; media?: "word" | "sound" | "teacher"};
+
 export default function GameTools({language, onActiveChange, zoom, canTeach}: {
  language:ContentLanguage; onActiveChange:(active:boolean)=>void; zoom:()=>void; canTeach:boolean;
 }) {
@@ -47,27 +51,42 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
  const teacher = teacherInfo(language);
  const title = teacherText(language,"title");
  const opener = useRef<HTMLButtonElement | null>(null);
- const [article,setArticle] = useState<number|null>(null);
+ const [article,setArticle] = useState<GuideId|null>(null);
  const [intro,beginner,first,sign,gesture,settings] = guides[language];
  const game = language==="sv" ? aboutSwedishWordGame : aboutGame[language];
- const short = (name:string, body:string) => ({name,copy:{title:name,back:game.back,intro:body,sections:[]}});
- const rows = [
-   short(intro,game.intro),
-   {name:gameTitles[language],copy:game},
-   short(gameTitles[language]+" · "+beginner,first),
-   {name:soundPlayDisplayName(language),copy:aboutBornholmslek[language]},
-   short(sign,gesture),
-   ...(canTeach?[{name:title,copy:teacher}]:[]),
-   {name:settings,copy:{...game,title:settings,sections:game.sections.slice(1,3)}}
+ const [welcome, wordOverview, beginnerOverview, soundOverview, signOverview, settingsOverview, teacherOverview] = overviewGuide[language];
+ const beginnerTitle = gameTitles[language]+" · "+beginner;
+ const soundTitle = soundPlayDisplayName(language);
+ const short = (name:string, body:string):InfoCopy => ({title:name,back:game.back,intro:body,sections:[]});
+ const overview:InfoCopy = {
+   title:intro, back:game.back, intro:welcome,
+   sections:[
+     [gameTitles[language],wordOverview],
+     [beginnerTitle,beginnerOverview],
+     [soundTitle,soundOverview],
+     [sign,signOverview],
+     [settings,settingsOverview],
+     ...(canTeach ? [[title,teacherOverview] as [string,string]] : [])
+   ]
+ };
+ const rows:GuideRow[] = [
+   {id:"intro",name:intro,copy:overview},
+   {id:"word",name:gameTitles[language],copy:game,media:language==="sv"?"word":undefined},
+   {id:"beginner",name:beginnerTitle,copy:{...short(beginner,first),sections:[[beginnerTitle,beginnerOverview]]}},
+   {id:"sound",name:soundTitle,copy:aboutBornholmslek[language],media:"sound"},
+   {id:"sign",name:sign,copy:{...short(sign,gesture),sections:[[sign,signOverview]]}},
+   ...(canTeach?[{id:"teacher" as const,name:title,copy:teacher,media:language==="sv"?"teacher" as const:undefined}]:[]),
+   {id:"settings",name:settings,copy:{...game,title:settings,intro:settingsOverview,sections:game.sections.slice(1,3)}}
  ];
+ const selectedArticle=rows.find(row=>row.id===article);
  return <GameToolPanels onActiveChange={key=>onActiveChange(key!==null)}
   about={{label:about,content:<Dialog.Root open={article!==null} onOpenChange={open=>{if(!open)setArticle(null)}}>
-   {rows.map(({name,copy},i)=><div key={i} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
+   {rows.map(({id,name,copy,media},i)=><div key={id} data-guide-section={id} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
     <strong className="flex-1">{name}</strong>
-    {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} data-guide-index={i} onClick={e=>{opener.current=e.currentTarget;setArticle(i)}}>{read}</button>}
-    {(i===3 || (i===1 && language==="sv")) && <WordGameDemo language={language} soundPlay={i===3}><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" · "+demoMediaStatus(language,i===3)}>{video}</button></WordGameDemo>}
-    {(i===3 || (i===1 && language==="sv")) && <small className="basis-full text-xs">{demoMediaStatus(language,i===3)}</small>}
-    {copy===teacher && language==="sv" && <Dialog.Root>
+    {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} data-guide-index={i} onClick={e=>{opener.current=e.currentTarget;setArticle(id)}}>{read}</button>}
+    {(media==="sound" || media==="word") && <WordGameDemo language={language} soundPlay={media==="sound"}><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" · "+demoMediaStatus(language,media==="sound")}>{video}</button></WordGameDemo>}
+    {(media==="sound" || media==="word") && <small className="basis-full text-xs">{demoMediaStatus(language,media==="sound")}</small>}
+    {media==="teacher" && <Dialog.Root>
       <Dialog.Trigger asChild><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" (SV)"}>{video} (SV)</button></Dialog.Trigger>
       <Dialog.Portal><Dialog.Overlay className="game-about-overlay"/><Dialog.Content className="game-about-panel" aria-describedby={undefined}>
        <Dialog.Title>{title} (SV)</Dialog.Title><p>{demoMediaStatus(language)}</p><Dialog.Close className="min-h-11">{teacher.back}</Dialog.Close>
@@ -75,7 +94,7 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
       </Dialog.Content></Dialog.Portal>
     </Dialog.Root>}
    </div>)}
-   {article!==null && rows[article]?.copy && <GameInfoDialog onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}} language={language} copy={rows[article].copy!}/>}
+   {selectedArticle && <GameInfoDialog onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}} language={language} copy={selectedArticle.copy}/>}
   </Dialog.Root>}}
   teacher={canTeach?{label:title,content:<Link className="block p-3 underline" to={"/larare?lang="+language}>{teacher.open}</Link>}:undefined}
   zoom={{label:size,content:<button className="w-full p-3 underline" type="button" onClick={zoom}>{size}</button>}}/>;

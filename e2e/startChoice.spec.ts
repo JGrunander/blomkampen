@@ -86,6 +86,13 @@ test('Swedish IP then Spanish word language updates tools, article and available
   await expect(article).toHaveAttribute('lang','es');
   await expect(article.getByText('Cómo jugar',{exact:true})).toBeVisible();
   await article.getByRole('button',{name:'Volver al juego',exact:true}).last().click();
+  await about.getByRole('button',{name:'Leer Introducción',exact:true}).click();
+  const introduction=page.getByRole('dialog',{name:'Introducción'});
+  await expect(introduction).toHaveAttribute('lang','es');
+  await expect(introduction.getByText('¡Bienvenido! Aquí puedes practicar idiomas de varias maneras.',{exact:true})).toBeVisible();
+  await expect(introduction.getByRole('heading',{name:'RETO FLORAL',exact:true})).toBeVisible();
+  await expect(introduction.getByRole('heading',{name:'Lengua de signos',exact:true})).toBeVisible();
+  await introduction.getByRole('button',{name:'Volver al juego',exact:true}).last().click();
   // Until a reviewed Spanish MP4 exists, do not misrepresent the Swedish original.
   await expect(about.getByRole('button',{name:/^Vídeo RETO FLORAL/})).toHaveCount(0);
   const animation=about.getByRole('button',{name:/^Vídeo .*Animación localizada/});
@@ -166,6 +173,10 @@ test('late Swedish IP cannot override a locked Spanish pupil list or expose teac
   await page.getByRole('button',{name:'Acerca del juego',exact:true}).click();
   await expect(page.getByRole('button',{name:'Leer Modo docente',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Leer RETO FLORAL',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Leer Introducción',exact:true}).click();
+  const introduction=page.getByRole('dialog',{name:'Introducción'});
+  await expect(introduction).toHaveAttribute('lang','es');
+  await expect(introduction.getByRole('heading',{name:'Modo docente',exact:true})).toHaveCount(0);
 });
 
 test('missing country at both geo endpoints defaults to English',async({page})=>{
