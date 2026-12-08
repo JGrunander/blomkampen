@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "react-router-dom";
 import GameToolPanels from "./GameToolPanels";
 import { GameInfoDialog } from "./GameInfoDialog";
-import { WordGameDemo } from "./WordGameDemo";
+import { WordGameDemo, demoMediaStatus } from "./WordGameDemo";
 import { teacherInfo } from "@/content/aboutTeacher";
 import { teacherText } from "@/content/teacherLocale";
 import { aboutBornholmslek, aboutGame, aboutSwedishWordGame } from "@/content/aboutGame";
@@ -49,13 +49,13 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
  const opener = useRef<HTMLButtonElement | null>(null);
  const [article,setArticle] = useState<number|null>(null);
  const [intro,beginner,first,sign,gesture,settings] = guides[language] ?? guides.en;
- const game = language==="sv" ? aboutSwedishWordGame : aboutGame[language] ?? aboutGame.en;
+ const game = language==="sv" ? aboutSwedishWordGame : aboutGame[language];
  const short = (name:string, body:string) => ({name,copy:{title:name,back:game.back,intro:body,sections:[]}});
  const rows = [
    short(intro,game.intro),
    {name:gameTitles[language],copy:game},
    short(gameTitles[language]+" · "+beginner,first),
-   {name:soundPlayDisplayName(language),copy:aboutBornholmslek[language] ?? aboutBornholmslek.en},
+   {name:soundPlayDisplayName(language),copy:aboutBornholmslek[language]},
    short(sign,gesture),
    ...(canTeach?[{name:title,copy:teacher}]:[]),
    {name:settings,copy:{...game,title:settings,sections:game.sections.slice(1,3)}}
@@ -65,12 +65,13 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
    {rows.map(({name,copy},i)=><div key={i} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
     <strong className="flex-1">{name}</strong>
     {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} data-guide-index={i} onClick={e=>{opener.current=e.currentTarget;setArticle(i)}}>{read}</button>}
-    {(i===0 || i===3) && <WordGameDemo language={language} soundPlay={i===3}><button type="button" className="min-h-11 underline" aria-label={video+" "+name}>{video}{i===0 && language!=="sv" ? " (SV)" : ""}</button></WordGameDemo>}
-    {copy===teacher && <Dialog.Root>
+    {(i===3 || (i===1 && language==="sv")) && <WordGameDemo language={language} soundPlay={i===3}><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" · "+demoMediaStatus(language,i===3)}>{video}</button></WordGameDemo>}
+    {(i===3 || (i===1 && language==="sv")) && <small className="basis-full text-xs">{demoMediaStatus(language,i===3)}</small>}
+    {copy===teacher && language==="sv" && <Dialog.Root>
       <Dialog.Trigger asChild><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" (SV)"}>{video} (SV)</button></Dialog.Trigger>
       <Dialog.Portal><Dialog.Overlay className="game-about-overlay"/><Dialog.Content className="game-about-panel" aria-describedby={undefined}>
-       <Dialog.Title>{title} (SV)</Dialog.Title><Dialog.Close className="min-h-11">{teacher.back}</Dialog.Close>
-       <video controls autoPlay playsInline className="w-full" src={import.meta.env.BASE_URL+"lararlage-demo.mp4"}/>
+       <Dialog.Title>{title} (SV)</Dialog.Title><p>{demoMediaStatus(language)}</p><Dialog.Close className="min-h-11">{teacher.back}</Dialog.Close>
+       <video lang="sv" controls autoPlay playsInline className="w-full" src={import.meta.env.BASE_URL+"lararlage-demo.mp4"}/>
       </Dialog.Content></Dialog.Portal>
     </Dialog.Root>}
    </div>)}
