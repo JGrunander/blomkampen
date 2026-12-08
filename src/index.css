@@ -2513,3 +2513,60 @@ button.round-graphite:hover { background: #373841; color: white; }
   flex-shrink: 0;
   margin-block: auto;
 }
+
+@media (min-width: 700px) {
+  .word-game-shell .game-title-row .game-about-title button.game-info-badge {
+    inset: auto auto calc(100% + 5px) calc(100% + 5px) !important;
+    transform: translateY(50%) scale(.85);
+    transform-origin: left center;
+  }
+  .game-about-title button.game-info-badge::after {
+    content: ""; position: absolute; inset: -14px;
+  }
+}
+@media (pointer: coarse) and (min-width: 700px) and (max-width: 1440px) {
+  .word-game-shell :is([data-drag-keyboard],[data-game-keyboard]) .main-keyboard-controls {
+    width: fit-content !important; margin-inline: auto; justify-content: center;
+  }
+  .word-game-shell .main-keyboard-controls button.keyboard-layout-switch {
+    flex: none !important; width: 124px !important; min-width: 0 !important;
+    height: 44px !important;
+  }
+  .word-game-shell .keyboard-layout-switch .keyboard-layout-switch__inner {
+    display: flex !important; justify-content: center; gap: 5px;
+  }
+  .word-game-shell .keyboard-layout-switch .keyboard-layout-switch__keyboard {
+    width: 40px !important; flex: none !important;
+  }
+  .word-game-shell .keyboard-layout-switch :is(.keyboard-layout-switch__word,.keyboard-layout-switch__separator) {
+    display: none !important;
+  }
+  .word-game-shell .sign-flower-row { margin-block: auto; align-items: center; }
+  .word-game-shell .sign-flower-row img { object-fit: contain; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (min-height: 650px) and (max-width: 1440px) {
+  .word-game-shell :is([data-drag-keys],[data-game-keyboard] div:has(> [data-testid="letter-row"])) {
+    width: 88vw !important; max-width: 88vw !important; align-self: center;
+    flex-shrink: 0; gap: 7px !important;
+  }
+  .word-game-shell [data-drag-keyboard] [data-drag-keys] > div {
+    gap: 8px !important;
+  }
+  .word-game-shell [data-drag-keyboard] [data-drag-keys] > div > div {
+    width: min(9vw, calc((88vw + 8px) / var(--row-length) - 8px)) !important;
+  }
+  .word-game-shell [data-drag-keys] > div > div,
+  .word-game-shell [data-game-keyboard] [data-testid="letter-row"] > div > button:first-child {
+    border-radius: 14px !important; font-size: clamp(22px, 3.3vh, 32px) !important;
+    font-weight: 750 !important;
+  }
+}
+
+/* The portrait phone header already used the space above its title. */
+@media (min-width: 700px), (orientation: landscape) {
+  .word-game-shell .game-title-row:has(.game-about-title):not(:has(.game-info-badge)) {
+    padding-top: max(3px, env(safe-area-inset-top, 0px));
+  }
+}
+.word-game-shell .game-title-row span.title-size-trigger { cursor: default; }
+[data-game-settings-overlay] > * { flex-shrink: 0; }
