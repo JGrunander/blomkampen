@@ -63,12 +63,13 @@ for (const viewport of [{ width: 1024, height: 650 }, { width: 1366, height: 680
     await page.evaluate(() => document.fonts.ready);
     const nextWord = page.getByRole('button', { name: 'Nytt ord', exact: true });
     const clue = page.locator('.hint-clue-text');
-    for (let round = 0; round < 3; round++) {
+    const longClue = /^.{50,}$/;
+    for (let round = 0; round < 20 && !longClue.test(await clue.textContent() ?? ''); round++) {
       const previousClue = await clue.textContent();
       await nextWord.click();
       await expect(clue).not.toHaveText(previousClue ?? '');
     }
-    await expect(clue).toHaveText('En maskin som kan utföra uppgifter efter instruktioner.');
+    await expect(clue).toHaveText(longClue);
     await expectReachable(page, true);
   });
 }
