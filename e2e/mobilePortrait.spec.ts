@@ -20,7 +20,7 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   await expect.poll(() => page.locator('.menu-row').evaluate(menu => {
    const title = menu.parentElement!.querySelector('.game-title-row')!;
    return Math.round(menu.getBoundingClientRect().top - title.getBoundingClientRect().bottom);
-  })).toBe(2);
+  })).toBe(0);
   const keyboard = await page.locator('[data-game-keyboard]').boundingBox();
   expect(keyboard!.y + keyboard!.height).toBeLessThanOrEqual(viewport.height + 1);
   await expect(page.locator('.size-magnifier')).toBeVisible();
@@ -36,3 +36,17 @@ test('landscape uses the unified hint scale while portrait retains its compositi
  await expect(page.locator('.game-title-row .game-info-badge')).toBeVisible();
 });
 
+
+test('Språklekar place the controls directly below the title on portrait mobile', async ({page}) => {
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
+ await page.goto('/?lang=sv');
+ await page.locator('[data-start-game="sound"]').click();
+ const shell = page.locator('.word-game-shell[data-game-mode="sound"]');
+ await expect(shell.locator('.parklek-title')).toBeVisible();
+ await expect(shell.locator('.game-title-row .game-info-badge')).toBeHidden();
+ await expect.poll(() => shell.locator('.menu-row').evaluate(menu => {
+  const title = menu.parentElement!.querySelector('.game-title-row')!;
+  return Math.round(menu.getBoundingClientRect().top - title.getBoundingClientRect().bottom);
+ })).toBe(0);
+});
