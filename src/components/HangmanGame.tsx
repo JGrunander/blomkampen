@@ -1541,10 +1541,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               <span aria-hidden="true" className="size-magnifier"><Search strokeWidth={3} /></span>
             </Button>
             </span>
-            <GameAbout soundPlay={soundPlay} language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
+            <GameAbout studentView={sharedExercise || !!sharedEdition} soundPlay={soundPlay} language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
 
 
-            {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
+            {!sharedExercise && !sharedEdition ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <span aria-hidden="true" className="header-size-control invisible" />}
           </div>
           {smallScreen && sizePanel}
         </motion.div>
