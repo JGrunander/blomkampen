@@ -2244,6 +2244,18 @@ button[data-undo-glow="true"] > svg {
     padding-top: max(10px, env(safe-area-inset-top));
     max-width: calc(100vw - 80px);
   }
+  /* Measured sound title has 5.9px spare clearance in the shortest fullscreen
+     viewport; reclaim only four pixels and retain its 2px badge gap. */
+  .word-game-shell[data-game-mode="sound"] .game-title-row {
+    padding-top: max(6px, env(safe-area-inset-top));
+  }
+  /* At 320px the scaled word title can place the badge fractionally above
+     the viewport in fullscreen. One extra CSS pixel preserves its focus ring. */
+  @media (max-width: 340px) {
+    .word-game-shell[data-game-mode="word"] .game-title-row {
+      padding-top: max(11px, env(safe-area-inset-top));
+    }
+  }
   .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
     display: flex;
     align-items: center;

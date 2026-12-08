@@ -38,3 +38,82 @@ test('landscape uses the unified hint scale while portrait retains its compositi
  await expect(page.locator('.hint-shell')).toHaveCSS('zoom','1');
 });
 
+
+/* Verify actual portrait geometry, including the fullscreen transition. */
+for (const target of ['build'] as const) {
+ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430,height:932}]) {
+  for (const mode of ['word','sound'] as const) {
+   test(`manual mobile diagnostic ${target} ${mode} ${viewport.width}px normal and fullscreen`, async ({page}) => {
+    test.setTimeout(90000);
+    const origin = '';
+    const before = null;
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+     localStorage.setItem('blomkampen.audioIntroSeen','1');
+     localStorage.setItem('blomkampen.hideSizeText','1');
+     localStorage.setItem('blomkampen.audioMuted','0');
+    });
+    await page.goto(origin + (mode === 'word' ? '/?lang=sv&entry=legacy.sv.0000' : '/dela/spraklekar?lang=sv'));
+    const shell = page.locator('.word-game-shell');
+    await expect(shell).toHaveAttribute('data-game-mode',mode);
+    await expect(shell).toHaveAttribute('data-screen-layout','mobile');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.game-info-badge')).toBeVisible();
+    await expect(page.locator('.game-fullscreen-corner')).toBeVisible();
+    for (const state of ['normal','fullscreen'] as const) {
+     if (state === 'fullscreen') {
+      expect(await page.evaluate(() => document.fullscreenEnabled)).toBe(true);
+      await page.locator('.game-fullscreen-corner').click();
+      await expect(shell).toHaveAttribute('data-fullscreen','true');
+      await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+     }
+     await expect.poll(() => page.locator('.game-content').evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(0);
+     await page.screenshot({path:`test-results/manual-${target}-${mode}-${viewport.width}-${state}.png`,animations:'disabled'});
+     const geometry = await page.evaluate(() => {
+      const rect = (selector: string) => {
+       const el = document.querySelector(selector);
+       if (!el) return null;
+       const r = el.getBoundingClientRect();
+       return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom,position:getComputedStyle(el).position};
+      };
+      return {viewport:{w:innerWidth,h:innerHeight}, title:rect('.game-about-trigger'), badge:rect('button.game-info-badge'), badgeSvg:rect('button.game-info-badge svg'), audio:rect('.game-audio-corner > button'), audioSvg:rect('.game-audio-corner > button > svg'), fullscreen:rect('.game-fullscreen-corner'), fullscreenSvg:rect('.game-fullscreen-corner > svg'), keyboard:rect('[data-game-keyboard]'), flower:rect('.flower-canvas-wrap'), scrollWidth:document.documentElement.scrollWidth};
+     });
+     console.log('MANUAL_GEOMETRY',JSON.stringify({target,commit:before,mode,viewport,state,...geometry}));
+     const full = geometry.fullscreen!, fullSvg = geometry.fullscreenSvg!, badge = geometry.badge!, title = geometry.title!;
+     for (const circle of [full, ...(geometry.audio ? [geometry.audio] : [])]) {
+      expect.soft(circle.w).toBeCloseTo(28,0);
+      expect.soft(circle.h).toBeCloseTo(28,0);
+      expect.soft(circle.y).toBeGreaterThanOrEqual(0);
+      expect.soft(circle.y).toBeLessThanOrEqual(8);
+     }
+     for (const symbol of [fullSvg, ...(geometry.audioSvg ? [geometry.audioSvg] : [])]) {
+      expect.soft(symbol.w).toBeCloseTo(13.6,0);
+      expect.soft(symbol.h).toBeCloseTo(13.6,0);
+     }
+     expect.soft(geometry.viewport.w-full.right).toBeLessThanOrEqual(8);
+     expect.soft(full.position).toBe('fixed');
+     if (mode === 'word') {
+      expect.soft(geometry.audio).not.toBeNull();
+      if (geometry.audio) expect.soft(geometry.audio.x).toBeLessThanOrEqual(8);
+      expect.soft(geometry.keyboard).not.toBeNull();
+      if (geometry.keyboard) expect.soft(geometry.keyboard.bottom).toBeLessThanOrEqual(geometry.viewport.h+2);
+     } else {
+      // Existing listen-on-demand rule intentionally omits the global mute switch.
+      expect.soft(geometry.audio).toBeNull();
+     }
+     expect.soft(badge.y).toBeGreaterThanOrEqual(0);
+     expect.soft(badge.bottom).toBeLessThanOrEqual(title.y+0.5);
+     expect.soft(Math.abs(badge.right-title.right)).toBeLessThanOrEqual(badge.w);
+     expect.soft(title.y).toBeLessThanOrEqual(40);
+     expect.soft(geometry.scrollWidth).toBeLessThanOrEqual(geometry.viewport.w+2);
+     await page.locator('button.game-info-badge').click();
+     await expect(page.getByRole('dialog')).toBeVisible();
+     await page.keyboard.press('Escape');
+     await expect(page.locator('button.game-info-badge')).toBeFocused();
+     await page.screenshot({path:`test-results/manual-${target}-${mode}-${viewport.width}-${state}-focus.png`,animations:'disabled'});
+    }
+
+   });
+  }
+ }
+}
