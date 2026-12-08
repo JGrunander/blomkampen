@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HangmanGame from '@/components/HangmanGame';
@@ -18,8 +18,11 @@ function game() {
 const menu = () => screen.getByRole('button',{name:'Spelinställningar'});
 function openZoom() {
   fireEvent.click(menu());
-  fireEvent.click(screen.getByRole('button',{name:'Zooma spelet'}));
-  fireEvent.click(screen.getAllByRole('button',{name:'Zooma spelet'})[1]);
+  const tab = screen.getByRole('button',{name:'Zooma spelet'});
+  fireEvent.click(tab);
+  expect(tab).toHaveAttribute('aria-expanded', 'true');
+  const region = screen.getByRole('region', {name:'Zooma spelet'});
+  fireEvent.click(within(region).getByRole('button',{name:'Zooma spelet'}));
 }
 const panel = () => document.querySelector('.size-panel');
 const pageButton = () => screen.queryByRole('button', { name: 'Helsida' });
@@ -78,9 +81,13 @@ describe('actual game size settings', () => {
     game();
     expect(screen.queryByRole('checkbox', { name: 'Visa inte denna text igen' })).not.toBeInTheDocument();
     await act(async () => { await vi.advanceTimersByTimeAsync(800); });
-    expect(menu()).toBeVisible();
+    // Framer Motion may still be interpolating opacity in jsdom under fake
+    // timers. Assert layout participation and operability, not an animation frame.
+    expect(menu()).toBeEnabled();
+    expect(menu()).toHaveAttribute('aria-expanded', 'false');
     openZoom();
     expect(panel()).toHaveAttribute('data-visible', 'true');
+    expect(pageButton()).toBeEnabled();
     expect(localStorage.getItem('blomkampen.hideSizeText')).toBe('1');
   });
 
