@@ -30,6 +30,7 @@ import sourceIcelandic252 from '../../content/source/icelandic-252.json';
 import sourceIcelandicReviewed29 from '../../content/source/icelandic-reviewed-vocabulary-29-20261205.json';
 import sourceIcelandicReviewed6 from '../../content/source/icelandic-reviewed-vocabulary-6-20261205.json';
 import sourceIcelandicFoodPluralParents from '../../content/source/icelandic-food-plurals-parent-20261203.json';
+import sourceIcelandicPlumAndGarlic from '../../content/source/icelandic-food-plurals-parent-20261208.json';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
 import {gameplayWordLevel,wordLevelDecisions as levels} from '@/utils/wordLevels';
 import {exerciseHint} from '@/content/exercises';
@@ -84,6 +85,7 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandicReviewed29.rows,
    ...sourceIcelandicReviewed6.rows,
    ...sourceIcelandicFoodPluralParents.rows,
+   ...sourceIcelandicPlumAndGarlic.rows,
   ].map(row => [row.entryId,row]));
   for (const id of vocabularyIds) {
    const row = sourceRows.get(id);
