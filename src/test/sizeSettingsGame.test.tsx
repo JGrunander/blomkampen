@@ -15,7 +15,12 @@ function game() {
     { word: 'SOL', hint: 'En stjärna nära oss.', category: 'Natur', difficulty: 'easy' },
   ]} /></MemoryRouter>);
 }
-const openers = () => screen.getAllByRole('button', { name: 'Ändra storlek på spelet' });
+const menu = () => screen.getByRole('button',{name:'Spelinställningar'});
+function openZoom() {
+  fireEvent.click(menu());
+  fireEvent.click(screen.getByRole('button',{name:'Zooma spelet'}));
+  fireEvent.click(screen.getAllByRole('button',{name:'Zooma spelet'})[1]);
+}
 const panel = () => document.querySelector('.size-panel');
 const pageButton = () => screen.queryByRole('button', { name: 'Helsida' });
 
@@ -27,23 +32,23 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); localStorage.clear(); });
 
 describe('actual game size settings', () => {
-  it('toggles from the flower without an outside press closing and reopening the panel', () => {
+  it('toggles from the menu without an outside press closing and reopening the panel', () => {
     game();
-    const reminder = openers()[0];
-    fireEvent.click(reminder);
+    const reminder = menu();
+    openZoom();
     expect(panel()).toHaveAttribute('data-visible', 'true');
     fireEvent.pointerDown(reminder, { pointerType: 'touch' });
     fireEvent.click(reminder);
     expect(panel()).toHaveAttribute('data-visible', 'false');
   });
 
-  it('returns focus to the flower opener on Escape and exposes the controlled panel', () => {
+  it('returns focus to the menu opener on Escape and exposes the controlled panel', () => {
     game();
-    const reminder = openers()[0];
+    const reminder = menu();
     reminder.focus();
-    fireEvent.click(reminder);
-    expect(reminder).toHaveAttribute('aria-expanded', 'true');
-    expect(document.getElementById(reminder.getAttribute('aria-controls')!)).toContainElement(pageButton());
+    openZoom();
+    expect(panel()).toContainElement(pageButton());
+    expect(panel()).toHaveAttribute('data-visible','true');
     fireEvent.click(pageButton()!);
     const slider = screen.getByRole('slider', { name: 'Helsidans storlek' });
     slider.focus();
@@ -56,7 +61,7 @@ describe('actual game size settings', () => {
   it('gives a newly opened panel its full idle period and extends it after a size change', () => {
     game();
     act(() => { vi.advanceTimersByTime(29000); });
-    fireEvent.click(openers()[0]);
+    openZoom();
     fireEvent.click(pageButton()!);
     act(() => { vi.advanceTimersByTime(2000); });
     expect(panel()).toHaveAttribute('data-visible', 'true');
@@ -68,19 +73,20 @@ describe('actual game size settings', () => {
     expect(panel()).toHaveAttribute('data-visible', 'false');
   });
 
-  it('keeps the flower opener usable for players who hid the former reminder', () => {
+  it('keeps the menu opener usable for players who hid the former reminder', async () => {
     localStorage.setItem('blomkampen.hideSizeText', '1');
     game();
     expect(screen.queryByRole('checkbox', { name: 'Visa inte denna text igen' })).not.toBeInTheDocument();
-    expect(openers()).toHaveLength(1);
-    fireEvent.click(openers()[0]);
+    await act(async () => { await vi.advanceTimersByTimeAsync(800); });
+    expect(menu()).toBeVisible();
+    openZoom();
     expect(panel()).toHaveAttribute('data-visible', 'true');
     expect(localStorage.getItem('blomkampen.hideSizeText')).toBe('1');
   });
 
   it.each(['pointer', 'keyboard', 'focus'])('extends the idle period after %s activity on row controls', interaction => {
     game();
-    fireEvent.click(openers()[0]);
+    openZoom();
     fireEvent.click(screen.getByRole('button', { name: 'Rader' }));
     act(() => { vi.advanceTimersByTime(28000); });
     const row = screen.getByRole('button', { name: '4' });
@@ -95,7 +101,7 @@ describe('actual game size settings', () => {
 
   it('does not turn typing in size controls into a guess, and resumes normal guesses outside', () => {
     game();
-    fireEvent.click(openers()[0]);
+    openZoom();
     const rows = screen.getByRole('button', { name: 'Rader' });
     rows.focus();
     const letter = screen.getByRole('button', { name: 'S' });

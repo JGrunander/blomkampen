@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430,height:932}]) {
- test(`original portrait layout retains new help controls at ${viewport.width}px`, async ({page}) => {
+ test(`portrait keeps help inside settings at ${viewport.width}px`, async ({page}) => {
   await page.setViewportSize(viewport);
   await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
   await page.goto('/?lang=sv&entry=legacy.sv.0000');
@@ -23,9 +23,13 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   })).toBe(0);
   const keyboard = await page.locator('[data-game-keyboard]').boundingBox();
   expect(keyboard!.y + keyboard!.height).toBeLessThanOrEqual(viewport.height + 1);
-  await expect(page.locator('.size-magnifier')).toBeVisible();
-  await expect(page.locator('.teacher-flower-letter')).toBeVisible();
+  await expect(page.locator('.size-magnifier')).toHaveCount(0);
+  await expect(page.locator('.teacher-flower-letter')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Om spelet',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Zooma spelet',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
   await page.screenshot({path:`test-results/mobile-word-${viewport.width}.png`,fullPage:true});
  });
 }
@@ -33,7 +37,7 @@ test('landscape uses the unified hint scale while portrait retains its compositi
  await page.setViewportSize({width:1280,height:720});
  await page.goto('/?lang=sv&entry=legacy.sv.0000');
  await expect(page.locator('.hint-shell')).toHaveCSS('zoom','1');
- await expect(page.locator('.game-title-row .game-info-badge')).toBeVisible();
+ await expect(page.locator('.game-title-row .game-info-badge')).toHaveCount(0);
 });
 
 

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
+  await page.route('https://ipapi.co/json/', route => route.fulfill({ json: { country_code: 'SE' } }));
   await page.addInitScript(() => {
     localStorage.removeItem('blomkampen.startChoice.v1');
     sessionStorage.removeItem('blomkampen.startChoice.v1');
@@ -34,4 +35,18 @@ test('direct exercise links bypass the chooser', async ({ page }) => {
   await page.goto('/?lang=sv&entry=legacy.sv.0000');
   await expect(page.locator('[data-game-keyboard]')).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('IP selects the opening language and the initial game language', async ({page}) => {
+  await page.goto('/');
+  await expect(page.getByRole('button',{name:'Under 7 år',exact:true})).toBeVisible();
+  await page.locator('[data-start-game="word"]').click();
+  await expect(page.getByRole('button',{name:'Spelinställningar',exact:true})).toBeVisible();
+});
+test('a locked exercise language survives the IP result', async ({page}) => {
+  await page.goto('/?lang=en');
+  await expect(page.getByRole('button',{name:'Under 7 år',exact:true})).toBeVisible();
+  await page.locator('[data-start-game="word"]').click();
+  await page.getByRole('button',{name:'Game settings',exact:true}).click();
+  await expect(page.getByRole('button',{name:'About the game',exact:true})).toBeVisible();
 });

@@ -11,27 +11,29 @@ it('keeps the current word and guesses and ignores typing while reading', () => 
  render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'KATT',hint:'Ett djur',vagueHint:'Kan spinna',category:'Djur',difficulty:'easy'}]} /></MemoryRouter>);
  fireEvent.keyDown(window, {key:'k'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
- fireEvent.click(screen.getByRole('button', {name:'Om Blomkampen'}));
+ fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
+ fireEvent.click(screen.getByRole('button',{name:'Om spelet'}));
+ fireEvent.click(screen.getByRole('button',{name:'Läs BLOMKAMPEN'}));
  fireEvent.keyDown(window, {key:'a'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
  fireEvent.click(screen.getAllByRole('button', {name:'Tillbaka till spelet'})[1]);
+ fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
  fireEvent.keyDown(window, {key:'a'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:KA');
 });
 
-it('restores the original portrait scale and keeps the magnifier connected to size settings', () => {
+it('restores the original portrait scale and keeps the menu connected to size settings', () => {
  const originalMatchMedia=window.matchMedia;
  const media=vi.spyOn(window,'matchMedia').mockImplementation(query => ({...originalMatchMedia(query),matches:query==='(max-width: 767px) and (orientation: portrait)'}));
  localStorage.setItem('blomkampen.audioIntroSeen', '1');
  render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'KATT',hint:'Ett djur',vagueHint:'Kan spinna',category:'Djur',difficulty:'easy'}]} /></MemoryRouter>);
  expect(document.querySelector('.game-content')).toHaveStyle({transform:'scale(0.9)'});
- const sizeTrigger=document.querySelector<HTMLButtonElement>('.title-size-trigger-left')!;
- expect(sizeTrigger.querySelector('.size-magnifier svg')).toBeTruthy();
- if(sizeTrigger.getAttribute('aria-expanded')==='true') fireEvent.click(sizeTrigger);
- fireEvent.click(sizeTrigger);
- expect(sizeTrigger).toHaveAttribute('aria-expanded','true');
- fireEvent.click(screen.getByRole('button',{name:'Helsida'}));
+ expect(document.querySelector('.size-magnifier')).toBeNull();
+ fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
+ fireEvent.click(screen.getByRole('button',{name:'Zooma spelet'}));
+ fireEvent.click(screen.getAllByRole('button',{name:'Zooma spelet'})[1]);
+  fireEvent.click(screen.getByRole('button',{name:'Helsida'}));
  const slider=screen.getByRole('slider');
  fireEvent.change(slider,{target:{value:'110'}});
  expect(document.querySelector('.game-content')).toHaveStyle({transform:'scale(1.1)'});

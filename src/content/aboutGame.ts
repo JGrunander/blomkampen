@@ -34,7 +34,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
    ['Språk och ledtrådar', 'Du kan välja språk för orden och för ledtrådarna var för sig. Använd högtalarknappen när du vill lyssna. Vilka röster som finns beror på din enhet.'],
    ['Anpassa träningen', 'Ordens svårighetsgrad och ledtrådarnas svårighetsgrad är separata val. Du kan välja en eller flera kategorier. Ordklasser och grammatikövningar varierar mellan språken.'],
    ['Särskilda kategorier', 'Babblarna och handalfabetet har drag och släpp. Teckenspråksdelen visar svenska tecken även när du byter textspråk. I Barnvisor hittar du ett saknat ord i en sångrad.'],
-   ['För lärare', 'Öppna lärarläget via blomman till höger om rubriken. Där kan du förbereda ordlistor och dela dem med en länk eller QR-kod. Ordlistorna sparas på den här enheten. En delad lista kan öppnas igen med samma länk.'],
+   ['För lärare', 'Öppna lärarläget i spelinställningarna. Där kan du förbereda ordlistor och dela dem med en länk eller QR-kod. Ordlistorna sparas på den här enheten. En delad lista kan öppnas igen med samma länk.'],
    ['Läs och fortsätt', 'Stäng med knappen nedan eller Escape. Din pågående omgång finns kvar.'],
   ],
  },
@@ -43,7 +43,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['Languages and clues', 'Choose the word language and clue language separately. Use the speaker button to listen. Available voices depend on your device.'],
   ['Adjust your practice', 'Word difficulty and clue difficulty are separate settings. Choose one or more categories. Word classes and grammar exercises vary by language.'],
   ['Special categories', 'Babblarna and the fingerspelling alphabet use drag and drop. The sign language section shows Swedish signs even when the text language changes. In Nursery rhymes, find a missing word in a song line.'],
-  ['For teachers', 'Open teacher mode using the flower to the right of the title. Prepare word lists and share them with a link or QR code. Word lists are saved on this device. A shared list can be opened again using the same link.'],
+  ['For teachers', 'Open teacher mode in game settings. Prepare word lists and share them with a link or QR code. Word lists are saved on this device. A shared list can be opened again using the same link.'],
   ['Read and continue', 'Close with the button below or Escape. Your current round is preserved.'],
  ]},
  de: { title: 'Über Blomkampen', back: 'Zurück zum Spiel', intro: 'Blomkampen ist ein Wortspiel zum Üben von Wortschatz, Rechtschreibung und Sprachen mithilfe von Hinweisen.', sections: [
@@ -51,7 +51,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['Sprachen und Hinweise', 'Wähle die Sprache der Wörter und der Hinweise getrennt. Mit der Lautsprechertaste kannst du zuhören. Die verfügbaren Stimmen hängen von deinem Gerät ab.'],
   ['Übung anpassen', 'Die Schwierigkeit der Wörter und der Hinweise wird getrennt eingestellt. Du kannst eine oder mehrere Kategorien wählen. Wortarten und Grammatikübungen unterscheiden sich je nach Sprache.'],
   ['Besondere Kategorien', 'Babblarna und das Fingeralphabet verwenden Drag-and-drop. Der Gebärdensprachbereich zeigt schwedische Gebärden, auch bei einer anderen Textsprache. Bei Kinderliedern ergänzt du ein fehlendes Wort in einer Liedzeile.'],
-  ['Für Lehrkräfte', 'Öffne den Lehrermodus über die Blume rechts neben dem Titel. Dort kannst du Wortlisten vorbereiten und per Link oder QR-Code teilen. Wortlisten werden auf diesem Gerät gespeichert. Derselbe Link öffnet die Liste auch später wieder.'],
+  ['Für Lehrkräfte', 'Öffne den Lehrermodus in den Spieleinstellungen. Dort kannst du Wortlisten vorbereiten und per Link oder QR-Code teilen. Wortlisten werden auf diesem Gerät gespeichert. Derselbe Link öffnet die Liste auch später wieder.'],
   ['Lesen und weiterspielen', 'Schließe sie mit der Taste unten oder Escape. Deine laufende Runde bleibt erhalten.'],
  ]},
  es: { title: 'Acerca de Blomkampen', back: 'Volver al juego', intro: 'Blomkampen es un juego de palabras para practicar vocabulario, ortografía e idiomas con pistas.', sections: [
@@ -59,7 +59,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['Idiomas y pistas', 'Elige por separado el idioma de las palabras y el de las pistas. Usa el botón del altavoz para escuchar. Las voces disponibles dependen de tu dispositivo.'],
   ['Adapta la práctica', 'La dificultad de las palabras y la de las pistas se ajustan por separado. Puedes elegir una o varias categorías. Las clases de palabras y los ejercicios gramaticales varían según el idioma.'],
   ['Categorías especiales', 'Babblarna y el alfabeto manual utilizan arrastrar y soltar. La sección de lengua de signos muestra signos suecos aunque cambies el idioma del texto. En Canciones infantiles, completa una palabra que falta en un verso.'],
-  ['Para docentes', 'Abre el modo docente con la flor a la derecha del título. Prepara listas de palabras y compártelas mediante un enlace o código QR. Las listas se guardan en este dispositivo. El mismo enlace permite volver a abrir la lista.'],
+  ['Para docentes', 'Abre el modo docente en los ajustes del juego. Prepara listas de palabras y compártelas mediante un enlace o código QR. Las listas se guardan en este dispositivo. El mismo enlace permite volver a abrir la lista.'],
   ['Lee y continúa', 'Ciérrala con el botón inferior o Escape. Tu ronda actual se conserva.'],
  ]},
  fr: { title: 'À propos de Blomkampen', back: 'Retour au jeu', intro: 'Blomkampen est un jeu de mots pour travailler le vocabulaire, l’orthographe et les langues à l’aide d’indices.', sections: [
@@ -67,7 +67,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['Langues et indices', 'Choisis séparément la langue des mots et celle des indices. Utilise le bouton du haut-parleur pour écouter. Les voix disponibles dépendent de ton appareil.'],
   ['Adapter les exercices', 'La difficulté des mots et celle des indices se règlent séparément. Tu peux choisir une ou plusieurs catégories. Les classes grammaticales et les exercices varient selon la langue.'],
   ['Catégories particulières', 'Babblarna et l’alphabet manuel utilisent le glisser-déposer. La partie langue des signes montre des signes suédois, même si tu changes la langue du texte. Dans Comptines, retrouve un mot manquant dans un vers.'],
-  ['Pour les enseignants', 'Ouvre le mode enseignant avec la fleur à droite du titre. Prépare des listes de mots et partage-les par lien ou code QR. Les listes sont enregistrées sur cet appareil. Le même lien permet de rouvrir la liste.'],
+  ['Pour les enseignants', 'Ouvre le mode enseignant dans les paramètres du jeu. Prépare des listes de mots et partage-les par lien ou code QR. Les listes sont enregistrées sur cet appareil. Le même lien permet de rouvrir la liste.'],
   ['Lire et continuer', 'Ferme-les avec le bouton ci-dessous ou Échap. Ta manche en cours est conservée.'],
  ]},
  sr: { title: 'О игри Blomkampen', back: 'Назад на игру', intro: 'Blomkampen је игра речи за вежбање речника, правописа и језика уз помоћ наговештаја.', sections: [
@@ -75,7 +75,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['Језици и наговештаји', 'Језик речи и језик наговештаја бираш засебно. Притисни дугме са звучником да слушаш. Доступни гласови зависе од твог уређаја.'],
   ['Прилагоди вежбање', 'Тежина речи и тежина наговештаја подешавају се засебно. Можеш изабрати једну или више категорија. Врсте речи и граматичке вежбе разликују се од језика до језика.'],
   ['Посебне категорије', 'Бабларна и ручна азбука користе превлачење и испуштање. Део са знаковним језиком приказује шведске знакове и када промениш језик текста. У Дечјим песмама пронађи реч која недостаје у стиху.'],
-  ['За наставнике', 'Отвори наставнички режим преко цвета десно од наслова. Припреми спискове речи и подели их путем везе или QR кода. Спискови се чувају на овом уређају. Иста веза може поново да отвори списак.'],
+  ['За наставнике', 'Отвори наставнички режим у подешавањима игре. Припреми спискове речи и подели их путем везе или QR кода. Спискови се чувају на овом уређају. Иста веза може поново да отвори списак.'],
   ['Читај и настави', 'Затвори их дугметом испод или тастером Escape. Твој започети круг остаје сачуван.'],
  ]},
  'zh-Hans': { title: '关于 Blomkampen', back: '返回游戏', intro: 'Blomkampen 是一款通过提示练习词汇、拼写和语言的文字游戏。', sections: [
@@ -83,7 +83,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['语言和提示', '词语语言和提示语言可以分别选择。点击扬声器按钮即可收听。可用的语音取决于你的设备。'],
   ['调整练习', '词语难度和提示难度分别设置。可以选择一个或多个类别。词类和语法练习因语言而异。'],
   ['特别类别', 'Babblarna 和手指字母表使用拖放操作。即使更改文字语言，手语部分仍然展示瑞典手语。在儿歌类别中，找出歌词里缺少的一个词。'],
-  ['教师使用', '点击标题右侧的花朵打开教师模式。可以准备词语列表，并通过链接或二维码分享。列表保存在当前设备上。同一个链接可以再次打开列表。'],
+  ['教师使用', '在游戏设置中打开教师模式。可以准备词语列表，并通过链接或二维码分享。列表保存在当前设备上。同一个链接可以再次打开列表。'],
   ['阅读后继续', '使用下方按钮或 Escape 键关闭。当前游戏进度会保留。'],
  ]},
  ja: { title: 'Blomkampen について', back: 'ゲームに戻る', intro: 'Blomkampen は、ヒントを使って語彙やつづり、言語を練習する言葉のゲームです。', sections: [
@@ -91,7 +91,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['言語とヒント', '言葉の言語とヒントの言語は別々に選べます。音声を聞くにはスピーカーのボタンを押します。使える音声は端末によって異なります。'],
   ['練習の調整', '言葉の難しさとヒントの難しさは別々に設定します。カテゴリーは1つでも複数でも選べます。品詞や文法練習は言語によって異なります。'],
   ['特別なカテゴリー', 'Babblarna と指文字はドラッグ＆ドロップで遊びます。表示言語を変えても、手話の部分はスウェーデンの手話を示します。子どもの歌では、歌詞の中の抜けた言葉を見つけます。'],
-  ['先生へ', 'タイトルの右にある花から先生モードを開けます。単語リストを作り、リンクやQRコードで共有できます。リストはこの端末に保存されます。同じリンクでリストをもう一度開けます。'],
+  ['先生へ', 'ゲーム設定から先生モードを開けます。単語リストを作り、リンクやQRコードで共有できます。リストはこの端末に保存されます。同じリンクでリストをもう一度開けます。'],
   ['読んでから続ける', '下のボタンか Escape キーで閉じられます。途中の問題はそのまま続けられます。'],
  ]},
  nb: { title: 'Om Blomsterkampen', back: 'Tilbake til spillet', intro: 'Blomsterkampen er et ordspill der du trener ord, staving og språk ved hjelp av hint.', sections: [
@@ -99,7 +99,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['Språk og hint', 'Du kan velge språk for ordet og hintet hver for seg. Bruk høyttalerknappen når du vil lytte. Hvilke stemmer som finnes, avhenger av enheten din.'],
   ['Tilpass treningen', 'Ordenes vanskelighetsgrad og hintenes tydelighet er separate valg. Du kan velge én eller flere kategorier. Ordklasser og grammatikkoppgaver varierer mellom språkene.'],
   ['Særlige kategorier', 'Babblarna og håndalfabetet bruker dra og slipp. Tegnspråkdelen viser svenske tegn selv om du bytter tekstspråk. I barnesanger finner du ett ord som mangler i en sanglinje.'],
-  ['For lærere', 'Åpne lærermodus med blomsten til høyre for tittelen. Der kan du lage ordlister og dele dem med lenke eller QR-kode. Ordlistene lagres på denne enheten.'],
+  ['For lærere', 'Åpne lærermodus i spillinnstillingene. Der kan du lage ordlister og dele dem med lenke eller QR-kode. Ordlistene lagres på denne enheten.'],
   ['Les og fortsett', 'Lukk med knappen nedenfor eller Escape. Runden du holder på med, blir bevart.'],
  ]},
  ko: { title: 'Blomkampen 소개', back: '게임으로 돌아가기', intro: 'Blomkampen은 힌트로 어휘, 철자와 언어를 연습하는 단어 게임이에요.', sections: [
@@ -107,7 +107,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['언어와 힌트', '단어 언어와 힌트 언어는 따로 선택할 수 있어요. 소리를 들으려면 스피커 버튼을 누르세요. 사용할 수 있는 음성은 기기에 따라 달라요.'],
   ['연습 조절', '단어 난이도와 힌트 난이도는 따로 설정해요. 카테고리를 하나 또는 여러 개 선택할 수 있어요. 품사와 문법 연습은 언어마다 달라요.'],
   ['특별한 카테고리', 'Babblarna와 지문자는 끌어다 놓기로 연습해요. 표시 언어를 바꿔도 수어 부분은 스웨덴 수어를 보여 줘요. 동요에서는 노랫말에 빠진 단어를 찾아요.'],
-  ['선생님을 위한 안내', '제목 오른쪽의 꽃을 누르면 교사 모드가 열려요. 단어 목록을 준비하고 링크나 QR 코드로 공유할 수 있어요. 목록은 이 기기에 저장돼요. 같은 링크로 목록을 다시 열 수 있어요.'],
+  ['선생님을 위한 안내', '게임 설정에서 교사 모드를 선택하면 교사 모드가 열려요. 단어 목록을 준비하고 링크나 QR 코드로 공유할 수 있어요. 목록은 이 기기에 저장돼요. 같은 링크로 목록을 다시 열 수 있어요.'],
   ['읽고 계속하기', '아래 버튼이나 Escape 키로 닫을 수 있어요. 진행 중인 문제는 그대로 유지돼요.'],
  ]},
 };

@@ -2561,3 +2561,22 @@ button.round-graphite:hover { background: #373841; color: white; }
     font-weight: 750 !important;
   }
 }
+
+/* The portrait phone header already used the space above its title. */
+@media (min-width: 700px), (orientation: landscape) {
+  .word-game-shell .game-title-row:has(.game-about-title):not(:has(.game-info-badge)) {
+    padding-top: max(3px, env(safe-area-inset-top, 0px));
+  }
+}
+.word-game-shell .game-title-row span.title-size-trigger { cursor: default; }
+[data-game-settings-overlay] > * { flex-shrink: 0; }
+
+@media (min-width: 900px) and (max-height: 680px) and (orientation: landscape) {
+  .word-game-shell[data-size-mode="auto"] .game-content.game-content {
+    padding-block: max(2px, env(safe-area-inset-top)) max(2px, env(safe-area-inset-bottom));
+  }
+  .word-game-shell[data-size-mode="auto"] .game-title-row span.title-size-trigger,
+  .word-game-shell[data-size-mode="auto"] .game-title-row span.title-size-trigger > svg {
+    width: var(--title-flower-size,44px); height: var(--title-flower-size,44px);
+  }
+}
