@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const load = require('./load-content-module.cjs');
 const { applyReviewedLinkClues, planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
-const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, nounNominativeSingularInstructions, reviewedSchoolTechnologySource } = require('./icelandic-ordinary-source-adapter.cjs');
+const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, nounNominativeSingularInstructions, reviewedSchoolTechnologySource, reviewedHomeEntrySource } = require('./icelandic-ordinary-source-adapter.cjs');
 const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
 const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
 const selection = {
@@ -44,6 +44,7 @@ const sources = [
   { sourcePath: 'content/source/icelandic-250.json', rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-250.json').rows) },
   { sourcePath: 'content/source/icelandic-252.json', rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-252.json').rows) },
   reviewedSchoolTechnologySource,
+  reviewedHomeEntrySource,
 ];
 const swedishIds = [
   'legacy.sv.0011', 'legacy.sv.0007', 'legacy.sv.0087', 'legacy.sv.0095',
@@ -166,7 +167,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 448 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 450 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -245,7 +246,7 @@ test('the reviewed Swedish pairing decisions prepare both clue directions on the
   }, {
     sourcePath: 'content/source/icelandic-252.json',
     rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-252.json').rows),
-  }, reviewedSchoolTechnologySource);
+  }, reviewedSchoolTechnologySource, reviewedHomeEntrySource);
   const sourceById = new Map(linkSources.flatMap(source => source.rows).map(row => [row.entryId, row]));
   const proposal = planIcelandicOrdinaryImport(catalogue, linkSources, links);
   assert.deepEqual(proposal.rejected, []);
@@ -391,7 +392,7 @@ test('the two new clothing pairs use exact Swedish answers and keep their origin
   }
 });
 
-test('the School and Food pairs use exact answers and do not reveal the answer in either direction', () => {
+test('the reviewed School, Food and Home pairs use exact answers and do not reveal the answer in either direction', () => {
   const { buildIcelandicOrdinaryPilot } = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = new Map(buildIcelandicOrdinaryPilot(catalogue).map(row => [row.entryId, row]));
   const approved = [
@@ -403,6 +404,8 @@ test('the School and Food pairs use exact answers and do not reveal the answer i
     ['is.ordinary.23.02', 'SKJÁR', 'school.technology.screen.sv', 'SKÄRM', 'legacy-536b6f6c61', 'easy', 'easy'],
     ['is.ordinary.23.03', 'PRENTARI', 'school.technology.printer.sv', 'SKRIVARE', 'legacy-536b6f6c61', 'medium', 'medium'],
     ['is.ordinary.23.04', 'HEYRNARTÓL', 'school.technology.headphones.sv', 'HÖRLURAR', 'legacy-536b6f6c61', 'medium', 'medium'],
+    ['is.ordinary.294.01', 'BRÉFALÚGA', 'ordinary.common.home-door-letter-slot.sv', 'BREVINKAST', 'legacy-48656d6d61', 'medium', 'medium'],
+    ['is.ordinary.294.02', 'DYRASÍMI', 'ordinary.common.home-entrance-two-way-intercom.sv', 'PORTTELEFON', 'legacy-48656d6d61', 'medium', 'medium'],
   ];
   for (const [id, answer, swedishId, swedishAnswer, category, isLevel, svLevel] of approved) {
     const row = rows.get(id);
@@ -428,6 +431,8 @@ test('the School and Food pairs use exact answers and do not reveal the answer i
     'school.technology.screen.sv': 'singular',
     'school.technology.printer.sv': 'singular',
     'school.technology.headphones.sv': 'plural',
+    'ordinary.common.home-door-letter-slot.sv': 'singular',
+    'ordinary.common.home-entrance-two-way-intercom.sv': 'singular',
   })) {
     assert.equal(catalogue.entries.find(entry => entry.entryId === id)?.grammaticalNumber, number, id);
   }
@@ -472,12 +477,12 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 448 vocabulary rows and the 70 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 450 vocabulary rows and the 70 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 518);
+  assert.equal(rows.length, 520);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 448);
+  assert.equal(vocabulary.length, 450);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const orangePlural = grammarSources.at(-1).rows.find(row => row.entryId === 'is.grammar.33.15');
   assert.equal(orangePlural.baseEntryId, 'is.ordinary.02.26');
