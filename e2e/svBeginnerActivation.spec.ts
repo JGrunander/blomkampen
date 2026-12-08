@@ -91,6 +91,7 @@ for (const route of ["/", "/dela/spraklekar"]) {
   await expect(game).toHaveAttribute("data-beginner-level","easy");
   const ids = englishManifest.rows.map(r => r.id).sort();
   expect((await game.getAttribute("data-beginner-task-ids"))?.split(" ").sort()).toEqual(allEnglishIds);
+  expect((await game.getAttribute("data-beginner-level-ids"))?.split(" ").sort()).toEqual(ids);
   const id = await game.getAttribute("data-beginner-current-id");
   const row = englishManifest.rows.find(r => r.id === id)!;
   expect(row).toBeDefined();
