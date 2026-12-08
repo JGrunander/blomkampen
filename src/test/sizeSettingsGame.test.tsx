@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HangmanGame from '@/components/HangmanGame';
@@ -77,16 +77,17 @@ describe('actual game size settings', () => {
   });
 
   it('keeps the menu opener usable for players who hid the former reminder', async () => {
+    // Use real animation frames for visibility rather than advancing only timers.
+    vi.useRealTimers();
     localStorage.setItem('blomkampen.hideSizeText', '1');
     game();
     expect(screen.queryByRole('checkbox', { name: 'Visa inte denna text igen' })).not.toBeInTheDocument();
-    await act(async () => { await vi.advanceTimersByTimeAsync(800); });
-    // Framer Motion may still be interpolating opacity in jsdom under fake
-    // timers. Assert layout participation and operability, not an animation frame.
+    await waitFor(() => expect(menu()).toBeVisible(), { timeout: 2000 });
     expect(menu()).toBeEnabled();
     expect(menu()).toHaveAttribute('aria-expanded', 'false');
     openZoom();
     expect(panel()).toHaveAttribute('data-visible', 'true');
+    await waitFor(() => expect(pageButton()).toBeVisible(), { timeout: 2000 });
     expect(pageButton()).toBeEnabled();
     expect(localStorage.getItem('blomkampen.hideSizeText')).toBe('1');
   });
