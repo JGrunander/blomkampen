@@ -2,7 +2,7 @@ import ThreeStepSign from "./ThreeStepSign";
 import { commonSignCards } from '@/content/media';
 import hej from '@/assets/teckensprak/hej_new.png';
 import hejda from '@/assets/teckensprak/hejda.png';
-import tack from '@/assets/teckensprak/tack.webp';
+import tack from '@/assets/teckensprak/tack-trimmad.png';
 import snall from '@/assets/teckensprak/snall_new.png';
 import forlat from '@/assets/teckensprak/forlat.png';
 import ja from '@/assets/teckensprak/ja_new.png';
