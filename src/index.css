@@ -2450,3 +2450,22 @@ button.round-graphite:hover { background: #373841; color: white; }
   width: .75rem;
   height: .75rem;
 }
+
+/* Size the card to the cropped TACK artwork and its magnifier gutter. */
+.word-game-shell .sign-flower-row.sign-flower-row:has(.common-sign-card-image--tack) {
+  --tack-image-height: clamp(110px, 23dvh, 185px);
+  --common-sign-flower-scale: .82;
+  grid-template-columns: minmax(0, calc(1.56 * var(--tack-image-height) + 38px))
+    calc(192px * var(--common-sign-flower-scale));
+  justify-content: center;
+}
+.word-game-shell .common-sign-card-image--tack {
+  height: var(--tack-image-height);
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell .sign-flower-row.sign-flower-row:has(.common-sign-card-image--tack) {
+    --tack-image-height: clamp(64px, 12dvh, 99px);
+    --common-sign-flower-scale: .39;
+    justify-content: space-between;
+  }
+}
