@@ -182,6 +182,7 @@ const reviewedCategories = [
   {name:'clothing', category:'Kläder', ids:['is.ordinary.07.17','is.ordinary.19.12']},
   {name:'school', category:'Skola', ids:['is.ordinary.02.20','is.ordinary.02.22']},
   {name:'school technology', category:'Skola', ids:['is.ordinary.23.01','is.ordinary.23.02','is.ordinary.23.03','is.ordinary.23.04']},
+  {name:'school devices', category:'Skola', ids:['is.ordinary.23.05','is.ordinary.23.06','is.ordinary.23.07','is.ordinary.23.08']},
   {name:'home entry', category:'Hemma', ids:['is.ordinary.294.01','is.ordinary.294.02'], mediumOnly:true},
   {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
   {name:'food-plural', category:'Mat', ids:['is.grammar.33.15'], onlyIcelandic:true},
