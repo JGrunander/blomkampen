@@ -7,14 +7,29 @@ import {soundCategoryOptions, soundCategorySelectionKey, type SoundCategorySelec
 import ShareCategories from './ShareCategories';
 import {selectionIds, type SharedSignSettings} from '@/utils/categorySharing';
 import {Fragment, useId, useMemo, useState} from 'react';
-import {ArrowDown, ArrowRight, Check, ChevronDown, Puzzle, Search, X} from 'lucide-react';
+import {ArrowDown, ArrowRight, BookOpen, Check, ChevronDown, Puzzle, Search, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
 import type {WordFilter} from '@/utils/wordClassHelper';
 import * as Dialog from '@radix-ui/react-dialog';
 import './GameCategorySelector.css';
 
-type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;soundPlay?:boolean;beginnerActive?:boolean;onSoundPlay?:()=>void;onSoundCategories?:(selections:SoundCategorySelection[])=>void;soundCategories?:readonly SoundCategorySelection[];language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
+const shareExerciseLabels: Record<ContentLanguage, string> = {
+ sv: "Dela övningen",
+ en: "Share the exercise",
+ sr: "Подели вежбу",
+ de: "Übung teilen",
+ es: "Compartir el ejercicio",
+ "zh-Hans": "分享练习",
+ ja: "練習を共有",
+ ko: "연습 공유",
+ fr: "Partager l’exercice",
+ fi: "Jaa harjoitus",
+ nb: "Del øvelsen",
+ da: "Del øvelsen",
+};
+
+type Props={allWordsTriggerLabel?:string;signShareDefaults?:SharedSignSettings;reduced?:boolean;soundPlay?:boolean;beginnerActive?:boolean;onSoundPlay?:()=>void;onSoundCategories?:(selections:SoundCategorySelection[])=>void;soundCategories?:readonly SoundCategorySelection[];language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
 export default function GameCategorySelector(props:Props){
  // Remount only the picker on a language change, clearing unconfirmed choices.
  return <CategoryPicker key={props.language} {...props}/>;
@@ -25,7 +40,7 @@ const wordModeColors = {background:'#eee1fa', border:'#bb9ad3', activeBorder:'#7
 
 const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
-function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerActive,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
+function CategoryPicker({allWordsTriggerLabel,signShareDefaults,reduced = false,soundPlay,beginnerActive,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const [query,setQuery]=useState('');
  const [shareOpen,setShareOpen]=useState(false);
@@ -90,7 +105,14 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerAct
     </section>
  );
  return <Dialog.Root open={open} onOpenChange={changeOpen}>
-  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger"><span>{soundPlay ? (showBeginner&&beginnerActive ? beginnerLabel : soundPlayName) : <CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/>}</span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
+  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger"><span>{soundPlay ? soundPlayName : (language === 'sv' ? 'Blomkampen' : gameTitles[language])}</span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
+  {!soundPlay && wordFilter.type==='all' && allWordsTriggerLabel ? (
+    <button type="button" className="bornholm-picker-pill bornholm-mode-trigger ring-2 ring-purple-700" aria-label={text.all} aria-haspopup="dialog" aria-expanded={open} onClick={() => changeOpen(true)}>
+      <BookOpen size={18} aria-hidden="true"/>
+      <span className="flex min-w-0 flex-col items-start leading-tight"><span className="text-[10px] font-normal">{allWordsTriggerLabel}</span><span>{text.all}</span></span>
+      <ChevronDown aria-hidden="true" className="bornholm-picker-chevron"/>
+    </button>
+  ) : !soundPlay && <button type="button" className="category-picker-trigger" aria-haspopup="dialog" aria-expanded={open} onClick={() => changeOpen(true)}><span><CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button>}
   <Dialog.Portal>
    <Dialog.Content className="category-picker-panel" style={{position: "fixed", inset: 0, margin: "auto", height: "fit-content"}}>
    <div className="category-picker-head"><div><Dialog.Title>{text.title}</Dialog.Title><Dialog.Description className={reduced ? 'sr-only' : undefined}>{reduced ? text.title : text.subtitle}</Dialog.Description></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
@@ -145,7 +167,7 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerAct
     <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&!draftSoundCustom&&<span className="category-picker-chip">{draftBeginner ? beginnerLabel : soundPlayName}</span>}{draftSoundPlay&&draftSoundCustom&&draftSoundCategories.map(c=><button type="button" className="category-picker-chip" key={soundCategorySelectionKey(c)} onClick={()=>toggleSound(c)} aria-label={text.remove+": "+soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label}>{soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label}<X size={15} aria-hidden="true"/></button>)}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
     <button type="button" className="category-picker-apply" disabled={draftSoundPlay?draftSoundCustom&&!draftSoundCategories.length:custom&&draft.type==='all'} style={{background:"#00796b",color:"#fff",fontWeight:700,opacity:(draftSoundPlay?draftSoundCustom&&!draftSoundCategories.length:custom&&draft.type==='all') ? 0.5 : 1}} onClick={()=>{if(draftSoundPlay){if(draftSoundCustom){onSoundCategories?.(draftSoundCategories);}else if(draftBeginner){onSoundCategories?.([{mode:'beginner'}]);}else{onSoundPlay?.();}}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?(draftSoundCustom?text.apply:draftBeginner?beginnerStartLabel:soundPlayName):custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
     {!draftSoundPlay&&<section aria-labelledby={shareHeadingId} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
-     <button type="button" id={shareHeadingId} className="category-share-toggle" aria-expanded={shareOpen} onClick={()=>setShareOpen(v=>!v)}>{language === 'sv' ? 'Dela övningen' : 'Share the exercise'}<ChevronDown size={18}/></button><div hidden={!shareOpen}>
+     <button type="button" id={shareHeadingId} className="category-share-toggle" aria-expanded={shareOpen} onClick={()=>setShareOpen(v=>!v)}>{shareExerciseLabels[language]}<ChevronDown size={18}/></button><div hidden={!shareOpen}>
      <ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={reduced ? '/dela' : undefined} label={label(draft)} disabled={custom&&draft.type==='all'}/></div>
     </section>}
    </div>
