@@ -57,6 +57,11 @@ const reviewedHomeEntrySource = {
   rows: require('../content/source/icelandic-294.json').rows,
 };
 
+const reviewedPlumAndGarlicSource = {
+  sourcePath: 'content/source/icelandic-food-plurals-parent-20261208.json',
+  rows: require('../content/source/icelandic-food-plurals-parent-20261208.json').rows,
+};
+
 const baseFormLabels = Object.freeze({
   sv: 'Grundform', en: 'Base form', sr: 'Основни облик', de: 'Grundform', es: 'Forma básica',
   'zh-Hans': '基本形式', ja: '基本形', ko: '기본형', fr: 'Forme de base', fi: 'Perusmuoto',
@@ -126,4 +131,5 @@ module.exports = {
   nounNominativeSingularInstructions,
   reviewedSchoolTechnologySource,
   reviewedHomeEntrySource,
+  reviewedPlumAndGarlicSource,
 };
