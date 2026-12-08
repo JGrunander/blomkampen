@@ -2,6 +2,8 @@ import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useState, type ReactElement } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { ContentLanguage } from '@/content/validation';
+import { gameTitles } from '@/content/gameLocale';
+import { aboutGame } from '@/content/aboutGame';
 
 
 const soundDemoCopy: Record<string, string[]> = {
@@ -276,42 +278,58 @@ function LocalSoundDemo({language}: {language: ContentLanguage}) {
  </div>;
 }
 
+// The original MP4 contains Swedish on-screen text. Until reviewed language
+// versions exist, localize the surrounding UI without mislabeling the media.
+const originalNotice: Record<ContentLanguage, string> = {
+ sv: 'Originalfilm med svensk bildtext. Berättarröst och separata undertexter saknas.',
+ en: 'Original video with Swedish on-screen text. Narration and separate subtitles are not available.',
+ fi: 'Alkuperäinen video, jossa on ruotsinkielinen teksti. Kertojaääntä ja erillisiä tekstityksiä ei ole.',
+ nb: 'Originalfilm med svensk tekst i bildet. Fortellerstemme og separate undertekster mangler.',
+ da: 'Originalfilm med svensk tekst i billedet. Fortællerstemme og separate undertekster mangler.',
+ de: 'Originalvideo mit schwedischem Bildtext. Sprecherstimme und separate Untertitel fehlen.',
+ es: 'Vídeo original con texto en sueco en pantalla. No hay narración ni subtítulos separados.',
+ fr: 'Vidéo originale avec du texte en suédois à l’écran. La narration et les sous-titres séparés ne sont pas disponibles.',
+ sr: 'Оригинални видео са шведским текстом на екрану. Нема нарације ни посебних титлова.',
+ 'zh-Hans': '原始视频中的文字为瑞典语，暂无旁白和独立字幕。',
+ ja: '映像内の文字はスウェーデン語です。ナレーションと個別の字幕はありません。',
+ ko: '원본 영상의 화면 글자는 스웨덴어입니다. 내레이션과 별도 자막은 없습니다.',
+};
+
 export function wordGameDemoLabel(language: ContentLanguage, soundPlay = false) {
  if (soundPlay) { const c = soundCopy(language); return c[1].replace('%', c[0]); }
- return language === 'sv' ? 'Se hur Blomkampen fungerar' : 'See how Blomkampen works';
+ if (language === 'sv') return 'Se hur Blomkampen fungerar';
+ if (language === 'en') return 'See how Blomkampen works (SV)';
+ return soundCopy(language)[1].replace('%', gameTitles[language]) + ' (SV)';
 }
-
 export function WordGameDemo({ language, children, soundPlay = false }: { language: ContentLanguage; children: ReactElement; soundPlay?: boolean }) {
  const swedish = language === 'sv';
  const label = wordGameDemoLabel(language, soundPlay);
  const video = 'blomkampen-demo.mp4';
  const c = soundCopy(language);
- const description = soundPlay ? c[12] : swedish
-  ? 'En 30 sekunder lång film som visar hur du spelar.'
-  : 'A 30-second video showing how to play. The text in the video is in Swedish.';
+ const description = soundPlay ? c[12] : originalNotice[language];
  return <Dialog.Root>
   <Dialog.Trigger asChild>{children}</Dialog.Trigger>
   <Dialog.Portal>
    <Dialog.Overlay className="fixed inset-0 z-[22000] bg-purple-950/75" />
-   <Dialog.Content lang={soundPlay ? language : swedish ? 'sv' : 'en'} className="fixed left-1/2 top-1/2 z-[22001] max-h-[92dvh] w-[min(94vw,800px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl bg-[#fff8ed] p-4 text-purple-950 shadow-2xl sm:p-6">
+   <Dialog.Content lang={language} className="fixed left-1/2 top-1/2 z-[22001] max-h-[92dvh] w-[min(94vw,800px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl bg-[#fff8ed] p-4 text-purple-950 shadow-2xl sm:p-6">
     <header className="mb-3 flex items-center justify-between gap-3">
      <Dialog.Title className="text-xl font-black sm:text-2xl">{label}</Dialog.Title>
      <Dialog.Close className="inline-flex shrink-0 items-center gap-2 min-h-11 rounded-full border border-purple-300 bg-white px-4 font-bold hover:bg-purple-100">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
-      {soundPlay ? c[2] : swedish ? 'Stäng' : 'Close'}
+      {c[2]}
      </Dialog.Close>
     </header>
-    <Dialog.Description className="sr-only">{description}</Dialog.Description>
-    {soundPlay ? <LocalSoundDemo language={language} /> : <video controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-[#fff8ed]" aria-label={label}>
+    <Dialog.Description className={soundPlay ? 'sr-only' : 'mb-3 text-sm'}>{description}</Dialog.Description>
+    {soundPlay ? <LocalSoundDemo language={language} /> : <video lang="sv" controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-[#fff8ed]" aria-label={label}>
      <source src={`${import.meta.env.BASE_URL}${video}`} type="video/mp4" />
     </video>}
     <details className="mt-3 text-sm">
-     <summary className="cursor-pointer font-semibold">{soundPlay ? c[3] : swedish ? 'Läs förklaringen' : 'Read the instructions'}</summary>
+     <summary className="cursor-pointer font-semibold">{c[3]}</summary>
      <p className="mt-2">{soundPlay
       ? c[12]
       : swedish
       ? 'Läs ledtråden och välj en bokstav. Finns bokstaven i ordet fylls alla rätta platser i. Vid en felgissning tappar blomman ett blad. När du hittar hela ordet kan du trycka på Nytt ord och spela igen.'
-      : 'Read the clue and choose a letter. A correct guess fills every matching space. A wrong guess removes a petal. Once you find the word, choose New word to play again.'}</p>
+      : aboutGame[language].sections[0][1]}</p>
     </details>
    </Dialog.Content>
   </Dialog.Portal>
