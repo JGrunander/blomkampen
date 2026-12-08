@@ -1,6 +1,6 @@
 # Mall för teckenkort i Blomkampen
 
-Använd TACK och HAV som bildreferenser för två steg och DELFIN för tre steg. Stockholms universitets teckenspråkslexikon är referensen för själva tecknet. Kontrollera handform, handens riktning och hela rörelsen före illustration. Spegelvänd aldrig ett tecken för att få det att passa bildytan.
+Använd TACK som enda godkända designreferens för två steg och DELFIN som designreferens för tre steg. HAV räknas inte som ett färdigt kort enligt tvåstegsmallen. Stockholms universitets teckenspråkslexikon är referensen för själva tecknet. Kontrollera handform, handens riktning och hela rörelsen före illustration. Spegelvänd aldrig ett tecken för att få det att passa bildytan.
 
 ## Gemensam design
 
