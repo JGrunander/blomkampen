@@ -28,6 +28,7 @@ const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerActive,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const [query,setQuery]=useState('');
+ const [soundQuery,setSoundQuery]=useState('');
  const [shareOpen,setShareOpen]=useState(false);
  const shareHeadingId = useId();
  const beginnerDescriptionId = useId();
@@ -57,7 +58,7 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerAct
  const showSignGroup = groups.signs.some(matches);
  const selected=(filter:WordFilter,value:WordFilter=draft)=>value.type==='multi'?value.selections.some(f=>sameMenuFilter(f,filter)):sameMenuFilter(value,filter);
  const label=(filter:WordFilter):string=>sameMenuFilter(filter,shuffleThemes)?text.themeMode:filter.type==='multi'?filter.selections.map(f=>label(f)).join(', '):options.find(o=>sameMenuFilter(o.filter,filter))?.label??text.all;
- const changeOpen=(value:boolean)=>{if(value){setQuery('');setShareOpen(false);setDraftSoundPlay(!!soundPlay);setDraftBeginner(showBeginner&&!!beginnerActive);setDraftSoundCustom(!!soundPlay&&!!soundCategories?.length);setDraftSoundCategories(soundPlay?[...(soundCategories??[])]:[]);setDraft(wordFilter);setCustom(!soundPlay&&wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
+ const changeOpen=(value:boolean)=>{if(value){setQuery('');setSoundQuery('');setShareOpen(false);setDraftSoundPlay(!!soundPlay);setDraftBeginner(showBeginner&&!!beginnerActive);setDraftSoundCustom(!!soundPlay&&!!soundCategories?.length);setDraftSoundCategories(soundPlay?[...(soundCategories??[])]:[]);setDraft(wordFilter);setCustom(!soundPlay&&wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
  const choose=(filter:MenuOption['filter'])=>{
   const isSign = (value: WordFilter) => groups.signs.some(option => sameMenuFilter(option.filter,value));
   if (isSign(filter)) {
@@ -82,7 +83,30 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerAct
   setDraft(next.length===0?{type:'all'}:next.length===1?next[0]:{type:'multi',selections:next});
  };
  const card=(option:MenuOption)=><CategoryChoice key={option.id} option={option} selected={selected(option.filter)} onChoose={()=>choose(option.filter)} />;
- const soundCategoryGrid = draftSoundPlay&&draftSoundCustom&&<div className="category-picker-grid mt-3" role="group" aria-label={soundCustomLabel}>{soundOptions.map(option=><button type="button" className="category-choice" key={soundCategorySelectionKey(option)} aria-pressed={draftSoundCategories.some(c=>soundCategorySelectionKey(c)===soundCategorySelectionKey(option))} onClick={()=>toggleSound(option)}><span className="category-choice-copy">{option.label}</span>{draftSoundCategories.some(c=>soundCategorySelectionKey(c)===soundCategorySelectionKey(option))&&<Check size={17} aria-hidden="true"/>}</button>)}</div>;
+ const renderCategorySearch=(value:string,onChange:(value:string)=>void)=>(
+  <label className="category-picker-search">
+   <Search size={18} aria-hidden="true"/>
+   <input type="search" aria-label={searchLabel} placeholder={searchLabel} value={value} onChange={event=>onChange(event.target.value)}/>
+  </label>
+ );
+ const visibleSoundOptions=soundOptions.filter(option=>normalize(option.label).includes(normalize(soundQuery)));
+ const soundCategoryGrid=draftSoundPlay&&draftSoundCustom&&(
+  <div className="mt-3">
+   {renderCategorySearch(soundQuery,setSoundQuery)}
+   <div className="category-picker-grid" role="group" aria-label={soundCustomLabel}>
+    {visibleSoundOptions.map(option=>{
+     const key=soundCategorySelectionKey(option);
+     const selected=draftSoundCategories.some(category=>soundCategorySelectionKey(category)===key);
+     return (
+      <button type="button" className="category-choice" key={key} aria-pressed={selected} onClick={()=>toggleSound(option)}>
+       <span className="category-choice-copy text-base font-bold">{option.label}</span>
+       {selected&&<Check size={17} aria-hidden="true"/>}
+      </button>
+     );
+    })}
+   </div>
+  </div>
+ );
  const signGroup = showSignGroup && (
    <section className="category-picker-all mt-3" aria-label={text.signs}>
       <h3 className="mb-1 text-sm font-semibold">{text.signs}</h3>
@@ -134,7 +158,7 @@ function CategoryPicker({signShareDefaults,reduced = false,soundPlay,beginnerAct
       {groups.gymnasium.map(option=><li key={option.id}>{option.label} ({text.gymnasium})</li>)}
      </ul>
     </aside>}
-    {custom&&<label className="category-picker-search"><Search size={18} aria-hidden="true"/><input type="search" aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={e=>setQuery(e.target.value)}/></label>}
+    {custom&&renderCategorySearch(query,setQuery)}
     {custom&&query.trim()&&!showSignGroup&&!menuGroupOrder.some(group=>group!=='signs'&&groups[group].some(matches))&&<p className="category-picker-empty">{language==='sv'?'Inga kategorier hittades.':'No categories found.'}</p>}
     {custom&&menuGroupOrder.filter(group=>groups[group].some(matches) && group!=='signs').map(group=><details className="category-picker-group" key={group} open={!!query.trim()||group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
      <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section&&matches(o)).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}</>:<div className="category-picker-grid">{groups[group].filter(matches).map(card)}</div>}
@@ -164,7 +188,7 @@ export function CategoryChoice({ option, selected, onChoose }: {
 }) {
  return <button type="button" className="category-choice" aria-pressed={selected} onClick={onChoose}>
   <span className="category-choice-copy">
-   <span><CategoryLabel label={option.label} categoryKey={option.filter.type==='category'?option.filter.categoryKey:undefined}/></span>
+   <span className="text-base font-bold"><CategoryLabel label={option.label} categoryKey={option.filter.type==='category'?option.filter.categoryKey:undefined}/></span>
    {option.example && <small>{option.example}</small>}
   </span>
   {selected && <Check size={17} aria-hidden="true"/>}
