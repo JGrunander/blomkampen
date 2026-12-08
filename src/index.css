@@ -2223,32 +2223,20 @@ button[data-undo-glow="true"] > svg {
     inset: -8px;
     border-radius: 50%;
   }
-  .word-game-shell .title-menu-group { row-gap: 2px; flex-shrink: 0; }
+  .word-game-shell .title-menu-group { row-gap: 0; flex-shrink: 0; }
   .word-game-shell .game-title-row {
-    /* Reserve the badge's own height rather than moving it into the title. */
     padding-top: max(10px, env(safe-area-inset-top));
   }
   .word-game-shell .game-title-row .game-info-badge {
-    width: 16px;
-    height: 16px;
-    transform: translate(0, calc(-100% - 2px));
-  }
-  /* Keep the keyboard focus indicator inside the badge at the viewport edge. */
-  .word-game-shell .game-title-row button.game-info-badge:focus-visible {
-    outline-width: 2px;
-    outline-offset: -2px;
+    display: none;
   }
   .word-game-shell[data-game-mode="word"] .game-title-row {
     --title-flower-size: clamp(29px, 9.5vw, 43px);
     --title-gap: 4px;
-    padding-top: max(10px, env(safe-area-inset-top));
     max-width: calc(100vw - 80px);
   }
-  .word-game-shell[data-game-mode="word"] .game-title-row .game-info-badge {
-    display: none;
-  }
-  /* Close the space left by the upward offset of the title block. */
-  .word-game-shell[data-game-mode="word"] .title-menu-group > .title-block {
+  /* Match the title's upward offset so the controls follow it in both modes. */
+  .word-game-shell .title-menu-group > .title-block {
     margin-block-end: -6px;
   }
   .word-game-shell[data-game-mode="word"] .menu-row:has(> [data-flag-style="crayon"]) > .language-flag-selector > button {
@@ -2352,12 +2340,6 @@ button.round-graphite:hover { background: #373841; color: white; }
 @media (max-width: 480px) and (orientation: portrait) {
   .word-game-shell .game-title-row :is(.size-magnifier svg, .teacher-flower-letter) {
     scale: .75;
-  }
-  .word-game-shell .game-title-row .game-info-badge { box-shadow: none; }
-  .word-game-shell .game-title-row .game-info-badge svg {
-    scale: .64;
-    border-radius: 50%;
-    box-shadow: 0 0 4px 1px rgb(35 158 255 / .35);
   }
   .word-game-shell[data-size-mode="auto"] .game-content:has([data-game-keyboard]) > [data-testid="flower-word-class"] {
     margin-block: 0;
