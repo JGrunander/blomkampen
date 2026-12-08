@@ -165,7 +165,7 @@ export async function speakText(
     };
     finishActiveSpeech = finish;
     const startVoice = (selectedVoice: SpeechSynthesisVoice, retried = false) => {
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(/^\p{Lu}$/u.test(text.trim()) ? text.trim().toLocaleLowerCase(selectedVoice.lang || undefined) : text);
     let started = false;
     utterance.onstart = () => { started = true; };
     utterance.voice = selectedVoice;
