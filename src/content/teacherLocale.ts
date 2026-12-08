@@ -612,12 +612,312 @@ const copy = {
   ],
 } as const;
 export type TeacherText = keyof typeof copy;
+// Finnish, Norwegian Bokmål and Danish, ordered consistently with nordicLanguages.
+const nordicLanguages = ['fi','nb','da'] as const;
+const nordicCopy = {
+  "hintDifficulty": [
+    "Vihjeiden vaikeusaste",
+    "Hintenes vanskelighetsgrad",
+    "Ledetrådenes sværhedsgrad"
+  ],
+  "easyHints": [
+    "Helpot vihjeet",
+    "Lette hint",
+    "Lette ledetråde"
+  ],
+  "hardHints": [
+    "Vaikeat vihjeet",
+    "Vanskelige hint",
+    "Svære ledetråde"
+  ],
+  "hintFallback": [
+    "Valinta välittyy oppilaille. Jos vaikea vihje puuttuu, käytetään helppoa vihjettä.",
+    "Valget følger elevlenken. Hvis et vanskelig hint mangler, brukes det lette.",
+    "Valget følger elevlinket. Hvis en svær ledetråd mangler, bruges den lette."
+  ],
+  "wrongGuesses": [
+    "Sallittuja virheitä sanaa kohti (1–12)",
+    "Tillatte feil per ord (1–12)",
+    "Tilladte fejl pr. ord (1–12)"
+  ],
+  "title": [
+    "Opettajan tila",
+    "Lærermodus",
+    "Lærertilstand"
+  ],
+  "intro": [
+    "Valitse sanat, jaa QR-koodi ja anna oppilaiden harjoitella heti.",
+    "Velg ord, del en QR-kode og la elevene øve med en gang.",
+    "Vælg ord, del en QR-kode, og lad eleverne øve med det samme."
+  ],
+  "ui": [
+    "Valikon kieli",
+    "Menyspråk",
+    "Menusprog"
+  ],
+  "back": [
+    "Takaisin pääpeliin",
+    "Tilbake til hovedspillet",
+    "Tilbage til hovedspillet"
+  ],
+  "lists": [
+    "Omat sanalistat",
+    "Mine ordlister",
+    "Mine ordlister"
+  ],
+  "new": [
+    "Luo sanalista",
+    "Opprett ordliste",
+    "Opret en ordliste"
+  ],
+  "empty": [
+    "Ei vielä sanalistoja.",
+    "Ingen ordlister ennå.",
+    "Ingen ordlister endnu."
+  ],
+  "local": [
+    "Listani tallennetaan tälle laitteelle. Siirrä ne viemällä varmuuskopio.",
+    "Listene lagres på denne enheten. Eksporter en sikkerhetskopi for å flytte dem.",
+    "Listerne gemmes på denne enhed. Eksportér en sikkerhedskopi for at flytte dem."
+  ],
+  "name": [
+    "Listan nimi",
+    "Listens navn",
+    "Listens navn"
+  ],
+  "wordLang": [
+    "Sanojen kieli",
+    "Ord på",
+    "Ord på"
+  ],
+  "hintLang": [
+    "Vihjeiden kieli",
+    "Hint på",
+    "Ledetråde på"
+  ],
+  "search": [
+    "Etsi valmiita sanoja ja vihjeitä",
+    "Finn eksisterende ord og hint",
+    "Find eksisterende ord og ledetråde"
+  ],
+  "choose": [
+    "Valitse tarkoitettu merkitys",
+    "Velg riktig betydning",
+    "Vælg den tilsigtede betydning"
+  ],
+  "add": [
+    "Lisää",
+    "Legg til",
+    "Tilføj"
+  ],
+  "paste": [
+    "Liitä sanasto",
+    "Lim inn gloser",
+    "Indsæt gloser"
+  ],
+  "format": [
+    "Yksi sana riville. Lisää vihje tai käännös yhtäläisyysmerkin (=), puolipisteen tai sarkaimen jälkeen.",
+    "Ett ord per linje. Legg til hint eller oversettelse etter =, semikolon eller tabulator.",
+    "Ét ord pr. linje. Tilføj ledetråd eller oversættelse efter =, semikolon eller tabulator."
+  ],
+  "import": [
+    "Lisää liitetyt sanat",
+    "Legg til innlimte ord",
+    "Tilføj indsatte ord"
+  ],
+  "word": [
+    "Sana",
+    "Ord",
+    "Ord"
+  ],
+  "hint": [
+    "Vihje",
+    "Hint",
+    "Ledetråd"
+  ],
+  "reading": [
+    "Pelin kirjoitusasu (kana)",
+    "Stavemåte i spillet (kana)",
+    "Stavemåde i spillet (kana)"
+  ],
+  "words": [
+    "Sanat ({n})",
+    "Ord ({n})",
+    "Ord ({n})"
+  ],
+  "edit": [
+    "Muokkaa",
+    "Rediger",
+    "Rediger"
+  ],
+  "duplicate": [
+    "Kopioi lista",
+    "Dupliser",
+    "Duplikér"
+  ],
+  "delete": [
+    "Poista",
+    "Slett",
+    "Slet"
+  ],
+  "save": [
+    "Tallenna sanalista",
+    "Lagre ordliste",
+    "Gem ordliste"
+  ],
+  "cancel": [
+    "Takaisin sanalistoihin",
+    "Tilbake til ordlistene",
+    "Tilbage til ordlisterne"
+  ],
+  "qr": [
+    "Tämän sanalistan QR-koodi",
+    "QR-kode for denne ordlisten",
+    "QR-kode til denne ordliste"
+  ],
+  "share": [
+    "Jaa sanalista",
+    "Del ordliste",
+    "Del ordliste"
+  ],
+  "copy": [
+    "Kopioi oppilaslinkki",
+    "Kopier elevlenke",
+    "Kopiér elevlink"
+  ],
+  "download": [
+    "Lataa QR-koodi",
+    "Last ned QR-kode",
+    "Download QR-kode"
+  ],
+  "print": [
+    "Tulosta",
+    "Skriv ut",
+    "Udskriv"
+  ],
+  "test": [
+    "Kokeile oppilasnäkymää",
+    "Test elevvisning",
+    "Test elevvisning"
+  ],
+  "snapshot": [
+    "Linkki sisältää tämän sanaversion ja toimii ilman opettajan laitetta. Jaa muokkauksen jälkeen uusi linkki.",
+    "Lenken inneholder denne versjonen av ordene og virker uten lærerens enhet. Del en ny lenke etter redigering.",
+    "Linket indeholder denne version af ordene og virker uden lærerens enhed. Del et nyt link efter redigering."
+  ],
+  "anonymous": [
+    "Harjoittele ilman oppilastiliä tai tulosten tallentamista.",
+    "Øv direkte uten elevkonto eller registrerte resultater.",
+    "Øv direkte uden elevkonto eller registrerede resultater."
+  ],
+  "export": [
+    "Vie varmuuskopio",
+    "Eksporter sikkerhetskopi",
+    "Eksportér sikkerhedskopi"
+  ],
+  "restore": [
+    "Tuo varmuuskopio",
+    "Importer sikkerhetskopi",
+    "Importér sikkerhedskopi"
+  ],
+  "saved": [
+    "Sanalista tallennettu.",
+    "Ordlisten er lagret.",
+    "Ordlisten er gemt."
+  ],
+  "copied": [
+    "Oppilaslinkki kopioitu.",
+    "Elevlenken er kopiert.",
+    "Elevlinket er kopieret."
+  ],
+  "storage": [
+    "Tallennus epäonnistui. Vie varmuuskopio ennen poistumista.",
+    "Kunne ikke lagre. Eksporter en sikkerhetskopi før du går ut.",
+    "Kunne ikke gemme. Eksportér en sikkerhedskopi, før du forlader siden."
+  ],
+  "emptyError": [
+    "Lisää vähintään yksi sana.",
+    "Legg til minst ett ord.",
+    "Tilføj mindst ét ord."
+  ],
+  "wordError": [
+    "Tarkista kirjoitusasu. Käytä valitun kielen merkkejä.",
+    "Kontroller stavemåten. Bruk tegn som finnes i det valgte språket.",
+    "Kontrollér stavningen. Brug tegn, der findes på det valgte sprog."
+  ],
+  "hintError": [
+    "Lisää vihje tai valitse valmis määritelmä.",
+    "Legg til et hint eller velg en eksisterende definisjon.",
+    "Tilføj en ledetråd, eller vælg en eksisterende definition."
+  ],
+  "readingError": [
+    "Kirjoita japaninkielinen vastaus hiraganalla tai katakanalla.",
+    "Skriv det japanske svaret med hiragana eller katakana.",
+    "Skriv det japanske svar med hiragana eller katakana."
+  ],
+  "tooMany": [
+    "Enintään 100 sanaa listassa.",
+    "Opptil 100 ord per liste.",
+    "Op til 100 ord pr. liste."
+  ],
+  "nameError": [
+    "Anna listalle nimi.",
+    "Gi listen et navn.",
+    "Giv listen et navn."
+  ],
+  "qrError": [
+    "QR-koodi on liian suuri. Lyhennä listaa tai jaa oppilaslinkki.",
+    "QR-koden er for stor. Forkort listen eller del elevlenken.",
+    "QR-koden er for stor. Forkort listen, eller del elevlinket."
+  ],
+  "invalid": [
+    "Linkki ei toimi. Pyydä opettajaltasi uusi linkki.",
+    "Denne lenken virker ikke. Be læreren om en ny.",
+    "Dette link virker ikke. Bed din lærer om et nyt."
+  ],
+  "loading": [
+    "Avataan sanoja…",
+    "Åpner ord…",
+    "Åbner ord…"
+  ],
+  "removeConfirm": [
+    "Poistetaanko tämä sanalista?",
+    "Slette denne ordlisten?",
+    "Slet denne ordliste?"
+  ],
+  "imported": [
+    "Sanat lisätty. Tarkista merkitykset ja vihjeet.",
+    "Ordene er lagt til. Kontroller betydninger og hint.",
+    "Ordene er tilføjet. Kontrollér betydninger og ledetråde."
+  ],
+  "copyFailed": [
+    "Valitse ja kopioi alla oleva linkki.",
+    "Marker og kopier lenken nedenfor.",
+    "Markér og kopiér linket nedenfor."
+  ],
+  "changeLanguage": [
+    "Vaihdetaanko sanojen kieli ja tyhjennetäänkö luonnos?",
+    "Endre ordspråk og tømme dette utkastet?",
+    "Skift ordsprog, og tøm dette udkast?"
+  ],
+  "hintChange": [
+    "Vaihdetaanko vihjeiden kieli? Omat vihjeet on kirjoitettava uudelleen.",
+    "Endre hintspråk? Egne hint må skrives inn på nytt.",
+    "Skift ledetrådssprog? Egne ledetråde skal indtastes igen."
+  ],
+  "scan": [
+    "Skannaa ja aloita harjoittelu",
+    "Skann og begynn å øve",
+    "Scan og begynd at øve"
+  ]
+} satisfies Record<TeacherText, [string,string,string]>;
 export function teacherText(
   language: ContentLanguage,
   key: TeacherText,
   n?: number,
 ) {
-  const text = language === "fi" && key === "title" ? "Opettajan tila" : copy[key][languages.indexOf(language)] ?? copy[key][languages.indexOf("en")];
+  const nordicIndex = (nordicLanguages as readonly ContentLanguage[]).indexOf(language);
+  const text = nordicIndex >= 0 ? nordicCopy[key][nordicIndex] : copy[key][languages.indexOf(language)];
   return text.replace("{n}", String(n ?? ""));
 }
 
