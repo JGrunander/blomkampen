@@ -1,7 +1,7 @@
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { WordGameDemo, wordGameDemoLabel } from './WordGameDemo';
+import { WordGameDemo, wordGameDemoLabel, demoMediaStatus } from './WordGameDemo';
 import type { ContentLanguage } from '@/content/validation';
 
 export type StartGame = 'word' | 'sound';
@@ -21,6 +21,8 @@ const copies: Record<string, Copy> = {
   ja: { title: 'なんさいですか？', description: 'はじめるゲームをえらぼう。カテゴリーのメニューでいつでもかえられるよ。', young: '7さいみまん', older: '7さいいじょう', soundHelp: 'きいて、えらぼう。やさしいあそびからはじめよう。', word: 'Blomkampen – かんたん', wordHelp: 'もじをえらんで、ことばをあてよう。', suggested: 'おすすめ', remember: 'このたんまつでゲームのえらびかたをおぼえる' },
   ko: { title: '몇 살인가요?', description: '시작할 게임을 골라요. 분류 메뉴에서 언제든 바꿀 수 있어요.', young: '7세 미만', older: '7세 이상', soundHelp: '듣고 골라요. 쉬운 놀이부터 시작해요.', word: 'Blomkampen – 쉬움', wordHelp: '글자를 골라 낱말을 맞혀요.', suggested: '추천해요', remember: '이 기기에서 선택한 게임 기억하기' },
 };
+
+export const underSevenLabel = (language: ContentLanguage) => copies[language].young;
 
 export function readStartChoice(): StartGame | null {
   try {
@@ -63,6 +65,12 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
       <Dialog.Content lang={language} className="fixed left-1/2 top-1/2 z-[21001] max-h-[90dvh] w-[min(94vw,720px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border-2 border-purple-100 bg-[#fffdf5] p-5 text-center text-purple-950 shadow-xl sm:p-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:[zoom:1.25] [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:max-h-[72dvh]">
         <Dialog.Title className="text-2xl font-black sm:text-3xl">{copy.title}</Dialog.Title>
         <Dialog.Description className="mx-auto mt-3 max-w-lg text-base leading-relaxed">{copy.description}</Dialog.Description>
+        <WordGameDemo language={language}>
+          <button type="button" className="mx-auto mt-4 flex min-h-14 w-full max-w-lg flex-col items-center justify-center rounded-xl border border-purple-300 bg-white px-4 py-3 font-bold text-purple-900 hover:bg-purple-50">
+            <span>▶ {wordGameDemoLabel(language)}</span>
+            <span className="text-sm font-normal">{demoMediaStatus(language)}</span>
+          </button>
+        </WordGameDemo>
         <div className="my-5 flex flex-wrap justify-center gap-3">
           <button type="button" aria-pressed={age === 'young'} onClick={() => setAge('young')} className="min-h-12 rounded-2xl border-2 border-purple-200 bg-white px-5 py-3 font-bold aria-pressed:border-purple-600 aria-pressed:bg-purple-100">{copy.young}</button>
           <button type="button" aria-pressed={age === 'older'} onClick={() => setAge('older')} className="min-h-12 rounded-2xl border-2 border-purple-200 bg-white px-5 py-3 font-bold aria-pressed:border-purple-600 aria-pressed:bg-purple-100">{copy.older}</button>
@@ -78,11 +86,7 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
             </button>;
           })}
         </div>
-        <WordGameDemo language={language}>
-          <button type="button" className="mt-4 min-h-11 rounded-xl border border-purple-300 bg-white px-4 py-2 font-bold text-purple-900 hover:bg-purple-50">
-            {wordGameDemoLabel(language)}
-          </button>
-        </WordGameDemo>
+
         <label className="mt-5 flex min-h-11 cursor-pointer items-center justify-center gap-3 text-sm font-semibold">
           <input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} className="h-5 w-5" />
           {copy.remember}
