@@ -16,9 +16,68 @@ const rows = {
  saveTitle: ['Spara dina listor','Save your lists','Сачувај своје спискове','Listen speichern','Guardar las listas','保存列表','リストを保存する','목록 저장하기','Conserver vos listes'],
  save: ['Listorna sparas i webbläsaren på den här enheten. Använd export och import för säkerhetskopia eller för att flytta listor till en annan enhet. Lärarläget synkar inte listorna automatiskt mellan enheter.','Lists are saved in the browser on this device. Use export and import for a backup or to move lists to another device. Teacher mode does not automatically sync lists between devices.','Спискови се чувају у прегледачу на овом уређају. Користи извоз и увоз за резервну копију или пренос на други уређај. Нема аутоматске синхронизације између уређаја.','Listen werden im Browser auf diesem Gerät gespeichert. Nutze Export und Import zur Sicherung oder Übertragung auf ein anderes Gerät. Listen werden nicht automatisch zwischen Geräten synchronisiert.','Las listas se guardan en el navegador de este dispositivo. Usa exportar e importar para hacer una copia o trasladarlas a otro dispositivo. No se sincronizan automáticamente entre dispositivos.','列表保存在当前设备的浏览器中。可以导出备份，再导入到其他设备。教师模式不会自动在设备之间同步列表。','リストはこの端末のブラウザーに保存されます。エクスポートとインポートでバックアップや別の端末への移動ができます。端末間で自動的には同期されません。','목록은 이 기기의 브라우저에 저장돼요. 내보내기와 가져오기로 백업하거나 다른 기기로 옮길 수 있어요. 기기 간에 자동으로 동기화되지는 않아요.','Les listes sont enregistrées dans le navigateur de cet appareil. Utilisez l’export et l’import pour les sauvegarder ou les transférer. Elles ne sont pas synchronisées automatiquement entre appareils.'],
 } satisfies Record<string, string[]>;
+const nordicLanguages: readonly ContentLanguage[] = ['fi','nb','da'];
+const nordicCopy = {
+  "title": [
+    "Tietoa opettajan tilasta",
+    "Om lærermodus",
+    "Om lærertilstanden"
+  ],
+  "open": [
+    "Avaa opettajan tila",
+    "Åpne lærermodus",
+    "Åbn lærertilstanden"
+  ],
+  "intro": [
+    "Luo sanalista, jotta oppilaat voivat harjoitella juuri näitä sanoja Blomkampenissa.",
+    "Lag en ordliste slik at elevene kan øve på akkurat disse ordene i Blomkampen.",
+    "Opret en ordliste, så eleverne kan øve netop disse ord i Blomkampen."
+  ],
+  "createTitle": [
+    "Luo sanalista",
+    "Opprett en ordliste",
+    "Opret en ordliste"
+  ],
+  "create": [
+    "Nimeä lista ja valitse sanojen ja vihjeiden kielet. Valitse pelin sanoja tai kirjoita omat sanat ja vihjeet. Tarkista sanat ennen jakamista.",
+    "Gi listen et navn og velg språk for ord og hint. Velg ord fra spillet eller skriv inn egne ord og hint. Kontroller ordene før deling.",
+    "Giv listen et navn, og vælg sprog for ord og ledetråde. Vælg ord fra spillet, eller skriv dine egne ord og ledetråde. Kontrollér ordene før deling."
+  ],
+  "settingsTitle": [
+    "Mukauta harjoitusta",
+    "Tilpass øvelsen",
+    "Tilpas øvelsen"
+  ],
+  "settings": [
+    "Valitse sallittujen virheiden määrä ja helpot tai vaikeat vihjeet. Asetukset välittyvät jaetun listan mukana. Jos vaikea vihje puuttuu, käytetään helppoa vihjettä.",
+    "Velg antall tillatte feil og lette eller vanskelige hint. Innstillingene følger den delte listen. Hvis et vanskelig hint mangler, brukes det lette.",
+    "Vælg antallet af tilladte fejl og lette eller svære ledetråde. Indstillingerne følger med den delte liste. Hvis en svær ledetråd mangler, bruges den lette."
+  ],
+  "shareTitle": [
+    "Jaa QR-koodi tai linkki",
+    "Del en QR-kode eller lenke",
+    "Del via QR-kode eller link"
+  ],
+  "share": [
+    "Oppilaat avaavat QR-koodin tai linkin ja pelaavat ilman oppilastiliä. Linkin voi käyttää uudelleen, ja se sisältää listan jakamishetkellä. Jos muokkaat listaa, jaa uusi linkki tai QR-koodi.",
+    "Elevene åpner QR-koden eller lenken og spiller uten elevkonto. Lenken kan brukes igjen og inneholder listen slik den var da den ble delt. Del en ny lenke eller QR-kode etter endringer.",
+    "Eleverne åbner QR-koden eller linket og spiller uden elevkonto. Linket kan bruges igen og indeholder listen, som den var ved delingen. Del et nyt link eller en ny QR-kode efter ændringer."
+  ],
+  "saveTitle": [
+    "Tallenna listasi",
+    "Lagre listene dine",
+    "Gem dine lister"
+  ],
+  "save": [
+    "Listat tallennetaan tämän laitteen selaimeen. Vie ja tuo listoja varmuuskopiointia tai toiseen laitteeseen siirtämistä varten. Opettajan tila ei synkronoi listoja automaattisesti laitteiden välillä.",
+    "Listene lagres i nettleseren på denne enheten. Eksporter og importer for sikkerhetskopiering eller for å flytte listene til en annen enhet. Lærermodus synkroniserer ikke listene automatisk mellom enheter.",
+    "Listerne gemmes i browseren på denne enhed. Brug eksport og import til sikkerhedskopiering eller til at flytte lister til en anden enhed. Lærertilstanden synkroniserer ikke automatisk lister på tværs af enheder."
+  ]
+} satisfies Record<keyof typeof rows,[string,string,string]>;
 export function teacherInfo(language: ContentLanguage): InfoCopy & { open: string } {
  const index = languages.indexOf(language);
- const t = (key: keyof typeof rows) => rows[key][index] ?? rows[key][languages.indexOf('en')];
+ const nordicIndex = nordicLanguages.indexOf(language);
+ const t = (key: keyof typeof rows) => nordicIndex >= 0 ? nordicCopy[key][nordicIndex] : rows[key][index];
  return { title: t('title'), back: (aboutGame[language] ?? aboutGame.en).back, open: t('open'), intro: t('intro'), sections: [
   [t('createTitle'),t('create')], [t('settingsTitle'),t('settings')], [t('shareTitle'),t('share')], [t('saveTitle'),t('save')],
  ] };
