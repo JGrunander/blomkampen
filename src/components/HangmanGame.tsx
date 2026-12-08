@@ -1541,10 +1541,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               <span aria-hidden="true" className="size-magnifier"><Search strokeWidth={3} /></span>
             </Button>
             </span>
-            <GameAbout soundPlay={soundPlay} language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
+            <GameAbout studentView={sharedExercise || !!sharedEdition} soundPlay={soundPlay} language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
 
 
-            {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
+            {!sharedExercise && !sharedEdition ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <span aria-hidden="true" className="header-size-control invisible" />}
           </div>
           {smallScreen && sizePanel}
         </motion.div>
@@ -1893,6 +1893,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   />
                 )}
                 <FlowerDisplay
+                  potControl={isSignAlphabet && toddlerInputMode && (
+                    <SignRoundBack key={toddlerInputMode} drag={toddlerInputMode === "drag"} label={toddlerInputMode === "drag" ? gameText(language, "Byt till tangentbord", "Switch to keyboard", "Пређи на тастатуру") : gameText(language, "Byt till dra och släpp", "Switch to drag and drop", "Пређи на превлачење")}
+                      onBack={() => setToddlerInputMode(mode => mode === "drag" ? "keyboard" : "drag")} />
+                  )}
                   language={language}
                   wrongGuesses={withoutFailure ? 0 : (isSignCategory || canonicalCategory === "Babblarna") ? wrongGuesses : toddlerMode ? 0 : wrongGuesses}
                   maxWrong={withoutFailure ? 6 : maxWrongGuesses}
@@ -1965,10 +1969,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           {/* Game Content */}
           <div className="game-area relative flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
             {((isGeographyQuestion && !isCityQuestion && geographyViewMode === null) || (dragEligible && !isSignAlphabet && toddlerInputMode === null)) && newWordControl}
-            {isSignAlphabet && toddlerInputMode && (
-              <SignRoundBack key={toddlerInputMode} drag={toddlerInputMode === "drag"} label={toddlerInputMode === "drag" ? gameText(language, "Byt till tangentbord", "Switch to keyboard", "Пређи на тастатуру") : gameText(language, "Byt till dra och släpp", "Switch to drag and drop", "Пређи на превлачење")}
-                onBack={() => setToddlerInputMode(mode => mode === "drag" ? "keyboard" : "drag")} />
-            )}
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
             {isGeographyQuestion && !isCityQuestion && geographyViewMode === null ? (
               <div className="flex flex-col items-center gap-4 py-8">

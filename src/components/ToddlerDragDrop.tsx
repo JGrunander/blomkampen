@@ -266,10 +266,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
         })}
       </div>
 
-      {/* Instruction */}
-      <p className="text-base sm:text-xl md:text-2xl text-foreground font-extrabold text-center drop-shadow-[0_0_6px_rgba(251,191,36,0.4)]" style={{ fontFamily: "'Baloo 2', cursive" }}>
-        {gameText(language, "Håll inne och dra bokstaven till rutan!", "Hold and drag the letter to the box!", "Држи и превуци слово у поље!")}
-      </p>
+
 
       {/* Keyboard - identical layout to Keyboard.tsx */}
       {(!allSlotsFilled || newWordControl) && (
@@ -315,7 +312,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
             {!allSlotsFilled && (
               <div
                 ref={keyboardRef}
-                data-drag-keys=""
+                data-drag-keys="" style={{ "--row-length": Math.max(1, ...rows.map(row => row.length)) } as React.CSSProperties}
                 className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${alphabetRound ? "!pt-4 sm:!pt-6 " : ""}${
                   isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
                 }`}

@@ -9,6 +9,7 @@ const flowerTypes: FlowerType[] = ["classic", "sunflower", "tulip", "rose", "dai
 const potTypes: PotType[] = ["terracotta", "blue", "green", "purple", "gold"];
 
 interface FlowerDisplayProps {
+  potControl?: React.ReactNode;
   language?: ContentLanguage;
   wrongGuesses: number;
   maxWrong: number;
@@ -89,7 +90,7 @@ const getPotColors = (type: PotType): { main: string; rim: string } => {
   return colors[type];
 };
 
-const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, sad = false, scale = 1, flowerType = "classic", potType = "terracotta", onFlowerTypeChange, onPotTypeChange, language = 'sv' }: FlowerDisplayProps) => {
+const FlowerDisplay = ({ potControl, wrongGuesses, maxWrong, gameWon, sad = false, scale = 1, flowerType = "classic", potType = "terracotta", onFlowerTypeChange, onPotTypeChange, language = 'sv' }: FlowerDisplayProps) => {
   const reduceMotion = useSystemReducedMotion();
   const petalsToShow = maxWrong - wrongGuesses;
   
@@ -141,7 +142,13 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, sad = false, scale = 1
         height: `${256 * scale}px` 
       }}
     >
-      {/* Pot - clickable */}
+      {/* The rim covers the top 8 of the 64 pot units. */}
+      {potControl && (
+        <div className="absolute bottom-0 z-30 flex items-center justify-center pointer-events-none"
+          style={{ width: 80 * scale, height: 56 * scale }}>
+          {potControl}
+        </div>
+      )}
       <div 
         className="absolute bottom-0 rounded-b-2xl rounded-t-lg shadow-soft transition-colors duration-300"
         style={{ 
@@ -165,7 +172,7 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, sad = false, scale = 1
         aria-label={appearanceLabels[language].pot}
         onClick={handlePotClick}
         className="absolute bottom-0 z-20 appearance-none border-0 bg-transparent p-0 rounded-lg cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-        style={{ width: `${96 * scale}px`, height: `${72 * scale}px` }}
+        style={{ width: 96 * scale, height: (potControl ? 16 : 72) * scale, bottom: potControl ? 56 * scale : 0 }}
       />}
       
       {/* Stem */}
