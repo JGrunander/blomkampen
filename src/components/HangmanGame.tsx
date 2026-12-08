@@ -2,7 +2,7 @@ import RoundWordActions from "@/components/RoundWordActions";
 import SignRoundBack from "./SignRoundBack";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { cancelSpeech } from "@/utils/speechHelper";
-import GameStartChoice from './GameStartChoice';
+import GameStartChoice, { underSevenLabel } from './GameStartChoice';
 import {useClueTitleWidth} from '@/hooks/useClueTitleWidth';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
@@ -1566,6 +1566,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 </div>
               <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] max-h-[65dvh] overflow-y-auto -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
 {mobileGameSettingsOpen && <GameTools language={language} canTeach={!sharedExercise && !sharedEdition} onActiveChange={setToolActive} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}
+{mobileGameSettingsOpen && !sharedExercise && !sharedEdition && soundPlayEligible && <button type="button" className="category-picker-trigger" onClick={() => {
+  if (pilotMode) handleLanguageChange(language);
+  setSoundCategorySelections([]);
+  setSoundCategory(undefined);
+  setSoundPlaySelected(true);
+  setPracticePickerOpen(true);
+}}>{underSevenLabel(language)}</button>}
 {mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} reduced={!!sharedEdition} onSelect={target => {
                 setPracticePickerOpen(false);
                 setMobileGameSettingsOpen(false);
