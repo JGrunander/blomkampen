@@ -2,7 +2,7 @@
  * existing bag and never repeats the most recently displayed target.
  */
 import { shuffled } from "./soundRoundQueue";
-import type {BeginnerLevel,BeginnerRound} from "./beginnerThreeLevelPolicy";
+import { assertCandidate, type BeginnerLevel, type BeginnerRound } from "./beginnerThreeLevelPolicy";
 export type BeginnerBanks = Record<BeginnerLevel,readonly BeginnerRound[]>;
 export type BeginnerBag = Readonly<{order:readonly number[];next:number;deferred?:readonly number[]}>;
 export type BeginnerSession = Readonly<{
@@ -50,8 +50,21 @@ function take(bag:BeginnerBag,bank:readonly BeginnerRound[],last:string|null,ran
  }
  throw new Error("Insufficient distinct beginner targets to avoid immediate repetition");
 }
+/** Only complete reviewed levels may be exposed; zero means inactive. */
+export function activeBeginnerLevels(banks:BeginnerBanks):readonly BeginnerLevel[] {
+ return levels.filter(level=>banks[level].length===50);
+}
 export function newBeginnerSession(banks:BeginnerBanks,random:()=>number=Math.random):BeginnerSession {
- for(const level of levels)if(banks[level].length!==50)throw new Error(level+" must have 50 exercises");
+ for(const level of levels) {
+  const bank=banks[level];
+  if(bank.length!==50 && !(level!=="easy" && bank.length===0))
+   throw new Error(level+" must have 50 exercises or be inactive");
+  if(new Set(bank.map(row=>norm(row.word))).size!==bank.length)
+   throw new Error(level+" contains duplicate targets");
+  if(bank.some(row=>row.level!==level || row.prefilledFirst!==(level==="easy")))
+   throw new Error(level+" has mismatched level support");
+  bank.forEach(assertCandidate);
+ }
  const bags:Record<BeginnerLevel,BeginnerBag>={
   easy:{order:shuffle(banks.easy.length,random),next:0},
   medium:{order:shuffle(banks.medium.length,random),next:0},
@@ -64,6 +77,7 @@ export function beginnerCurrent(session:BeginnerSession,banks:BeginnerBanks):Beg
  return banks[session.level][session.current];
 }
 export function beginnerAdvance(session:BeginnerSession,banks:BeginnerBanks,level:BeginnerLevel=session.level,random:()=>number=Math.random):BeginnerSession {
+ if(banks[level].length!==50)throw new Error("Inactive beginner level: "+level);
  const previous=beginnerCurrent(session,banks).word;
  const chosen=take(session.bags[level],banks[level],previous,random);
  return {level,bags:{...session.bags,[level]:chosen.bag},current:chosen.index,priorWord:previous,suppressedBoundaryCollisions:session.suppressedBoundaryCollisions+chosen.skipped};
