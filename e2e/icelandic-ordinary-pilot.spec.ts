@@ -19,9 +19,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(514);
+    expect(bank).toHaveLength(518);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 514 : 444);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 518 : 448);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -181,6 +181,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
 const reviewedCategories = [
   {name:'clothing', category:'Kläder', ids:['is.ordinary.07.17','is.ordinary.19.12']},
   {name:'school', category:'Skola', ids:['is.ordinary.02.20','is.ordinary.02.22']},
+  {name:'school technology', category:'Skola', ids:['is.ordinary.23.01','is.ordinary.23.02','is.ordinary.23.03','is.ordinary.23.04']},
   {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
   {name:'food-plural', category:'Mat', ids:['is.grammar.33.15'], onlyIcelandic:true},
 ];
@@ -262,6 +263,12 @@ for (const {name,category,ids,onlyIcelandic} of reviewedCategories) for (const {
       if(await settings.getAttribute('aria-expanded') === 'true') await settings.click();
       const keyboard = page.locator('[data-game-keyboard]');
       for(const letter of new Set(answer)) await keyboard.getByRole('button',{name:letter,exact:true}).click();
+      if (ids.length - remaining.size === 2) {
+        const challenge = page.getByRole('dialog',{name:'3 rätt i rad!'});
+        await expect(challenge).toBeVisible();
+        await challenge.getByRole('button',{name:'Fortsätt spela',exact:true}).click();
+        await expect(challenge).toBeHidden();
+      }
       await expect(dialog.getByText(answer,{exact:true})).toBeVisible();
       await dialog.getByRole('button',{name:'Nästa',exact:true}).click();
       await expect(dialog).toBeHidden();
