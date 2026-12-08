@@ -7,7 +7,7 @@ export type Candidate = {
   clue: string;
   incorrectKeys: readonly [string, string];
 };
-export type BeginnerRound = Candidate & {level: BeginnerLevel; prefilledFirst: boolean};
+export type BeginnerRound = Candidate & {level: BeginnerLevel; prefilledFirst: boolean; spokenAnswer?: string};
 const norm = (word: string) => word.normalize("NFC").toLocaleUpperCase();
 
 export function assertCandidate(candidate: Candidate): void {
