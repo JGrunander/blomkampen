@@ -31,6 +31,27 @@ function adaptIcelandicOrdinarySourceRows(rows) {
   });
 }
 
+const schoolTechnologySourcePath = 'content/source/icelandic-23.json';
+const reviewedSchoolTechnologyNumber = {
+  'is.ordinary.23.01': 'singular',
+  'is.ordinary.23.02': 'singular',
+  'is.ordinary.23.03': 'singular',
+  'is.ordinary.23.04': 'plural',
+};
+
+const reviewedSchoolTechnologySource = {
+  sourcePath: schoolTechnologySourcePath,
+  rows: require('../' + schoolTechnologySourcePath).rows
+    .filter(row => Object.hasOwn(reviewedSchoolTechnologyNumber, row.entryId))
+    .map(row => {
+      const number = reviewedSchoolTechnologyNumber[row.entryId];
+      if (row.grammaticalNumber !== `${number}-review-required`) {
+        throw new Error(`School technology source number changed: ${row.entryId}`);
+      }
+      return { ...row, grammaticalNumber: number };
+    }),
+};
+
 const baseFormLabels = Object.freeze({
   sv: 'Grundform', en: 'Base form', sr: 'Основни облик', de: 'Grundform', es: 'Forma básica',
   'zh-Hans': '基本形式', ja: '基本形', ko: '기본형', fr: 'Forme de base', fi: 'Perusmuoto',
@@ -98,4 +119,5 @@ module.exports = {
   adaptIcelandicOrdinarySourceRows,
   adaptLegacyNounPluralSource,
   nounNominativeSingularInstructions,
+  reviewedSchoolTechnologySource,
 };
