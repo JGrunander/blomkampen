@@ -1948,23 +1948,23 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandicSchoolTechnologyFinal20261208",
+    "latestCheckpoint": "icelandicFourVerbs20261208",
     "latestVerifiedRun": {
-      "id": "icelandicFoodSchoolProduction20261208",
+      "id": "icelandicSchoolTechnologyFinalProduction20261208",
       "label": "Stora arbetslistan – xx:16",
-      "date": "2026-12-08T17:32:57.000Z",
-      "baseCommit": "2c3f87f7775f6770cdf4459e2eeb45e4fa22bd7e",
-      "commit": "0e4840b22e3c92ca32cce63ddb6ada4346084987",
+      "date": "2026-12-08T19:35:59.000Z",
+      "baseCommit": "db7c0fa2f159db9805cac809dfb11510bbb988b4",
+      "commit": "f5e34d935c2e8c80cd515d4e210fb37e42a16140",
       "stage": "production-verified",
       "complete": false,
       "source": "docs/content-review/icelandic-ordinary-swedish-links.json",
-      "scope": "Sex isländska och sex svenska grundord samt två isländska pluralövningar i Mat och Skola. Samtliga 44 produktionsprov i run 48116234800, jobb 147654273682, passerade med samma SHA före och efter och alla 14 ID på huvud- och delningssidan. Granskade ledtrådspar finns i respektive tidigare granskningsrad.",
+      "scope": "Åtta isländska och åtta svenska grundord i Skola. Samtliga 52 produktionsprov i körning 48140091288, jobb 147739029207, passerade på huvud- och delningssidan med samma fulla SHA före och efter. Den isländska banken har 464 grundord och 72 grammatikövningar.",
       "newEntries": 8,
       "reviewedPairs": 0,
-      "publishedIcelandicEntries": 528,
-      "next": "Färdigställ återstående åtta källord i Skola. Fysisk iPad och akustisk uppläsning återstår till slutproven."
+      "publishedIcelandicEntries": 536,
+      "next": "Koppla in de fyra redan författade verben från #378/#385. Fysisk iPad och akustisk uppläsning följs i slutproven."
     },
-    "next": "Färdigställ sammanhållen QA och verifiera Mat och Skola på båda spelytorna före produktionsbokföring.",
+    "next": "Kontrollera GitHub Actions på exakt kandidat och provspela den publicerade ordkön i båda riktningarna efter integration. Fysisk iPad och akustisk uppläsning följs i slutproven.",
     "checkpoints": {
       "icelandicHardLevels20261206": {
         "id": "icelandicHardLevels20261206",
@@ -2960,6 +2960,35 @@
         "reviewedPairs": 104,
         "publishedIcelandicEntries": 536,
         "next": "Slutför GitHub-kontrollerna på exakt kandidat och provspela den publicerade ordkön i båda riktningarna. Fysisk iPad och akustisk uppläsning följs i slutproven."
+      },
+      "icelandicSchoolTechnologyFinalProduction20261208": {
+        "id": "icelandicSchoolTechnologyFinalProduction20261208",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-08T19:35:59.000Z",
+        "baseCommit": "db7c0fa2f159db9805cac809dfb11510bbb988b4",
+        "commit": "f5e34d935c2e8c80cd515d4e210fb37e42a16140",
+        "stage": "production-verified",
+        "complete": false,
+        "source": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "scope": "Åtta isländska och åtta svenska grundord i Skola. Samtliga 52 produktionsprov i körning 48140091288, jobb 147739029207, passerade på huvud- och delningssidan med samma fulla SHA före och efter. Den isländska banken har 464 grundord och 72 grammatikövningar.",
+        "newEntries": 8,
+        "reviewedPairs": 0,
+        "publishedIcelandicEntries": 536,
+        "next": "Koppla in de fyra redan författade verben från #378/#385. Fysisk iPad och akustisk uppläsning följs i slutproven."
+      },
+      "icelandicFourVerbs20261208": {
+        "id": "icelandicFourVerbs20261208",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-08T20:22:49.596Z",
+        "baseCommit": "f5e34d935c2e8c80cd515d4e210fb37e42a16140",
+        "stage": "activation-candidate",
+        "complete": false,
+        "source": "docs/content-review/icelandic-four-action-verbs-2026-12-08.md",
+        "scope": "Fyra befintliga isländska infinitiver och fyra svenska ordposter har kopplats till Handlingar, med 52 individuellt granskade ledtrådspar. Kandidaten behåller 468 isländska grundord och 72 grammatikövningar.",
+        "newEntries": 0,
+        "reviewedPairs": 52,
+        "publishedIcelandicEntries": 540,
+        "next": "Kontrollera GitHub Actions på exakt kandidat och provspela den publicerade ordkön i båda riktningarna efter integration. Fysisk iPad och akustisk uppläsning följs i slutproven."
       }
     }
   },

@@ -15,6 +15,9 @@ const grammarSources = [
   },
   require('../content/source/icelandic-food-plurals-grammar-20261208.json'),
 );
+// These past-tense exercises need a separate review of their inherited clue text.
+const deferredVerbExercises = new Set(['is.grammar.16.09', 'is.grammar.16.10', 'is.grammar.16.12']);
+
 const icelandicAlphabet = require('../content/source/icelandic-07.json').alphabet;
 const baseLevels = require('../src/content/word-levels.json');
 const icelandicPilotExpansion = require('../src/content/word-levels-icelandic-pilot-expansion.json');
@@ -121,7 +124,8 @@ function buildIcelandicOrdinaryPilot(catalogue) {
   const stagedEntries = proposals.additions.map(({after}) => after);
   const stagedIds = new Set(stagedEntries.map(entry => entry.entryId));
   const grammarEntries = grammarSources.flatMap(grammarSource => {
-    const runtimeRows = grammarSource.rows.filter(row => stagedIds.has(row.baseEntryId ?? row.sourceEntryId));
+    const runtimeRows = grammarSource.rows.filter(row =>
+      stagedIds.has(row.baseEntryId ?? row.sourceEntryId) && !deferredVerbExercises.has(row.entryId));
     const runtimeGrammarSource = {
       ...grammarSource,
       rows: runtimeRows,

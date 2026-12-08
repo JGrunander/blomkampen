@@ -4,79 +4,81 @@ import * as Dialog from '@radix-ui/react-dialog';
 import type { ContentLanguage } from '@/content/validation';
 import { aboutGame } from '@/content/aboutGame';
 import { SOUND_DEMO_STEP_MS, soundDemoCaptions } from '@/content/soundDemoCaptions';
+import { overviewGuide } from '@/content/overviewGuide';
+import { cancelSpeech, speakText } from '@/utils/speechHelper';
 
 // The original MP4s have a video track only. Do not label them as dubbed or subtitled.
 const mediaCopy = {
   "sv": [
     "Se hur Blomkampen fungerar",
     "Svenskt original · utan berättarröst",
-    "Lokaliserad animation · utan berättarröst",
+    "Lokaliserad animation · ingen inspelad berättarröst",
     "Originalfilmen är på svenska. Berättarröst och undertexter saknas ännu."
   ],
   "en": [
     "See how Blomkampen works",
     "Swedish original · no narration",
-    "Localised animation · no narration",
+    "Localised animation · no recorded narration",
     "The original video is in Swedish. Narration and subtitles are not available yet."
   ],
   "fi": [
     "Katso, miten Blomkampen toimii",
     "Ruotsinkielinen alkuperäinen · ei kertojaääntä",
-    "Käännetty animaatio · ei kertojaääntä",
+    "Käännetty animaatio · ei tallennettua kertojaääntä",
     "Alkuperäinen video on ruotsinkielinen. Kertojaääntä ja tekstitystä ei vielä ole."
   ],
   "nb": [
     "Se hvordan Blomkampen fungerer",
     "Svensk original · uten fortellerstemme",
-    "Lokalisert animasjon · uten fortellerstemme",
+    "Lokalisert animasjon · uten innspilt fortellerstemme",
     "Originalfilmen er på svensk. Fortellerstemme og undertekster mangler foreløpig."
   ],
   "da": [
     "Se, hvordan Blomkampen fungerer",
     "Svensk original · uden fortællerstemme",
-    "Lokaliseret animation · uden fortællerstemme",
+    "Lokaliseret animation · uden indtalt fortællerstemme",
     "Originalfilmen er på svensk. Fortællerstemme og undertekster mangler endnu."
   ],
   "de": [
     "So funktioniert Blomkampen",
     "Schwedisches Original · ohne Sprecherstimme",
-    "Lokalisierte Animation · ohne Sprecherstimme",
+    "Lokalisierte Animation · ohne aufgenommene Sprecherstimme",
     "Das Originalvideo ist auf Schwedisch. Sprecherstimme und Untertitel fehlen noch."
   ],
   "fr": [
     "Découvre Blomkampen",
     "Version originale suédoise · sans narration",
-    "Animation localisée · sans narration",
+    "Animation localisée · sans narration enregistrée",
     "La vidéo originale est en suédois. La narration et les sous-titres ne sont pas encore disponibles."
   ],
   "es": [
     "Descubre cómo funciona Blomkampen",
     "Original en sueco · sin narración",
-    "Animación localizada · sin narración",
+    "Animación localizada · sin narración grabada",
     "El vídeo original está en sueco. La narración y los subtítulos aún no están disponibles."
   ],
   "sr": [
     "Погледај како ради Blomkampen",
     "Шведски оригинал · без нарације",
-    "Локализована анимација · без нарације",
+    "Локализована анимација · без снимљене нарације",
     "Оригинални видео је на шведском. Нарација и титлови још нису доступни."
   ],
   "zh-Hans": [
     "看看 Blomkampen 怎么玩",
     "瑞典语原版 · 无旁白",
-    "本地化动画 · 无旁白",
+    "本地化动画 · 无录制旁白",
     "原版视频为瑞典语。目前尚无旁白和字幕。"
   ],
   "ja": [
     "Blomkampen の遊び方",
     "スウェーデン語の原版・ナレーションなし",
-    "翻訳したアニメーション・ナレーションなし",
+    "翻訳したアニメーション・録音したナレーションなし",
     "元の動画はスウェーデン語です。ナレーションと字幕はまだありません。"
   ],
   "ko": [
     "Blomkampen 하는 방법",
     "스웨덴어 원본 · 내레이션 없음",
-    "현지화 애니메이션 · 내레이션 없음",
+    "현지화 애니메이션 · 녹음된 내레이션 없음",
     "원본 영상은 스웨덴어입니다. 내레이션과 자막은 아직 없습니다."
   ]
 } satisfies Record<ContentLanguage,[string,string,string,string]>;
@@ -341,10 +343,68 @@ const soundDemoCopy: Record<ContentLanguage | 'is' | 'it' | 'uk', string[]> = {
   ]
 };
 const soundCopy = (language: ContentLanguage) => [soundPlayDisplayName(language), ...soundDemoCopy[language].slice(1)];
-function LocalSoundDemo({language}: {language: ContentLanguage}) {
+// Optional device-voice preview only. Recorded, independently reviewed audio remains a
+// separate production asset; this feature never labels the device voice as a recording.
+const playbackCopy = {
+ sv:["Pausa","Spela","Spela från början","Berättarröst från enheten","Enhetens röst kunde inte spelas. Du kan fortsätta utan röst."],
+ en:["Pause","Play","Play from the beginning","Narration using the device voice","The device voice could not play. You can continue without narration."],
+ fi:["Tauko","Toista","Toista alusta","Kerronta laitteen äänellä","Laitteen ääntä ei voitu toistaa. Voit jatkaa ilman kerrontaa."],
+ nb:["Pause","Spill av","Spill fra starten","Fortellerstemme fra enheten","Enhetsstemmen kunne ikke spilles av. Du kan fortsette uten fortellerstemme."],
+ da:["Pause","Afspil","Afspil fra begyndelsen","Fortællerstemme fra enheden","Enhedens stemme kunne ikke afspilles. Du kan fortsætte uden fortællerstemme."],
+ de:["Pause","Abspielen","Von Anfang an abspielen","Erzählung mit der Gerätestimme","Die Gerätestimme konnte nicht abgespielt werden. Du kannst ohne Erzählung fortfahren."],
+ fr:["Pause","Lire","Reprendre depuis le début","Narration avec la voix de l’appareil","La voix de l’appareil n’a pas pu être lue. Tu peux continuer sans narration."],
+ es:["Pausa","Reproducir","Reproducir desde el principio","Narración con la voz del dispositivo","No se pudo reproducir la voz del dispositivo. Puedes continuar sin narración."],
+ sr:["Пауза","Пусти","Пусти од почетка","Нарација гласом уређаја","Глас уређаја није могао да се репродукује. Можеш да наставиш без нарације."],
+ "zh-Hans":["暂停","播放","从头播放","使用设备语音旁白","无法播放设备语音。你可以继续观看无旁白版本。"],
+ ja:["一時停止","再生","最初から再生","端末の音声によるナレーション","端末の音声を再生できませんでした。ナレーションなしで続けられます。"],
+ ko:["일시 정지","재생","처음부터 재생","기기 음성으로 내레이션 듣기","기기 음성을 재생할 수 없어요. 내레이션 없이 계속 볼 수 있어요."]
+} satisfies Record<ContentLanguage, readonly [string,string,string,string,string]>;
+
+export function LocalSoundDemo({language}: {language: ContentLanguage}) {
  const c = soundCopy(language);
+ const [pause,play,replay,deviceVoice,voiceUnavailable] = playbackCopy[language];
  const [step, setStep] = useState(0);
- useEffect(() => { if(step >= 5) return; const timer = setTimeout(() => setStep(s => s + 1), SOUND_DEMO_STEP_MS); return () => clearTimeout(timer); }, [step]);
+ const [playing,setPlaying] = useState(true);
+ const [narration,setNarration] = useState(false);
+ const [voiceFailed,setVoiceFailed] = useState(false);
+ const [restart,setRestart] = useState(0);
+ useEffect(() => {
+  if (!playing) return;
+  let active = true;
+  let elapsed = false;
+  let spoken = !narration;
+  const advance = () => {
+   if (!active || !elapsed || !spoken) return;
+   if (step === 5) setPlaying(false);
+   else setStep(s => s + 1);
+  };
+  const timer = setTimeout(() => { elapsed = true; advance(); }, SOUND_DEMO_STEP_MS);
+  if (narration) {
+   void speakText(soundDemoCaptions[language][step], language, {rate:0.85}).then(result => {
+    if (!active) return;
+    if (result !== "spoken") {
+     setVoiceFailed(true);
+     setPlaying(false);
+     return;
+    }
+    spoken = true;
+    advance();
+   }, () => {
+    if (active) { setVoiceFailed(true); setPlaying(false); }
+   });
+  }
+  return () => {
+   active = false;
+   clearTimeout(timer);
+   if (narration) cancelSpeech();
+  };
+ }, [language, step, playing, narration, restart]);
+ const seek = (next:number) => {
+  setStep(next);
+  setVoiceFailed(false);
+  setPlaying(true);
+  setRestart(n => n + 1);
+ };
  const words = c[13].split(' ');
  return <div className="aspect-video min-h-fit w-full rounded-xl bg-[#fff8ed] flex flex-col items-center justify-center gap-3 p-3 text-center" lang={language} data-demo-step={step} aria-label={c[0]}>
  <strong className="text-lg sm:text-2xl">{c[0]}</strong>
@@ -352,7 +412,13 @@ function LocalSoundDemo({language}: {language: ContentLanguage}) {
  <strong className="text-lg">{[c[6],c[8],c[7],c[9],c[8],c[11]][step]}</strong>
  {step === 0 ? <span className="rounded-full bg-orange-100 px-4 py-2">{c[0]} ▾</span> : step === 1 ? <span className="rounded-full bg-purple-100 px-4 py-2">{c[8]} ▾</span> : step === 2 ? <span className="rounded-full bg-blue-500 text-white px-5 py-2">🔊 {c[7]}</span> : step === 3 ? <span className="text-2xl font-bold">{c[13]}</span> : <><div className="flex flex-wrap justify-center gap-2 text-xl font-black">{words.map((word,i)=><span key={i} className={i%2 ? 'text-green-700' : 'text-purple-950'}>{word}</span>)}</div><strong>{c[14]}</strong><div className="flex gap-3"><span className="rounded-xl bg-green-200 px-4 py-2">✓ {c[10]}</span><span className="rounded-xl bg-cyan-200 px-4 py-2">{c[11]} 👉</span></div></>}
  <p data-demo-caption="" className="w-full rounded-lg bg-purple-950 px-3 py-2 text-sm leading-snug text-white sm:text-base">{soundDemoCaptions[language][step]}</p>
- <div className="flex gap-2 items-center">{Array.from({length:6},(_,i)=><button key={i} type="button" aria-label={String(i+1)} aria-current={step===i} onClick={()=>setStep(i)} className={step===i?'h-3 w-3 rounded-full bg-purple-800':'h-3 w-3 rounded-full border border-purple-500'} />)}<button type="button" aria-label="↻" onClick={()=>setStep(0)} className="px-2 text-xl">↻</button></div>
+ <div className="flex flex-wrap justify-center gap-1 items-center">{Array.from({length:6},(_,i)=><button key={i} type="button" aria-label={String(i+1)} aria-current={step===i} onClick={()=>seek(i)} className="grid min-h-11 min-w-11 place-items-center"><span aria-hidden="true" className={step===i?'h-3 w-3 rounded-full bg-purple-800':'h-3 w-3 rounded-full border border-purple-500'}/></button>)}</div>
+ <div className="flex flex-wrap justify-center gap-2">
+  <button type="button" className="min-h-11 rounded-lg border border-purple-300 px-3" onClick={()=>{setVoiceFailed(false);setPlaying(p=>!p)}}>{playing?pause:play}</button>
+  <button type="button" className="min-h-11 rounded-lg border border-purple-300 px-3" onClick={()=>seek(0)}>{replay}</button>
+  <button type="button" aria-pressed={narration} className="min-h-11 rounded-lg border border-purple-300 px-3 aria-pressed:bg-purple-200" onClick={()=>{setNarration(n=>!n);setVoiceFailed(false);setPlaying(true);setRestart(n=>n+1)}}>{deviceVoice}</button>
+ </div>
+ {voiceFailed && <p role="status" className="text-sm">{voiceUnavailable}</p>}
  </div>;
 }
 
@@ -361,7 +427,7 @@ export function wordGameDemoLabel(language: ContentLanguage, soundPlay = false) 
  return mediaCopy[language][0];
 }
 
-export function WordGameDemo({ language, children, soundPlay = false }: { language: ContentLanguage; children: ReactElement; soundPlay?: boolean }) {
+export function WordGameDemo({ language, children, soundPlay = false, intro = false }: { language: ContentLanguage; children: ReactElement; soundPlay?: boolean; intro?: boolean }) {
  const label = wordGameDemoLabel(language, soundPlay);
  const video = 'blomkampen-demo.mp4';
  const c = soundCopy(language);
@@ -385,7 +451,7 @@ export function WordGameDemo({ language, children, soundPlay = false }: { langua
     </video>}
     <details className="mt-3 text-sm">
      <summary className="cursor-pointer font-semibold">{c[3]}</summary>
-     <p className="mt-2">{soundPlay ? c[12] : aboutGame[language].sections[0][1]}</p>
+     {intro ? <ul className="mt-2 list-disc space-y-2 pl-5">{overviewGuide[language].map((line,i)=><li key={i}>{line}</li>)}</ul> : <p className="mt-2">{soundPlay ? c[12] : aboutGame[language].sections[0][1]}</p>}
     </details>
    </Dialog.Content>
   </Dialog.Portal>

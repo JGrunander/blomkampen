@@ -168,7 +168,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 464 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 468 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -255,8 +255,11 @@ test('the reviewed Swedish pairing decisions prepare both clue directions on the
   assert.equal(proposal.clueChanges.length, links.entryIds.length);
   assert.equal(proposal.translationLinkChanges.length, links.entryIds.length);
   const forms = new Map(proposal.pendingAnswerForms.map(form => [form.entryId, form]));
-  // #582 added ÞRÍFA, an infinitive, to the reviewed answer-form contract.
-  assert.equal(forms.size, 77 + 1);
+  // The four reviewed action verbs join the previous 78 answer-form decisions.
+  assert.equal(forms.size, 82);
+  for (const id of ['is.ordinary.03.27', 'is.ordinary.03.29', 'is.ordinary.03.30', 'is.ordinary.03.31']) {
+    assert.equal(forms.get(id).fields.verbForm, 'infinitive', id);
+  }
   assert.equal(forms.get('is.ordinary.03.21').fields.verbForm, 'infinitive');
   assert.equal(forms.get('is.ordinary.03.26').fields.verbForm, 'infinitive');
   assert.equal(forms.get('is.ordinary.03.02').fields.verbForm, 'infinitive');
@@ -393,7 +396,7 @@ test('the two new clothing pairs use exact Swedish answers and keep their origin
   }
 });
 
-test('the reviewed School, Food and Home pairs use exact answers and do not reveal the answer in either direction', () => {
+test('the reviewed School, Food, Home and Actions pairs use exact answers and do not reveal the answer in either direction', () => {
   const { buildIcelandicOrdinaryPilot } = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = new Map(buildIcelandicOrdinaryPilot(catalogue).map(row => [row.entryId, row]));
   const approved = [
@@ -417,6 +420,10 @@ test('the reviewed School, Food and Home pairs use exact answers and do not reve
     ['is.ordinary.23.14', 'FORRIT', 'school.technology.program.sv', 'PROGRAM', 'legacy-536b6f6c61', 'medium', 'medium'],
     ['is.ordinary.23.15', 'VEFSÍÐA', 'school.technology.web-page.sv', 'WEBBSIDA', 'legacy-536b6f6c61', 'medium', 'medium'],
     ['is.ordinary.23.16', 'SNERTISKJÁR', 'school.technology.touchscreen.sv', 'PEKSKÄRM', 'legacy-536b6f6c61', 'hard', 'medium'],
+    ['is.ordinary.03.27', 'TALA', 'ordinary.verb.talk.sv', 'PRATA', 'legacy-48616e646c696e676172', 'easy', 'easy'],
+    ['is.ordinary.03.29', 'GRÁTA', 'ordinary.verb.cry.sv', 'GRÅTA', 'legacy-48616e646c696e676172', 'medium', 'easy'],
+    ['is.ordinary.03.30', 'TELJA', 'ordinary.verb.count.sv', 'RÄKNA', 'legacy-48616e646c696e676172', 'medium', 'medium'],
+    ['is.ordinary.03.31', 'HJÁLPA', 'ordinary.verb.help.sv', 'HJÄLPA', 'legacy-48616e646c696e676172', 'hard', 'medium'],
     ['is.ordinary.294.01', 'BRÉFALÚGA', 'ordinary.common.home-door-letter-slot.sv', 'BREVINKAST', 'legacy-48656d6d61', 'medium', 'medium'],
     ['is.ordinary.294.02', 'DYRASÍMI', 'ordinary.common.home-entrance-two-way-intercom.sv', 'PORTTELEFON', 'legacy-48656d6d61', 'medium', 'medium'],
     ['is.ordinary.food-plum', 'PLÓMA', 'ordinary.food.plum-fruit.sv', 'PLOMMON', 'food', 'medium', 'medium'],
@@ -467,6 +474,32 @@ test('the reviewed School, Food and Home pairs use exact answers and do not reve
   assert.deepEqual([pen.answer, pen.swedishId, pen.swedishAnswer], ['PENNI', 'legacy.sv.0202', 'PENNA']);
 });
 
+test('the action verbs keep the separate Swedish grammar exercises and Icelandic infinitive instructions', () => {
+  const { buildIcelandicOrdinaryPilot } = require('./icelandic-ordinary-pilot-runtime.cjs');
+  const rows = new Map(buildIcelandicOrdinaryPilot(catalogue).map(row => [row.entryId, row]));
+  for (const id of ['is.grammar.16.09', 'is.grammar.16.10', 'is.grammar.16.12']) {
+    assert(!rows.has(id), `Past-tense exercise requires a separate review: ${id}`);
+  }
+  for (const [sourceId, grammarId] of [
+    ['is.ordinary.03.27', 'wordclass.20261101.sv.verb.010.0'],
+    ['is.ordinary.03.29', 'wordclass.20261101.sv.verb.015.0'],
+    ['is.ordinary.03.30', 'wordclass.20261101.sv.verb.022.0'],
+    ['is.ordinary.03.31', 'wordclass.20261101.sv.verb.037.0'],
+  ]) {
+    const row = rows.get(sourceId);
+    const grammar = catalogue.entries.find(entry => entry.entryId === grammarId);
+    assert.deepEqual([grammar.exerciseType, grammar.partOfSpeech, grammar.acceptedAnswers[0]],
+      ['grammar-completion', 'verb', row.swedishAnswer], grammarId);
+    assert.equal(row.partOfSpeech, 'verb', sourceId);
+    const source = require('../content/source/icelandic-03.json').rows.find(entry => entry.entryId === sourceId);
+    assert.equal(source.verbForm, 'infinitive', sourceId);
+    assert.deepEqual(row.answerFormInstructions, source.answerFormInstructions, sourceId);
+    assert.deepEqual(Object.keys(row.answerFormInstructions).sort(),
+      ['is', ...Object.keys(catalogue.languageVariants)].sort(), sourceId);
+    assert.match(row.answerFormInstructions.sv, /utan ordet „að“/u, sourceId);
+  }
+});
+
 test('the 14 reviewed Swedish clue pairs describe their intended Icelandic vocabulary answers', () => {
   const { buildIcelandicOrdinaryPilot } = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = new Map(buildIcelandicOrdinaryPilot(catalogue).map(row => [row.entryId, row]));
@@ -504,12 +537,12 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 464 vocabulary rows and the 72 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 468 vocabulary rows and the 72 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 536);
+  assert.equal(rows.length, 540);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 464);
+  assert.equal(vocabulary.length, 468);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const orangePlural = grammarSources.at(-1).rows.find(row => row.entryId === 'is.grammar.33.15');
   assert.equal(orangePlural.baseEntryId, 'is.ordinary.02.26');
@@ -545,7 +578,8 @@ test('the runtime keeps 464 vocabulary rows and the 72 reviewed Icelandic gramma
   const stagedVocabulary = planIcelandicOrdinaryImport(catalogue, sources, selection).additions.map(({after}) => after);
   const clueLocales = [...Object.keys(catalogue.languageVariants), 'is'];
   const compatibleSource = grammarSources.flatMap(source => {
-    const rows = source.rows.filter(row => vocabularyIds.has(row.baseEntryId ?? row.sourceEntryId));
+    const rows = source.rows.filter(row => vocabularyIds.has(row.baseEntryId ?? row.sourceEntryId)
+      && !['is.grammar.16.09', 'is.grammar.16.10', 'is.grammar.16.12'].includes(row.entryId));
     if (!rows.length) return [];
     const selected = {...source, rows};
     return adaptLegacyNounPluralSource(selected, stagedVocabulary, clueLocales).rows;
