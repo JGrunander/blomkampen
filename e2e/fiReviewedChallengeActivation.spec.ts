@@ -28,7 +28,7 @@ for(const selectionCase of [{correctedOnly:false,targetId:""},{correctedOnly:tru
   const calls=()=>page.evaluate(()=> (window as unknown as {__qaFiChallengeSpoken:Spoken[]}).__qaFiChallengeSpoken);
   await page.goto(route);if(route.startsWith("/?"))await page.locator('[data-start-game="sound"]').click();
   const sound=page.locator("[data-sound-play]");await expect(sound).toBeVisible();
-  const settings=page.locator('.menu-row > div > button[aria-expanded]').first();
+  const settings=page.getByRole('button', { name: 'Game settings', exact: true });
   if(await settings.getAttribute("aria-expanded")!=="true")await settings.click();
   await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Valitse harjoitus",exact:true}).click();
   await page.getByRole("dialog").locator('[data-practice-mode="'+group.mode+'"]').click();
