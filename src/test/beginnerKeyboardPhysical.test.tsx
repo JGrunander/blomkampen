@@ -166,11 +166,12 @@ describe("English beginner Easy uses the existing shared game", () => {
     render(<BeginnerSoundPlay language="en" />);
     const game = document.querySelector("[data-beginner-play]")!;
     expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.easy.sun");
-    expect(game.getAttribute("data-beginner-task-ids")?.split(" ")).toHaveLength(50);
+    expect(game.getAttribute("data-beginner-task-ids")?.split(" ")).toHaveLength(100);
+    expect(game.getAttribute("data-beginner-level-ids")?.split(" ")).toHaveLength(50);
     expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
     expect(screen.getByTestId("beginner-keys").textContent).toBe("NQSUX");
     expect(screen.getByRole("heading", { name: "Blomkampen beginner" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Medium" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Medium" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Hard" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Hear the clue" }));
     expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("bright star"), "en");
@@ -206,6 +207,39 @@ describe("English beginner Easy uses the existing shared game", () => {
       expect(game.getAttribute("data-beginner-current-id")).not.toBe(id);
     }
     expect(seen.size).toBe(50);
-    expect([...seen].sort()).toEqual(game.getAttribute("data-beginner-task-ids")!.split(" ").sort());
+    expect([...seen].sort()).toEqual(game.getAttribute("data-beginner-level-ids")!.split(" ").sort());
   }, 15000);
+});
+
+import { reviewedEnglishMediumWords } from "@/content/beginnerEnglishReviewed";
+describe("English beginner Medium uses reviewed letters and spoken answers",()=>{
+ it("starts empty, has fixed keys, retains its queue and replays MAD/RAM/EMU as words",()=>{
+  render(<BeginnerSoundPlay language="en"/>);
+  const game=document.querySelector("[data-beginner-play]")!;
+  fireEvent.click(screen.getByRole("button",{name:"Medium",exact:true}));
+  expect(game.getAttribute("data-beginner-level")).toBe("medium");
+  expect(game.getAttribute("data-beginner-level-ids")?.split(" ")).toHaveLength(50);
+  expect(screen.queryByRole("button",{name:"Hard",exact:true})).toBeNull();
+  const heard=new Set<string>();
+  for(const row of reviewedEnglishMediumWords){
+   expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.medium."+row.word.toLowerCase());
+   expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+   expect(screen.getByTestId("beginner-keys").textContent).toBe([...row.word,...row.incorrectKeys].sort().join(""));
+   if(["MAD","RAM","EMU"].includes(row.word)){
+    for(const key of row.word)fireEvent.keyDown(window,{key});
+    const result=within(screen.getByRole("dialog",{name:/GREAT JOB!/}));
+    expect(result.getByText(row.word)).toBeTruthy();
+    vi.mocked(speakText).mockClear();
+    fireEvent.click(result.getByRole("button",{name:"Listen",exact:true}));
+    expect(speakText).toHaveBeenLastCalledWith(row.word.toLowerCase(),"en");
+    heard.add(row.word);
+    fireEvent.click(result.getByRole("button",{name:"New word"}));
+   }else fireEvent.click(screen.getByRole("button",{name:"New word",exact:true}));
+  }
+  expect([...heard].sort()).toEqual(["EMU","MAD","RAM"]);
+  fireEvent.click(screen.getByRole("button",{name:"Easy",exact:true}));
+  expect(screen.getByTestId("beginner-slots").textContent).toBe("C__");
+  fireEvent.click(screen.getByRole("button",{name:"Medium",exact:true}));
+  expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+ },15000);
 });
