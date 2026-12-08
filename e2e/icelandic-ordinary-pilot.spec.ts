@@ -19,9 +19,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(536);
+    expect(bank).toHaveLength(540);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 536 : 464);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 540 : 468);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -191,6 +191,7 @@ const reviewedCategories = [
   {name:'school devices', category:'Skola', ids:['is.ordinary.23.05','is.ordinary.23.06','is.ordinary.23.07','is.ordinary.23.08']},
   {name:'school computer accessories', category:'Skola', ids:['is.ordinary.23.09','is.ordinary.23.10','is.ordinary.23.11','is.ordinary.23.12']},
   {name:'school sound, software and displays', category:'Skola', ids:['is.ordinary.23.13','is.ordinary.23.14','is.ordinary.23.15','is.ordinary.23.16']},
+  {name:'actions with infinitive', category:'Handlingar', ids:['is.ordinary.03.27','is.ordinary.03.29','is.ordinary.03.30','is.ordinary.03.31'], infinitive:true},
   {name:'home entry', category:'Hemma', ids:['is.ordinary.294.01','is.ordinary.294.02'], mediumOnly:true},
   {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
   {name:'food-plural', category:'Mat', ids:['is.grammar.33.15'], onlyIcelandic:true, mediumOnly:true},
@@ -202,7 +203,7 @@ const reviewedSurfaces = [
   {route:'/dela/alla-ord', viewport:{width:390,height:844}, categoryChoice:/Välj en kategori inom Alla ord/},
 ];
 
-for (const {name,category,ids,onlyIcelandic,mediumOnly} of reviewedCategories) for (const {route,viewport,categoryChoice} of reviewedSurfaces) for (const wordsInIcelandic of onlyIcelandic ? [true] : [true,false]) {
+for (const {name,category,ids,onlyIcelandic,mediumOnly,infinitive} of reviewedCategories) for (const {route,viewport,categoryChoice} of reviewedSurfaces) for (const wordsInIcelandic of onlyIcelandic ? [true] : [true,false]) {
   test(`reviewed ${name} ${route} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
     test.setTimeout(120_000);
     await page.setViewportSize(viewport);
@@ -248,7 +249,15 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly} of reviewedCategories) f
         continue;
       }
       const answer = wordsInIcelandic ? row.answer : row.swedishAnswer!;
-      const pair = wordsInIcelandic ? row.hints.sv : row.hints.is;
+      const basePair = wordsInIcelandic ? row.hints.sv : row.swedishAnswerClue ?? row.hints.is;
+      const instruction = wordsInIcelandic ? row.answerFormInstructions?.sv : undefined;
+      const pair = instruction ? {
+        hint: `${basePair.hint}\n${instruction}`,
+        vagueHint: `${basePair.vagueHint}\n${instruction}`,
+      } : basePair;
+      if (infinitive && wordsInIcelandic) {
+        expect(instruction).toContain('utan ordet „að“');
+      }
       if (onlyIcelandic) {
         expect(row.exerciseType).toBe('grammar-completion');
         const grammar = foodPluralChecks.get(id);
@@ -257,6 +266,9 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly} of reviewedCategories) f
         await expect(clue).not.toContainText(answer, {ignoreCase:true});
       }
       await expect(clue).toHaveText(pair.hint);
+      if (infinitive && !wordsInIcelandic) {
+        await expect(clue).not.toContainText('án orðsins „að“');
+      }
       await expect(page.locator('.hint-category-label')).toContainText(category);
       if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
       await difficulty.click();
