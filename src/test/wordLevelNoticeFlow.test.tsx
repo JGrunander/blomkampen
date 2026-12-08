@@ -21,8 +21,10 @@ it('shows the automatic level notice after closing the selected word-class expla
   render(<MemoryRouter><HangmanGame forcedLanguage="sv" /></MemoryRouter>);
 
   fireEvent.click(screen.getByRole('button', { name: 'Spelinställningar' }));
-  fireEvent.click(screen.getByRole('button', { name: /Blomkampen Lätt/ }));
-  fireEvent.click(screen.getByRole('button', { name: 'Alla ord' }));
+  // The game, selected category and difficulty now have independent controls.
+  expect(screen.getByRole('button', { name: 'Blomkampen', exact: true })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Ändra svårighetsgrad: Lätt' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Alla ord', exact: true }));
   fireEvent.click(screen.getByRole('radio', { name: /Välj en eller flera kategorier/ }));
   fireEvent.click(screen.getByRole('button', { name: /^Pronomen/ }));
   fireEvent.click(screen.getByRole('button', { name: /Träna på Pronomen/ }));
