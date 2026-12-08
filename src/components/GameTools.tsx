@@ -72,15 +72,15 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
  const rows:GuideRow[] = [
    {id:"intro",name:intro,copy:overview},
    {id:"word",name:gameTitles[language],copy:game,media:language==="sv"?"word":undefined},
-   {id:"beginner",name:beginnerTitle,copy:{...short(beginner,first),sections:[[beginnerTitle,beginnerOverview]]}},
+   {id:"beginner",name:beginnerTitle,copy:{...short(beginnerTitle,beginnerOverview),sections:[[game.sections[0][0],first]]}},
    {id:"sound",name:soundTitle,copy:aboutBornholmslek[language],media:"sound"},
-   {id:"sign",name:sign,copy:{...short(sign,gesture),sections:[[sign,signOverview]]}},
+   {id:"sign",name:sign,copy:{...short(sign,signOverview),sections:[[game.sections[0][0],gesture]]}},
    ...(canTeach?[{id:"teacher" as const,name:title,copy:teacher,media:language==="sv"?"teacher" as const:undefined}]:[]),
    {id:"settings",name:settings,copy:{...game,title:settings,intro:settingsOverview,sections:game.sections.slice(1,3)}}
  ];
  const selectedArticle=rows.find(row=>row.id===article);
  return <GameToolPanels onActiveChange={key=>onActiveChange(key!==null)}
-  about={{label:about,content:<Dialog.Root open={article!==null} onOpenChange={open=>{if(!open)setArticle(null)}}>
+  about={{label:about,content:<Dialog.Root open={!!selectedArticle} onOpenChange={open=>{if(!open)setArticle(null)}}>
    {rows.map(({id,name,copy,media},i)=><div key={id} data-guide-section={id} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
     <strong className="flex-1">{name}</strong>
     {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} data-guide-index={i} onClick={e=>{opener.current=e.currentTarget;setArticle(id)}}>{read}</button>}
