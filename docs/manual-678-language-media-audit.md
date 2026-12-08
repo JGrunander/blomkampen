@@ -119,3 +119,10 @@ WordGameDemo använder huvudspelsfilen även i åldersrutan; den är inte bekrä
 - Återanvänt 174 lärargränssnittstexter och 33 lärarartikeltexter för fi/nb/da; lokaliserat tillgängligt menynamn och filmgränssnitt. Under 7 före Sök, flikbredd 65 % och stor filmknapp före åldersval förberedda. Inga gamla mediefiler borttagna. Inga nya berättarspår eller undertexter; 0/84 fullt verifierade audiovisuella kombinationer.
 - Main: word-bank-qa och validate-and-test gröna; full regression röd. Produktionskörning 48123490537, jobb 147680134363: exakt db7c0fa2 före och efter åtta godkända helskärmsprov. Layoutkörning 48123490420 grön. Detta verifierar inte meny, film, språkbyte eller QR; visuell genomgång av befintliga layoutbilder visar att vissa fångats under animering. Direkt Cloudflare-åtkomst kunde inte etableras i denna körning.
 - #679 har företräde och behöver synkroniseras mot ny main. Ingen ny lång testkörning, ingen merge och ingen paus. Uppföljningen är separat från redan sammanslagna #678.
+
+
+## Språkleksanimation: förberedda synkroniserade textrepliker
+
+- 12 aktiva språk × sex scener = 72 separata lokaliserade textrepliker, även utkast till berättarmanus. Texten är kopplad till animationens faktiska scenindex (5 sekunder per scen, sista scenen hålls kvar), även vid manuell stegväxling och omstart. Språkbyte monterar om animationen så att gamla repliker inte ligger kvar.
+- Exempel har justerats i finska (Lunta sataa), kinesiska (太阳 / 升起) och japanska (とても / 寒い). Koreanska räkneexemplet märks med två 어절 (mellanslagsavgränsade enheter). Dessa pedagogiska språkval och övriga repliker behöver fortfarande oberoende språkgranskning. Förkorta eller anpassa inför berättarinspelning vid behov.
+- Förberett E2E-prov av spanska repliker vid manuell stegväxling; befintlig testtäckning bevaras. Ingen faktiskt körd browser- eller ljudverifiering. 12/84 kombinationer har nu förberedd synkroniserad text i befintlig Språkleksanimation; det är inte en MP4/VTT eller ett inspelat ljudspår. 0/84 fullt verifierade audiovisuella kombinationer. Svenska originalfiler orörda. Inga gissade tidskoder till originalfilmerna.

@@ -92,6 +92,10 @@ test('Swedish IP then Spanish word language updates tools, article and available
   const film=page.getByRole('dialog');
   await expect(film).toHaveAttribute('lang','es');
   await expect(film.getByText('Ajustes del juego',{exact:false}).first()).toBeVisible();
+  await film.getByRole('button',{name:'5',exact:true}).click();
+  await expect(film.locator('[data-demo-caption]')).toHaveText('Cae. Nieve. Son dos palabras.');
+  await film.getByRole('button',{name:'1',exact:true}).click();
+  await expect(film.locator('[data-demo-caption]')).toHaveText('Elige Juegos sonoros.');
   await film.getByRole('button',{name:'Cerrar',exact:true}).click();
 });
 

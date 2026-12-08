@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactElement } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { ContentLanguage } from '@/content/validation';
 import { aboutGame } from '@/content/aboutGame';
+import { SOUND_DEMO_STEP_MS, soundDemoCaptions } from '@/content/soundDemoCaptions';
 
 // The original MP4s have a video track only. Do not label them as dubbed or subtitled.
 const mediaCopy = {
@@ -165,7 +166,7 @@ const soundDemoCopy: Record<string, string[]> = {
     "Oikein!",
     "Seuraava",
     "Kuuntele lause ja laske sanat.",
-    "Lumi sataa",
+    "Lunta sataa",
     "2 sanaa"
   ],
   "is": [
@@ -301,7 +302,7 @@ const soundDemoCopy: Record<string, string[]> = {
     "正确！",
     "下一题",
     "听句子并数一数词语。",
-    "雪 在下",
+    "太阳 升起",
     "2 个词"
   ],
   "ja": [
@@ -318,7 +319,7 @@ const soundDemoCopy: Record<string, string[]> = {
     "正解！",
     "次へ",
     "文を聞いて、ことばを数えよう。",
-    "雪が 降る",
+    "とても 寒い",
     "2つのことば"
   ],
   "ko": [
@@ -336,20 +337,21 @@ const soundDemoCopy: Record<string, string[]> = {
     "다음",
     "문장을 듣고 단어를 세어 보세요.",
     "눈이 내려요",
-    "2개 단어"
+    "두 어절"
   ]
 };
 const soundCopy = (language: ContentLanguage) => [soundPlayDisplayName(language), ...(soundDemoCopy[language] ?? soundDemoCopy.en).slice(1)];
 function LocalSoundDemo({language}: {language: ContentLanguage}) {
  const c = soundCopy(language);
  const [step, setStep] = useState(0);
- useEffect(() => { if(step >= 5) return; const timer = setTimeout(() => setStep(s => s + 1), 5000); return () => clearTimeout(timer); }, [step]);
+ useEffect(() => { if(step >= 5) return; const timer = setTimeout(() => setStep(s => s + 1), SOUND_DEMO_STEP_MS); return () => clearTimeout(timer); }, [step]);
  const words = c[13].split(' ');
- return <div className="aspect-video w-full rounded-xl bg-[#fff8ed] flex flex-col items-center justify-center gap-3 p-3 text-center" aria-label={c[0]}>
+ return <div className="aspect-video min-h-fit w-full rounded-xl bg-[#fff8ed] flex flex-col items-center justify-center gap-3 p-3 text-center" lang={language} data-demo-step={step} aria-label={c[0]}>
  <strong className="text-lg sm:text-2xl">{c[0]}</strong>
  <div className="flex flex-wrap justify-center gap-2 text-sm font-bold"><span className="rounded-full bg-purple-900 text-white px-3 py-2">⚙ {c[4]}</span><span className="rounded-full border border-amber-400 px-3 py-2">{c[5]} · {language}</span></div>
  <strong className="text-lg">{[c[6],c[8],c[7],c[9],c[8],c[11]][step]}</strong>
  {step === 0 ? <span className="rounded-full bg-orange-100 px-4 py-2">{c[0]} ▾</span> : step === 1 ? <span className="rounded-full bg-purple-100 px-4 py-2">{c[8]} ▾</span> : step === 2 ? <span className="rounded-full bg-blue-500 text-white px-5 py-2">🔊 {c[7]}</span> : step === 3 ? <span className="text-2xl font-bold">{c[13]}</span> : <><div className="flex flex-wrap justify-center gap-2 text-xl font-black">{words.map((word,i)=><span key={i} className={i%2 ? 'text-green-700' : 'text-purple-950'}>{word}</span>)}</div><strong>{c[14]}</strong><div className="flex gap-3"><span className="rounded-xl bg-green-200 px-4 py-2">✓ {c[10]}</span><span className="rounded-xl bg-cyan-200 px-4 py-2">{c[11]} 👉</span></div></>}
+ <p data-demo-caption="" className="w-full rounded-lg bg-purple-950 px-3 py-2 text-sm leading-snug text-white sm:text-base">{soundDemoCaptions[language][step]}</p>
  <div className="flex gap-2 items-center">{Array.from({length:6},(_,i)=><button key={i} type="button" aria-label={String(i+1)} aria-current={step===i} onClick={()=>setStep(i)} className={step===i?'h-3 w-3 rounded-full bg-purple-800':'h-3 w-3 rounded-full border border-purple-500'} />)}<button type="button" aria-label="↻" onClick={()=>setStep(0)} className="px-2 text-xl">↻</button></div>
  </div>;
 }
@@ -378,7 +380,7 @@ export function WordGameDemo({ language, children, soundPlay = false }: { langua
     </header>
     <Dialog.Description className="mb-2 text-sm">{description}</Dialog.Description>
     <p className="mb-2 text-sm font-semibold">{demoMediaStatus(language,soundPlay)}</p>
-    {soundPlay ? <LocalSoundDemo language={language} /> : <video lang="sv" controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-[#fff8ed]" aria-label={label}>
+    {soundPlay ? <LocalSoundDemo key={language} language={language} /> : <video lang="sv" controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-[#fff8ed]" aria-label={label}>
      <source src={`${import.meta.env.BASE_URL}${video}`} type="video/mp4" />
     </video>}
     <details className="mt-3 text-sm">
