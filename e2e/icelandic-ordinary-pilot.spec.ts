@@ -19,9 +19,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(520);
+    expect(bank).toHaveLength(528);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 520 : 450);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 528 : 456);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -178,13 +178,22 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
   });
 }
 
+const foodPluralChecks = new Map([
+  ['is.grammar.33.15', {answer:'APPELSÍNUR', prompt:'Í skálinni liggja þrjár ___.'}],
+  ['is.ordinary.24.06', {answer:'PLÓMUR', prompt:'Í skálinni liggja þrjár fjólubláar ___.'}],
+  ['is.ordinary.24.14', {answer:'HVÍTLAUKAR', prompt:'Á brettinu liggja tveir heilir ___.'}],
+]);
+
 const reviewedCategories = [
   {name:'clothing', category:'Kläder', ids:['is.ordinary.07.17','is.ordinary.19.12']},
   {name:'school', category:'Skola', ids:['is.ordinary.02.20','is.ordinary.02.22']},
   {name:'school technology', category:'Skola', ids:['is.ordinary.23.01','is.ordinary.23.02','is.ordinary.23.03','is.ordinary.23.04']},
+  {name:'school devices', category:'Skola', ids:['is.ordinary.23.05','is.ordinary.23.06','is.ordinary.23.07','is.ordinary.23.08']},
   {name:'home entry', category:'Hemma', ids:['is.ordinary.294.01','is.ordinary.294.02'], mediumOnly:true},
   {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
-  {name:'food-plural', category:'Mat', ids:['is.grammar.33.15'], onlyIcelandic:true},
+  {name:'food-plural', category:'Mat', ids:['is.grammar.33.15'], onlyIcelandic:true, mediumOnly:true},
+  {name:'plum and garlic words', category:'Mat', ids:['is.ordinary.food-plum','is.ordinary.food-garlic']},
+  {name:'plum and garlic plurals', category:'Mat', ids:['is.ordinary.24.06','is.ordinary.24.14'], onlyIcelandic:true},
 ];
 const reviewedSurfaces = [
   {route:'/', viewport:{width:1024,height:768}, categoryChoice:/Välj en eller flera kategorier/},
@@ -217,7 +226,7 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly} of reviewedCategories) f
     const difficulty = page.getByRole('button',{name:/Ändra svårighetsgrad/});
     if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
     await difficulty.click();
-    await page.getByRole('button',{name:onlyIcelandic || mediumOnly ? 'Medel' : 'Alla nivåer',exact:true}).click();
+    await page.getByRole('button',{name:mediumOnly ? 'Medel' : 'Alla nivåer',exact:true}).click();
     await page.keyboard.press('Escape');
     if(await settings.getAttribute('aria-expanded') === 'true') await settings.click();
 
@@ -240,7 +249,9 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly} of reviewedCategories) f
       const pair = wordsInIcelandic ? row.hints.sv : row.hints.is;
       if (onlyIcelandic) {
         expect(row.exerciseType).toBe('grammar-completion');
-        expect(answer).toBe('APPELSÍNUR');
+        const grammar = foodPluralChecks.get(id);
+        expect(answer).toBe(grammar?.answer);
+        await expect(clue).toContainText(grammar!.prompt);
         await expect(clue).not.toContainText(answer, {ignoreCase:true});
       }
       await expect(clue).toHaveText(pair.hint);
@@ -260,7 +271,12 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly} of reviewedCategories) f
       await difficulty.click();
       await page.getByRole('button',{name:'Tydliga',exact:true}).click();
       await page.keyboard.press('Escape');
-      if (onlyIcelandic) await expect(clue).toHaveText(row.hints.is.hint);
+      if (onlyIcelandic) {
+        await expect(clue).toHaveText(row.hints.is.hint);
+        await page.getByRole('button',{name:'Ledtråd på: Íslenska',exact:true}).click();
+        await page.getByRole('button',{name:'Svenska',exact:true}).click();
+        await expect.poll(currentId).toBe(id);
+      }
       if(await settings.getAttribute('aria-expanded') === 'true') await settings.click();
       const keyboard = page.locator('[data-game-keyboard]');
       for(const letter of new Set(answer)) await keyboard.getByRole('button',{name:letter,exact:true}).click();

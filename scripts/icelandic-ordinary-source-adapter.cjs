@@ -37,6 +37,10 @@ const reviewedSchoolTechnologyNumber = {
   'is.ordinary.23.02': 'singular',
   'is.ordinary.23.03': 'singular',
   'is.ordinary.23.04': 'plural',
+  'is.ordinary.23.05': 'singular',
+  'is.ordinary.23.06': 'singular',
+  'is.ordinary.23.07': 'singular',
+  'is.ordinary.23.08': 'singular',
 };
 
 const reviewedSchoolTechnologySource = {
@@ -55,6 +59,11 @@ const reviewedSchoolTechnologySource = {
 const reviewedHomeEntrySource = {
   sourcePath: 'content/source/icelandic-294.json',
   rows: require('../content/source/icelandic-294.json').rows,
+};
+
+const reviewedPlumAndGarlicSource = {
+  sourcePath: 'content/source/icelandic-food-plurals-parent-20261208.json',
+  rows: require('../content/source/icelandic-food-plurals-parent-20261208.json').rows,
 };
 
 const baseFormLabels = Object.freeze({
@@ -126,4 +135,5 @@ module.exports = {
   nounNominativeSingularInstructions,
   reviewedSchoolTechnologySource,
   reviewedHomeEntrySource,
+  reviewedPlumAndGarlicSource,
 };

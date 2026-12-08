@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {applyReviewedLinkClues, planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
-const {adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, reviewedSchoolTechnologySource, reviewedHomeEntrySource} = require('./icelandic-ordinary-source-adapter.cjs');
+const {adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedPlumAndGarlicSource} = require('./icelandic-ordinary-source-adapter.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
 const naturePlurals = require('../content/source/icelandic-251.json');
 const grammarSources = [
@@ -13,6 +13,7 @@ const grammarSources = [
     ...naturePlurals,
     rows: naturePlurals.rows.filter(row => row.entryId === 'is.grammar.251.06'),
   },
+  require('../content/source/icelandic-food-plurals-grammar-20261208.json'),
 );
 const icelandicAlphabet = require('../content/source/icelandic-07.json').alphabet;
 const baseLevels = require('../src/content/word-levels.json');
@@ -44,7 +45,7 @@ const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15
 }, {
   sourcePath: 'content/source/icelandic-252.json',
   rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-252.json').rows),
-}, reviewedSchoolTechnologySource, reviewedHomeEntrySource);
+}, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedPlumAndGarlicSource);
 
 function addReviewedSwedishPeerEntries(catalogue) {
   const approvals = new Map(Object.entries(linkedEntries.swedishLinks).map(([sourceId, decision]) => [decision.targetEntryId, {sourceId, decision}]));
@@ -140,7 +141,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       languageDefinition: {alphabet: icelandicAlphabet},
     }, catalogue).entries;
   });
-  assert.equal(grammarEntries.length, 70);
+  assert.equal(grammarEntries.length, 72);
   assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
   const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);
