@@ -1,0 +1,121 @@
+# Uppföljning efter #678: språktäckning och filmregister — 2026-12-08
+
+Uppföljningsgren ui/compact-game-tools-followup-dec08 från publicerad main db7c0fa2f159db9805cac809dfb11510bbb988b4. Kodkandidaten är inte testkörd eller visuellt verifierad. Filmmetadata är återanvänd från tidigare inventering av 55e3faa57cc2ace4b4c543a0ee5ac263b7dbbb91; inga nya mediefiler. 12 aktiva ContentLanguage, 7 delar = 84 kombinationer. Text betyder att källa finns i koden, inte att språkgranskning eller webbläsarprov är klart.
+
+## Faktisk filinventering
+
+Git-trädet (inte trunkerat) innehåller tre MP4-filer och inga .vtt/.srt/.m4a/.webm. MP4-boxarna har lästs direkt från Base64-innehållet; alla tre har exakt en videotrack (AVC/H.264, 30 sekunder, språkmetadata und), **ingen ljud- eller textnings-track**. Inga bildrutor eller inbakade texter har verifierats visuellt. Befintliga filer ska bevaras.
+
+| Fil | Byte | Bild | Ljud | Undertexter |
+|---|---:|---|---|---|
+| public/blomkampen-demo.mp4 | 38076 | 30 s, AVC | saknas | saknas |
+| public/bornholmslek-demo.mp4 | 45379 | 30 s, AVC | saknas | saknas |
+| public/lararlage-demo.mp4 | 48071 | 30 s, AVC | saknas | saknas |
+
+WordGameDemo använder huvudspelsfilen även i åldersrutan; den är inte bekräftad som helhetsfilm. Språklekar använder LocalSoundDemo (sex steg, lokaliserade texter), inte bornholmslek-demo.mp4. Kandidaten behåller svensk originalfilm i första rutan med explicit lokaliserad språk- och ljudstatus; övriga informationsvägar ska inte erbjuda en svensk MP4 som om den var översatt. Svensk huvudspelsfilm och lärarfilm visas under respektive avsnitt; övriga språk behöver riktiga lokaliserade varianter. Språkleksanimationen märks uttryckligen som utan berättarröst.
+
+## Matris
+
+| Språk | Del | Läskälla | Bild/film | Tal | Undertexter | Verifiering/lucka |
+|---|---|---|---|---|---|---|
+| sv | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| sv | Huvudspel | aboutGame | SV original | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| sv | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| sv | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| sv | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| sv | Lärarläge | teacherInfo | SV original | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| sv | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| en | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| en | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| en | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| en | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| en | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| en | Lärarläge | teacherInfo | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| en | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| sr | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| sr | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| sr | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| sr | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| sr | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| sr | Lärarläge | teacherInfo | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| sr | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| de | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| de | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| de | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| de | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| de | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| de | Lärarläge | teacherInfo | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| de | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| es | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| es | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| es | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| es | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| es | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| es | Lärarläge | teacherInfo | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| es | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| zh-Hans | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| zh-Hans | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| zh-Hans | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| zh-Hans | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| zh-Hans | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| zh-Hans | Lärarläge | teacherInfo | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| zh-Hans | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| ja | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| ja | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| ja | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| ja | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| ja | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| ja | Lärarläge | teacherInfo | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| ja | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| ko | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| ko | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| ko | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| ko | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| ko | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| ko | Lärarläge | teacherInfo | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| ko | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| fr | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| fr | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| fr | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| fr | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| fr | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| fr | Lärarläge | teacherInfo | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| fr | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| fi | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| fi | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| fi | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| fi | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| fi | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| fi | Lärarläge | teacherInfo, ny översättning | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| fi | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| nb | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| nb | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| nb | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| nb | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| nb | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| nb | Lärarläge | teacherInfo, ny översättning | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| nb | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| da | Introduktion | aboutGame.intro | SV original (åldersruta; ej verifierad helhetsfilm) | saknas | saknas | EJ verifierad; granska samtliga spelvyer och helhetsinnehåll |
+| da | Huvudspel | aboutGame | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| da | Nybörjare | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| da | Språklekar | aboutBornholmslek | lokaliserad sexstegsanimation | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| da | Teckenspråk | guides (kort) | saknas | saknas | saknas | EJ verifierad; utöka lästext, film krävs |
+| da | Lärarläge | teacherInfo, ny översättning | saknas lokaliserad film | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+| da | Inställningar | aboutGame, två avsnitt | saknas | saknas | saknas | EJ verifierad; granska text, bild, ljud och synk |
+
+## Nästa steg och publiceringsspärr
+
+1. Inventera bildrutor och inbakad text per original; tidskoda verkliga sekvenser och aktuella spelvyer. Behåll pedagogik och animationer där de stämmer. Ingen gissad tidskodning eller påstådd röst.
+2. Skriv och språkgranska manus per film/språk, prioritera berättarröst för yngre barn. Spela in eller generera naturlig röst med uttalskontroll; separata språkspår och VTT med faktisk synk. Översätt inbakad text och gör om endast inaktuella sekvenser. Bygg helhetsfilm om den saknas, plus egna filmer för nybörjare, teckenspråk och inställningar. Spara originalen.
+3. Koppla godkända tillgångar via språkmanifest med exakt ContentLanguage; inga dolda reservspråk. Spela upp och verifiera bild, tal, undertexter, synk och direkt språkbyte (svensk IP→sv→es, okänd IP→en, sent IP, QR-lås). Nuvarande kandidat har inga nya ljud- eller filmfiler.
+4. 1: menyknapp finns, rubrik borttagen i overlay, inventering ovan; 2–3: flikar inkopplade, kandidat justerar 65% och Under 7 före sök via befintligt Språklekar-val; visuella mått och höjdregler kvar. 4: läskällor finns i alla 84 kombinationer, men korta och återanvända texter behöver pedagogisk granskning; mediekraven är inte uppfyllda. 5–6: lärarlänk och zoom finns; ny nordisk lärartext, kontrollera QR och delning. 7–9: kvarvarande borttagning/layoutmått, kontrollera gamla genvägar, krukväxling och bildzoom. 10: testmatris och verklig Cloudflare-produktionskontroll kvar.
+5. #660 prioriteras, samordna HangmanGame.tsx med aktuell main och följ upp #679:s nya bas före publicering. Ingen konkurrerande CI eller merge utan verifierat ledigt fönster. Kräv båda obligatoriska checks, exakt regressionsbas och visuella prov. Inga ändrade testkrav eller grenskydd.
+
+
+## Avstämning efter #678, 8 december
+
+- Exakt föräldra-commit 0e4840b22e3c92ca32cce63ddb6ada4346084987, run 48116235304, artifact 16192149850: 14 103 tester, 13 952 godkända, 149 underkända, två pending. Main db7c0fa2, run 48123490401, artifact 16198016388: samma total, 13 950 godkända, 151 underkända, två pending. Jämförelse per fil och testnamn visar två nya fel (wordLevelNoticeFlow och sizeSettingsGame); ett tidigare fel i gameAboutRound byter namn från magnifier till menu men har samma fel på första transform-assertionen. Fem testnamn är ändrade totalt. Inget påstående om att övriga gamla fel är acceptabla eller att uppföljningen är grön.
+- Rättat de två utpekade testfallen i uppföljningsgrenen: separata meny-/svårighetskontroller, zoomknapp i namngiven region, faktisk synlighet med realtid och waitFor. Bevarat tidigare assertions om ordklass/notis och zoom. Tre nya E2E-prov: åldersfilm uppspelning/stängning, svensk IP till spanska med lokaliserad text och animation samt okänt IP till engelska. Spansk huvudfilm saknas uttryckligen; animation är inte likvärdig med full filmacceptans. Inga prov körda på kandidaten.
+- Återanvänt 174 lärargränssnittstexter och 33 lärarartikeltexter för fi/nb/da; lokaliserat tillgängligt menynamn och filmgränssnitt. Under 7 före Sök, flikbredd 65 % och stor filmknapp före åldersval förberedda. Inga gamla mediefiler borttagna. Inga nya berättarspår eller undertexter; 0/84 fullt verifierade audiovisuella kombinationer.
+- Main: word-bank-qa och validate-and-test gröna; full regression röd. Produktionskörning 48123490537, jobb 147680134363: exakt db7c0fa2 före och efter åtta godkända helskärmsprov. Layoutkörning 48123490420 grön. Detta verifierar inte meny, film, språkbyte eller QR; visuell genomgång av befintliga layoutbilder visar att vissa fångats under animering. Direkt Cloudflare-åtkomst kunde inte etableras i denna körning.
+- #679 har företräde och behöver synkroniseras mot ny main. Ingen ny lång testkörning, ingen merge och ingen paus. Uppföljningen är separat från redan sammanslagna #678.
