@@ -2503,3 +2503,13 @@ button.round-graphite:hover { background: #373841; color: white; }
     height: .875rem;
   }
 }
+
+/* Center common signs in the remaining space below the text clue. */
+.word-game-shell .game-content > .hint-flower-group:has(> .contents > .sign-flower-row > .common-sign-card) {
+  margin-bottom: 0;
+  row-gap: inherit;
+}
+.word-game-shell .hint-flower-group > .contents > .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
+  flex-shrink: 0;
+  margin-block: auto;
+}
