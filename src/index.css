@@ -2451,3 +2451,55 @@ button.round-graphite:hover { background: #373841; color: white; }
     justify-content: space-between;
   }
 }
+
+/* Give the letter hint horizontal room without changing the flower row height. */
+.word-game-shell .flower-row > .word-help-slot:has(> [data-letter-hint]) {
+  display: grid;
+  align-content: center;
+  height: 0;
+  min-height: 0;
+  margin-inline: 0;
+}
+
+.word-game-shell .sign-flower-row > .word-help-slot:empty {
+  display: none;
+}
+
+.word-game-shell .sign-flower-row.sign-flower-row:has(> .common-sign-card):has(> .word-help-slot:not(:empty)) {
+  grid-template-columns: minmax(0, var(--letter-hint-sign-width, 1fr))
+    calc(192px * var(--common-sign-flower-scale)) auto;
+}
+
+.word-game-shell .sign-flower-row:has(.common-sign-card-image--tack) {
+  --letter-hint-sign-width: calc(1.56 * var(--tack-image-height) + 38px);
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .text-word-layout .flower-row.flower-row:has(> .flower-canvas-wrap:first-child + .word-help-slot > [data-letter-hint]) {
+    display: flex;
+  }
+
+  .word-game-shell .flower-row > .word-help-slot > [data-letter-hint] {
+    width: clamp(3.75rem, 19vw, 5rem);
+  }
+
+  .word-game-shell .flower-row > .word-help-slot > [data-letter-hint] > button {
+    min-height: 3.375rem;
+    gap: .25rem;
+    padding: .25rem;
+  }
+
+  .word-game-shell .flower-row [data-letter-hint] button > span {
+    font-size: .6875rem;
+  }
+
+  .word-game-shell .flower-row [data-letter-hint] button > span[aria-hidden="true"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .word-game-shell .flower-row [data-letter-hint] button > span > svg {
+    width: .875rem;
+    height: .875rem;
+  }
+}

@@ -36,6 +36,7 @@ const HintOffer = ({ show, type, language, onAccept, buttonLabel }: HintOfferPro
     <AnimatePresence>
       {show && (
         <motion.div
+          data-letter-hint={type === "revealLetter" ? "" : undefined}
           className={type === "revealLetter" ? "w-[6rem] sm:w-[7rem]" : "bg-warning/30 border border-warning/60 rounded-lg py-1.5 px-3 shadow-sm"}
           initial={reduceMotion ? false : { opacity: 0, scale: 0.8, y: -10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
