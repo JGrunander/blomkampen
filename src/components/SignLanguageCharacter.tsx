@@ -17,7 +17,7 @@ export default function SignLanguageCharacter({word,category,visible}:Props) {
  const image=wordImages[answer] ?? (card && `/sign-language/words/${card.image}`);
  if(!image)return null;
  if(card && ["blackfisk.webp","sjostjarna.webp"].includes(card.image))return <ThreeStepSign key={word} src={image} mobileSrc={`/sign-language/${card.image.replace(".webp","-mobile.webp")}`}/>;
- return <ZoomableSignImage key={word} triggerClassName="common-sign-card rounded-xl border-2 border-primary/30 bg-white p-2" data-testid="word-sign-image" src={image} alt="Svenskt ordtecken" className="common-sign-card-image w-full object-contain" zoomImageClassName="max-w-[min(48rem,calc(100vw-3rem))] p-2" title={answer==="TACK"?"För L-handen framåt från hakan.":"Svenskt ordtecken"} zoomAlt={answer==="TACK"?"L-handen rör vid hakan och förs framåt.":"Svenskt ordtecken i förstoring"}/>;
+ return <ZoomableSignImage key={word} triggerClassName="common-sign-card rounded-xl border-2 border-primary/30 bg-white p-2" data-testid="word-sign-image" src={image} alt="Svenskt ordtecken" className={`common-sign-card-image w-full object-contain${answer === "TACK" ? " common-sign-card-image--tack" : ""}`} zoomImageClassName="max-w-[min(48rem,calc(100vw-3rem))] p-2" title={answer==="TACK"?"För L-handen framåt från hakan.":"Svenskt ordtecken"} zoomAlt={answer==="TACK"?"L-handen rör vid hakan och förs framåt.":"Svenskt ordtecken i förstoring"}/>;
  }
  if(!visible||!handAlphabetCell(word)||!category.includes('Teckenspråk Alfabet'))return null;
  return <div className="sign-character pointer-events-auto mx-2 w-44 rounded-xl border-2 border-primary/30 bg-white p-2 sm:w-56"><HandAlphabetLetter letter={word} className="h-44 w-full sm:h-52"/></div>;
