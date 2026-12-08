@@ -8,6 +8,7 @@ const grammarSources = [
 ].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
   require('../content/source/icelandic-food-plurals-grammar-20261203.json'),
   require('../content/source/icelandic-reviewed-plurals-2-20261205.json'),
+  require('../content/source/icelandic-orange-plural-20261207.json'),
   {
     ...naturePlurals,
     rows: naturePlurals.rows.filter(row => row.entryId === 'is.grammar.251.06'),
@@ -139,7 +140,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       languageDefinition: {alphabet: icelandicAlphabet},
     }, catalogue).entries;
   });
-  assert.equal(grammarEntries.length, 69);
+  assert.equal(grammarEntries.length, 70);
   assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
   const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);

@@ -20,6 +20,7 @@ const grammarSources = [
 ].map(block => require(`../content/source/icelandic-${block}.json`)).concat(
   require('../content/source/icelandic-food-plurals-grammar-20261203.json'),
   require('../content/source/icelandic-reviewed-plurals-2-20261205.json'),
+  require('../content/source/icelandic-orange-plural-20261207.json'),
 );
 
 const sources = [
@@ -419,6 +420,35 @@ test('the School and Food pairs use exact answers and do not reveal the answer i
   assert.deepEqual([pen.answer, pen.swedishId, pen.swedishAnswer], ['PENNI', 'legacy.sv.0202', 'PENNA']);
 });
 
+test('the 14 reviewed Swedish clue pairs describe their intended Icelandic vocabulary answers', () => {
+  const { buildIcelandicOrdinaryPilot } = require('./icelandic-ordinary-pilot-runtime.cjs');
+  const rows = new Map(buildIcelandicOrdinaryPilot(catalogue).map(row => [row.entryId, row]));
+  const approved = [
+    ['334.02', 'NÅL', /syr|tråden/i], ['334.03', 'TRÅD', /syr|tygbitar/i],
+    ['334.08', 'MORGONROCK', /plagg|duschen/i], ['334.10', 'KAM', /håret/i],
+    ['336.03', 'SPIK', /hammare|brädorna/i], ['336.10', 'LJUS', /veke|stearin/i],
+    ['337.09', 'GRÖT', /gryn|kanel/i], ['339.03', 'DUK', /bordet|bordsskivan/i],
+    ['339.04', 'BAND', /remsa|rosett/i], ['339.07', 'KLOSS', /stapla|torn/i],
+    ['340.05', 'REP', /snöre|bryggan/i], ['340.06', 'GUNGA', /sits|lekplatsen/i],
+    ['341.03', 'LOCK', /kastrull|grytan/i], ['341.08', 'GÅRD', /intill ett hus|utanför huset/i],
+  ];
+  for (const [suffix, swedishAnswer, distinguishingDetail] of approved) {
+    const id = `is.ordinary.${suffix}`;
+    const row = rows.get(id);
+    assert.ok(row, id);
+    assert.equal(row.swedishAnswer, swedishAnswer, id);
+    const {hint, vagueHint} = row.hints.sv;
+    assert.ok(hint.trim() && vagueHint.trim(), id);
+    assert.notEqual(hint, vagueHint, id);
+    assert.match(`${hint} ${vagueHint}`, distinguishingDetail, id);
+    for (const clue of [hint, vagueHint]) {
+      assert.doesNotMatch(clue, /^(ordet betyder|när kan man använda eller hitta)\b/iu, id);
+      const tokens = clue.normalize('NFC').toUpperCase().match(/[\p{L}\p{M}]+/gu) ?? [];
+      assert.ok(!tokens.includes(row.answer) && !tokens.includes(swedishAnswer), id);
+    }
+  }
+});
+
 test('the legacy noun source adapter preserves the answer and supplies every current clue language', () => {
   const adapted = sources.flatMap(source => source.rows).find(row => row.entryId === 'is.ordinary.321.01');
   assert.equal(adapted.displayWord, 'RÓT');
@@ -427,13 +457,29 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 444 vocabulary rows and adds the 69 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 444 vocabulary rows and the 70 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 513);
+  assert.equal(rows.length, 514);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
   assert.equal(vocabulary.length, 444);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
+  const orangePlural = grammarSources.at(-1).rows.find(row => row.entryId === 'is.grammar.33.15');
+  assert.equal(orangePlural.baseEntryId, 'is.ordinary.02.26');
+  assert.deepEqual(orangePlural.acceptedAnswers, ['APPELSÍNUR']);
+  assert.equal(orangePlural.context, 'Í skálinni liggja þrjár ___.');
+  assert.equal(orangePlural.level, 'medium');
+  const activeOrangePlural = rows.find(row => row.entryId === 'is.grammar.33.15');
+  assert.deepEqual(activeOrangePlural.categoryIds, ['food']);
+  assert.equal(activeOrangePlural.answer, 'APPELSÍNUR');
+  assert.equal(activeOrangePlural.swedishId, undefined);
+  for (const pair of Object.values(orangePlural.pairs)) {
+    assert.notEqual(pair.hint, pair.vagueHint);
+    for (const clue of Object.values(pair)) {
+      assert.equal(clue.match(/___/gu)?.length, 1);
+      assert.doesNotMatch(clue, /APPELSÍNUR/iu);
+    }
+  }
   const cucumber = grammarSources.flatMap(source => source.rows).find(row => row.entryId === 'is.ordinary.24.12');
   const original = require('../content/source/icelandic-24-food-plurals-20261122.json').rows.find(row => row.entryId === 'is.ordinary.24.12');
   assert.equal(original.singular, 'AGÚRKA');
@@ -464,7 +510,7 @@ test('the runtime keeps 444 vocabulary rows and adds the 69 reviewed Icelandic g
   assert.equal(sunflower.context, 'Tvö ___ blómstruðu við girðinguna í ágúst.');
   compatibleSource.push(sunflower);
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 69);
+  assert.equal(grammar.length, 70);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];

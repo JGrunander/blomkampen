@@ -5,7 +5,8 @@ import { Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
 import { reviewedSwedishBeginnerBanks, reviewedSwedishBeginnerIds, beginnerTaskId } from "@/content/beginnerSwedishReviewed";
-import { beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
+import { reviewedEnglishBeginnerIds, reviewedEnglishBeginnerRound, beginnerEnglishTaskId } from "@/content/beginnerEnglishReviewed";
+import { beginnerVisibleKeys, firstLetterRevealed, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
 import { newBeginnerSession, beginnerCurrent, beginnerAdvance, beginnerPreFilled, type BeginnerSession } from "@/content/beginnerSession";
 import { shuffled } from "@/content/soundRoundQueue";
 import { alphabetFor } from "@/utils/gameLanguageRules";
@@ -58,8 +59,11 @@ function BeginnerSoundPlaySession({
     guessHistory: string[]; audioIssue: string;
   }>(language);
   const current = banks && session ? beginnerCurrent(session,banks) : bank.length ? bank[roundIndex % bank.length] : undefined;
+  const englishRound = language === "en" && current ? reviewedEnglishBeginnerRound(current.word) : null;
+  const english = language === "en";
+  const title = english ? "Blomkampen beginner" : "Blomkampen nybörjare";
   const displayGuesses = useMemo(() => new Set([...guessedLetters,
-    ...(banks && session ? beginnerPreFilled(session,banks) : [])]), [guessedLetters,banks,session]);
+    ...(banks && session ? beginnerPreFilled(session,banks) : englishRound ? firstLetterRevealed(englishRound) : [])]), [guessedLetters,banks,session,englishRound]);
   const answer = current?.word ?? "";
   const correctLetters = useMemo(
     () => new Set([...displayGuesses].filter(letter => answer.includes(letter))),
@@ -67,8 +71,8 @@ function BeginnerSoundPlaySession({
   );
   const won = Boolean(answer) && [...answer].every(letter => displayGuesses.has(letter));
   const choices = useMemo(
-    () => banks && session ? beginnerVisibleKeys(beginnerCurrent(session,banks)) : current ? beginnerChoices(current.word, Array.from(language === 'sv' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' : alphabetFor(language)), roundIndex) : new Set<string>(),
-    [current, language, roundIndex, banks, session],
+    () => banks && session ? beginnerVisibleKeys(beginnerCurrent(session,banks)) : englishRound ? beginnerVisibleKeys(englishRound) : current ? beginnerChoices(current.word, Array.from(language === 'sv' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' : alphabetFor(language)), roundIndex) : new Set<string>(),
+    [current, language, roundIndex, banks, session, englishRound],
   );
 
   useEffect(() => {
@@ -182,7 +186,7 @@ function BeginnerSoundPlaySession({
     const token = ++playbackToken.current;
     if (muted || isAudioMuted()) {
       cancelSpeech();
-      setAudioIssue("Ljudet är avstängt. Slå på ljudet och tryck på Hör igen.");
+      setAudioIssue(english ? "Sound is off. Turn it on and press Listen again." : "Ljudet är avstängt. Slå på ljudet och tryck på Hör igen.");
       return;
     }
     setAudioIssue("");
@@ -198,11 +202,11 @@ function BeginnerSoundPlaySession({
         setAudioIssue(failure);
       }
     });
-  }, [current, language, muted]);
+  }, [current, language, muted, english]);
 
-  const hear = useCallback(() => playText(current?.clue ?? "", "Ledtråden kunde inte läsas upp. Läs texten och försök igen."), [current, playText]);
+  const hear = useCallback(() => playText(current?.clue ?? "", english ? "The clue could not be read aloud. Read the text and try again." : "Ledtråden kunde inte läsas upp. Läs texten och försök igen."), [current, playText, english]);
   const hearAnswer = () => {
-    if (won) playText(answer, "Ordet kunde inte läsas upp. Försök igen.");
+    if (won) playText(answer, english ? "The word could not be read aloud. Try again." : "Ordet kunde inte läsas upp. Försök igen.");
   };
 
   // A new word should speak automatically. Changing mute preferences must
@@ -233,12 +237,13 @@ function BeginnerSoundPlaySession({
   }
 
   return <section data-beginner-play="" data-beginner-level={level}
-    data-beginner-task-ids={banks ? reviewedSwedishBeginnerIds.join(" ") : undefined}
-    data-beginner-level-ids={banks ? banks[level].map(row=>beginnerTaskId(level,row.word)).join(" ") : undefined}
-    data-beginner-current-id={banks ? beginnerTaskId(level,current.word) : undefined} lang={language} aria-label="Blomkampen nybörjare" className="mx-auto w-full max-w-4xl flex flex-col items-center gap-3 px-2 text-center">
+    data-beginner-task-ids={banks ? reviewedSwedishBeginnerIds.join(" ") : englishRound ? reviewedEnglishBeginnerIds.join(" ") : undefined}
+    data-beginner-level-ids={banks ? banks[level].map(row=>beginnerTaskId(level,row.word)).join(" ") : englishRound ? reviewedEnglishBeginnerIds.join(" ") : undefined}
+    data-beginner-current-id={banks ? beginnerTaskId(level,current.word) : englishRound ? beginnerEnglishTaskId(englishRound.word) : undefined} lang={language} aria-label={title} className="mx-auto w-full max-w-4xl flex flex-col items-center gap-3 px-2 text-center">
     <div className="beginner-hint hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-left text-xl font-black text-foreground sm:text-2xl">Blomkampen nybörjare</h2>
+        <h2 className="text-left text-xl font-black text-foreground sm:text-2xl">{title}</h2>
+        {englishRound && <span className="text-sm font-bold">Easy</span>}
         {banks && <div role="group" aria-label="Välj nivå" className="flex flex-wrap justify-center gap-1">
           {([["easy","Lätt"],["medium","Medel"],["hard","Svår"]] as const).map(([value,label]) =>
             <button type="button" key={value} aria-pressed={level === value}
@@ -249,9 +254,9 @@ function BeginnerSoundPlaySession({
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
         <p className="flex-1 text-lg sm:text-xl text-foreground">{current.clue}</p>
-        <button type="button" aria-label="Hör ledtråden" onClick={hear}
+        <button type="button" aria-label={english ? "Hear the clue" : "Hör ledtråden"} onClick={hear}
           className="flex min-h-12 items-center gap-2 rounded-full bg-sky-500 px-4 font-extrabold text-white shadow-md hover:bg-sky-600">
-          <Volume2 size={20} aria-hidden="true" /> Hör
+          <Volume2 size={20} aria-hidden="true" /> {english ? "Listen" : "Hör"}
         </button>
       </div>
       {audioIssue && <p role="alert" className="mt-2 text-sm">{audioIssue}</p>}
@@ -268,13 +273,13 @@ function BeginnerSoundPlaySession({
           <WordDisplay language={language} word={answer} guessedLetters={displayGuesses} gameOver={won} />
         </div>
         <div className="flex flex-col items-center justify-self-start gap-1 text-xs font-bold text-red-500">
-          <span className="rounded-full bg-red-500 px-3 py-1 text-white">FEL</span>
-          <span aria-label={wrongGuesses + " fel av två möjliga"}>{Array.from({length:2}, (_,i) => i < wrongGuesses ? "🔴" : "◯").join(" ")}</span>
+          <span className="rounded-full bg-red-500 px-3 py-1 text-white">{english ? "WRONG" : "FEL"}</span>
+          <span aria-label={english ? wrongGuesses + " wrong out of 2" : wrongGuesses + " fel av två möjliga"}>{Array.from({length:2}, (_,i) => i < wrongGuesses ? "🔴" : "◯").join(" ")}</span>
         </div>
       </div>
 
       <Keyboard newWordControl={
-        <RoundWordActions label="Nytt ord" undoLabel="Ångra" onNewWord={handleNewWord}
+        <RoundWordActions label={english ? "New word" : "Nytt ord"} undoLabel={english ? "Undo" : "Ångra"} onNewWord={handleNewWord}
           canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
       } language={language} guessedLetters={displayGuesses} correctLetters={correctLetters}
         onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}

@@ -142,7 +142,7 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
   oddOnset: "Vaikeampi alkuäännetehtävä: kaksi alkaa samalla äänteellä, yksi eri äänteellä.",
 };
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
-  if (mode === "beginner") return "Blomkampen nybörjare";
+  if (mode === "beginner") return language === "en" ? "Blomkampen beginner" : "Blomkampen nybörjare";
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
   // Local compound tasks use the "compounds" stage, while their selector uses "blend".
   const pickerMode = language !== "sv" && language !== "en" && mode === "compounds" ? "blend" : mode;
@@ -243,12 +243,12 @@ export default function SoundPlayModePicker({ language = "sv", value, categoryId
               onClick={() => { onChange(category.mode, category.id); setOpen(false); }}>{category.label}</button>)}
           </div>
           {beginnerWords[language]?.length === 50 && <div className="sound-mode-beginner mt-5 border-t-2 border-purple-200 pt-4">
-            <h3 className="mb-2 font-extrabold text-purple-950">Sista övningen</h3>
+            <h3 className="mb-2 font-extrabold text-purple-950">{english ? "Final activity" : "Sista övningen"}</h3>
             <button type="button" data-practice-mode="beginner" aria-pressed={value === "beginner"}
               onClick={() => { onChange("beginner"); setOpen(false); }}
               className={`sound-mode-card flex min-h-20 w-full items-center gap-3 rounded-2xl border-2 p-4 text-left font-extrabold text-purple-950 ${value === "beginner" ? "border-purple-500 bg-purple-100" : "border-purple-100 bg-white/80 hover:border-purple-300"}`}>
               <span aria-hidden="true" className="text-3xl">🌸</span>
-              <span className="min-w-0 flex-1">Blomkampen nybörjare<span className="mt-1 block text-sm font-normal">50 superlätta ord · 3 bokstäver · 2 extra bokstavsval</span></span>
+              <span className="min-w-0 flex-1">{soundPracticeLabel(language,"beginner")}<span className="mt-1 block text-sm font-normal">{english ? "50 easy words · 3 letters · 2 extra letter choices" : "50 superlätta ord · 3 bokstäver · 2 extra bokstavsval"}</span></span>
               <Check aria-hidden="true" className={`h-5 w-5 shrink-0 ${value === "beginner" ? "" : "invisible"}`} />
             </button>
           </div>}
