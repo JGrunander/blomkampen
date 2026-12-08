@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "react-router-dom";
 import GameToolPanels from "./GameToolPanels";
@@ -46,6 +46,7 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
  const [about,read,video,size] = labels[language];
  const teacher = teacherInfo(language);
  const title = teacherText(language,"title");
+ const opener = useRef<HTMLButtonElement | null>(null);
  const [article,setArticle] = useState<number|null>(null);
  const [intro,beginner,first,sign,gesture,settings] = guides[language] ?? guides.en;
  const game = language==="sv" ? aboutSwedishWordGame : aboutGame[language] ?? aboutGame.en;
@@ -63,7 +64,7 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
   about={{label:about,content:<Dialog.Root open={article!==null} onOpenChange={open=>{if(!open)setArticle(null)}}>
    {rows.map(({name,copy},i)=><div key={i} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
     <strong className="flex-1">{name}</strong>
-    {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} onClick={()=>setArticle(i)}>{read}</button>}
+    {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} data-guide-index={i} onClick={e=>{opener.current=e.currentTarget;setArticle(i)}}>{read}</button>}
     {(i===0 || i===3) && <WordGameDemo language={language} soundPlay={i===3}><button type="button" className="min-h-11 underline" aria-label={video+" "+name}>{video}{i===0 && language!=="sv" ? " (SV)" : ""}</button></WordGameDemo>}
     {copy===teacher && <Dialog.Root>
       <Dialog.Trigger asChild><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" (SV)"}>{video} (SV)</button></Dialog.Trigger>
@@ -73,7 +74,7 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
       </Dialog.Content></Dialog.Portal>
     </Dialog.Root>}
    </div>)}
-   {article!==null && rows[article]?.copy && <GameInfoDialog language={language} copy={rows[article].copy!}/>}
+   {article!==null && rows[article]?.copy && <GameInfoDialog onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}} language={language} copy={rows[article].copy!}/>}
   </Dialog.Root>}}
   teacher={canTeach?{label:title,content:<Link className="block p-3 underline" to={"/larare?lang="+language}>{teacher.open}</Link>}:undefined}
   zoom={{label:size,content:<button className="w-full p-3 underline" type="button" onClick={zoom}>{size}</button>}}/>;

@@ -73,10 +73,11 @@ describe('actual game size settings', () => {
     expect(panel()).toHaveAttribute('data-visible', 'false');
   });
 
-  it('keeps the menu opener usable for players who hid the former reminder', () => {
+  it('keeps the menu opener usable for players who hid the former reminder', async () => {
     localStorage.setItem('blomkampen.hideSizeText', '1');
     game();
     expect(screen.queryByRole('checkbox', { name: 'Visa inte denna text igen' })).not.toBeInTheDocument();
+    await act(async () => { await vi.advanceTimersByTimeAsync(800); });
     expect(menu()).toBeVisible();
     openZoom();
     expect(panel()).toHaveAttribute('data-visible', 'true');

@@ -17,8 +17,10 @@ afterEach(() => {
 
 it('shows the automatic level notice after closing the selected word-class explanation', () => {
   localStorage.setItem('blomkampen.audioIntroSeen', '1');
+  window.history.replaceState({}, '', '/?entry=legacy.sv.0000');
   render(<MemoryRouter><HangmanGame forcedLanguage="sv" /></MemoryRouter>);
 
+  fireEvent.click(screen.getByRole('button', { name: 'Spelinställningar' }));
   fireEvent.click(screen.getByRole('button', { name: /Blomkampen Lätt/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Alla ord' }));
   fireEvent.click(screen.getByRole('radio', { name: /Välj en eller flera kategorier/ }));
