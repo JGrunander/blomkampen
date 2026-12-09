@@ -1,0 +1,45 @@
+name: ElevenLabs SFX pilot (private review)
+on:
+  workflow_dispatch:
+  push:
+    branches: [audio/elevenlabs-sfx-pilot]
+    paths: ['.github/workflows/elevenlabs-sfx-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: elevenlabs-sfx-pilot
+  cancel-in-progress: false
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/audio/elevenlabs-sfx-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - name: Generate one short review sample without retries
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$ELEVENLABS_API_KEY" ]; then
+            echo "::error::ELEVENLABS_API_KEY is unavailable"
+            exit 1
+          fi
+          mkdir -p review
+          status=$(curl --silent --show-error --max-time 90 --output review/siren-candidate.mp3 --write-out '%{http_code}' \
+            -H "xi-api-key: $ELEVENLABS_API_KEY" -H 'Content-Type: application/json' \
+            --data '{"text":"Realistic isolated Swedish ambulance emergency siren, clearly recognizable alternating two-tone pattern, no music, no voices, no horn, no traffic background, steady comfortable volume","duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":false}' \
+            'https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128')
+          if [ "$status" != 200 ]; then
+            rm -f review/siren-candidate.mp3
+            echo "::error::ElevenLabs returned HTTP $status"
+            exit 1
+          fi
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate:format=duration -of json review/siren-candidate.mp3 > review/technical.json
+          printf '%s\n' 'AI-generated siren candidate; private comparison only. Not an authentic recording. No game assets changed. License and human listening approval required before publication.' > review/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elevenlabs-siren-review
+          path: review/
+          retention-days: 7
+          if-no-files-found: error
