@@ -96,6 +96,12 @@ test('Swedish IP then Spanish word language updates tools, article and available
   await introduction.getByRole('button',{name:'Volver al juego',exact:true}).last().click();
   // Until a reviewed Spanish MP4 exists, do not misrepresent the Swedish original.
   await expect(about.getByRole('button',{name:/^Vídeo RETO FLORAL/})).toHaveCount(0);
+  for (const section of ['intro','word','beginner','sign','teacher','settings']) {
+    const row=about.locator('[data-guide-section="'+section+'"]');
+    await expect(row.locator('[data-guide-video-unavailable]')).toHaveText('El vídeo en el idioma seleccionado aún no está listo.');
+    await expect(row.getByRole('button',{name:/^Vídeo/})).toHaveCount(0);
+  }
+  await expect(about.locator('[data-guide-section="sound"] [data-guide-video-unavailable]')).toHaveCount(0);
   const animation=about.getByRole('button',{name:/^Vídeo .*Animación localizada/});
   await animation.click();
   const film=page.getByRole('dialog');
