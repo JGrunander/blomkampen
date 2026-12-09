@@ -30,6 +30,8 @@ import sourceIcelandic293 from '../../content/source/icelandic-293.json';
 import sourceIcelandic294 from '../../content/source/icelandic-294.json';
 import sourceIcelandic295 from '../../content/source/icelandic-295.json';
 import sourceIcelandic296 from '../../content/source/icelandic-296.json';
+import sourceIcelandic300 from '../../content/source/icelandic-300.json';
+import sourceIcelandic301 from '../../content/source/icelandic-301.json';
 import sourceIcelandic250 from '../../content/source/icelandic-250.json';
 import sourceIcelandic252 from '../../content/source/icelandic-252.json';
 import sourceIcelandicReviewed29 from '../../content/source/icelandic-reviewed-vocabulary-29-20261205.json';
@@ -61,7 +63,7 @@ describe('new words keep word level independent from two clue forms',()=>{
    .filter(row => row.entryId !== 'is.grammar.10.11')
    .map(row => row.entryId));
   // These selected home forms have explicit levels backed by their source rows.
-  const reviewedHomeForms = new Map([...sourceIcelandic292.rows, ...sourceIcelandic293.rows, ...sourceIcelandic296.rows]
+  const reviewedHomeForms = new Map([...sourceIcelandic292.rows, ...sourceIcelandic293.rows, ...sourceIcelandic296.rows, ...sourceIcelandic301.rows]
    .map(row => [row.entryId, row]));
   for (const [id, sourceRow] of reviewedHomeForms) {
    const runtimeRow = icelandicPilot.find(row => row.entryId === id);
@@ -95,6 +97,7 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandic291.rows,
    ...sourceIcelandic294.rows,
    ...sourceIcelandic295.rows,
+   ...sourceIcelandic300.rows,
    ...sourceIcelandic250.rows,
    ...sourceIcelandic252.rows,
    ...sourceIcelandicReviewed29.rows,
