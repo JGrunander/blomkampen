@@ -43,6 +43,22 @@ const guides = {
  "zh-Hans":["游戏介绍","初学者","选择字母或将其拖到正确的方框中，组成单词。","手语","观察手势。点按图片将其放大，然后选择对应的字母或单词。","游戏设置"]
 } satisfies Record<ContentLanguage | 'it' | 'is' | 'uk',string[]>;
 
+// Missing films must be visible as a status, never as a disabled or misleading link.
+const missingVideoCopy: Record<ContentLanguage,string> = {
+  "sv": "Film på valt språk är ännu inte färdig.",
+  "en": "A video in the selected language is not ready yet.",
+  "fi": "Valitun kielen video ei ole vielä valmis.",
+  "nb": "Filmen på valgt språk er ikke ferdig ennå.",
+  "da": "Filmen på det valgte sprog er endnu ikke klar.",
+  "de": "Das Video in der gewählten Sprache ist noch nicht fertig.",
+  "fr": "La vidéo dans la langue choisie n’est pas encore prête.",
+  "es": "El vídeo en el idioma seleccionado aún no está listo.",
+  "sr": "Видео на изабраном језику још није спреман.",
+  "zh-Hans": "所选语言的视频尚未完成。",
+  "ja": "選んだ言語の動画はまだ完成していません。",
+  "ko": "선택한 언어의 영상은 아직 준비되지 않았어요."
+};
+
 type GuideId = GameMediaSection;
 type GuideRow = {id: GuideId; name: string; copy: InfoCopy; media?: "word" | "sound" | "teacher"};
 
@@ -92,6 +108,7 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
      <button type="button" className="min-h-11 underline" aria-label={video+" "+name+" · "+reviewedGameMediaStatus(language)}>{video}</button>
     </ReviewedGameVideoDialog>}
     {reviewed && <small className="basis-full text-xs">{reviewedGameMediaStatus(language)}</small>}
+    {!reviewed && !media && <small className="basis-full text-xs" data-guide-video-unavailable="">{missingVideoCopy[language]}</small>}
     {!reviewed && (media==="sound" || media==="word") && <WordGameDemo language={language} soundPlay={media==="sound"}><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" · "+demoMediaStatus(language,media==="sound")}>{video}</button></WordGameDemo>}
     {!reviewed && (media==="sound" || media==="word") && <small className="basis-full text-xs">{demoMediaStatus(language,media==="sound")}</small>}
     {!reviewed && media==="teacher" && <Dialog.Root>
