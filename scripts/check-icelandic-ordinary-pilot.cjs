@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const load = require('./load-content-module.cjs');
 const { applyReviewedLinkClues, planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
-const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, nounNominativeSingularInstructions, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedPlumAndGarlicSource } = require('./icelandic-ordinary-source-adapter.cjs');
+const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, nounNominativeSingularInstructions, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomePluralSource, reviewedPlumAndGarlicSource } = require('./icelandic-ordinary-source-adapter.cjs');
 const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
 const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
 const selection = {
@@ -537,10 +537,10 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 468 vocabulary rows and the 72 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 468 vocabulary rows and the 74 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 540);
+  assert.equal(rows.length, 542);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
   assert.equal(vocabulary.length, 468);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
@@ -607,8 +607,26 @@ test('the runtime keeps 468 vocabulary rows and the 72 reviewed Icelandic gramma
     }
   }
   compatibleSource.push(...addedFoodGrammar);
+  const homeGrammar = adaptLegacyNounPluralSource(reviewedHomePluralSource, stagedVocabulary, clueLocales);
+  assert.deepEqual(homeGrammar.rows.map(row => [row.entryId, row.baseEntryId, row.displayWord, row.level, row.context]), [
+    ['is.ordinary.298.01', 'is.ordinary.294.01', 'BRÉFALÚGUR', 'hard', 'Tvær ___ voru settar í hurðirnar.'],
+    ['is.ordinary.298.02', 'is.ordinary.294.02', 'DYRASÍMAR', 'hard', 'Tveir ___ biluðu sama dag.'],
+  ]);
+  for (const row of homeGrammar.rows) {
+    assert.deepEqual(row.acceptedAnswers, [row.displayWord], row.entryId);
+    assert.deepEqual(Object.keys(row.pairs), clueLocales, row.entryId);
+    const played = rows.find(entry => entry.entryId === row.entryId);
+    assert.equal(played.categoryIds[0], 'legacy-48656d6d61', row.entryId);
+    for (const pair of Object.values(row.pairs)) {
+      for (const clue of Object.values(pair)) {
+        assert.equal(clue.match(/___/gu)?.length, 1, row.entryId);
+        assert(!clue.toLocaleUpperCase('is').includes(row.displayWord), row.entryId);
+      }
+    }
+  }
+  compatibleSource.push(...homeGrammar.rows);
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 72);
+  assert.equal(grammar.length, 74);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];

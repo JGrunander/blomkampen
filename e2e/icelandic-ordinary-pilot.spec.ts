@@ -1,5 +1,6 @@
 import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import {isWordSeparator} from '../src/utils/letterInput';
 
 type Level = 'easy'|'medium'|'hard';
 type Hint = {hint:string;vagueHint:string};
@@ -19,9 +20,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(540);
+    expect(bank).toHaveLength(542);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 540 : 468);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 542 : 468);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -140,7 +141,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     await expect(clue).toHaveText(pair.vagueHint);
 
     const answer = wordsInIcelandic ? row.answer : row.swedishAnswer!;
-    const unguessedLetters = [...new Set(answer)].filter(letter => letter !== '-');
+    const unguessedLetters = [...new Set(answer)].filter(letter => !isWordSeparator(letter));
     if (wordsInIcelandic) {
       const firstLetter = page.getByRole('button',{name:unguessedLetters.shift()!,exact:true});
       await firstLetter.click();
@@ -178,7 +179,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
   });
 }
 
-const foodPluralChecks = new Map([
+const pluralChecks = new Map([
+  ['is.ordinary.298.01', {answer:'BRÉFALÚGUR', prompt:'Tvær ___ voru settar í hurðirnar.'}],
+  ['is.ordinary.298.02', {answer:'DYRASÍMAR', prompt:'Tveir ___ biluðu sama dag.'}],
   ['is.grammar.33.15', {answer:'APPELSÍNUR', prompt:'Í skálinni liggja þrjár ___.'}],
   ['is.ordinary.24.06', {answer:'PLÓMUR', prompt:'Í skálinni liggja þrjár fjólubláar ___.'}],
   ['is.ordinary.24.14', {answer:'HVÍTLAUKAR', prompt:'Á brettinu liggja tveir heilir ___.'}],
@@ -193,6 +196,7 @@ const reviewedCategories = [
   {name:'school sound, software and displays', category:'Skola', ids:['is.ordinary.23.13','is.ordinary.23.14','is.ordinary.23.15','is.ordinary.23.16']},
   {name:'actions with infinitive', category:'Handlingar', ids:['is.ordinary.03.27','is.ordinary.03.29','is.ordinary.03.30','is.ordinary.03.31'], infinitive:true},
   {name:'home entry', category:'Hemma', ids:['is.ordinary.294.01','is.ordinary.294.02'], mediumOnly:true},
+  {name:'home plurals', category:'Hemma', ids:['is.ordinary.298.01','is.ordinary.298.02'], onlyIcelandic:true, hardOnly:true},
   {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
   {name:'food-plural', category:'Mat', ids:['is.grammar.33.15'], onlyIcelandic:true, mediumOnly:true},
   {name:'plum and garlic words', category:'Mat', ids:['is.ordinary.food-plum','is.ordinary.food-garlic']},
@@ -203,7 +207,7 @@ const reviewedSurfaces = [
   {route:'/dela/alla-ord', viewport:{width:390,height:844}, categoryChoice:/Välj en kategori inom Alla ord/},
 ];
 
-for (const {name,category,ids,onlyIcelandic,mediumOnly,infinitive} of reviewedCategories) for (const {route,viewport,categoryChoice} of reviewedSurfaces) for (const wordsInIcelandic of onlyIcelandic ? [true] : [true,false]) {
+for (const {name,category,ids,onlyIcelandic,mediumOnly,hardOnly,infinitive} of reviewedCategories) for (const {route,viewport,categoryChoice} of reviewedSurfaces) for (const wordsInIcelandic of onlyIcelandic ? [true] : [true,false]) {
   test(`reviewed ${name} ${route} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
     test.setTimeout(120_000);
     await page.setViewportSize(viewport);
@@ -229,7 +233,7 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly,infinitive} of reviewedCa
     const difficulty = page.getByRole('button',{name:/Ändra svårighetsgrad/});
     if(await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
     await difficulty.click();
-    await page.getByRole('button',{name:mediumOnly ? 'Medel' : 'Alla nivåer',exact:true}).click();
+    await page.getByRole('button',{name:mediumOnly ? 'Medel' : hardOnly ? 'Svår' : 'Alla nivåer',exact:true}).click();
     await page.keyboard.press('Escape');
     if(await settings.getAttribute('aria-expanded') === 'true') await settings.click();
 
@@ -260,7 +264,7 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly,infinitive} of reviewedCa
       }
       if (onlyIcelandic) {
         expect(row.exerciseType).toBe('grammar-completion');
-        const grammar = foodPluralChecks.get(id);
+        const grammar = pluralChecks.get(id);
         expect(answer).toBe(grammar?.answer);
         await expect(clue).toContainText(grammar!.prompt);
         await expect(clue).not.toContainText(answer, {ignoreCase:true});
@@ -297,7 +301,7 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly,infinitive} of reviewedCa
         await expect(page.getByText('-', {exact:true})).toBeVisible();
         await expect(keyboard.getByRole('button',{name:'-',exact:true})).toHaveCount(0);
       }
-      for(const letter of [...new Set(answer)].filter(letter => letter !== '-')) await keyboard.getByRole('button',{name:letter,exact:true}).click();
+      for(const letter of [...new Set(answer)].filter(letter => !isWordSeparator(letter))) await keyboard.getByRole('button',{name:letter,exact:true}).click();
       if (ids.length - remaining.size === 2) {
         const challenge = page.getByRole('dialog',{name:'3 rätt i rad!'});
         await expect(challenge).toBeVisible();
