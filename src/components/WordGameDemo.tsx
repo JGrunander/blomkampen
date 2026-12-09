@@ -366,16 +366,19 @@ const playbackCopy = {
  ko:["일시 정지","재생","처음부터 재생","기기 음성으로 내레이션 듣기","기기 음성을 재생할 수 없어요. 내레이션 없이 계속 볼 수 있어요."]
 } satisfies Record<ContentLanguage, readonly [string,string,string,string,string]>;
 
-export function LocalSoundDemo({language}: {language: ContentLanguage}) {
+// A fixed scene is used only by the offline film exporter: no timers, controls or device speech.
+export type SoundDemoScene = 0 | 1 | 2 | 3 | 4 | 5;
+export function LocalSoundDemo({language, fixedScene}: {language: ContentLanguage; fixedScene?: SoundDemoScene}) {
  const c = soundCopy(language);
  const [pause,play,replay,deviceVoice,voiceUnavailable] = playbackCopy[language];
- const [step, setStep] = useState(0);
+ const [currentStep, setStep] = useState(0);
+ const step = fixedScene ?? currentStep;
  const [playing,setPlaying] = useState(true);
  const [narration,setNarration] = useState(false);
  const [voiceFailed,setVoiceFailed] = useState(false);
  const [restart,setRestart] = useState(0);
  useEffect(() => {
-  if (!playing) return;
+  if (!playing || fixedScene !== undefined) return;
   let active = true;
   let elapsed = false;
   let spoken = !narration;
@@ -404,7 +407,7 @@ export function LocalSoundDemo({language}: {language: ContentLanguage}) {
    clearTimeout(timer);
    if (narration) cancelSpeech();
   };
- }, [language, step, playing, narration, restart]);
+ }, [language, step, playing, narration, restart, fixedScene]);
  const seek = (next:number) => {
   setStep(next);
   setVoiceFailed(false);
@@ -416,8 +419,9 @@ export function LocalSoundDemo({language}: {language: ContentLanguage}) {
  <strong className="text-lg sm:text-2xl">{c[0]}</strong>
  <div className="flex flex-wrap justify-center gap-2 text-sm font-bold"><span className="rounded-full bg-purple-900 text-white px-3 py-2">⚙ {c[4]}</span><span className="rounded-full border border-amber-400 px-3 py-2">{c[5]} · {language}</span></div>
  <strong className="text-lg">{[c[6],c[8],c[7],c[9],c[8],c[11]][step]}</strong>
- {step === 0 ? <span className="rounded-full bg-orange-100 px-4 py-2">{c[0]} ▾</span> : step === 1 ? <span className="rounded-full bg-purple-100 px-4 py-2">{c[8]} ▾</span> : step === 2 ? <span className="rounded-full bg-blue-500 text-white px-5 py-2">🔊 {c[7]}</span> : step === 3 ? <span className="text-2xl font-bold">{c[13]}</span> : <><div className="flex flex-wrap justify-center gap-2 text-xl font-black">{words.map((word,i)=><span key={i} className={i%2 ? 'text-green-700' : 'text-purple-950'}>{word}</span>)}</div><strong>{c[14]}</strong><div className="flex gap-3"><span className="rounded-xl bg-green-200 px-4 py-2">✓ {c[10]}</span><span className="rounded-xl bg-cyan-200 px-4 py-2">{c[11]} 👉</span></div></>}
+ {step === 0 ? <span className="rounded-full bg-orange-100 px-4 py-2">{c[0]} ▾</span> : step === 1 ? <span className="rounded-full bg-purple-100 px-4 py-2">{c[8]} ▾</span> : step === 2 ? <span className="rounded-full bg-blue-500 text-white px-5 py-2">🔊 {c[7]}</span> : step === 3 ? <span className="text-2xl font-bold">{c[13]}</span> : <><div className="flex flex-wrap justify-center gap-2 text-xl font-black">{words.map((word,i)=><span key={i} className={i%2 ? 'text-green-700' : 'text-purple-950'}>{word}</span>)}</div><strong>{c[14]}</strong>{step === 5 && <div className="flex gap-3" data-demo-result=""><span className="rounded-xl bg-green-200 px-4 py-2">✓ {c[10]}</span><span className="rounded-xl bg-cyan-200 px-4 py-2">{c[11]} 👉</span></div>}</>}
  <p data-demo-caption="" className="w-full rounded-lg bg-purple-950 px-3 py-2 text-sm leading-snug text-white sm:text-base">{soundDemoCaptions[language][step]}</p>
+ {fixedScene === undefined && <>
  <div className="flex flex-wrap justify-center gap-1 items-center">{Array.from({length:6},(_,i)=><button key={i} type="button" aria-label={String(i+1)} aria-current={step===i} onClick={()=>seek(i)} className="grid min-h-11 min-w-11 place-items-center"><span aria-hidden="true" className={step===i?'h-3 w-3 rounded-full bg-purple-800':'h-3 w-3 rounded-full border border-purple-500'}/></button>)}</div>
  <div className="flex flex-wrap justify-center gap-2">
   <button type="button" className="min-h-11 rounded-lg border border-purple-300 px-3" onClick={()=>{setVoiceFailed(false);setPlaying(p=>!p)}}>{playing?pause:play}</button>
@@ -425,6 +429,7 @@ export function LocalSoundDemo({language}: {language: ContentLanguage}) {
   <button type="button" aria-pressed={narration} className="min-h-11 rounded-lg border border-purple-300 px-3 aria-pressed:bg-purple-200" onClick={()=>{setNarration(n=>!n);setVoiceFailed(false);setPlaying(true);setRestart(n=>n+1)}}>{deviceVoice}</button>
  </div>
  {voiceFailed && <p role="status" className="text-sm">{voiceUnavailable}</p>}
+ </>}
  </div>;
 }
 
