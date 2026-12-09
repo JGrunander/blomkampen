@@ -15,6 +15,7 @@ import { ArrowLeft, Check, Volume2 } from "lucide-react";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import HintOffer from "@/components/HintOffer";
+import { soundPlayIllustration } from "@/content/soundPlayPictureBank";
 import { SoundPictureLabel } from "@/components/SoundPictureLabel";
 import { Button } from "@/components/ui/button";
 
@@ -65,6 +66,14 @@ const PictureSegmenterConstructor = (Intl as typeof Intl & {
 const pictureSegmenter = PictureSegmenterConstructor
   ? new PictureSegmenterConstructor(undefined, { granularity: "grapheme" })
   : null;
+
+function ObjectSoundPicture({ language, word }: { language: ContentLanguage; word: string }) {
+  const sound = objectSound(language, word);
+  const illustration = sound && soundPlayIllustration(sound.clip);
+  return illustration
+    ? <img src={illustration} alt="" aria-hidden="true" />
+    : <SoundPictureGlyph picture={sound?.picture} />;
+}
 
 function SoundPictureGlyph({ picture }: { picture?: string }) {
   const count = Math.max(1, pictureSegmenter
@@ -743,7 +752,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             } : undefined}>
             {solved && word === round[1] && <Check aria-hidden="true" className="absolute right-1 top-1 z-10 h-6 w-6 rounded-full bg-green-700 p-1 text-white" />}
             <span className="sound-play-picture-art pointer-events-none grid aspect-square w-[85%] max-w-36 shrink-0 grid-cols-1 grid-rows-1 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>img]:object-center [&>span]:min-w-0 [&>span]:min-h-0 [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
-            {environmental ? <SoundPictureGlyph picture={objectSound(language, word)?.picture} /> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <SoundPictureGlyph picture={pictureFor(word)} />) : <Picture word={word} />}
+            {environmental ? <ObjectSoundPicture language={language} word={word} /> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <SoundPictureGlyph picture={pictureFor(word)} />) : <Picture word={word} />}
             </span>
             {(!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>
