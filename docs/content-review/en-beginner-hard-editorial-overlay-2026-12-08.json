@@ -13,7 +13,8 @@
     "Only consolidates earlier individually documented review proposals; no new words or pupil-error frequencies.",
     "Full-word phonemic transcription from prior AI editorial appendix; not a new dictionary lookup or acoustic test for every word. Actual voice choice and other English locale fallback remain open.",
     "For digraph spellings EAR, HOW, JAW, DYE, BYE the candidate is contextual, not a claimed independently pronounced letter. BOW/ROW remain held for homograph speech acceptance.",
-    "All 50 rows provisional; do not activate or import until actual voice, glyph and shared validator checks pass."
+    "All 50 rows provisional; do not activate or import until actual voice, glyph and shared validator checks pass.",
+    "2026-12-09: incorporated previously documented per-word second-key sound contrasts and regional CA/IN conditions. HOW comparison changed to LOUD/BOUND. No key, word, clue, IPA, ID, level, source or activation change. Form/actual voice and candidate ranking still pending; no learner frequency data."
   ],
   "referenceComments": [
     7510147477,
@@ -21,7 +22,9 @@
     7524008944,
     7525974760,
     7527549803,
-    7530930865
+    7530930865,
+    "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+    "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
   ],
   "counts": {
     "existingRows": 50,
@@ -72,12 +75,16 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "COT (kɑt; kɒt; kɔt): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -86,7 +93,17 @@
         "shared metadata/level validator and both game surfaces",
         "regional clue meaning and child comprehension"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "LOT: C/K /k/ oberoende av kanadensisk LOT–THOUGHT-sammanslagning; Z klart olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-002",
@@ -126,11 +143,15 @@
       },
       "clearChoice": {
         "candidate": "X",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "AGE (eɪdʒ; eɪdʒ; æɪdʒ): X represents /ks/, a stop plus fricative cluster; neither /k/ nor /s/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -138,7 +159,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "FACE: G/J /dʒ/ bevaras även med indisk monoftong; X /ks/ klart olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-003",
@@ -178,11 +209,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "APE (eɪp; eɪp; æɪp): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -190,7 +225,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "FACE: P/B finalt klusilpar; kontrollera faktisk finaltoning, Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-004",
@@ -230,11 +275,15 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "ATE (eɪt; eɪt|et; æɪt): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -242,7 +291,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "FACE: T/D finalt, även vid retroflex artikulation; M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-005",
@@ -282,20 +341,35 @@
       },
       "clearChoice": {
         "candidate": "H",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "BOW (boʊ; bəʊ; bəʉ): H represents /h/, a glottal fricative; no /h/ occurs in the intended word and its consonants are not glottal fricatives. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces",
-        "GOAT rather than MOUTH: try ribbon context only as a test proposal"
+        "GOAT rather than MOUTH: try ribbon context only as a test proposal",
+        "Targeted regional condition: GOAT (rosett): B/P närliggande, H olikt; homografens avsedda uttal måste säkras."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "GOAT (rosett): B/P närliggande, H olikt; homografens avsedda uttal måste säkras.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-006",
@@ -335,11 +409,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "COD (kɑd; kɒd; kɔd): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -347,7 +425,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "LOT: C/K /k/, även med regional LOT-vokal; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-007",
@@ -387,11 +475,15 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "DYE (daɪ; daɪ; dɑe): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -399,7 +491,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: DYE/DIE har samma uttal i jämförda normer; Y/I i YE/IE, M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-008",
@@ -439,20 +541,36 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "EAR (ɪr; ɪə; ɪə): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces",
-        "AU WEIR vowel comparison and actual voice unconfirmed; contextual digraph candidate"
+        "AU WEIR vowel comparison and actual voice unconfirmed; contextual digraph candidate",
+        "Targeted regional condition: NEAR: EAR/WEIR jämförs i hela ord, regional rhoticitet och vokalvariation; A/I-belägg för barn svagt. Parkera för specifik röst.",
+        "Editorial hold: weak A/I evidence for beginners; do not activate without a justified word-specific candidate."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "NEAR: EAR/WEIR jämförs i hela ord, regional rhoticitet och vokalvariation; A/I-belägg för barn svagt. Parkera för specifik röst.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-009",
@@ -492,11 +610,15 @@
       },
       "clearChoice": {
         "candidate": "K",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "ONE (wʌn; wʌn; wɐn): K represents /k/, a voiceless velar stop; neither /k/ nor /ɡ/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -504,7 +626,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "STRUT: N/M nasaler, K olikt; regional STRUT förändrar inte kandidatens konsonant.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-010",
@@ -544,19 +676,34 @@
       },
       "clearChoice": {
         "candidate": "J",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "TWO (tuː; tuː; tʉː): J represents /dʒ/, a voiced postalveolar affricate; no /dʒ/ occurs in the intended word. Compare /t/ with /dʒ/: stop versus affricate; closeness of T/J shapes and regional coronal articulation require direct checking. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
-        "shared metadata/level validator and both game surfaces"
+        "shared metadata/level validator and both game surfaces",
+        "Targeted regional condition: GOOSE: T/D även retroflex; J är affrikata men kontrollera J/T-form och eventuell närhet i vald font."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "GOOSE: T/D även retroflex; J är affrikata men kontrollera J/T-form och eventuell närhet i vald font.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-011",
@@ -596,11 +743,15 @@
       },
       "clearChoice": {
         "candidate": "B",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "WHO (huː; huː; hʉː): B represents /b/, a voiced bilabial stop; neither /b/ nor /p/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -609,7 +760,17 @@
         "shared metadata/level validator and both game surfaces",
         "pronoun rather than acronym; actual voice"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "GOOSE: O/U som i FLU; B olikt. W har inget eget ljud.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-012",
@@ -649,11 +810,15 @@
       },
       "clearChoice": {
         "candidate": "B",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "WHY (waɪ; waɪ; wɑe): B represents /b/, a voiced bilabial stop; neither /b/ nor /p/ occurs in the intended word. /w/ is an approximant rather than a stop, including dialectal WH variation. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -661,7 +826,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: Y/I som HI; kanadensisk raising före tonlös konsonant gäller inte ordslut här. B olikt även vid WH-variation.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-013",
@@ -697,24 +872,40 @@
         "candidate": "U",
         "type": "sound",
         "evidenceKind": "editorial-provisional",
-        "contextualReason": "W within OW versus U within OU; HOW/HOUSE share /aʊ/ or AU /hæɔ/; B /b/ distinct. Not independent W sound."
+        "contextualReason": "W within OW versus U within OU: compare HOW with LOUD or BOUND in the intended MOUTH vowel group, not HOUSE, whose final voiceless /s/ may trigger Canadian raising. This is a contextual spelling correspondence, not an independent W sound. Actual voice and vowel comparison remain pending."
       },
       "clearChoice": {
         "candidate": "B",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "HOW (haʊ; haʊ; hæɔ): B represents /b/, a voiced bilabial stop; neither /b/ nor /p/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "https://www.yorku.ca/twainweb/troberts/raising"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces",
-        "OW/OU context, actual variant and voice"
+        "OW/OU context, actual variant and voice",
+        "Targeted regional condition: MOUTH: W/U i OW/OU. Byt jämförelseord HOUSE till LOUD eller BOUND: HOUSE har tonlös /s/ och kan få annan vokalkvalitet än HOW i kanadensiska; B olikt."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "MOUTH: W/U i OW/OU. Byt jämförelseord HOUSE till LOUD eller BOUND: HOUSE har tonlös /s/ och kan få annan vokalkvalitet än HOW i kanadensiska; B olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-014",
@@ -754,11 +945,15 @@
       },
       "clearChoice": {
         "candidate": "B",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "NEW (nuː; njuː; njʉː): B represents /b/, a voiced bilabial stop; neither /b/ nor /p/ occurs in the intended word. /n/ is a nasal, not a stop; the /j/ variant does not change this contrast. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -766,7 +961,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "GOOSE: N/M nära även med/utan /j/ efter N; B har annan artikulationsart.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-015",
@@ -806,19 +1011,34 @@
       },
       "clearChoice": {
         "candidate": "K",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "FEW (fjuː; fjuː; fjʉː): K represents /k/, a voiceless velar stop; neither /k/ nor /ɡ/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
-        "shared metadata/level validator and both game surfaces"
+        "shared metadata/level validator and both game surfaces",
+        "Targeted regional condition: GOOSE: F/V frikativt par, även vid indisk V/W-variation; kontrollera faktisk V-variant; K olikt."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "GOOSE: F/V frikativt par, även vid indisk V/W-variation; kontrollera faktisk V-variant; K olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-016",
@@ -858,11 +1078,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "CUT (kʌt; kʌt; kɐt): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -870,7 +1094,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "STRUT: C/K /k/ bevaras; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-017",
@@ -910,11 +1144,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "COB (kɑb; kɒb; kɔb): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -922,7 +1160,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "LOT: C/K /k/; Z olikt, oberoende av bakvokal.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-018",
@@ -962,11 +1210,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "TOW (toʊ; təʊ; təʉ): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -974,7 +1226,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "GOAT: T/D initialt, även retroflex; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-019",
@@ -1014,21 +1276,36 @@
       },
       "clearChoice": {
         "candidate": "F",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "ROW (roʊ; rəʊ; ɹəʉ): F represents /f/, a voiceless labiodental fricative; neither /f/ nor /v/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces",
-        "GOAT rather than MOUTH: try seats context only as a test proposal"
+        "GOAT rather than MOUTH: try seats context only as a test proposal",
+        "Targeted regional condition: GOAT (sätesrad): R/L nära men varierande R-artikulation; F olikt; homografkontroll kvar."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "GOAT (sätesrad): R/L nära men varierande R-artikulation; F olikt; homografkontroll kvar.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-020",
@@ -1068,11 +1345,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "LOW (loʊ; ləʊ; ləʉ): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1080,7 +1361,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "GOAT: L/R i LOW/ROW, R-variation ändrar inte avsikt; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-021",
@@ -1120,11 +1411,15 @@
       },
       "clearChoice": {
         "candidate": "T",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "RAW (rɔ~rɑ; rɔː; ɹoː): T represents /t/, a voiceless alveolar stop; the target initial /r/ is a different manner of articulation. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1132,7 +1427,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "THOUGHT: R/L i RAW/LAW; regional bakvokal förändrar inte jämförelse; T olikt i artikulationsart.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-022",
@@ -1172,11 +1477,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "CAB (kæb; kæb; kæb): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1184,7 +1493,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "TRAP: C/K /k/, regional frontvokal påverkar ej konsonantval; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-023",
@@ -1224,11 +1543,15 @@
       },
       "clearChoice": {
         "candidate": "P",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "SAW (sɔ~sɑ; sɔː; soː): P represents /p/, a voiceless bilabial stop; neither /p/ nor /b/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1236,7 +1559,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "THOUGHT: S/Z toningspar; P olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-024",
@@ -1276,11 +1609,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "PAW (pɔ~pɑ; pɔː; poː): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1288,7 +1625,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "THOUGHT: P/B toningspar; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-025",
@@ -1328,20 +1675,35 @@
       },
       "clearChoice": {
         "candidate": "P",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "JAW (dʒɔ~dʒɑ; dʒɔː; dʒoː): P represents /p/, a voiceless bilabial stop; neither /p/ nor /b/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces",
-        "AW/AU context, cot-caught and actual variant"
+        "AW/AU context, cot-caught and actual variant",
+        "Targeted regional condition: THOUGHT: W/U i AW/AU, jämför CAUSE med finalt tonande /z/; P olikt; lokal AW/AU-vokal måste jämföras."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "THOUGHT: W/U i AW/AU, jämför CAUSE med finalt tonande /z/; P olikt; lokal AW/AU-vokal måste jämföras.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-026",
@@ -1381,11 +1743,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "TOE (toʊ; təʊ; təʉ): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1393,7 +1759,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "GOAT: T/D initialt, även retroflex; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-027",
@@ -1433,21 +1809,36 @@
       },
       "clearChoice": {
         "candidate": "J",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "CAN (kæn; kæn; kæn): J represents /dʒ/, a voiced postalveolar affricate; no /dʒ/ occurs in the intended word. Compare initial /k/ with /dʒ/ and final /n/ with /dʒ/; neither is the same manner/place combination. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces",
-        "noun rather than unstressed auxiliary; actual voice"
+        "noun rather than unstressed auxiliary; actual voice",
+        "Targeted regional condition: TRAP: C/K /k/, substantivet behålls, J olikt; prov av starkform och regional benämning."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "TRAP: C/K /k/, substantivet behålls, J olikt; prov av starkform och regional benämning.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-028",
@@ -1487,20 +1878,35 @@
       },
       "clearChoice": {
         "candidate": "X",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "BUY (baɪ; baɪ; bɑe): X represents /ks/, a stop plus fricative cluster; neither /k/ nor /s/ occurs in the intended word. X/Y diagonal strokes require actual font review. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
-        "shared metadata/level validator and both game surfaces"
+        "shared metadata/level validator and both game surfaces",
+        "Targeted regional condition: PRICE: B/P, X olikt i ljud men X/Y-form öppen."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "PRICE: B/P, X olikt i ljud men X/Y-form öppen.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-029",
@@ -1540,11 +1946,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "BYE (baɪ; baɪ; bɑe): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1552,7 +1962,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: Y/I i YE/IE som DYE/DIE, ej påstående att BIE är etablerat ord; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-030",
@@ -1592,11 +2012,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "TRY (traɪ; traɪ; tɹɑe): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1604,7 +2028,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: T/D i TRY/DRY, regional affricering och retroflexion kan variera; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-031",
@@ -1644,11 +2078,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "CRY (kraɪ; kraɪ; kɹɑe): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1656,7 +2094,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: C/K i CR; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-032",
@@ -1696,11 +2144,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "DRY (draɪ; draɪ; dɹɑe): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1708,7 +2160,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: D/T i DRY/TRY; regional affricering och retroflexion kan variera; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-033",
@@ -1748,11 +2210,15 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "FRY (fraɪ; fraɪ; fɹɑe): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1760,7 +2226,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: R/L i FRY/FLY; regional R/L-artikulation, M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-034",
@@ -1800,11 +2276,15 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "FLY (flaɪ; flaɪ; flɑe): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1812,7 +2292,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: L/R i FLY/FRY; regional R/L-artikulation, M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-035",
@@ -1852,11 +2342,15 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "SHY (ʃaɪ; ʃaɪ; ʃɑe): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1864,7 +2358,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: Y/I som HI, ingen följande tonlös konsonant för raising; M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-036",
@@ -1904,11 +2408,15 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "SPY (spaɪ; spaɪ; spɑe): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1916,7 +2424,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "PRICE: Y/I som HI, ingen följande tonlös konsonant för raising; M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-037",
@@ -1956,11 +2474,15 @@
       },
       "clearChoice": {
         "candidate": "F",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "GYM (dʒɪm; dʒɪm; dʒɪm): F represents /f/, a voiceless labiodental fricative; neither /f/ nor /v/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -1968,7 +2490,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "KIT: G/J /dʒ/ trots regional KIT-variation; F olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-038",
@@ -2008,12 +2540,16 @@
       },
       "clearChoice": {
         "candidate": "X",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "GEM (dʒɛm; dʒɛm; dʒem): X represents /ks/, a stop plus fricative cluster; neither /k/ nor /s/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2021,7 +2557,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "DRESS: G/J /dʒ/; X /ks/ olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-039",
@@ -2061,11 +2607,15 @@
       },
       "clearChoice": {
         "candidate": "X",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "GEL (dʒɛl; dʒɛl; dʒel): X represents /ks/, a stop plus fricative cluster; neither /k/ nor /s/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2073,7 +2623,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "DRESS: G/J /dʒ/; X /ks/ olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-040",
@@ -2113,11 +2673,15 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "GAS (ɡæs; ɡæs; ɡæs): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2125,7 +2689,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "TRAP: S/Z finalt, M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-041",
@@ -2165,12 +2739,16 @@
       },
       "clearChoice": {
         "candidate": "H",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "ZIP (zɪp; zɪp; zɪp): H represents /h/, a glottal fricative; no /h/ occurs in the intended word and its consonants are not glottal fricatives. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7507598718",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2179,7 +2757,17 @@
         "shared metadata/level validator and both game surfaces",
         "verify verb clue in selected English region"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "KIT: Z/S initialt, H olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-042",
@@ -2219,19 +2807,34 @@
       },
       "clearChoice": {
         "candidate": "H",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "MIX (mɪks; mɪks; mɪks): H represents /h/, a glottal fricative; no /h/ occurs in the intended word and its consonants are not glottal fricatives. H/I vertical strokes require actual font review. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
-        "shared metadata/level validator and both game surfaces"
+        "shared metadata/level validator and both game surfaces",
+        "Targeted regional condition: KIT: M/N nära; H olikt i ljud, H/I-form öppen."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "KIT: M/N nära; H olikt i ljud, H/I-form öppen.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-043",
@@ -2271,11 +2874,15 @@
       },
       "clearChoice": {
         "candidate": "P",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "SIX (sɪks; sɪks; sɪks): P represents /p/, a voiceless bilabial stop; neither /p/ nor /b/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2283,7 +2890,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "KIT: S/Z initialt; P olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-044",
@@ -2323,19 +2940,34 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "FIX (fɪks; fɪks; fɪks): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
-        "shared metadata/level validator and both game surfaces"
+        "shared metadata/level validator and both game surfaces",
+        "Targeted regional condition: KIT: F/V nära, indisk V/W-variation kräver röstkontroll; M olikt."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "KIT: F/V nära, indisk V/W-variation kräver röstkontroll; M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-045",
@@ -2375,19 +3007,34 @@
       },
       "clearChoice": {
         "candidate": "P",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "WAX (wæks; wæks; wæks): P represents /p/, a voiceless bilabial stop; neither /p/ nor /b/ occurs in the intended word. /w/ shares labial involvement but is an approximant rather than a stop; regional TRAP/DRESS contrast remains open. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
-        "shared metadata/level validator and both game surfaces"
+        "shared metadata/level validator and both game surfaces",
+        "Targeted regional condition: TRAP: A/E jämför WET, TRAP/DRESS kan flyttas olika i CA/IN; avsedd närhet får inte härledas ur generell vokaltabell. P olikt."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "TRAP: A/E jämför WET, TRAP/DRESS kan flyttas olika i CA/IN; avsedd närhet får inte härledas ur generell vokaltabell. P olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-046",
@@ -2427,20 +3074,36 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "AXE (æks; æks; æks): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7524008944",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
         "actual rendered font and five-key interaction",
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces",
-        "US AX spelling alternative and vowel contrast; review clue and actual voice"
+        "US AX spelling alternative and vowel contrast; review clue and actual voice",
+        "Targeted regional condition: TRAP: A/U i AXE/TUX (STRUT), regional vokalvariation; M olikt. AX är legitim stavning i vissa varianter; håll kvar.",
+        "Editorial hold: AX is a legitimate alternative spelling; verify the intended variant and clue before activation."
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "targeted-condition",
+        "assessment": "TRAP: A/U i AXE/TUX (STRUT), regional vokalvariation; M olikt. AX är legitim stavning i vissa varianter; håll kvar.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-047",
@@ -2480,11 +3143,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "CUE (kjuː; kjuː; kjʉː): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2492,7 +3159,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "GOOSE: C/K /k/ före UE, med /j/ där tillämpligt; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-048",
@@ -2532,11 +3209,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "KIT (kɪt; kɪt; kɪt): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2544,7 +3225,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "KIT: T/D i KIT/KID, regional finaltoning; Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-049",
@@ -2584,11 +3275,15 @@
       },
       "clearChoice": {
         "candidate": "M",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "KID (kɪd; kɪd; kɪd): M represents /m/, a bilabial nasal; neither /m/ nor /n/ occurs in the intended word. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7525974760",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2596,7 +3291,17 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "KIT: D/T i KID/KIT, regional finaltoning; M olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     },
     {
       "sourceId": "en-au-beginner-hard-050",
@@ -2636,11 +3341,15 @@
       },
       "clearChoice": {
         "candidate": "Z",
-        "reason": "See word-specific contrast in near.contextualReason; actual glyph assessment remains open."
+        "reason": "CUB (kʌb; kʌb; kɐb): Z represents /z/, a voiced alveolar fricative; the intended word has neither /z/ nor /s/. Editorial sound contrast only; visual distinctness in the actual game font remains unverified.",
+        "soundReviewStatus": "ai-reviewed-provisional",
+        "formReviewStatus": "pending-rendered-glyph"
       },
       "evidence": [
         "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7510147477",
-        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803"
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7527549803",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+        "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
       ],
       "reviewStatus": "ai-reviewed-proposal-not-activated",
       "openChecks": [
@@ -2648,7 +3357,33 @@
         "actual selected locale voice; unreviewed fallback must be checked",
         "shared metadata/level validator and both game surfaces"
       ],
-      "activationApproved": false
+      "activationApproved": false,
+      "regionalReview": {
+        "locales": [
+          "en-CA",
+          "en-IN"
+        ],
+        "status": "provisional-retain",
+        "assessment": "STRUT: C/K /k/ före U, Z olikt.",
+        "source": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943",
+        "actualVoiceVerified": false
+      }
     }
-  ]
+  ],
+  "editorialConsolidation": {
+    "date": "2026-12-09",
+    "baseHead": "e6627baaa4e25701e1c04f7dccd826edfaa9217a",
+    "baseOverlayBlob": "28b6f5166c4d4e4d90553e55f3586d4bb7055616",
+    "reviewedAgainstMain": "bee002b94d00570bf8e95f6a29302f36db231f5d",
+    "individualClearChoiceNotes": 50,
+    "regionalConditions": 13,
+    "regionalProvisional": 37,
+    "nearReasonCorrections": 1,
+    "newWords": 0,
+    "activationApproved": 0,
+    "sourceReviewReferences": [
+      "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
+      "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
+    ]
+  }
 }
