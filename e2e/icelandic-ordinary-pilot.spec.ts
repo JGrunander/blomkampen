@@ -20,9 +20,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(547);
+    expect(bank).toHaveLength(549);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 547 : 471);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 549 : 473);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -199,6 +199,7 @@ const reviewedCategories = [
   {name:'actions with infinitive', category:'Handlingar', ids:['is.ordinary.03.27','is.ordinary.03.29','is.ordinary.03.30','is.ordinary.03.31'], infinitive:true},
   {name:'home entry', category:'Hemma', ids:['is.ordinary.294.01','is.ordinary.294.02'], mediumOnly:true},
   {name:'home fixtures', category:'Hemma', ids:['is.ordinary.291.01','is.ordinary.291.02','is.ordinary.291.03']},
+  {name:'door parts', category:'Hemma', ids:['is.ordinary.295.01','is.ordinary.295.02'], hardOnly:true},
   {name:'home plurals', category:'Hemma', ids:['is.ordinary.298.01','is.ordinary.298.02'], onlyIcelandic:true, hardOnly:true},
   {name:'definite letter slot', category:'Hemma', ids:['is.ordinary.296.01'], onlyIcelandic:true, hardOnly:true},
   {name:'definite door intercom', category:'Hemma', ids:['is.ordinary.296.02'], onlyIcelandic:true, mediumOnly:true},

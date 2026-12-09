@@ -69,6 +69,11 @@ const reviewedHomeFixtureSource = {
   rows: require('../content/source/icelandic-291.json').rows,
 };
 
+const reviewedDoorPartsSource = {
+  sourcePath: 'content/source/icelandic-295.json',
+  rows: require('../content/source/icelandic-295.json').rows,
+};
+
 const reviewedHomeEntrySource = {
   sourcePath: 'content/source/icelandic-294.json',
   rows: require('../content/source/icelandic-294.json').rows,
@@ -238,6 +243,7 @@ module.exports = {
   reviewedSchoolTechnologySource,
   reviewedHomeEntrySource,
   reviewedHomeFixtureSource,
+  reviewedDoorPartsSource,
   reviewedHomePluralSource,
   reviewedPlumAndGarlicSource,
 };
