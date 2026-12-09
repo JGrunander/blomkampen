@@ -1,0 +1,64 @@
+name: Spraklekar image technical audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/assets/bornholmslek/bildbank/**'
+      - '.github/workflows/spraklekar-image-audit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install image decoder
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Inventory dimensions, opacity and exact white border
+        run: |
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import json, os, hashlib
+          root = Path("src/assets/bornholmslek/bildbank")
+          rows = []
+          for p in sorted(root.glob("spraklekar-*.webp")):
+              row = {"path": str(p), "id": p.stem, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+              try:
+                  with Image.open(p) as im:
+                      rgba = im.convert("RGBA")
+                      w, h = rgba.size
+                      opaque = rgba.getchannel("A").getextrema() == (255,255)
+                      edges = [rgba.crop((0,0,w,1)), rgba.crop((0,h-1,w,h)), rgba.crop((0,0,1,h)), rgba.crop((w-1,0,w,h))]
+                      white_edge = all(all(v == (255,255) for v in edge.getextrema()) for edge in edges)
+                      row.update(format=im.format, width=w, height=h, opaque=opaque, exact_white_edge=white_edge, technical_pass=im.format=="WEBP" and (w,h)==(384,384) and opaque and white_edge)
+              except Exception as exc:
+                  row.update(technical_pass=False, error=str(exc))
+              rows.append(row)
+          passed = sum(r["technical_pass"] for r in rows)
+          report = dict(commit=os.environ["GITHUB_SHA"], total=len(rows), technical_pass=passed, technical_fail=len(rows)-passed, images=rows, advisory_only=True, limitations="Border check only. No semantic, interior background, card, runtime or production verification.")
+          Path("image-technical-audit.json").write_text(json.dumps(report,indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write(f"## Spraklekar technical image inventory\n{passed}/{len(rows)} pass format, size, opacity and white outer edge.\n\n")
+              f.write("Advisory: no images modified. Full background, meaning, card rendering and production still need verification.\n")
+          if not rows:
+              raise SystemExit("No image files found; inventory is incomplete")
+          PY
+      - name: Upload technical report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spraklekar-image-technical-audit
+          path: image-technical-audit.json
+          if-no-files-found: error
+          retention-days: 7
