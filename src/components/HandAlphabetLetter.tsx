@@ -8,12 +8,13 @@ type ZoomableSignImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   zoomAlt: string;
   triggerClassName?: string;
   zoomImageClassName?: string;
+  silhouetteZoom?: boolean;
   compactZoom?: boolean;
   zoomImageStyle?: ImgHTMLAttributes<HTMLImageElement>['style'];
 };
 
 // Keep the game mounted. The portal avoids clipping by the scaled game frame.
-export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', zoomImageClassName = '', compactZoom = false, zoomImageStyle, ...imageProps}: ZoomableSignImageProps) {
+export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', zoomImageClassName = '', silhouetteZoom = false, compactZoom = false, zoomImageStyle, ...imageProps}: ZoomableSignImageProps) {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -28,12 +29,13 @@ export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', 
       <Dialog.Portal>
         <Dialog.Overlay data-testid="sign-image-zoom-overlay" className="fixed inset-0 z-[11000] bg-black/80"/>
         <Dialog.Content data-testid="sign-image-zoom" aria-describedby={undefined}
+          style={silhouetteZoom ? { paddingTop: 56, minWidth: 60 } : undefined}
           className="fixed left-1/2 top-1/2 z-[11001] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-2 shadow-xl outline-none">
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
-          <img src={imageProps.src} alt={zoomAlt} style={zoomImageStyle} className={`block h-auto ${compactZoom ? "max-w-[calc(50vw-1.5rem)] max-h-[calc(50dvh-1.5rem)]" : "max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-3rem)]"} object-contain rounded-lg ${zoomImageClassName}`}/>
+          <img src={imageProps.src} alt={zoomAlt} style={zoomImageStyle} className={`block h-auto ${silhouetteZoom ? "max-w-[calc(50vw-1.5rem)] max-h-[min(calc(50dvh-1.5rem),calc(100dvh-6rem))]" : compactZoom ? "max-w-[calc(50vw-1.5rem)] max-h-[calc(50dvh-1.5rem)]" : "max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-3rem)]"} object-contain rounded-lg ${zoomImageClassName}`}/>
           <Dialog.Close asChild>
-            <button type="button" aria-label="Stäng förstoring" className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-slate-900 text-white shadow focus-visible:ring-2 focus-visible:ring-blue-400">
-              <X className="h-6 w-6"/>
+            <button type="button" aria-label="Stäng förstoring" className={`absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full text-white focus-visible:ring-2 focus-visible:ring-blue-400 ${silhouetteZoom ? "" : "bg-slate-900 shadow"}`}>
+              {silhouetteZoom ? <span className="grid h-[33px] w-[33px] place-items-center rounded-full bg-slate-900 shadow"><X className="h-[18px] w-[18px]"/></span> : <X className="h-6 w-6"/>}
             </button>
           </Dialog.Close>
         </Dialog.Content>
