@@ -160,7 +160,73 @@ function adaptLegacyNounPluralSource(source, stagedEntries, clueLocales) {
   };
 }
 
+const reviewedHomeDefiniteSource = require('../content/source/icelandic-296.json');
+
+function definiteSingularMeaningAnchor(parent, locale) {
+  const hint = locale === 'is' ? parent.vagueHint : parent.hintTranslations[locale].vagueHint;
+  return hint.match(/^.+?[.!?](?=\s|$)/u)?.[0] ?? hint;
+}
+
+function adaptReviewedDefiniteSingularSource(source, stagedEntries, clueLocales) {
+  const parents = new Map(stagedEntries.map(entry => [entry.entryId, entry]));
+  const rows = source.rows.map(row => {
+    const parent = parents.get(row.sourceEntryId);
+    if (!parent) throw new Error(`Missing definite singular parent for ${row.entryId}`);
+    const evidence = row.formEvidence;
+    const target = {grammaticalCase: row.grammaticalCase, grammaticalNumber: row.grammaticalNumber, definiteness: row.definiteness};
+    if (row.grammaticalGender !== parent.grammaticalGender ||
+        evidence.lemma.toLocaleUpperCase('is') !== parent.displayWord ||
+        evidence.observedForm.toLocaleUpperCase('is') !== row.displayWord ||
+        Object.keys(target).some(feature => evidence[feature] !== target[feature])) {
+      throw new Error(`Invalid definite singular attestation for ${row.entryId}`);
+    }
+    const sourcePairs = {is: row, ...row.hintTranslations};
+    const reusedSemanticFragments = Object.fromEntries(clueLocales.map(locale => [
+      locale, definiteSingularMeaningAnchor(parent, locale),
+    ]));
+    const pairs = Object.fromEntries(clueLocales.map(locale => {
+      const {hint, vagueHint} = sourcePairs[locale];
+      const anchor = reusedSemanticFragments[locale];
+      return [locale, {
+        hint: hint.replace(evidence.lemma, parent.displayWord),
+        vagueHint: vagueHint.includes(anchor) ? vagueHint : `${anchor} ${vagueHint}`,
+      }];
+    }));
+    return {
+      entryId: row.entryId,
+      baseEntryId: row.sourceEntryId,
+      parentLemma: parent.displayWord,
+      displayWord: row.displayWord,
+      acceptedAnswers: row.acceptedAnswers,
+      partOfSpeech: row.partOfSpeech,
+      exerciseType: row.exerciseType,
+      kind: 'noun-definite-singular',
+      target,
+      context: row.sentence,
+      level: row.level,
+      levelReason: row.levelReason,
+      pairs,
+      reusedSemanticFragments,
+      primaryFormEvidence: {
+        read: true,
+        url: evidence.source,
+        location: evidence.attestedPhrase,
+      },
+    };
+  });
+  return {...source, wordLanguage: 'is', clueLocales, newSupportPairs: rows.length * (clueLocales.length - 1), rows};
+}
+
+function adaptIcelandicGrammarSource(source, stagedEntries, clueLocales) {
+  return source.id === reviewedHomeDefiniteSource.id
+    ? adaptReviewedDefiniteSingularSource(source, stagedEntries, clueLocales)
+    : adaptLegacyNounPluralSource(source, stagedEntries, clueLocales);
+}
+
 module.exports = {
+  adaptIcelandicGrammarSource,
+  definiteSingularMeaningAnchor,
+  reviewedHomeDefiniteSource,
   adaptIcelandicOrdinarySourceRows,
   adaptLegacyNounPluralSource,
   nounNominativeSingularInstructions,

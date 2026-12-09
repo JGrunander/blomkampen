@@ -1,12 +1,19 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import type { ReactElement } from "react";
+import { useCallback, useRef, type ReactElement } from "react";
 import { reviewedCaptionName, reviewedGameMediaStatus, type ReviewedGameMedia } from "@/content/gameMedia";
 
 export function ReviewedGameVideo({media, label}: {media: ReviewedGameMedia; label: string}) {
   const base = import.meta.env.BASE_URL;
+  const activePlayer = useRef<HTMLVideoElement | null>(null);
+  const attachPlayer = useCallback((player: HTMLVideoElement | null) => {
+    // Explicitly stop a detached player: closing the dialog or changing the
+    // selected language must not leave narration running in the background.
+    if (activePlayer.current && activePlayer.current !== player) activePlayer.current.pause();
+    activePlayer.current = player;
+  }, []);
   // A changed language/section creates a new native player, so that its old
   // audio and caption tracks cannot continue after the language is changed.
-  return <video key={media.language + ":" + media.section + ":" + media.video + ":" + media.captions}
+  return <video ref={attachPlayer} key={media.language + ":" + media.section + ":" + media.video + ":" + media.captions}
     lang={media.language} data-game-media-section={media.section} data-game-media-language={media.language}
     controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-[#fff8ed]" aria-label={label}>
     <source src={base + media.video} type="video/mp4"/>
