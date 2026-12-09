@@ -160,7 +160,8 @@ function adaptLegacyNounPluralSource(source, stagedEntries, clueLocales) {
       primaryFormEvidence: {
         read: Boolean(evidence?.url),
         url: evidence?.url,
-        location: `${row.usageEvidence?.inflectionTag ?? 'plural form'} for ${row.usageEvidence?.attestedLemma ?? parent.displayWord}`,
+        location: row.usageEvidence?.attestedPhrase ??
+          `${row.usageEvidence?.inflectionTag ?? 'plural form'} for ${row.usageEvidence?.attestedLemma ?? parent.displayWord}`,
       },
       review: 'Older reviewed noun-plural source adapted to the current grammar schema without changing its stable ID or answer.',
     };
@@ -180,6 +181,31 @@ function adaptLegacyNounPluralSource(source, stagedEntries, clueLocales) {
 
 const reviewedHomeDefiniteSource = require('../content/source/icelandic-296.json');
 const reviewedHomeFixtureDefiniteSource = require('../content/source/icelandic-292.json');
+const reviewedDoorPartSources = [
+  require('../content/source/icelandic-297.json'),
+  require('../content/source/icelandic-299.json'),
+];
+const reviewedDoorPartGrammarSources = reviewedDoorPartSources.flatMap(source => {
+  const singular = source.rows.filter(row => row.grammaticalNumber === 'singular');
+  const plurals = source.rows.filter(row => row.grammaticalNumber === 'plural').map(row => {
+    const evidence = row.formEvidence;
+    if (!evidence || evidence.grammaticalCase !== 'nominative' ||
+        evidence.grammaticalNumber !== 'plural' || evidence.definiteness !== 'indefinite' ||
+        row.grammaticalCase !== evidence.grammaticalCase || row.definiteness !== evidence.definiteness ||
+        evidence.observedForm.toLocaleUpperCase('is') !== row.displayWord ||
+        !evidence.source || !evidence.attestedPhrase) {
+      throw new Error(`Invalid nominative plural attestation for ${row.entryId}`);
+    }
+    return {...row, usageEvidence: {
+      sources: [{url: evidence.source}],
+      attestedPhrase: evidence.attestedPhrase,
+    }};
+  });
+  return [
+    {...source, rows: singular},
+    {...source, stage: 'ordinary-source-candidate-not-runtime', rows: plurals},
+  ];
+});
 
 function definiteSingularMeaningAnchor(parent, locale) {
   const hint = locale === 'is' ? parent.vagueHint : parent.hintTranslations[locale].vagueHint;
@@ -237,7 +263,11 @@ function adaptReviewedDefiniteSingularSource(source, stagedEntries, clueLocales)
 }
 
 function adaptIcelandicGrammarSource(source, stagedEntries, clueLocales) {
-  return source.id === reviewedHomeDefiniteSource.id || source.id === reviewedHomeFixtureDefiniteSource.id
+  const isReviewedDefiniteSource = source.id === reviewedHomeDefiniteSource.id ||
+    source.id === reviewedHomeFixtureDefiniteSource.id ||
+    (source.stage === 'ordinary-grammar-source-candidate-not-runtime' &&
+      reviewedDoorPartSources.some(reviewed => reviewed.id === source.id));
+  return isReviewedDefiniteSource
     ? adaptReviewedDefiniteSingularSource(source, stagedEntries, clueLocales)
     : adaptLegacyNounPluralSource(source, stagedEntries, clueLocales);
 }
@@ -248,6 +278,7 @@ module.exports = {
   reviewedHomeDefiniteSource,
   reviewedHomeFixtureDefiniteSource,
   reviewedHomeFixturePluralSource,
+  reviewedDoorPartGrammarSources,
   adaptIcelandicOrdinarySourceRows,
   adaptLegacyNounPluralSource,
   nounNominativeSingularInstructions,

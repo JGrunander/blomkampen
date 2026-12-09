@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {applyReviewedLinkClues, planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
-const {adaptIcelandicOrdinarySourceRows, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedHomeFixtureDefiniteSource, reviewedHomeFixturePluralSource, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource} = require('./icelandic-ordinary-source-adapter.cjs');
+const {adaptIcelandicOrdinarySourceRows, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedHomeFixtureDefiniteSource, reviewedHomeFixturePluralSource, reviewedDoorPartGrammarSources, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource} = require('./icelandic-ordinary-source-adapter.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
 const naturePlurals = require('../content/source/icelandic-251.json');
 const grammarSources = [
@@ -18,6 +18,7 @@ const grammarSources = [
   reviewedHomeDefiniteSource,
   reviewedHomeFixtureDefiniteSource,
   reviewedHomeFixturePluralSource,
+  ...reviewedDoorPartGrammarSources,
 );
 // These past-tense exercises need a separate review of their inherited clue text.
 const deferredVerbExercises = new Set(['is.grammar.16.09', 'is.grammar.16.10', 'is.grammar.16.12']);
@@ -149,7 +150,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       languageDefinition: {alphabet: icelandicAlphabet},
     }, catalogue).entries;
   });
-  assert.equal(grammarEntries.length, 82);
+  assert.equal(grammarEntries.length, 86);
   assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
   const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);

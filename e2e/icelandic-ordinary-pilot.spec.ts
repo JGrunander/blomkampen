@@ -16,6 +16,10 @@ const approvedFixtureGrammarIds = [
   'is.ordinary.292.01', 'is.ordinary.292.02', 'is.ordinary.292.03',
   'is.ordinary.293.01', 'is.ordinary.293.02', 'is.ordinary.293.03',
 ];
+const approvedDoorPartGrammarIds = [
+  'is.ordinary.297.01', 'is.ordinary.297.02', 'is.ordinary.299.01', 'is.ordinary.299.02',
+];
+const approvedGrammarIds = [...approvedFixtureGrammarIds, ...approvedDoorPartGrammarIds];
 const grammarRoundChecks = new Map([
   ['is.grammar.251.06', {answer:'SÓLBLÓM', prompt:'Tvö ___ blómstruðu við girðinguna í ágúst.', category:'Natur'}],
   ['is.ordinary.24.12', {answer:'GÚRKUR', prompt:'Í grænmetiskörfunni eru tvær ___.', category:'Mat'}],
@@ -29,9 +33,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     const vocabulary = bank.filter(row => row.exerciseType === 'vocabulary');
     const grammar = bank.filter(row => row.exerciseType === 'grammar-completion');
     expect(vocabulary).toHaveLength(publishedVocabularyCount);
-    expect(grammar).toHaveLength(previouslyVerifiedGrammarCount + approvedFixtureGrammarIds.length);
+    expect(grammar).toHaveLength(previouslyVerifiedGrammarCount + approvedGrammarIds.length);
     expect(new Set(bank.map(row => row.entryId)).size).toBe(bank.length);
-    expect(grammar.map(row => row.entryId)).toEqual(expect.arrayContaining(approvedFixtureGrammarIds));
+    expect(grammar.map(row => row.entryId)).toEqual(expect.arrayContaining(approvedGrammarIds));
     const playableBank = wordsInIcelandic ? bank : vocabulary;
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
@@ -196,6 +200,10 @@ const reviewedGrammarChecks = new Map([
   ['is.ordinary.293.01', {answer:'DYRABJÖLLUR', prompt:'Tvær ___ hringdu samtímis.'}],
   ['is.ordinary.293.02', {answer:'HURÐARHÚNAR', prompt:'Tveir ___ úr kopar voru á gömlu hurðunum.'}],
   ['is.ordinary.293.03', {answer:'LJÓSAROFAR', prompt:'Tveir ___ eru á veggnum í ganginum.'}],
+  ['is.ordinary.297.01', {answer:'HURÐARBLAÐIÐ', prompt:'Karmurinn er nýr en ___ er enn gamalt.'}],
+  ['is.ordinary.297.02', {answer:'HURÐARBLÖÐ', prompt:'Tvö ___ liggja á búkkum á meðan málningin þornar.'}],
+  ['is.ordinary.299.01', {answer:'HURÐASTOPPARINN', prompt:'___ liggur undir hurðinni og heldur henni opinni.'}],
+  ['is.ordinary.299.02', {answer:'HURÐASTOPPARAR', prompt:'Tveir ___ halda dyrunum opnum.'}],
   ['is.ordinary.296.01', {answer:'BRÉFALÚGAN', prompt:'___ er of mjó fyrir umslagið.'}],
   ['is.ordinary.296.02', {answer:'DYRASÍMINN', prompt:'___ við innganginn virkar aftur.'}],
   ['is.ordinary.298.01', {answer:'BRÉFALÚGUR', prompt:'Tvær ___ voru settar í hurðirnar.'}],
@@ -216,6 +224,7 @@ const reviewedCategories = [
   {name:'home entry', category:'Hemma', ids:['is.ordinary.294.01','is.ordinary.294.02'], mediumOnly:true},
   {name:'home fixtures', category:'Hemma', ids:['is.ordinary.291.01','is.ordinary.291.02','is.ordinary.291.03']},
   {name:'door parts', category:'Hemma', ids:['is.ordinary.295.01','is.ordinary.295.02'], hardOnly:true},
+  {name:'door part forms', category:'Hemma', ids:approvedDoorPartGrammarIds, onlyIcelandic:true, hardOnly:true},
   {name:'home plurals', category:'Hemma', ids:['is.ordinary.298.01','is.ordinary.298.02'], onlyIcelandic:true, hardOnly:true},
   {name:'definite letter slot', category:'Hemma', ids:['is.ordinary.296.01'], onlyIcelandic:true, hardOnly:true},
   {name:'definite door intercom', category:'Hemma', ids:['is.ordinary.296.02'], onlyIcelandic:true, mediumOnly:true},

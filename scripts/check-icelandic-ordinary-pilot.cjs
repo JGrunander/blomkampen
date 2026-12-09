@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const load = require('./load-content-module.cjs');
 const { applyReviewedLinkClues, planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
-const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedHomeFixtureDefiniteSource, reviewedHomeFixturePluralSource, nounNominativeSingularInstructions, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource } = require('./icelandic-ordinary-source-adapter.cjs');
+const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedHomeFixtureDefiniteSource, reviewedHomeFixturePluralSource, reviewedDoorPartGrammarSources, nounNominativeSingularInstructions, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource } = require('./icelandic-ordinary-source-adapter.cjs');
 const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
 const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
 const selection = {
@@ -544,10 +544,10 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 473 vocabulary rows and the 82 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 473 vocabulary rows and the 86 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 555);
+  assert.equal(rows.length, 559);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
   assert.equal(vocabulary.length, 473);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
@@ -672,8 +672,29 @@ test('the runtime keeps 473 vocabulary rows and the 82 reviewed Icelandic gramma
     }
   }
   compatibleSource.push(...fixtureForms);
+  const doorPartForms = reviewedDoorPartGrammarSources.flatMap(source =>
+    adaptIcelandicGrammarSource(source, stagedVocabulary, clueLocales).rows);
+  assert.deepEqual(doorPartForms.map(row => [row.entryId, row.baseEntryId, row.displayWord, row.level, row.context]), [
+    ['is.ordinary.297.01', 'is.ordinary.295.02', 'HURÐARBLAÐIÐ', 'hard', 'Karmurinn er nýr en ___ er enn gamalt.'],
+    ['is.ordinary.297.02', 'is.ordinary.295.02', 'HURÐARBLÖÐ', 'hard', 'Tvö ___ liggja á búkkum á meðan málningin þornar.'],
+    ['is.ordinary.299.01', 'is.ordinary.295.01', 'HURÐASTOPPARINN', 'hard', '___ liggur undir hurðinni og heldur henni opinni.'],
+    ['is.ordinary.299.02', 'is.ordinary.295.01', 'HURÐASTOPPARAR', 'hard', 'Tveir ___ halda dyrunum opnum.'],
+  ]);
+  assert.match(doorPartForms[3].pairs.is.vagueHint, /lítinn fleyg undir hvorri hurð/u);
+  for (const row of doorPartForms) {
+    assert.equal(rows.find(entry => entry.entryId === row.entryId)?.categoryIds[0], 'legacy-48656d6d61');
+    assert.deepEqual(Object.keys(row.pairs), clueLocales);
+    for (const {hint, vagueHint} of Object.values(row.pairs)) {
+      for (const clue of [hint, vagueHint]) {
+        assert.equal(clue.match(/___/gu)?.length, 1, row.entryId);
+        const words = clue.normalize('NFC').toLocaleUpperCase('is').match(/[\p{L}\p{M}]+/gu) ?? [];
+        assert(!words.includes(row.displayWord), row.entryId);
+      }
+    }
+  }
+  compatibleSource.push(...doorPartForms);
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 82);
+  assert.equal(grammar.length, 86);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];
