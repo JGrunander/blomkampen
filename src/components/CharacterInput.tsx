@@ -24,8 +24,8 @@ export function scriptKeys(language:ContentLanguage,layout:'alphabetical'|'keybo
  // predictable game-key layouts. This is not an operating-system input method.
  return letters.sort(new Intl.Collator(layout==='alphabetical'?'zh-Hans-u-co-pinyin':'zh-Hans-u-co-stroke').compare);
 }
-type Props={extraLetters?:string[];language:ContentLanguage;onGuess:(c:string)=>void;disabled:boolean;guessedLetters:Set<string>;correctLetters:Set<string>;letterSize:number;rowCount:number};
-export default function CharacterInput({extraLetters,language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}:Props){
+type Props={newWordControl?:React.ReactNode;extraLetters?:string[];language:ContentLanguage;onGuess:(c:string)=>void;disabled:boolean;guessedLetters:Set<string>;correctLetters:Set<string>;letterSize:number;rowCount:number};
+export default function CharacterInput({newWordControl,extraLetters,language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}:Props){
  const feedback=useGuessFeedback(language,guessedLetters,correctLetters);
  const [layout,setLayout]=useState<'alphabetical'|'keyboard'>('alphabetical');
 
@@ -46,7 +46,7 @@ export default function CharacterInput({extraLetters,language,onGuess,disabled,g
  const sizes=['w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-14 lg:h-14 text-base sm:text-lg md:text-xl lg:text-2xl','w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 text-lg sm:text-xl md:text-2xl lg:text-3xl','w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-18 lg:h-18 text-xl sm:text-2xl md:text-3xl lg:text-4xl','w-14 h-14 sm:w-16 sm:h-16 md:w-18 md:h-18 lg:w-20 lg:h-20 text-2xl sm:text-3xl md:text-4xl lg:text-5xl','w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'];
  return <div className="w-full min-w-0 rounded-xl sm:rounded-3xl bg-gradient-to-b from-muted/30 to-muted/10 px-1 sm:px-3 py-2 sm:py-3 space-y-2" data-testid="character-input">
  {feedback.descriptions}
- <div className="flex justify-center"><button type="button" onClick={()=>{setPage(0);setLayout(v=>v==='alphabetical'?'keyboard':'alphabetical');}} aria-label={alphaLabel+' ↔ '+keyboardLabel} aria-pressed={layout==='keyboard'} className="flex items-center gap-1 rounded-xl border-2 border-primary/30 bg-white/80 px-3 py-2 shadow-md"><span className={layout==='alphabetical'?'rounded-lg bg-[#00a651] px-2 py-0.5 font-bold text-white':'text-foreground/40'}>{alphaLabel}</span><span>↔</span><span className={layout==='keyboard'?'rounded-lg bg-[#00a651] px-2 py-0.5 font-bold text-white':'text-foreground/40'}>{keyboardLabel}</span></button></div>
+ <div className={`${newWordControl ? "main-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5`}><button type="button" onClick={()=>{setPage(0);setLayout(v=>v==='alphabetical'?'keyboard':'alphabetical');}} aria-label={alphaLabel+' ↔ '+keyboardLabel} aria-pressed={layout==='keyboard'} className="flex items-center gap-1 rounded-xl border-2 border-primary/30 bg-white/80 px-3 py-2 shadow-md"><span className={layout==='alphabetical'?'rounded-lg bg-[#00a651] px-2 py-0.5 font-bold text-white':'text-foreground/40'}>{alphaLabel}</span><span>↔</span><span className={layout==='keyboard'?'rounded-lg bg-[#00a651] px-2 py-0.5 font-bold text-white':'text-foreground/40'}>{keyboardLabel}</span></button>{newWordControl}</div>
  {layout==='keyboard' ? <ScriptKeyboard {...{language,letters,onGuess,disabled,guessedLetters,correctLetters,letterSize}}/> : <>
  {pageCount>1&&<div className="flex justify-center items-center gap-3" data-testid="character-pages">
  <button type="button" aria-label={navigation[0]} disabled={safePage===0} onClick={()=>setPage(p=>p-1)} className="rounded-full border border-primary/30 bg-white/80 px-4 py-2 disabled:opacity-40">‹</button>
