@@ -1,5 +1,6 @@
 import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import {isWordSeparator} from '../src/utils/letterInput';
 
 type Level = 'easy'|'medium'|'hard';
 type Hint = {hint:string;vagueHint:string};
@@ -140,7 +141,7 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     await expect(clue).toHaveText(pair.vagueHint);
 
     const answer = wordsInIcelandic ? row.answer : row.swedishAnswer!;
-    const unguessedLetters = [...new Set(answer)].filter(letter => letter !== '-');
+    const unguessedLetters = [...new Set(answer)].filter(letter => !isWordSeparator(letter));
     if (wordsInIcelandic) {
       const firstLetter = page.getByRole('button',{name:unguessedLetters.shift()!,exact:true});
       await firstLetter.click();
@@ -300,7 +301,7 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly,hardOnly,infinitive} of r
         await expect(page.getByText('-', {exact:true})).toBeVisible();
         await expect(keyboard.getByRole('button',{name:'-',exact:true})).toHaveCount(0);
       }
-      for(const letter of [...new Set(answer)].filter(letter => letter !== '-')) await keyboard.getByRole('button',{name:letter,exact:true}).click();
+      for(const letter of [...new Set(answer)].filter(letter => !isWordSeparator(letter))) await keyboard.getByRole('button',{name:letter,exact:true}).click();
       if (ids.length - remaining.size === 2) {
         const challenge = page.getByRole('dialog',{name:'3 rätt i rad!'});
         await expect(challenge).toBeVisible();
