@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from 'react';
 import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from './ui/dialog';
 
+const mobileStepWidth = 'clamp(64px, 17dvh, 165px)';
 const query = '(max-width: 599px), (max-height: 499px) and (max-width: 960px) and (pointer: coarse)';
 function subscribe(update: () => void) {
   const media = window.matchMedia(query);
@@ -21,16 +22,26 @@ export function useThreeStepPortraitHint() {
   return useSyncExternalStore(subscribePortraitHint, () => window.matchMedia?.(portraitHintQuery)?.matches ?? false, () => false);
 }
 
-export default function ThreeStepSign({ src, mobileSrc }: { src: string; mobileSrc: string }) {
+interface ThreeStepSignProps {
+  src: string;
+  mobileSrc: string;
+  sideInset?: number;
+}
+
+export default function ThreeStepSign({ src, mobileSrc, sideInset = 0 }: ThreeStepSignProps) {
   const small = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
   const [step, setStep] = useState(0);
   const next = () => setStep(i => (i + 1) % 3);
-  const zoom = <DialogTrigger aria-label="Förstora tecknet" className="absolute bottom-1 -right-4 z-10 grid size-8 place-items-center rounded-full border border-primary/30 bg-white text-foreground shadow-sm"><Search className="size-4" /></DialogTrigger>;
+  const visibleWidth = 100 - 2 * sideInset;
+  const stripRatio = 3 * visibleWidth / 100;
   function view(large: boolean) {
-    const height = large ? 'min(60dvh, 88vw, 42rem)' : 'clamp(64px, 17dvh, 165px)';
-    if (!small) return <span className="block">
-      <img src={src} alt="Tecknets tre steg" className="w-full object-contain" style={{maxHeight:large?'65dvh':'20dvh'}}/>
-    </span>;
+    const height = large ? 'min(60dvh, 88vw, 42rem)' : mobileStepWidth;
+    if (!small) return (
+      <span className="mx-auto block overflow-hidden" style={{ maxWidth: `calc(${large ? 65 : 20}dvh * ${stripRatio})` }}>
+        <img src={src} alt="Tecknets tre steg" className="block h-auto max-w-none"
+          style={{ width: `${10000 / visibleWidth}%`, marginLeft: `-${100 * sideInset / visibleWidth}%` }} />
+      </span>
+    );
     return <>
       <button type="button" onClick={next} aria-label={'Steg '+(step+1)+' av 3, visa nästa'}
         className="block mx-auto max-w-full aspect-square" style={{width:height, backgroundImage:`url(${mobileSrc})`, backgroundPosition:step*50+'% center', backgroundSize:'300% 100%', backgroundRepeat:'no-repeat'}} />
@@ -44,9 +55,17 @@ export default function ThreeStepSign({ src, mobileSrc }: { src: string; mobileS
     </>;
   }
   return <Dialog>
-    <div data-testid="word-sign-image" className="common-sign-card relative pointer-events-auto rounded-xl border border-primary/30 bg-white p-1 text-center"
-      style={small ? { width: "calc(100% - 1rem)", justifySelf: "start" } : undefined}>
-      {small ? <>{view(false)}{zoom}</> : <DialogTrigger aria-label="Förstora tecknet" className="relative block w-full pr-8">{view(false)}<span aria-hidden="true" className="absolute bottom-1 right-1 grid size-8 place-items-center rounded-full border border-primary/20 bg-white"><Search className="size-4" /></span></DialogTrigger>}
+    <div data-testid="word-sign-image" className="common-sign-card three-step-sign-card pointer-events-auto text-center">
+      <div className="relative mx-auto w-full"
+        style={{ maxWidth: small ? `max(120px, calc(${mobileStepWidth} + 10px))` : `calc(20dvh * ${stripRatio} + 10px)` }}>
+        <div className="rounded-xl border border-primary/30 bg-white p-1">
+          {view(false)}
+        </div>
+        <DialogTrigger aria-label="Förstora tecknet"
+          className="absolute bottom-0 left-full ml-1 grid size-8 place-items-center rounded-full border border-primary/30 bg-white text-foreground shadow-sm">
+          <Search className="size-4" />
+        </DialogTrigger>
+      </div>
     </div>
     <DialogContent aria-describedby={undefined} className="w-[94vw] max-w-4xl rounded-xl border border-primary/20 bg-white px-2 pt-10 pb-2 text-center [&>button]:rounded-full [&>button]:border [&>button]:border-purple-800 [&>button]:p-1 [&>button]:text-purple-800">
       <DialogTitle className="sr-only">Svenskt ordtecken</DialogTitle>

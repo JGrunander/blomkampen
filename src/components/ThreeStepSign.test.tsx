@@ -2,7 +2,7 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import { it, expect, vi, afterEach } from 'vitest';
 import Sign from './SignLanguageCharacter';
 afterEach(()=>vi.unstubAllGlobals());
-for(const [word,id] of [["SJÖSTJÄRNA","sjostjarna"],["BLÄCKFISK","blackfisk"]]) for(const route of ['/','/dela']) for(const small of [true,false]) {
+for(const [word,id] of [["SJÖSTJÄRNA","sjostjarna"],["BLÄCKFISK","blackfisk"],["DELFIN","delfin"]]) for(const route of ['/','/dela']) for(const small of [true,false]) {
   it(word+route+' tre steg, mobil='+small,()=>{
     history.replaceState({},'',route);
     vi.stubGlobal('matchMedia',()=>({matches:small,addEventListener:vi.fn(),removeEventListener:vi.fn()}));
