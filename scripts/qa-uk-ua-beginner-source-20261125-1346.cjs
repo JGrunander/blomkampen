@@ -110,6 +110,7 @@ function verifyEditorial(b, review, sourceBlob) {
 }
 function runEditorial(b,review,sourceBlob){
  const q=verifyEditorial(b,review,sourceBlob);
+ const parkForProbe=x=>{let h=x.rows.find(r=>r.reviewStatus.startsWith('hold'));if(!h){h=x.rows.find(r=>r.level==='hard');h.reviewStatus='hold-no-approved-close-candidate';h.near.status=h.reviewStatus;x.counts.held++;}return h;};
  const mutations=[
   x=>x.source.blob='wrong',x=>x.rows.pop(),x=>x.rows[1].id=x.rows[0].id,
   x=>x.rows[0].wordId='unknown',x=>x.rows[0].answer='abc',
@@ -120,18 +121,21 @@ function runEditorial(b,review,sourceBlob){
   x=>x.rows[100].near.position1Based=1,x=>x.rows[100].near.extra='щ',
   x=>x.rows[100].near.pronunciationContext='',x=>x.rows[100].near.type='form',
   x=>{const n=x.rows[100].near;n.type='form';n.soundCandidateSearch='reviewed';n.visualReason='shape';n.approvedSoundCandidateAvailable=true;},
-  x=>{const h=x.rows.find(r=>r.reviewStatus.startsWith('hold'));h.activationApproved=true;},
-  x=>x.counts.held=0,x=>x.counts.changedPairs.medium=0
+  x=>{const h=parkForProbe(x);h.activationApproved=true;},
+  x=>x.counts.held+=1,x=>x.counts.changedPairs.medium=0
  ];
  let rejected=0;
  for(const mutate of mutations){const copy=JSON.parse(JSON.stringify(review));mutate(copy);
   try{verifyEditorial(b,copy,sourceBlob);}catch(e){rejected++;continue;}throw Error('editorial mutation accepted '+rejected);}
+ const parked=JSON.parse(JSON.stringify(review)),heldRow=parkForProbe(parked);
+ const holdProbe=verifyEditorial(b,parked,sourceBlob);
+ if(!holdProbe.held.some(r=>r.id===heldRow.id)||holdProbe.staged.some(r=>r.id===heldRow.id)||holdProbe.activationEligible!==0)throw Error('hold isolation probe failed');
  // A synthetic visual-only row exercises the reserve contract, not a real approval.
  const visual=JSON.parse(JSON.stringify(review)),n=visual.rows[100].near;
  n.type='form';n.soundCandidateSearch='synthetic negative-sound search';
  n.visualReason='synthetic form evidence';n.approvedSoundCandidateAvailable=false;
  verifyEditorial(b,visual,sourceBlob);
- return {...q,rejected,syntheticVisualReservePassed:true};
+ return {...q,rejected,syntheticVisualReservePassed:true,syntheticHoldIsolationPassed:true};
 }
 
 if(require.main===module){
