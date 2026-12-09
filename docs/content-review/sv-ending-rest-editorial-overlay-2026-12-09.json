@@ -1,0 +1,1382 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-proposal-not-approved-not-runtime",
+  "language": "sv",
+  "mode": "ending",
+  "sourcePR": 397,
+  "sourceHead": "74092cb509522ad5780a7048be4beeb8872bf895",
+  "reviewBase": "0997d4b03c5925986465d95df815dd11ab47148f",
+  "sourceBlobs": {
+    "src/content/soundPlay/sv-ending-101-150-20261122-draft.json": "16b07510745298475f11518e3a8392f89bf5790c",
+    "src/content/soundPlay/sv-ending-151-200-20261122-draft.json": "3ecba9825d4b9cdf283083b5da46873ff6723ff4",
+    "src/content/soundPlay/sv-ending-001-026-20261117-source.json": "bd2a69d1f9ea19bf9d84977ede2ec68a91a31596",
+    "src/content/soundPlay/sv-ending-20261127-reviewed-replacements.json": "774f3fd723033ee0e847af1057ff720ecfbcc36e",
+    "src/content/soundPlay/sv-ending-reviewed-selection.json": "3cec682fb8fb07975f7906ba79929237d4f81541",
+    "src/content/swedishFinalSounds.ts": "f064e34d1bed03c54fbaf220057d5a3684044cbb",
+    "src/content/swedishSoundPlayWords.ts": "015d126ed4cb04888f382e2377e314333d293ad5",
+    "src/content/swedishListeningPictures.json": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "src/content/swedishPictureOverrides.ts": "9ecd0a554ec33de84a43affef971b7ed09b767b9",
+    "src/content/swedishListeningPath.ts": "76874d1e40fab261a9dfeef524a4a6ddfa142d43",
+    "src/content/swedishEndingReviewed.ts": "3a743da3a3fac3d5b60fb72077d7dacf19136150"
+  },
+  "testBankBlob": "b17510afb0e89a6e588b452c68af26b53434e3bd",
+  "priorReview": "https://github.com/JGrunander/blomkampen/pull/397#issuecomment-7540025051",
+  "scope": "19 existing unselected source IDs; 9 changed option sets, 10 preserved. No new IDs, no approval, no activation. Preserve original sources. Proposed classes are editorial candidates only. Compare current source/selection and repeat the real adapter and both surface tests after native voice/picture acceptance.",
+  "candidateClassAdditions": {
+    "morfar": "r",
+    "syster": "r",
+    "papper": "r",
+    "socker": "r",
+    "vinter": "r",
+    "hummer": "r",
+    "väg": "g",
+    "skog": "g",
+    "dörr": "r",
+    "såg": "g",
+    "bur": "r",
+    "plog": "g",
+    "bläck": "k",
+    "tur": "r",
+    "steg": "g",
+    "fyr": "r",
+    "ägg": "g",
+    "sår": "r",
+    "rygg": "g"
+  },
+  "checks": {
+    "isolatedV8Assertions": 256,
+    "selectedMainBank": 107,
+    "legacyBase": 24,
+    "proposedDistinctPairs": 19,
+    "duplicatePairs": 0,
+    "activationApproved": 0,
+    "actualRuntimeTest": false
+  },
+  "rows": [
+    {
+      "sourceId": "sv-ending-20261122-133",
+      "original": {
+        "answer": "tiger",
+        "choices": [
+          "sol",
+          "katt",
+          "tiger"
+        ],
+        "correctPosition": 2
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-133",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som morfar?",
+        "cueWord": "morfar",
+        "cueFinalPhoneme": "r",
+        "answer": "tiger",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 2,
+        "choices": [
+          "sol",
+          "katt",
+          "tiger"
+        ],
+        "pictureChoices": [
+          {
+            "word": "sol",
+            "picture": "☀️"
+          },
+          {
+            "word": "katt",
+            "picture": "🐈"
+          },
+          {
+            "word": "tiger",
+            "picture": "🐅"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "sol",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte r."
+          },
+          {
+            "word": "katt",
+            "finalPhoneme": "t",
+            "whyIncorrect": "Slutljudet är t, inte r."
+          }
+        ],
+        "editorialFocus": "Slutligt r måste provlyssnas på vald röst",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-134",
+      "original": {
+        "answer": "traktor",
+        "choices": [
+          "traktor",
+          "hus",
+          "kanin"
+        ],
+        "correctPosition": 0
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-134",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som syster?",
+        "cueWord": "syster",
+        "cueFinalPhoneme": "r",
+        "answer": "traktor",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 0,
+        "choices": [
+          "traktor",
+          "hus",
+          "kanin"
+        ],
+        "pictureChoices": [
+          {
+            "word": "traktor",
+            "picture": "🚜"
+          },
+          {
+            "word": "hus",
+            "picture": "🏠"
+          },
+          {
+            "word": "kanin",
+            "picture": "🐇"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "hus",
+            "finalPhoneme": "s",
+            "whyIncorrect": "Slutljudet är s, inte r."
+          },
+          {
+            "word": "kanin",
+            "finalPhoneme": "n",
+            "whyIncorrect": "Slutljudet är n, inte r."
+          }
+        ],
+        "editorialFocus": "Slutligt r måste provlyssnas på vald röst",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-135",
+      "original": {
+        "answer": "byxor",
+        "choices": [
+          "fisk",
+          "byxor",
+          "mus"
+        ],
+        "correctPosition": 1
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-135",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som papper?",
+        "cueWord": "papper",
+        "cueFinalPhoneme": "r",
+        "answer": "tiger",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 1,
+        "choices": [
+          "fisk",
+          "tiger",
+          "mus"
+        ],
+        "pictureChoices": [
+          {
+            "word": "fisk",
+            "picture": "🐟"
+          },
+          {
+            "word": "tiger",
+            "picture": "🐅"
+          },
+          {
+            "word": "mus",
+            "picture": "🐭"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "fisk",
+            "finalPhoneme": "k",
+            "whyIncorrect": "Slutljudet är k, inte r."
+          },
+          {
+            "word": "mus",
+            "finalPhoneme": "s",
+            "whyIncorrect": "Slutljudet är s, inte r."
+          }
+        ],
+        "editorialFocus": "Slutligt r måste provlyssnas på vald röst",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Jeans/byxor kan ge olika slutljud; tiger har tydligare avsedd benämning.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-136",
+      "original": {
+        "answer": "skidor",
+        "choices": [
+          "katt",
+          "svan",
+          "skidor"
+        ],
+        "correctPosition": 2
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-136",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som socker?",
+        "cueWord": "socker",
+        "cueFinalPhoneme": "r",
+        "answer": "traktor",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 2,
+        "choices": [
+          "katt",
+          "svan",
+          "traktor"
+        ],
+        "pictureChoices": [
+          {
+            "word": "katt",
+            "picture": "🐈"
+          },
+          {
+            "word": "svan",
+            "picture": "🦢"
+          },
+          {
+            "word": "traktor",
+            "picture": "🚜"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "katt",
+            "finalPhoneme": "t",
+            "whyIncorrect": "Slutljudet är t, inte r."
+          },
+          {
+            "word": "svan",
+            "finalPhoneme": "n",
+            "whyIncorrect": "Slutljudet är n, inte r."
+          }
+        ],
+        "editorialFocus": "Slutligt r måste provlyssnas på vald röst",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Bilden för skidor kan uppfattas som singular skida; traktor ersätter den.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-137",
+      "original": {
+        "answer": "dator",
+        "choices": [
+          "dator",
+          "duva",
+          "bok"
+        ],
+        "correctPosition": 0
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-137",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som vinter?",
+        "cueWord": "vinter",
+        "cueFinalPhoneme": "r",
+        "answer": "tiger",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 0,
+        "choices": [
+          "tiger",
+          "duva",
+          "bok"
+        ],
+        "pictureChoices": [
+          {
+            "word": "tiger",
+            "picture": "🐅"
+          },
+          {
+            "word": "duva",
+            "picture": "🕊️"
+          },
+          {
+            "word": "bok",
+            "picture": "📕"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "duva",
+            "finalPhoneme": "a",
+            "whyIncorrect": "Slutljudet är a, inte r."
+          },
+          {
+            "word": "bok",
+            "finalPhoneme": "k",
+            "whyIncorrect": "Slutljudet är k, inte r."
+          }
+        ],
+        "editorialFocus": "Slutligt r måste provlyssnas på vald röst",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Laptop/dator ger olika slutljud; tiger ersätter dator.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-138",
+      "original": {
+        "answer": "tiger",
+        "choices": [
+          "bil",
+          "tiger",
+          "gris"
+        ],
+        "correctPosition": 1
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-138",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som hummer?",
+        "cueWord": "hummer",
+        "cueFinalPhoneme": "r",
+        "answer": "tiger",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 1,
+        "choices": [
+          "bil",
+          "tiger",
+          "gris"
+        ],
+        "pictureChoices": [
+          {
+            "word": "bil",
+            "picture": "🚗"
+          },
+          {
+            "word": "tiger",
+            "picture": "🐅"
+          },
+          {
+            "word": "gris",
+            "picture": "🐖"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "bil",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte r."
+          },
+          {
+            "word": "gris",
+            "finalPhoneme": "s",
+            "whyIncorrect": "Slutljudet är s, inte r."
+          }
+        ],
+        "editorialFocus": "Slutligt r måste provlyssnas på vald röst",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-149",
+      "original": {
+        "answer": "tåg",
+        "choices": [
+          "tåg",
+          "katt",
+          "sol"
+        ],
+        "correctPosition": 0
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-149",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "hard",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som väg?",
+        "cueWord": "väg",
+        "cueFinalPhoneme": "g",
+        "answer": "tåg",
+        "answerFinalPhoneme": "g",
+        "correctPosition": 0,
+        "choices": [
+          "tåg",
+          "katt",
+          "sol"
+        ],
+        "pictureChoices": [
+          {
+            "word": "tåg",
+            "picture": "🚆"
+          },
+          {
+            "word": "katt",
+            "picture": "🐈"
+          },
+          {
+            "word": "sol",
+            "picture": "☀️"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "katt",
+            "finalPhoneme": "t",
+            "whyIncorrect": "Slutljudet är t, inte g."
+          },
+          {
+            "word": "sol",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte g."
+          }
+        ],
+        "editorialFocus": "Risk för bortfall av avslutande g i vardagligt tal",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val.",
+        "Tåg/lok: kontrollera att bilden och ordetiketten leder till tåg (/g/) snarare än lok (/k/).",
+        "Lyssna särskilt efter bevarat avslutande g; acceptera inte bortfall."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-150",
+      "original": {
+        "answer": "tåg",
+        "choices": [
+          "bil",
+          "tåg",
+          "mus"
+        ],
+        "correctPosition": 1
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-150",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "hard",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som skog?",
+        "cueWord": "skog",
+        "cueFinalPhoneme": "g",
+        "answer": "tåg",
+        "answerFinalPhoneme": "g",
+        "correctPosition": 1,
+        "choices": [
+          "bil",
+          "tåg",
+          "mus"
+        ],
+        "pictureChoices": [
+          {
+            "word": "bil",
+            "picture": "🚗"
+          },
+          {
+            "word": "tåg",
+            "picture": "🚆"
+          },
+          {
+            "word": "mus",
+            "picture": "🐭"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "bil",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte g."
+          },
+          {
+            "word": "mus",
+            "finalPhoneme": "s",
+            "whyIncorrect": "Slutljudet är s, inte g."
+          }
+        ],
+        "editorialFocus": "Risk för bortfall av avslutande g i vardagligt tal",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val.",
+        "Tåg/lok: kontrollera att bilden och ordetiketten leder till tåg (/g/) snarare än lok (/k/).",
+        "Lyssna särskilt efter bevarat avslutande g; acceptera inte bortfall."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-157",
+      "original": {
+        "answer": "tiger",
+        "choices": [
+          "tiger",
+          "apa",
+          "bil"
+        ],
+        "correctPosition": 0
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-157",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som dörr?",
+        "cueWord": "dörr",
+        "cueFinalPhoneme": "r",
+        "answer": "tiger",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 0,
+        "choices": [
+          "tiger",
+          "apa",
+          "bil"
+        ],
+        "pictureChoices": [
+          {
+            "word": "tiger",
+            "picture": "🐅"
+          },
+          {
+            "word": "apa",
+            "picture": "🐒"
+          },
+          {
+            "word": "bil",
+            "picture": "🚗"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "apa",
+            "finalPhoneme": "a",
+            "whyIncorrect": "Slutljudet är a, inte r."
+          },
+          {
+            "word": "bil",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte r."
+          }
+        ],
+        "editorialFocus": "Dubbeltecknat rr ger ett r-ljud, dialekt kan påverka.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-159",
+      "original": {
+        "answer": "tåg",
+        "choices": [
+          "skål",
+          "lamm",
+          "tåg"
+        ],
+        "correctPosition": 2
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-159",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "easy",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som såg?",
+        "cueWord": "såg",
+        "cueFinalPhoneme": "g",
+        "answer": "tåg",
+        "answerFinalPhoneme": "g",
+        "correctPosition": 2,
+        "choices": [
+          "skål",
+          "lamm",
+          "tåg"
+        ],
+        "pictureChoices": [
+          {
+            "word": "skål",
+            "picture": "🥣"
+          },
+          {
+            "word": "lamm",
+            "picture": "🐑"
+          },
+          {
+            "word": "tåg",
+            "picture": "🚆"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "skål",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte g."
+          },
+          {
+            "word": "lamm",
+            "finalPhoneme": "m",
+            "whyIncorrect": "Slutljudet är m, inte g."
+          }
+        ],
+        "editorialFocus": "Svensk grundform med hörbart g i slutet; TTS-kontroll kvar.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [
+        {
+          "word": "lamm",
+          "path": "/sound-play/lamb.svg"
+        }
+      ],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val.",
+        "Tåg/lok: kontrollera att bilden och ordetiketten leder till tåg (/g/) snarare än lok (/k/).",
+        "Lamm/får: kontrollera explicit lamm-SVG; båda benämningarna är här felalternativ men kan påverka förståelsen.",
+        "Skål/tallrik: kontrollera benämning även om båda är felalternativ i denna runda.",
+        "Lyssna särskilt efter bevarat avslutande g; acceptera inte bortfall."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-167",
+      "original": {
+        "answer": "traktor",
+        "choices": [
+          "häst",
+          "traktor",
+          "banan"
+        ],
+        "correctPosition": 1
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-167",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "easy",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som bur?",
+        "cueWord": "bur",
+        "cueFinalPhoneme": "r",
+        "answer": "traktor",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 1,
+        "choices": [
+          "häst",
+          "traktor",
+          "banan"
+        ],
+        "pictureChoices": [
+          {
+            "word": "häst",
+            "picture": "🐎"
+          },
+          {
+            "word": "traktor",
+            "picture": "🚜"
+          },
+          {
+            "word": "banan",
+            "picture": "🍌"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "häst",
+            "finalPhoneme": "t",
+            "whyIncorrect": "Slutljudet är t, inte r."
+          },
+          {
+            "word": "banan",
+            "finalPhoneme": "n",
+            "whyIncorrect": "Slutljudet är n, inte r."
+          }
+        ],
+        "editorialFocus": "Tydlig slutkonsonant r; lyssna på vald sv-SE-röst.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-169",
+      "original": {
+        "answer": "tåg",
+        "choices": [
+          "tåg",
+          "svan",
+          "fisk"
+        ],
+        "correctPosition": 0
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-169",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "easy",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som plog?",
+        "cueWord": "plog",
+        "cueFinalPhoneme": "g",
+        "answer": "ägg",
+        "answerFinalPhoneme": "g",
+        "correctPosition": 0,
+        "choices": [
+          "ägg",
+          "svan",
+          "sol"
+        ],
+        "pictureChoices": [
+          {
+            "word": "ägg",
+            "picture": "🥚"
+          },
+          {
+            "word": "svan",
+            "picture": "🦢"
+          },
+          {
+            "word": "sol",
+            "picture": "☀️"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "svan",
+            "finalPhoneme": "n",
+            "whyIncorrect": "Slutljudet är n, inte g."
+          },
+          {
+            "word": "sol",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte g."
+          }
+        ],
+        "editorialFocus": "Slutkonsonanten är hårt g efter lång vokal.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Undvik både tåg/lok och närliggande k som felval när facit är g; ägg ger ett annat g-facit.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val.",
+        "Äggsymbolen ska renderas och provbedömas i faktisk svarsyta.",
+        "Lyssna särskilt efter bevarat avslutande g; acceptera inte bortfall."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-176",
+      "original": {
+        "answer": "mask",
+        "choices": [
+          "tåg",
+          "mask",
+          "skål"
+        ],
+        "correctPosition": 1
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-176",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som bläck?",
+        "cueWord": "bläck",
+        "cueFinalPhoneme": "k",
+        "answer": "fisk",
+        "answerFinalPhoneme": "k",
+        "correctPosition": 1,
+        "choices": [
+          "mus",
+          "fisk",
+          "sol"
+        ],
+        "pictureChoices": [
+          {
+            "word": "mus",
+            "picture": "🐭"
+          },
+          {
+            "word": "fisk",
+            "picture": "🐟"
+          },
+          {
+            "word": "sol",
+            "picture": "☀️"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "mus",
+            "finalPhoneme": "s",
+            "whyIncorrect": "Slutljudet är s, inte k."
+          },
+          {
+            "word": "sol",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte k."
+          }
+        ],
+        "editorialFocus": "ck betecknar ett k-ljud, inte två.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Undvik mask/larv, skål/tallrik och g/k-närkontrast. Fisk ger tydligt k-facit.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-177",
+      "original": {
+        "answer": "dator",
+        "choices": [
+          "gris",
+          "cykel",
+          "dator"
+        ],
+        "correctPosition": 2
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-177",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "easy",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som tur?",
+        "cueWord": "tur",
+        "cueFinalPhoneme": "r",
+        "answer": "traktor",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 2,
+        "choices": [
+          "gris",
+          "cykel",
+          "traktor"
+        ],
+        "pictureChoices": [
+          {
+            "word": "gris",
+            "picture": "🐖"
+          },
+          {
+            "word": "cykel",
+            "picture": "🚲"
+          },
+          {
+            "word": "traktor",
+            "picture": "🚜"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "gris",
+            "finalPhoneme": "s",
+            "whyIncorrect": "Slutljudet är s, inte r."
+          },
+          {
+            "word": "cykel",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte r."
+          }
+        ],
+        "editorialFocus": "Enstavigt ord, jämför sista r med startljud.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Laptop/dator ger olika slutljud; välj traktor.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-179",
+      "original": {
+        "answer": "tåg",
+        "choices": [
+          "mus",
+          "tåg",
+          "lamm"
+        ],
+        "correctPosition": 1
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-179",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "easy",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som steg?",
+        "cueWord": "steg",
+        "cueFinalPhoneme": "g",
+        "answer": "ägg",
+        "answerFinalPhoneme": "g",
+        "correctPosition": 1,
+        "choices": [
+          "mus",
+          "ägg",
+          "lamm"
+        ],
+        "pictureChoices": [
+          {
+            "word": "mus",
+            "picture": "🐭"
+          },
+          {
+            "word": "ägg",
+            "picture": "🥚"
+          },
+          {
+            "word": "lamm",
+            "picture": "🐑"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "mus",
+            "finalPhoneme": "s",
+            "whyIncorrect": "Slutljudet är s, inte g."
+          },
+          {
+            "word": "lamm",
+            "finalPhoneme": "m",
+            "whyIncorrect": "Slutljudet är m, inte g."
+          }
+        ],
+        "editorialFocus": "Skilj inledande st från slutets g.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Undvik tåg/lok och variera g-faciten.",
+      "actualPictureOverrides": [
+        {
+          "word": "lamm",
+          "path": "/sound-play/lamb.svg"
+        }
+      ],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val.",
+        "Lamm/får: kontrollera explicit lamm-SVG; båda benämningarna är här felalternativ men kan påverka förståelsen.",
+        "Äggsymbolen ska renderas och provbedömas i faktisk svarsyta.",
+        "Lyssna särskilt efter bevarat avslutande g; acceptera inte bortfall."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-187",
+      "original": {
+        "answer": "tiger",
+        "choices": [
+          "tiger",
+          "duva",
+          "kanin"
+        ],
+        "correctPosition": 0
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-187",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som fyr?",
+        "cueWord": "fyr",
+        "cueFinalPhoneme": "r",
+        "answer": "tiger",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 0,
+        "choices": [
+          "tiger",
+          "duva",
+          "kanin"
+        ],
+        "pictureChoices": [
+          {
+            "word": "tiger",
+            "picture": "🐅"
+          },
+          {
+            "word": "duva",
+            "picture": "🕊️"
+          },
+          {
+            "word": "kanin",
+            "picture": "🐇"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "duva",
+            "finalPhoneme": "a",
+            "whyIncorrect": "Slutljudet är a, inte r."
+          },
+          {
+            "word": "kanin",
+            "finalPhoneme": "n",
+            "whyIncorrect": "Slutljudet är n, inte r."
+          }
+        ],
+        "editorialFocus": "Slutr-ljudet behöver granskas mot dialekt och TTS.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-189",
+      "original": {
+        "answer": "tåg",
+        "choices": [
+          "bil",
+          "mask",
+          "tåg"
+        ],
+        "correctPosition": 2
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-189",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som ägg?",
+        "cueWord": "ägg",
+        "cueFinalPhoneme": "g",
+        "answer": "tåg",
+        "answerFinalPhoneme": "g",
+        "correctPosition": 2,
+        "choices": [
+          "bil",
+          "mus",
+          "tåg"
+        ],
+        "pictureChoices": [
+          {
+            "word": "bil",
+            "picture": "🚗"
+          },
+          {
+            "word": "mus",
+            "picture": "🐭"
+          },
+          {
+            "word": "tåg",
+            "picture": "🚆"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "bil",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte g."
+          },
+          {
+            "word": "mus",
+            "finalPhoneme": "s",
+            "whyIncorrect": "Slutljudet är s, inte g."
+          }
+        ],
+        "editorialFocus": "Dubbeltecknat gg motsvarar ett g-ljud.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Byt mask /k/ mot mus /s/ för att undvika g/k-närkontrast; tåg/lok behöver fortfarande provbedömas.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val.",
+        "Tåg/lok: kontrollera att bilden och ordetiketten leder till tåg (/g/) snarare än lok (/k/).",
+        "Lyssna särskilt efter bevarat avslutande g; acceptera inte bortfall."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-197",
+      "original": {
+        "answer": "traktor",
+        "choices": [
+          "fot",
+          "traktor",
+          "val"
+        ],
+        "correctPosition": 1
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-197",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "medium",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som sår?",
+        "cueWord": "sår",
+        "cueFinalPhoneme": "r",
+        "answer": "traktor",
+        "answerFinalPhoneme": "r",
+        "correctPosition": 1,
+        "choices": [
+          "sol",
+          "traktor",
+          "val"
+        ],
+        "pictureChoices": [
+          {
+            "word": "sol",
+            "picture": "☀️"
+          },
+          {
+            "word": "traktor",
+            "picture": "🚜"
+          },
+          {
+            "word": "val",
+            "picture": "🐋"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "sol",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte r."
+          },
+          {
+            "word": "val",
+            "finalPhoneme": "l",
+            "whyIncorrect": "Slutljudet är l, inte r."
+          }
+        ],
+        "editorialFocus": "Enstavigt ord med avslutande r, dialektkänsligt.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Fotbild kan framkalla tår med r-slut. Sol har annat slutljud.",
+      "actualPictureOverrides": [],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val."
+      ]
+    },
+    {
+      "sourceId": "sv-ending-20261122-199",
+      "original": {
+        "answer": "tåg",
+        "choices": [
+          "tåg",
+          "banan",
+          "lamm"
+        ],
+        "correctPosition": 0
+      },
+      "proposed": {
+        "id": "sv-ending-20261122-199",
+        "language": "sv",
+        "mode": "ending",
+        "difficulty": "easy",
+        "visibleQuestion": "Vilket ord slutar med samma ljud?",
+        "spokenPrompt": "Vilket ord slutar med samma ljud som rygg?",
+        "cueWord": "rygg",
+        "cueFinalPhoneme": "g",
+        "answer": "tåg",
+        "answerFinalPhoneme": "g",
+        "correctPosition": 0,
+        "choices": [
+          "tåg",
+          "banan",
+          "lamm"
+        ],
+        "pictureChoices": [
+          {
+            "word": "tåg",
+            "picture": "🚆"
+          },
+          {
+            "word": "banan",
+            "picture": "🍌"
+          },
+          {
+            "word": "lamm",
+            "picture": "🐑"
+          }
+        ],
+        "distractorReview": [
+          {
+            "word": "banan",
+            "finalPhoneme": "n",
+            "whyIncorrect": "Slutljudet är n, inte g."
+          },
+          {
+            "word": "lamm",
+            "finalPhoneme": "m",
+            "whyIncorrect": "Slutljudet är m, inte g."
+          }
+        ],
+        "editorialFocus": "Sist hörs g trots dubbel bokstav.",
+        "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+        "audioClip": null,
+        "playable": false,
+        "nativeSpeechApproved": false,
+        "childPictureApproved": false
+      },
+      "reason": "Behåll ursprungligt facit och val; tidigare struktur- och fonemförprov utan ändringsbehov, inte slutacceptans.",
+      "actualPictureOverrides": [
+        {
+          "word": "lamm",
+          "path": "/sound-play/lamb.svg"
+        }
+      ],
+      "pending": [
+        "Faktisk sv-SE-röst: fråga, målord och varje alternativ; kontrollera dialekt/kvantitet.",
+        "Faktiskt bildprov i huvud- och delningsyta; ordetiketter och Hör ska ge entydigt val.",
+        "Tåg/lok: kontrollera att bilden och ordetiketten leder till tåg (/g/) snarare än lok (/k/).",
+        "Lamm/får: kontrollera explicit lamm-SVG; båda benämningarna är här felalternativ men kan påverka förståelsen.",
+        "Lyssna särskilt efter bevarat avslutande g; acceptera inte bortfall."
+      ]
+    }
+  ]
+}
