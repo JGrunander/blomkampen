@@ -10,18 +10,6 @@ function subscribe(update: () => void) {
   return () => media.removeEventListener('change', update);
 }
 
-const portraitHintQuery = '(max-width: 599px) and (orientation: portrait)';
-function subscribePortraitHint(update: () => void) {
-  const media = window.matchMedia?.(portraitHintQuery);
-  if (!media) return () => {};
-  media.addEventListener('change', update);
-  return () => media.removeEventListener('change', update);
-}
-
-export function useThreeStepPortraitHint() {
-  return useSyncExternalStore(subscribePortraitHint, () => window.matchMedia?.(portraitHintQuery)?.matches ?? false, () => false);
-}
-
 interface ThreeStepSignProps {
   src: string;
   mobileSrc: string;
