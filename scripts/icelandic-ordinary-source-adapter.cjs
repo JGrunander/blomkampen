@@ -74,6 +74,11 @@ const reviewedDoorPartsSource = {
   rows: require('../content/source/icelandic-295.json').rows,
 };
 
+const reviewedShoeRackSource = {
+  sourcePath: 'content/source/icelandic-300.json',
+  rows: require('../content/source/icelandic-300.json').rows,
+};
+
 const reviewedHomeEntrySource = {
   sourcePath: 'content/source/icelandic-294.json',
   rows: require('../content/source/icelandic-294.json').rows,
@@ -114,6 +119,17 @@ const reviewedHomeFixturePluralSource = adaptReviewedHomePluralAttestations(
   require('../content/source/icelandic-293.json'),
   ['nominative-plural-in-context', 'accusative-plural-shared-form', 'plural-heading'],
 );
+
+const shoeRackForms = require('../content/source/icelandic-301.json');
+const reviewedShoeRackDefiniteSource = {
+  ...shoeRackForms,
+  rows: shoeRackForms.rows.filter(row => row.grammaticalNumber === 'singular'),
+};
+const reviewedShoeRackPluralSource = adaptReviewedHomePluralAttestations({
+  ...shoeRackForms,
+  rows: shoeRackForms.rows.filter(row => row.grammaticalNumber === 'plural'),
+}, ['plural-category-heading']);
+const reviewedShoeRackGrammarSources = [reviewedShoeRackDefiniteSource, reviewedShoeRackPluralSource];
 
 const baseFormLabels = Object.freeze({
   sv: 'Grundform', en: 'Base form', sr: 'Основни облик', de: 'Grundform', es: 'Forma básica',
@@ -265,6 +281,7 @@ function adaptReviewedDefiniteSingularSource(source, stagedEntries, clueLocales)
 function adaptIcelandicGrammarSource(source, stagedEntries, clueLocales) {
   const isReviewedDefiniteSource = source.id === reviewedHomeDefiniteSource.id ||
     source.id === reviewedHomeFixtureDefiniteSource.id ||
+    (source.id === shoeRackForms.id && source.stage === shoeRackForms.stage) ||
     (source.stage === 'ordinary-grammar-source-candidate-not-runtime' &&
       reviewedDoorPartSources.some(reviewed => reviewed.id === source.id));
   return isReviewedDefiniteSource
@@ -279,6 +296,8 @@ module.exports = {
   reviewedHomeFixtureDefiniteSource,
   reviewedHomeFixturePluralSource,
   reviewedDoorPartGrammarSources,
+  reviewedShoeRackGrammarSources,
+  reviewedShoeRackSource,
   adaptIcelandicOrdinarySourceRows,
   adaptLegacyNounPluralSource,
   nounNominativeSingularInstructions,
