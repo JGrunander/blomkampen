@@ -1,6 +1,8 @@
 import {describe,it,expect} from 'vitest';
 import sourceA from '../../content/source/popculture-characters-01-2026-10-31.json';
 import sourceB from '../../content/source/popculture-characters-02-2026-10-31.json';
+import danishStories from '../../content/source/danish-38.json';
+import danishFilm from '../../content/source/danish-39.json';
 import {categoryGroup,buildCategoryMenu} from '@/content/categoryMenu';
 import {publishedWords,publishedCatalog} from '@/content/runtime';
 import {languageOptions} from '@/content/languages';
@@ -10,6 +12,7 @@ import {scriptKeys} from '@/components/CharacterInput';
 import {wordMatchesFilter} from '@/utils/wordSelection';
 
 const reviewedEntries=[...sourceA.entries,...sourceB.entries] as unknown as ContentEntry[];
+const danishReviewedEntries=[...danishStories.entries,...danishFilm.entries];
 const categories=[
  {id:'pop-disney-lionking',key:'DisneyLionKing',section:'film'},
  {id:'pop-pixar-toystory',key:'PixarToyStory',section:'film'},
@@ -28,7 +31,13 @@ describe('Pop culture character category block 01',()=>{
     expect(item!.filter).toEqual({type:'category',categoryKey:'id:'+c.id});
     expect(item!.label.trim().length).toBeGreaterThan(4);
     const matches=words.filter(w=>wordMatchesFilter(w,item!.filter));
-    if (option.code === 'nb') {
+    if (option.code === 'da') {
+     const expectedIds=danishReviewedEntries.filter(entry=>entry.categoryIds.includes(c.id)).map(entry=>entry.entryId);
+     expect(expectedIds).toHaveLength(6);
+     expect(matches.map(word=>word.entryId).sort()).toEqual(expectedIds.sort());
+     expect(matches.every(word=>word.requiredMediaId?.startsWith('pop.character.'))).toBe(true);
+     expect(new Set(matches.map(word=>word.word)).size).toBe(6);
+    } else if (option.code === 'nb') {
      expect(matches.filter(word => word.requiredMediaId?.startsWith('pop.character.'))).toHaveLength(6);
      expect(matches).toHaveLength(6);
      expect(new Set(matches.map(word => word.word)).size).toBe(6);
