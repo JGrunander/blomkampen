@@ -134,3 +134,104 @@ const hardSourceBlob=require('node:crypto').createHash('sha1').update('blob '+Bu
 console.log('Hard editorial overlay assertions passed:',auditHardOverlay(hardOverlay,bank,englishInputUnits,hardSourceBlob));
 console.log('Hard editorial overlay negative mutations rejected:',auditHardOverlayMutations(hardOverlay,bank,englishInputUnits,hardSourceBlob));
 console.log('Editorial proposals only; rendered glyphs, actual voice, clear-choice semantics and sound-before-form candidate ranking are not established by this structural audit.');
+
+
+// Non-activating editorial dry-run. Preserve original source and existing audits.
+function projectHardEditorial(overlay,bank,allowedUnits,sourceBankBlob){
+ auditHardOverlay(overlay,bank,allowedUnits,sourceBankBlob);
+ let checks=0;
+ const check=(v,m)=>{if(!v)throw Error(m);checks++};
+ const nonempty=x=>typeof x==="string"&&x.trim().length>0;
+ const alphabet=Array.from(allowedUnits);
+ const holdIds=new Set(["en-au-beginner-hard-008","en-au-beginner-hard-046"]);
+ const expectedLocales=["en-US","en-GB","en-AU"];
+ const projected=overlay.rows.map(row=>{
+  const prefix=row.sourceId+": ";
+  const regional=row.regionalReview;
+  check(regional&&JSON.stringify(regional.locales)===JSON.stringify(["en-CA","en-IN"]),prefix+"regional scope");
+  check(["provisional-retain","targeted-condition"].includes(regional.status),prefix+"regional status");
+  check(regional.actualVoiceVerified===false&&nonempty(regional.assessment)&&nonempty(regional.source),prefix+"regional evidence is provisional");
+  check(row.evidence.includes(regional.source),prefix+"regional source linkage");
+  check(row.clearChoice.soundReviewStatus==="ai-reviewed-provisional"&&row.clearChoice.formReviewStatus==="pending-rendered-glyph",prefix+"clear-choice acceptance must remain pending");
+  check(row.openChecks.includes("actual rendered font and five-key interaction"),prefix+"rendered glyph gate");
+  check(row.openChecks.includes("actual selected locale voice; unreviewed fallback must be checked"),prefix+"voice gate");
+  check(row.openChecks.includes("shared metadata/level validator and both game surfaces"),prefix+"runtime gate");
+  const holds=row.openChecks.filter(note=>note.startsWith("Editorial hold:"));
+  check(holds.length===(holdIds.has(row.sourceId)?1:0),prefix+"preserve explicit editorial hold");
+  if(regional.status==="targeted-condition"){
+   check(row.openChecks.some(note=>note==="Targeted regional condition: "+regional.assessment),prefix+"targeted condition retained");
+  }
+  if(row.near.type==="form"){
+   const search=row.near.soundSearch;
+   check(search?.status==="reviewed-no-suitable-sound"&&Array.isArray(search.eligibleSoundCandidates)&&search.eligibleSoundCandidates.length===0&&nonempty(search.evidence),prefix+"visual fallback needs documented unsuccessful sound search");
+  }
+  check(row.activationApproved===false,prefix+"not approved for activation");
+  const keys=new Set([...row.word,...row.incorrectKeys]);
+  const displayKeys=alphabet.filter(key=>keys.has(key));
+  check(displayKeys.length===5&&new Set(displayKeys).size===5,prefix+"five ABC-ordered keys");
+  check(displayKeys.every(key=>keys.has(key))&&row.incorrectKeys[0]===row.near.candidate&&row.incorrectKeys[1]===row.clearChoice.candidate,prefix+"fixed choices and ABC order independent");
+  return {
+   sourceId:row.sourceId, proposedRuntimeId:row.proposedRuntimeId,
+   level:row.level, language:row.targetLanguage, sourceLocale:row.sourceLocale,
+   word:row.word, spokenAnswerProposal:row.spokenAnswerProposal, clue:row.clue,
+   prefilledFirst:false, incorrectKeys:[...row.incorrectKeys], displayKeys,
+   near:{...row.near}, clearChoice:{...row.clearChoice},
+   pronunciation:{...row.pronunciation}, reviewedPronunciationLocales:[...expectedLocales],
+   regionalReview:{...regional,locales:[...regional.locales]},
+   evidence:[...row.evidence], openChecks:[...row.openChecks],
+   contextSpeechTestProposal:row.contextSpeechTestProposal,
+   reviewStatus:row.reviewStatus, state:holds.length?"editorial-hold":"pending-review",
+   activationApproved:false
+  };
+ });
+ const holds=projected.filter(row=>row.state==="editorial-hold");
+ check(holds.length===holdIds.size&&holds.every(row=>holdIds.has(row.sourceId)),"exact held source IDs");
+ check(projected.length===50&&new Set(projected.map(row=>row.proposedRuntimeId)).size===50,"exact projection identity");
+ check(projected.every(row=>row.activationApproved===false),"no promoted rows");
+ const counts={projected:projected.length,pendingReview:projected.length-holds.length,editorialHold:holds.length,activationApproved:0};
+ return {scope:"editorial dry-run only; no runtime bank written",sourceBankBlob,counts,rows:projected,checks};
+}
+function testHardEditorialProjection(overlay,bank,allowedUnits,sourceBankBlob){
+ const original=JSON.stringify(overlay);
+ const projected=projectHardEditorial(overlay,bank,allowedUnits,sourceBankBlob);
+ if(JSON.stringify(projected)!==JSON.stringify(projectHardEditorial(overlay,bank,allowedUnits,sourceBankBlob))||JSON.stringify(overlay)!==original)throw Error("Non-deterministic or mutating projection");
+ const cases=[
+ ["missing regional metadata",x=>{delete x.rows[0].regionalReview}],
+ ["wrong regional locale",x=>{x.rows[0].regionalReview.locales[0]="en-NZ"}],
+ ["false regional voice approval",x=>{x.rows[0].regionalReview.actualVoiceVerified=true}],
+ ["invalid regional status",x=>{x.rows[0].regionalReview.status="approved"}],
+ ["unlinked regional source",x=>{x.rows[0].regionalReview.source="https://example.org"}],
+ ["blank regional assessment",x=>{x.rows[0].regionalReview.assessment=""}],
+ ["missing targeted condition",x=>{let r=x.rows.find(r=>r.regionalReview.status==="targeted-condition");r.openChecks=r.openChecks.filter(n=>!n.startsWith("Targeted regional condition:"))}],
+ ["false clear sound approval",x=>{x.rows[0].clearChoice.soundReviewStatus="approved"}],
+ ["false clear form approval",x=>{x.rows[0].clearChoice.formReviewStatus="approved"}],
+ ["missing glyph gate",x=>{x.rows[0].openChecks=x.rows[0].openChecks.filter(n=>!n.startsWith("actual rendered"))}],
+ ["missing voice gate",x=>{x.rows[0].openChecks=x.rows[0].openChecks.filter(n=>!n.startsWith("actual selected"))}],
+ ["missing shared runtime gate",x=>{x.rows[0].openChecks=x.rows[0].openChecks.filter(n=>!n.startsWith("shared metadata"))}],
+ ["lost EAR hold",x=>{let r=x.rows.find(r=>r.word==="EAR");r.openChecks=r.openChecks.filter(n=>!n.startsWith("Editorial hold:"))}],
+ ["lost AXE hold",x=>{let r=x.rows.find(r=>r.word==="AXE");r.openChecks=r.openChecks.filter(n=>!n.startsWith("Editorial hold:"))}],
+ ["unregistered hold",x=>{x.rows[0].openChecks.push("Editorial hold: unexpected")}],
+ ["false activation",x=>{x.rows[0].activationApproved=true}],
+ ["form without sound search",x=>{x.rows[0].near.type="form";x.rows[0].near.noSoundCandidateReason="test only"}],
+ ["form despite eligible sound",x=>{x.rows[0].near.type="form";x.rows[0].near.noSoundCandidateReason="test only";x.rows[0].near.soundSearch={status:"reviewed-no-suitable-sound",eligibleSoundCandidates:["K"],evidence:"synthetic test"}}]
+ ];
+ let rejected=0;
+ for(const [label,mutate] of cases){
+  const copy=JSON.parse(JSON.stringify(overlay));mutate(copy);
+  try{projectHardEditorial(copy,bank,allowedUnits,sourceBankBlob)}catch{rejected++;continue}
+  throw Error("Editorial projection mutation escaped: "+label);
+ }
+ // Synthetic branch coverage only. No claim this is a genuine visual candidate.
+ const synthetic=JSON.parse(JSON.stringify(overlay));
+ synthetic.rows[0].near.type="form";
+ synthetic.rows[0].near.noSoundCandidateReason="synthetic test only";
+ synthetic.rows[0].near.soundSearch={status:"reviewed-no-suitable-sound",eligibleSoundCandidates:[],evidence:"synthetic test only"};
+ const form=projectHardEditorial(synthetic,bank,allowedUnits,sourceBankBlob);
+ if(form.rows[0].near.type!=="form"||form.counts.activationApproved!==0)throw Error("Visual fallback projection guard failed");
+ return {projected,rejected,deterministic:true,syntheticFormPassed:true};
+}
+const editorialDryRun=testHardEditorialProjection(hardOverlay,bank,englishInputUnits,hardSourceBlob);
+console.log("Hard editorial dry-run assertions passed:",editorialDryRun.projected.checks);
+console.log("Hard editorial dry-run negative mutations rejected:",editorialDryRun.rejected);
+console.log("Hard editorial dry-run counts:",JSON.stringify(editorialDryRun.projected.counts));
+if(process.argv.includes("--editorial"))console.log("Editorial dry-run JSON:",JSON.stringify(editorialDryRun.projected));
