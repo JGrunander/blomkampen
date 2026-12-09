@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => ({
         // The editor dev panel is allowlist-gated and never used by players;
         // keep its large chunk out of the offline precache manifest.
         globIgnores: ["**/DevPanel-*.js"],
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,mp3,woff,woff2}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,mp3,woff,woff2}", "assets/spraklekar-*.webp"],
         navigateFallbackDenylist: [/^\/~oauth/],
         runtimeCaching: [
           {
