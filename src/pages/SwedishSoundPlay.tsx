@@ -45,6 +45,7 @@ import listeningPictures from "@/content/swedishListeningPictures.json";
 import { isAudioMuted } from "@/utils/audioMute";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { englishPictures } from "@/content/englishSoundPlay";
+import { swedishSoundPlayPictureIds } from "@/content/swedishSoundPlayPictureIds";
 import { swedishPictureOverrides } from "@/content/swedishPictureOverrides";
 
 const audioClips = import.meta.glob<string>("/src/assets/bornholmslek/ljud/*.mp3", {
@@ -87,7 +88,9 @@ function SoundPictureGlyph({ picture }: { picture?: string }) {
 }
 
 export function Picture({ word }: { word: string }) {
-  const reviewed = swedishPictureOverrides[word];
+  const conceptId = swedishSoundPlayPictureIds[word];
+  const illustration = conceptId && soundPlayIllustration(conceptId);
+  const reviewed = illustration || swedishPictureOverrides[word];
   if (reviewed) return <img src={reviewed} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" />;
   const index = pictureIndices.get(word);
   if (index === undefined) return <SoundPictureGlyph picture={pictures[word]} />;

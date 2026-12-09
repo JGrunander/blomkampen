@@ -23,9 +23,41 @@ olika begrepps-ID:n.
    `src/assets/bornholmslek/bildbank/spraklekar-<begrepps-ID>.webp`.
    Spelet slår upp filen via `soundPlayPictureBank.ts`. Det befintliga motivet
    används när ett begrepp ännu saknar en fil.
-   
+
 Börja i *Lyssna på ljud* och gå vidare övning för övning. Inventera de
 svenska bildarken, språkvisa illustrationer och emoji i bildval,
 meningsledtrådar och bildserier. Koppla dem till uttryckliga begrepps-ID:n
 under granskningen så att likstavade ord och språkberoende betydelser kan
 behålla olika bilder.
+
+## Mall för att skapa ett nytt motiv
+
+Använd hunden, katten eller pianot i bildbanken som visuell referens. Byt ut
+hakparenteserna i instruktionen mot det ord och den betydelse övningen avser.
+
+> Illustrera [motiv och betydelse] för en bildruta i Språklekar. Visa
+> [detaljer som gör motivet lätt att känna igen] med tydlig siluett.
+> Använd en varm, matt och lätt texturerad sagoboksstil på en lugn,
+> benvit bakgrund. Centrera hela motivet i kvadratisk bild och lämna
+> jämn luft till kanterna. Håll bilden fri från ord, bokstäver, dekorativ ram och
+> rekvisita som inte behövs för övningen. Motivet ska gå att känna igen även som
+> en liten miniatyr på 64 × 64 pixlar. För flera steg, använd samma figur,
+> skala, riktning och miljö genom hela serien.
+
+### Från illustration till spel
+
+- Exportera en kvadratisk WebP på **384 × 384 pixlar**. Behåll motivets
+  proportioner när det skalas. Lägg bildens luft inom filen, så att
+  spelrutans mått och utsnitt förblir som tidigare.
+- För svenska bildval, lägg in ordets exakta värde och bildens ID i
+  `src/content/swedishSoundPlayPictureIds.ts`. Exempelvis hämtar
+  `mus: "mouse-animal"` filen `spraklekar-mouse-animal.webp`.
+  Ersätts bilden senare med en ny version av samma motiv, behåll ID:t.
+- För nya ljudmotiv, använd det befintliga ljudklippets ID och samma
+  filnamnsmönster. Översatta etiketter använder då automatiskt samma fil.
+  När andra övningar kopplas in, länka betydelser uttryckligen per språk.
+- Kontrollera registreringen med
+  `npx vitest run src/test/swedishSymbolReview.test.tsx`. Testet kontrollerar
+  alla registrerade svenska ordmotiv genom samma bildkomponent som spelet.
+  Jämför samma omgång före och efter på dator och liggande iPad.
+  Kontrollera både motivets läsbarhet och bildrutans mått och placering.
