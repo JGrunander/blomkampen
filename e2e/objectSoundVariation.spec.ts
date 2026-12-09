@@ -56,6 +56,11 @@ for (const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]) {
       const options=await labels();
       expect(new Set(options).size).toBe(3);
       expect(options).toContain(answer);
+      for(const option of options){
+        const id=Object.keys(answers).find(key=>answers[key]===option);
+        const image=sound.getByRole("button",{name:option,exact:true}).locator(".sound-play-picture-art img");
+        await expect(image).toHaveAttribute("src", new RegExp("/spraklekar-"+id+"(?:-[^./]+)?\\.webp$"));
+      }
       expect(options.filter(word=>alarms.has(word)).length).toBeLessThanOrEqual(1);
       const wrong=options.find(word=>word!==answer)!;
       await sound.getByRole("button",{name:wrong,exact:true}).click();
