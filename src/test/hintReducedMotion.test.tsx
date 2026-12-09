@@ -107,3 +107,13 @@ it('keeps an unavailable offer hidden', () => {
   reduced = true; render(<HintOffer show={false} type="revealLetter" language="sv" onAccept={vi.fn()} />);
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
 });
+
+it('dismisses the side letter offer without revealing a letter', () => {
+  const accept = vi.fn();
+  const dismiss = vi.fn();
+  render(<HintOffer show type="revealLetter" language="sv" onAccept={accept} onDismiss={dismiss} />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Stäng ledtråden' }));
+  expect(dismiss).toHaveBeenCalledOnce();
+  expect(accept).not.toHaveBeenCalled();
+});

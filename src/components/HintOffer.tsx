@@ -1,5 +1,6 @@
 import {gameText} from '@/content/gameLocale';
 import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 import { Button } from "./ui/button";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 
@@ -8,10 +9,11 @@ interface HintOfferProps {
   type: "showHint" | "easyHint" | "revealLetter";
   language: import('@/content/validation').ContentLanguage;
   onAccept: () => void;
+  onDismiss?: () => void;
   buttonLabel?: string;
 }
 
-const HintOffer = ({ show, type, language, onAccept, buttonLabel }: HintOfferProps) => {
+const HintOffer = ({ show, type, language, onAccept, onDismiss, buttonLabel }: HintOfferProps) => {
   const reduceMotion = useSystemReducedMotion();
   const getText = () => {
     if(language!=='sv'&&language!=='en'&&language!=='sr')return {title:gameText(language,'','Help?',''),button:gameText(language,'',type==='showHint'?'Show hint':type==='easyHint'?'Easier hint':'Reveal a letter?','')};
@@ -37,7 +39,7 @@ const HintOffer = ({ show, type, language, onAccept, buttonLabel }: HintOfferPro
       {show && (
         <motion.div
           data-letter-hint={type === "revealLetter" ? "" : undefined}
-          className={type === "revealLetter" ? "w-[6rem] sm:w-[7rem]" : "bg-warning/30 border border-warning/60 rounded-lg py-1.5 px-3 shadow-sm"}
+          className={type === "revealLetter" ? "relative w-[6rem] sm:w-[7rem]" : "bg-warning/30 border border-warning/60 rounded-lg py-1.5 px-3 shadow-sm"}
           initial={reduceMotion ? false : { opacity: 0, scale: 0.8, y: -10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: -10 }}
@@ -66,6 +68,16 @@ const HintOffer = ({ show, type, language, onAccept, buttonLabel }: HintOfferPro
           >
             {label}
           </Button>
+          )}
+          {onDismiss && (
+            <button type="button" onClick={onDismiss}
+              aria-label={gameText(language, "Stäng ledtråden", "Close hint", "Затвори помоћ")}
+              className="absolute -right-2 -top-2 grid size-11 place-items-center rounded-full text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <span className="grid size-6 place-items-center rounded-full bg-slate-900 text-white">
+                <X aria-hidden="true" className="size-4" />
+              </span>
+            </button>
           )}
         </motion.div>
       )}
