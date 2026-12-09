@@ -20,9 +20,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(542);
+    expect(bank).toHaveLength(544);
     const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 542 : 468);
+    expect(playableBank).toHaveLength(wordsInIcelandic ? 544 : 468);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
@@ -179,7 +179,9 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
   });
 }
 
-const pluralChecks = new Map([
+const reviewedGrammarChecks = new Map([
+  ['is.ordinary.296.01', {answer:'BRÉFALÚGAN', prompt:'___ er of mjó fyrir umslagið.'}],
+  ['is.ordinary.296.02', {answer:'DYRASÍMINN', prompt:'___ við innganginn virkar aftur.'}],
   ['is.ordinary.298.01', {answer:'BRÉFALÚGUR', prompt:'Tvær ___ voru settar í hurðirnar.'}],
   ['is.ordinary.298.02', {answer:'DYRASÍMAR', prompt:'Tveir ___ biluðu sama dag.'}],
   ['is.grammar.33.15', {answer:'APPELSÍNUR', prompt:'Í skálinni liggja þrjár ___.'}],
@@ -197,6 +199,8 @@ const reviewedCategories = [
   {name:'actions with infinitive', category:'Handlingar', ids:['is.ordinary.03.27','is.ordinary.03.29','is.ordinary.03.30','is.ordinary.03.31'], infinitive:true},
   {name:'home entry', category:'Hemma', ids:['is.ordinary.294.01','is.ordinary.294.02'], mediumOnly:true},
   {name:'home plurals', category:'Hemma', ids:['is.ordinary.298.01','is.ordinary.298.02'], onlyIcelandic:true, hardOnly:true},
+  {name:'definite letter slot', category:'Hemma', ids:['is.ordinary.296.01'], onlyIcelandic:true, hardOnly:true},
+  {name:'definite door intercom', category:'Hemma', ids:['is.ordinary.296.02'], onlyIcelandic:true, mediumOnly:true},
   {name:'food', category:'Mat', ids:['is.ordinary.02.26','is.ordinary.02.29']},
   {name:'food-plural', category:'Mat', ids:['is.grammar.33.15'], onlyIcelandic:true, mediumOnly:true},
   {name:'plum and garlic words', category:'Mat', ids:['is.ordinary.food-plum','is.ordinary.food-garlic']},
@@ -264,7 +268,7 @@ for (const {name,category,ids,onlyIcelandic,mediumOnly,hardOnly,infinitive} of r
       }
       if (onlyIcelandic) {
         expect(row.exerciseType).toBe('grammar-completion');
-        const grammar = pluralChecks.get(id);
+        const grammar = reviewedGrammarChecks.get(id);
         expect(answer).toBe(grammar?.answer);
         await expect(clue).toContainText(grammar!.prompt);
         await expect(clue).not.toContainText(answer, {ignoreCase:true});
