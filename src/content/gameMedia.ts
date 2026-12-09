@@ -22,10 +22,11 @@ export interface ReviewedGameMedia {
 // No localised recorded film has passed all five reviews yet. Do not list
 // original Swedish MP4s, device speech previews, or draft exports here.
 export const reviewedGameMedia: readonly ReviewedGameMedia[] = [];
-const validPath = (path: string, suffix: RegExp) =>
-  typeof path === "string" && /^media\/[A-Za-z0-9_./-]+$/u.test(path) &&
-  !path.split("/").some(part => part === "." || part === ".." || !part) &&
-  suffix.test(path);
+// Canonical filenames bind all three assets to the same section and language.
+// This prevents an accidentally cross-linked Swedish film or caption track.
+// Human review of the actual image, narration, captions and sync is still required.
+const mediaStem = (section: GameMediaSection, language: ContentLanguage) =>
+  `media/${section}/${language}`;
 
 export function findReviewedGameMedia(language: ContentLanguage, section: GameMediaSection,
   entries: readonly ReviewedGameMedia[] = reviewedGameMedia): ReviewedGameMedia | undefined {
@@ -37,8 +38,10 @@ export function findReviewedGameMedia(language: ContentLanguage, section: GameMe
   const r = entry.review;
   return r?.visual === true && r.language === true && r.narration === true &&
     r.captions === true && r.sync === true && /^[a-f0-9]{40}$/u.test(r.sourceCommit) &&
-    validPath(entry.video, /\.mp4$/u) && validPath(entry.captions, /\.vtt$/u) &&
-    validPath(entry.narrationMaster, /\.(wav|m4a)$/u) ? entry : undefined;
+    entry.video === mediaStem(section, language) + ".mp4" &&
+    entry.captions === mediaStem(section, language) + ".vtt" &&
+    (entry.narrationMaster === mediaStem(section, language) + ".wav" ||
+      entry.narrationMaster === mediaStem(section, language) + ".m4a") ? entry : undefined;
 }
 
 const reviewedStatus: Record<ContentLanguage, string> = {

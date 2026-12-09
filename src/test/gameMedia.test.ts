@@ -5,8 +5,8 @@ import { findReviewedGameMedia, reviewedGameMedia, type GameMediaSection, type R
 const languages: ContentLanguage[] = ["sv","en","fi","nb","da","de","fr","es","sr","zh-Hans","ja","ko"];
 const sections: GameMediaSection[] = ["intro","word","beginner","sound","sign","teacher","settings"];
 const sample: ReviewedGameMedia = {
- language:"es",section:"intro",video:"media/example-es.mp4",captions:"media/example-es.vtt",
- narrationMaster:"media/example-es.wav",review:{sourceCommit:"a".repeat(40),
+ language:"es",section:"intro",video:"media/intro/es.mp4",captions:"media/intro/es.vtt",
+ narrationMaster:"media/intro/es.wav",review:{sourceCommit:"a".repeat(40),
  visual:true,language:true,narration:true,captions:true,sync:true},
 };
 
@@ -29,4 +29,22 @@ describe("reviewed game films", () => {
    for(const entry of [unreviewed,{...sample,captions:"media/../other.vtt"},{...sample,video:"https://example.com/test.mp4"},{...sample,narrationMaster:""},{...sample,review:{...sample.review,sourceCommit:"unknown"}}])
      expect(findReviewedGameMedia("es","intro",[entry])).toBeUndefined();
  });
+ it("rejects cross-linked assets from every other language or section", () => {
+   for (const language of languages) for (const section of sections) {
+     const stem = `media/${section}/${language}`;
+     const entry: ReviewedGameMedia = {...sample, language, section, video:stem+".mp4",
+       captions:stem+".vtt", narrationMaster:stem+".m4a"};
+     expect(findReviewedGameMedia(language,section,[entry])).toBe(entry);
+     for (const otherLanguage of languages) for (const otherSection of sections) {
+       if (language === otherLanguage && section === otherSection) continue;
+       const otherStem = `media/${otherSection}/${otherLanguage}`;
+       for (const mismatched of [
+         {...entry, video:otherStem+".mp4"},
+         {...entry, captions:otherStem+".vtt"},
+         {...entry, narrationMaster:otherStem+".m4a"},
+       ]) expect(findReviewedGameMedia(language,section,[mismatched])).toBeUndefined();
+     }
+   }
+ });
+
 });
