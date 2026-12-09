@@ -10,6 +10,12 @@ type WordLevels = {sv:Record<string,{level:Level}>};
 type Speech = {text:string;lang:string};
 const routes = ['/', '/dela/alla-ord'];
 const devices = [{width:1280,height:800}, {width:1024,height:768}, {width:390,height:844}];
+const publishedVocabularyCount = 473;
+const previouslyVerifiedGrammarCount = 76;
+const approvedFixtureGrammarIds = [
+  'is.ordinary.292.01', 'is.ordinary.292.02', 'is.ordinary.292.03',
+  'is.ordinary.293.01', 'is.ordinary.293.02', 'is.ordinary.293.03',
+];
 const grammarRoundChecks = new Map([
   ['is.grammar.251.06', {answer:'SÓLBLÓM', prompt:'Tvö ___ blómstruðu við girðinguna í ágúst.', category:'Natur'}],
   ['is.ordinary.24.12', {answer:'GÚRKUR', prompt:'Í grænmetiskörfunni eru tvær ___.', category:'Mat'}],
@@ -20,9 +26,13 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     test.setTimeout(120_000);
     const bank:PilotRow[] = JSON.parse(readFileSync('src/content/icelandic-ordinary-pilot.json','utf8'));
     const levels:WordLevels = JSON.parse(readFileSync('src/content/word-levels.json','utf8'));
-    expect(bank).toHaveLength(549);
-    const playableBank = wordsInIcelandic ? bank : bank.filter(row => row.exerciseType === 'vocabulary');
-    expect(playableBank).toHaveLength(wordsInIcelandic ? 549 : 473);
+    const vocabulary = bank.filter(row => row.exerciseType === 'vocabulary');
+    const grammar = bank.filter(row => row.exerciseType === 'grammar-completion');
+    expect(vocabulary).toHaveLength(publishedVocabularyCount);
+    expect(grammar).toHaveLength(previouslyVerifiedGrammarCount + approvedFixtureGrammarIds.length);
+    expect(new Set(bank.map(row => row.entryId)).size).toBe(bank.length);
+    expect(grammar.map(row => row.entryId)).toEqual(expect.arrayContaining(approvedFixtureGrammarIds));
+    const playableBank = wordsInIcelandic ? bank : vocabulary;
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem('blomkampen.audioIntroSeen','1');
