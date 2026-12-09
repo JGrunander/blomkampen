@@ -33,8 +33,11 @@ async function expectRoundActionHeights(page: import('@playwright/test').Page, p
     return [css.color, css.backgroundColor, css.backgroundImage, css.borderRadius,
       css.fontSize, css.fontWeight, css.borderTopWidth];
   });
+  await page.mouse.move(0,0);
   const originalStyle = await primaryStyle();
   await primary.click();
+  // Remove the pointer from the primary so its intentional :hover styling is not compared.
+  await page.mouse.move(0,0);
   const undo = pair.locator('[data-round-undo]');
   await expect(undo).toBeVisible();
   await expect.poll(() => pair.evaluate((element, matchHear) => {
@@ -65,7 +68,7 @@ async function expectRoundActionHeights(page: import('@playwright/test').Page, p
       horizontalFit: primary.left >= -1 && undo.right <= innerWidth+1,
     };
   }, matchHear), {timeout: 2000, intervals: [50,100,200]}).toEqual({undoHeight:true, centered:true, separate:true, hearHeight:true, contentFits:true, horizontalFit:true});
-  expect(await primaryStyle()).toEqual(originalStyle);
+  await expect.poll(primaryStyle,{timeout:400,intervals:[50,100]}).toEqual(originalStyle);
   await undo.click();
   await expect(undo).toBeHidden();
 }
