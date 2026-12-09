@@ -213,3 +213,21 @@ Alla rader nedan är hämtade från de 300 befintliga grundorden; ingen av dessa
 - Kör swedishSymbolReview.test.tsx och bild-/spelprov för nya motiv, utan att försvaga befintliga testkrav. 
 - Jämför samma omgång på dator och liggande iPad; bevara kortens geometri och ord. 
 - Samordna med #697/#698 i beroendeordning, ingen merge före godkända kontroller och ledigt publiceringsfönster.
+
+## Regressionsjämförelse 9 december – före publicering
+
+Befintliga Vitest-artefakter hämtades och jämfördes lokalt med repositoryts `scripts/compare-vitest-reports.cjs`. Samtliga tre rapporter kommer från samma fulla Vitest-kommando. Faktiska testade PR-mergecommits och deras föräldrar verifierades via GitHub Git API.
+
+| Kontroll | Testad SHA | Rapport | Godkända / underkända / överhoppade |
+|---|---|---|---|
+| Bas för #697 | e5b08971b8d8baad0a6da6b5637e48de7a2d0841 | [16286337861](https://github.com/JGrunander/blomkampen/actions/runs/48306889486/artifacts/16286337861) | 13959 / 147 / 2 |
+| #697, mergekandidat | d6b9fdda0809f51f620013e56fc2874507445926 | [16289097090](https://github.com/JGrunander/blomkampen/actions/runs/48310146523/artifacts/16289097090) | 14073 / 147 / 2 |
+| #698, mergekandidat | 6e256712fd8cfda1a11a96e74ee546b42714fb97 | [16291091657](https://github.com/JGrunander/blomkampen/actions/runs/48310239323/artifacts/16291091657) | 14097 / 147 / 2 |
+| Senare main | bee002b94d00570bf8e95f6a29302f36db231f5d | [16305805287](https://github.com/JGrunander/blomkampen/actions/runs/48341343110/artifacts/16305805287) | 13959 / 147 / 2 |
+
+- #697:s mergekandidat har exakt samma träd som head 7836ae32230097a673b099da2de075ea7a9b6a96, vilken i sin tur är den exakta basen för #698. #698:s mergekandidat har samma träd som dess head 9a3fe05a496c1e7581280e4ae6e435aaca812da9.
+- Bas → #697: jämförelseverktyget ger fyra saknade namngivna testfall i swedishSymbolReview.test.tsx (simbassäng, badboll, gaffel och kastrull), men inga nya/ändrade underkända resultat. #697 → #698: noll avvikelser i jämförelseverktyget. De fyra fallen ersattes av dynamiska registertest, vilket inte räcker för att oberoende skydda just dessa fyra motiv.
+- En avgränsad rättning är förberedd i 7918c98f8fa6ec640512d187923ac907ecba76e9: återinför alla fyra ursprungliga testnamn, kontrollera fasta betydelse-ID:n, WebP-källa och dolt ord, samt behåll det tidigare original-SVG-provet och alla nya registertester. Statisk kontroll av alla fyra faktiska WebP-filer och SVG-original passerade (4/4 WebP 384 × 384, giltiga RIFF/WebP-signaturer, 4/4 SVG utan text/aktivt innehåll). Vitest och spelprov för rättningen är ännu inte körda.
+- Rättningen ska överföras till #697 **före** ny exakt kandidatverifiering, sedan integreras i #698; den ligger tills vidare i förberedelsegrenen utan öppen PR, för att inte starta konkurrerande full regression. Ingen ny merge, ingen borttagning av tester. De äldre rapporterna gäller inte en kandidat mot dagens main.
+- Main bee002b9 har fortfarande de två utpekade felen i wordLevelNoticeFlow och sizeSettingsGame, samt övriga underkända fall. Senaste ordinarie [produktionsverifiering](https://github.com/JGrunander/blomkampen/actions/runs/48341343318) visar 78 godkända webbläsarprov och samma fulla produktions-SHA före och efter, avslutad 17.16 svensk tid. Detta bevisar inte nya manuella motiv på live.
+- Sökning i det fullständiga Git-trädet efter de 22 planerade mat-/dryckesmotiven gav ingen återanvändbar match med rätt namn och stil. Vattenbilden är en teckenspråksbild och ska inte användas som vattendroppe. Bildtäckningen är därför fortsatt 144/300 i förberedelsegrenen.
