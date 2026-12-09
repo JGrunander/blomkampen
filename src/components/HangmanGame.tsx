@@ -44,6 +44,7 @@ import HintCard from "./HintCard";
 import HintLanguageSelector from "./HintLanguageSelector";
 import CharacterPortrait, { portraitIdForEntry, portraitIdForMedia } from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
+import { useIsMobile } from "@/hooks/use-mobile";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
@@ -863,8 +864,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const canOfferCurrentHelp = hintOfferType !== "revealLetter" || emptyLetterFields > 2;
   const shouldShowOffer = shouldOfferHelp && canOfferCurrentHelp;
   const letterHintVisible = showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette;
-  const centeredLetterHint = !toddlerMode && !soundPlay
+  const isNarrowScreen = useIsMobile();
+  const centeredLetterHint = isNarrowScreen && !toddlerMode && !soundPlay
     && hintOfferType === "revealLetter" && letterHintVisible;
+
+  const dismissHintOffer = () => {
+    setShowHintOffer(false);
+    setHintOfferShown(true);
+  };
 
   // Trigger hint offer when conditions are met
   useEffect(() => {
@@ -1750,9 +1757,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           <div className="contents">
           {centeredLetterHint && (
             <ChallengeDialog.Root open modal={false} onOpenChange={open => {
-              if (open) return;
-              setShowHintOffer(false);
-              setHintOfferShown(true);
+              if (!open) dismissHintOffer();
             }}>
               <ChallengeDialog.Portal container={document.fullscreenElement as HTMLElement | null}>
                 <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[10000] bg-black/35" />
@@ -1906,6 +1911,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   type={hintOfferType}
                   language={language}
                   onAccept={handleHintOfferAccept}
+                  onDismiss={hintOfferType === "revealLetter" ? dismissHintOffer : undefined}
                 />
                 {(showSilhouetteOffer || showSilhouette) && currentWord.silhouetteId && (
                   <SilhouetteHelp
