@@ -11,7 +11,8 @@ interface RoundWordActionsProps {
 }
 
 export default function RoundWordActions({ label, alphabetButton = false, undoLabel, onNewWord, canUndo, onUndo }: RoundWordActionsProps) {
-  const columns = canUndo ? (alphabetButton ? "grid-cols-[minmax(min-content,1fr)_max-content]" : "grid-cols-2") : "grid-cols-1";
+  // Both active controls have equal-width tracks, including sign-alphabet rounds.
+  const columns = canUndo ? "grid-cols-2" : "grid-cols-1";
 
   return (
     <div className={`round-word-actions grid min-w-0 items-stretch ${alphabetButton ? "gap-1" : ""} ${columns}`}>

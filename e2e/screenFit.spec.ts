@@ -61,13 +61,14 @@ async function expectRoundActionHeights(page: import('@playwright/test').Page, p
     };
     return {
       undoHeight: Math.abs(undo.height - primary.height * .9) < 1,
+      sameWidth: Math.abs(undo.width - primary.width) < 1,
       centered: Math.abs((undo.top + undo.bottom) - (primary.top + primary.bottom)) < 2,
       separate: primary.right <= undo.left + 1,
       hearHeight: !hear || Math.abs(hear.height - primary.height) < 1,
       contentFits: childrenFit(primaryButton) && childrenFit(undoButton),
       horizontalFit: primary.left >= -1 && undo.right <= innerWidth+1,
     };
-  }, matchHear), {timeout: 2000, intervals: [50,100,200]}).toEqual({undoHeight:true, centered:true, separate:true, hearHeight:true, contentFits:true, horizontalFit:true});
+  }, matchHear), {timeout: 2000, intervals: [50,100,200]}).toEqual({undoHeight:true, sameWidth:true, centered:true, separate:true, hearHeight:true, contentFits:true, horizontalFit:true});
   await expect.poll(primaryStyle,{timeout:400,intervals:[50,100]}).toEqual(originalStyle);
   await undo.click();
   await expect(undo).toBeHidden();
@@ -408,5 +409,17 @@ for (const viewport of [{width:820,height:1180},{width:1180,height:820}]) {
       await expectRoundActionHeights(page,'.round-word-actions');
       await expect(beginner).toHaveAttribute('data-beginner-current-id',initialId!);
     });
+  });
+}
+
+// The same measured geometry contract applies to each active word language.
+for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'zh-Hans', 'ja', 'ko']) {
+  test('round action geometry in '+language, async ({page}) => {
+    await page.setViewportSize({width:1180,height:820});
+    await prepare(page, language);
+    await expectRoundActionHeights(page, '.round-word-actions');
+    await page.goto('/?lang='+encodeURIComponent(language));
+    await page.locator('[data-start-game="sound"]').click();
+    await expectRoundActionHeights(page, '.sound-play-next-pair', true);
   });
 }

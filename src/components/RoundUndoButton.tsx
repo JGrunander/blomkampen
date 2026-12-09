@@ -22,7 +22,7 @@ export default function RoundUndoButton({ available, label, onClick, variant = "
         ? "border-2 border-white shadow-sm"
         : "border border-white/50"}`}>
       <RotateCcw aria-hidden="true" className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" strokeWidth={2.75} />
-      <span className={variant === "next" ? "min-w-0 truncate" : "whitespace-nowrap"}>{label}</span>
+      <span className={variant === "next" ? "min-w-0 truncate" : variant === "alphabet" ? "min-w-0 [overflow-wrap:anywhere]" : "whitespace-nowrap"}>{label}</span>
     </button>
   );
 }

@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {applyReviewedLinkClues, planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
-const {adaptIcelandicOrdinarySourceRows, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomePluralSource, reviewedPlumAndGarlicSource} = require('./icelandic-ordinary-source-adapter.cjs');
+const {adaptIcelandicOrdinarySourceRows, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource} = require('./icelandic-ordinary-source-adapter.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
 const naturePlurals = require('../content/source/icelandic-251.json');
 const grammarSources = [
@@ -50,7 +50,7 @@ const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15
 }, {
   sourcePath: 'content/source/icelandic-252.json',
   rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-252.json').rows),
-}, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedPlumAndGarlicSource);
+}, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedPlumAndGarlicSource);
 
 function addReviewedSwedishPeerEntries(catalogue) {
   const approvals = new Map(Object.entries(linkedEntries.swedishLinks).map(([sourceId, decision]) => [decision.targetEntryId, {sourceId, decision}]));
