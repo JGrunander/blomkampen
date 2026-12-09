@@ -23,24 +23,51 @@ async function prepare(page: import('@playwright/test').Page, language = 'sv', h
 
 // Compare rendered border boxes so automatic game scale and fullscreen are covered.
 async function expectRoundActionHeights(page: import('@playwright/test').Page, pairSelector: string, matchHear = false) {
-  const pair = page.locator(pairSelector).first();
+  const pair = page.locator(pairSelector + ':visible').first();
   const primary = pair.locator('[data-round-primary]');
   await expect(primary).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  // Preserve the actual visual style of the primary while showing its partner.
+  const primaryStyle = () => primary.evaluate(button => {
+    const css = getComputedStyle(button);
+    return [css.color, css.backgroundColor, css.backgroundImage, css.borderRadius,
+      css.fontSize, css.fontWeight, css.borderTopWidth];
+  });
+  const originalStyle = await primaryStyle();
   await primary.click();
   const undo = pair.locator('[data-round-undo]');
   await expect(undo).toBeVisible();
   await expect.poll(() => pair.evaluate((element, matchHear) => {
-    const primary = element.querySelector('[data-round-primary]')!.getBoundingClientRect();
-    const undo = element.querySelector('[data-round-undo]')!.getBoundingClientRect();
+    const primaryButton = element.querySelector('[data-round-primary]')!;
+    const undoButton = element.querySelector('[data-round-undo]')!;
+    const primary = primaryButton.getBoundingClientRect();
+    const undo = undoButton.getBoundingClientRect();
     const hear = matchHear ? element.parentElement!.querySelector('[data-round-hear]')!.getBoundingClientRect() : null;
+    // Ignore intentionally hidden/absolute icon-only labels, but not visible labels
+    // or icons that escape their button or overlap one another.
+    const childrenFit = (button: Element) => {
+      const bounds = button.getBoundingClientRect();
+      const visible = Array.from(button.children).filter(child => {
+        const css = getComputedStyle(child);
+        return css.visibility !== 'hidden' && css.display !== 'none';
+      }).map(child => child.getBoundingClientRect());
+      return visible.every((r,i) => r.left >= bounds.left - 1 && r.right <= bounds.right + 1 &&
+        r.top >= bounds.top - 1 && r.bottom <= bounds.bottom + 1 &&
+        visible.slice(i+1).every(other => r.right <= other.left+1 || other.right <= r.left+1 ||
+          r.bottom <= other.top+1 || other.bottom <= r.top+1));
+    };
     return {
       undoHeight: Math.abs(undo.height - primary.height * .9) < 1,
       centered: Math.abs((undo.top + undo.bottom) - (primary.top + primary.bottom)) < 2,
       separate: primary.right <= undo.left + 1,
       hearHeight: !hear || Math.abs(hear.height - primary.height) < 1,
+      contentFits: childrenFit(primaryButton) && childrenFit(undoButton),
+      horizontalFit: primary.left >= -1 && undo.right <= innerWidth+1,
     };
-  }, matchHear)).toEqual({undoHeight:true, centered:true, separate:true, hearHeight:true});
+  }, matchHear), {timeout: 2000, intervals: [50,100,200]}).toEqual({undoHeight:true, centered:true, separate:true, hearHeight:true, contentFits:true, horizontalFit:true});
+  expect(await primaryStyle()).toEqual(originalStyle);
   await undo.click();
+  await expect(undo).toBeHidden();
 }
 
 async function expectReachable(page: import('@playwright/test').Page, noVerticalScroll: boolean) {
@@ -338,5 +365,45 @@ for (const viewport of [{width:390,height:844},{width:844,height:390},{width:820
       await expect(page.locator('.word-game-shell')).toHaveAttribute('data-fullscreen','true');
       await expectRoundActionHeights(page, '.sound-play-next-pair', true);
     }
+  });
+}
+
+
+// Real touch contexts, not just desktop browsers resized to tablet dimensions.
+for (const viewport of [{width:820,height:1180},{width:1180,height:820}]) {
+  test.describe('touch tablet round actions '+viewport.width+'x'+viewport.height, () => {
+    test.use({viewport, hasTouch:true, isMobile:true});
+    test('round actions restore the actual sign or beginner round', async ({page}) => {
+      await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
+
+      await page.goto('/dela/teckensprak/alfabet?lang=sv');
+      const letter = page.getByTestId('hand-alphabet-letter').first();
+      await expect(letter).toBeVisible();
+      await page.getByRole('button',{name:'⌨️ Tangentbord',exact:true}).click();
+      const initialLetter = await letter.getAttribute('data-letter');
+      await expectRoundActionHeights(page,'.round-word-actions');
+      await expect(letter).toHaveAttribute('data-letter',initialLetter!);
+      await page.getByRole('button',{name:'Byt till dra och släpp',exact:true}).click();
+      await expectRoundActionHeights(page,'.round-word-actions');
+      await expect(letter).toHaveAttribute('data-letter',initialLetter!);
+
+      await page.goto('/?lang=sv&entry=sv.sign.common.sjohast');
+      const picture = page.getByTestId('word-sign-image');
+      await expect(picture).toBeVisible();
+      const initialImage = await picture.getAttribute('src');
+      await expectRoundActionHeights(page,'.round-word-actions');
+      await expect(picture).toHaveAttribute('src',initialImage!);
+
+      await page.goto('/?lang=sv');
+      await page.locator('[data-start-game="sound"]').click();
+      await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
+      await page.locator('[data-game-settings-overlay]').getByRole('button',{name:'Välj träning',exact:true}).click();
+      await page.getByRole('dialog').locator('[data-practice-mode="beginner"]').click();
+      const beginner = page.locator('[data-beginner-play]');
+      await expect(beginner).toBeVisible();
+      const initialId = await beginner.getAttribute('data-beginner-current-id');
+      await expectRoundActionHeights(page,'.round-word-actions');
+      await expect(beginner).toHaveAttribute('data-beginner-current-id',initialId!);
+    });
   });
 }
