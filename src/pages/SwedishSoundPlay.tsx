@@ -151,6 +151,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const [blendLevel,setBlendLevel]=useState<BlendLevel>("easy");
   const blendProgress=useRef({...initialBlendProgress});
   const attemptedThisRound=useRef(false);
+  const hearButtonRef = useRef<HTMLButtonElement>(null);
+  const nextPairRef = useRef<HTMLDivElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const nextTextRef = useRef<HTMLSpanElement>(null);
   const [nextIconOnly, setNextIconOnly] = useState(false);
@@ -519,6 +521,33 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const concealAnswers=challenge||adaptiveBlend;
   const taskLabel = questionForSoundRound(language, round, trainingMode);
   const replayLabel = replayLabelForSoundRound(language, round, trainingMode);
+  // Match Hör's actual, unscaled border-box height, including wrapped translations.
+  // Never resize Hör itself or feed transformed viewport dimensions back into layout.
+  useLayoutEffect(() => {
+    const hear = hearButtonRef.current;
+    const pair = nextPairRef.current;
+    if (!hear || !pair) return;
+    let active = true;
+    const measure = () => {
+      if (!active) return;
+      const height = parseFloat(getComputedStyle(hear).height);
+      if (Number.isFinite(height) && height > 0) {
+        const value = `${height}px`;
+        if (pair.style.getPropertyValue("--round-primary-height") !== value)
+          pair.style.setProperty("--round-primary-height", value);
+      }
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
+    observer?.observe(hear);
+    window.addEventListener("resize", measure);
+    void document.fonts?.ready.then(measure);
+    return () => {
+      active = false;
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [round, replayLabel]);
   const retryLabel = oral && feedback ? (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen") : feedback;
 
 
@@ -683,13 +712,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </>}
           </p>
         </div>
-        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}
+        <button ref={hearButtonRef} data-round-hear="" type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}
           className="flex min-h-[var(--hear-height)] items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
         </button>
-        <div className="sound-play-next-pair grid w-full min-w-0 max-w-[216px] grid-cols-2 items-center justify-self-start">
-          <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative mx-auto flex h-[calc(var(--hear-height)*0.9)] min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
+        <div ref={nextPairRef} className="sound-play-next-pair grid w-full min-w-0 max-w-[216px] grid-cols-2 items-center justify-self-start">
+          <Button data-round-primary="" ref={nextButtonRef} onClick={next} title={nextLabel} className="relative mx-auto flex h-full min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
             <span ref={nextTextRef} aria-hidden="true" className="text-xs font-black sm:text-sm" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{nextLabel}</span>
             <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-base leading-none sm:h-5 sm:w-5 sm:text-xl" aria-hidden="true">
               👉

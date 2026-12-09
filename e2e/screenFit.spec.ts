@@ -20,6 +20,29 @@ async function prepare(page: import('@playwright/test').Page, language = 'sv', h
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('.game-scale-frame')).not.toHaveCSS('height', '0px');
 }
+
+// Compare rendered border boxes so automatic game scale and fullscreen are covered.
+async function expectRoundActionHeights(page: import('@playwright/test').Page, pairSelector: string, matchHear = false) {
+  const pair = page.locator(pairSelector).first();
+  const primary = pair.locator('[data-round-primary]');
+  await expect(primary).toBeVisible();
+  await primary.click();
+  const undo = pair.locator('[data-round-undo]');
+  await expect(undo).toBeVisible();
+  await expect.poll(() => pair.evaluate((element, matchHear) => {
+    const primary = element.querySelector('[data-round-primary]')!.getBoundingClientRect();
+    const undo = element.querySelector('[data-round-undo]')!.getBoundingClientRect();
+    const hear = matchHear ? element.parentElement!.querySelector('[data-round-hear]')!.getBoundingClientRect() : null;
+    return {
+      undoHeight: Math.abs(undo.height - primary.height * .9) < 1,
+      centered: Math.abs((undo.top + undo.bottom) - (primary.top + primary.bottom)) < 2,
+      separate: primary.right <= undo.left + 1,
+      hearHeight: !hear || Math.abs(hear.height - primary.height) < 1,
+    };
+  }, matchHear)).toEqual({undoHeight:true, centered:true, separate:true, hearHeight:true});
+  await undo.click();
+}
+
 async function expectReachable(page: import('@playwright/test').Page, noVerticalScroll: boolean) {
   await expect.poll(async () => page.evaluate(() => {
     const root = document.documentElement;
@@ -92,6 +115,7 @@ for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'z
     await page.setViewportSize({ width: 1180, height: 720 });
     await prepare(page, language);
     await expectReachable(page, false);
+    await expectRoundActionHeights(page, '.round-word-actions');
   });
   test(`Bornholmslek has the same structural layout marker in ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 1180, height: 720 });
@@ -107,6 +131,7 @@ for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'z
       return anchor > 0 && Math.abs(parseFloat(style.minHeight) - anchor) < 0.1;
     })).toBe(true);
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
+    await expectRoundActionHeights(page, '.sound-play-next-pair', true);
   });
 }
 
@@ -298,4 +323,20 @@ for (const mode of ['listen', 'syllables'] as const) {
       }
     });
   }
+}
+
+for (const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1180,height:820},{width:1440,height:900}]) {
+  test(`round action heights at ${viewport.width}x${viewport.height}`, async ({page}) => {
+    await page.setViewportSize(viewport);
+    await prepare(page);
+    await expectRoundActionHeights(page, '.round-word-actions');
+    await page.goto('/?lang=sv');
+    await page.locator('[data-start-game="sound"]').click();
+    await expectRoundActionHeights(page, '.sound-play-next-pair', true);
+    if (await page.evaluate(() => document.fullscreenEnabled)) {
+      await page.getByRole('button',{name:'Helskärm',exact:true}).click();
+      await expect(page.locator('.word-game-shell')).toHaveAttribute('data-fullscreen','true');
+      await expectRoundActionHeights(page, '.sound-play-next-pair', true);
+    }
+  });
 }
