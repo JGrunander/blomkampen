@@ -56,6 +56,7 @@ test('the first-visit film plays before age choice and closes back to it', async
   await page.goto('/');
   const age = page.getByRole('dialog',{name:'Hur gammal är du?'});
   await expect(age).toBeVisible();
+  await expect(age.getByRole('button',{name:/Se hur Blomkampen fungerar/})).toContainText('Helhetsfilmen är ännu inte färdig.');
   await age.getByRole('button',{name:/Se hur Blomkampen fungerar/}).click();
   const film = page.getByRole('dialog',{name:'Se hur Blomkampen fungerar'});
   const video = film.locator('video');
@@ -110,7 +111,17 @@ test('Swedish IP then Spanish word language updates tools, article and available
 test('unknown IP defaults the age choice and regular word language to English', async ({page}) => {
   await page.route('https://ipapi.co/json/',route=>route.fulfill({json:{country_code:'ZZ'}}));
   await page.goto('/');
-  await expect(page.getByRole('dialog',{name:'How old are you?'})).toBeVisible();
+  const age = page.getByRole('dialog',{name:'How old are you?'});
+  await expect(age).toBeVisible();
+  const intro = age.getByRole('button',{name:/See how Blomkampen works/});
+  await expect(intro).toContainText('Swedish original · no narration');
+  await expect(intro).toContainText('The complete introduction video is not ready yet.');
+  await intro.click();
+  const film = page.getByRole('dialog',{name:'See how Blomkampen works'});
+  await expect(film).toHaveAttribute('lang','en');
+  await expect(film.locator('video')).toHaveAttribute('lang','sv');
+  await film.getByRole('button',{name:'Close',exact:true}).click();
+  await expect(age).toBeVisible();
   await page.locator('[data-start-game="word"]').click();
   await expect(page.getByRole('button',{name:'Word in: English',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Game settings',exact:true}).click();
