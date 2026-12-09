@@ -6,6 +6,44 @@ Förberedelse 9 december 2026, ovanpå #698 (`9a3fe05a496c1e7581280e4ae6e435aaca
 
 Fortsätt med mat, dryck och köksredskap. Använd docs/SPRAKLEKAR-BILDMALLAR.md, 384 × 384 WebP, benvit bakgrund och samma varma stil som befintlig bank. Följ ordets etablerade betydelse, inte endast stavningen. Förbered 22 mat-/dryckesmotiv från choklad till isbit, därefter köksredskap. Godkänn motiv visuellt före registrering; kontrollera att klubba är godisklubba, ris är tillagat ris, korv är korv i bröd enligt ursprungsmotivet, tekopp är kopp med te, flaska är nappflaska enligt ursprungsbild, kringla är tydlig kringla och skilj skål från tallrik. Gör inte ett fotbollsmotiv identiskt med boll; skilj skog, träd och gran, drake och flygdrake, samt korg och svampkorg. Använd inga nya ID:n för samma redan godkända betydelse.
 
+## Bildgranskning 9 december – exakt c9dbe73d
+
+- Git-träd: ej trunkerat. Källan har 300 unika grundord, registret 144 giltiga och unika betydelse-ID:n. Samtliga refererade filer finns; inga borttappade tidigare ord eller okända ord. 156 omappade ord.
+- Jämfört med #697: 26 nya kopplingar (24 mat-/grönsaksbilder från #698 och återanvändning av clock/waves). Samtliga 26 faktiska WebP-filer öppnades och granskades visuellt i originalstorlek. RIFF-längd, bildheader och dimensioner kontrollerades: 26/26 statiska 384 × 384, inga avvikande mått. Detta är inte ett webbläsarprov av spelet.
+- Motiven skiljer sig på ett begripligt sätt: bagel har rund form med hål, våffla rutmönster, pannkaka stapel, bröd uppskuren limpa, glass strut, mjölk vit dryck, ost hål, smör block, paprika grön och chili lång/röd. Klocka är en analog väckarklocka och våg en brytande vattenvåg. Skogsraden nedan följer det aktuella källmotivet (en gran-emoji), men den nya illustrationen ska visa flera träd för att särskilja betydelsen från gran.
+- Ej verifierat i faktiska spelrutor på dator eller iPad; färg/kontrast och igenkänning vid 64 px återstår. Inga nya bildfiler publicerades denna avstämning. Täckningen är fortfarande 144/300 i arbetsgrenen, inte i main.
+
+## Planerade betydelse-ID:n för nästa matblock
+
+Följande är reserverade för förslag, inte registrerade eller godkända bildfiler. Illustrera ett tydligt centralt motiv enligt bildmallen och undvik text/logotyper.
+
+| Ord | Föreslaget ID | Motiv och avgränsning |
+|---|---|---|
+| choklad | chocolate-bar | Brun chokladkaka med brytrutor, inte en kaka med chokladbitar |
+| godis | wrapped-candy | Insvept karamell, inte klubba eller chokladkaka |
+| klubba | lollipop | Rund färgad godisklubba på pinne |
+| honung | honey | Glasburk med bärnstensfärgad honung och honungssked, ingen etikett |
+| popcorn | popcorn | Enkel behållare med tydligt poppade vita majskorn, inte majskolv |
+| pizza | pizza | En tydlig triangelformad pizzabit med ost och topping |
+| hamburgare | hamburger | Bröd, biff och sallad i lager |
+| korv | hot-dog | En korv i avlångt bröd, enligt ursprungsmotivet |
+| pommes | french-fries | Gyllene avlånga pommes i neutral behållare, inte hel potatis |
+| spagetti | spaghetti | Långa tunna pastastrån på tallrik, gärna med tomatsås |
+| soppa | soup | Soppa i skål, tydlig vätska och en diskret sked, inte tom skål |
+| ris | cooked-rice | Skål fylld med tillagat vitt ris, enskilda korn synliga |
+| sushi | sushi | En eller två tydliga bitar med ris och fisk, inte rå fisk ensam |
+| smörgås | sandwich | Två brödskivor med tydlig fyllning, inte en limpa eller hamburgare |
+| kringla | pretzel | Brun kringla med tre öppningar, inte rund bagel |
+| jordnöt | peanut | Skrovligt jordnötsskal och en synlig kärna, inte kastanj |
+| kastanj | chestnut | Blank brun kastanj med ljus bas, inte jordnöt |
+| kaffe | coffee | Kopp med mörkt kaffe på fat, inte te eller mjölk |
+| tekopp | tea-cup | Kopp med ljust te, teblad eller tepåse som diskret särskiljning |
+| juicepaket | juice-carton | Litet juicepaket med sugrör och fruktmotiv, utan text |
+| vatten | water-drop | Tydlig blåtonad vattendroppe, inte isbit eller havsvåg |
+| isbit | ice-cube | En genomskinlig kub med iskanter, inte en vattendroppe |
+
+Teknisk kontroll inför registrering: unikt ID, statisk WebP 384 × 384, samma benvita bakgrund och jämförbar motivskala. Godkänn faktiska filer och spelprov före publicering; inga platshållare i registret.
+
 ## Exakt arbetskö
 
 Alla rader nedan är hämtade från de 300 befintliga grundorden; ingen av dessa rader har ännu en registrerad bildbanksfil. Emoji är ursprungsmotivets referens (inte nya illustrationer). Markera inte en rad som färdig förrän WebP, mappning, bildgranskning och spelprov är verifierade.
@@ -114,7 +152,7 @@ Alla rader nedan är hämtade från de 300 befintliga grundorden; ingen av dessa
 | vulkan | 🌋 | Saknar registrerad bild |
 | strand | 🏖️ | Saknar registrerad bild |
 | ö | 🏝️ | Saknar registrerad bild |
-| skog | 🌲🌲 | Saknar registrerad bild |
+| skog | 🌲 | Saknar registrerad bild |
 | träd | 🌳 | Saknar registrerad bild |
 | gran | 🌲 | Saknar registrerad bild |
 | palm | 🌴 | Saknar registrerad bild |
