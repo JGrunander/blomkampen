@@ -25,6 +25,7 @@ import sourceIcelandic19 from '../../content/source/icelandic-19.json';
 import sourceIcelandic22 from '../../content/source/icelandic-22.json';
 import sourceIcelandic23 from '../../content/source/icelandic-23.json';
 import sourceIcelandic294 from '../../content/source/icelandic-294.json';
+import sourceIcelandic295 from '../../content/source/icelandic-295.json';
 import sourceIcelandic296 from '../../content/source/icelandic-296.json';
 import sourceIcelandic250 from '../../content/source/icelandic-250.json';
 import sourceIcelandic252 from '../../content/source/icelandic-252.json';
@@ -88,6 +89,7 @@ describe('new words keep word level independent from two clue forms',()=>{
    ...sourceIcelandic22.rows,
    ...sourceIcelandic23.rows,
    ...sourceIcelandic294.rows,
+   ...sourceIcelandic295.rows,
    ...sourceIcelandic250.rows,
    ...sourceIcelandic252.rows,
    ...sourceIcelandicReviewed29.rows,

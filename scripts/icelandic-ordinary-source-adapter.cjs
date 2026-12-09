@@ -64,6 +64,11 @@ const reviewedSchoolTechnologySource = {
     }),
 };
 
+const reviewedDoorPartsSource = {
+  sourcePath: 'content/source/icelandic-295.json',
+  rows: require('../content/source/icelandic-295.json').rows,
+};
+
 const reviewedHomeEntrySource = {
   sourcePath: 'content/source/icelandic-294.json',
   rows: require('../content/source/icelandic-294.json').rows,
@@ -232,6 +237,7 @@ module.exports = {
   nounNominativeSingularInstructions,
   reviewedSchoolTechnologySource,
   reviewedHomeEntrySource,
+  reviewedDoorPartsSource,
   reviewedHomePluralSource,
   reviewedPlumAndGarlicSource,
 };
