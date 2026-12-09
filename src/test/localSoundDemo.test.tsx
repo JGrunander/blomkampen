@@ -15,6 +15,22 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); });
 
+describe('fixed export scenes', () => {
+ it('does not advance or narrate the selected scene, and displays the selected language', async () => {
+  const {rerender} = render(<LocalSoundDemo language="es" fixedScene={4}/>);
+  expect(caption()).toHaveTextContent('Cae. Nieve. Son dos palabras.');
+  expect(document.querySelector('[data-demo-step]')).toHaveAttribute('lang','es');
+  expect(screen.queryAllByRole('button')).toHaveLength(0);
+  expect(document.querySelector('[data-demo-result]')).toBeNull();
+  await act(async () => { await vi.advanceTimersByTimeAsync(SOUND_DEMO_STEP_MS*3); });
+  expect(caption()).toHaveTextContent('Cae. Nieve. Son dos palabras.');
+  rerender(<LocalSoundDemo language="es" fixedScene={5}/>);
+  expect(caption()).toHaveTextContent('¡Muy bien! Elige Siguiente para continuar.');
+  expect(document.querySelector('[data-demo-result]')).toHaveTextContent('Siguiente');
+  expect(speech.speakText).not.toHaveBeenCalled();
+ });
+});
+
 describe('localised animation device-voice preview', () => {
  it('keeps the caption and scene until the Spanish voice finishes, then advances', async () => {
   let finish!: (result: SpeechResult) => void;
