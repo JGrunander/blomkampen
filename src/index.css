@@ -2424,6 +2424,12 @@ button.round-graphite:hover { background: #373841; color: white; }
   padding-inline: 0 2.25rem;
 }
 
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell .sign-flower-row.sign-flower-row:has(> .three-step-sign-card) {
+    --common-sign-flower-scale: .43;
+  }
+}
+
 .word-game-shell .sign-flower-row > .common-sign-card:has(> .common-sign-card-image--tack) {
   padding-right: 1.625rem;
 }

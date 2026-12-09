@@ -9,10 +9,18 @@ for(const [word,id] of [["SJÖSTJÄRNA","sjostjarna"],["BLÄCKFISK","blackfisk"]
     render(<Sign category="Teckenspråk Vanliga" visible word={word}/>);
     if (small) expect(screen.getByLabelText(/Steg 1 av/).style.backgroundImage).toContain(id+"-mobile");
     else expect(screen.getByAltText('Tecknets tre steg').getAttribute('src')).toContain("words/"+id+".webp");
-    if(small) fireEvent.click(screen.getByLabelText(/Steg 1 av/));
+    if (small) {
+      const preview = screen.getByLabelText(/Steg 1 av/);
+      expect(Number.parseFloat(preview.style.backgroundSize)).toBeGreaterThan(300);
+      fireEvent.click(preview);
+    }
     fireEvent.click(screen.getByLabelText('Förstora tecknet'));
     const dialog=within(screen.getByRole('dialog'));
-    if (small) expect(dialog.getByLabelText(/Steg 2 av/).style.backgroundImage).toContain(id+"-mobile");
+    if (small) {
+      const zoomedStep = dialog.getByLabelText(/Steg 2 av/);
+      expect(zoomedStep.style.backgroundImage).toContain(id+"-mobile");
+      expect(zoomedStep.style.backgroundSize).toBe('300% 100%');
+    }
     if(!small) return expect(dialog.getByAltText('Tecknets tre steg')).toBeTruthy();
     expect(dialog.getByLabelText(/Steg 2 av/)).toBeTruthy();
     fireEvent.click(dialog.getByText('3'));
