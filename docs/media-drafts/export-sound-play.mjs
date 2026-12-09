@@ -12,7 +12,10 @@ import { parseArgs } from 'node:util';
 import { createServer } from 'vite';
 import { chromium } from '@playwright/test';
 
-const languages = ['sv','en','sr','de','es','zh-Hans','ja','ko','fr','fi','nb','da'];
+// MP4/M4A language metadata requires ISO 639-2/T, not the UI's BCP 47 tag.
+// Keep BCP 47 for folder names, review reports and WebVTT srcLang.
+const audioLanguageTags = {sv:'swe',en:'eng',sr:'srp',de:'deu',es:'spa','zh-Hans':'zho',ja:'jpn',ko:'kor',fr:'fra',fi:'fin',nb:'nob',da:'dan'};
+const languages = Object.keys(audioLanguageTags);
 const { values } = parseArgs({ options: {
   out: {type:'string',short:'o'},
   language: {type:'string',multiple:true},
@@ -84,7 +87,7 @@ try {
         // seek() starts the actual animation. Pause before recording its scene.
         await page.locator('[data-demo-step] > div:has(> button[aria-pressed]) > button').first().click();
         const caption=(await page.locator('[data-demo-caption]').textContent())?.trim();
-        if (!caption || await page.locator('[data-demo-step]').getAttribute('lang')!==lang) throw new Error('Missing caption or wrong language: '+lang+'/'+i);
+        if (!caption || /\r|\n|-->/u.test(caption) || await page.locator('[data-demo-step]').getAttribute('lang')!==lang) throw new Error('Missing caption or wrong language: '+lang+'/'+i);
         await page.evaluate(()=>document.documentElement.classList.add('capture'));
         try {
           const fits=await page.locator('[data-demo-step]').evaluate(el=> {
@@ -126,17 +129,31 @@ try {
     let final='picture.mp4';
     if(audioDir) {
       await writeFile(join(dir,'audio-list.txt'),audioList.join('\n')+'\n');
-      ff(dir,['-f','concat','-safe','1','-i','audio-list.txt','-c:a','aac','-b:a','128k','narration.m4a']);
-      ff(dir,['-i','picture.mp4','-i','narration.m4a','-map','0:v:0','-map','1:a:0','-c','copy','-metadata:s:a:0','language='+lang,'-movflags','+faststart','with-narration.mp4']);
+      ff(dir,['-f','concat','-safe','1','-i','audio-list.txt','-c:a','aac','-b:a','128k','-metadata:s:a:0','language='+audioLanguageTags[lang],'narration.m4a']);
+      ff(dir,['-i','picture.mp4','-i','narration.m4a','-map','0:v:0','-map','1:a:0','-c','copy','-metadata:s:a:0','language='+audioLanguageTags[lang],'-movflags','+faststart','with-narration.mp4']);
       final='with-narration.mp4';
     }
     const p=probe(join(dir,final));
     const durationMs=rows.at(-1).endMs;
     const duration=Number(p.format?.duration);
-    if(p.streams.filter(s=>s.codec_type==='video').length!==1 || p.streams.filter(s=>s.codec_type==='audio').length!==(audioDir?1:0) ||
-       !Number.isFinite(duration) || Math.abs(duration*1000-durationMs)>100) throw new Error('Track/duration mismatch: '+lang);
+    const videos=p.streams.filter(s=>s.codec_type==='video');
+    const audio=p.streams.filter(s=>s.codec_type==='audio');
+    const timed = stream => Number.isFinite(Number(stream.duration)) &&
+      Math.abs(Number(stream.duration)*1000-durationMs)<=100 &&
+      Number.isFinite(Number(stream.start_time)) && Math.abs(Number(stream.start_time))<=0.1;
+    if(videos.length!==1 || audio.length!==(audioDir?1:0) ||
+       p.streams.length!==videos.length+audio.length ||
+       !Number.isFinite(duration) || Math.abs(duration*1000-durationMs)>100 ||
+       !timed(videos[0])) throw new Error('Track/duration mismatch: '+lang);
+    if(audioDir) {
+      const master=probe(join(dir,'narration.m4a')).streams;
+      const correct = stream => stream.codec_type==='audio' &&
+        stream.tags?.language===audioLanguageTags[lang] && timed(stream);
+      if(master.length!==1 || !correct(master[0]) || !correct(audio[0]))
+        throw new Error('Narration language/timeline mismatch: '+lang);
+    }
     const report={sourceSha,language:lang,section:'sound',status:'draft-not-reviewed',picture:'picture.mp4',captions:'captions.vtt',narration:audioDir?'narration.m4a':null,preview:final,durationMs,scenes:rows,
-      checks:{tracksAndDuration:true,languageReview:false,visualReview:false,narrationReview:false,syncReview:false,productionReview:false}};
+      checks:{tracksAndDuration:true,audioLanguageMetadata:audioDir?audioLanguageTags[lang]:null,languageReview:false,visualReview:false,narrationReview:false,syncReview:false,productionReview:false}};
     await writeFile(join(dir,'review.json'),JSON.stringify(report,null,2)+'\n');
     reports.push(report);
   }
