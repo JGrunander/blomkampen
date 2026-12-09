@@ -1,7 +1,8 @@
 const assert=require('node:assert/strict');
 const {loadTS}=require('./content-tools.cjs');
-const {definiteSingularMeaningAnchor}=require('./icelandic-ordinary-source-adapter.cjs');
+const {definiteNounMeaningAnchor}=require('./icelandic-ordinary-source-adapter.cjs');
 const {exerciseHint}=loadTS('src/content/exercises.ts');
+const definiteNounNumbers = new Map([['noun-definite-singular', 'singular'], ['noun-definite-plural', 'plural']]);
 function compileGrammar(source,vocabulary,bank){
  assert.equal(source.stage,'ordinary-grammar-source-candidate-not-runtime');assert.equal(source.wordLanguage,'is');
  assert.equal(source.publishedEntries,0);assert.equal(source.visibleInLanguageOptions,false);
@@ -17,10 +18,11 @@ function compileGrammar(source,vocabulary,bank){
   assert([...row.displayWord].every(ch=>vocabulary.languageDefinition.alphabet.includes(ch)));
   assert.deepEqual(row.acceptedAnswers,[row.displayWord]);assert(['easy','medium','hard'].includes(row.level)&&row.levelReason.trim());
   assert(row.primaryFormEvidence.read&&row.primaryFormEvidence.url&&row.primaryFormEvidence.location);
+  const definiteNounNumber = definiteNounNumbers.get(row.kind);
   if(row.kind==='noun-plural'){assert.equal(row.partOfSpeech,'noun');assert.deepEqual(row.target,{grammaticalCase:'nominative',grammaticalNumber:'plural',definiteness:'indefinite'});}
-  else if(row.kind==='noun-definite-singular'){
+  else if(definiteNounNumber){
    assert.equal(row.partOfSpeech,'noun');
-   assert.deepEqual(row.target,{grammaticalCase:'nominative',grammaticalNumber:'singular',definiteness:'definite'});
+   assert.deepEqual(row.target,{grammaticalCase:'nominative',grammaticalNumber:definiteNounNumber,definiteness:'definite'});
   }
   else if(row.kind==='verb-past'){assert.equal(row.partOfSpeech,'verb');assert.deepEqual(row.target,{tense:'past',mood:'indicative',person:3,grammaticalNumber:'singular'});}
   else {assert(['adjective-neuter','adjective-feminine'].includes(row.kind));assert.equal(row.partOfSpeech,'adjective');assert.deepEqual(row.target,{adjectiveDegree:'positive',adjectiveInflection:'strong',grammaticalGender:row.kind==='adjective-neuter'?'neuter':'feminine',grammaticalCase:'nominative',grammaticalNumber:'singular'});}
@@ -28,7 +30,7 @@ function compileGrammar(source,vocabulary,bank){
   const invariantForm=row.parentLemma===row.displayWord;
   for(const pair of Object.values(row.pairs)){
    assert(pair.hint.trim()&&pair.vagueHint.trim()&&pair.hint!==pair.vagueHint);
-   if(invariantForm || row.kind==='noun-definite-singular'){
+   if(invariantForm || definiteNounNumber){
     for(const text of [pair.hint,pair.vagueHint]){
      const words=text.normalize('NFC').toLocaleUpperCase('is-IS').match(/[\p{L}\p{M}]+/gu)??[];
      assert(!words.includes(row.displayWord),'Clue reveals the answer');
@@ -47,8 +49,8 @@ function compileGrammar(source,vocabulary,bank){
     assert.equal(parent.entryId, 'is.ordinary.03.32');
     assert.equal(fragment, "På födelsedagen räcker du över ett paket som någon annan får behålla.");
    }
-   const expectedAnchor = row.kind === 'noun-definite-singular'
-    ? definiteSingularMeaningAnchor(parent, locale)
+   const expectedAnchor = definiteNounNumber
+    ? definiteNounMeaningAnchor(parent, locale)
     : swedishBookGift ? 'En present.' : fragment;
    assert.equal(row.reusedSemanticFragments[locale], expectedAnchor);
    assert(row.pairs[locale].vagueHint.includes(expectedAnchor),'Missing meaning anchor');

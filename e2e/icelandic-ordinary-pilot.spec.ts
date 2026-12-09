@@ -10,7 +10,7 @@ type WordLevels = {sv:Record<string,{level:Level}>};
 type Speech = {text:string;lang:string};
 const routes = ['/', '/dela/alla-ord'];
 const devices = [{width:1280,height:800}, {width:1024,height:768}, {width:390,height:844}];
-const publishedVocabularyCount = 474;
+const publishedVocabularyCount = 475;
 const previouslyVerifiedGrammarCount = 76;
 const approvedFixtureGrammarIds = [
   'is.ordinary.292.01', 'is.ordinary.292.02', 'is.ordinary.292.03',
@@ -20,7 +20,8 @@ const approvedDoorPartGrammarIds = [
   'is.ordinary.297.01', 'is.ordinary.297.02', 'is.ordinary.299.01', 'is.ordinary.299.02',
 ];
 const approvedShoeRackGrammarIds = ['is.ordinary.301.01', 'is.ordinary.301.02'];
-const approvedGrammarIds = [...approvedFixtureGrammarIds, ...approvedDoorPartGrammarIds, ...approvedShoeRackGrammarIds];
+const approvedCoatRackGrammarIds = ['is.ordinary.303.01', 'is.ordinary.304.01'];
+const approvedGrammarIds = [...approvedFixtureGrammarIds, ...approvedDoorPartGrammarIds, ...approvedShoeRackGrammarIds, ...approvedCoatRackGrammarIds];
 const grammarRoundChecks = new Map([
   ['is.grammar.251.06', {answer:'SÓLBLÓM', prompt:'Tvö ___ blómstruðu við girðinguna í ágúst.', category:'Natur'}],
   ['is.ordinary.24.12', {answer:'GÚRKUR', prompt:'Í grænmetiskörfunni eru tvær ___.', category:'Mat'}],
@@ -205,6 +206,8 @@ const reviewedGrammarChecks = new Map([
   ['is.ordinary.297.02', {answer:'HURÐARBLÖÐ', prompt:'Tvö ___ liggja á búkkum á meðan málningin þornar.'}],
   ['is.ordinary.299.01', {answer:'HURÐASTOPPARINN', prompt:'___ liggur undir hurðinni og heldur henni opinni.'}],
   ['is.ordinary.299.02', {answer:'HURÐASTOPPARAR', prompt:'Tveir ___ halda dyrunum opnum.'}],
+  ['is.ordinary.303.01', {answer:'FATAHENGIÐ', prompt:'___ stendur við innganginn og tekur við blautum yfirhöfnum.'}],
+  ['is.ordinary.304.01', {answer:'FATAHENGIN', prompt:'___ standa við innganginn og taka við blautum yfirhöfnum.'}],
   ['is.ordinary.301.01', {answer:'SKÓHILLAN', prompt:'___ stendur við útidyrnar.'}],
   ['is.ordinary.301.02', {answer:'SKÓHILLUR', prompt:'Tvær ___ standa í forstofunni.'}],
   ['is.ordinary.296.01', {answer:'BRÉFALÚGAN', prompt:'___ er of mjó fyrir umslagið.'}],
@@ -228,6 +231,8 @@ const reviewedCategories = [
   {name:'home fixtures', category:'Hemma', ids:['is.ordinary.291.01','is.ordinary.291.02','is.ordinary.291.03']},
   {name:'door parts', category:'Hemma', ids:['is.ordinary.295.01','is.ordinary.295.02'], hardOnly:true},
   {name:'door part forms', category:'Hemma', ids:approvedDoorPartGrammarIds, onlyIcelandic:true, hardOnly:true},
+  {name:'open coat rack', category:'Hemma', ids:['is.ordinary.302.01'], hardOnly:true},
+  {name:'open coat rack forms', category:'Hemma', ids:approvedCoatRackGrammarIds, onlyIcelandic:true, hardOnly:true},
   {name:'shoe rack', category:'Hemma', ids:['is.ordinary.300.01'], mediumOnly:true},
   {name:'shoe rack forms', category:'Hemma', ids:approvedShoeRackGrammarIds, onlyIcelandic:true, hardOnly:true},
   {name:'home plurals', category:'Hemma', ids:['is.ordinary.298.01','is.ordinary.298.02'], onlyIcelandic:true, hardOnly:true},

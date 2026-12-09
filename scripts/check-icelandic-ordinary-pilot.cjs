@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const load = require('./load-content-module.cjs');
 const { applyReviewedLinkClues, planIcelandicOrdinaryImport } = require('./plan-icelandic-ordinary-import.cjs');
-const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedHomeFixtureDefiniteSource, reviewedHomeFixturePluralSource, reviewedDoorPartGrammarSources, reviewedShoeRackGrammarSources, reviewedShoeRackSource, nounNominativeSingularInstructions, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource } = require('./icelandic-ordinary-source-adapter.cjs');
+const { adaptIcelandicOrdinarySourceRows, adaptLegacyNounPluralSource, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedHomeFixtureDefiniteSource, reviewedHomeFixturePluralSource, reviewedDoorPartGrammarSources, reviewedShoeRackGrammarSources, reviewedShoeRackSource, reviewedCoatRackGrammarSources, reviewedCoatRackSource, nounNominativeSingularInstructions, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource } = require('./icelandic-ordinary-source-adapter.cjs');
 const pilotEntryIds = require('../docs/content-review/icelandic-ordinary-pilot-ids.json');
 const linkedEntries = require('../docs/content-review/icelandic-ordinary-swedish-links.json');
 const selection = {
@@ -48,6 +48,7 @@ const sources = [
   reviewedHomeFixtureSource,
   reviewedDoorPartsSource,
   reviewedShoeRackSource,
+  reviewedCoatRackSource,
   reviewedPlumAndGarlicSource,
 ];
 const swedishIds = [
@@ -171,7 +172,7 @@ const swedishIds = [
   ...linkedEntries.entryIds.map(id => linkedEntries.swedishLinks[id].targetEntryId),
 ];
 
-test('the 474 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
+test('the 475 Icelandic vocabulary IDs retain their Swedish peers, levels and both clue directions', () => {
   const proposal = planIcelandicOrdinaryImport(catalogue, sources, selection);
   assert.deepEqual(proposal.rejected, []);
   const added = new Map(proposal.additions.map(({ entryId, after }) => [entryId, after]));
@@ -250,7 +251,7 @@ test('the reviewed Swedish pairing decisions prepare both clue directions on the
   }, {
     sourcePath: 'content/source/icelandic-252.json',
     rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-252.json').rows),
-  }, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedShoeRackSource, reviewedPlumAndGarlicSource);
+  }, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedShoeRackSource, reviewedCoatRackSource, reviewedPlumAndGarlicSource);
   const sourceById = new Map(linkSources.flatMap(source => source.rows).map(row => [row.entryId, row]));
   const proposal = planIcelandicOrdinaryImport(catalogue, linkSources, links);
   assert.deepEqual(proposal.rejected, []);
@@ -432,6 +433,7 @@ test('the reviewed School, Food, Home and Actions pairs use exact answers and do
     ['is.ordinary.291.03', 'LJÓSAROFI', 'ordinary.common.home-light-switch.sv', 'LJUSKNAPP', 'legacy-48656d6d61', 'medium', 'medium'],
     ['is.ordinary.295.01', 'HURÐASTOPPARI', 'ordinary.common.home-doorstop-floor-wedge.sv', 'DÖRRKIL', 'legacy-48656d6d61', 'hard', 'hard'],
     ['is.ordinary.295.02', 'HURÐARBLAÐ', 'ordinary.common.home-moving-door-leaf.sv', 'DÖRRBLAD', 'legacy-48656d6d61', 'hard', 'hard'],
+    ['is.ordinary.302.01', 'FATAHENGI', 'ordinary.common.home-storage-open-coat-rack.sv', 'KLÄDSTÄLLNING', 'legacy-48656d6d61', 'hard', 'hard'],
     ['is.ordinary.300.01', 'SKÓHILLA', 'ordinary.common.home-storage-shoe-rack.sv', 'SKOHYLLA', 'legacy-48656d6d61', 'medium', 'medium'],
     ['is.ordinary.294.01', 'BRÉFALÚGA', 'ordinary.common.home-door-letter-slot.sv', 'BREVINKAST', 'legacy-48656d6d61', 'medium', 'medium'],
     ['is.ordinary.294.02', 'DYRASÍMI', 'ordinary.common.home-entrance-two-way-intercom.sv', 'PORTTELEFON', 'legacy-48656d6d61', 'medium', 'medium'],
@@ -546,12 +548,12 @@ test('the legacy noun source adapter preserves the answer and supplies every cur
   assert.deepEqual(Object.keys(adapted.answerFormInstructions).sort(), ['da','de','en','es','fi','fr','is','ja','ko','nb','sr','sv','zh-Hans'].sort());
 });
 
-test('the runtime keeps 474 vocabulary rows and the 88 reviewed Icelandic grammar rows', () => {
+test('the runtime keeps 475 vocabulary rows and the 90 reviewed Icelandic grammar rows', () => {
   const {buildIcelandicOrdinaryPilot} = require('./icelandic-ordinary-pilot-runtime.cjs');
   const rows = buildIcelandicOrdinaryPilot(catalogue);
-  assert.equal(rows.length, 562);
+  assert.equal(rows.length, 565);
   const vocabulary = rows.filter(row => row.exerciseType === 'vocabulary');
-  assert.equal(vocabulary.length, 474);
+  assert.equal(vocabulary.length, 475);
   const vocabularyIds = new Set(vocabulary.map(row => row.entryId));
   const orangePlural = grammarSources.at(-1).rows.find(row => row.entryId === 'is.grammar.33.15');
   assert.equal(orangePlural.baseEntryId, 'is.ordinary.02.26');
@@ -707,8 +709,27 @@ test('the runtime keeps 474 vocabulary rows and the 88 reviewed Icelandic gramma
     assert.deepEqual(rows.find(entry => entry.entryId === row.entryId)?.categoryIds, ['legacy-48656d6d61']);
   }
   compatibleSource.push(...shoeRackForms);
+  const coatRackForms = reviewedCoatRackGrammarSources.flatMap(source =>
+    adaptIcelandicGrammarSource(source, stagedVocabulary, clueLocales).rows);
+  assert.deepEqual(coatRackForms.map(row => [row.entryId, row.baseEntryId, row.displayWord, row.level, row.context, row.target]), [
+    ['is.ordinary.303.01', 'is.ordinary.302.01', 'FATAHENGIÐ', 'hard', '___ stendur við innganginn og tekur við blautum yfirhöfnum.',
+      {grammaticalCase: 'nominative', grammaticalNumber: 'singular', definiteness: 'definite'}],
+    ['is.ordinary.304.01', 'is.ordinary.302.01', 'FATAHENGIN', 'hard', '___ standa við innganginn og taka við blautum yfirhöfnum.',
+      {grammaticalCase: 'nominative', grammaticalNumber: 'plural', definiteness: 'definite'}],
+  ]);
+  for (const row of coatRackForms) {
+    assert.deepEqual(row.acceptedAnswers, [row.displayWord], row.entryId);
+    assert.deepEqual(rows.find(entry => entry.entryId === row.entryId)?.categoryIds, ['legacy-48656d6d61']);
+    for (const {hint, vagueHint} of Object.values(row.pairs)) {
+      for (const clue of [hint, vagueHint]) {
+        assert.equal(clue.match(/___/gu)?.length, 1, row.entryId);
+        assert(!(clue.toLocaleUpperCase('is').match(/[\p{L}\p{M}]+/gu) ?? []).includes(row.displayWord), row.entryId);
+      }
+    }
+  }
+  compatibleSource.push(...coatRackForms);
   const grammar = rows.filter(row => row.exerciseType === 'grammar-completion');
-  assert.equal(grammar.length, 88);
+  assert.equal(grammar.length, 90);
   assert.deepEqual(grammar.map(row => row.entryId), compatibleSource.map(row => row.entryId));
   for (const [index, row] of grammar.entries()) {
     const source = compatibleSource[index];

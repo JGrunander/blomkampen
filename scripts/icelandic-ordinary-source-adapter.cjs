@@ -79,6 +79,11 @@ const reviewedShoeRackSource = {
   rows: require('../content/source/icelandic-300.json').rows,
 };
 
+const reviewedCoatRackSource = {
+  sourcePath: 'content/source/icelandic-302.json',
+  rows: require('../content/source/icelandic-302.json').rows,
+};
+
 const reviewedHomeEntrySource = {
   sourcePath: 'content/source/icelandic-294.json',
   rows: require('../content/source/icelandic-294.json').rows,
@@ -223,27 +228,73 @@ const reviewedDoorPartGrammarSources = reviewedDoorPartSources.flatMap(source =>
   ];
 });
 
-function definiteSingularMeaningAnchor(parent, locale) {
+const reviewedCoatRackGrammarSources = [
+  require('../content/source/icelandic-303.json'),
+  require('../content/source/icelandic-304.json'),
+].map(source => {
+  const rows = source.rows.map(row => {
+    const { grammaticalCase, grammaticalGender, grammaticalNumber, definiteness, usageEvidence } = row;
+    if (!usageEvidence.dictionaryParadigmVerified || usageEvidence.grammaticalGender !== grammaticalGender ||
+        usageEvidence.paradigmSlot !== `${grammaticalNumber}-${definiteness}-${grammaticalCase}` ||
+        !/^https:\/\/bin\.arnastofnun\.is\//u.test(usageEvidence.source) ||
+        !/^[^_]*_{6}[^_]*$/u.test(row.prompt)) {
+      throw new Error(`Invalid definite noun paradigm or prompt for ${row.entryId}`);
+    }
+    const sentence = row.prompt.replace('______', '___');
+    const { is, sv } = grammaticalNumber === 'singular' ? {
+      is: 'Hér er átt við eina opna grind fyrir yfirhafnir. Notaðu eintölu með greini.',
+      sv: 'Det handlar om en bestämd ställning i hallen. Verben står i singular.',
+    } : {
+      is: 'Við innganginn eru fleiri en ein slík grind fyrir yfirhafnir. Notaðu fleirtölu með greini.',
+      sv: 'Flera sådana ställningar står vid ingången. Använd bestämd plural.',
+    };
+    const cluePairs = {is: row, ...row.hintTranslations};
+    const reviewedVagueHints = {is, sv};
+    const pairs = Object.fromEntries(Object.entries(cluePairs).map(([locale, pair]) => [locale, {
+      hint: `${pair.hint} ${baseFormLabels[locale]}: ${usageEvidence.attestedLemma}. ${sentence}`,
+      vagueHint: `${reviewedVagueHints[locale] ?? pair.vagueHint} ${sentence}`,
+    }]));
+    const {is: native, ...hintTranslations} = pairs;
+    return {
+      ...row,
+      ...native,
+      hintTranslations,
+      sentence,
+      formEvidence: {
+        source: usageEvidence.source,
+        lemma: usageEvidence.attestedLemma,
+        observedForm: usageEvidence.attestedForm,
+        grammaticalCase,
+        grammaticalNumber,
+        definiteness,
+        attestedPhrase: usageEvidence.paradigmSlot,
+      },
+    };
+  });
+  return {...source, stage: 'ordinary-grammar-source-candidate-not-runtime', rows};
+});
+
+function definiteNounMeaningAnchor(parent, locale) {
   const hint = locale === 'is' ? parent.vagueHint : parent.hintTranslations[locale].vagueHint;
   return hint.match(/^.+?[.!?](?=\s|$)/u)?.[0] ?? hint;
 }
 
-function adaptReviewedDefiniteSingularSource(source, stagedEntries, clueLocales) {
+function adaptReviewedDefiniteNounSource(source, stagedEntries, clueLocales) {
   const parents = new Map(stagedEntries.map(entry => [entry.entryId, entry]));
   const rows = source.rows.map(row => {
     const parent = parents.get(row.sourceEntryId);
-    if (!parent) throw new Error(`Missing definite singular parent for ${row.entryId}`);
+    if (!parent) throw new Error(`Missing definite noun parent for ${row.entryId}`);
     const evidence = row.formEvidence;
     const target = {grammaticalCase: row.grammaticalCase, grammaticalNumber: row.grammaticalNumber, definiteness: row.definiteness};
     if (row.grammaticalGender !== parent.grammaticalGender ||
         evidence.lemma.toLocaleUpperCase('is') !== parent.displayWord ||
         evidence.observedForm.toLocaleUpperCase('is') !== row.displayWord ||
         Object.keys(target).some(feature => evidence[feature] !== target[feature])) {
-      throw new Error(`Invalid definite singular attestation for ${row.entryId}`);
+      throw new Error(`Invalid definite noun attestation for ${row.entryId}`);
     }
     const sourcePairs = {is: row, ...row.hintTranslations};
     const reusedSemanticFragments = Object.fromEntries(clueLocales.map(locale => [
-      locale, definiteSingularMeaningAnchor(parent, locale),
+      locale, definiteNounMeaningAnchor(parent, locale),
     ]));
     const pairs = Object.fromEntries(clueLocales.map(locale => {
       const {hint, vagueHint} = sourcePairs[locale];
@@ -261,7 +312,7 @@ function adaptReviewedDefiniteSingularSource(source, stagedEntries, clueLocales)
       acceptedAnswers: row.acceptedAnswers,
       partOfSpeech: row.partOfSpeech,
       exerciseType: row.exerciseType,
-      kind: 'noun-definite-singular',
+      kind: `noun-definite-${target.grammaticalNumber}`,
       target,
       context: row.sentence,
       level: row.level,
@@ -283,21 +334,23 @@ function adaptIcelandicGrammarSource(source, stagedEntries, clueLocales) {
     source.id === reviewedHomeFixtureDefiniteSource.id ||
     (source.id === shoeRackForms.id && source.stage === shoeRackForms.stage) ||
     (source.stage === 'ordinary-grammar-source-candidate-not-runtime' &&
-      reviewedDoorPartSources.some(reviewed => reviewed.id === source.id));
+      [...reviewedDoorPartSources, ...reviewedCoatRackGrammarSources].some(reviewed => reviewed.id === source.id));
   return isReviewedDefiniteSource
-    ? adaptReviewedDefiniteSingularSource(source, stagedEntries, clueLocales)
+    ? adaptReviewedDefiniteNounSource(source, stagedEntries, clueLocales)
     : adaptLegacyNounPluralSource(source, stagedEntries, clueLocales);
 }
 
 module.exports = {
   adaptIcelandicGrammarSource,
-  definiteSingularMeaningAnchor,
+  definiteNounMeaningAnchor,
   reviewedHomeDefiniteSource,
   reviewedHomeFixtureDefiniteSource,
   reviewedHomeFixturePluralSource,
   reviewedDoorPartGrammarSources,
   reviewedShoeRackGrammarSources,
   reviewedShoeRackSource,
+  reviewedCoatRackGrammarSources,
+  reviewedCoatRackSource,
   adaptIcelandicOrdinarySourceRows,
   adaptLegacyNounPluralSource,
   nounNominativeSingularInstructions,
