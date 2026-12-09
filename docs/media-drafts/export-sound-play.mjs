@@ -53,12 +53,15 @@ try {
   await writeFile(join(temp,'preview.tsx'),[
     "import React from 'react';",
     "import { createRoot } from 'react-dom/client';",
-    "import { LocalSoundDemo } from '/src/components/WordGameDemo';",
+    "import { LocalSoundDemo, type SoundDemoScene } from '/src/components/WordGameDemo';",
     "import { applyDesign, defaultDesign } from '/src/content/design';",
     "import '/src/index.css';",
-    "const language = new URLSearchParams(location.search).get('lang')!;",
+    "const params = new URLSearchParams(location.search);",
+    "const language = params.get('lang')!;",
+    "const scene = params.get('scene');",
+    "if (!scene || !/^[0-5]$/.test(scene)) throw new Error('Invalid fixed export scene');",
     "applyDesign(document.documentElement, defaultDesign);",
-    "createRoot(document.getElementById('root')!).render(<LocalSoundDemo language={language as any}/>);",
+    "createRoot(document.getElementById('root')!).render(<LocalSoundDemo language={language as any} fixedScene={Number(scene) as SoundDemoScene}/>);",
   ].join('\n'));
   server=await createServer({mode:'media-review',server:{host:'127.0.0.1',port:0,open:false,hmr:false}});
   await server.listen();
@@ -72,32 +75,27 @@ try {
     const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
     const rows=[];
     try {
-      await page.goto('http://127.0.0.1:'+address.port+'/'+basename(temp)+'/index.html?lang='+encodeURIComponent(lang));
-      await page.locator('[data-demo-step]').waitFor();
-      await page.evaluate(()=>document.fonts.ready.then(()=>undefined));
-      await page.addStyleTag({content:[
-        'html,body,#root {margin:0!important;width:1280px!important;height:720px!important;overflow:hidden!important;}',
-        '[data-demo-step] {width:1280px!important;height:720px!important;min-height:0!important;max-height:720px!important;box-sizing:border-box!important;}',
-        'html.capture [data-demo-step] > div:has(> button), html.capture [data-demo-caption] {display:none!important;}',
-      ].join('\n')});
       let start=0;
       for(let i=0;i<6;i++){
-        await page.locator('[data-demo-step] button[aria-current]').nth(i).click();
-        await page.locator('[data-demo-step="'+i+'"]').waitFor();
-        // seek() starts the actual animation. Pause before recording its scene.
-        await page.locator('[data-demo-step] > div:has(> button[aria-pressed]) > button').first().click();
-        const caption=(await page.locator('[data-demo-caption]').textContent())?.trim();
-        if (!caption || /\r|\n|-->/u.test(caption) || await page.locator('[data-demo-step]').getAttribute('lang')!==lang) throw new Error('Missing caption or wrong language: '+lang+'/'+i);
-        await page.evaluate(()=>document.documentElement.classList.add('capture'));
-        try {
-          const fits=await page.locator('[data-demo-step]').evaluate(el=> {
-            const b=el.getBoundingClientRect();
-            return Math.abs(b.x)<1 && Math.abs(b.y)<1 && b.width===1280 && b.height===720 &&
-              el.scrollWidth<=1280 && el.scrollHeight<=720;
-          });
-          if(!fits) throw new Error('Scene overflows export canvas: '+lang+'/'+i);
-          await page.screenshot({path:join(dir,'scene-'+fileNo(i)+'.png'),animations:'disabled'});
-        } finally { await page.evaluate(()=>document.documentElement.classList.remove('capture')); }
+        await page.goto('http://127.0.0.1:'+address.port+'/'+basename(temp)+'/index.html?lang='+encodeURIComponent(lang)+'&scene='+i);
+        const scene=page.locator('[data-demo-step="'+i+'"]');
+        await scene.waitFor();
+        await page.evaluate(()=>document.fonts.ready.then(()=>undefined));
+        const caption=(await scene.locator('[data-demo-caption]').textContent())?.trim();
+        if (!caption || /\r|\n|-->/u.test(caption) || await scene.getAttribute('lang')!==lang) throw new Error('Missing caption or wrong language: '+lang+'/'+i);
+        if(await scene.locator('button').count()!==0 || await scene.locator('[data-demo-result]').count()!==(i===5?1:0)) throw new Error('Unexpected fixed scene controls: '+lang+'/'+i);
+        await page.addStyleTag({content:[
+          'html,body,#root {margin:0!important;width:1280px!important;height:720px!important;overflow:hidden!important;}',
+          '[data-demo-step] {width:1280px!important;height:720px!important;min-height:0!important;max-height:720px!important;box-sizing:border-box!important;}',
+          '[data-demo-caption] {display:none!important;}',
+        ].join('\n')});
+        const fits=await scene.evaluate(el=> {
+          const b=el.getBoundingClientRect();
+          return Math.abs(b.x)<1 && Math.abs(b.y)<1 && b.width===1280 && b.height===720 &&
+            el.scrollWidth<=1280 && el.scrollHeight<=720;
+        });
+        if(!fits) throw new Error('Scene overflows export canvas: '+lang+'/'+i);
+        await scene.screenshot({path:join(dir,'scene-'+fileNo(i)+'.png'),animations:'disabled'});
         // Keep five seconds minimum. Longer recorded lines extend their scene;
         // round to whole 25 fps frames and preserve a 360 ms tail.
         let frames=125;
