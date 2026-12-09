@@ -1948,23 +1948,23 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandicHomeEntranceFixtures20261209",
+    "latestCheckpoint": "icelandicHomeFixtureInflections20261209",
     "latestVerifiedRun": {
-      "id": "icelandicHomeDefiniteSingularProduction20261209",
+      "id": "icelandicHomeEntranceFixturesProduction20261209",
       "label": "Stora arbetslistan – xx:16",
-      "date": "2026-12-09T08:17:32.000Z",
-      "baseCommit": "d8683dd105f00948a96384dc3b4007abcf26d832",
-      "commit": "47513e4c9be89541472f445afa5d865d892801d6",
+      "date": "2026-12-09T12:05:56.729Z",
+      "baseCommit": "87fc514dea221b580e482f85297a525bff230582",
+      "commit": "781832bd66f29ec3008d732f4a9cea57cd8b69be",
       "stage": "production-verified",
       "complete": false,
-      "source": "content/source/icelandic-296.json",
-      "scope": "BRÉFALÚGAN och DYRASÍMINN verifierades på huvud- och delningssidan. Samtliga 62 produktionsprov i körning 48256591195, jobb 148139758225, passerade med samma SHA före och efter. Den isländska banken hade 468 grundord och 76 grammatikövningar.",
-      "newEntries": 2,
+      "source": "content/source/icelandic-291.json",
+      "scope": "Produktionsjobb 148269993277 i körning 48294432342 gav 66/66 på samma SHA före och efter. Tre isländska grundord och tre svenska motord verifierades på båda spelytorna. 471 isländska grundord och 76 grammatikövningar i den verifierade banken.",
+      "newEntries": 3,
       "reviewedPairs": 0,
-      "publishedIcelandicEntries": 544,
-      "next": "Koppla in de tre befintliga källorden i Hemma och deras svenska motsvarigheter. Fysisk iPad och akustisk uppläsning följs i slutproven."
+      "publishedIcelandicEntries": 547,
+      "next": "Sex befintliga isländska böjningsövningar från #257/#258 i Hemma, med tre bestämda singularformer och tre obestämda pluralformer. Källornas stabila ID, facit och nivåer bevaras. Kandidatbanken har 471 grundord och 82 grammatikövningar."
     },
-    "next": "Slutför GitHub-kontrollerna på exakt kandidat och provspela ordkön i båda riktningarna efter publicering. Fortsätt sedan med de beroende formerna i #257 och #258. Fysisk iPad och akustisk uppläsning följs i slutproven.",
+    "next": "Kontrollera exakt kandidat i GitHub Actions och provspela Hemma med svenska och isländska ledtrådar på båda spelytorna före respektive efter integration. Fysisk iPad och akustisk uppläsning följs separat.",
     "checkpoints": {
       "icelandicHardLevels20261206": {
         "id": "icelandicHardLevels20261206",
@@ -3061,6 +3061,35 @@
         "reviewedPairs": 6,
         "publishedIcelandicEntries": 547,
         "next": "Slutför GitHub-kontrollerna på exakt kandidat och provspela ordkön i båda riktningarna efter publicering. Fortsätt sedan med de beroende formerna i #257 och #258. Fysisk iPad och akustisk uppläsning följs i slutproven."
+      },
+      "icelandicHomeEntranceFixturesProduction20261209": {
+        "id": "icelandicHomeEntranceFixturesProduction20261209",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-09T12:05:56.729Z",
+        "baseCommit": "87fc514dea221b580e482f85297a525bff230582",
+        "commit": "781832bd66f29ec3008d732f4a9cea57cd8b69be",
+        "stage": "production-verified",
+        "complete": false,
+        "source": "content/source/icelandic-291.json",
+        "scope": "Produktionsjobb 148269993277 i körning 48294432342 gav 66/66 på samma SHA före och efter. Tre isländska grundord och tre svenska motord verifierades på båda spelytorna. 471 isländska grundord och 76 grammatikövningar i den verifierade banken.",
+        "newEntries": 3,
+        "reviewedPairs": 0,
+        "publishedIcelandicEntries": 547,
+        "next": "Sex befintliga isländska böjningsövningar från #257/#258 i Hemma, med tre bestämda singularformer och tre obestämda pluralformer. Källornas stabila ID, facit och nivåer bevaras. Kandidatbanken har 471 grundord och 82 grammatikövningar."
+      },
+      "icelandicHomeFixtureInflections20261209": {
+        "id": "icelandicHomeFixtureInflections20261209",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-09T13:26:08.936Z",
+        "baseCommit": "e5b08971b8d8baad0a6da6b5637e48de7a2d0841",
+        "stage": "activation-candidate",
+        "complete": false,
+        "source": "content/source/icelandic-292.json",
+        "scope": "Sex befintliga isländska böjningsövningar från #257/#258 i Hemma, med tre bestämda singularformer och tre obestämda pluralformer. Källornas stabila ID, facit och nivåer bevaras. Kandidatbanken har 471 grundord och 82 grammatikövningar.",
+        "newEntries": 0,
+        "reviewedPairs": 0,
+        "publishedIcelandicEntries": 553,
+        "next": "Kontrollera exakt kandidat i GitHub Actions och provspela Hemma med svenska och isländska ledtrådar på båda spelytorna före respektive efter integration. Fysisk iPad och akustisk uppläsning följs separat."
       }
     }
   },
