@@ -81,7 +81,8 @@ permissions:
 jobs:
   verify-published-words:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The complete PR suite runs serially against Vite and can exceed 30 minutes.
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 45 || 30 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
