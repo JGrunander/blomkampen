@@ -1760,10 +1760,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               <ChallengeDialog.Portal container={document.fullscreenElement as HTMLElement | null}>
                 <ChallengeDialog.Overlay className="fixed inset-0 z-[10000] bg-black/35" />
                 <ChallengeDialog.Content aria-describedby={undefined}
-                  className="fixed left-1/2 top-1/2 z-[10001] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-4 shadow-xl">
+                  className="fixed left-1/2 top-1/2 z-[10001] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white px-4 pb-4 pt-12 shadow-xl">
                   <ChallengeDialog.Title className="sr-only">
                     {gameText(language, "Bokstavsledtråd", "Letter hint", "Помоћ око слова")}
                   </ChallengeDialog.Title>
+                  <ChallengeDialog.Close
+                    aria-label={gameText(language, "Stäng ledtråden", "Close hint", "Затвори помоћ")}
+                    className="absolute right-2 top-2 grid size-9 place-items-center rounded-full bg-slate-900 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <X aria-hidden="true" className="size-4" />
+                  </ChallengeDialog.Close>
                   <HintOffer show type="revealLetter" language={language} onAccept={handleHintOfferAccept} />
                 </ChallengeDialog.Content>
               </ChallengeDialog.Portal>
