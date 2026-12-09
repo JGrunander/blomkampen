@@ -29,8 +29,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
-import SignLanguageCharacter, { usesThreeStepSign } from "./SignLanguageCharacter";
-import { useThreeStepPortraitHint } from "./ThreeStepSign";
+import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
@@ -45,6 +44,7 @@ import HintCard from "./HintCard";
 import HintLanguageSelector from "./HintLanguageSelector";
 import CharacterPortrait, { portraitIdForEntry, portraitIdForMedia } from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
+import { useIsMobile } from "@/hooks/use-mobile";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
@@ -752,14 +752,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const handleGuess = useCallback((letter: string) => {
     const variants=guessLetters(letter,answerLanguage);
     if (gameOver || (dragEligible && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
-    if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) {
-      setGuessedLetters(prev => new Set([...prev, ...variants]));
-      return;
-    }
     // Continuing to guess declines the visible offer for this word.
     if (showHintOffer) {
       setShowHintOffer(false);
       setHintOfferShown(true);
+    }
+    if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) {
+      setGuessedLetters(prev => new Set([...prev, ...variants]));
+      return;
     }
     if (showSilhouetteOffer) setSilhouetteDecision({ word: currentWord, status: "dismissed" });
     const newGuessed = new Set([...guessedLetters, ...variants]);
@@ -863,11 +863,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     .filter(letter => !isWordSeparator(letter) && !guessedLetters.has(letter)).length;
   const canOfferCurrentHelp = hintOfferType !== "revealLetter" || emptyLetterFields > 2;
   const shouldShowOffer = shouldOfferHelp && canOfferCurrentHelp;
-  const portraitSignHint = useThreeStepPortraitHint();
   const letterHintVisible = showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette;
-  const centeredLetterHint = !toddlerMode && !soundPlay && portraitSignHint
-    && hintOfferType === "revealLetter" && letterHintVisible
-    && usesThreeStepSign(currentWord.word, currentWord.category);
+  const isNarrowScreen = useIsMobile();
+  const centeredLetterHint = isNarrowScreen && !toddlerMode && !soundPlay
+    && hintOfferType === "revealLetter" && letterHintVisible;
+
+  const dismissHintOffer = () => {
+    setShowHintOffer(false);
+    setHintOfferShown(true);
+  };
 
   // Trigger hint offer when conditions are met
   useEffect(() => {
@@ -1185,10 +1189,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Keyboard support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (mobileGameSettingsOpen || soundPlay || startDialogOpen || centeredLetterHint) return;
+      if (mobileGameSettingsOpen || soundPlay || startDialogOpen) return;
       // Settings own their keyboard input; adjusting them must not spend guesses.
       if (event.target instanceof Node && sizePanelRef.current?.contains(event.target)) return;
-      if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
+      if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]:not([data-letter-hint-dialog])'))))return;
       const key = event.key.normalize('NFC').replace(/ß/g,'ẞ').toUpperCase();
       const validLetters = icelandicWord ? ICELANDIC_ORDINARY_ACTIVATION.alphabet : getValidLetters(inputLanguage);
       if (key.length === 1 && validLetters.includes(key)) {
@@ -1197,7 +1201,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileGameSettingsOpen, handleGuess, inputLanguage, icelandicWord, startDialogOpen, soundPlay, centeredLetterHint]);
+  }, [mobileGameSettingsOpen, handleGuess, inputLanguage, icelandicWord, startDialogOpen, soundPlay]);
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
@@ -1752,18 +1756,23 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           </div>
           <div className="contents">
           {centeredLetterHint && (
-            <ChallengeDialog.Root open onOpenChange={open => {
-              if (open) return;
-              setShowHintOffer(false);
-              setHintOfferShown(true);
+            <ChallengeDialog.Root open modal={false} onOpenChange={open => {
+              if (!open) dismissHintOffer();
             }}>
               <ChallengeDialog.Portal container={document.fullscreenElement as HTMLElement | null}>
-                <ChallengeDialog.Overlay className="fixed inset-0 z-[10000] bg-black/35" />
-                <ChallengeDialog.Content aria-describedby={undefined}
-                  className="fixed left-1/2 top-1/2 z-[10001] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-4 shadow-xl">
+                <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[10000] bg-black/35" />
+                <ChallengeDialog.Content data-letter-hint-dialog aria-describedby={undefined}
+                  onInteractOutside={event => event.preventDefault()}
+                  className="fixed left-1/2 top-1/2 z-[10001] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white px-4 pb-4 pt-12 shadow-xl">
                   <ChallengeDialog.Title className="sr-only">
                     {gameText(language, "Bokstavsledtråd", "Letter hint", "Помоћ око слова")}
                   </ChallengeDialog.Title>
+                  <ChallengeDialog.Close
+                    aria-label={gameText(language, "Stäng ledtråden", "Close hint", "Затвори помоћ")}
+                    className="absolute right-1 top-1 grid size-11 place-items-center rounded-full bg-slate-900 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <X aria-hidden="true" className="size-4" />
+                  </ChallengeDialog.Close>
                   <HintOffer show type="revealLetter" language={language} onAccept={handleHintOfferAccept} />
                 </ChallengeDialog.Content>
               </ChallengeDialog.Portal>
@@ -1902,6 +1911,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   type={hintOfferType}
                   language={language}
                   onAccept={handleHintOfferAccept}
+                  onDismiss={hintOfferType === "revealLetter" ? dismissHintOffer : undefined}
                 />
                 {(showSilhouetteOffer || showSilhouette) && currentWord.silhouetteId && (
                   <SilhouetteHelp
