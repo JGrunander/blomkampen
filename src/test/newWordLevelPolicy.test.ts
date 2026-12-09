@@ -25,6 +25,8 @@ import sourceIcelandic19 from '../../content/source/icelandic-19.json';
 import sourceIcelandic22 from '../../content/source/icelandic-22.json';
 import sourceIcelandic23 from '../../content/source/icelandic-23.json';
 import sourceIcelandic291 from '../../content/source/icelandic-291.json';
+import sourceIcelandic292 from '../../content/source/icelandic-292.json';
+import sourceIcelandic293 from '../../content/source/icelandic-293.json';
 import sourceIcelandic294 from '../../content/source/icelandic-294.json';
 import sourceIcelandic295 from '../../content/source/icelandic-295.json';
 import sourceIcelandic296 from '../../content/source/icelandic-296.json';
@@ -58,16 +60,17 @@ describe('new words keep word level independent from two clue forms',()=>{
   const legacyGrammarIds = new Set(sourceIcelandic10.rows
    .filter(row => row.entryId !== 'is.grammar.10.11')
    .map(row => row.entryId));
-  // The definite-singular source has an explicit decision at both Hard and Medium.
-  const reviewedDefiniteSingular = new Map(sourceIcelandic296.rows.map(row => [row.entryId, row]));
-  for (const [id, sourceRow] of reviewedDefiniteSingular) {
+  // These selected home forms have explicit levels backed by their source rows.
+  const reviewedHomeForms = new Map([...sourceIcelandic292.rows, ...sourceIcelandic293.rows, ...sourceIcelandic296.rows]
+   .map(row => [row.entryId, row]));
+  for (const [id, sourceRow] of reviewedHomeForms) {
    const runtimeRow = icelandicPilot.find(row => row.entryId === id);
    expect(runtimeRow?.exerciseType,id).toBe('grammar-completion');
    expect(runtimeRow?.answer,id).toBe(sourceRow.displayWord);
    expect(runtimeRow?.level,id).toBe(sourceRow.level);
   }
   const explicitGrammar = icelandicPilot.filter(row => row.exerciseType === 'grammar-completion'
-   && (row.level === 'hard' || legacyGrammarIds.has(row.entryId) || reviewedDefiniteSingular.has(row.entryId)));
+   && (row.level === 'hard' || legacyGrammarIds.has(row.entryId) || reviewedHomeForms.has(row.entryId)));
   const vocabularyIds = [...pilotIds, ...linkedIcelandic.entryIds];
   const allPilotIds = [...vocabularyIds, ...explicitGrammar.map(row => row.entryId)];
   expect(explicitGrammar.filter(row => legacyGrammarIds.has(row.entryId)).map(row => row.entryId).sort())
