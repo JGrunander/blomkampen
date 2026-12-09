@@ -84,10 +84,26 @@ const mediaCopy = {
     "원본 영상은 스웨덴어입니다. 내레이션과 자막은 아직 없습니다."
   ]
 } satisfies Record<ContentLanguage,[string,string,string,string]>;
+// The preserved original is not a verified all-mode introduction. Tell the
+// viewer this separately from its language and missing narration.
+const introPending: Record<ContentLanguage, string> = {
+ sv: "Helhetsfilmen är ännu inte färdig.",
+ en: "The complete introduction video is not ready yet.",
+ fi: "Koko pelin esittelyvideo ei ole vielä valmis.",
+ nb: "Den fullstendige introduksjonsfilmen er ikke ferdig ennå.",
+ da: "Den samlede introduktionsfilm er endnu ikke klar.",
+ de: "Das vollständige Einführungsvideo ist noch nicht fertig.",
+ fr: "La vidéo de présentation complète n’est pas encore prête.",
+ es: "El vídeo de introducción completo aún no está listo.",
+ sr: "Комплетан уводни видео још није спреман.",
+ "zh-Hans": "完整的游戏介绍视频尚未完成。",
+ ja: "ゲーム全体の紹介動画はまだ完成していません。",
+ ko: "전체 게임 소개 영상은 아직 준비되지 않았어요.",
+};
 export const originalDemoMediaStatus = (language: ContentLanguage) => mediaCopy[language][1];
 export function demoMediaStatus(language: ContentLanguage, soundPlay = false, intro = false) {
  const reviewed = findReviewedGameMedia(language, intro ? 'intro' : soundPlay ? 'sound' : 'word');
- return reviewed ? reviewedGameMediaStatus(language) : mediaCopy[language][soundPlay ? 2 : 1];
+ return reviewed ? reviewedGameMediaStatus(language) : [mediaCopy[language][soundPlay ? 2 : 1], ...(intro ? [introPending[language]] : [])].join(' · ');
 }
 
 
