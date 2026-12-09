@@ -6,6 +6,8 @@ import { aboutGame } from '@/content/aboutGame';
 import { SOUND_DEMO_STEP_MS, soundDemoCaptions } from '@/content/soundDemoCaptions';
 import { overviewGuide } from '@/content/overviewGuide';
 import { cancelSpeech, speakText } from '@/utils/speechHelper';
+import { findReviewedGameMedia, reviewedGameMediaStatus } from '@/content/gameMedia';
+import { ReviewedGameVideo } from './ReviewedGameVideo';
 
 // The original MP4s have a video track only. Do not label them as dubbed or subtitled.
 const mediaCopy = {
@@ -82,7 +84,11 @@ const mediaCopy = {
     "원본 영상은 스웨덴어입니다. 내레이션과 자막은 아직 없습니다."
   ]
 } satisfies Record<ContentLanguage,[string,string,string,string]>;
-export function demoMediaStatus(language: ContentLanguage, soundPlay = false) { return mediaCopy[language][soundPlay ? 2 : 1]; }
+export const originalDemoMediaStatus = (language: ContentLanguage) => mediaCopy[language][1];
+export function demoMediaStatus(language: ContentLanguage, soundPlay = false, intro = false) {
+ const reviewed = findReviewedGameMedia(language, intro ? 'intro' : soundPlay ? 'sound' : 'word');
+ return reviewed ? reviewedGameMediaStatus(language) : mediaCopy[language][soundPlay ? 2 : 1];
+}
 
 
 const soundDemoCopy: Record<ContentLanguage | 'is' | 'it' | 'uk', string[]> = {
@@ -431,7 +437,8 @@ export function WordGameDemo({ language, children, soundPlay = false, intro = fa
  const label = wordGameDemoLabel(language, soundPlay);
  const video = 'blomkampen-demo.mp4';
  const c = soundCopy(language);
- const description = soundPlay ? c[12] : mediaCopy[language][3];
+ const reviewed = findReviewedGameMedia(language, intro ? 'intro' : soundPlay ? 'sound' : 'word');
+ const description = reviewed ? reviewedGameMediaStatus(language) : soundPlay ? c[12] : mediaCopy[language][3];
  return <Dialog.Root>
   <Dialog.Trigger asChild>{children}</Dialog.Trigger>
   <Dialog.Portal>
@@ -445,8 +452,8 @@ export function WordGameDemo({ language, children, soundPlay = false, intro = fa
      </Dialog.Close>
     </header>
     <Dialog.Description className="mb-2 text-sm">{description}</Dialog.Description>
-    <p className="mb-2 text-sm font-semibold">{demoMediaStatus(language,soundPlay)}</p>
-    {soundPlay ? <LocalSoundDemo key={language} language={language} /> : <video lang="sv" controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-[#fff8ed]" aria-label={label}>
+    <p className="mb-2 text-sm font-semibold">{demoMediaStatus(language,soundPlay,intro)}</p>
+    {reviewed ? <ReviewedGameVideo media={reviewed} label={label}/> : soundPlay ? <LocalSoundDemo key={language} language={language} /> : <video lang="sv" controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-[#fff8ed]" aria-label={label}>
      <source src={`${import.meta.env.BASE_URL}${video}`} type="video/mp4" />
     </video>}
     <details className="mt-3 text-sm">

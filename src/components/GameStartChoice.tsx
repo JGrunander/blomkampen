@@ -68,7 +68,7 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
         <WordGameDemo language={language} intro>
           <button type="button" className="mx-auto mt-4 flex min-h-14 w-full max-w-lg flex-col items-center justify-center rounded-xl border border-purple-300 bg-white px-4 py-3 font-bold text-purple-900 hover:bg-purple-50">
             <span>▶ {wordGameDemoLabel(language)}</span>
-            <span className="text-sm font-normal">{demoMediaStatus(language)}</span>
+            <span className="text-sm font-normal">{demoMediaStatus(language,false,true)}</span>
           </button>
         </WordGameDemo>
         <div className="my-5 flex flex-wrap justify-center gap-3">

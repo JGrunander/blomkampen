@@ -4,7 +4,9 @@ import { Link } from "react-router-dom";
 import GameToolPanels from "./GameToolPanels";
 import { GameInfoDialog, type InfoCopy } from "./GameInfoDialog";
 import { overviewGuide } from "@/content/overviewGuide";
-import { WordGameDemo, demoMediaStatus } from "./WordGameDemo";
+import { WordGameDemo, demoMediaStatus, originalDemoMediaStatus } from "./WordGameDemo";
+import { findReviewedGameMedia, reviewedGameMediaStatus, type GameMediaSection } from "@/content/gameMedia";
+import { ReviewedGameVideoDialog } from "./ReviewedGameVideo";
 import { teacherInfo } from "@/content/aboutTeacher";
 import { teacherText } from "@/content/teacherLocale";
 import { aboutBornholmslek, aboutGame, aboutSwedishWordGame } from "@/content/aboutGame";
@@ -41,7 +43,7 @@ const guides = {
  "zh-Hans":["游戏介绍","初学者","选择字母或将其拖到正确的方框中，组成单词。","手语","观察手势。点按图片将其放大，然后选择对应的字母或单词。","游戏设置"]
 } satisfies Record<ContentLanguage | 'it' | 'is' | 'uk',string[]>;
 
-type GuideId = "intro" | "word" | "beginner" | "sound" | "sign" | "teacher" | "settings";
+type GuideId = GameMediaSection;
 type GuideRow = {id: GuideId; name: string; copy: InfoCopy; media?: "word" | "sound" | "teacher"};
 
 export default function GameTools({language, onActiveChange, zoom, canTeach}: {
@@ -81,19 +83,25 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
  const selectedArticle=rows.find(row=>row.id===article);
  return <GameToolPanels onActiveChange={key=>onActiveChange(key!==null)}
   about={{label:about,content:<Dialog.Root open={!!selectedArticle} onOpenChange={open=>{if(!open)setArticle(null)}}>
-   {rows.map(({id,name,copy,media},i)=><div key={id} data-guide-section={id} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
+   {rows.map(({id,name,copy,media},i)=>{
+    const reviewed = findReviewedGameMedia(language,id);
+    return <div key={id} data-guide-section={id} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
     <strong className="flex-1">{name}</strong>
     {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} data-guide-index={i} onClick={e=>{opener.current=e.currentTarget;setArticle(id)}}>{read}</button>}
-    {(media==="sound" || media==="word") && <WordGameDemo language={language} soundPlay={media==="sound"}><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" · "+demoMediaStatus(language,media==="sound")}>{video}</button></WordGameDemo>}
-    {(media==="sound" || media==="word") && <small className="basis-full text-xs">{demoMediaStatus(language,media==="sound")}</small>}
-    {media==="teacher" && <Dialog.Root>
+    {reviewed && <ReviewedGameVideoDialog media={reviewed} label={video+" "+name} closeLabel={game.back}>
+     <button type="button" className="min-h-11 underline" aria-label={video+" "+name+" · "+reviewedGameMediaStatus(language)}>{video}</button>
+    </ReviewedGameVideoDialog>}
+    {reviewed && <small className="basis-full text-xs">{reviewedGameMediaStatus(language)}</small>}
+    {!reviewed && (media==="sound" || media==="word") && <WordGameDemo language={language} soundPlay={media==="sound"}><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" · "+demoMediaStatus(language,media==="sound")}>{video}</button></WordGameDemo>}
+    {!reviewed && (media==="sound" || media==="word") && <small className="basis-full text-xs">{demoMediaStatus(language,media==="sound")}</small>}
+    {!reviewed && media==="teacher" && <Dialog.Root>
       <Dialog.Trigger asChild><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" (SV)"}>{video} (SV)</button></Dialog.Trigger>
       <Dialog.Portal><Dialog.Overlay className="game-about-overlay"/><Dialog.Content className="game-about-panel" aria-describedby={undefined}>
-       <Dialog.Title>{title} (SV)</Dialog.Title><p>{demoMediaStatus(language)}</p><Dialog.Close className="min-h-11">{teacher.back}</Dialog.Close>
+       <Dialog.Title>{title} (SV)</Dialog.Title><p>{originalDemoMediaStatus(language)}</p><Dialog.Close className="min-h-11">{teacher.back}</Dialog.Close>
        <video lang="sv" controls autoPlay playsInline className="w-full" src={import.meta.env.BASE_URL+"lararlage-demo.mp4"}/>
       </Dialog.Content></Dialog.Portal>
     </Dialog.Root>}
-   </div>)}
+   </div>})}
    {selectedArticle && <GameInfoDialog onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}} language={language} copy={selectedArticle.copy}/>}
   </Dialog.Root>}}
   teacher={canTeach?{label:title,content:<Link className="block p-3 underline" to={"/larare?lang="+language}>{teacher.open}</Link>}:undefined}
