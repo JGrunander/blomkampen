@@ -4,7 +4,7 @@ Förberedelse 9 december 2026, ovanpå #698 (`9a3fe05a496c1e7581280e4ae6e435aaca
 
 ## Nästa bildblock
 
-Fortsätt med mat, dryck och köksredskap. Använd docs/SPRAKLEKAR-BILDMALLAR.md, 384 × 384 WebP, benvit bakgrund och samma varma stil som befintlig bank. Följ ordets etablerade betydelse, inte endast stavningen. Förbered 22 mat-/dryckesmotiv från choklad till isbit, därefter köksredskap. Godkänn motiv visuellt före registrering; kontrollera att klubba är godisklubba, ris är tillagat ris, korv är korv i bröd enligt ursprungsmotivet, tekopp är kopp med te, flaska är nappflaska enligt ursprungsbild, kringla är tydlig kringla och skilj skål från tallrik. Gör inte ett fotbollsmotiv identiskt med boll; skilj skog, träd och gran, drake och flygdrake, samt korg och svampkorg. Använd inga nya ID:n för samma redan godkända betydelse.
+Fortsätt med mat, dryck och köksredskap. Använd docs/SPRAKLEKAR-BILDMALLAR.md, 384 × 384 WebP, rent vit bakgrund (#FFFFFF) och samma varma stil som befintlig bank. Följ ordets etablerade betydelse, inte endast stavningen. Förbered 22 mat-/dryckesmotiv från choklad till isbit, därefter köksredskap. Godkänn motiv visuellt före registrering; kontrollera att klubba är godisklubba, ris är tillagat ris, korv är korv i bröd enligt ursprungsmotivet, tekopp är kopp med te, flaska är nappflaska enligt ursprungsbild, kringla är tydlig kringla och skilj skål från tallrik. Gör inte ett fotbollsmotiv identiskt med boll; skilj skog, träd och gran, drake och flygdrake, samt korg och svampkorg. Använd inga nya ID:n för samma redan godkända betydelse.
 
 ## Bildgranskning 9 december – exakt c9dbe73d
 
@@ -42,7 +42,7 @@ Följande är reserverade för förslag, inte registrerade eller godkända bildf
 | vatten | water-drop | Tydlig blåtonad vattendroppe, inte isbit eller havsvåg |
 | isbit | ice-cube | En genomskinlig kub med iskanter, inte en vattendroppe |
 
-Teknisk kontroll inför registrering: unikt ID, statisk WebP 384 × 384, samma benvita bakgrund och jämförbar motivskala. Godkänn faktiska filer och spelprov före publicering; inga platshållare i registret.
+Teknisk kontroll inför registrering: unikt ID, statisk WebP 384 × 384, samma rent vita bakgrund (#FFFFFF) och jämförbar motivskala. Godkänn faktiska filer och spelprov före publicering; inga platshållare i registret.
 
 ## Exakt arbetskö
 
@@ -231,3 +231,9 @@ Befintliga Vitest-artefakter hämtades och jämfördes lokalt med repositoryts `
 - Rättningen ska överföras till #697 **före** ny exakt kandidatverifiering, sedan integreras i #698; den ligger tills vidare i förberedelsegrenen utan öppen PR, för att inte starta konkurrerande full regression. Ingen ny merge, ingen borttagning av tester. De äldre rapporterna gäller inte en kandidat mot dagens main.
 - Main bee002b9 har fortfarande de två utpekade felen i wordLevelNoticeFlow och sizeSettingsGame, samt övriga underkända fall. Senaste ordinarie [produktionsverifiering](https://github.com/JGrunander/blomkampen/actions/runs/48341343318) visar 78 godkända webbläsarprov och samma fulla produktions-SHA före och efter, avslutad 17.16 svensk tid. Detta bevisar inte nya manuella motiv på live.
 - Sökning i det fullständiga Git-trädet efter de 22 planerade mat-/dryckesmotiven gav ingen återanvändbar match med rätt namn och stil. Vattenbilden är en teckenspråksbild och ska inte användas som vattendroppe. Bildtäckningen är därför fortsatt 144/300 i förberedelsegrenen.
+
+## Vit bildyta – gällande beslut 9 december
+
+Detta ersätter tidigare benvit bildyta. Opakt rent vitt (#FFFFFF), även i markerade kort. Behåll motiv, proportioner, placering och ID. Inventering av exakta Git-träd (main, #692, #694–#698 och denna förberedelsegren) finns i `SPRAKLEKAR-VIT-BILDYTA-INVENTERING.json`: 147 unika filsökvägar, 150 unika blobversioner, varav 19 sökvägar i main. De äldre överlappande PR:erna tillför inga ytterligare unika filer. Hund, katt och piano har nyare bakgrundsvarianter i #697 som saknas i #698; använd inte de äldre versionerna som ersättning för de nyare utan granskning. Hunden i #697 ser visuellt vitare ut än main/#698, men exakta pixelvärden och spelkort är ännu inte verifierade. Inga motiv räknas som godkända på grundval av en blob eller en PR.
+
+Prioritet: de 19 redan publicerade ljudmotiven, därefter #697 och #698 i beroendeordning, därefter resterande motiv. Samordna samma ID och versionsval mellan grenarna. Granska hela motivet och eventuell kant/skarv i både omarkerat och markerat spelkort på dator och liggande iPad, även delningsvägen. Använd opak lossless WebP om det behövs för exakt vitt. Låt inte vitbehandling skada ljusa motiv. Kör `python scripts/audit_white_picture_bank.py src/assets/bornholmslek/bildbank --json /tmp/white-picture-audit.json` med Pillow installerat. Verktyget läser endast filer och kontrollerar format, mått, opacitet och exakt vita yttersta fyra pixlar; godkänt resultat är inte en visuell granskning av bakgrunden inuti motivet eller ett produktionsprov. Sex syntetiska lokala prov (vit, benvit, nästan vit, transparent, fel storlek, inre alfahål) gav förväntat resultat. Lokalt GitHub-DNS-fel hindrade faktisk pixelgranskning. Denna omgång: 0 verifierade vita ersättningar, 0 nya motiv, 0 produktionsverifierade vita ersättningar. 144/300 ordkopplingar kvar i förberedelsegrenen.
