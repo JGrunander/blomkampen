@@ -10,6 +10,10 @@ function subscribe(update: () => void) {
   return () => media.removeEventListener('change', update);
 }
 
+export function useCompactThreeStepSign() {
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+}
+
 interface ThreeStepSignProps {
   src: string;
   mobileSrc: string;
@@ -18,7 +22,7 @@ interface ThreeStepSignProps {
 }
 
 export default function ThreeStepSign({ src, mobileSrc, sideInset = 0, mobileSideInset }: ThreeStepSignProps) {
-  const small = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+  const small = useCompactThreeStepSign();
   const [step, setStep] = useState(0);
   const next = () => setStep(i => (i + 1) % 3);
   const visibleWidth = 100 - 2 * sideInset;
