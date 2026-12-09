@@ -74,6 +74,29 @@ const reviewedPlumAndGarlicSource = {
   rows: require('../content/source/icelandic-food-plurals-parent-20261208.json').rows,
 };
 
+// Source 298 predates the compiler's plural schema. Preserve the reviewed
+// sentences, clues and stable IDs while mapping its form attestations.
+const reviewedHomePluralSource = {
+  ...require('../content/source/icelandic-298.json'),
+  stage: 'ordinary-source-candidate-not-runtime',
+};
+reviewedHomePluralSource.rows = reviewedHomePluralSource.rows.map(row => {
+  const evidence = row.formEvidence;
+  if (row.grammaticalCase !== 'nominative' || row.grammaticalNumber !== 'plural' ||
+      row.definiteness !== 'indefinite' || evidence?.observedForm?.toLocaleUpperCase('is') !== row.displayWord ||
+      evidence.attestationScope !== 'plural-heading' || !evidence.source) {
+    throw new Error(`Invalid plural attestation for ${row.entryId}`);
+  }
+  return {
+    ...row,
+    usageEvidence: {
+      sources: [{url: evidence.source}],
+      inflectionTag: 'NFFT',
+      attestedLemma: evidence.lemma,
+    },
+  };
+});
+
 const baseFormLabels = Object.freeze({
   sv: 'Grundform', en: 'Base form', sr: 'Основни облик', de: 'Grundform', es: 'Forma básica',
   'zh-Hans': '基本形式', ja: '基本形', ko: '기본형', fr: 'Forme de base', fi: 'Perusmuoto',
@@ -143,5 +166,6 @@ module.exports = {
   nounNominativeSingularInstructions,
   reviewedSchoolTechnologySource,
   reviewedHomeEntrySource,
+  reviewedHomePluralSource,
   reviewedPlumAndGarlicSource,
 };
