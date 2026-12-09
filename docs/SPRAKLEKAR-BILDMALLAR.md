@@ -23,7 +23,7 @@ olika begrepps-ID:n.
    `src/assets/bornholmslek/bildbank/spraklekar-<begrepps-ID>.webp`.
    Spelet slår upp filen via `soundPlayPictureBank.ts`. Det befintliga motivet
    används när ett begrepp ännu saknar en fil.
-   
+
 Börja i *Lyssna på ljud* och gå vidare övning för övning. Inventera de
 svenska bildarken, språkvisa illustrationer och emoji i bildval,
 meningsledtrådar och bildserier. Koppla dem till uttryckliga begrepps-ID:n
