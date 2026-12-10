@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "scope": {
     "language": "sv",
     "mode": "listen",
@@ -15,7 +15,7 @@
     "method": "Source inspection: objectSoundRounds sets stage listen; SwedishSoundPlay oral=true for sv, firstInstruction uses questionForSoundRound; soundRoundStage maps listen to first Swedish question. Verify runtime separately."
   },
   "costGate": {
-    "status": "blocked-unverified",
+    "status": "one-request-authorized-workflow-submitted",
     "resourceSku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
@@ -27,17 +27,27 @@
     "singleProbeException": {
       "maxTtsRequests": 1,
       "maxSttRequests": 0,
-      "allowUnknownRemainingQuotaOnlyIfActualSkuF0Verified": true,
-      "requireNoExtraCharge": true,
+      "allowUnknownSku": true,
+      "allowUnknownRemainingQuota": true,
       "noRetry": true,
-      "consumed": false
+      "consumed": null,
+      "submitted": true,
+      "commit": "2e8e677b015b8dfb305eb5da3081a149b8c12dfb",
+      "workflow": ".github/workflows/azure-sv-listen-intro-once.yml",
+      "authorizedTotalBillableCharacters": 2000,
+      "priorPilotEstimatedBillableCharacters": 582,
+      "plannedBillableCharacters": 52,
+      "plannedCombinedBillableCharacters": 634,
+      "publicRateEstimateUSDPerMillion": 15,
+      "estimatedRequestUSD": 0.00078,
+      "actualCost": null
     },
     "lastCheck": {
       "date": "2026-12-10",
       "actualSkuVerified": false,
-      "reason": "Previous successful Speech run authenticates synthesis but contains no actual resource SKU read. No verified Azure management-plane read access available. Prior F0 indication not independently revalidated.",
-      "ttsRequests": 0,
-      "sttRequests": 0
+      "reason": "User-approved exception to unknown SKU and quota. Public pricing reference checked; standard neural estimated USD 15/M characters (Central US, actual region/account not verified).",
+      "ttsRequestsVerifiedThisPass": 0,
+      "sttRequestsThisPass": 0
     }
   },
   "items": [
@@ -54,7 +64,7 @@
       },
       "candidate": null,
       "voice": "sv-SE-SofieNeural",
-      "status": "blocked-resource-sku",
+      "status": "workflow-submitted-await-run-verification",
       "qa": {
         "textMatch": null,
         "volume": null,
@@ -64,9 +74,11 @@
         "nativeListening": null,
         "devicePlayback": null
       },
-      "next": "Verify the actual Speech resource SKU is F0 and no extra charge can occur, then execute the one approved synthesis request in a non-conflicting window. No retry or STT. Keep original browser TTS; no main before approval.",
+      "next": "Check the exact submitted commit's push run and artifact, never rerun. If no run or failed, report and stop; preserve original. Do not generate any other speech.",
       "proposedRate": "-10%",
-      "proposedSsml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"sv-SE\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad är det som låter?</prosody></voice></speak>"
+      "proposedSsml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"sv-SE\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad är det som låter?</prosody></voice></speak>",
+      "plannedBillableCharacters": 52,
+      "workflowCommit": "2e8e677b015b8dfb305eb5da3081a149b8c12dfb"
     }
   ],
   "excluded": [
