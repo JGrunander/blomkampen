@@ -235,3 +235,104 @@ console.log("Hard editorial dry-run assertions passed:",editorialDryRun.projecte
 console.log("Hard editorial dry-run negative mutations rejected:",editorialDryRun.rejected);
 console.log("Hard editorial dry-run counts:",JSON.stringify(editorialDryRun.projected.counts));
 if(process.argv.includes("--editorial"))console.log("Editorial dry-run JSON:",JSON.stringify(editorialDryRun.projected));
+
+
+// Optional reserve projection. Never alters the original 50 Hard rows or emits a runtime bank.
+function projectHardReservePlan(overlay,bank,original,allowedUnits,reviewedEasy){
+ const plan=overlay.reservePlan;
+ let checks=0;
+ const check=(v,m)=>{if(!v)throw Error(m);checks++};
+ const nonempty=x=>typeof x==="string"&&x.trim().length>0;
+ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const alphabet=Array.from(allowedUnits);
+ check(plan?.schemaVersion===1&&plan.status==="alternative-proposal-only"&&plan.activationApproved===false,"reserve plan is editorial only");
+ check(/^[0-9a-f]{40}$/.test(plan.sourceMainSha)&&/^[0-9a-f]{40}$/.test(plan.sourceMainEasyManifestBlob)&&plan.sourceBankBlob===overlay.sourceBankBlob,"reserve provenance");
+ check(nonempty(plan.reference)&&Array.isArray(plan.notes)&&plan.notes.every(nonempty),"reserve reference");
+ const held=new Set(original.rows.filter(x=>x.state==="editorial-hold").map(x=>x.sourceId));
+ check(held.size===2&&plan.rows?.length===2,"two original holds and two alternatives");
+ const usedHolds=new Set(),usedSource=new Set();
+ const originalTargets=new Set(original.rows.map(x=>x.word));
+ const originalIds=new Set(original.rows.map(x=>x.proposedRuntimeId));
+ const source=new Map(bank.banks.easy.map(x=>[x.id,x]));
+ const reserves=plan.rows.map(row=>{
+  const p=row.sourceId+": ";
+  const s=source.get(row.sourceId), snapshot=row.mainEasySnapshot;
+  check(s&&s.word===row.word&&s.clue===row.sourceDraftClue&&!usedSource.has(row.sourceId),p+"existing Easy source");
+  usedSource.add(row.sourceId);
+  check(held.has(row.replacesHeldSourceId)&&!usedHolds.has(row.replacesHeldSourceId),p+"exact held slot");
+  usedHolds.add(row.replacesHeldSourceId);
+  check(snapshot?.id==="beginner.en.easy."+row.word.toLowerCase()&&snapshot.level==="easy"&&snapshot.word===row.word&&snapshot.clue===row.clue,p+"reviewed Easy clue and identity");
+  check(Array.isArray(snapshot.incorrectKeys)&&snapshot.incorrectKeys.length===2&&new Set(snapshot.incorrectKeys).size===2&&snapshot.incorrectKeys.every(k=>alphabet.includes(k)&&!row.word.includes(k)),p+"preserve original Easy pair");
+  if(reviewedEasy)check(equal(reviewedEasy.rows.find(x=>x.id===snapshot.id),snapshot),p+"current reviewed Easy row matches pinned snapshot");
+  check(row.proposedRuntimeId==="beginner.en.hard."+row.word.toLowerCase()&&!originalIds.has(row.proposedRuntimeId)&&!originalTargets.has(row.word),p+"separate Hard identity");
+  check(row.sourceLocale==="en-AU"&&row.targetLanguage==="en"&&row.level==="hard"&&row.prefilledFirst===false,p+"level and locale");
+  const units=Array.from(row.word.normalize("NFC"));
+  check(units.length===3&&new Set(units).size===3&&units.every(k=>alphabet.includes(k)),p+"three in-script units");
+  const extra=row.incorrectKeys;
+  check(Array.isArray(extra)&&extra.length===2&&new Set(extra).size===2&&extra.every(k=>alphabet.includes(k)&&!units.includes(k)),p+"two different extras");
+  check(nonempty(row.clue)&&!row.clue.toUpperCase().includes(row.word)&&row.spokenAnswerProposal===row.word.toLowerCase(),p+"clue and spoken answer");
+  check(row.near?.type==="sound"&&Number.isInteger(row.near.targetPosition)&&units[row.near.targetPosition-1]===row.near.targetUnit&&row.near.candidate===extra[0]&&nonempty(row.near.contextualReason)&&row.near.evidenceKind==="editorial-provisional",p+"word-position sound proposal");
+  check(row.clearChoice?.candidate===extra[1]&&nonempty(row.clearChoice.reason)&&row.clearChoice.soundReviewStatus==="ai-reviewed-provisional"&&row.clearChoice.formReviewStatus==="pending-rendered-glyph",p+"second choice still provisional");
+  check(["en-US","en-GB","en-AU"].every(locale=>nonempty(row.pronunciation?.[locale])),p+"pronunciation proposal");
+  check(Array.isArray(row.evidence)&&row.evidence.includes(plan.reference)&&row.evidence.length>=3&&row.evidence.every(nonempty),p+"evidence");
+  check(row.reviewStatus==="ai-reviewed-reserve-proposal-not-activated"&&row.activationApproved===false,p+"no promotion");
+  check(["actual rendered font and five-key interaction","actual selected locale voice; unreviewed fallback must be checked","shared metadata/level validator and both game surfaces"].every(x=>row.openChecks?.includes(x)),p+"all acceptance gates");
+  const keys=new Set([...units,...extra]),displayKeys=alphabet.filter(k=>keys.has(k));
+  check(displayKeys.length===5,p+"five ABC-ordered keys");
+  return {...row,displayKeys,state:"reserve-pending-review"};
+ });
+ const bySlot=new Map(reserves.map(x=>[x.replacesHeldSourceId,x]));
+ const rows=original.rows.map(x=>bySlot.get(x.sourceId)||x);
+ check(usedHolds.size===held.size&&usedSource.size===reserves.length,"one alternative per held slot");
+ check(rows.length===50&&new Set(rows.map(x=>x.word)).size===50&&new Set(rows.map(x=>x.proposedRuntimeId)).size===50,"50 unique hypothetical Hard slots");
+ check(rows.every(x=>x.activationApproved===false),"nothing approved");
+ const distinct=new Set([...bank.banks.easy,...bank.banks.medium,...rows].map(x=>x.word)).size;
+ check(distinct===148,"cross-level reuse only; 148 distinct targets in 150 hypothetical places");
+ return {scope:"alternative editorial projection only; never automatic fallback or runtime bank",sourceMainSha:plan.sourceMainSha,sourceMainEasyManifestBlob:plan.sourceMainEasyManifestBlob,sourceMainSnapshotCompared:Boolean(reviewedEasy),originalHoldIds:[...held],counts:{originalRows:50,originalHolds:2,alternativeRows:2,hypotheticalHardPlaces:50,hypotheticalLevelPlaces:150,hypotheticalDistinctTargets:distinct,activationApproved:0},rows,checks};
+}
+function testHardReservePlan(overlay,bank,original,allowedUnits,reviewedEasy){
+ const before=JSON.stringify(overlay);
+ const project=()=>projectHardReservePlan(overlay,bank,original,allowedUnits,reviewedEasy);
+ const result=project();
+ if(JSON.stringify(result)!==JSON.stringify(project())||JSON.stringify(overlay)!==before)throw Error("reserve projection mutated input or is non-deterministic");
+ const cases=[
+ ["missing reserve",x=>x.reservePlan.rows.pop()],
+ ["false plan approval",x=>x.reservePlan.activationApproved=true],
+ ["false row approval",x=>x.reservePlan.rows[0].activationApproved=true],
+ ["wrong source",x=>x.reservePlan.rows[0].sourceId="en-au-beginner-easy-001"],
+ ["duplicate source",x=>x.reservePlan.rows[1].sourceId=x.reservePlan.rows[0].sourceId],
+ ["non-held slot",x=>x.reservePlan.rows[0].replacesHeldSourceId="en-au-beginner-hard-001"],
+ ["duplicate slot",x=>x.reservePlan.rows[1].replacesHeldSourceId=x.reservePlan.rows[0].replacesHeldSourceId],
+ ["Easy runtime ID reused",x=>x.reservePlan.rows[0].proposedRuntimeId=x.reservePlan.rows[0].mainEasySnapshot.id],
+ ["wrong original clue",x=>x.reservePlan.rows[0].sourceDraftClue="wrong"],
+ ["wrong reviewed clue",x=>x.reservePlan.rows[1].clue="wrong"],
+ ["target key",x=>x.reservePlan.rows[0].incorrectKeys[0]="P"],
+ ["duplicate keys",x=>x.reservePlan.rows[0].incorrectKeys[1]="B"],
+ ["foreign key",x=>x.reservePlan.rows[0].incorrectKeys[1]="Ж"],
+ ["wrong position",x=>x.reservePlan.rows[0].near.targetPosition=2],
+ ["unjustified visual fallback",x=>x.reservePlan.rows[0].near.type="form"],
+ ["missing evidence",x=>x.reservePlan.rows[0].evidence=[]],
+ ["lost voice gate",x=>x.reservePlan.rows[0].openChecks=x.reservePlan.rows[0].openChecks.filter(x=>!x.startsWith("actual selected"))],
+ ["false form approval",x=>x.reservePlan.rows[0].clearChoice.formReviewStatus="approved"]
+ ];
+ let rejected=0;
+ for(const [label,mutate] of cases){
+  const copy=JSON.parse(JSON.stringify(overlay));mutate(copy);
+  try{projectHardReservePlan(copy,bank,original,allowedUnits,reviewedEasy)}catch{rejected++;continue}
+  throw Error("Reserve mutation escaped: "+label);
+ }
+ if(reviewedEasy){
+  const drift=JSON.parse(JSON.stringify(reviewedEasy));
+  drift.rows.find(x=>x.id===overlay.reservePlan.rows[0].mainEasySnapshot.id).clue="changed clue";
+  try{projectHardReservePlan(overlay,bank,original,allowedUnits,drift)}catch{rejected++;return {result,rejected}}
+  throw Error("Changed current Easy snapshot escaped");
+ }
+ return {result,rejected};
+}
+const reviewedEasyPathIndex=process.argv.indexOf("--reviewed-easy");
+const reserveReviewedEasy=reviewedEasyPathIndex===-1?undefined:JSON.parse(fs.readFileSync(process.argv[reviewedEasyPathIndex+1],"utf8"));
+const hardReserveDryRun=testHardReservePlan(hardOverlay,bank,editorialDryRun.projected,englishInputUnits,reserveReviewedEasy);
+console.log("Hard reserve assertions passed:",hardReserveDryRun.result.checks);
+console.log("Hard reserve negative mutations rejected:",hardReserveDryRun.rejected);
+console.log("Hard reserve counts:",JSON.stringify(hardReserveDryRun.result.counts));
+if(process.argv.includes("--reserves"))console.log("Hard reserve dry-run JSON:",JSON.stringify(hardReserveDryRun.result));

@@ -3385,5 +3385,141 @@
       "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7537471020",
       "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7551452943"
     ]
+  },
+  "reservePlan": {
+    "schemaVersion": 1,
+    "status": "alternative-proposal-only",
+    "sourceMainSha": "e107d86a562c9443baa0ac4997a39edc8df14eff",
+    "sourceMainEasyManifestBlob": "52d02ea44a483abc870737c7a71d6f62ab8f44d7",
+    "sourceBankBlob": "0b77aa0aa194108032be16f18e76d7550622eb01",
+    "reference": "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7587032353",
+    "activationApproved": false,
+    "notes": [
+      "Original Hard rows and holds remain unchanged; substitutions are hypothetical and cannot become automatic fallback.",
+      "Mapping PIG to EAR and HAT to AXE is an editorial slot assignment, not a renaming or deletion of source IDs.",
+      "Both reused Easy targets retain their existing Easy IDs and support. HAT uses the current reviewed Easy clue, which differs from the older en-AU draft clue.",
+      "No actual TTS, rendered glyph, all-regional or activation approval; no learner frequency data."
+    ],
+    "rows": [
+      {
+        "sourceId": "en-au-beginner-easy-004",
+        "sourceDraftClue": "A farm animal with a curly tail that oinks.",
+        "replacesHeldSourceId": "en-au-beginner-hard-008",
+        "mainEasySnapshot": {
+          "id": "beginner.en.easy.pig",
+          "level": "easy",
+          "word": "PIG",
+          "clue": "A farm animal with a curly tail that oinks.",
+          "incorrectKeys": [
+            "M",
+            "Z"
+          ]
+        },
+        "proposedRuntimeId": "beginner.en.hard.pig",
+        "sourceLocale": "en-AU",
+        "targetLanguage": "en",
+        "level": "hard",
+        "word": "PIG",
+        "clue": "A farm animal with a curly tail that oinks.",
+        "spokenAnswerProposal": "pig",
+        "prefilledFirst": false,
+        "incorrectKeys": [
+          "B",
+          "S"
+        ],
+        "pronunciation": {
+          "en-US": "pɪɡ",
+          "en-GB": "pɪɡ",
+          "en-AU": "pɪɡ"
+        },
+        "near": {
+          "targetPosition": 1,
+          "targetUnit": "P",
+          "candidate": "B",
+          "type": "sound",
+          "evidenceKind": "editorial-provisional",
+          "contextualReason": "P /p/ and B /b/ differ in voicing, compare PIG and BIG in the same initial position; Australian minimal-pair evidence supports the contrast, not pupil error frequency."
+        },
+        "clearChoice": {
+          "candidate": "S",
+          "reason": "S /s/ is an alveolar fricative, unlike /p ɪ ɡ/.",
+          "soundReviewStatus": "ai-reviewed-provisional",
+          "formReviewStatus": "pending-rendered-glyph"
+        },
+        "evidence": [
+          "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7587032353",
+          "https://dictionary.cambridge.org/pronunciation/english/pig",
+          "https://dictionary.cambridge.org/pronunciation/english/big",
+          "https://www.speech-language-therapy.com/resources/word-lists-minimal-pairs"
+        ],
+        "openChecks": [
+          "actual rendered font and five-key interaction",
+          "actual selected locale voice; unreviewed fallback must be checked",
+          "shared metadata/level validator and both game surfaces",
+          "regional lexical pronunciation and any fallback variant remain subject to actual voice acceptance"
+        ],
+        "reviewStatus": "ai-reviewed-reserve-proposal-not-activated",
+        "activationApproved": false
+      },
+      {
+        "sourceId": "en-au-beginner-easy-027",
+        "sourceDraftClue": "You wear it on top of your head to shade your face.",
+        "replacesHeldSourceId": "en-au-beginner-hard-046",
+        "mainEasySnapshot": {
+          "id": "beginner.en.easy.hat",
+          "level": "easy",
+          "word": "HAT",
+          "clue": "You wear it on top of your head.",
+          "incorrectKeys": [
+            "G",
+            "X"
+          ]
+        },
+        "proposedRuntimeId": "beginner.en.hard.hat",
+        "sourceLocale": "en-AU",
+        "targetLanguage": "en",
+        "level": "hard",
+        "word": "HAT",
+        "clue": "You wear it on top of your head.",
+        "spokenAnswerProposal": "hat",
+        "prefilledFirst": false,
+        "incorrectKeys": [
+          "D",
+          "M"
+        ],
+        "pronunciation": {
+          "en-US": "hæt",
+          "en-GB": "hæt",
+          "en-AU": "hæt"
+        },
+        "near": {
+          "targetPosition": 3,
+          "targetUnit": "T",
+          "candidate": "D",
+          "type": "sound",
+          "evidenceKind": "editorial-provisional",
+          "contextualReason": "Final T /t/ and D /d/ are alveolar stops, compare HAT and HAD in its strong form. Vowel duration and the exact Australian realization need voice verification."
+        },
+        "clearChoice": {
+          "candidate": "M",
+          "reason": "M /m/ is a bilabial nasal, unlike /h æ t/.",
+          "soundReviewStatus": "ai-reviewed-provisional",
+          "formReviewStatus": "pending-rendered-glyph"
+        },
+        "evidence": [
+          "https://github.com/JGrunander/blomkampen/pull/168#issuecomment-7587032353",
+          "https://dictionary.cambridge.org/pronunciation/english/hat",
+          "https://dictionary.cambridge.org/pronunciation/english/had"
+        ],
+        "openChecks": [
+          "actual rendered font and five-key interaction",
+          "actual selected locale voice; unreviewed fallback must be checked",
+          "shared metadata/level validator and both game surfaces",
+          "regional lexical pronunciation and any fallback variant remain subject to actual voice acceptance"
+        ],
+        "reviewStatus": "ai-reviewed-reserve-proposal-not-activated",
+        "activationApproved": false
+      }
+    ]
   }
 }
