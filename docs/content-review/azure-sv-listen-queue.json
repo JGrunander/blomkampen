@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "scope": {
     "language": "sv",
     "mode": "listen",
@@ -15,7 +15,7 @@
     "method": "Source inspection: objectSoundRounds sets stage listen; SwedishSoundPlay oral=true for sv, firstInstruction uses questionForSoundRound; soundRoundStage maps listen to first Swedish question. Verify runtime separately."
   },
   "costGate": {
-    "status": "single-probe-push-pending",
+    "status": "approved-exception-consumed-paused",
     "resourceSku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
@@ -30,7 +30,7 @@
       "allowUnknownSku": true,
       "allowUnknownRemainingQuota": true,
       "noRetry": true,
-      "consumed": null,
+      "consumed": true,
       "submitted": true,
       "commit": "4bd02c633315893a828a82c9fb02877170226271",
       "workflow": ".github/workflows/azure-sv-listen-intro-once.yml",
@@ -43,13 +43,15 @@
       "actualCost": null,
       "runId": 48604472373,
       "jobId": 149359426928,
-      "requestEvidence": "Dry run 48591706313 succeeded (52 chars, FFmpeg and ffprobe present, no curl). Prior failed run stopped before curl. One authorized push made, actual Azure submission not yet known. Never submit another while pending or after curl."
+      "requestEvidence": "Run 48604472373 job 149359426928 logged one request at 17:28:43 UTC; successful curl, local FFmpeg/ffprobe and artifact upload. No retries, no STT. 52 estimated billable chars, 634 cumulative estimate including prior 582; actual billing and SKU unverified.",
+      "verifiedTtsRequests": 1,
+      "verifiedSttRequests": 0
     },
     "lastCheck": {
       "date": "2026-12-10",
       "actualSkuVerified": false,
       "reason": "User-approved one-request exception; public estimate USD 15 per million (USD 0.00078 for 52 characters), actual price unknown. :16 task completed at 17:15:56 UTC; :46 next 17:46 UTC, prior task complete. Runner guard 17:26–17:36 UTC; exact commit-message gate, attempt 1 only, no retries.",
-      "ttsRequestsVerifiedThisPass": null,
+      "ttsRequestsVerifiedThisPass": 1,
       "sttRequestsThisPass": 0
     }
   },
@@ -65,19 +67,40 @@
         "copySource": "src/content/soundPlayQuestionCopy.ts",
         "preserve": true
       },
-      "candidate": null,
+      "candidate": {
+        "kind": "github-actions-artifact",
+        "artifactId": 16432932851,
+        "runId": 48604472373,
+        "url": "https://github.com/JGrunander/blomkampen/actions/runs/48604472373/artifacts/16432932851",
+        "filename": "sv-listen-intro-v1.mp3",
+        "sha256": "a64f96f75d2df5722ecbec9350043f69046427b997c3b7a7d469e7a2a83209fb",
+        "sizeBytes": 31968,
+        "expires": "2026-12-17T17:28:47Z"
+      },
       "voice": "sv-SE-SofieNeural",
-      "status": "single-probe-push-pending",
+      "status": "candidate-generated-awaiting-user-listening",
       "qa": {
-        "textMatch": null,
-        "volume": null,
-        "tempo": null,
-        "pauses": null,
-        "clipping": null,
+        "textMatch": "SSML exact; actual spoken text not independently transcribed",
+        "volume": {
+          "meanDbfs": -19.6,
+          "peakDbfs": -5.4
+        },
+        "tempo": {
+          "configuredRate": "-10%",
+          "durationSeconds": 2.664,
+          "speechRegionSeconds": 1.318,
+          "subjectivePace": "not verified"
+        },
+        "pauses": {
+          "leadingSeconds": 0.28775,
+          "trailingSeconds": 1.058,
+          "thresholdDb": -40
+        },
+        "clipping": "no digital peak clipping indicated; local decode successful",
         "nativeListening": null,
         "devicePlayback": null
       },
-      "next": "Fetch push workflow runs for exact workflowCommit, inspect log for submission and artifact. Do not generate again while pending. If artifact exists, validate and share; pause. If stopped before curl, report evidence and assess safe next action without duplicate submission.",
+      "next": "User listens to original candidate MP3. If approved, store candidate durably and integrate via separate reversible PR change with runtime tests; no new Azure requests.",
       "proposedRate": "-10%",
       "proposedSsml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"sv-SE\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad är det som låter?</prosody></voice></speak>",
       "plannedBillableCharacters": 52,
@@ -108,6 +131,8 @@
   "release": {
     "mainChanged": false,
     "approved": false,
-    "verifiedPlayable": 0
+    "verifiedPlayable": 0,
+    "decodedCandidateFiles": 1,
+    "coveragePotential": 19
   }
 }
