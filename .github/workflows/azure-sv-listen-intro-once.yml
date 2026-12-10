@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sample:
-    if: github.run_attempt == 1
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run approved single Azure intro synthesis 2026-12-10 17 UTC'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
@@ -38,8 +38,11 @@ jobs:
           mkdir -p samples
           printf '%s' '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="sv-SE"><voice name="sv-SE-SofieNeural"><prosody rate="-10%">Vad är det som låter?</prosody></voice></speak>' > request.xml
           python3 -c 'from pathlib import Path; import re; s=Path("request.xml").read_text(); n=len(re.sub(r"</?(?:speak|voice)\b[^>]*>", "", s)); print("Billable characters:", n); assert n==52 and 582+n<=2000'
-          echo "Dry run only: no Azure request authorized by this commit"
-          exit 0
+          now=$(date -u +%s)
+          start=$(date -u -d "2026-12-10 17:26:00" +%s)
+          end=$(date -u -d "2026-12-10 17:36:00" +%s)
+          if (( now < start || now > end )); then echo "::error::Outside verified safe window; no Azure request"; exit 1; fi
+          echo "Submitting exactly one approved synthesis request; no retry"
           curl --retry 0 --fail --silent --show-error --max-time 25 -H "Ocp-Apim-Subscription-Key: $AZURE_SPEECH_KEY" -H "Content-Type: application/ssml+xml" -H "X-Microsoft-OutputFormat: audio-24khz-96kbitrate-mono-mp3" -H "User-Agent: blomkampen-pilot" --data-binary @request.xml "https://$AZURE_SPEECH_REGION.tts.speech.microsoft.com/cognitiveservices/v1" -o samples/sv-listen-intro-v1.mp3
           test -s samples/sv-listen-intro-v1.mp3
           cp request.xml samples/request.xml
@@ -47,7 +50,6 @@ jobs:
           ffprobe -v error -show_format -show_streams -of json samples/sv-listen-intro-v1.mp3 > samples/ffprobe.json
           ffmpeg -hide_banner -nostats -i samples/sv-listen-intro-v1.mp3 -af 'volumedetect,silencedetect=n=-40dB:d=0.15' -f null - 2> samples/audio-qa.txt
       - uses: actions/upload-artifact@v4
-        if: false
         with:
           name: azure-sv-listen-intro-v1
           path: samples/
