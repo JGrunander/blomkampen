@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/ai/cloudflare-image-pilot' && github.run_attempt == 1 && github.event.head_commit.message == 'Run authorized single Cloudflare pilot v1'
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/ai/cloudflare-image-pilot' && github.run_attempt == 1 && github.event.head_commit.message == 'Run authorized single Cloudflare dog pilot v2'
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -48,9 +48,9 @@ jobs:
               ref_dims = list(im.size)
           (out / "reference.png").write_bytes(ref.getvalue())
           model = "@cf/black-forest-labs/flux-2-klein-4b"
-          prompt = ("Create one educational illustration of a sitting domestic cat, using input image 0 solely as the illustration style reference. "
+          prompt = ("Create one educational illustration of a sitting domestic dog, using input image 0 solely as the illustration style reference. "
                     "Match its warm matte natural colors, gentle hand-painted texture, soft contours, proportions, and child-friendly visual language. "
-                    "Show the complete recognizable cat centered with even margins on a perfectly pure white #FFFFFF background, unlike the cream reference background. "
+                    "Show the complete recognizable dog centered with even margins on a perfectly pure white #FFFFFF background, unlike the cream reference background. "
                     "No text, border, watermark, extra objects, decorative elements or distracting cast shadows. Square composition.")
           seed = 261210
           boundary = "pilot-" + secrets.token_hex(16)
@@ -60,7 +60,7 @@ jobs:
           body.extend(("--"+boundary+"\r\nContent-Disposition: form-data; name=\"input_image_0\"; filename=\"reference.png\"\r\nContent-Type: image/png\r\n\r\n").encode())
           body.extend(ref.getvalue())
           body.extend(("\r\n--"+boundary+"--\r\n").encode())
-          report = {"model":model,"reference_path":ref_path,"reference_blob_sha":blob,"reference_dimensions":ref_dims,"output_dimensions_requested":[512,512],"prompt":prompt,"seed":seed,"nominal_neurons":31.42,"nominal_usd_if_fully_billable":0.000346,"approval":"one test only; style not approved","run_id":os.environ.get("GITHUB_RUN_ID"),"state":"request_started_no_retry"}
+          report = {"model":model,"reference_path":ref_path,"reference_blob_sha":blob,"reference_dimensions":ref_dims,"output_dimensions_requested":[512,512],"prompt":prompt,"seed":seed,"nominal_neurons":31.42,"nominal_usd_if_fully_billable":0.000346,"approval":"one dog test explicitly authorized despite unknown remaining quota; no retry; style pending approval","run_id":os.environ.get("GITHUB_RUN_ID"),"state":"request_started_no_retry"}
           def save():
               (out/"report.json").write_text(json.dumps(report,indent=2))
           class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -108,7 +108,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cloudflare-image-pilot-v1
+          name: cloudflare-dog-pilot-v2
           path: pilot-report/
           if-no-files-found: warn
           retention-days: 30
