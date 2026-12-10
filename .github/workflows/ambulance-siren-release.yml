@@ -1,0 +1,64 @@
+name: Prepare approved ambulance audio (no generation)
+on:
+  push:
+    branches: [audio/ambulance-siren-release]
+    paths: ['.github/workflows/ambulance-siren-release.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ambulance-siren-release
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve exact approved artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/siren-source /tmp/siren-release
+          gh api repos/${{ github.repository }}/actions/artifacts/16380359931/zip > /tmp/siren.zip
+          echo 'dbeb0b457f538ad6f3fa6d666511b7d376beddac47144ed161849298c6100964  /tmp/siren.zip' | sha256sum -c -
+          unzip -q /tmp/siren.zip -d /tmp/siren-source
+          test -f /tmp/siren-source/siren-normalized.mp3
+      - name: Prepare and validate audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg)
+          original=src/assets/bornholmslek/ljud/siren.mp3
+          test -s "$original"
+          test "$(git hash-object "$original")" = f966ceff8d514e55bce1e2feab922c7a5b091b62
+          cp "$original" /tmp/siren-release/siren-original.mp3
+          input=/tmp/siren-source/siren-normalized.mp3
+          duration=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$input")
+          start=$(awk -v d="$duration" 'BEGIN {if(d<0.7 || d>4) exit 1; printf "%.6f",d-0.4}')
+          ffmpeg -nostdin -hide_banner -loglevel error -i "$input" -af "highshelf=f=3500:g=-3,volume=-4dB,afade=t=in:st=0:d=0.3,afade=t=out:st=$start:d=0.4" -ar 44100 -ac 1 -b:a 128k /tmp/siren-release/siren.mp3
+          ffmpeg -nostdin -v error -i /tmp/siren-release/siren.mp3 -f null -
+          ffprobe -v error -show_entries stream=codec_name,sample_rate,channels:format=duration -of json /tmp/siren-release/siren.mp3 > /tmp/siren-release/technical.json
+          sha256sum /tmp/siren-release/*.mp3 > /tmp/siren-release/checksums.txt
+      - name: Check publication license without generating audio
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --max-time 25 -o /tmp/subscription.json -w '%{http_code}' -H "xi-api-key: $ELEVENLABS_API_KEY" https://api.elevenlabs.io/v1/user/subscription)
+          if [ "$status" != 200 ]; then
+            printf '{"http_status":%s,"verified":false}\n' "$status" > /tmp/siren-release/license-check.json
+          else
+            jq '{tier,status,billing_period,character_refresh_period,next_character_count_reset_unix}' /tmp/subscription.json > /tmp/siren-release/license-check.json
+          fi
+          rm -f /tmp/subscription.json
+          cat /tmp/siren-release/license-check.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ambulance-siren-release-review
+          path: /tmp/siren-release/
+          retention-days: 14
+          if-no-files-found: error
