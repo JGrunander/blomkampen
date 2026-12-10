@@ -1,0 +1,73 @@
+name: Cloudflare image pilot preflight
+on:
+  push:
+    branches: [ai/cloudflare-image-pilot]
+    paths:
+      - '.github/workflows/cloudflare-image-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-image-pilot
+  cancel-in-progress: false
+jobs:
+  usage:
+    if: github.ref == 'refs/heads/ai/cloudflare-image-pilot' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read account-wide UTC-day usage (no inference)
+        env:
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, math, os, re, urllib.request, urllib.error
+          account = os.environ.get("CF_ACCOUNT", "")
+          token = os.environ.get("CF_TOKEN", "")
+          if not re.fullmatch(r"[a-fA-F0-9]{32}", account) or not token:
+              raise SystemExit("BLOCKED: account ID or API token missing")
+          day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          # One aggregate, all models and sources, no dimension grouping.
+          query = '{ viewer { accounts(filter: {accountTag: "' + account + '"}) { aiInferenceAdaptiveGroups(limit: 1, filter: {date: "' + day + '"}) { count sum { totalNeurons } } } } }'
+          req = urllib.request.Request("https://api.cloudflare.com/client/v4/graphql",
+              data=json.dumps({"query":query}).encode(),
+              headers={"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=20) as res:
+                  data = json.load(res)
+          except urllib.error.HTTPError as e:
+              raise SystemExit(f"BLOCKED: analytics HTTP {e.code}; check Account Analytics Read permission")
+          if data.get("errors"):
+              # Avoid printing account IDs, raw response or secrets.
+              raise SystemExit("BLOCKED: analytics GraphQL returned errors; check Account Analytics Read and dataset schema")
+          accounts = data["data"]["viewer"]["accounts"]
+          if len(accounts) != 1:
+              raise SystemExit("BLOCKED: account analytics scope not verified")
+          rows = accounts[0]["aiInferenceAdaptiveGroups"]
+          if not isinstance(rows, list) or len(rows) != 1:
+              raise SystemExit("BLOCKED: no unambiguous aggregate; empty is not assumed to be zero")
+          n = rows[0]["sum"]["totalNeurons"]
+          if not isinstance(n, (int,float)) or not math.isfinite(n) or n < 0:
+              raise SystemExit("BLOCKED: invalid usage")
+          # One <512x512 reference, one 512x512 output; documented 5.37+26.05 neurons.
+          # 256 reserved, more than eight times nominal.
+          reserve = 256
+          result = {"utc_day":day,"reported_neurons":n,"reserve_neurons":reserve,
+                    "within_reported_8000_ceiling": math.ceil(n)+reserve <= 8000,
+                    "inference_performed":False,
+                    "note":"Adaptive analytics is not an authoritative real-time balance. Paid-account inference remains disabled until safe isolation is established."}
+          print(json.dumps(result))
+          os.makedirs("pilot-report",exist_ok=True)
+          with open("pilot-report/preflight.json","w") as f: json.dump(result,f,indent=2)
+          if not result["within_reported_8000_ceiling"]:
+              raise SystemExit("BLOCKED: reported usage plus reserve exceeds 8000")
+          PY
+      - name: Upload preflight evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-image-preflight
+          path: pilot-report/preflight.json
+          if-no-files-found: ignore
+          retention-days: 7
