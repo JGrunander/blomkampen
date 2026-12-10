@@ -15,7 +15,7 @@
     "method": "Source inspection: objectSoundRounds sets stage listen; SwedishSoundPlay oral=true for sv, firstInstruction uses questionForSoundRound; soundRoundStage maps listen to first Swedish question. Verify runtime separately."
   },
   "costGate": {
-    "status": "one-request-authorized-workflow-submitted",
+    "status": "stopped-preflight-failed-no-retry",
     "resourceSku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
@@ -30,7 +30,7 @@
       "allowUnknownSku": true,
       "allowUnknownRemainingQuota": true,
       "noRetry": true,
-      "consumed": null,
+      "consumed": false,
       "submitted": true,
       "commit": "2e8e677b015b8dfb305eb5da3081a149b8c12dfb",
       "workflow": ".github/workflows/azure-sv-listen-intro-once.yml",
@@ -40,7 +40,10 @@
       "plannedCombinedBillableCharacters": 634,
       "publicRateEstimateUSDPerMillion": 15,
       "estimatedRequestUSD": 0.00078,
-      "actualCost": null
+      "actualCost": null,
+      "runId": 48580000149,
+      "jobId": 149270829676,
+      "requestEvidence": "Failed before successful local character-count print preceding curl; no synthesis request evidenced and no artifact. Actual Azure billing not independently readable."
     },
     "lastCheck": {
       "date": "2026-12-10",
@@ -64,7 +67,7 @@
       },
       "candidate": null,
       "voice": "sv-SE-SofieNeural",
-      "status": "workflow-submitted-await-run-verification",
+      "status": "failed-local-preflight-no-audio",
       "qa": {
         "textMatch": null,
         "volume": null,
@@ -74,11 +77,13 @@
         "nativeListening": null,
         "devicePlayback": null
       },
-      "next": "Check the exact submitted commit's push run and artifact, never rerun. If no run or failed, report and stop; preserve original. Do not generate any other speech.",
+      "next": "Paused per no-retry rule. Before another explicitly approved attempt, fix regex escaping (use exact SSML body character count or correct XML parser) and label individual preflight checks to isolate exit 1. Do not edit the existing triggering workflow or retry without approval.",
       "proposedRate": "-10%",
       "proposedSsml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"sv-SE\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad är det som låter?</prosody></voice></speak>",
       "plannedBillableCharacters": 52,
-      "workflowCommit": "2e8e677b015b8dfb305eb5da3081a149b8c12dfb"
+      "workflowCommit": "2e8e677b015b8dfb305eb5da3081a149b8c12dfb",
+      "qaFailure": "GitHub job exit 1 before billable-count output; exact preflight test not identified. Workflow also contains over-escaped regex boundary. No artifact.",
+      "workflowRun": 48580000149
     }
   ],
   "excluded": [
