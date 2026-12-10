@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "scope": {
     "language": "sv",
     "mode": "listen",
@@ -23,7 +23,22 @@
     "sttRequestsThisPass": 0,
     "requireFreshResourceSkuAndBothRemainingQuotasBeforeEachBatch": true,
     "noPaidRequests": true,
-    "includeBillableSsmlAndRetries": true
+    "includeBillableSsmlAndRetries": true,
+    "singleProbeException": {
+      "maxTtsRequests": 1,
+      "maxSttRequests": 0,
+      "allowUnknownRemainingQuotaOnlyIfActualSkuF0Verified": true,
+      "requireNoExtraCharge": true,
+      "noRetry": true,
+      "consumed": false
+    },
+    "lastCheck": {
+      "date": "2026-12-10",
+      "actualSkuVerified": false,
+      "reason": "Previous successful Speech run authenticates synthesis but contains no actual resource SKU read. No verified Azure management-plane read access available. Prior F0 indication not independently revalidated.",
+      "ttsRequests": 0,
+      "sttRequests": 0
+    }
   },
   "items": [
     {
@@ -38,8 +53,8 @@
         "preserve": true
       },
       "candidate": null,
-      "voice": null,
-      "status": "blocked-quota",
+      "voice": "sv-SE-SofieNeural",
+      "status": "blocked-resource-sku",
       "qa": {
         "textMatch": null,
         "volume": null,
@@ -49,7 +64,9 @@
         "nativeListening": null,
         "devicePlayback": null
       },
-      "next": "Verify actual Azure resource SKU and both free remaining quotas, then generate one Swedish neural candidate; verify audio and preserve original fallback in separate PR. No main before approval."
+      "next": "Verify the actual Speech resource SKU is F0 and no extra charge can occur, then execute the one approved synthesis request in a non-conflicting window. No retry or STT. Keep original browser TTS; no main before approval.",
+      "proposedRate": "-10%",
+      "proposedSsml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"sv-SE\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad är det som låter?</prosody></voice></speak>"
     }
   ],
   "excluded": [
@@ -62,7 +79,13 @@
     "workflowRun": 48525413132,
     "scope": "16 broad sample files, not this exact question",
     "quotaGuardInWorkflow": false,
-    "reuseWorkflowUnchanged": false
+    "reuseWorkflowUnchanged": false,
+    "artifact": {
+      "id": 16393149222,
+      "name": "azure-speech-swedish-pilot",
+      "expires": "2026-12-17T10:29:09Z",
+      "exactQuestionIncluded": false
+    }
   },
   "release": {
     "mainChanged": false,
