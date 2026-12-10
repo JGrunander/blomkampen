@@ -19,14 +19,18 @@ for(const route of ["/","/dela/spraklekar"]){
    const row=manifest.rows.find(r=>r.id===id)!;
    expect(row.level).toBe(level);
    await game.getByRole("button",{name:"Hör ledtråden"}).click();
-   await game.getByRole("button",{name:row.incorrectKeys[0],exact:true}).click();
-   await expect(game.locator('[aria-label="1 fel av två möjliga"]')).toBeVisible();
+   for(const key of row.incorrectKeys){
+    const button=game.getByRole("button",{name:key,exact:true});
+    await button.click();
+    await expect(button).toBeDisabled();
+   }
+   await expect(game.locator('[aria-label*="fel av två möjliga"]')).toHaveCount(0);
    for(const letter of row.word.slice(level==="easy"?1:0)) await game.getByRole("button",{name:letter,exact:true}).click();
    const result=page.getByRole("dialog",{name:/BRA JOBBAT!/});
    await expect(result.getByText(row.word,{exact:true})).toBeVisible();
    await result.getByRole("button",{name:"Nästa"}).click();
    await expect(game).not.toHaveAttribute("data-beginner-current-id",id!);
-   await expect(game.locator('[aria-label="0 fel av två möjliga"]')).toBeVisible();
+   await expect(game.locator('[aria-label*="fel av två möjliga"]')).toHaveCount(0);
   }
  });
 }
@@ -56,15 +60,19 @@ for(const route of ["/","/dela/spraklekar"]){
   const row=englishManifest.rows.find(r=>r.id===id)!;
   expect(row).toBeDefined();
   await game.getByRole("button",{name:"Hear the clue"}).click();
-  await game.getByRole("button",{name:row.incorrectKeys[0],exact:true}).click();
-  await expect(game.locator('[aria-label="1 wrong out of 2"]')).toBeVisible();
+  for(const key of row.incorrectKeys){
+   const button=game.getByRole("button",{name:key,exact:true});
+   await button.click();
+   await expect(button).toBeDisabled();
+  }
+  await expect(game.locator('[aria-label*="wrong out of 2"]')).toHaveCount(0);
   for(const letter of row.word.slice(1)) await game.getByRole("button",{name:letter,exact:true}).click();
   const result=page.getByRole("dialog",{name:/GREAT JOB!/});
   await expect(result.getByText(row.word,{exact:true})).toBeVisible();
   await result.getByRole("button",{name:"Listen",exact:true}).click();
   await result.getByRole("button",{name:"New word",exact:true}).click();
   await expect(game).not.toHaveAttribute("data-beginner-current-id",id!);
-  await expect(game.locator('[aria-label="0 wrong out of 2"]')).toBeVisible();
+  await expect(game.locator('[aria-label*="wrong out of 2"]')).toHaveCount(0);
  });
 }
 
@@ -93,13 +101,17 @@ for (const route of ["/", "/dela/spraklekar"]) {
   const row = englishManifest.rows.find(r => r.id === id)!;
   expect(row).toBeDefined();
   await game.getByRole("button",{name:"Hear the clue"}).click();
-  await game.getByRole("button",{name:row.incorrectKeys[0],exact:true}).click();
-  await expect(game.locator('[aria-label="1 wrong out of 2"]')).toBeVisible();
+  for(const key of row.incorrectKeys){
+   const button=game.getByRole("button",{name:key,exact:true});
+   await button.click();
+   await expect(button).toBeDisabled();
+  }
+  await expect(game.locator('[aria-label*="wrong out of 2"]')).toHaveCount(0);
   for (const letter of row.word.slice(1)) await game.getByRole("button",{name:letter,exact:true}).click();
   const result = page.getByRole("dialog",{name:/GREAT JOB!/});
   await expect(result.getByText(row.word,{exact:true})).toBeVisible();
   await result.getByRole("button",{name:"New word",exact:true}).click();
   await expect(game).not.toHaveAttribute("data-beginner-current-id",id!);
-  await expect(game.locator('[aria-label="0 wrong out of 2"]')).toBeVisible();
+  await expect(game.locator('[aria-label*="wrong out of 2"]')).toHaveCount(0);
  });
 }

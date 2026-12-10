@@ -44,13 +44,12 @@ function BeginnerSoundPlaySession({
   const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
   const level = session?.level ?? "easy";
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
-  const [wrongGuesses, setWrongGuesses] = useState(0);
   const [guessHistory, setGuessHistory] = useState<string[]>([]);
   const playbackToken = useRef(0);
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const newWordUndo = useNewWordUndo<{
-    session: BeginnerSession | null; guessedLetters: Set<string>; wrongGuesses: number;
+    session: BeginnerSession | null; guessedLetters: Set<string>;
     guessHistory: string[]; audioIssue: string;
   }>(language);
   const current = banks && session ? beginnerCurrent(session,banks) : undefined;
@@ -71,7 +70,6 @@ function BeginnerSoundPlaySession({
 
   useEffect(() => {
     setGuessedLetters(new Set());
-    setWrongGuesses(0);
     setGuessHistory([]);
     setAudioIssue("");
     playbackToken.current++;
@@ -89,7 +87,6 @@ function BeginnerSoundPlaySession({
       setSession(beginnerAdvance(session,banks,nextLevel));
     }
     setGuessedLetters(new Set());
-    setWrongGuesses(0);
     setGuessHistory([]);
   };
 
@@ -101,7 +98,6 @@ function BeginnerSoundPlaySession({
       stopBornholmslekSuccessTone();
       setSession(previous.session);
       setGuessedLetters(previous.guessedLetters);
-      setWrongGuesses(previous.wrongGuesses);
       setGuessHistory(previous.guessHistory);
       setAudioIssue(previous.audioIssue);
       return;
@@ -110,7 +106,7 @@ function BeginnerSoundPlaySession({
 
   const handleNewWord = () => {
     newWordUndo.remember({ session, guessedLetters: new Set(guessedLetters),
-      wrongGuesses, guessHistory: [...guessHistory], audioIssue });
+      guessHistory: [...guessHistory], audioIssue });
     next();
   };
 
@@ -126,7 +122,6 @@ function BeginnerSoundPlaySession({
     }
     setGuessedLetters(old => new Set(old).add(letter));
     setGuessHistory(old => [...old, letter]);
-    if (!answer.includes(letter)) setWrongGuesses(count => count + 1);
   }, [answer, won, displayGuesses, choices, muted]);
 
   const undo = useCallback(() => {
@@ -134,8 +129,7 @@ function BeginnerSoundPlaySession({
     const last = guessHistory[guessHistory.length - 1];
     setGuessHistory(old => old.slice(0, -1));
     setGuessedLetters(old => { const updated = new Set(old); updated.delete(last); return updated; });
-    if (!answer.includes(last)) setWrongGuesses(count => Math.max(0, count - 1));
-  }, [won, guessHistory, answer]);
+  }, [won, guessHistory]);
 
   // The ordinary HangmanGame hardware listener intentionally ignores Bornholmslek.
   // Restore the same physical ABC guessing behavior for this beginner activity,
@@ -247,17 +241,13 @@ function BeginnerSoundPlaySession({
 
     <div className="beginner-flower"><div>
       <FlowerDisplay language={language} flowerType={flowerType} potType={potType}
-        wrongGuesses={wrongGuesses} maxWrong={6} gameWon={won} sad={!won && wrongGuesses > 0} scale={1} />
+        wrongGuesses={0} maxWrong={6} gameWon={won} sad={false} scale={1} />
     </div></div>
 
     <div className="flex w-full flex-col items-center">
       <div className="beginner-answer answer-and-mistakes grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-x-2 sm:gap-x-4">
         <div className="col-start-2">
           <WordDisplay language={language} word={answer} guessedLetters={displayGuesses} gameOver={won} />
-        </div>
-        <div className="flex flex-col items-center justify-self-start gap-1 text-xs font-bold text-red-500">
-          <span className="rounded-full bg-red-500 px-3 py-1 text-white">{english ? "WRONG" : "FEL"}</span>
-          <span aria-label={english ? wrongGuesses + " wrong out of 2" : wrongGuesses + " fel av två möjliga"}>{Array.from({length:2}, (_,i) => i < wrongGuesses ? "🔴" : "◯").join(" ")}</span>
         </div>
       </div>
 

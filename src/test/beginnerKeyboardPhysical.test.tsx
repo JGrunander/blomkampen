@@ -21,7 +21,8 @@ vi.mock("@/utils/bornholmslekSuccessTone", () => ({
   stopBornholmslekSuccessTone: vi.fn(),
 }));
 vi.mock("@/components/FlowerDisplay", () => ({
-  default: () => <div data-testid="beginner-flower" />,
+  default: ({ wrongGuesses, sad }: { wrongGuesses: number; sad: boolean }) =>
+    <div data-testid="beginner-flower" data-wrong-guesses={wrongGuesses} data-sad={String(sad)} />,
 }));
 vi.mock("@/components/WordDisplay", () => ({
   default: ({ word, guessedLetters }: { word: string; guessedLetters: Set<string> }) =>
@@ -30,8 +31,8 @@ vi.mock("@/components/WordDisplay", () => ({
     </div>,
 }));
 vi.mock("@/components/Keyboard", () => ({
-  default: ({ visibleLetters, newWordControl }: { visibleLetters: ReadonlySet<string>; newWordControl: ReactNode }) =>
-    <><div data-testid="beginner-keys">{Array.from(visibleLetters).sort().join("")}</div>{newWordControl}</>,
+  default: ({ visibleLetters, guessedLetters, newWordControl }: { visibleLetters: ReadonlySet<string>; guessedLetters: ReadonlySet<string>; newWordControl: ReactNode }) =>
+    <><div data-testid="beginner-keys" data-guessed={Array.from(guessedLetters).sort().join("")}>{Array.from(visibleLetters).sort().join("")}</div>{newWordControl}</>,
 }));
 
 describe("Blomkampen nybörjare – actual beginner page keyboard routing", () => {
@@ -94,9 +95,12 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     const wrong = reviewedSwedishBeginnerBanks.easy[0].incorrectKeys[0];
     expect(wrong).toBeDefined();
     fireEvent.keyDown(window, { key: wrong! });
-    expect(screen.getByLabelText("1 fel av två möjliga")).toBeTruthy();
+    expect(screen.getByTestId("beginner-keys").getAttribute("data-guessed")).toContain(wrong!);
+    expect(screen.getByTestId("beginner-flower").getAttribute("data-wrong-guesses")).toBe("0");
+    expect(screen.getByTestId("beginner-flower").getAttribute("data-sad")).toBe("false");
+    expect(screen.queryByLabelText(/fel av två möjliga/)).toBeNull();
     fireEvent.keyDown(window, { key: "Backspace" });
-    expect(screen.getByLabelText("0 fel av två möjliga")).toBeTruthy();
+    expect(screen.getByTestId("beginner-keys").getAttribute("data-guessed")).not.toContain(wrong!);
     expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
   });
   it("plays one gentle success tone only when the final correct letter is entered", () => {
@@ -175,9 +179,12 @@ describe("English beginner Easy uses the existing shared game", () => {
     fireEvent.click(screen.getByRole("button", { name: "Hear the clue" }));
     expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("bright star"), "en");
     fireEvent.keyDown(window, { key: "Q" });
-    expect(screen.getByLabelText("1 wrong out of 2")).toBeTruthy();
+    expect(screen.getByTestId("beginner-keys").getAttribute("data-guessed")).toContain("Q");
+    expect(screen.getByTestId("beginner-flower").getAttribute("data-wrong-guesses")).toBe("0");
+    expect(screen.getByTestId("beginner-flower").getAttribute("data-sad")).toBe("false");
+    expect(screen.queryByLabelText(/wrong out of 2/)).toBeNull();
     fireEvent.keyDown(window, { key: "Backspace" });
-    expect(screen.getByLabelText("0 wrong out of 2")).toBeTruthy();
+    expect(screen.getByTestId("beginner-keys").getAttribute("data-guessed")).not.toContain("Q");
     fireEvent.click(screen.getByRole("button", { name: "New word" }));
     expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.easy.cat");
     fireEvent.click(screen.getByRole("button", { name: "Undo" }));
