@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { beginnerChoices, beginnerSwedishWords, beginnerCourseDestination, beginnerWords } from "@/content/beginnerWords";
 
@@ -90,5 +91,36 @@ describe("Reviewed English Easy beginner activation", () => {
       expect(keys.every(key => /^[A-Z]$/.test(key))).toBe(true);
       expect(keys.filter(key => !row.word.includes(key))).toEqual([...row.incorrectKeys]);
     }
+  });
+});
+
+
+describe("Beginner production verification trigger", () => {
+  it("runs the existing live deck probe after bank, queue or policy changes on main", () => {
+    const workflow = readFileSync(".github/workflows/sound-play-production.yml", "utf8");
+    const push = workflow.match(/^  push:\n([\s\S]*?)(?=^  workflow_dispatch:)/m)?.[1];
+    expect(push).toBeDefined();
+    expect(push).toMatch(/^    branches: \[main\]$/m);
+    expect(push).toMatch(/^    paths:$/m);
+    const paths = [...(push ?? "").matchAll(/^      - '([^']+)'$/gm)].map(match => match[1]);
+    expect(new Set(paths).size).toBe(paths.length);
+    for (const dependency of [
+      "src/content/beginnerSwedishReviewed.json",
+      "src/content/beginnerEnglishReviewed.json",
+      "src/content/beginnerEnglishMediumReviewed.json",
+      "src/content/beginnerWords.ts",
+      "src/content/beginnerEnglishDraft.ts",
+      "src/content/beginnerSwedishReviewed.ts",
+      "src/content/beginnerEnglishReviewed.ts",
+      "src/content/beginnerThreeLevelPolicy.ts",
+      "src/content/beginnerSession.ts",
+      "src/pages/BeginnerSoundPlay.tsx",
+      "e2e/svBeginnerActivation.spec.ts",
+      ".github/workflows/sound-play-production.yml"
+    ]) {
+      expect(paths, "Missing production verification trigger: " + dependency).toContain(dependency);
+    }
+    expect(workflow).toMatch(/^  workflow_dispatch:$/m);
+    expect(workflow).toMatch(/node scripts\/verify-production\.cjs "\$GITHUB_SHA"[^\n]*e2e\/svBeginnerActivation\.spec\.ts/);
   });
 });
