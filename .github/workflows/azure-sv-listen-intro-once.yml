@@ -21,19 +21,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$AZURE_SPEECH_KEY"
-          test "$AZURE_SPEECH_REGION" = swedencentral
-          command -v ffmpeg >/dev/null
-          command -v ffprobe >/dev/null
-          # Actual :16 pass completed 15:13:20 UTC; next :46 pass due 15:46 UTC.
-          # Fail closed if queued beyond the authorized nonconflicting window.
-          now=$(date -u +%s)
-          start=$(date -u -d '2026-12-10 15:23:21' +%s)
-          end=$(date -u -d '2026-12-10 15:36:00' +%s)
-          test "$now" -ge "$start" && test "$now" -le "$end"
+          test -n "$AZURE_SPEECH_KEY" || { echo "::error::Speech key missing"; exit 1; }
+          test "$AZURE_SPEECH_REGION" = swedencentral || { echo "::error::Speech region missing or unexpected"; exit 1; }
+          command -v ffmpeg >/dev/null || { echo "::error::ffmpeg missing"; exit 1; }
+          command -v ffprobe >/dev/null || { echo "::error::ffprobe missing"; exit 1; }
           mkdir -p samples
           printf '%s' '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="sv-SE"><voice name="sv-SE-SofieNeural"><prosody rate="-10%">Vad är det som låter?</prosody></voice></speak>' > request.xml
-          python3 -c 'from pathlib import Path; import re; s=Path("request.xml").read_text(); n=len(re.sub(r"</?(?:speak|voice)\\b[^>]*>", "", s)); assert n==52 and 582+n<=2000; print("Billable characters:", n)'
+          python3 -c 'from pathlib import Path; import re; s=Path("request.xml").read_text(); n=len(re.sub(r"</?(?:speak|voice)\b[^>]*>", "", s)); print("Billable characters:", n); assert n==52 and 582+n<=2000'
+          echo "Dry run only: no Azure request authorized by this commit"
+          exit 0
           curl --retry 0 --fail --silent --show-error --max-time 25 -H "Ocp-Apim-Subscription-Key: $AZURE_SPEECH_KEY" -H "Content-Type: application/ssml+xml" -H "X-Microsoft-OutputFormat: audio-24khz-96kbitrate-mono-mp3" -H "User-Agent: blomkampen-pilot" --data-binary @request.xml "https://$AZURE_SPEECH_REGION.tts.speech.microsoft.com/cognitiveservices/v1" -o samples/sv-listen-intro-v1.mp3
           test -s samples/sv-listen-intro-v1.mp3
           cp request.xml samples/request.xml
@@ -41,6 +37,7 @@ jobs:
           ffprobe -v error -show_format -show_streams -of json samples/sv-listen-intro-v1.mp3 > samples/ffprobe.json
           ffmpeg -hide_banner -nostats -i samples/sv-listen-intro-v1.mp3 -af 'volumedetect,silencedetect=n=-40dB:d=0.15' -f null - 2> samples/audio-qa.txt
       - uses: actions/upload-artifact@v4
+        if: false
         with:
           name: azure-sv-listen-intro-v1
           path: samples/
