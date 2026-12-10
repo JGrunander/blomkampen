@@ -15,7 +15,7 @@
     "method": "Source inspection: objectSoundRounds sets stage listen; SwedishSoundPlay oral=true for sv, firstInstruction uses questionForSoundRound; soundRoundStage maps listen to first Swedish question. Verify runtime separately."
   },
   "costGate": {
-    "status": "stopped-preflight-failed-no-retry",
+    "status": "dry-run-tooling-repair-pending",
     "resourceSku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
@@ -43,12 +43,12 @@
       "actualCost": null,
       "runId": 48580000149,
       "jobId": 149270829676,
-      "requestEvidence": "Failed before successful local character-count print preceding curl; no synthesis request evidenced and no artifact. Actual Azure billing not independently readable."
+      "requestEvidence": "Run 48580000149 stopped before curl. Dry run 48582348517 explicitly failed because ffmpeg missing; no synthesis request. Corrected regex verified locally: 52 estimated billable characters, 182 full SSML characters (conservative combined upper bound 764 including prior estimate). Actual billing not readable."
     },
     "lastCheck": {
       "date": "2026-12-10",
       "actualSkuVerified": false,
-      "reason": "User-approved exception to unknown SKU and quota. Public pricing reference checked; standard neural estimated USD 15/M characters (Central US, actual region/account not verified).",
+      "reason": "Dry-run repair only; no external synthesis. :16 job finished 16:14:07 UTC; next :46 and drift watch proximity prevented immediate synthesis.",
       "ttsRequestsVerifiedThisPass": 0,
       "sttRequestsThisPass": 0
     }
@@ -67,7 +67,7 @@
       },
       "candidate": null,
       "voice": "sv-SE-SofieNeural",
-      "status": "failed-local-preflight-no-audio",
+      "status": "dry-run-tooling-repair-pending",
       "qa": {
         "textMatch": null,
         "volume": null,
@@ -77,13 +77,14 @@
         "nativeListening": null,
         "devicePlayback": null
       },
-      "next": "Paused per no-retry rule. Before another explicitly approved attempt, fix regex escaping (use exact SSML body character count or correct XML parser) and label individual preflight checks to isolate exit 1. Do not edit the existing triggering workflow or retry without approval.",
+      "next": "Verify dry-run commit 82a6d553bd676fd35a167b177f79dfa7c6c113cd; if passed, re-check actual job windows, pricing and absence of any prior request, then enable exactly one approved synthesis attempt. Never retry a submitted synthesis.",
       "proposedRate": "-10%",
       "proposedSsml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"sv-SE\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad är det som låter?</prosody></voice></speak>",
       "plannedBillableCharacters": 52,
       "workflowCommit": "2e8e677b015b8dfb305eb5da3081a149b8c12dfb",
-      "qaFailure": "GitHub job exit 1 before billable-count output; exact preflight test not identified. Workflow also contains over-escaped regex boundary. No artifact.",
-      "workflowRun": 48580000149
+      "qaFailure": "Dry run 48582348517: ffmpeg missing on ubuntu-latest (26.04). Pinned 24.04 and added conditional ffmpeg installation, retaining no-synthesis guard.",
+      "workflowRun": 48580000149,
+      "dryRunRepairCommit": "82a6d553bd676fd35a167b177f79dfa7c6c113cd"
     }
   ],
   "excluded": [
