@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "scope": {
     "language": "sv",
     "mode": "listen",
@@ -15,7 +15,7 @@
     "method": "Source inspection: objectSoundRounds sets stage listen; SwedishSoundPlay oral=true for sv, firstInstruction uses questionForSoundRound; soundRoundStage maps listen to first Swedish question. Verify runtime separately."
   },
   "costGate": {
-    "status": "dry-run-tooling-repair-pending",
+    "status": "single-probe-push-pending",
     "resourceSku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
@@ -30,9 +30,9 @@
       "allowUnknownSku": true,
       "allowUnknownRemainingQuota": true,
       "noRetry": true,
-      "consumed": false,
+      "consumed": null,
       "submitted": true,
-      "commit": "2e8e677b015b8dfb305eb5da3081a149b8c12dfb",
+      "commit": "4bd02c633315893a828a82c9fb02877170226271",
       "workflow": ".github/workflows/azure-sv-listen-intro-once.yml",
       "authorizedTotalBillableCharacters": 2000,
       "priorPilotEstimatedBillableCharacters": 582,
@@ -41,15 +41,15 @@
       "publicRateEstimateUSDPerMillion": 15,
       "estimatedRequestUSD": 0.00078,
       "actualCost": null,
-      "runId": 48580000149,
-      "jobId": 149270829676,
-      "requestEvidence": "Run 48580000149 stopped before curl. Dry run 48582348517 explicitly failed because ffmpeg missing; no synthesis request. Corrected regex verified locally: 52 estimated billable characters, 182 full SSML characters (conservative combined upper bound 764 including prior estimate). Actual billing not readable."
+      "runId": null,
+      "jobId": null,
+      "requestEvidence": "Dry run 48591706313 succeeded (52 chars, FFmpeg and ffprobe present, no curl). Prior failed run stopped before curl. One authorized push made, actual Azure submission not yet known. Never submit another while pending or after curl."
     },
     "lastCheck": {
       "date": "2026-12-10",
       "actualSkuVerified": false,
-      "reason": "Dry-run repair only; no external synthesis. :16 job finished 16:14:07 UTC; next :46 and drift watch proximity prevented immediate synthesis.",
-      "ttsRequestsVerifiedThisPass": 0,
+      "reason": "User-approved one-request exception; public estimate USD 15 per million (USD 0.00078 for 52 characters), actual price unknown. :16 task completed at 17:15:56 UTC; :46 next 17:46 UTC, prior task complete. Runner guard 17:26–17:36 UTC; exact commit-message gate, attempt 1 only, no retries.",
+      "ttsRequestsVerifiedThisPass": null,
       "sttRequestsThisPass": 0
     }
   },
@@ -67,7 +67,7 @@
       },
       "candidate": null,
       "voice": "sv-SE-SofieNeural",
-      "status": "dry-run-tooling-repair-pending",
+      "status": "single-probe-push-pending",
       "qa": {
         "textMatch": null,
         "volume": null,
@@ -77,13 +77,13 @@
         "nativeListening": null,
         "devicePlayback": null
       },
-      "next": "Verify dry-run commit 82a6d553bd676fd35a167b177f79dfa7c6c113cd; if passed, re-check actual job windows, pricing and absence of any prior request, then enable exactly one approved synthesis attempt. Never retry a submitted synthesis.",
+      "next": "Fetch push workflow runs for exact workflowCommit, inspect log for submission and artifact. Do not generate again while pending. If artifact exists, validate and share; pause. If stopped before curl, report evidence and assess safe next action without duplicate submission.",
       "proposedRate": "-10%",
       "proposedSsml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"sv-SE\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad är det som låter?</prosody></voice></speak>",
       "plannedBillableCharacters": 52,
-      "workflowCommit": "2e8e677b015b8dfb305eb5da3081a149b8c12dfb",
+      "workflowCommit": "4bd02c633315893a828a82c9fb02877170226271",
       "qaFailure": "Dry run 48582348517: ffmpeg missing on ubuntu-latest (26.04). Pinned 24.04 and added conditional ffmpeg installation, retaining no-synthesis guard.",
-      "workflowRun": 48580000149,
+      "workflowRun": null,
       "dryRunRepairCommit": "82a6d553bd676fd35a167b177f79dfa7c6c113cd"
     }
   ],
