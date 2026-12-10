@@ -28,8 +28,10 @@ function take(bag:BeginnerBag,bank:readonly BeginnerRound[],last:string|null,ran
    const [index]=deferred.splice(ready,1);
    return {bag:{order,next,deferred} as BeginnerBag,index,skipped:postponed};
   }
+  // A deferred occurrence belongs to its previous bag. Every new bag must
+  // still contain all 50 targets; excluding a deferred index loses a turn.
   if(next===order.length){
-   order=shuffle(bank.length,random).filter(index=>!deferred.includes(index));
+   order=shuffle(bank.length,random);
    next=0;
   }
   if(!order.length)throw new Error("Cannot select a distinct beginner target");
@@ -40,7 +42,7 @@ function take(bag:BeginnerBag,bank:readonly BeginnerRound[],last:string|null,ran
     // The last word of this bag is the previous level's displayed word.
     // Defer it to the next safe turn. Never silently consume/drop it.
     deferred.push(order[next]);
-    order=shuffle(bank.length,random).filter(index=>!deferred.includes(index));
+    order=shuffle(bank.length,random);
     next=0;
     postponed++;
     continue;

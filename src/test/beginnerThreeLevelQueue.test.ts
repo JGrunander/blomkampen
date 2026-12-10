@@ -61,6 +61,39 @@ describe("Beginner three-level queue",()=>{
   expect(beginnerCurrent(after,banks).word).toBe(word);
   expect(after.bags.medium.deferred).toEqual([]);
  });
+ it("does not lose an occurrence in the next full bag when a level boundary defers a target",()=>{
+  const banks=mockBanks(true);
+  const initial=newBeginnerSession(banks,()=>0.17);
+  const word=banks.easy[0].word;
+  const overlap=banks.medium.findIndex(row=>row.word===word);
+  const order=[...banks.medium.keys()].filter(index=>index!==overlap).concat(overlap);
+  const forced={...initial,level:"easy" as const,current:0,
+    bags:{...initial.bags,medium:{order,next:49}}};
+  let state=beginnerAdvance(forced,banks,"medium",()=>0.17);
+  expect(beginnerCurrent(state,banks).word).not.toBe(word);
+  expect(state.bags.medium.deferred).toEqual([overlap]);
+  expect(state.bags.medium.order).toHaveLength(50);
+  expect(new Set(state.bags.medium.order).size).toBe(50);
+  const seen=new Set([beginnerCurrent(state,banks).word]);
+  const after=beginnerAdvance(state,banks,"medium",()=>0.17);
+  expect(beginnerCurrent(after,banks).word).toBe(word);
+  expect(after.bags.medium.deferred).toEqual([]);
+  expect(after.bags.medium.next).toBe(state.bags.medium.next);
+  state=after;
+  for(let n=1;n<50;n++){
+   const prior=beginnerCurrent(state,banks).word;
+   state=beginnerAdvance(state,banks,"medium",()=>0.17);
+   const target=beginnerCurrent(state,banks).word;
+   expect(target).not.toBe(prior);
+   expect(seen.has(target)).toBe(false);
+   seen.add(target);
+   expect(state.bags.medium.next).toBe(n+1);
+   expect(state.bags.easy).toBe(forced.bags.easy);
+   expect(state.bags.hard).toBe(forced.bags.hard);
+  }
+  expect(seen.size).toBe(50);
+  expect(seen.has(word)).toBe(true);
+ });
  it("each bag consumes targets without replacement during an uninterrupted cycle",()=>{
   const banks=mockBanks(true);
   let state=newBeginnerSession(banks,()=>0.17);
