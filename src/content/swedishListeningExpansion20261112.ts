@@ -2214,7 +2214,7 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
   // Reviewed source soundplay.sv.syllables.candidate.347
   ["adventsljusstake",5,"ad|vents|ljus|sta|ke"],
   // Reviewed source soundplay.sv.syllables.candidate.348
-  ["glasskiosk",2,"glass|kiosk"],
+  ["glassbåt",2,"glass|båt"],
   // Reviewed source soundplay.sv.syllables.candidate.349
   ["brandstation",3,"brand|sta|tion"],
   // Reviewed source soundplay.sv.syllables.candidate.350

@@ -58,6 +58,18 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
     expect(shown?.exactBreaks).toBe(true);
   });
 
+  it("uses the unambiguous two-beat glassbåt replacement without changing the existing task ID", () => {
+    const rows = tapRounds("syllables");
+    const round = rows.find(row => row[3]?.oralTaskId === "soundplay.sv.syllables.candidate.348");
+    expect(rows.filter(row => row[3]?.oralTaskId === "soundplay.sv.syllables.candidate.348")).toHaveLength(1);
+    expect(round?.[0]).toBe("glassbåt.");
+    expect(round?.[1]).toBe("2");
+    expect(rows.some(row => row[0] === "glasskiosk.")).toBe(false);
+    const shown = soundTapReveal(makeRound("glassbåt", 2, "syllables"), "sv");
+    expect(shown?.exactBreaks).toBe(true);
+    expect(shown?.parts).toEqual(["glass", "båt"]);
+  });
+
   it("does not invent visually misleading clap boundaries for an unknown source", () => {
     const shown = soundTapReveal(makeRound("främmandestavelseord", 4, "syllables"), "sv");
     expect(shown?.parts).toEqual(["främmandestavelseord"]);
