@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "scope": {
+    "language": "sv",
+    "mode": "listen",
+    "only": "initial spoken question",
+    "effectSounds": false,
+    "otherSpeech": false
+  },
+  "sourceMainSha": "e107d86a562c9443baa0ac4997a39edc8df14eff",
+  "inventory": {
+    "uniqueSpokenQuestions": 1,
+    "activeSoundConcepts": 19,
+    "excludedSoundConcepts": 4,
+    "method": "Source inspection: objectSoundRounds sets stage listen; SwedishSoundPlay oral=true for sv, firstInstruction uses questionForSoundRound; soundRoundStage maps listen to first Swedish question. Verify runtime separately."
+  },
+  "costGate": {
+    "status": "blocked-unverified",
+    "resourceSku": null,
+    "remainingTtsCharacters": null,
+    "remainingSttSeconds": null,
+    "ttsRequestsThisPass": 0,
+    "sttRequestsThisPass": 0,
+    "requireFreshResourceSkuAndBothRemainingQuotasBeforeEachBatch": true,
+    "noPaidRequests": true,
+    "includeBillableSsmlAndRetries": true
+  },
+  "items": [
+    {
+      "id": "sv-listen-intro-v1",
+      "text": "Vad är det som låter?",
+      "characters": 21,
+      "original": {
+        "kind": "browser-tts",
+        "call": "speakText(question, language)",
+        "source": "src/pages/SwedishSoundPlay.tsx",
+        "copySource": "src/content/soundPlayQuestionCopy.ts",
+        "preserve": true
+      },
+      "candidate": null,
+      "voice": null,
+      "status": "blocked-quota",
+      "qa": {
+        "textMatch": null,
+        "volume": null,
+        "tempo": null,
+        "pauses": null,
+        "clipping": null,
+        "nativeListening": null,
+        "devicePlayback": null
+      },
+      "next": "Verify actual Azure resource SKU and both free remaining quotas, then generate one Swedish neural candidate; verify audio and preserve original fallback in separate PR. No main before approval."
+    }
+  ],
+  "excluded": [
+    "Visible help: Lyssna på ljudet. Välj bilden som passar.",
+    "Raw round copy: Vad hör du? (not selected for spoken intro in current Swedish runtime)",
+    "All effect sounds",
+    "Other speech and categories"
+  ],
+  "priorPilot": {
+    "workflowRun": 48525413132,
+    "scope": "16 broad sample files, not this exact question",
+    "quotaGuardInWorkflow": false,
+    "reuseWorkflowUnchanged": false
+  },
+  "release": {
+    "mainChanged": false,
+    "approved": false,
+    "verifiedPlayable": 0
+  }
+}
