@@ -1,73 +1,114 @@
-name: Cloudflare image pilot preflight
+name: Cloudflare image pilot (one authorized inference)
 on:
   push:
     branches: [ai/cloudflare-image-pilot]
     paths:
       - '.github/workflows/cloudflare-image-pilot.yml'
-  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: cloudflare-image-pilot
   cancel-in-progress: false
 jobs:
-  usage:
-    if: github.ref == 'refs/heads/ai/cloudflare-image-pilot'
+  pilot:
+    if: github.ref == 'refs/heads/ai/cloudflare-image-pilot' && github.run_attempt == 1 && github.event.head_commit.message == 'Run authorized single Cloudflare pilot v1'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
-      - name: Read account-wide UTC-day usage (no inference)
+      - uses: actions/checkout@v4
+      - name: Install image decoder before inference
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Generate exactly one 512px illustration
         env:
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CF_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
         run: |
           python3 - <<'PY'
-          import datetime, json, math, os, re, urllib.request, urllib.error
-          account = os.environ.get("CF_ACCOUNT", "")
-          token = os.environ.get("CF_TOKEN", "")
+          import base64, hashlib, io, json, os, pathlib, re, secrets, urllib.request, urllib.error
+          from PIL import Image
+          out = pathlib.Path("pilot-report")
+          out.mkdir(exist_ok=True)
+          account, token = os.environ.get("CF_ACCOUNT", ""), os.environ.get("CF_TOKEN", "")
           if not re.fullmatch(r"[a-fA-F0-9]{32}", account) or not token:
-              raise SystemExit("BLOCKED: account ID or API token missing")
-          day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-          # One aggregate, all models and sources, no dimension grouping.
-          query = '{ viewer { accounts(filter: {accountTag: "' + account + '"}) { aiInferenceAdaptiveGroups(limit: 1, filter: {date: "' + day + '"}) { count sum { totalNeurons } } } } }'
-          req = urllib.request.Request("https://api.cloudflare.com/client/v4/graphql",
-              data=json.dumps({"query":query}).encode(),
-              headers={"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              raise SystemExit("BLOCKED before inference: missing account ID or token")
+          ref_path = "src/assets/bornholmslek/bildbank/spraklekar-dog.webp"
+          expected = "13b7f8f9203f5684356ceda686e3faac69b24aa7"
+          raw = pathlib.Path(ref_path).read_bytes()
+          blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+          if blob != expected:
+              raise SystemExit("BLOCKED before inference: reference changed")
+          with Image.open(io.BytesIO(raw)) as im:
+              im.load()
+              im = im.convert("RGB")
+              im.thumbnail((480,480), Image.Resampling.LANCZOS)
+              if not (0 < im.width < 512 and 0 < im.height < 512):
+                  raise SystemExit("BLOCKED before inference: invalid reference dimensions")
+              ref = io.BytesIO()
+              im.save(ref, format="PNG")
+              ref_dims = list(im.size)
+          (out / "reference.png").write_bytes(ref.getvalue())
+          model = "@cf/black-forest-labs/flux-2-klein-4b"
+          prompt = ("Create one educational illustration of a sitting domestic cat, using input image 0 solely as the illustration style reference. "
+                    "Match its warm matte natural colors, gentle hand-painted texture, soft contours, proportions, and child-friendly visual language. "
+                    "Show the complete recognizable cat centered with even margins on a perfectly pure white #FFFFFF background, unlike the cream reference background. "
+                    "No text, border, watermark, extra objects, decorative elements or distracting cast shadows. Square composition.")
+          seed = 261210
+          boundary = "pilot-" + secrets.token_hex(16)
+          body = bytearray()
+          for name, value in {"prompt":prompt,"width":"512","height":"512","seed":str(seed)}.items():
+              body.extend(("--"+boundary+"\r\nContent-Disposition: form-data; name=\""+name+"\"\r\n\r\n"+value+"\r\n").encode())
+          body.extend(("--"+boundary+"\r\nContent-Disposition: form-data; name=\"input_image_0\"; filename=\"reference.png\"\r\nContent-Type: image/png\r\n\r\n").encode())
+          body.extend(ref.getvalue())
+          body.extend(("\r\n--"+boundary+"--\r\n").encode())
+          report = {"model":model,"reference_path":ref_path,"reference_blob_sha":blob,"reference_dimensions":ref_dims,"output_dimensions_requested":[512,512],"prompt":prompt,"seed":seed,"nominal_neurons":31.42,"nominal_usd_if_fully_billable":0.000346,"approval":"one test only; style not approved","run_id":os.environ.get("GITHUB_RUN_ID"),"state":"request_started_no_retry"}
+          def save():
+              (out/"report.json").write_text(json.dumps(report,indent=2))
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          req = urllib.request.Request("https://api.cloudflare.com/client/v4/accounts/"+account+"/ai/run/"+model,data=bytes(body),headers={"Authorization":"Bearer "+token,"Content-Type":"multipart/form-data; boundary="+boundary},method="POST")
+          save()
+          print("PILOT_INFERENCE_ATTEMPT_STARTED", flush=True)
           try:
-              with urllib.request.urlopen(req, timeout=20) as res:
-                  data = json.load(res)
+              with urllib.request.build_opener(NoRedirect()).open(req,timeout=100) as res:
+                  payload = res.read(10_000_001)
+                  content_type = res.headers.get("Content-Type","")
+                  report["http_status"] = res.status
+              if len(payload)>10_000_000:
+                  raise ValueError("response too large")
+              if content_type.startswith("image/"):
+                  image_bytes = payload
+              else:
+                  data = json.loads(payload)
+                  if not isinstance(data,dict) or data.get("success") is False:
+                      raise ValueError("API reported failure")
+                  result = data.get("result",data)
+                  image_bytes = base64.b64decode(result["image"],validate=True)
+              with Image.open(io.BytesIO(image_bytes)) as im:
+                  im.load()
+                  if im.size != (512,512):
+                      raise ValueError("unexpected output dimensions")
+                  rgb = im.convert("RGB")
+                  rgb.save(out/"cloudflare-pilot.webp",format="WEBP",lossless=True)
+                  rgb.save(out/"cloudflare-pilot.png",format="PNG")
+                  corners=[rgb.getpixel(p) for p in [(0,0),(511,0),(0,511),(511,511)]]
+                  report.update(state="image_saved_pending_visual_approval",output_dimensions=list(rgb.size),corner_rgb=corners)
+              save()
+              print("PILOT_IMAGE_SAVED")
           except urllib.error.HTTPError as e:
-              raise SystemExit(f"BLOCKED: analytics HTTP {e.code}; check Account Analytics Read permission")
-          if data.get("errors"):
-              # Avoid printing account IDs, raw response or secrets.
-              raise SystemExit("BLOCKED: analytics GraphQL returned errors; check Account Analytics Read and dataset schema")
-          accounts = data["data"]["viewer"]["accounts"]
-          if len(accounts) != 1:
-              raise SystemExit("BLOCKED: account analytics scope not verified")
-          rows = accounts[0]["aiInferenceAdaptiveGroups"]
-          if not isinstance(rows, list) or len(rows) != 1:
-              raise SystemExit("BLOCKED: no unambiguous aggregate; empty is not assumed to be zero")
-          n = rows[0]["sum"]["totalNeurons"]
-          if not isinstance(n, (int,float)) or not math.isfinite(n) or n < 0:
-              raise SystemExit("BLOCKED: invalid usage")
-          # One <512x512 reference, one 512x512 output; documented 5.37+26.05 neurons.
-          # 256 reserved, more than eight times nominal.
-          reserve = 256
-          result = {"utc_day":day,"reported_neurons":n,"reserve_neurons":reserve,
-                    "within_reported_8000_ceiling": math.ceil(n)+reserve <= 8000,
-                    "inference_performed":False,
-                    "note":"Adaptive analytics is not an authoritative real-time balance. Paid-account inference remains disabled until safe isolation is established."}
-          print(json.dumps(result))
-          os.makedirs("pilot-report",exist_ok=True)
-          with open("pilot-report/preflight.json","w") as f: json.dump(result,f,indent=2)
-          if not result["within_reported_8000_ceiling"]:
-              raise SystemExit("BLOCKED: reported usage plus reserve exceeds 8000")
+              report.update(state="http_error_no_retry",http_status=e.code)
+              save()
+              raise SystemExit(f"Inference returned HTTP {e.code}; no retry")
+          except Exception as e:
+              report.update(state="uncertain_or_invalid_result_no_retry",error_type=type(e).__name__)
+              save()
+              raise SystemExit("Inference result uncertain or invalid; no retry")
           PY
-      - name: Upload preflight evidence
+      - name: Upload isolated pilot evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cloudflare-image-preflight
-          path: pilot-report/preflight.json
-          if-no-files-found: ignore
-          retention-days: 7
+          name: cloudflare-image-pilot-v1
+          path: pilot-report/
+          if-no-files-found: warn
+          retention-days: 30
