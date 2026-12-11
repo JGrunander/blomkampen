@@ -180,7 +180,7 @@ function BeginnerSoundPlaySession({
 
   const hear = useCallback(() => playText(current?.clue ?? "", english ? "The clue could not be read aloud. Read the text and try again." : "Ledtråden kunde inte läsas upp. Läs texten och försök igen."), [current, playText, english]);
   const hearAnswer = () => {
-    if (won) playText(answer, english ? "The word could not be read aloud. Try again." : "Ordet kunde inte läsas upp. Försök igen.");
+    if (won) playText(current?.spokenAnswer ?? answer, english ? "The word could not be read aloud. Try again." : "Ordet kunde inte läsas upp. Försök igen.");
   };
 
   // A new word should speak automatically. Changing mute preferences must

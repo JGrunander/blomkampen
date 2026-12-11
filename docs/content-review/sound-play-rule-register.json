@@ -490,7 +490,7 @@
       "language": "en",
       "mode": "beginner",
       "goal": 150,
-      "sourceFormat": "50 existing three-letter word/clue candidates; reviewed independent Easy manifest with stable IDs and exact two distractors",
+      "sourceFormat": "50 existing Easy targets; 50 reused Medium targets from #168 overlay with individual contrast review and explicit spokenAnswer. Independent manifests.",
       "referenceId": "beginner.en.easy.sun",
       "referenceRow": {
         "id": "beginner.en.easy.sun",
@@ -505,21 +505,21 @@
       "sourcePath": "src/content/beginnerEnglishDraft.ts",
       "bankPath": "src/content/beginnerEnglishReviewed.json",
       "baseBank": "src/content/beginnerWords.ts",
-      "answerRule": "3 distinct A-Z letters, Easy prefilled first, two clearly unrelated distractors. No Medium/Hard until independently reviewed.",
+      "answerRule": "3 distinct A-Z letters, Easy prefilled first and existing distractors; Medium starts empty with two clearly unrelated reviewed distractors; Hard inactive until separately reviewed.",
       "answerOptions": "Existing shared ABC keyboard; five allowed keys; wrong feedback, undo, result and next.",
       "assets": "Shared flower and controls; English TTS via existing speechHelper; no new clips/images.",
       "menuQueue": "SoundPlayModePicker, WholeGameSearch, beginnerCourseDestination, BeginnerSoundPlay on / and /dela/spraklekar; shuffled without replacement.",
-      "facit": "src/content/beginnerEnglishReviewed.ts and beginnerThreeLevelPolicy.ts",
+      "facit": "src/content/beginnerEnglishReviewed.ts and beginnerThreeLevelPolicy.ts; Medium manifest src/content/beginnerEnglishMediumReviewed.json (source #168).",
       "tests": [
         "src/test/beginnerWords.test.ts",
         "src/test/beginnerKeyboardPhysical.test.tsx",
         "src/test/newWordUndo.test.tsx",
         "e2e/svBeginnerActivation.spec.ts"
       ],
-      "status": "Candidate: 50 previously authored English Easy words individually AI reviewed, 16 clues clarified, 0 newly authored targets. Candidate required QA and production verification pending; Medium/Hard and acoustic/physical iPad open.",
-      "runtimeCountAtBase": 0,
+      "status": "Candidate: 50 existing Easy preserved; 50 previously authored Medium targets proposed for activation; no new authoring. Exact QA, rendered glyphs, actual voice and physical iPad pending. Hard inactive.",
+      "runtimeCountAtBase": 50,
       "expectedNewIds": 50,
-      "baseSha": "0cd7593b90e2ab2250ef83b05a1ccb2f83c4b680"
+      "baseSha": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251"
     }
   ]
 }
