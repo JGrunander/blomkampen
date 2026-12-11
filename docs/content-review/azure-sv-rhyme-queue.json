@@ -31,7 +31,7 @@
     "sku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
-    "ttsRequests": 300,
+    "ttsRequests": 311,
     "sttRequests": 0,
     "priorListenExceptionApplies": false,
     "requireVerifiedFreeQuotaBeforeEveryBatch": false,
@@ -44,7 +44,7 @@
     "ledger": "docs/content-review/azure-tts-budget-ledger.json"
   },
   "qa": {
-    "status": "298-unique-produced",
+    "status": "309-unique-produced-integration-pending",
     "voice": "sv-SE-SofieNeural",
     "suggestedRate": "-10%",
     "check": [
@@ -57,10 +57,14 @@
     ],
     "preserveBrowserTts": true,
     "mergeBeforeApproval": false,
-    "generated": 298,
-    "technicalPass": 298,
-    "orderedAwaitingArtifact": 11,
-    "pronunciationFeedback": "Short stressed vowels and long doubled consonants: flag for auditory review; brygga targeted IPA, not mass regeneration."
+    "generated": 309,
+    "technicalPass": 309,
+    "orderedAwaitingArtifact": 0,
+    "pronunciationFeedback": "Short stressed vowels and long doubled consonants: flag for auditory review; brygga targeted IPA, not mass regeneration.",
+    "eligiblePrivateStaging": 307,
+    "heldPronunciationReview": 2,
+    "integrated": 0,
+    "productionVerified": 0
   },
   "entries": [
     {
@@ -99,7 +103,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-002",
@@ -137,7 +141,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-003",
@@ -174,7 +178,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-004",
@@ -288,7 +292,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-007",
@@ -326,7 +330,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 163
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-008",
@@ -413,7 +417,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-010",
@@ -528,7 +532,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-013",
@@ -572,7 +576,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-014",
@@ -650,7 +654,7 @@
         "submittedRawSsmlCodepoints": 167,
         "revisionRawSsmlCodepoints": 214
       },
-      "nextStep": "Listen to v2 pronunciation before replacement; preserve rejected v1 and original.",
+      "nextStep": "Hold brygga until pronunciation review; rejected original must never publish.",
       "revisionCandidate": {
         "file": "sv-rhyme-015-v2.mp3",
         "batchId": "sv-rhyme-batch-004",
@@ -739,7 +743,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-018",
@@ -776,7 +780,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-019",
@@ -851,7 +855,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-021",
@@ -925,7 +929,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-023",
@@ -965,7 +969,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-024",
@@ -1005,7 +1009,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-025",
@@ -1045,7 +1049,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-026",
@@ -1119,7 +1123,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-028",
@@ -1193,7 +1197,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-030",
@@ -1230,7 +1234,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-031",
@@ -1272,7 +1276,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-032",
@@ -1346,7 +1350,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-034",
@@ -1390,7 +1394,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-035",
@@ -1431,7 +1435,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-036",
@@ -1468,7 +1472,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-037",
@@ -1505,7 +1509,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-038",
@@ -1546,7 +1550,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 169
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-039",
@@ -1584,7 +1588,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-040",
@@ -1625,7 +1629,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-041",
@@ -1745,7 +1749,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-044",
@@ -1828,7 +1832,7 @@
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-046",
@@ -1865,7 +1869,7 @@
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-047",
@@ -1901,7 +1905,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-048",
@@ -1981,7 +1985,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-050",
@@ -2017,7 +2021,7 @@
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-051",
@@ -2053,7 +2057,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-052",
@@ -2139,7 +2143,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-054",
@@ -2351,7 +2355,7 @@
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-059",
@@ -2387,7 +2391,7 @@
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-060",
@@ -2423,7 +2427,7 @@
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-061",
@@ -2459,7 +2463,7 @@
         "estimatedConservativeCharacters": 41,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-062",
@@ -2498,7 +2502,7 @@
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-063",
@@ -2537,7 +2541,7 @@
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-064",
@@ -2613,7 +2617,7 @@
         "estimatedConservativeCharacters": 41,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-066",
@@ -2649,7 +2653,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-067",
@@ -2729,7 +2733,7 @@
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-069",
@@ -2772,7 +2776,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-070",
@@ -2942,7 +2946,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-074",
@@ -3024,7 +3028,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-076",
@@ -3104,7 +3108,7 @@
         "estimatedConservativeCharacters": 39,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-078",
@@ -3184,7 +3188,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-080",
@@ -3223,7 +3227,7 @@
         "estimatedConservativeCharacters": 40,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-081",
@@ -3259,7 +3263,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-082",
@@ -3300,7 +3304,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-083",
@@ -3426,7 +3430,7 @@
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-086",
@@ -3462,7 +3466,7 @@
         "estimatedConservativeCharacters": 39,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-087",
@@ -3499,7 +3503,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-088",
@@ -3585,7 +3589,7 @@
         "estimatedConservativeCharacters": 33,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-090",
@@ -3622,7 +3626,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-091",
@@ -3658,7 +3662,7 @@
         "estimatedConservativeCharacters": 39,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-092",
@@ -3694,7 +3698,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-093",
@@ -3730,7 +3734,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-094",
@@ -3766,7 +3770,7 @@
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-095",
@@ -3802,7 +3806,7 @@
         "estimatedConservativeCharacters": 39,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-096",
@@ -3841,7 +3845,7 @@
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-097",
@@ -3879,7 +3883,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-098",
@@ -3962,7 +3966,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-100",
@@ -3998,7 +4002,7 @@
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-101",
@@ -4256,7 +4260,7 @@
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-107",
@@ -4292,7 +4296,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-108",
@@ -4328,7 +4332,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-109",
@@ -4364,7 +4368,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-110",
@@ -4401,7 +4405,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-111",
@@ -4527,7 +4531,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-114",
@@ -4564,7 +4568,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-115",
@@ -4603,7 +4607,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-116",
@@ -4683,7 +4687,7 @@
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-118",
@@ -4764,7 +4768,7 @@
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-120",
@@ -4800,7 +4804,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-121",
@@ -4884,7 +4888,7 @@
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-123",
@@ -4922,7 +4926,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -5004,7 +5008,7 @@
         "reservedRawSsmlCodepoints": 167,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -5168,7 +5172,7 @@
         "reservedRawSsmlCodepoints": 164,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -5212,7 +5216,7 @@
         "reservedRawSsmlCodepoints": 166,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -5521,7 +5525,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -5677,7 +5681,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -5721,7 +5725,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -5884,7 +5888,7 @@
         "reservedRawSsmlCodepoints": 164,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6040,7 +6044,7 @@
         "reservedRawSsmlCodepoints": 164,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6084,7 +6088,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6203,7 +6207,7 @@
         "reservedRawSsmlCodepoints": 164,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6247,7 +6251,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6328,7 +6332,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6409,7 +6413,7 @@
         "reservedRawSsmlCodepoints": 166,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6490,7 +6494,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6805,7 +6809,7 @@
         "reservedRawSsmlCodepoints": 165,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -6849,7 +6853,7 @@
         "reservedRawSsmlCodepoints": 167,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7091,7 +7095,7 @@
         "reservedRawSsmlCodepoints": 167,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7174,7 +7178,7 @@
         "reservedRawSsmlCodepoints": 167,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7263,7 +7267,7 @@
         "reservedRawSsmlCodepoints": 167,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7347,7 +7351,7 @@
         "reservedRawSsmlCodepoints": 166,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7471,7 +7475,7 @@
         "reservedRawSsmlCodepoints": 164,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7515,7 +7519,7 @@
         "reservedRawSsmlCodepoints": 164,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7633,7 +7637,7 @@
         "reservedRawSsmlCodepoints": 166,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7677,7 +7681,7 @@
         "reservedRawSsmlCodepoints": 166,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -7720,7 +7724,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-193",
@@ -7794,7 +7798,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-195",
@@ -7868,7 +7872,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-197",
@@ -7946,7 +7950,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-199",
@@ -8064,7 +8068,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-202",
@@ -8293,7 +8297,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-208",
@@ -8590,7 +8594,7 @@
         "submittedRawSsmlCodepoints": 202,
         "revisionRawSsmlCodepoints": 249
       },
-      "nextStep": "Listen to v2 pronunciation before replacement; preserve rejected v1 and original.",
+      "nextStep": "Hold brygga until pronunciation review; rejected original must never publish.",
       "revisionCandidate": {
         "file": "sv-rhyme-215-v2.mp3",
         "batchId": "sv-rhyme-batch-004",
@@ -10183,7 +10187,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10227,7 +10231,7 @@
         "reservedRawSsmlCodepoints": 202,
         "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10271,7 +10275,7 @@
         "reservedRawSsmlCodepoints": 199,
         "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10315,7 +10319,7 @@
         "reservedRawSsmlCodepoints": 201,
         "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10396,7 +10400,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10440,7 +10444,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10484,7 +10488,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10528,7 +10532,7 @@
         "reservedRawSsmlCodepoints": 199,
         "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10572,7 +10576,7 @@
         "reservedRawSsmlCodepoints": 199,
         "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10616,7 +10620,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10660,7 +10664,7 @@
         "reservedRawSsmlCodepoints": 199,
         "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10704,7 +10708,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10748,7 +10752,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10792,7 +10796,7 @@
         "reservedRawSsmlCodepoints": 201,
         "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10836,7 +10840,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10917,7 +10921,7 @@
         "reservedRawSsmlCodepoints": 200,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -10961,7 +10965,7 @@
         "reservedRawSsmlCodepoints": 202,
         "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11079,7 +11083,7 @@
         "reservedRawSsmlCodepoints": 202,
         "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11123,7 +11127,7 @@
         "reservedRawSsmlCodepoints": 202,
         "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11204,7 +11208,7 @@
         "reservedRawSsmlCodepoints": 202,
         "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11248,7 +11252,7 @@
         "reservedRawSsmlCodepoints": 201,
         "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11329,7 +11333,7 @@
         "reservedRawSsmlCodepoints": 199,
         "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11373,7 +11377,7 @@
         "reservedRawSsmlCodepoints": 199,
         "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11417,7 +11421,7 @@
         "reservedRawSsmlCodepoints": 201,
         "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11461,7 +11465,7 @@
         "reservedRawSsmlCodepoints": 201,
         "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "User private upload and approval before integration.",
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original.",
       "order": {
         "batchId": "sv-rhyme-batch-003",
         "runId": 48791758442,
@@ -11504,7 +11508,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-285",
@@ -11541,7 +11545,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 203
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-286",
@@ -11578,7 +11582,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-287",
@@ -11615,7 +11619,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-288",
@@ -11652,7 +11656,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-289",
@@ -11689,7 +11693,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-290",
@@ -11726,7 +11730,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-291",
@@ -11763,7 +11767,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-292",
@@ -11800,7 +11804,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-293",
@@ -11837,7 +11841,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-294",
@@ -11901,15 +11905,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-296",
@@ -11946,7 +11954,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-297",
@@ -11972,15 +11980,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-298",
@@ -12009,15 +12021,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 42,
         "actual": null,
         "submittedRawSsmlCodepoints": 172
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-299",
@@ -12054,7 +12070,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-300",
@@ -12083,15 +12099,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 39,
         "actual": null,
         "submittedRawSsmlCodepoints": 169
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-301",
@@ -12128,7 +12148,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-302",
@@ -12154,15 +12174,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-303",
@@ -12199,7 +12223,7 @@
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "User listening approval and private bank upload before integration."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-304",
@@ -12225,15 +12249,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-305",
@@ -12262,15 +12290,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-306",
@@ -12296,15 +12328,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-307",
@@ -12333,15 +12369,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-308",
@@ -12367,15 +12407,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 32,
         "actual": null,
         "submittedRawSsmlCodepoints": 162
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-309",
@@ -12404,15 +12448,19 @@
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "workflowCommit": "d52bb061f4de96e4dc54bc41a38a23e8c6faecae",
-        "runId": 48836637064
+        "runId": 48836637064,
+        "artifactId": 16551272562,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Resolve one-shot workflow by commit and verify actual artifact before any further order; no retries."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     }
   ]
 }
