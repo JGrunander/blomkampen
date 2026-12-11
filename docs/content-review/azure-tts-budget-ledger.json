@@ -66,9 +66,20 @@
       "generated": 50,
       "technicalPass": 50,
       "sttRequests": 0
+    },
+    {
+      "id": "sv-rhyme-batch-003",
+      "pr": 713,
+      "manifestBlob": "b2a09b9a02f0334a73cd9d95dbd9674222022b5f",
+      "expectedUniqueFiles": 50,
+      "reservedCodepoints": 9143,
+      "reservedSEK": 9.143,
+      "state": "reserved-not-started",
+      "actualBilledSEK": null,
+      "notes": "Same-day user trial evidence; no live billing read. One isolated run, no retry. Full reservation retained."
     }
   ],
-  "cumulativeReservedSEK": 20.24,
-  "remainingInternalSEK": 79.76,
+  "cumulativeReservedSEK": 29.383,
+  "remainingInternalSEK": 70.617,
   "policy": "Before any new batch: read all ledger entries, check all pending run artifacts/logs, never retry ambiguous requests, reserve total raw SSML before generating, stop before cumulative 100 SEK; do not treat reservation as actual spend. Recheck trial protection and age of evidence. No STT production calls."
 }
