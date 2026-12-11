@@ -1,0 +1,74 @@
+name: Machine-only work queue snapshot
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Blomkampen QA", "Responsive layout QA", "Icelandic ordinary word production verification"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  checks: read
+  statuses: read
+
+concurrency:
+  group: machine-only-work-queue-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Collect exact commit and check status without running tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p queue-snapshot
+          gh api "repos/$GH_REPO/git/ref/heads/main" > queue-snapshot/main.json
+          gh api --paginate --slurp "repos/$GH_REPO/pulls?state=open&per_page=100" > queue-snapshot/pr-pages.json
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          folder = Path("queue-snapshot")
+          repo = os.environ["GH_REPO"]
+          main = json.loads((folder / "main.json").read_text())["object"]["sha"]
+          pulls = [p for page in json.loads((folder / "pr-pages.json").read_text()) for p in page]
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", "--paginate", "--slurp", path], text=True))
+          def checks(sha):
+              pages = api(f"repos/{repo}/commits/{sha}/check-runs?filter=latest&per_page=100")
+              runs = [r for page in pages for r in page["check_runs"]]
+              return sorted([dict(name=r["name"], status=r["status"], conclusion=r["conclusion"], id=r["id"], url=r.get("html_url")) for r in runs], key=lambda r:(r["name"],r["id"]))
+          def statuses(sha):
+              pages = api(f"repos/{repo}/commits/{sha}/status?per_page=100")
+              return sorted([dict(context=s["context"], state=s["state"], url=s.get("target_url")) for page in pages for s in page["statuses"]], key=lambda s:s["context"])
+          cache = {}
+          def evidence(sha):
+              if sha not in cache:
+                  cache[sha] = dict(checks=checks(sha), statuses=statuses(sha))
+              return cache[sha]
+          rows = []
+          for p in sorted(pulls, key=lambda p:p["number"]):
+              head, base = p["head"]["sha"], p["base"]["sha"]
+              rows.append(dict(number=p["number"], title=p["title"], url=p["html_url"], draft=p["draft"], head=head, base=base, base_ref=p["base"]["ref"], base_is_current_main=base==main, evidence=evidence(head)))
+          report = dict(schema=1, main=main, main_evidence=evidence(main), pull_requests=rows, advisory_only=True)
+          (folder / "status.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+          (folder / "pr-pages.json").unlink()
+          (folder / "main.json").unlink()
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"## Read-only queue snapshot\nMain: `{main}`\n\nOpen PRs: {len(rows)}\n\n")
+              f.write("No tests, merges, deployments or approvals were performed. Check status alone does not establish publication readiness.\n")
+          PY
+      - name: Publish machine-readable evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: machine-work-queue-status
+          path: queue-snapshot/status.json
+          if-no-files-found: error
+          retention-days: 7
