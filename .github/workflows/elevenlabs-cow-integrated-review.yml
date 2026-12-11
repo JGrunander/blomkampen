@@ -19,6 +19,10 @@ jobs:
         run: |
           set -euo pipefail
           echo "NO_GENERATION: offline diagnostic, no ElevenLabs credentials or API requests"
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           for tool in ffmpeg ffprobe python3; do
             if ! command -v "$tool"; then
               echo "::error::Missing required tool: $tool"
