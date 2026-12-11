@@ -74,14 +74,36 @@
       "expectedUniqueFiles": 50,
       "reservedCodepoints": 9143,
       "reservedSEK": 9.143,
-      "state": "authorized-run-in-progress",
+      "state": "completed-50-technical-pass",
       "actualBilledSEK": null,
-      "notes": "Run discovered in progress; read actual logs and artifact first; no retry.",
+      "notes": "Downloaded ZIP digest and all 50 internal MP3 SHA-256 verified; actual invoice unknown; preserve reservation.",
       "runId": 48791758442,
-      "workflowCommit": "fbb2e3c54f6a87ea4d8c669077f469a8ccced78e"
+      "workflowCommit": "fbb2e3c54f6a87ea4d8c669077f469a8ccced78e",
+      "artifactId": 16526880415,
+      "attempted": 50,
+      "attemptedRawCodepoints": 9143,
+      "generated": 50,
+      "technicalPass": 50,
+      "sttRequests": 0
+    },
+    {
+      "id": "sv-rhyme-batch-004",
+      "pr": 713,
+      "manifestBlob": "f6ea37c893e742f24394dd4cc20ed1b6627adac9",
+      "expectedUniqueFiles": 50,
+      "newUniqueIds": 48,
+      "revisionIds": [
+        "sv-rhyme-015",
+        "sv-rhyme-215"
+      ],
+      "reservedCodepoints": 8760,
+      "reservedSEK": 8.76,
+      "state": "reserved-not-started",
+      "actualBilledSEK": null,
+      "notes": "Same-day 11 Dec trial credit evidence, Microsoft spending-limit documentation rechecked, no evidence of upgrade; actual live billing unavailable. Explicit corrections to brygga only. No retries."
     }
   ],
-  "cumulativeReservedSEK": 29.383,
-  "remainingInternalSEK": 70.617,
+  "cumulativeReservedSEK": 38.143,
+  "remainingInternalSEK": 61.857,
   "policy": "Before any new batch: read all ledger entries, check all pending run artifacts/logs, never retry ambiguous requests, reserve total raw SSML before generating, stop before cumulative 100 SEK; do not treat reservation as actual spend. Recheck trial protection and age of evidence. No STT production calls."
 }
