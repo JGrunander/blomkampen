@@ -1,4 +1,4 @@
-name: ElevenLabs SFX-SV-005B isolated production
+name: ElevenLabs SFX-SV-005C isolated production
 on:
   push:
     branches: [audio/elevenlabs-commercial-preview]
@@ -29,7 +29,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
           test -s reference/src/assets/bornholmslek/voice/azure-vad-ar-det-som-later.mp3
-      - name: Verify paid plan and no overage, then generate two previously unattempted revised effects
+      - name: Verify paid plan and no overage, then generate one revised telephone effect
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         shell: bash
@@ -64,21 +64,21 @@ jobs:
               print("QUOTA",json.dumps(q),flush=True)
               if not ok: raise RuntimeError("BLOCKED: subscription gate")
               return q
-          specs=[["clock","Väckarklocka","Bedside alarm clock: a gentle recognizable repeated bell ring across 3 seconds. Warm rounded midrange, soft onset, not a phone or siren. Natural and child-friendly, clearly audible at steady level. No shrill metal, sharp peaks, voices or background."],["drum","Trumma","Five to seven clearly distinct soft acoustic drum hits in a simple rhythm over 3 seconds. Start immediately, use the whole clip. Warm rounded drum skin, natural resonant mid-low tone. Child-friendly, consistent audible level, no harsh snare, cymbal, long silence, music or background."]]
+          specs=[["phone","Telefon","A familiar household telephone ringing twice or three times over 3 seconds, gently rounded natural ring with soft onset and steady audible volume. Warm midrange, no piercing high notes or harsh metallic buzz. Distinct from an alarm clock or siren. Clear for young children, clean background, no voices or music."]]
           assert all(0<len(p)<=450 for _,_,p in specs), "Prompt length exceeds safe limit"
-          manifest={"batch":"SFX-SV-005B","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":240,"items":[],"state":"started","approval":"pending","calls_attempted":0}
+          manifest={"batch":"SFX-SV-005C","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":120,"items":[],"state":"started","approval":"pending","calls_attempted":0}
           clips=[]
           def save():
               (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
               if not clips:return
               q=[{"id":i,"label":label,"audio":"data:audio/mpeg;base64,"+base64.b64encode(b).decode()} for i,label,b in clips]
-              page='''<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blomkampen – Lyssna på ljud</title><style>body{font:20px system-ui;background:#f6faf3;color:#234;max-width:680px;margin:32px auto;padding:20px}button{font:inherit;padding:15px;margin:6px;border-radius:12px;border:1px solid #6a8;background:white}h1{color:#375f35}#feedback{min-height:2em}</style><h1>🌼 Blomkampen</h1><h2>Vad är det som låter?</h2><p>Lyssna och välj rätt bild. Prova ljuden i övningen.</p><button id="play">▶ Hör ljudet</button><div id="options"></div><p id="feedback" aria-live="polite"></p><button id="next">Nästa</button><script>const items=DATA;let n=0,active=null;const options=items.map(x=>[x.id,({flute:"🪈",waves:"🌊",keys:"🔑",clap:"👏",cow:"🐄"})[x.id]+" "+x.label]);function show(){if(active){active.pause();active=null}document.querySelector("#feedback").textContent="";document.querySelector("#options").replaceChildren(...options.map(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>document.querySelector("#feedback").textContent=id===items[n].id?"Rätt! 🌼":"Försök igen";return b}))}document.querySelector("#play").onclick=()=>{if(active)active.pause();active=new Audio(items[n].audio);active.play()};document.querySelector("#next").onclick=()=>{n=(n+1)%items.length;show()};show();</script></html>'''
+              page='''<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blomkampen – Lyssna på ljud</title><style>body{font:20px system-ui;background:#f6faf3;color:#234;max-width:680px;margin:32px auto;padding:20px}button{font:inherit;padding:15px;margin:6px;border-radius:12px;border:1px solid #6a8;background:white}h1{color:#375f35}#feedback{min-height:2em}</style><h1>🌼 Blomkampen</h1><h2>Vad är det som låter?</h2><p>Lyssna och välj rätt bild. Prova ljuden i övningen.</p><button id="play">▶ Hör ljudet</button><div id="options"></div><p id="feedback" aria-live="polite"></p><button id="next">Nästa</button><script>const items=DATA;let n=0,active=null;const options=items.map(x=>[x.id,({phone:"☎️",clock:"⏰",drum:"🥁"})[x.id]+" "+x.label]);function show(){if(active){active.pause();active=null}document.querySelector("#feedback").textContent="";document.querySelector("#options").replaceChildren(...options.map(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>document.querySelector("#feedback").textContent=id===items[n].id?"Rätt! 🌼":"Försök igen";return b}))}document.querySelector("#play").onclick=()=>{if(active)active.pause();active=new Audio(items[n].audio);active.play()};document.querySelector("#next").onclick=()=>{n=(n+1)%items.length;show()};show();</script></html>'''
               (out/"blomkampen-sfx-review.html").write_text(page.replace("DATA",json.dumps(q,ensure_ascii=False)))
           with tempfile.TemporaryDirectory() as td:
               try:
-                  manifest["initial_quota"]=quota(240)
+                  manifest["initial_quota"]=quota(120)
                   for index,(id,label,prompt) in enumerate(specs):
-                      before=quota((2-index)*120)
+                      before=quota((1-index)*120)
                       manifest["calls_attempted"]+=1
                       save()
                       body={"text":prompt,"duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":False,"prompt_influence":0.55}
@@ -118,7 +118,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sfx-sv-005b-integrated-game-review
+          name: sfx-sv-005c-integrated-game-review
           path: sfx-review/
           if-no-files-found: warn
           retention-days: 7
