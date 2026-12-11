@@ -172,9 +172,22 @@
       "generated": 11,
       "technicalPass": 11,
       "sttRequests": 0
+    },
+    {
+      "id": "sv-sentence-batch-001",
+      "pr": 713,
+      "manifestBlob": "9040fd2bb1250e66658ba6cf1d66869888dd573f",
+      "expectedUniqueFiles": 50,
+      "newUniqueIds": 50,
+      "revisionIds": [],
+      "reservedCodepoints": 9856,
+      "reservedSEK": 9.856,
+      "state": "reserved-not-started",
+      "actualBilledSEK": null,
+      "notes": "First 25 actual Swedish Räkna orden tasks, 2 playback forms per task. No retry; preserve reservation. Same-day trial evidence only."
     }
   ],
-  "cumulativeReservedSEK": 56.597,
-  "remainingInternalSEK": 43.403,
+  "cumulativeReservedSEK": 66.453,
+  "remainingInternalSEK": 33.547,
   "policy": "Before any new batch: read all ledger entries, check all pending run artifacts/logs, never retry ambiguous requests, reserve total raw SSML before generating, stop before cumulative 100 SEK; do not treat reservation as actual spend. Recheck trial protection and age of evidence. No STT production calls."
 }
