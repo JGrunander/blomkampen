@@ -13,6 +13,7 @@ import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Check, Volume2 } from "lucide-react";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
+import { startSwedishListenInstruction } from "@/utils/recordedSwedishListenInstruction";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import HintOffer from "@/components/HintOffer";
 import { soundPlayIllustration } from "@/content/soundPlayPictureBank";
@@ -243,6 +244,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const countHintRef = useRef<HTMLDivElement>(null);
   const [audioIssue, setAudioIssue] = useState("");
   const playbackGeneration = useRef(0);
+  const cancelRecordedInstruction = useRef<(() => void) | null>(null);
   function stopPlayback(rememberIntroduction = false) {
     if (rememberIntroduction && pendingIntroduction.current !== null) {
       introducedCategories.current.add(pendingIntroduction.current);
@@ -250,6 +252,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     pendingIntroduction.current = null;
     stopBornholmslekSuccessTone();
     playbackGeneration.current++;
+    cancelRecordedInstruction.current?.();
+    cancelRecordedInstruction.current = null;
     if (audio.current) {
       audio.current.onerror = null;
       audio.current.pause();
@@ -331,7 +335,16 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       };
       if(!firstInstruction){startClip();return;}
       pendingIntroduction.current = categoryKey;
-      void Promise.resolve(speakText(question, language)).then(result => {
+      // Only the approved Swedish listen introduction uses the recording.
+      // A load/play failure falls back to the original browser voice.
+      const recorded = startSwedishListenInstruction(language, question);
+      if (recorded) cancelRecordedInstruction.current = recorded.cancel;
+      const instruction = recorded ? recorded.result.then(result => {
+        if (generation !== playbackGeneration.current || muted || isAudioMuted()) return "cancelled" as const;
+        cancelRecordedInstruction.current = null;
+        return result === "error" ? speakText(question, language) : result;
+      }) : speakText(question, language);
+      void Promise.resolve(instruction).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         pendingIntroduction.current = null;
         if (result === "cancelled") return;
