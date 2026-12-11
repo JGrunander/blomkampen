@@ -38,8 +38,8 @@
     "noRetriesWithoutFreshBudget": true,
     "estimate": "Conservative planning only: Unicode codepoints plus 31 prosody markup characters per candidate; exact submitted SSML and current billing rules must be verified before an actual batch.",
     "totalBudgetSEK": 100,
-    "cumulativeReservedSEK": 11.111,
-    "remainingInternalSEK": 88.889,
+    "cumulativeReservedSEK": 20.24,
+    "remainingInternalSEK": 79.76,
     "actualBilledSEK": null,
     "ledger": "docs/content-review/azure-tts-budget-ledger.json"
   },
@@ -58,7 +58,8 @@
     "preserveBrowserTts": true,
     "mergeBeforeApproval": false,
     "generated": 50,
-    "technicalPass": 50
+    "technicalPass": 50,
+    "orderedAwaitingArtifact": 50
   },
   "entries": [
     {
@@ -1372,12 +1373,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-042.mp3"
+      }
     },
     {
       "id": "sv-rhyme-043",
@@ -1426,12 +1434,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-044.mp3"
+      }
     },
     {
       "id": "sv-rhyme-045",
@@ -1534,12 +1549,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-048.mp3"
+      }
     },
     {
       "id": "sv-rhyme-049",
@@ -1714,12 +1736,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-054.mp3"
+      }
     },
     {
       "id": "sv-rhyme-055",
@@ -1740,12 +1769,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-055.mp3"
+      }
     },
     {
       "id": "sv-rhyme-056",
@@ -1766,12 +1802,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-056.mp3"
+      }
     },
     {
       "id": "sv-rhyme-057",
@@ -1792,12 +1835,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-057.mp3"
+      }
     },
     {
       "id": "sv-rhyme-058",
@@ -2072,12 +2122,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-067.mp3"
+      }
     },
     {
       "id": "sv-rhyme-068",
@@ -2203,12 +2260,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-071.mp3"
+      }
     },
     {
       "id": "sv-rhyme-072",
@@ -2229,12 +2293,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-072.mp3"
+      }
     },
     {
       "id": "sv-rhyme-073",
@@ -2281,12 +2352,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-074.mp3"
+      }
     },
     {
       "id": "sv-rhyme-075",
@@ -2335,12 +2413,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-076.mp3"
+      }
     },
     {
       "id": "sv-rhyme-077",
@@ -2387,12 +2472,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-078.mp3"
+      }
     },
     {
       "id": "sv-rhyme-079",
@@ -2571,12 +2663,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-084.mp3"
+      }
     },
     {
       "id": "sv-rhyme-085",
@@ -2676,12 +2775,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-088.mp3"
+      }
     },
     {
       "id": "sv-rhyme-089",
@@ -2948,12 +3054,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-098.mp3"
+      }
     },
     {
       "id": "sv-rhyme-099",
@@ -3029,12 +3142,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-101.mp3"
+      }
     },
     {
       "id": "sv-rhyme-102",
@@ -3055,12 +3175,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-102.mp3"
+      }
     },
     {
       "id": "sv-rhyme-103",
@@ -3081,12 +3208,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-103.mp3"
+      }
     },
     {
       "id": "sv-rhyme-104",
@@ -3107,12 +3241,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-104.mp3"
+      }
     },
     {
       "id": "sv-rhyme-105",
@@ -3133,12 +3274,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-105.mp3"
+      }
     },
     {
       "id": "sv-rhyme-106",
@@ -3292,12 +3440,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-111.mp3"
+      }
     },
     {
       "id": "sv-rhyme-112",
@@ -3318,12 +3473,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-112.mp3"
+      }
     },
     {
       "id": "sv-rhyme-113",
@@ -3428,12 +3590,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-116.mp3"
+      }
     },
     {
       "id": "sv-rhyme-117",
@@ -3577,12 +3746,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-121.mp3"
+      }
     },
     {
       "id": "sv-rhyme-122",
@@ -6542,12 +6718,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-223.mp3"
+      }
     },
     {
       "id": "sv-rhyme-224",
@@ -6568,12 +6751,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 52,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 200
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-224.mp3"
+      }
     },
     {
       "id": "sv-rhyme-225",
@@ -6594,12 +6784,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 52,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 200
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-225.mp3"
+      }
     },
     {
       "id": "sv-rhyme-226",
@@ -6657,12 +6854,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 53,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 201
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-227.mp3"
+      }
     },
     {
       "id": "sv-rhyme-228",
@@ -6683,12 +6887,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 52,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 200
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-228.mp3"
+      }
     },
     {
       "id": "sv-rhyme-229",
@@ -6709,12 +6920,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 54,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 202
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-229.mp3"
+      }
     },
     {
       "id": "sv-rhyme-230",
@@ -6735,12 +6953,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 53,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 201
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-230.mp3"
+      }
     },
     {
       "id": "sv-rhyme-231",
@@ -6798,12 +7023,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 53,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 201
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-232.mp3"
+      }
     },
     {
       "id": "sv-rhyme-233",
@@ -6861,12 +7093,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 52,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 200
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-234.mp3"
+      }
     },
     {
       "id": "sv-rhyme-235",
@@ -6887,12 +7126,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-235.mp3"
+      }
     },
     {
       "id": "sv-rhyme-236",
@@ -6913,12 +7159,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-236.mp3"
+      }
     },
     {
       "id": "sv-rhyme-237",
@@ -6939,12 +7192,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 52,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 200
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-237.mp3"
+      }
     },
     {
       "id": "sv-rhyme-238",
@@ -6965,12 +7225,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 52,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 200
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-238.mp3"
+      }
     },
     {
       "id": "sv-rhyme-239",
@@ -7028,12 +7295,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 54,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 202
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-240.mp3"
+      }
     },
     {
       "id": "sv-rhyme-241",
@@ -7054,12 +7328,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 54,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 202
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-241.mp3"
+      }
     },
     {
       "id": "sv-rhyme-242",
@@ -7080,12 +7361,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 53,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 201
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-242.mp3"
+      }
     },
     {
       "id": "sv-rhyme-243",
@@ -7106,12 +7394,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-243.mp3"
+      }
     },
     {
       "id": "sv-rhyme-244",
@@ -7132,12 +7427,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-244.mp3"
+      }
     },
     {
       "id": "sv-rhyme-245",
@@ -7158,12 +7460,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 52,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 200
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-245.mp3"
+      }
     },
     {
       "id": "sv-rhyme-246",
@@ -7184,12 +7493,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-246.mp3"
+      }
     },
     {
       "id": "sv-rhyme-247",
@@ -7210,12 +7526,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-247.mp3"
+      }
     },
     {
       "id": "sv-rhyme-248",
@@ -7236,12 +7559,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 54,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 202
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-248.mp3"
+      }
     },
     {
       "id": "sv-rhyme-249",
@@ -7262,12 +7592,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-249.mp3"
+      }
     },
     {
       "id": "sv-rhyme-250",
@@ -7288,12 +7625,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-250.mp3"
+      }
     },
     {
       "id": "sv-rhyme-251",
@@ -7351,12 +7695,19 @@
         "defaultRate": 0.85
       },
       "candidate": null,
-      "status": "queued-credit-budget",
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 51,
-        "actual": null
+        "actual": null,
+        "reservedRawSsmlCodepoints": 199
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "order": {
+        "batchId": "sv-rhyme-batch-002",
+        "runId": 48782127461,
+        "manifestBlob": "714f99cc6822bcf67eacc23293e57af4828c429e",
+        "file": "sv-rhyme-252.mp3"
+      }
     },
     {
       "id": "sv-rhyme-253",
