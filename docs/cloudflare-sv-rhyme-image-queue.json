@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "batch05_nineteen_approved_pending_integration_two_cloudflare_revisions_three_work_background_corrections",
+  "status": "batch06_ordered_no_retry_prior_19_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -630,14 +630,14 @@
     {
       "id": "knife",
       "word": "kniv",
-      "prompt": "one ordinary child-friendly illustration of a blunt rounded table knife with handle, isolated, not a weapon",
+      "prompt": "one single ordinary blunt rounded table knife, visibly SILVER metallic blade with smooth rounded tip, separate warm brown handle with clear joint, simple child-friendly cutlery illustration, no sharp point, isolated, not wooden toy",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-knife.webp",
       "attempts": 1,
-      "status": "generated_qa_flagged",
+      "status": "ordered_revision",
       "priority": 20,
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "blocked_by_visual_qa_revision_required",
+      "integration": "pending_generation",
       "evidence": "sv-rhyme-20261123-049",
       "runId": 48849289749,
       "artifactId": 16557404506,
@@ -654,7 +654,28 @@
         "format": "lossless WebP",
         "opaque": true,
         "allEdgesPureWhite": true
-      }
+      },
+      "history": [
+        {
+          "runId": 48849289749,
+          "artifactId": 16557404506,
+          "artifactFile": "spraklekar-knife.webp",
+          "qa": {
+            "verdict": "flag",
+            "note": "Blade and handle same brown material; silhouette could be read as a wooden toy or tool rather than a table knife. Revise with distinct silver rounded blade and warm handle.",
+            "sha256": "00ce3107f0e9bd6882fb907df3c7b2feee4258f0588b7c2c929d8ab0167c2674",
+            "sha256Verified": true,
+            "dimensions": [
+              384,
+              384
+            ],
+            "format": "lossless WebP",
+            "opaque": true,
+            "allEdgesPureWhite": true
+          },
+          "status": "generated_qa_flagged"
+        }
+      ]
     },
     {
       "id": "bottle",
@@ -717,14 +738,14 @@
     {
       "id": "dress",
       "word": "klänning",
-      "prompt": "one simple warm red or pink child-sized short-sleeved dress, complete garment alone, no person or hanger",
+      "prompt": "one complete recognizable knee-length pink or red dress with fitted bodice, clearly defined narrow waist, flared wide skirt reaching well below waist and short sleeves, garment only, not a T-shirt, no person or hanger",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-dress.webp",
       "attempts": 1,
-      "status": "generated_qa_flagged",
+      "status": "ordered_revision",
       "priority": 23,
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "blocked_by_visual_qa_revision_required",
+      "integration": "pending_generation",
       "evidence": "sv-rhyme-20261127-replacement-017",
       "runId": 48849289749,
       "artifactId": 16557404506,
@@ -741,7 +762,28 @@
         "format": "lossless WebP",
         "opaque": true,
         "allEdgesPureWhite": true
-      }
+      },
+      "history": [
+        {
+          "runId": 48849289749,
+          "artifactId": 16557404506,
+          "artifactFile": "spraklekar-dress.webp",
+          "qa": {
+            "verdict": "flag",
+            "note": "Short, broad, shirt-like cut; ambiguous with T-shirt. Revise with a distinct waist and flared knee-length skirt.",
+            "sha256": "5d889fc8a50d364d71f7b70f5e669fe85c4d28b31d7ede79035e196ca9b974fa",
+            "sha256Verified": true,
+            "dimensions": [
+              384,
+              384
+            ],
+            "format": "lossless WebP",
+            "opaque": true,
+            "allEdgesPureWhite": true
+          },
+          "status": "generated_qa_flagged"
+        }
+      ]
     },
     {
       "id": "clock",
@@ -757,6 +799,45 @@
         "gitBlob": "be73123b391899bb3543e0a3bce5b18f10de443a",
         "note": "Actual main WebP visually inspected: recognizable yellow analog alarm clock, cream background. No duplicate generation."
       }
+    },
+    {
+      "id": "onion",
+      "word": "lök",
+      "prompt": "one whole golden brown onion bulb with papery skin and small dried stem, simple distinctive round onion silhouette, no extra vegetables",
+      "evidence": "sv-rhyme-20261127-replacement-037",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-onion.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_generation",
+      "priority": 25
+    },
+    {
+      "id": "castle",
+      "word": "slott",
+      "prompt": "one recognizable small fairytale castle with stone walls, three towers, pointed warm red roofs and arched gate, isolated without landscape or people",
+      "evidence": "sv-rhyme-20261127-replacement-011",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-castle.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_generation",
+      "priority": 26
+    },
+    {
+      "id": "moon",
+      "word": "måne",
+      "prompt": "one simple golden crescent moon, recognizable crescent silhouette, no face, stars or night sky",
+      "evidence": "sv-rhyme-20261127-replacement-046",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_generation",
+      "priority": 27
     }
   ],
   "batchRun": {
@@ -770,7 +851,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Integrate 19 approved assets with mandatory QA in safe window; consolidate with audio renderer work, no competing branch. Next bounded production: revise knife and dress, then up to three missing of onion, castle, moon, bowl after alias audit. Work clock/mouse/sneaker background corrections. Full runtime dedup still required. Do not redispatch batch05.",
+  "nextStep": "Reconcile batch06 actual artifacts and QA before new orders; bowl remains. Prior 19 approved assets ready for isolated integration with mandatory tests at safe window. No duplicate generation.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -1298,5 +1379,128 @@
       "knife",
       "dress"
     ]
+  },
+  "batch06": {
+    "items": [
+      {
+        "id": "knife",
+        "word": "kniv",
+        "prompt": "one single ordinary blunt rounded table knife, visibly SILVER metallic blade with smooth rounded tip, separate warm brown handle with clear joint, simple child-friendly cutlery illustration, no sharp point, isolated, not wooden toy",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-knife.webp",
+        "attempts": 1,
+        "status": "ordered_revision",
+        "priority": 20,
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "evidence": "sv-rhyme-20261123-049",
+        "runId": 48849289749,
+        "artifactId": 16557404506,
+        "artifactFile": "spraklekar-knife.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Blade and handle same brown material; silhouette could be read as a wooden toy or tool rather than a table knife. Revise with distinct silver rounded blade and warm handle.",
+          "sha256": "00ce3107f0e9bd6882fb907df3c7b2feee4258f0588b7c2c929d8ab0167c2674",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true
+        }
+      },
+      {
+        "id": "dress",
+        "word": "klänning",
+        "prompt": "one complete recognizable knee-length pink or red dress with fitted bodice, clearly defined narrow waist, flared wide skirt reaching well below waist and short sleeves, garment only, not a T-shirt, no person or hanger",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-dress.webp",
+        "attempts": 1,
+        "status": "ordered_revision",
+        "priority": 23,
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "evidence": "sv-rhyme-20261127-replacement-017",
+        "runId": 48849289749,
+        "artifactId": 16557404506,
+        "artifactFile": "spraklekar-dress.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Short, broad, shirt-like cut; ambiguous with T-shirt. Revise with a distinct waist and flared knee-length skirt.",
+          "sha256": "5d889fc8a50d364d71f7b70f5e669fe85c4d28b31d7ede79035e196ca9b974fa",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true
+        }
+      },
+      {
+        "id": "onion",
+        "word": "lök",
+        "prompt": "one whole golden brown onion bulb with papery skin and small dried stem, simple distinctive round onion silhouette, no extra vegetables",
+        "evidence": "sv-rhyme-20261127-replacement-037",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-onion.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "priority": 25
+      },
+      {
+        "id": "castle",
+        "word": "slott",
+        "prompt": "one recognizable small fairytale castle with stone walls, three towers, pointed warm red roofs and arched gate, isolated without landscape or people",
+        "evidence": "sv-rhyme-20261127-replacement-011",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-castle.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "priority": 26
+      },
+      {
+        "id": "moon",
+        "word": "måne",
+        "prompt": "one simple golden crescent moon, recognizable crescent silhouette, no face, stars or night sky",
+        "evidence": "sv-rhyme-20261127-replacement-046",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "priority": 27
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.3,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.35,
+    "nominalCumulativeUSD": 0.01038,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-11",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "workRef": "spraklekar-publicera-ordbilder",
+      "workSha": "399878441c46cb6022217b2bfc0492a2846e47e2",
+      "note": "Actual recursive tree and active reviewed source checked; no canonical or named alias of five in main or Work; coordination manifest #724 empty. Bowl deferred to next block."
+    }
   }
 }
