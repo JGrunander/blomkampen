@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "batch05_ordered_no_retry_prior_16_approved_pending_integration",
+  "status": "batch05_nineteen_approved_pending_integration_two_cloudflare_revisions_three_work_background_corrections",
   "items": [
     {
       "id": "hat",
@@ -603,65 +603,160 @@
       "word": "vatten",
       "prompt": "one recognizable clear blue water droplet, single rounded teardrop, no scenery",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-water.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "priority": 19,
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation",
-      "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+      "integration": "pending_safe_window",
+      "evidence": "sv-rhyme-20261123-047",
+      "runId": 48849289749,
+      "artifactId": 16557404506,
+      "artifactFile": "spraklekar-water.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable blue droplet; some soft texture but clear silhouette.",
+        "sha256": "dabbde7e36371e960609fb1f0369bb14f172a8a6280726932d12173e004a3fd0",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     },
     {
       "id": "knife",
       "word": "kniv",
       "prompt": "one ordinary child-friendly illustration of a blunt rounded table knife with handle, isolated, not a weapon",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-knife.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_flagged",
       "priority": 20,
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation",
-      "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+      "integration": "blocked_by_visual_qa_revision_required",
+      "evidence": "sv-rhyme-20261123-049",
+      "runId": 48849289749,
+      "artifactId": 16557404506,
+      "artifactFile": "spraklekar-knife.webp",
+      "qa": {
+        "verdict": "flag",
+        "note": "Blade and handle same brown material; silhouette could be read as a wooden toy or tool rather than a table knife. Revise with distinct silver rounded blade and warm handle.",
+        "sha256": "00ce3107f0e9bd6882fb907df3c7b2feee4258f0588b7c2c929d8ab0167c2674",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     },
     {
       "id": "bottle",
       "word": "flaska",
       "prompt": "one baby feeding bottle with recognizable cap and nipple, translucent bottle with warm colored details, no text",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bottle.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "priority": 21,
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation",
-      "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+      "integration": "pending_safe_window",
+      "evidence": "sv-rhyme-20261123-050",
+      "runId": 48849289749,
+      "artifactId": 16557404506,
+      "artifactFile": "spraklekar-bottle.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable baby bottle matching existing glyph; small graduation marks are part of the object.",
+        "sha256": "8bc1c7489ac86d922e5c36f6de563e2a4e41479bea406a7cf20f73eadd96d970",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     },
     {
       "id": "pencil",
       "word": "penna",
       "prompt": "one recognizable yellow wooden pencil with sharpened graphite tip and pink eraser, no lettering",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-pencil.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "priority": 22,
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation",
-      "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+      "integration": "pending_safe_window",
+      "evidence": "sv-rhyme-20261123-050",
+      "runId": 48849289749,
+      "artifactId": 16557404506,
+      "artifactFile": "spraklekar-pencil.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Clear yellow wooden pencil, crisp outline.",
+        "sha256": "d713f2dfa96991ac9afd96e56ceb602e52ec5e1cff108445ce2e4c3b3b34221a",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     },
     {
       "id": "dress",
       "word": "klänning",
       "prompt": "one simple warm red or pink child-sized short-sleeved dress, complete garment alone, no person or hanger",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-dress.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_flagged",
       "priority": 23,
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation",
-      "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+      "integration": "blocked_by_visual_qa_revision_required",
+      "evidence": "sv-rhyme-20261127-replacement-017",
+      "runId": 48849289749,
+      "artifactId": 16557404506,
+      "artifactFile": "spraklekar-dress.webp",
+      "qa": {
+        "verdict": "flag",
+        "note": "Short, broad, shirt-like cut; ambiguous with T-shirt. Revise with a distinct waist and flared knee-length skirt.",
+        "sha256": "5d889fc8a50d364d71f7b70f5e669fe85c4d28b31d7ede79035e196ca9b974fa",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
+    },
+    {
+      "id": "clock",
+      "word": "klocka",
+      "owner": "Work",
+      "status": "existing_background_correction_needed",
+      "attempts": 0,
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-clock.webp",
+      "evidence": "sv-rhyme-20261127-replacement-037",
+      "integration": "reuse_existing_after_background_correction",
+      "qa": {
+        "verdict": "motif_pass_background_flag",
+        "gitBlob": "be73123b391899bb3543e0a3bce5b18f10de443a",
+        "note": "Actual main WebP visually inspected: recognizable yellow analog alarm clock, cream background. No duplicate generation."
+      }
     }
   ],
   "batchRun": {
@@ -675,7 +770,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Verify batch05 artifacts and QA before integration; preserve 16 prior approved images. Clock existing in main, check semantic appropriateness and reuse; remaining selected-review unmatched onion, castle, moon, bowl. Full runtime dedup still required.",
+  "nextStep": "Integrate 19 approved assets with mandatory QA in safe window; consolidate with audio renderer work, no competing branch. Next bounded production: revise knife and dress, then up to three missing of onion, castle, moon, bowl after alias audit. Work clock/mouse/sneaker background corrections. Full runtime dedup still required. Do not redispatch batch05.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -852,12 +947,13 @@
     "revisionIds": []
   },
   "coverageNotes": {
-    "approvedUniqueCloudflare": 11,
-    "generatedAttemptsTotal": 15,
+    "approvedUniqueCloudflare": 19,
+    "generatedAttemptsTotal": 25,
     "integratedVerified": 0,
     "workOwnedRevisionIds": [
       "mouse-animal",
-      "sneaker"
+      "sneaker",
+      "clock"
     ],
     "pendingWorkPr": 697,
     "workExistingOtherIds": [
@@ -893,6 +989,23 @@
         "skål"
       ],
       "note": "Subset only; not full runtime. Existing clock may reduce remaining. No production verification."
+    },
+    "batch05": {
+      "selectedReviewedTasks": 47,
+      "distinctWords": 66,
+      "approvedCloudflareMapped": 18,
+      "mainMapped": 6,
+      "workDraftMapped": 36,
+      "notYetMapped": 6,
+      "notYetMappedWords": [
+        "kniv",
+        "klänning",
+        "lök",
+        "slott",
+        "måne",
+        "skål"
+      ],
+      "note": "Clock exists in main; cream background Work-owned. Subset only; four unproduced and two require revision. Existing main/Work images not counted as production-ready. No production verification."
     }
   },
   "batch04": {
@@ -1008,65 +1121,145 @@
         "word": "vatten",
         "prompt": "one recognizable clear blue water droplet, single rounded teardrop, no scenery",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-water.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "priority": 19,
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
-        "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+        "integration": "pending_safe_window",
+        "evidence": "sv-rhyme-20261123-047",
+        "runId": 48849289749,
+        "artifactId": 16557404506,
+        "artifactFile": "spraklekar-water.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable blue droplet; some soft texture but clear silhouette.",
+          "sha256": "dabbde7e36371e960609fb1f0369bb14f172a8a6280726932d12173e004a3fd0",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true
+        }
       },
       {
         "id": "knife",
         "word": "kniv",
         "prompt": "one ordinary child-friendly illustration of a blunt rounded table knife with handle, isolated, not a weapon",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-knife.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_flagged",
         "priority": 20,
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
-        "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+        "integration": "blocked_by_visual_qa_revision_required",
+        "evidence": "sv-rhyme-20261123-049",
+        "runId": 48849289749,
+        "artifactId": 16557404506,
+        "artifactFile": "spraklekar-knife.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Blade and handle same brown material; silhouette could be read as a wooden toy or tool rather than a table knife. Revise with distinct silver rounded blade and warm handle.",
+          "sha256": "00ce3107f0e9bd6882fb907df3c7b2feee4258f0588b7c2c929d8ab0167c2674",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true
+        }
       },
       {
         "id": "bottle",
         "word": "flaska",
         "prompt": "one baby feeding bottle with recognizable cap and nipple, translucent bottle with warm colored details, no text",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bottle.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "priority": 21,
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
-        "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+        "integration": "pending_safe_window",
+        "evidence": "sv-rhyme-20261123-050",
+        "runId": 48849289749,
+        "artifactId": 16557404506,
+        "artifactFile": "spraklekar-bottle.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable baby bottle matching existing glyph; small graduation marks are part of the object.",
+          "sha256": "8bc1c7489ac86d922e5c36f6de563e2a4e41479bea406a7cf20f73eadd96d970",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true
+        }
       },
       {
         "id": "pencil",
         "word": "penna",
         "prompt": "one recognizable yellow wooden pencil with sharpened graphite tip and pink eraser, no lettering",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-pencil.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "priority": 22,
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
-        "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+        "integration": "pending_safe_window",
+        "evidence": "sv-rhyme-20261123-050",
+        "runId": 48849289749,
+        "artifactId": 16557404506,
+        "artifactFile": "spraklekar-pencil.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Clear yellow wooden pencil, crisp outline.",
+          "sha256": "d713f2dfa96991ac9afd96e56ceb602e52ec5e1cff108445ce2e4c3b3b34221a",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true
+        }
       },
       {
         "id": "dress",
         "word": "klänning",
         "prompt": "one simple warm red or pink child-sized short-sleeved dress, complete garment alone, no person or hanger",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-dress.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_flagged",
         "priority": 23,
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
-        "evidence": "Previously audited 47 reviewed rhyme subset; active Swedish picture-word source confirmed in main; canonical and alias paths absent in main and Work image bank"
+        "integration": "blocked_by_visual_qa_revision_required",
+        "evidence": "sv-rhyme-20261127-replacement-017",
+        "runId": 48849289749,
+        "artifactId": 16557404506,
+        "artifactFile": "spraklekar-dress.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Short, broad, shirt-like cut; ambiguous with T-shirt. Revise with a distinct waist and flared knee-length skirt.",
+          "sha256": "5d889fc8a50d364d71f7b70f5e669fe85c4d28b31d7ede79035e196ca9b974fa",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true
+        }
       }
     ],
     "limit": 5,
@@ -1078,7 +1271,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-11",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "generated_qa_complete_no_redispatch",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -1089,6 +1282,21 @@
       "main": "2e329553a288122623cc7962bec1d6ea5665d316",
       "workRef": "spraklekar-publicera-ordbilder",
       "note": "Compared main and Work recursive trees, Swedish word source, sprite index, override file, previous queue and shared manifest. Existing clock excluded from generation; mouse and shoe remain Work-owned."
-    }
+    },
+    "runId": 48849289749,
+    "artifactId": 16557404506,
+    "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48849289749/artifacts/16557404506",
+    "artifactDigest": "sha256:8e2d18cfd1017e3c3638a108f40447e8a26db72f4946ca1ab8aa1002e38e10c2",
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "approvedIds": [
+      "water",
+      "bottle",
+      "pencil"
+    ],
+    "revisionIds": [
+      "knife",
+      "dress"
+    ]
   }
 }
