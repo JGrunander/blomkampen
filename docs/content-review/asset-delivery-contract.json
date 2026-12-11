@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "priority": [
+    "sv-spraklekar",
+    "en-spraklekar"
+  ],
+  "owners": {
+    "speech": "Azure",
+    "effects": "ElevenLabs",
+    "images": [
+      "Cloudflare",
+      "Work"
+    ],
+    "integration": "GitHub Actions"
+  },
+  "queues": {
+    "speech": {
+      "issue": 713,
+      "branch": "ai/azure-sv-rhyme-queue",
+      "path": "docs/content-review/azure-sv-rhyme-queue.json"
+    },
+    "effects": {
+      "issue": 708
+    },
+    "images": {
+      "issue": 706,
+      "branch": "ai/cloudflare-rhyme-batch02-production",
+      "path": "docs/cloudflare-sv-rhyme-image-queue.json"
+    },
+    "listenSpeech": {
+      "issue": 721
+    }
+  },
+  "states": [
+    "needed",
+    "ordered",
+    "produced",
+    "qa-passed",
+    "ready",
+    "integrated",
+    "production-verified",
+    "revision",
+    "blocked"
+  ],
+  "requiredFields": [
+    "id",
+    "owner",
+    "state",
+    "source",
+    "candidate",
+    "sha256",
+    "qa",
+    "fallback",
+    "nextStep"
+  ],
+  "rules": {
+    "manualListeningRequired": false,
+    "knownRejectedNeverPublish": true,
+    "workAudio": false,
+    "workReuseQualifiedCloudflare": true,
+    "privateAudioRepository": "JGrunander/blomkampen-audio",
+    "preserveOriginal": true,
+    "mandatoryChecks": true,
+    "verifyDeployment": true,
+    "unchangedSchedules": true,
+    "unchangedBudgets": true
+  },
+  "imageStandard": {
+    "background": "#FFFFFF",
+    "style": "warm child-friendly illustration, clear outlines, natural colors, minimal watercolor, recognizable subject",
+    "reuseAcrossLanguages": true
+  }
+}
