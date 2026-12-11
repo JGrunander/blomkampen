@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "24_approved_pending_integration",
+  "status": "batch07_ordered_pending_artifact",
   "items": [
     {
       "id": "hat",
@@ -886,6 +886,71 @@
         "opaque": true,
         "allEdgesPureWhite": true
       }
+    },
+    {
+      "id": "bowl",
+      "word": "skål",
+      "prompt": "one empty simple ceramic serving bowl, warm turquoise exterior with visible concave white interior, seen at slight angle, no spoon, food or plate",
+      "evidence": "reviewed sv-rhyme-20261127-replacement-048 + legacy base",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bowl.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "not_produced",
+      "priority": 28
+    },
+    {
+      "id": "airplane",
+      "word": "flygplan",
+      "prompt": "one recognizable small passenger airplane, full fuselage, two wings and tail, warm white and blue with clear dark contours, no sky or clouds",
+      "evidence": "49 occurrences in reconstructed 1000 Swedish legacy rhyme variants",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-airplane.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "not_produced",
+      "priority": 29
+    },
+    {
+      "id": "bicycle",
+      "word": "cykel",
+      "prompt": "one ordinary red bicycle viewed from the side, two complete wheels, pedals, seat and handlebars, no rider",
+      "evidence": "50 occurrences in reconstructed Swedish legacy rhyme options",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bicycle.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "not_produced",
+      "priority": 30
+    },
+    {
+      "id": "ear",
+      "word": "öra",
+      "prompt": "one recognizable human external ear viewed from the side, simple anatomical shape, warm natural skin tone, no head, hair, earrings or jewelry",
+      "evidence": "48 occurrences in reconstructed Swedish legacy rhyme options",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ear.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "not_produced",
+      "priority": 31
+    },
+    {
+      "id": "nose",
+      "word": "näsa",
+      "prompt": "one recognizable human nose viewed at slight three-quarter angle, soft warm natural skin tone and clear nostril contours, no eyes, mouth or full face",
+      "evidence": "48 occurrences in reconstructed Swedish legacy rhyme options",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-nose.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "not_produced",
+      "priority": 32
     }
   ],
   "batchRun": {
@@ -899,7 +964,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Persist and integrate 24 approved candidates with mandatory QA and exclusive safe window; verify remaining bowl and full runtime dedup before next production batch. Never regenerate approved motifs.",
+  "nextStep": "Reconcile exact batch07 run and all candidate hashes; no retry or duplicate. Keep prior 24 approved, integration separate; complete source-wide mapping and mandatory checks.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -1655,5 +1720,95 @@
     "runId": 48860197286,
     "artifactId": 16561203337,
     "artifactZipSHA256": "55b38971ac6cf7e7add30c46b067cfc9aa95144c1d3e567d3f55103efea7c2c9"
+  },
+  "batch07": {
+    "items": [
+      {
+        "id": "bowl",
+        "word": "skål",
+        "prompt": "one empty simple ceramic serving bowl, warm turquoise exterior with visible concave white interior, seen at slight angle, no spoon, food or plate",
+        "evidence": "reviewed sv-rhyme-20261127-replacement-048 + legacy base",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bowl.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "not_produced",
+        "priority": 28
+      },
+      {
+        "id": "airplane",
+        "word": "flygplan",
+        "prompt": "one recognizable small passenger airplane, full fuselage, two wings and tail, warm white and blue with clear dark contours, no sky or clouds",
+        "evidence": "49 occurrences in reconstructed 1000 Swedish legacy rhyme variants",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-airplane.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "not_produced",
+        "priority": 29
+      },
+      {
+        "id": "bicycle",
+        "word": "cykel",
+        "prompt": "one ordinary red bicycle viewed from the side, two complete wheels, pedals, seat and handlebars, no rider",
+        "evidence": "50 occurrences in reconstructed Swedish legacy rhyme options",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bicycle.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "not_produced",
+        "priority": 30
+      },
+      {
+        "id": "ear",
+        "word": "öra",
+        "prompt": "one recognizable human external ear viewed from the side, simple anatomical shape, warm natural skin tone, no head, hair, earrings or jewelry",
+        "evidence": "48 occurrences in reconstructed Swedish legacy rhyme options",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ear.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "not_produced",
+        "priority": 31
+      },
+      {
+        "id": "nose",
+        "word": "näsa",
+        "prompt": "one recognizable human nose viewed at slight three-quarter angle, soft warm natural skin tone and clear nostril contours, no eyes, mouth or full face",
+        "evidence": "48 occurrences in reconstructed Swedish legacy rhyme options",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-nose.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "not_produced",
+        "priority": 32
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.35,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.4,
+    "nominalCumulativeUSD": 0.01211,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-11",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "workRef": "spraklekar-publicera-ordbilder",
+      "note": "Recursive trees and renderer overrides/sprite indices checked; no canonical or named aliases for these five. 41 base + 1000 variant source algorithm reconstructed, 121 unique legacy options. Bowl is final unmatched in reviewed 47 subset; other four from active variants. Actual account quota unknown; five fixed-size requests conservatively reserved USD 0.05 under USD 1 cumulative."
+    }
   }
 }
