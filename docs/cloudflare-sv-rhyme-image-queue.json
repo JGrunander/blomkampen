@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "scope": "sv / Språklekar / Vad rimmar på",
+  "date": "2026-12-11",
+  "sourceCommit": "c4862aabcb9da7e2628f06e64d1390d245a75a15",
+  "sourceFiles": [
+    "src/content/swedishSoundPlayWords.ts",
+    "src/content/swedishListeningPictures.json",
+    "src/content/swedishPictureOverrides.ts",
+    "src/pages/SwedishSoundPlay.tsx",
+    "src/content/soundPlay/variantWords.json",
+    "src/content/soundPlay/sv-rhyme-reviewed-selection.json"
+  ],
+  "reviewedSelectionCount": 47,
+  "batchLimit": 5,
+  "reference": {
+    "path": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+    "blob": "13b7f8f9203f5684356ceda686e3faac69b24aa7"
+  },
+  "pipeline": {
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "inputMaxPx": 480,
+    "generationPx": 512,
+    "deliveryPx": 384,
+    "format": "lossless WebP",
+    "background": "#FFFFFF",
+    "noRetries": true
+  },
+  "cost": {
+    "batchBudgetUSD": 1,
+    "nominalFullBillableUSDPerImage": 0.000346,
+    "nominalFullBillableUSDBatch": 0.00173,
+    "conservativeReserveUSD": 0.05,
+    "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "quotaVerified": false,
+    "actualChargeUSD": null
+  },
+  "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
+  "status": "queued_no_inference",
+  "items": [
+    {
+      "id": "hat",
+      "word": "hatt",
+      "priority": 1,
+      "currentRender": "emoji_fallback",
+      "glyph": "🎩",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-hat.webp",
+      "prompt": "one classic brimmed hat, no person or head",
+      "status": "verified_active_fallback_candidate_pending",
+      "attempts": 0,
+      "qa": "not_generated",
+      "integration": "not_started"
+    },
+    {
+      "id": "chair",
+      "word": "stol",
+      "priority": 2,
+      "currentRender": "emoji_fallback",
+      "glyph": "🪑",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-chair.webp",
+      "prompt": "one simple wooden chair with a backrest and four legs",
+      "status": "verified_active_fallback_candidate_pending",
+      "attempts": 0,
+      "qa": "not_generated",
+      "integration": "not_started"
+    },
+    {
+      "id": "mouse",
+      "word": "mus",
+      "priority": 3,
+      "currentRender": "emoji_fallback",
+      "glyph": "🐭",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mouse.webp",
+      "prompt": "one small grey mouse animal with round ears and a visible tail, not a computer mouse",
+      "status": "verified_active_fallback_candidate_pending",
+      "attempts": 0,
+      "qa": "not_generated",
+      "integration": "not_started"
+    },
+    {
+      "id": "car",
+      "word": "bil",
+      "priority": 4,
+      "currentRender": "emoji_fallback",
+      "glyph": "🚗",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-car.webp",
+      "prompt": "one recognizable compact passenger car, three-quarter view",
+      "status": "verified_active_fallback_candidate_pending",
+      "attempts": 0,
+      "qa": "not_generated",
+      "integration": "not_started"
+    },
+    {
+      "id": "sun",
+      "word": "sol",
+      "priority": 5,
+      "currentRender": "emoji_fallback",
+      "glyph": "☀️",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp",
+      "prompt": "one round golden sun with clear rays, no face, sky or clouds",
+      "status": "verified_active_fallback_candidate_pending",
+      "attempts": 0,
+      "qa": "not_generated",
+      "integration": "not_started"
+    }
+  ]
+}
