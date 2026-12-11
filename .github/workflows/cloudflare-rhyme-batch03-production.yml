@@ -1,0 +1,151 @@
+name: Cloudflare Swedish rhyme batch 03 (five capped inferences)
+on:
+  push:
+    branches: [ai/cloudflare-rhyme-batch02-production]
+    paths:
+      - '.github/workflows/cloudflare-rhyme-batch03-production.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cloudflare-image-pilot
+  cancel-in-progress: false
+jobs:
+  batch:
+    if: github.ref == 'refs/heads/ai/cloudflare-rhyme-batch02-production' && github.run_attempt == 1 && github.event.head_commit.message == 'Run authorized Swedish rhyme batch 03 exactly five'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve approved collar-free reference from earlier artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cloudflare-sv-rhyme-batch-02
+          run-id: 48815690089
+          github-token: ${{ github.token }}
+          path: approved-reference
+      - name: Install decoder before inference
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Generate capped batch with manifest
+        env:
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, pathlib, re, secrets, urllib.request, urllib.error
+          from collections import deque
+          from PIL import Image, ImageChops
+          out = pathlib.Path("rhyme-batch-03")
+          out.mkdir(exist_ok=True)
+          q = json.loads(pathlib.Path("docs/cloudflare-sv-rhyme-image-queue.json").read_text())
+          items = q["batch03"]["items"]
+          assert q["batch03"]["cumulativeReserveUSD"] <= 1 and q["batch03"]["limit"] == 5
+          assert q["batchRun"]["verifiedAttempts"] == 5 and q["batchRun"]["doNotRedispatch"]
+          assert q["batch02"]["verifiedAttempts"] == 5 and q["batch02"]["doNotRedispatch"]
+          assert q["batch03"]["state"] == "ordered_single_attempt_no_retry"
+          assert len(items) == 5 and [x["id"] for x in items] == ["ball","cake","train","spoon","stone"]
+          assert [x["attempts"] for x in items] == [0,0,0,0,0]
+          assert all(not pathlib.Path(x["expectedAsset"]).exists() for x in items)
+          import subprocess
+          subprocess.run(["git","fetch","--no-tags","--depth=1","origin","main"],check=True)
+          for item in items:
+              assert subprocess.run(["git","cat-file","-e","FETCH_HEAD:"+item["expectedAsset"]],capture_output=True).returncode != 0, "Existing main asset: stop before inference"
+          subprocess.run(["git","fetch","--no-tags","--depth=1","origin","spraklekar-publicera-ordbilder"],check=True)
+          for item in items:
+              assert subprocess.run(["git","cat-file","-e","FETCH_HEAD:"+item["expectedAsset"]],capture_output=True).returncode != 0, "Existing Work asset: stop before inference"
+          model = "@cf/black-forest-labs/flux-2-klein-4b"
+          assert q["pipeline"]["model"] == model
+          account, token = os.environ.get("CF_ACCOUNT",""), os.environ.get("CF_TOKEN","")
+          if not re.fullmatch(r"[a-fA-F0-9]{32}",account) or not token:
+              raise SystemExit("BLOCKED: account ID or AI token missing")
+          raw = pathlib.Path("approved-reference/spraklekar-book.webp").read_bytes()
+          blob = hashlib.sha256(raw).hexdigest()
+          assert blob == q["batch03"]["reference"]["sha256"] == "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+          with Image.open(io.BytesIO(raw)) as im:
+              im.load()
+              im = im.convert("RGB")
+              im.thumbnail((480,480),Image.Resampling.LANCZOS)
+              assert 0 < im.width < 512 and 0 < im.height < 512
+              ref = io.BytesIO()
+              im.save(ref,format="PNG")
+              ref_dims = list(im.size)
+          (out/"reference.png").write_bytes(ref.getvalue())
+          report = {"batch":"sv-rhyme-03","run_id":os.environ.get("GITHUB_RUN_ID"),"model":model,"reference_sha256":blob,"reference_dimensions":ref_dims,"approved_budget_usd":1,"nominal_usd_per_attempt":0.000346,"max_attempts":5,"nominal_max_usd":0.00173,"conservative_reserve_usd":0.05,"cumulative_reserved_usd":0.20,"actual_charge_usd":None,"items":[]}
+          def save():
+              (out/"manifest.json").write_text(json.dumps(report,indent=2,ensure_ascii=False))
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          save()
+          for i,item in enumerate(items):
+              id=item["id"]
+              prompt=("Create a single educational illustration of "+item["prompt"]+". Use input image 0 solely as the illustration style reference. Do not copy the reference subject, collar, accessories or any object-specific details. Match warm matte natural colors and child-friendly proportions, with somewhat stronger warm color, crisp clear contours and details, less watercolor texture. Center the complete recognizable subject with generous even margins on a perfectly pure opaque white #FFFFFF background, unlike the cream reference. No text, frame, watermark, extra objects, decorations or cast shadow. Square composition.")
+              entry={"id":id,"word":item["word"],"expectedAsset":item["expectedAsset"],"prompt":prompt,"seed":261231+i,"state":"request_started_no_retry"}
+              report["items"].append(entry)
+              save()
+              boundary="rhyme-"+secrets.token_hex(16)
+              body=bytearray()
+              for name,value in {"prompt":prompt,"width":"512","height":"512","seed":str(entry["seed"])}.items():
+                  body.extend(("--"+boundary+"\r\nContent-Disposition: form-data; name=\""+name+"\"\r\n\r\n"+value+"\r\n").encode())
+              body.extend(("--"+boundary+"\r\nContent-Disposition: form-data; name=\"input_image_0\"; filename=\"reference.png\"\r\nContent-Type: image/png\r\n\r\n").encode())
+              body.extend(ref.getvalue())
+              body.extend(("\r\n--"+boundary+"--\r\n").encode())
+              req=urllib.request.Request("https://api.cloudflare.com/client/v4/accounts/"+account+"/ai/run/"+model,data=bytes(body),headers={"Authorization":"Bearer "+token,"Content-Type":"multipart/form-data; boundary="+boundary},method="POST")
+              print("ATTEMPT "+id,flush=True)
+              try:
+                  with opener.open(req,timeout=100) as res:
+                      payload=res.read(10000001)
+                      ct=res.headers.get("Content-Type","")
+                      entry["http_status"]=res.status
+                  if len(payload)>10000000: raise ValueError("response too large")
+                  if ct.startswith("image/"): image_bytes=payload
+                  else:
+                      data=json.loads(payload)
+                      if not isinstance(data,dict) or data.get("success") is False: raise ValueError("API reported failure")
+                      image_bytes=base64.b64decode(data.get("result",data)["image"],validate=True)
+                  with Image.open(io.BytesIO(image_bytes)) as im:
+                      im.load()
+                      if im.size!=(512,512): raise ValueError("unexpected dimensions")
+                      rgb=im.convert("RGB")
+                  rgb.save(out/(id+"-raw.png"))
+                  # Conservative exterior-only near-white cleanup. Preserve the subject and flag ambiguous borders.
+                  rgb=rgb.resize((384,384),Image.Resampling.LANCZOS)
+                  p=rgb.load(); n=384; seen=set(); queue=deque()
+                  def near(c): return min(c)>=230 and max(c)-min(c)<=22
+                  for x in range(n):
+                      for y in (0,n-1): queue.append((x,y))
+                  for y in range(n):
+                      for x in (0,n-1): queue.append((x,y))
+                  changed=0
+                  while queue:
+                      x,y=queue.popleft()
+                      if (x,y) in seen: continue
+                      seen.add((x,y))
+                      if not near(p[x,y]): continue
+                      if p[x,y]!=(255,255,255): changed+=1
+                      p[x,y]=(255,255,255)
+                      for xx,yy in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                          if 0<=xx<n and 0<=yy<n and (xx,yy) not in seen: queue.append((xx,yy))
+                  edge=[p[x,y] for x in range(n) for y in (0,n-1)]+[p[x,y] for y in range(n) for x in (0,n-1)]
+                  target=out/("spraklekar-"+id+".webp")
+                  rgb.save(target,format="WEBP",lossless=True)
+                  entry.update(state="candidate_saved_visual_qa_pending",dimensions=list(rgb.size),format="lossless WebP",opaque=True,edge_white_fraction=sum(c==(255,255,255) for c in edge)/len(edge),exterior_pixels_whitened=changed,sha256=hashlib.sha256(target.read_bytes()).hexdigest(),artifact_file=target.name)
+                  save()
+                  print("SAVED "+id,flush=True)
+              except urllib.error.HTTPError as e:
+                  entry.update(state="http_error_no_retry",http_status=e.code)
+                  save()
+                  raise SystemExit("HTTP failure; stop batch, no retry")
+              except Exception as e:
+                  entry.update(state="uncertain_or_invalid_result_no_retry",error_type=type(e).__name__)
+                  save()
+                  raise SystemExit("Uncertain result; stop batch, no retry")
+          PY
+      - name: Upload isolated batch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-sv-rhyme-batch-03
+          path: rhyme-batch-03/
+          if-no-files-found: warn
+          retention-days: 30

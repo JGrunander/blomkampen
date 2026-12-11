@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "batch01_and_02_six_approved_pending_integration_two_revision",
+  "status": "batch03_reserved_six_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -113,7 +113,7 @@
         "allEdgesPureWhite": true,
         "sha256Verified": true
       },
-      "integration": "blocked_by_visual_qa",
+      "integration": "blocked_by_visual_qa_use_existing_work_asset",
       "runId": 48815690089,
       "artifactFile": "spraklekar-mouse.webp",
       "history": [
@@ -135,7 +135,14 @@
           "status": "generated_qa_flagged"
         }
       ],
-      "artifactId": 16538856310
+      "artifactId": 16538856310,
+      "workAlternative": {
+        "pr": 697,
+        "ref": "spraklekar-publicera-ordbilder",
+        "path": "src/assets/bornholmslek/bildbank/spraklekar-mouse-animal.webp",
+        "gitBlob": "b10b457d48a09c35672c2e94d86589ec98068a59",
+        "qa": "Motif visually confirmed without collar or cast shadow; cream background. Work owns background correction; do not generate duplicate."
+      }
     },
     {
       "id": "car",
@@ -248,7 +255,7 @@
       "evidence": "base rhyme hus/mus, distractor; reviewed task 003",
       "priority": 7,
       "currentRender": "emoji_fallback",
-      "integration": "blocked_by_visual_qa",
+      "integration": "blocked_by_visual_qa_use_existing_work_asset",
       "runId": 48815690089,
       "artifactId": 16538856310,
       "artifactFile": "spraklekar-shoe.webp",
@@ -264,6 +271,13 @@
         "opaque": true,
         "allEdgesPureWhite": true,
         "sha256Verified": true
+      },
+      "workAlternative": {
+        "pr": 697,
+        "ref": "spraklekar-publicera-ordbilder",
+        "path": "src/assets/bornholmslek/bildbank/spraklekar-sneaker.webp",
+        "gitBlob": "664473c80ec1ce0170733f71ad48df2f90c4e4d4",
+        "qa": "Motif visually confirmed without collar or cast shadow; cream background. Work owns background correction; do not generate duplicate."
       }
     },
     {
@@ -293,6 +307,66 @@
         "allEdgesPureWhite": true,
         "sha256Verified": true
       }
+    },
+    {
+      "id": "ball",
+      "word": "boll",
+      "prompt": "one classic black-and-white football (soccer ball), a single round ball, not a beach ball",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ball.webp",
+      "attempts": 0,
+      "status": "ordered_pending",
+      "currentRender": "emoji_fallback",
+      "priority": 9,
+      "evidence": "active reviewed sv-rhyme-20261123-005",
+      "owner": "Cloudflare"
+    },
+    {
+      "id": "cake",
+      "word": "tårta",
+      "prompt": "one whole round layered birthday cake with simple frosting and a few small strawberries, no writing or candles",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-cake.webp",
+      "attempts": 0,
+      "status": "ordered_pending",
+      "currentRender": "emoji_fallback",
+      "priority": 10,
+      "evidence": "active reviewed sv-rhyme-20261123-006",
+      "owner": "Cloudflare"
+    },
+    {
+      "id": "train",
+      "word": "tåg",
+      "prompt": "one simple recognizable passenger train, front three-quarter view with two short connected carriages, no tracks or scenery",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-train.webp",
+      "attempts": 0,
+      "status": "ordered_pending",
+      "currentRender": "emoji_fallback",
+      "priority": 11,
+      "evidence": "active reviewed sv-rhyme-20261123-014",
+      "owner": "Cloudflare"
+    },
+    {
+      "id": "spoon",
+      "word": "sked",
+      "prompt": "one single simple metal eating spoon, rounded oval bowl and handle, illustrated not photographic, no fork",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-spoon.webp",
+      "attempts": 0,
+      "status": "ordered_pending",
+      "currentRender": "emoji_fallback",
+      "priority": 12,
+      "evidence": "active reviewed sv-rhyme-20261123-029",
+      "owner": "Cloudflare"
+    },
+    {
+      "id": "stone",
+      "word": "sten",
+      "prompt": "one simple small rounded gray stone, natural irregular shape, not a pile or gemstone",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-stone.webp",
+      "attempts": 0,
+      "status": "ordered_pending",
+      "currentRender": "emoji_fallback",
+      "priority": 13,
+      "evidence": "active reviewed sv-rhyme-20261123-033",
+      "owner": "Cloudflare"
     }
   ],
   "batchRun": {
@@ -306,7 +380,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Integrate six approved assets (hat chair sun car house book) with scoped renderer and tests during safe window; do not redispatch batch01 or 02. Next production batch use approved collar-free object reference for mouse and shoe and up to three verified new missing concepts; cumulative cost ledger remains USD 1 ceiling.",
+  "nextStep": "Verify batch03 actual run/artifact and visual QA, do not redispatch uncertain results. Integrate six already approved images under safe publication gate; Work owns mouse-animal and sneaker background only.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -380,5 +454,92 @@
       "mouse",
       "shoe"
     ]
+  },
+  "batch03": {
+    "items": [
+      {
+        "id": "ball",
+        "word": "boll",
+        "prompt": "one classic black-and-white football (soccer ball), a single round ball, not a beach ball",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ball.webp",
+        "attempts": 0,
+        "status": "ordered_pending",
+        "currentRender": "emoji_fallback",
+        "priority": 9,
+        "evidence": "active reviewed sv-rhyme-20261123-005",
+        "owner": "Cloudflare"
+      },
+      {
+        "id": "cake",
+        "word": "tårta",
+        "prompt": "one whole round layered birthday cake with simple frosting and a few small strawberries, no writing or candles",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-cake.webp",
+        "attempts": 0,
+        "status": "ordered_pending",
+        "currentRender": "emoji_fallback",
+        "priority": 10,
+        "evidence": "active reviewed sv-rhyme-20261123-006",
+        "owner": "Cloudflare"
+      },
+      {
+        "id": "train",
+        "word": "tåg",
+        "prompt": "one simple recognizable passenger train, front three-quarter view with two short connected carriages, no tracks or scenery",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-train.webp",
+        "attempts": 0,
+        "status": "ordered_pending",
+        "currentRender": "emoji_fallback",
+        "priority": 11,
+        "evidence": "active reviewed sv-rhyme-20261123-014",
+        "owner": "Cloudflare"
+      },
+      {
+        "id": "spoon",
+        "word": "sked",
+        "prompt": "one single simple metal eating spoon, rounded oval bowl and handle, illustrated not photographic, no fork",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-spoon.webp",
+        "attempts": 0,
+        "status": "ordered_pending",
+        "currentRender": "emoji_fallback",
+        "priority": 12,
+        "evidence": "active reviewed sv-rhyme-20261123-029",
+        "owner": "Cloudflare"
+      },
+      {
+        "id": "stone",
+        "word": "sten",
+        "prompt": "one simple small rounded gray stone, natural irregular shape, not a pile or gemstone",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-stone.webp",
+        "attempts": 0,
+        "status": "ordered_pending",
+        "currentRender": "emoji_fallback",
+        "priority": 13,
+        "evidence": "active reviewed sv-rhyme-20261123-033",
+        "owner": "Cloudflare"
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.1,
+    "historicalPilotAllowanceUSD": 0.05,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.2,
+    "nominalCumulativeUSD": 0.00519,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-11",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "2e329553a288122623cc7962bec1d6ea5665d316",
+      "workPr": 697,
+      "workRef": "spraklekar-publicera-ordbilder",
+      "note": "Compared complete 123-file draft bank, Swedish stable-ID mapping, reviewed active rhyme options, current 19-file main bank, original sprite names and overrides. Existing mouse and sneaker owned by Work. Keep six already approved Cloudflare assets; no Work regeneration of those."
+    }
   }
 }
