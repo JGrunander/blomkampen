@@ -45,10 +45,12 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
     const old = word();
     press(mode === 'beginner' ? old[1] : old[0]);
     // Use a genuinely visible beginner distractor; main accepts all alphabet keys.
-    press(mode === 'beginner' ? reviewedSwedishBeginnerBanks.easy.find(row=>row.word===old)!.incorrectKeys[0] : 'Z');
+    const wrongKey = mode === 'beginner' ? reviewedSwedishBeginnerBanks.easy.find(row=>row.word===old)!.incorrectKeys[0] : 'Z';
+    press(wrongKey);
     const letters = screen.getByTestId('round').textContent;
     const errors = screen.getByTestId('errors').textContent;
-    expect(errors).toBe('1');
+    expect(errors).toBe(mode === 'beginner' ? '0' : '1');
+    if (mode === 'beginner') expect(letters).toContain(wrongKey);
     next();
     expect(word()).not.toBe(old);
     expect(screen.getByTestId('round').textContent).toBe(mode === 'beginner' ? word()[0] : '');
@@ -60,7 +62,12 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
     expect(screen.getByRole('button', { name: 'Nytt ord' })).toBeInTheDocument();
     if (mode === 'beginner') {
       press('Backspace');
-      expect(screen.getByTestId('errors')).toHaveTextContent('0');
+      expect(screen.getByTestId('round').textContent).not.toContain(wrongKey);
+      expect(screen.getByTestId('round').textContent).toContain(old[1]);
+      expect(screen.getByTestId('errors').textContent).toBe('0');
+      press(wrongKey);
+      expect(screen.getByTestId('round').textContent).toContain(wrongKey);
+      expect(screen.getByTestId('errors').textContent).toBe('0');
     }
   });
   it('hides the separate undo button at exactly 3 seconds while New word remains available', () => {
