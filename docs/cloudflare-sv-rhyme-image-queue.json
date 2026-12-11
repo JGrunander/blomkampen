@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "batch_01_generated_qa_complete_integration_pending_no_more_inference",
+  "status": "batch02_production_planned_batch01_integration_pending",
   "items": [
     {
       "id": "hat",
@@ -114,7 +114,12 @@
       },
       "integration": "blocked_by_visual_qa",
       "runId": 48765287073,
-      "artifactFile": "spraklekar-mouse.webp"
+      "artifactFile": "spraklekar-mouse.webp",
+      "nextRevision": {
+        "prompt": "one small grey real mouse animal, round ears and long thin tail; absolutely no collar, tag, clothing, accessories or dog features; animal anatomy with clear pointed snout",
+        "batch": "02",
+        "status": "planned"
+      }
     },
     {
       "id": "car",
@@ -140,7 +145,12 @@
       },
       "integration": "blocked_by_visual_qa",
       "runId": 48765287073,
-      "artifactFile": "spraklekar-car.webp"
+      "artifactFile": "spraklekar-car.webp",
+      "nextRevision": {
+        "prompt": "one simple compact passenger car, stylized children's picture-book drawing, rounded friendly proportions, clear dark contour, matte warm red paint, no photographic detail, no ground or cast shadow",
+        "batch": "02",
+        "status": "planned"
+      }
     },
     {
       "id": "sun",
@@ -167,6 +177,39 @@
       "integration": "pending_safe_window",
       "runId": 48765287073,
       "artifactFile": "spraklekar-sun.webp"
+    },
+    {
+      "id": "house",
+      "word": "hus",
+      "prompt": "one small recognizable detached house, pitched roof, front door and two windows; no landscape",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-house.webp",
+      "attempts": 0,
+      "status": "new",
+      "evidence": "reviewed rhyme task 008, distractor",
+      "priority": 6,
+      "currentRender": "emoji_fallback"
+    },
+    {
+      "id": "shoe",
+      "word": "sko",
+      "prompt": "one recognizable simple low-top sneaker with laces, full side profile, no logo",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-shoe.webp",
+      "attempts": 0,
+      "status": "new",
+      "evidence": "base rhyme hus/mus, distractor; reviewed task 003",
+      "priority": 7,
+      "currentRender": "emoji_fallback"
+    },
+    {
+      "id": "book",
+      "word": "bok",
+      "prompt": "one closed red hardcover book with clearly visible pages and spine, no letters or markings",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-book.webp",
+      "attempts": 0,
+      "status": "new",
+      "evidence": "reviewed rhyme task 003, distractor",
+      "priority": 8,
+      "currentRender": "emoji_fallback"
     }
   ],
   "batchRun": {
@@ -180,5 +223,65 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Integrate only hat, chair and sun during safe window. Never dispatch more inference under batch 01 authorization. Mouse and car flagged; retain fallback. Verify active main and renderer before integration."
+  "nextStep": "Batch 02 isolated inference only, review manifest and images before integration. Batch 01 approved hat/chair/sun remain pending safe integration. Never redispatch either batch.",
+  "batch02": {
+    "branch": "ai/cloudflare-rhyme-batch02-production",
+    "items": [
+      {
+        "id": "mouse",
+        "word": "mus",
+        "prompt": "one small grey real mouse animal, round ears and long thin tail; absolutely no collar, tag, clothing, accessories or dog features; animal anatomy with clear pointed snout",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mouse.webp",
+        "attempts": 1,
+        "status": "revision_planned",
+        "evidence": "batch01 visual QA rejected"
+      },
+      {
+        "id": "car",
+        "word": "bil",
+        "prompt": "one simple compact passenger car, stylized children's picture-book drawing, rounded friendly proportions, clear dark contour, matte warm red paint, no photographic detail, no ground or cast shadow",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-car.webp",
+        "attempts": 1,
+        "status": "revision_planned",
+        "evidence": "batch01 visual QA rejected"
+      },
+      {
+        "id": "house",
+        "word": "hus",
+        "prompt": "one small recognizable detached house, pitched roof, front door and two windows; no landscape",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-house.webp",
+        "attempts": 0,
+        "status": "new",
+        "evidence": "reviewed rhyme task 008, distractor"
+      },
+      {
+        "id": "shoe",
+        "word": "sko",
+        "prompt": "one recognizable simple low-top sneaker with laces, full side profile, no logo",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-shoe.webp",
+        "attempts": 0,
+        "status": "new",
+        "evidence": "base rhyme hus/mus, distractor; reviewed task 003"
+      },
+      {
+        "id": "book",
+        "word": "bok",
+        "prompt": "one closed red hardcover book with clearly visible pages and spine, no letters or markings",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-book.webp",
+        "attempts": 0,
+        "status": "new",
+        "evidence": "reviewed rhyme task 003, distractor"
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.05,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.1,
+    "nominalCumulativeUSD": 0.00346,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-11",
+    "state": "planned_once_no_retry"
+  }
 }
