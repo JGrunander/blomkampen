@@ -1,0 +1,78 @@
+name: Azure listen 721 isolated baseline comparison
+on:
+  push:
+    branches: [ai/azure-listen-721-diagnostic-20261211]
+    paths: [.github/workflows/azure-listen-721-diagnostic.yml]
+permissions:
+  contents: read
+concurrency:
+  group: azure-listen-721-diagnostic
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [base, candidate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b4bdd10054f017d5c255cee56eb5a0d54c120415
+      - name: Apply exact candidate delta only in candidate job
+        if: matrix.version == 'candidate'
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin c4862aabcb9da7e2628f06e64d1390d245a75a15 2b4f05576da3f413a0928b2d0acaa81966707d0a
+          git diff --binary c4862aabcb9da7e2628f06e64d1390d245a75a15 2b4f05576da3f413a0928b2d0acaa81966707d0a > /tmp/721.patch
+          git apply --check /tmp/721.patch
+          git apply /tmp/721.patch
+          git status --short
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run content:build
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Pin random seed and country in diagnostic tests only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('e2e/svBeginnerActivation.spec.ts')
+          s=p.read_text()
+          prefix="""test.beforeEach(async ({page}) => {
+            await page.route('https://ipapi.co/json/', route => route.fulfill({ json: { country_code: 'SE' } }));
+            await page.addInitScript(() => {
+              let seed = 721;
+              Math.random = () => { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; };
+            });
+            page.on('console', msg => console.log('browser:', msg.type(), msg.text()));
+            page.on('pageerror', err => console.log('pageerror:', err.message));
+          });
+          """
+          marker='const manifest = '
+          assert marker in s
+          s=s.replace(marker,prefix+marker,1)
+          # Emit actual selected task ID without changing assertions.
+          s=s.replace('const row = englishManifest.rows.find(r => r.id === id)!;', 'console.log("confirmed category selected:", id);\n  const row = englishManifest.rows.find(r => r.id === id)!;')
+          p.write_text(s)
+          PY
+      - name: Identical English confirmed-category tests on both routes
+        env:
+          E2E_PRODUCTION: '1'
+          PLAYWRIGHT_JSON_OUTPUT_NAME: diagnostic-result.json
+        run: npx playwright test e2e/svBeginnerActivation.spec.ts --grep 'English beginner via confirmed category choice' --workers=1 --retries=0 --trace on --reporter=line,json
+      - name: Preserve diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: azure-721-english-diagnostic-${{ matrix.version }}
+          path: |
+            diagnostic-result.json
+            test-results/
+          if-no-files-found: warn
+          retention-days: 7
