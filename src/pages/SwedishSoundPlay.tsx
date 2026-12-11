@@ -274,7 +274,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       setAudioIssue(objectSoundCopy[language].muted);
       return;
     }
-    const url = resolveObjectEffect(language, name, audioClips, stormClips);
+    const url = resolveObjectEffect(language, name, audioClips, stormClips, true);
     if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
     const clip = new Audio(url);
     audio.current = clip;

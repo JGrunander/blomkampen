@@ -1,31 +1,39 @@
 import { describe, expect, it } from "vitest";
 import { resolveObjectEffect } from "../content/swedishEffectResolver";
+import { objectSound, objectSoundRounds } from "../content/objectSoundPlay";
 import type { ContentLanguage } from "../content/validation";
 
-const originals = {"/src/assets/bornholmslek/ljud/cat.mp3": "original-cat",
-  "/src/assets/bornholmslek/ljud/dog.mp3": "original-dog",
-  "/src/assets/bornholmslek/ljud/piano.mp3": "original-piano",
-  "/src/assets/bornholmslek/ljud/guitar.mp3": "original-guitar"};
-const waves = {"/src/assets/bornholmslek/ljud/storm.wav": "original-storm"};
-const approved = {cat: "integrated-cat", dog: "unused", piano: "unused", guitar: "unused"};
-const others: ContentLanguage[] = ["en","fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"];
+const languages: ContentLanguage[] = ["sv","en","fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"];
+const approvedIds = ["dog","cat","siren","cow","horse","sheep","duck","bird","bee","engine","phone","clock","drum","flute","waves","keys","clap"];
+const approved = Object.fromEntries([...approvedIds,"piano","guitar","knock","rain","snowstorm","ticking","spoken"].map(id=>[id,"approved-"+id]));
+const originals = Object.fromEntries(Object.keys(approved).map(id=>[`/src/assets/bornholmslek/ljud/${id}.mp3`,"original-"+id]));
+const waves = {"/src/assets/bornholmslek/ljud/storm.wav":"original-storm"};
 
-describe("Swedish-only environmental effect resolver", () => {
-  it("uses an explicitly approved Swedish listen effect", () => {
-    expect(resolveObjectEffect("sv", "cat", originals, waves, true, approved)).toBe("integrated-cat");
+describe("Shared environmental effect resolver", () => {
+  it("uses the same approved clip for the question and picture label in all 12 locales", () => {
+    for (const language of languages) {
+      const rounds = objectSoundRounds(language);
+      expect(rounds).toHaveLength(19);
+      for (const round of rounds) {
+        const id = round[3]!.clip!;
+        expect(objectSound(language, round[1])?.clip).toBe(id);
+        const expected = approvedIds.includes(id) ? "approved-"+id : "original-"+id;
+        expect(resolveObjectEffect(language,id,originals,waves,true,approved)).toBe(expected);
+      }
+    }
   });
-  it("retains the original until an approved delivery is configured", () => {
-    expect(resolveObjectEffect("sv", "cat", originals, waves)).toBe("original-cat");
+  it("keeps all originals when no replacement is configured", () => {
+    for (const language of languages) for (const id of approvedIds)
+      expect(resolveObjectEffect(language,id,originals,waves,true,{})).toBe("original-"+id);
   });
-  it("keeps all other languages and exercise stages on the original", () => {
-    for (const language of others) expect(resolveObjectEffect(language, "cat", originals, waves, true, approved)).toBe("original-cat");
-    expect(resolveObjectEffect("sv", "cat", originals, waves, false, approved)).toBe("original-cat");
+  it("never overrides protected, excluded or spoken IDs", () => {
+    for (const language of languages) for (const id of ["piano","guitar","knock","rain","snowstorm","ticking","spoken"])
+      expect(resolveObjectEffect(language,id,originals,waves,true,approved)).toBe("original-"+id);
   });
-  it("never replaces the three preserved sounds", () => {
-    for (const id of ["dog","piano","guitar"]) expect(resolveObjectEffect("sv", id, originals, waves, true, approved)).toBe("original-"+id);
-  });
-  it("retains WAV fallback and missing-file behavior", () => {
-    expect(resolveObjectEffect("sv", "storm", originals, waves)).toBe("original-storm");
-    expect(resolveObjectEffect("sv", "missing", originals, waves)).toBeUndefined();
+  it("requires the listen stage and preserves WAV and missing fallback", () => {
+    expect(resolveObjectEffect("sv","cat",originals,waves,false,approved)).toBe("original-cat");
+    expect(resolveObjectEffect("en","cat",originals,waves,undefined,approved)).toBe("original-cat");
+    expect(resolveObjectEffect("sv","storm",originals,waves,true,approved)).toBe("original-storm");
+    expect(resolveObjectEffect("sv","missing",originals,waves,true,approved)).toBeUndefined();
   });
 });

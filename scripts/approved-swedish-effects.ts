@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 
-const eligible = new Set(["cat", "siren", "cow", "horse", "sheep", "duck", "bird", "bee", "engine", "phone", "clock", "drum", "flute", "waves", "keys", "clap"]);
+const eligible = new Set(["dog", "cat", "siren", "cow", "horse", "sheep", "duck", "bird", "bee", "engine", "phone", "clock", "drum", "flute", "waves", "keys", "clap"]);
 const maxBytes = 512 * 1024;
 const maxManifestBytes = 12 * 1024 * 1024;
 

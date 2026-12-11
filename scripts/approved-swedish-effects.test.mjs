@@ -11,9 +11,9 @@ const entry={approved:true,commercialUseVerified:true,sha256:createHash('sha256'
 const run=(x)=>{writeFileSync(path,JSON.stringify(x));return loadApprovedSwedishEffects(path)};
 assert.deepEqual(loadApprovedSwedishEffects(undefined),{});
 assert.deepEqual(run({}),{});
-assert.deepEqual(run({cat:entry,siren:entry}),{cat:'data:audio/mpeg;base64,'+entry.mp3Base64,siren:'data:audio/mpeg;base64,'+entry.mp3Base64});
-for(const id of ['dog','piano','guitar','knock','rain','snowstorm','ticking','__proto__']) assert.throws(()=>run({[id]:entry}));
+assert.deepEqual(run({dog:entry,cat:entry,siren:entry}),{dog:'data:audio/mpeg;base64,'+entry.mp3Base64,cat:'data:audio/mpeg;base64,'+entry.mp3Base64,siren:'data:audio/mpeg;base64,'+entry.mp3Base64});
+for(const id of ['piano','guitar','knock','rain','snowstorm','ticking','__proto__']) assert.throws(()=>run({[id]:entry}));
 for(const x of [{...entry,approved:false},{...entry,commercialUseVerified:false},{...entry,sha256:'0'.repeat(64)},{...entry,mp3Base64:entry.mp3Base64+'!'},{...entry,mp3Base64:''},null]) assert.throws(()=>run({cat:x}));
 for(const x of [[],null,7,'bad']) assert.throws(()=>run(x));
-console.log('21 assertions OK; no production sound or network used');
+console.log('Manifest assertions OK; no production sound or network used');
 } finally {rmSync(dir,{recursive:true,force:true})}
