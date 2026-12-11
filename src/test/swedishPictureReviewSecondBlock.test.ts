@@ -52,7 +52,17 @@ it('keeps the historical main path unchanged',()=>{
  const stages=['listen','rhyme','sentence','syllables','compounds','removePart','onset','oddOnset','ending','phonemes'] as const;
  expect(plan.stages.map((s:{mode:string})=>s.mode)).toEqual([...stages]);
  const banks=stages.map(mode=>playableSoundRounds('sv',mode));
- for(const [i,bank] of banks.entries())expect(bank.length,stages[i]).toBe(plan.stages[i].rawRows+(stages[i]==='ending'?plan.expectedRestUniqueIdDelta+plan.expectedFollowupUniqueIdDelta:0));
+ for(const [i,bank] of banks.entries())expect(bank.length,stages[i]).toBe(plan.stages[i].rawRows+(stages[i]==='ending'?plan.expectedRestUniqueIdDelta+plan.expectedFollowupUniqueIdDelta:stages[i]==='rhyme'?plan.rhymeFollowup.expectedRawDirectDelta:0));
+ const rhyme=banks[1];
+ const rhymeIds=plan.rhymeFollowup.additions.map((row:{id:string})=>row.id);
+ expect(rhymeIds).toEqual(["sv-rhyme-20261123-044"]);
+ const priorRhyme=rhyme.filter(r=>!rhymeIds.includes(r[3]?.oralTaskId));
+ expect(priorRhyme).toHaveLength(plan.stages[1].rawRows);
+ for(const row of plan.rhymeFollowup.additions){
+  const matches=rhyme.filter(r=>r[3]?.oralTaskId===row.id);
+  expect(matches,row.id).toHaveLength(1);
+  expect(matches[0].slice(0,3)).toEqual([row.spokenPrompt,row.answer,row.choices]);
+ }
  const ending=banks[8];
  const addedIds=plan.additions.map((row:{id:string})=>row.id);
  const replacementIds=plan.replacementAdditions.map((row:{id:string})=>row.id);
@@ -108,6 +118,11 @@ it('keeps the historical main path unchanged',()=>{
  const previousKeys=new Set(previousBanks.flatMap(b=>b.map(key)));
  const restKeys=new Set(restBanks.flatMap(b=>b.map(key)));
  const candidateKeys=new Set(banks.flatMap(b=>b.map(key)));
+ const priorRhymeBanks=banks.map((bank,i)=>i===1?priorRhyme:bank);
+ const priorRhymeKeys=new Set(priorRhymeBanks.flatMap(b=>b.map(key)));
+ expect(Math.max(...priorRhymeBanks.map(b=>b.length))).toBe(plan.rhymeFollowup.expectedMax);
+ expect([...priorRhymeKeys].every(k=>candidateKeys.has(k))).toBe(true);
+ expect(candidateKeys.size-priorRhymeKeys.size).toBe(plan.rhymeFollowup.expectedUniqueIdDelta);
  const intermediateKeys=new Set(intermediateBanks.flatMap(b=>b.map(key)));
  expect([...baseKeys].every(k=>intermediateKeys.has(k))).toBe(true);
  expect(intermediateKeys.size-baseKeys.size).toBe(plan.expectedUniqueIdDelta);
@@ -119,6 +134,8 @@ it('keeps the historical main path unchanged',()=>{
  expect(candidateKeys.size-restKeys.size).toBe(plan.expectedFollowupUniqueIdDelta);
  for(const [mode,block] of [['all',1],['course',3]] as const){
   const expected=reference(banks,plan.expectedFollowupMax,block);
+  const beforeRhyme=reference(priorRhymeBanks,plan.rhymeFollowup.expectedMax,block);
+  expect(expected.length-beforeRhyme.length).toBe(mode==='all'?plan.rhymeFollowup.expectedRawAllDelta:plan.rhymeFollowup.expectedRawCourseDelta);
   const restExpected=reference(restBanks,plan.expectedRestMax,block);
   const previous=reference(previousBanks,plan.expectedReplacementMax,block);
   const intermediate=reference(intermediateBanks,plan.expectedCandidateMax,block);
