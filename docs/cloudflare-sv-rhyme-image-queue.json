@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "batch08_ordered_29_approved_pending_integration",
+  "status": "32_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -1038,12 +1038,29 @@
       "prompt": "one recognizable warm knitted winter glove with five distinct fingers, child-sized, no hand inside",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_flagged",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_qa",
-      "priority": 33
+      "integration": "blocked_by_visual_qa",
+      "priority": 33,
+      "runId": 48881093724,
+      "artifactId": 16571832545,
+      "artifactFile": "spraklekar-glove.webp",
+      "qa": {
+        "verdict": "flag",
+        "note": "Six finger-like protrusions; require five fingers total including a single thumb.",
+        "sha256": "517550bb995c59f97eb667c6751807cd545c096df4e6834e37ee794469a8d84a",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
     },
     {
       "id": "cheese",
@@ -1051,12 +1068,29 @@
       "prompt": "one recognizable golden yellow wedge of cheese with a few round holes",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-cheese.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_qa",
-      "priority": 34
+      "integration": "pending_safe_window",
+      "priority": 34,
+      "runId": 48881093724,
+      "artifactId": 16571832545,
+      "artifactFile": "spraklekar-cheese.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Clear golden cheese wedge, clean contours and white background.",
+        "sha256": "ad991778b9a517b33b28a975a2494905b960282ae849ce6c7d8951fb0a5959bd",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
     },
     {
       "id": "pizza",
@@ -1064,12 +1098,29 @@
       "prompt": "one complete round baked pizza seen at a slight angle, melted cheese and small red tomato toppings, no plate",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-pizza.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_qa",
-      "priority": 35
+      "integration": "pending_safe_window",
+      "priority": 35,
+      "runId": 48881093724,
+      "artifactId": 16571832545,
+      "artifactFile": "spraklekar-pizza.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable round pizza with toppings and white background.",
+        "sha256": "c3d974989966036a4e64f3d9e155cf7d8dcf6f30b7837029adebd0e5a52310bb",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
     },
     {
       "id": "bread",
@@ -1077,12 +1128,29 @@
       "prompt": "one simple recognizable loaf of golden brown bread with clear crust and three shallow scored cuts, no plate",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bread.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_qa",
-      "priority": 36
+      "integration": "pending_safe_window",
+      "priority": 36,
+      "runId": 48881093724,
+      "artifactId": 16571832545,
+      "artifactFile": "spraklekar-bread.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable golden loaf with cut surface and scored crust.",
+        "sha256": "cd4ce5397419c79decd1dcb3bb73d7ae66118ce24cd72fc8709fa5b77eb167ca",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
     },
     {
       "id": "foot",
@@ -1090,12 +1158,29 @@
       "prompt": "one recognizable bare human foot with five natural toes viewed at a slight three-quarter angle, warm skin tone, no shoe, sock or leg beyond ankle",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-foot.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_flagged",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_qa",
-      "priority": 37
+      "integration": "blocked_by_visual_qa",
+      "priority": 37,
+      "runId": 48881093724,
+      "artifactId": 16571832545,
+      "artifactFile": "spraklekar-foot.webp",
+      "qa": {
+        "verdict": "flag",
+        "note": "Leg/ankle is cropped at top edge. Require complete isolated foot with short ankle entirely inside white margin.",
+        "sha256": "acb46e6e50dc7895e783bbc2eb7a2e39885c84196079a14d238c20068dbd8fdb",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": false,
+        "edgeWhiteFraction": 0.9153645833333334
+      }
     }
   ],
   "batchRun": {
@@ -1109,7 +1194,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Reconcile exact batch08 run and actual artifacts before new requests. Preserve all prior approved material; separate production from integration, no main writes until required QA passes.",
+  "nextStep": "Revise glove and foot in next bounded batch, after dedup/ownership audit, with up to 3 independently missing concepts. No batch08 redispatch. Stage 32 approved exact files, preserve originals. Main mandatory QA/deploy verification red; no bypass. Work can reuse package without regeneration.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2048,12 +2133,12 @@
     "sourceRows": 1089,
     "distinctOptionWords": 152,
     "counts": {
-      "cloudflare_qa_pass_pending_integration": 29,
+      "cloudflare_qa_pass_pending_integration": 32,
       "main_named_matches": 11,
       "work_named_matches_including_pig_and_earthworm": 59,
       "work_specific_background_corrections": 3,
       "existing_sprite_review": 3,
-      "unmatched_before_semantic_audit": 47
+      "unmatched_before_semantic_audit": 44
     },
     "spriteReview": [
       "böcker",
@@ -2062,7 +2147,6 @@
     ],
     "unmatched": [
       "bro",
-      "bröd",
       "buss",
       "båt",
       "dörr",
@@ -2083,9 +2167,7 @@
       "majs",
       "morot",
       "mun",
-      "ost",
       "paprika",
-      "pizza",
       "pokal",
       "polisbil",
       "potatis",
@@ -2110,11 +2192,11 @@
       "ö"
     ],
     "prioritizeNext": [
-      "handske",
-      "ost",
-      "pizza",
-      "bröd",
-      "fot"
+      "handske (revision)",
+      "fot (revision)",
+      "bro",
+      "buss",
+      "båt"
     ],
     "semanticReuseChecks": [
       {
@@ -2138,12 +2220,29 @@
         "prompt": "one recognizable warm knitted winter glove with five distinct fingers, child-sized, no hand inside",
         "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_flagged",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_qa",
-        "priority": 33
+        "integration": "blocked_by_visual_qa",
+        "priority": 33,
+        "runId": 48881093724,
+        "artifactId": 16571832545,
+        "artifactFile": "spraklekar-glove.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Six finger-like protrusions; require five fingers total including a single thumb.",
+          "sha256": "517550bb995c59f97eb667c6751807cd545c096df4e6834e37ee794469a8d84a",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "cheese",
@@ -2151,12 +2250,29 @@
         "prompt": "one recognizable golden yellow wedge of cheese with a few round holes",
         "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-cheese.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_qa",
-        "priority": 34
+        "integration": "pending_safe_window",
+        "priority": 34,
+        "runId": 48881093724,
+        "artifactId": 16571832545,
+        "artifactFile": "spraklekar-cheese.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Clear golden cheese wedge, clean contours and white background.",
+          "sha256": "ad991778b9a517b33b28a975a2494905b960282ae849ce6c7d8951fb0a5959bd",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "pizza",
@@ -2164,12 +2280,29 @@
         "prompt": "one complete round baked pizza seen at a slight angle, melted cheese and small red tomato toppings, no plate",
         "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-pizza.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_qa",
-        "priority": 35
+        "integration": "pending_safe_window",
+        "priority": 35,
+        "runId": 48881093724,
+        "artifactId": 16571832545,
+        "artifactFile": "spraklekar-pizza.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable round pizza with toppings and white background.",
+          "sha256": "c3d974989966036a4e64f3d9e155cf7d8dcf6f30b7837029adebd0e5a52310bb",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "bread",
@@ -2177,12 +2310,29 @@
         "prompt": "one simple recognizable loaf of golden brown bread with clear crust and three shallow scored cuts, no plate",
         "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bread.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_qa",
-        "priority": 36
+        "integration": "pending_safe_window",
+        "priority": 36,
+        "runId": 48881093724,
+        "artifactId": 16571832545,
+        "artifactFile": "spraklekar-bread.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable golden loaf with cut surface and scored crust.",
+          "sha256": "cd4ce5397419c79decd1dcb3bb73d7ae66118ce24cd72fc8709fa5b77eb167ca",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "foot",
@@ -2190,12 +2340,29 @@
         "prompt": "one recognizable bare human foot with five natural toes viewed at a slight three-quarter angle, warm skin tone, no shoe, sock or leg beyond ankle",
         "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-foot.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_flagged",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_qa",
-        "priority": 37
+        "integration": "blocked_by_visual_qa",
+        "priority": 37,
+        "runId": 48881093724,
+        "artifactId": 16571832545,
+        "artifactFile": "spraklekar-foot.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Leg/ankle is cropped at top edge. Require complete isolated foot with short ankle entirely inside white margin.",
+          "sha256": "acb46e6e50dc7895e783bbc2eb7a2e39885c84196079a14d238c20068dbd8fdb",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": false,
+          "edgeWhiteFraction": 0.9153645833333334
+        }
       }
     ],
     "limit": 5,
@@ -2207,7 +2374,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-11",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_3_qa_pass_2_revision",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -2219,6 +2386,17 @@
       "workRef": "spraklekar-publicera-ordbilder",
       "workCommit": "399878441c46cb6022217b2bfc0492a2846e47e2",
       "note": "Recursive trees, named aliases and sprite/override metadata checked. Shared delivery manifest has no assets. These five high-priority unmatched labels are not in the approved queue. Fixed 512x512 single input/output tile, five calls maximum, $0.05 reserved against $1 cumulative; actual account free quota unknown. Do not retry uncertain calls."
-    }
+    },
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "runId": 48881093724,
+    "artifactId": 16571832545,
+    "artifactZipSHA256": "35e9be7ae43c6a6b6a5cfc0f55392026122ff13a06e55df81ff04d253881e4dc",
+    "artifactExpires": "2027-01-10T21:38:17Z"
+  },
+  "handoff20261211Batch08": {
+    "approvedCount": 32,
+    "zipSHA256": "ab9cea66f15b767aa510c9dd98a82c712e7dc063078618ae1ab29f560ba4d597",
+    "note": "Actual all 32 WebP SHA256 match pinned queue and source manifests; opaque, 384x384 lossless, white perimeter. ZIP supplied to user. No integrated or deployed claim."
   }
 }
