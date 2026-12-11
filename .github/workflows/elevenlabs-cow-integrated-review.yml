@@ -1,4 +1,4 @@
-name: ElevenLabs SFX-SV-005 isolated production
+name: ElevenLabs SFX-SV-005B isolated production
 on:
   push:
     branches: [audio/elevenlabs-commercial-preview]
@@ -29,7 +29,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
           test -s reference/src/assets/bornholmslek/voice/azure-vad-ar-det-som-later.mp3
-      - name: Verify paid plan and no overage, then generate three revised effects
+      - name: Verify paid plan and no overage, then generate two previously unattempted revised effects
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         shell: bash
@@ -64,8 +64,9 @@ jobs:
               print("QUOTA",json.dumps(q),flush=True)
               if not ok: raise RuntimeError("BLOCKED: subscription gate")
               return q
-          specs=[["phone","Telefon","A familiar home telephone ringing twice in three seconds, mellow warm mid-register electronic ring with rounded gentle attack, clearly a phone ringing rather than an alarm clock, no piercing treble, metallic shrillness, buzz, or abrupt peaks. Calm, natural and child-friendly for a preschool listening game. Steady consistent audible level during each sound, preserve natural short pauses. No distracting background, no voices, no music, no startling peaks."],["clock","Väckarklocka","A bedside alarm clock with a soft, rounded, recognizable rhythmic bell ring repeated several times over three seconds. Gentle warm midrange, natural physical sound, not a telephone, no shrill metal rattling, screaming alarm, or sudden spikes. Calm, natural and child-friendly for a preschool listening game. Steady consistent audible level during each sound, preserve natural short pauses. No distracting background, no voices, no music, no startling peaks."],["drum","Trumma","Exactly five to seven clear soft rounded acoustic drum hits in a simple lively rhythm over three seconds, starting immediately and using the full clip. Warm resonant mid-low drum skin, distinct natural strikes, no sharp snare crack, cymbal, music, or long empty pause. Calm, natural and child-friendly for a preschool listening game. Steady consistent audible level during each sound, preserve natural short pauses. No distracting background, no voices, no music, no startling peaks."]]
-          manifest={"batch":"SFX-SV-005","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":360,"items":[],"state":"started","approval":"pending","calls_attempted":0}
+          specs=[["clock","Väckarklocka","Bedside alarm clock: a gentle recognizable repeated bell ring across 3 seconds. Warm rounded midrange, soft onset, not a phone or siren. Natural and child-friendly, clearly audible at steady level. No shrill metal, sharp peaks, voices or background."],["drum","Trumma","Five to seven clearly distinct soft acoustic drum hits in a simple rhythm over 3 seconds. Start immediately, use the whole clip. Warm rounded drum skin, natural resonant mid-low tone. Child-friendly, consistent audible level, no harsh snare, cymbal, long silence, music or background."]]
+          assert all(0<len(p)<=450 for _,_,p in specs), "Prompt length exceeds safe limit"
+          manifest={"batch":"SFX-SV-005B","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":240,"items":[],"state":"started","approval":"pending","calls_attempted":0}
           clips=[]
           def save():
               (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
@@ -75,9 +76,9 @@ jobs:
               (out/"blomkampen-sfx-review.html").write_text(page.replace("DATA",json.dumps(q,ensure_ascii=False)))
           with tempfile.TemporaryDirectory() as td:
               try:
-                  manifest["initial_quota"]=quota(360)
+                  manifest["initial_quota"]=quota(240)
                   for index,(id,label,prompt) in enumerate(specs):
-                      before=quota((3-index)*120)
+                      before=quota((2-index)*120)
                       manifest["calls_attempted"]+=1
                       save()
                       body={"text":prompt,"duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":False,"prompt_influence":0.55}
@@ -117,7 +118,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sfx-sv-005-integrated-game-review
+          name: sfx-sv-005b-integrated-game-review
           path: sfx-review/
           if-no-files-found: warn
           retention-days: 7
