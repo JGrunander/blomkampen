@@ -203,12 +203,33 @@
       "revisionIds": [],
       "reservedCodepoints": 9998,
       "reservedSEK": 9.998,
+      "state": "completed-50-technical-pass",
+      "actualBilledSEK": null,
+      "notes": "Actual ZIP SHA256 3564616c5aa82666a76b78c0424bde087ade66c4f734c816bffc35e5e9e7ede8 and all 50 internal MP3 SHA256 verified; auditory QA not performed, no private import. Preserve reservation.",
+      "runId": 48868255044,
+      "workflowCommit": "266bb0be4280b8a3a9d542057d464ec639c0890a",
+      "artifactId": 16565807331,
+      "attempted": 50,
+      "attemptedRawCodepoints": 9998,
+      "generated": 50,
+      "technicalPass": 50,
+      "sttRequests": 0
+    },
+    {
+      "id": "sv-sentence-batch-003",
+      "pr": 713,
+      "manifestBlob": "4c5472f370f241e3deb8f1e391fbad9dbec2f174",
+      "expectedUniqueFiles": 50,
+      "newUniqueIds": 50,
+      "revisionIds": [],
+      "reservedCodepoints": 10302,
+      "reservedSEK": 10.302,
       "state": "reserved-not-started",
       "actualBilledSEK": null,
       "notes": "Next 25 actual Swedish Räkna orden tasks, 2 playback forms per task. No retry; preserve reservation. Same-day trial evidence only."
     }
   ],
-  "cumulativeReservedSEK": 76.451,
-  "remainingInternalSEK": 23.549,
+  "cumulativeReservedSEK": 86.753,
+  "remainingInternalSEK": 13.247,
   "policy": "Before any new batch: read all ledger entries, check all pending run artifacts/logs, never retry ambiguous requests, reserve total raw SSML before generating, stop before cumulative 100 SEK; do not treat reservation as actual spend. Recheck trial protection and age of evidence. No STT production calls."
 }
