@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "batch02_production_planned_batch01_integration_pending",
+  "status": "batch01_and_02_six_approved_pending_integration_two_revision",
   "items": [
     {
       "id": "hat",
@@ -99,10 +99,11 @@
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mouse.webp",
       "prompt": "one small grey mouse animal with round ears and a visible tail, not a computer mouse",
       "status": "generated_qa_flagged",
-      "attempts": 1,
+      "attempts": 2,
       "qa": {
         "verdict": "flag",
-        "note": "Reference leaked into motif: dog collar and tag on mouse; do not integrate",
+        "note": "Collar and tag still visible despite explicit negative prompt; retain fallback. Next revision use collar-free style reference rather than dog.",
+        "sha256": "a2d9242ef0be765700814d709307e704ccc35c84fb4e818f22f37fc15957e1f7",
         "dimensions": [
           384,
           384
@@ -110,16 +111,31 @@
         "format": "lossless WebP",
         "opaque": true,
         "allEdgesPureWhite": true,
-        "sha256": "e1ae2e3f0fc538784babc71a88a287be031a344da557d7ef0ad2aec15b701391"
+        "sha256Verified": true
       },
       "integration": "blocked_by_visual_qa",
-      "runId": 48765287073,
+      "runId": 48815690089,
       "artifactFile": "spraklekar-mouse.webp",
-      "nextRevision": {
-        "prompt": "one small grey real mouse animal, round ears and long thin tail; absolutely no collar, tag, clothing, accessories or dog features; animal anatomy with clear pointed snout",
-        "batch": "02",
-        "status": "planned"
-      }
+      "history": [
+        {
+          "runId": 48765287073,
+          "artifactFile": "spraklekar-mouse.webp",
+          "qa": {
+            "verdict": "flag",
+            "note": "Reference leaked into motif: dog collar and tag on mouse; do not integrate",
+            "dimensions": [
+              384,
+              384
+            ],
+            "format": "lossless WebP",
+            "opaque": true,
+            "allEdgesPureWhite": true,
+            "sha256": "e1ae2e3f0fc538784babc71a88a287be031a344da557d7ef0ad2aec15b701391"
+          },
+          "status": "generated_qa_flagged"
+        }
+      ],
+      "artifactId": 16538856310
     },
     {
       "id": "car",
@@ -129,11 +145,12 @@
       "glyph": "🚗",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-car.webp",
       "prompt": "one recognizable compact passenger car, three-quarter view",
-      "status": "generated_qa_flagged",
-      "attempts": 1,
+      "status": "generated_qa_pass",
+      "attempts": 2,
       "qa": {
-        "verdict": "flag",
-        "note": "Cast shadow and noticeably realistic styling; do not integrate",
+        "verdict": "pass",
+        "note": "Recognizable stylized red compact car, strong clear contours, no cast shadow; flatter than dog but appropriate for child-friendly object.",
+        "sha256": "baebf45a6dc21f071f4a9d9843015879e49f12c7d6895473df6604fac6d6ad84",
         "dimensions": [
           384,
           384
@@ -141,16 +158,31 @@
         "format": "lossless WebP",
         "opaque": true,
         "allEdgesPureWhite": true,
-        "sha256": "ff8f32f6cf5ff4643fb8c2e6d49b2ab3decebdf437ac46672f6c3684ede638f0"
+        "sha256Verified": true
       },
-      "integration": "blocked_by_visual_qa",
-      "runId": 48765287073,
+      "integration": "pending_safe_window",
+      "runId": 48815690089,
       "artifactFile": "spraklekar-car.webp",
-      "nextRevision": {
-        "prompt": "one simple compact passenger car, stylized children's picture-book drawing, rounded friendly proportions, clear dark contour, matte warm red paint, no photographic detail, no ground or cast shadow",
-        "batch": "02",
-        "status": "planned"
-      }
+      "history": [
+        {
+          "runId": 48765287073,
+          "artifactFile": "spraklekar-car.webp",
+          "qa": {
+            "verdict": "flag",
+            "note": "Cast shadow and noticeably realistic styling; do not integrate",
+            "dimensions": [
+              384,
+              384
+            ],
+            "format": "lossless WebP",
+            "opaque": true,
+            "allEdgesPureWhite": true,
+            "sha256": "ff8f32f6cf5ff4643fb8c2e6d49b2ab3decebdf437ac46672f6c3684ede638f0"
+          },
+          "status": "generated_qa_flagged"
+        }
+      ],
+      "artifactId": 16538856310
     },
     {
       "id": "sun",
@@ -183,33 +215,84 @@
       "word": "hus",
       "prompt": "one small recognizable detached house, pitched roof, front door and two windows; no landscape",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-house.webp",
-      "attempts": 0,
-      "status": "new",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "evidence": "reviewed rhyme task 008, distractor",
       "priority": 6,
-      "currentRender": "emoji_fallback"
+      "currentRender": "emoji_fallback",
+      "integration": "pending_safe_window",
+      "runId": 48815690089,
+      "artifactId": 16538856310,
+      "artifactFile": "spraklekar-house.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Clear single house, warm matte colors, simple distinct shape, no distracting scenery.",
+        "sha256": "41684976f9167a65de6a84e347967f0714b5538fe6aa421c431b2a1270f260b5",
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "sha256Verified": true
+      }
     },
     {
       "id": "shoe",
       "word": "sko",
       "prompt": "one recognizable simple low-top sneaker with laces, full side profile, no logo",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-shoe.webp",
-      "attempts": 0,
-      "status": "new",
+      "attempts": 1,
+      "status": "generated_qa_flagged",
       "evidence": "base rhyme hus/mus, distractor; reviewed task 003",
       "priority": 7,
-      "currentRender": "emoji_fallback"
+      "currentRender": "emoji_fallback",
+      "integration": "blocked_by_visual_qa",
+      "runId": 48815690089,
+      "artifactId": 16538856310,
+      "artifactFile": "spraklekar-shoe.webp",
+      "qa": {
+        "verdict": "flag",
+        "note": "Visible dark cast shadow and more photorealistic detail than approved style; retain fallback. Next revision use an approved object reference, not dog.",
+        "sha256": "6ab0bb01ebcbcc0fb70c2362aff61f0554b3d29049bfadffc821b4414b0fad00",
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "sha256Verified": true
+      }
     },
     {
       "id": "book",
       "word": "bok",
       "prompt": "one closed red hardcover book with clearly visible pages and spine, no letters or markings",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-book.webp",
-      "attempts": 0,
-      "status": "new",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "evidence": "reviewed rhyme task 003, distractor",
       "priority": 8,
-      "currentRender": "emoji_fallback"
+      "currentRender": "emoji_fallback",
+      "integration": "pending_safe_window",
+      "runId": 48815690089,
+      "artifactId": 16538856310,
+      "artifactFile": "spraklekar-book.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable closed red book, warm colors, visible pages, no text or cast shadow.",
+        "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f",
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "sha256Verified": true
+      }
     }
   ],
   "batchRun": {
@@ -223,7 +306,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Batch 02 isolated inference only, review manifest and images before integration. Batch 01 approved hat/chair/sun remain pending safe integration. Never redispatch either batch.",
+  "nextStep": "Integrate six approved assets (hat chair sun car house book) with scoped renderer and tests during safe window; do not redispatch batch01 or 02. Next production batch use approved collar-free object reference for mouse and shoe and up to three verified new missing concepts; cumulative cost ledger remains USD 1 ceiling.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -282,6 +365,20 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-11",
-    "state": "planned_once_no_retry"
+    "state": "generated_qa_complete_no_redispatch",
+    "runId": 48815690089,
+    "artifactId": 16538856310,
+    "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48815690089/artifacts/16538856310",
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "approvedIds": [
+      "car",
+      "house",
+      "book"
+    ],
+    "revisionIds": [
+      "mouse",
+      "shoe"
+    ]
   }
 }
