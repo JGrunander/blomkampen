@@ -3,6 +3,7 @@ import { NEW_WORD_UNDO_MS, useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import {finnishPictureOverrides} from "@/content/finnishListeningPath";
 import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
+import { resolveObjectEffect } from "@/content/swedishEffectResolver";
 import { localSoundPlay } from "@/content/localSoundPlay";
 import { beginnerWords } from "@/content/beginnerWords";
 import { soundChallengeVoiceCopy, soundChallengePictureLabel } from "@/content/soundChallengeVoiceCopy";
@@ -273,8 +274,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       setAudioIssue(objectSoundCopy[language].muted);
       return;
     }
-    const url = audioClips[`/src/assets/bornholmslek/ljud/${name}.mp3`]
-      ?? stormClips[`/src/assets/bornholmslek/ljud/${name}.wav`];
+    const url = resolveObjectEffect(language, name, audioClips, stormClips);
     if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
     const clip = new Audio(url);
     audio.current = clip;
@@ -316,8 +316,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const generation = playbackGeneration.current;
       const startClip = () => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
-        const url = audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]
-          ?? stormClips[`/src/assets/bornholmslek/ljud/${activity.clip}.wav`];
+        const url = resolveObjectEffect(language, activity.clip!, audioClips, stormClips, soundRoundStage(item) === "listen");
         if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
         const clip = new Audio(url);
         audio.current = clip;
