@@ -31,7 +31,7 @@
     "sku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
-    "ttsRequests": 250,
+    "ttsRequests": 300,
     "sttRequests": 0,
     "priorListenExceptionApplies": false,
     "requireVerifiedFreeQuotaBeforeEveryBatch": false,
@@ -44,7 +44,7 @@
     "ledger": "docs/content-review/azure-tts-budget-ledger.json"
   },
   "qa": {
-    "status": "248-unique-produced",
+    "status": "298-unique-produced",
     "voice": "sv-SE-SofieNeural",
     "suggestedRate": "-10%",
     "check": [
@@ -57,9 +57,9 @@
     ],
     "preserveBrowserTts": true,
     "mergeBeforeApproval": false,
-    "generated": 248,
-    "technicalPass": 248,
-    "orderedAwaitingArtifact": 50,
+    "generated": 298,
+    "technicalPass": 298,
+    "orderedAwaitingArtifact": 0,
     "pronunciationFeedback": "Short stressed vowels and long doubled consonants: flag for auditory review; brygga targeted IPA, not mass regeneration."
   },
   "entries": [
@@ -4954,15 +4954,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 41,
         "actual": null,
         "submittedRawSsmlCodepoints": 171
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-125",
@@ -5034,15 +5038,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-127",
@@ -5070,15 +5078,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-128",
@@ -5106,15 +5118,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-129",
@@ -5227,15 +5243,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-132",
@@ -5260,15 +5280,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null,
         "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-133",
@@ -5293,15 +5317,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-134",
@@ -5326,15 +5354,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-135",
@@ -5399,15 +5431,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null,
         "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-137",
@@ -5435,15 +5471,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-138",
@@ -5512,15 +5552,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-140",
@@ -5545,15 +5589,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 39,
         "actual": null,
         "submittedRawSsmlCodepoints": 169
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-141",
@@ -5579,15 +5627,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null,
         "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-142",
@@ -5705,15 +5757,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-145",
@@ -5738,15 +5794,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-146",
@@ -5774,15 +5834,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 39,
         "actual": null,
         "submittedRawSsmlCodepoints": 169
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-147",
@@ -5851,15 +5915,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-149",
@@ -5884,15 +5952,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-150",
@@ -5918,15 +5990,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-151",
@@ -6040,15 +6116,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-154",
@@ -6073,15 +6153,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-155",
@@ -6194,15 +6278,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 39,
         "actual": null,
         "submittedRawSsmlCodepoints": 169
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-158",
@@ -6271,15 +6359,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 40,
         "actual": null,
         "submittedRawSsmlCodepoints": 170
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-160",
@@ -6348,15 +6440,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-162",
@@ -6470,15 +6566,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-165",
@@ -6503,15 +6603,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-166",
@@ -6537,15 +6641,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-167",
@@ -6571,15 +6679,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-168",
@@ -6606,15 +6718,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-169",
@@ -6639,15 +6755,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-170",
@@ -6760,15 +6880,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-173",
@@ -6879,15 +7003,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-176",
@@ -6913,15 +7041,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-177",
@@ -6992,15 +7124,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-179",
@@ -7161,15 +7297,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null,
         "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-183",
@@ -7241,15 +7381,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-185",
@@ -7402,15 +7546,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null,
         "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-189",
@@ -7435,15 +7583,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-190",
@@ -7593,15 +7745,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-194",
@@ -7663,15 +7819,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-196",
@@ -7737,15 +7897,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-198",
@@ -7810,15 +7974,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-200",
@@ -7847,15 +8015,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-201",
@@ -7917,15 +8089,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-203",
@@ -7954,15 +8130,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-204",
@@ -7988,15 +8168,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-205",
@@ -8021,15 +8205,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
         "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-206",
@@ -8056,15 +8244,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-207",
@@ -8126,15 +8318,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
         "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-209",
@@ -11667,15 +11863,19 @@
         "batchId": "sv-rhyme-batch-006",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "runId": 48824902030
+        "runId": 48824902030,
+        "artifactId": 16544507108,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
         "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Reconcile actual artifact before retry or any new order."
+      "nextStep": "Private staging and mandatory QA integration; no individual listening gate; preserve original."
     },
     {
       "id": "sv-rhyme-295",
