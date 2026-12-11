@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "batch04_ordered_11_prior_approved_pending_integration",
+  "status": "batch04_sixteen_approved_pending_integration_two_work_background_corrections",
   "items": [
     {
       "id": "hat",
@@ -458,65 +458,145 @@
       "word": "mjölk",
       "prompt": "one simple transparent glass filled with white milk, clearly visible gray-blue outline separating the glass and milk from the white background, no carton or lettering",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-milk.webp",
-      "attempts": 0,
-      "status": "ordered_single_attempt_no_retry",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "priority": 14,
       "evidence": "active reviewed sv-rhyme-20261123-009",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation"
+      "integration": "pending_safe_window",
+      "runId": 48838341691,
+      "artifactId": 16552435637,
+      "artifactFile": "spraklekar-milk.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Clear glass of milk with blue-gray outlines and warm off-white liquid; no cast shadow.",
+        "sha256": "b5c72881ac07639d5307bf1f6212a93120021e2f98ed5d1a4cbea481a2dfbf87",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     },
     {
       "id": "tomato",
       "word": "tomat",
       "prompt": "one round ripe red tomato with green leafy stem, no other fruit or vegetables",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-tomato.webp",
-      "attempts": 0,
-      "status": "ordered_single_attempt_no_retry",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "priority": 15,
       "evidence": "active reviewed sv-rhyme-20261123-040",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation"
+      "integration": "pending_safe_window",
+      "runId": 48838341691,
+      "artifactId": 16552435637,
+      "artifactFile": "spraklekar-tomato.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Distinct single red tomato with green stem, crisp contours, no distractions.",
+        "sha256": "d78f22d727eca5016588530394d29d80bc222324367353f47df55292ffc0d79d",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     },
     {
       "id": "waffle",
       "word": "våffla",
       "prompt": "one golden-brown heart-shaped Swedish waffle (a single whole round waffle with five connected heart sections), clear waffle grid, no toppings, no plate",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-waffle.webp",
-      "attempts": 0,
-      "status": "ordered_single_attempt_no_retry",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "priority": 16,
       "evidence": "active reviewed sv-rhyme-20261123-042",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation"
+      "integration": "pending_safe_window",
+      "runId": 48838341691,
+      "artifactId": 16552435637,
+      "artifactFile": "spraklekar-waffle.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Single heart-shaped waffle instead of five connected hearts; clear waffle grid and correct generic meaning, accepted.",
+        "sha256": "af4267dfd4410ed93ff14b3319e69d0b31d07c9ce472e13c0e6c3be92f3838f7",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     },
     {
       "id": "soup",
       "word": "soppa",
       "prompt": "one simple bowl of recognizable warm vegetable soup, a few visible vegetable pieces in broth, no spoon or extra objects",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-soup.webp",
-      "attempts": 0,
-      "status": "ordered_single_attempt_no_retry",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "priority": 17,
       "evidence": "active reviewed sv-rhyme-20261123-045",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation"
+      "integration": "pending_safe_window",
+      "runId": 48838341691,
+      "artifactId": 16552435637,
+      "artifactFile": "spraklekar-soup.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable soup bowl with broth and vegetables, warm palette, no extra objects.",
+        "sha256": "bed6e3b69c763430f7d88f37070b731cd901f49cd84006dcc9f4697fbb79d656",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     },
     {
       "id": "tree",
       "word": "träd",
       "prompt": "one whole leafy green deciduous tree, visible brown trunk and rounded green crown, no ground or scenery",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-tree.webp",
-      "attempts": 0,
-      "status": "ordered_single_attempt_no_retry",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "priority": 18,
       "evidence": "active reviewed sv-rhyme-20261123-045",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_generation"
+      "integration": "pending_safe_window",
+      "runId": 48838341691,
+      "artifactId": 16552435637,
+      "artifactFile": "spraklekar-tree.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Clear green deciduous tree with visible brown trunk, flat but child-friendly; no scenery.",
+        "sha256": "1cebbc7d4d36ae2bcded2b593a4d2b1b9c94adf6290879cb1ad62289530c76b2",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true
+      }
     }
   ],
   "batchRun": {
@@ -530,7 +610,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Reconcile batch04 actual artifact and QA before ordering again; 11 prior approved assets pending safe integration. No duplicate calls.",
+  "nextStep": "Integrate 16 approved assets with safe window, shared coordination and required tests; preserve fallbacks. Work owns mouse-animal/sneaker background corrections. 10 selected-review words remain unmatched before further dedup (vatten, kniv, flaska, penna, klänning, lök, klocka, slott, måne, skål); check existing clock and aliases first. Do not redispatch batch04.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -727,7 +807,28 @@
       "house",
       "sun"
     ],
-    "unknownRemaining": "A complete new deduplicated queue still required after including actual #697 draft files; prior 137 missing count cannot be used as remaining count."
+    "unknownRemaining": "A complete new deduplicated queue still required after including actual #697 draft files; prior 137 missing count cannot be used as remaining count.",
+    "batch04": {
+      "selectedReviewedTasks": 47,
+      "distinctWords": 66,
+      "approvedCloudflareMapped": 15,
+      "mainMapped": 5,
+      "workDraftMapped": 36,
+      "notYetMapped": 10,
+      "notYetMappedWords": [
+        "vatten",
+        "kniv",
+        "flaska",
+        "penna",
+        "klänning",
+        "lök",
+        "klocka",
+        "slott",
+        "måne",
+        "skål"
+      ],
+      "note": "Subset only; not full runtime. Existing clock may reduce remaining. No production verification."
+    }
   },
   "batch04": {
     "items": [
@@ -736,8 +837,8 @@
         "word": "mjölk",
         "prompt": "one simple transparent glass filled with white milk, clearly visible gray-blue outline separating the glass and milk from the white background, no carton or lettering",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-milk.webp",
-        "attempts": 0,
-        "status": "ordered_single_attempt_no_retry",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "priority": 14,
         "evidence": "active reviewed sv-rhyme-20261123-009",
         "owner": "Cloudflare",
@@ -749,8 +850,8 @@
         "word": "tomat",
         "prompt": "one round ripe red tomato with green leafy stem, no other fruit or vegetables",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-tomato.webp",
-        "attempts": 0,
-        "status": "ordered_single_attempt_no_retry",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "priority": 15,
         "evidence": "active reviewed sv-rhyme-20261123-040",
         "owner": "Cloudflare",
@@ -762,8 +863,8 @@
         "word": "våffla",
         "prompt": "one golden-brown heart-shaped Swedish waffle (a single whole round waffle with five connected heart sections), clear waffle grid, no toppings, no plate",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-waffle.webp",
-        "attempts": 0,
-        "status": "ordered_single_attempt_no_retry",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "priority": 16,
         "evidence": "active reviewed sv-rhyme-20261123-042",
         "owner": "Cloudflare",
@@ -775,8 +876,8 @@
         "word": "soppa",
         "prompt": "one simple bowl of recognizable warm vegetable soup, a few visible vegetable pieces in broth, no spoon or extra objects",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-soup.webp",
-        "attempts": 0,
-        "status": "ordered_single_attempt_no_retry",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "priority": 17,
         "evidence": "active reviewed sv-rhyme-20261123-045",
         "owner": "Cloudflare",
@@ -788,8 +889,8 @@
         "word": "träd",
         "prompt": "one whole leafy green deciduous tree, visible brown trunk and rounded green crown, no ground or scenery",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-tree.webp",
-        "attempts": 0,
-        "status": "ordered_single_attempt_no_retry",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "priority": 18,
         "evidence": "active reviewed sv-rhyme-20261123-045",
         "owner": "Cloudflare",
@@ -806,7 +907,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-11",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "generated_qa_complete_no_redispatch",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -819,6 +920,20 @@
       "workRef": "spraklekar-publicera-ordbilder",
       "workSha": "399878441c46cb6022217b2bfc0492a2846e47e2",
       "note": "Compared complete main/Work bank listings, Swedish sprite index, override file, active reviewed IDs and prior queue. No matching aliases in bank. Shared manifest checked. No revision of Work mouse/sneaker."
-    }
+    },
+    "runId": 48838341691,
+    "artifactId": 16552435637,
+    "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48838341691/artifacts/16552435637",
+    "artifactDigest": "sha256:56b3909c9bf7585543a1f1f7a7a8e525fe4d8ef32f2fcef352e453487f3d622a",
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "approvedIds": [
+      "milk",
+      "tomato",
+      "waffle",
+      "soup",
+      "tree"
+    ],
+    "revisionIds": []
   }
 }
