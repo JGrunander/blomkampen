@@ -31,7 +31,7 @@
     "sku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
-    "ttsRequests": 50,
+    "ttsRequests": 100,
     "sttRequests": 0,
     "priorListenExceptionApplies": false,
     "requireVerifiedFreeQuotaBeforeEveryBatch": false,
@@ -44,7 +44,7 @@
     "ledger": "docs/content-review/azure-tts-budget-ledger.json"
   },
   "qa": {
-    "status": "50-technical-pass-listening-pending",
+    "status": "100-technical-pass-listening-pending",
     "voice": "sv-SE-SofieNeural",
     "suggestedRate": "-10%",
     "check": [
@@ -57,9 +57,9 @@
     ],
     "preserveBrowserTts": true,
     "mergeBeforeApproval": false,
-    "generated": 50,
-    "technicalPass": 50,
-    "orderedAwaitingArtifact": 50
+    "generated": 100,
+    "technicalPass": 100,
+    "orderedAwaitingArtifact": 0
   },
   "entries": [
     {
@@ -1372,14 +1372,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-042.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -1433,14 +1444,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-044.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
-        "reservedRawSsmlCodepoints": 165
+        "reservedRawSsmlCodepoints": 165,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -1548,14 +1570,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-048.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
-        "reservedRawSsmlCodepoints": 165
+        "reservedRawSsmlCodepoints": 165,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -1735,14 +1768,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-054.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
-        "reservedRawSsmlCodepoints": 166
+        "reservedRawSsmlCodepoints": 166,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -1768,14 +1812,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-055.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
-        "reservedRawSsmlCodepoints": 165
+        "reservedRawSsmlCodepoints": 165,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -1801,14 +1856,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-056.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
-        "reservedRawSsmlCodepoints": 167
+        "reservedRawSsmlCodepoints": 167,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -1834,14 +1900,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-057.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
-        "reservedRawSsmlCodepoints": 166
+        "reservedRawSsmlCodepoints": 166,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -2121,14 +2198,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-067.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
-        "reservedRawSsmlCodepoints": 166
+        "reservedRawSsmlCodepoints": 166,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -2259,14 +2347,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-071.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
-        "reservedRawSsmlCodepoints": 165
+        "reservedRawSsmlCodepoints": 165,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -2292,14 +2391,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-072.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -2351,14 +2461,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-074.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -2412,14 +2533,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-076.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
-        "reservedRawSsmlCodepoints": 165
+        "reservedRawSsmlCodepoints": 165,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -2471,14 +2603,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-078.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
-        "reservedRawSsmlCodepoints": 165
+        "reservedRawSsmlCodepoints": 165,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -2662,14 +2805,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-084.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
-        "reservedRawSsmlCodepoints": 167
+        "reservedRawSsmlCodepoints": 167,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -2774,14 +2928,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-088.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
-        "reservedRawSsmlCodepoints": 167
+        "reservedRawSsmlCodepoints": 167,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3053,14 +3218,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-098.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null,
-        "reservedRawSsmlCodepoints": 166
+        "reservedRawSsmlCodepoints": 166,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3141,14 +3317,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-101.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3174,14 +3361,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-102.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3207,14 +3405,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-103.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null,
-        "reservedRawSsmlCodepoints": 165
+        "reservedRawSsmlCodepoints": 165,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3240,14 +3449,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-104.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3273,14 +3493,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-105.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3439,14 +3670,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-111.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
-        "reservedRawSsmlCodepoints": 167
+        "reservedRawSsmlCodepoints": 167,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3472,14 +3714,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-112.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3589,14 +3842,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-116.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -3745,14 +4009,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-121.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null,
-        "reservedRawSsmlCodepoints": 164
+        "reservedRawSsmlCodepoints": 164,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -6717,14 +6992,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-223.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -6750,14 +7036,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-224.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 52,
         "actual": null,
-        "reservedRawSsmlCodepoints": 200
+        "reservedRawSsmlCodepoints": 200,
+        "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -6783,14 +7080,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-225.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 52,
         "actual": null,
-        "reservedRawSsmlCodepoints": 200
+        "reservedRawSsmlCodepoints": 200,
+        "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -6853,14 +7161,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-227.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 53,
         "actual": null,
-        "reservedRawSsmlCodepoints": 201
+        "reservedRawSsmlCodepoints": 201,
+        "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -6886,14 +7205,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-228.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 52,
         "actual": null,
-        "reservedRawSsmlCodepoints": 200
+        "reservedRawSsmlCodepoints": 200,
+        "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -6919,14 +7249,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-229.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 54,
         "actual": null,
-        "reservedRawSsmlCodepoints": 202
+        "reservedRawSsmlCodepoints": 202,
+        "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -6952,14 +7293,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-230.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 53,
         "actual": null,
-        "reservedRawSsmlCodepoints": 201
+        "reservedRawSsmlCodepoints": 201,
+        "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7022,14 +7374,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-232.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 53,
         "actual": null,
-        "reservedRawSsmlCodepoints": 201
+        "reservedRawSsmlCodepoints": 201,
+        "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7092,14 +7455,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-234.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 52,
         "actual": null,
-        "reservedRawSsmlCodepoints": 200
+        "reservedRawSsmlCodepoints": 200,
+        "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7125,14 +7499,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-235.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7158,14 +7543,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-236.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7191,14 +7587,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-237.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 52,
         "actual": null,
-        "reservedRawSsmlCodepoints": 200
+        "reservedRawSsmlCodepoints": 200,
+        "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7224,14 +7631,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-238.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 52,
         "actual": null,
-        "reservedRawSsmlCodepoints": 200
+        "reservedRawSsmlCodepoints": 200,
+        "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7294,14 +7712,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-240.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 54,
         "actual": null,
-        "reservedRawSsmlCodepoints": 202
+        "reservedRawSsmlCodepoints": 202,
+        "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7327,14 +7756,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-241.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 54,
         "actual": null,
-        "reservedRawSsmlCodepoints": 202
+        "reservedRawSsmlCodepoints": 202,
+        "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7360,14 +7800,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-242.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 53,
         "actual": null,
-        "reservedRawSsmlCodepoints": 201
+        "reservedRawSsmlCodepoints": 201,
+        "submittedRawSsmlCodepoints": 201
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7393,14 +7844,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-243.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7426,14 +7888,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-244.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7459,14 +7932,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-245.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 52,
         "actual": null,
-        "reservedRawSsmlCodepoints": 200
+        "reservedRawSsmlCodepoints": 200,
+        "submittedRawSsmlCodepoints": 200
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7492,14 +7976,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-246.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7525,14 +8020,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-247.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7558,14 +8064,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-248.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 54,
         "actual": null,
-        "reservedRawSsmlCodepoints": 202
+        "reservedRawSsmlCodepoints": 202,
+        "submittedRawSsmlCodepoints": 202
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7591,14 +8108,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-249.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7624,14 +8152,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-250.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
@@ -7694,14 +8233,25 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "ordered-awaiting-artifact",
+      "candidate": {
+        "file": "sv-rhyme-252.mp3",
+        "batchId": "sv-rhyme-batch-002",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "artifactId": 16520753297,
+        "runId": 48782127461,
+        "technicalQa": "pass",
+        "auditoryQa": "pending",
+        "uploadedPrivate": false
+      },
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 51,
         "actual": null,
-        "reservedRawSsmlCodepoints": 199
+        "reservedRawSsmlCodepoints": 199,
+        "submittedRawSsmlCodepoints": 199
       },
-      "nextStep": "Read actual job result/artifact first; do not generate or retry while unknown.",
+      "nextStep": "User downloads/uploads to private audio bank; verify identity, auditory review and approval before integration.",
       "order": {
         "batchId": "sv-rhyme-batch-002",
         "runId": 48782127461,
