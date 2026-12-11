@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "asOf": "2026-12-11",
+  "currency": "SEK",
+  "totalBudgetSEK": 100,
+  "scope": "All authorized Azure TTS production, not per run. Use trial credits only. No subscription upgrade, no external charges.",
+  "creditEvidence": {
+    "date": "2026-12-11",
+    "source": "user-reported Azure portal screenshot",
+    "availableSEK": 2047.01,
+    "daysRemaining": 28,
+    "monthlyCostSEK": 0,
+    "automaticSuspension": true,
+    "liveBillingVerified": false,
+    "protectionDocumentation": "https://learn.microsoft.com/en-us/azure/billing/billing-spending-limit"
+  },
+  "reservationRateSEKPerMillionRawSSMLCodepoints": 1000,
+  "rateNote": "Conservative internal planning ceiling, not the actual Azure tariff; standard prebuilt Sofie only. All raw SSML reserved, including markup and any future retries. Stop if credit protection no longer supported.",
+  "entries": [
+    {
+      "id": "sv-listen-pilot-prior",
+      "pr": 710,
+      "runId": 48604472373,
+      "reservedCodepoints": 2000,
+      "reservedSEK": 2,
+      "state": "historical-pilot-max-reserved",
+      "actualBilledSEK": null,
+      "notes": "Keep full earlier 2000-character ceiling as reserve; previous pilot already completed."
+    },
+    {
+      "id": "sv-rhyme-batch-001",
+      "pr": 713,
+      "manifestBlob": "98fcbe904e0ec90b219a3fa3d3b00cec1760fda9",
+      "expectedUniqueFiles": 50,
+      "reservedCodepoints": 9111,
+      "reservedSEK": 9.111,
+      "state": "authorized-run-in-progress",
+      "preflightStopRun": 48773578183,
+      "preflightStopRequests": 0,
+      "runId": 48773678414,
+      "workflowCommit": "e4ca14a0510c2ab77672c6d4313e819e656be054",
+      "actualBilledSEK": null,
+      "notes": "One corrected execution only, no duplicate TTS retries; reconcile after artifact and logs."
+    }
+  ],
+  "cumulativeReservedSEK": 11.111,
+  "remainingInternalSEK": 88.889,
+  "policy": "Before any new batch: read all ledger entries, check all pending run artifacts/logs, never retry ambiguous requests, reserve total raw SSML before generating, stop before cumulative 100 SEK; do not treat reservation as actual spend. Recheck trial protection and age of evidence. No STT production calls."
+}
