@@ -1,4 +1,4 @@
-name: ElevenLabs SFX-SV-004 isolated production
+name: ElevenLabs SFX-SV-005 isolated production
 on:
   push:
     branches: [audio/elevenlabs-commercial-preview]
@@ -29,7 +29,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
           test -s reference/src/assets/bornholmslek/voice/azure-vad-ar-det-som-later.mp3
-      - name: Verify paid plan and no overage, then generate at most five remaining effects
+      - name: Verify paid plan and no overage, then generate three revised effects
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         shell: bash
@@ -64,8 +64,8 @@ jobs:
               print("QUOTA",json.dumps(q),flush=True)
               if not ok: raise RuntimeError("BLOCKED: subscription gate")
               return q
-          specs=[["flute","Flöjt","A few clear soft acoustic flute notes, breathy natural concert flute, not a bird or whistle, no other instrument. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["waves","Hav","One or two gentle ocean waves breaking and receding naturally on a sandy beach, clearly audible water movement, no wind or birds. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["keys","Nycklar","A small bunch of metal keys jingling naturally in a hand, two gentle clear movements, not bells or a phone. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["clap","Handklappning","Two or three gentle distinct human handclaps by one person, realistic soft rounded sound, not a drum, no crowd. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["cow","Ko","A single natural recognizable cow moo, a warm sustained low-pitched farm cow vocalization with a clearly audible onset and body, no other animals. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."]]
-          manifest={"batch":"SFX-SV-004","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":600,"items":[],"state":"started","approval":"pending","calls_attempted":0}
+          specs=[["phone","Telefon","A familiar home telephone ringing twice in three seconds, mellow warm mid-register electronic ring with rounded gentle attack, clearly a phone ringing rather than an alarm clock, no piercing treble, metallic shrillness, buzz, or abrupt peaks. Calm, natural and child-friendly for a preschool listening game. Steady consistent audible level during each sound, preserve natural short pauses. No distracting background, no voices, no music, no startling peaks."],["clock","Väckarklocka","A bedside alarm clock with a soft, rounded, recognizable rhythmic bell ring repeated several times over three seconds. Gentle warm midrange, natural physical sound, not a telephone, no shrill metal rattling, screaming alarm, or sudden spikes. Calm, natural and child-friendly for a preschool listening game. Steady consistent audible level during each sound, preserve natural short pauses. No distracting background, no voices, no music, no startling peaks."],["drum","Trumma","Exactly five to seven clear soft rounded acoustic drum hits in a simple lively rhythm over three seconds, starting immediately and using the full clip. Warm resonant mid-low drum skin, distinct natural strikes, no sharp snare crack, cymbal, music, or long empty pause. Calm, natural and child-friendly for a preschool listening game. Steady consistent audible level during each sound, preserve natural short pauses. No distracting background, no voices, no music, no startling peaks."]]
+          manifest={"batch":"SFX-SV-005","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":360,"items":[],"state":"started","approval":"pending","calls_attempted":0}
           clips=[]
           def save():
               (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
@@ -75,9 +75,9 @@ jobs:
               (out/"blomkampen-sfx-review.html").write_text(page.replace("DATA",json.dumps(q,ensure_ascii=False)))
           with tempfile.TemporaryDirectory() as td:
               try:
-                  manifest["initial_quota"]=quota(600)
+                  manifest["initial_quota"]=quota(360)
                   for index,(id,label,prompt) in enumerate(specs):
-                      before=quota((5-index)*120)
+                      before=quota((3-index)*120)
                       manifest["calls_attempted"]+=1
                       save()
                       body={"text":prompt,"duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":False,"prompt_influence":0.55}
@@ -86,10 +86,10 @@ jobs:
                       raw=pathlib.Path(td)/(id+"-raw.mp3"); raw.write_bytes(data)
                       target=pathlib.Path(td)/(id+".mp3")
                       raw_db=measure(raw)
-                      gain=min(18,ref_db-1-raw_db["mean"],-3-raw_db["max"])
+                      gain=min(18,max(0,ref_db-1-raw_db["mean"]))
                       fadein=.04
                       fadeout=.10
-                      filt=f"afade=t=in:st=0:d={fadein},afade=t=out:st={3-fadeout}:d={fadeout},volume={gain}dB,alimiter=limit=0.398:level=false"
+                      filt=f"afade=t=in:st=0:d={fadein},afade=t=out:st={3-fadeout}:d={fadeout},volume={gain}dB,acompressor=threshold=0.10:ratio=2.5:attack=3:release=70:makeup=1,alimiter=limit=0.398:level=false"
                       subprocess.run(["ffmpeg","-v","error","-y","-i",str(raw),"-af",filt,"-ar","44100","-ac","1","-b:a","96k",str(target)],check=True)
                       b=target.read_bytes()
                       p=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target)]))
@@ -98,7 +98,7 @@ jobs:
                       technical_ok=format_ok and -45<levels["max"]<=-4.5 and levels["mean"]>=ref_db-7
                       print("QA",id,duration,levels,technical_ok,flush=True)
                       cost=headers.get("character-cost")
-                      item={"id":id,"filename":id+"-sv-elevenlabs-v2.mp3","target":"src/assets/bornholmslek/ljud/"+id+".mp3","sha256":sha(b),"raw_sha256":sha(data),"bytes":len(b),"duration_seconds":duration,"levels_dbfs":levels,"gain_db":gain,"prompt":prompt,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"plan":before["tier"],"credit_cost_header":cost,"qa":"technical format/peak pass; perceptual listening pending; flag low mean for review","status":"candidate pending owner approval"}
+                      item={"id":id,"filename":id+"-sv-elevenlabs-v3.mp3","target":"src/assets/bornholmslek/ljud/"+id+".mp3","sha256":sha(b),"raw_sha256":sha(data),"bytes":len(b),"duration_seconds":duration,"levels_dbfs":levels,"gain_db":gain,"prompt":prompt,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"plan":before["tier"],"credit_cost_header":cost,"qa":"technical format/peak pass; perceptual listening pending; flag low mean for review","status":"candidate pending owner approval"}
                       item["low_level_review"]=levels["mean"]<ref_db-7
                       item["qa"]="technical pass; perceptual listening pending" if technical_ok else "technical deviation: retain candidate for offline repair; not approved"
                       item["technical_ok"]=technical_ok
@@ -117,7 +117,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sfx-sv-004-integrated-game-review
+          name: sfx-sv-005-integrated-game-review
           path: sfx-review/
           if-no-files-found: warn
           retention-days: 7
