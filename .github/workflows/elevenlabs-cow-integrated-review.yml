@@ -1,4 +1,4 @@
-name: ElevenLabs SFX-SV-002 isolated production
+name: ElevenLabs SFX-SV-002B isolated production
 on:
   push:
     branches: [audio/elevenlabs-commercial-preview]
@@ -29,7 +29,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
           test -s reference/src/assets/bornholmslek/voice/azure-vad-ar-det-som-later.mp3
-      - name: Verify paid plan and no overage, then generate at most five effects
+      - name: Verify paid plan and no overage, then generate at most four remaining effects
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         shell: bash
@@ -64,8 +64,8 @@ jobs:
               print("QUOTA",json.dumps(q),flush=True)
               if not ok: raise RuntimeError("BLOCKED: subscription gate")
               return q
-          specs=[["cow","Ko","One clear natural cow moo, a single low resonant farm cow vocalization, no other animals. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["horse","Häst","One recognizable natural horse neigh, gentle onset, no hoofbeats or other animals. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["sheep","Får","One or two clear natural sheep bleats, no goats or other animals. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["duck","Anka","Two clear natural domestic duck quacks, no other birds. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["bird","Fågel","One small songbird making a clear short natural chirp sequence, no flock, no other animals. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."]]
-          manifest={"batch":"SFX-SV-002","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":600,"items":[],"state":"started","approval":"pending","calls_attempted":0}
+          specs=[["horse","Häst","One recognizable natural horse neigh, gentle onset, no hoofbeats or other animals. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["sheep","Får","One or two clear natural sheep bleats, no goats or other animals. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["duck","Anka","Two clear natural domestic duck quacks, no other birds. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."],["bird","Fågel","One small songbird making a clear short natural chirp sequence, no flock, no other animals. Calm, soft, child-friendly, authentic and easy to recognize by young children. Steady consistent audible level throughout the sounding portions, no unnecessary fades or volume fluctuations; preserve natural pauses. No startling peaks, no distracting background, no music, no voices."]]
+          manifest={"batch":"SFX-SV-002B","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":480,"items":[],"state":"started","approval":"pending","calls_attempted":0}
           clips=[]
           def save():
               (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
@@ -75,9 +75,9 @@ jobs:
               (out/"blomkampen-sfx-review.html").write_text(page.replace("DATA",json.dumps(q,ensure_ascii=False)))
           with tempfile.TemporaryDirectory() as td:
               try:
-                  manifest["initial_quota"]=quota(600)
+                  manifest["initial_quota"]=quota(480)
                   for index,(id,label,prompt) in enumerate(specs):
-                      before=quota((5-index)*120)
+                      before=quota((4-index)*120)
                       manifest["calls_attempted"]+=1
                       save()
                       body={"text":prompt,"duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":False,"prompt_influence":0.55}
@@ -89,15 +89,19 @@ jobs:
                       gain=min(18,ref_db-1-raw_db["mean"],-3-raw_db["max"])
                       fadein=.04
                       fadeout=.10
-                      filt=f"afade=t=in:st=0:d={fadein},afade=t=out:st={3-fadeout}:d={fadeout},volume={gain}dB,alimiter=limit=0.50:level=false"
+                      filt=f"afade=t=in:st=0:d={fadein},afade=t=out:st={3-fadeout}:d={fadeout},volume={gain}dB,alimiter=limit=0.398:level=false"
                       subprocess.run(["ffmpeg","-v","error","-y","-i",str(raw),"-af",filt,"-ar","44100","-ac","1","-b:a","96k",str(target)],check=True)
                       b=target.read_bytes()
                       p=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target)]))
                       duration=float(p["format"]["duration"]); levels=measure(target)
-                      if not (2.8<=duration<=3.3 and p["streams"][0]["channels"]==1 and p["streams"][0]["sample_rate"]=="44100" and levels["max"]<=-4.5 and levels["max"]>-45): raise RuntimeError("Audio QA failed for "+id)
+                      format_ok=(2.8<=duration<=3.3 and p["streams"][0]["channels"]==1 and p["streams"][0]["sample_rate"]=="44100")
+                      technical_ok=format_ok and -45<levels["max"]<=-4.5 and levels["mean"]>=ref_db-7
+                      print("QA",id,duration,levels,technical_ok,flush=True)
                       cost=headers.get("character-cost")
                       item={"id":id,"filename":id+"-sv-elevenlabs-v2.mp3","target":"src/assets/bornholmslek/ljud/"+id+".mp3","sha256":sha(b),"raw_sha256":sha(data),"bytes":len(b),"duration_seconds":duration,"levels_dbfs":levels,"gain_db":gain,"prompt":prompt,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"plan":before["tier"],"credit_cost_header":cost,"qa":"technical format/peak pass; perceptual listening pending; flag low mean for review","status":"candidate pending owner approval"}
                       item["low_level_review"]=levels["mean"]<ref_db-7
+                      item["qa"]="technical pass; perceptual listening pending" if technical_ok else "technical deviation: retain candidate for offline repair; not approved"
+                      item["technical_ok"]=technical_ok
                       manifest["items"].append(item); clips.append((id,label,b));save()
                       print("SAVED",id,sha(b),cost,levels,flush=True)
                       if cost is not None and (not cost.isdigit() or int(cost)>120): raise RuntimeError("Unexpected credit cost; stop remaining requests")
@@ -113,7 +117,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sfx-sv-002-integrated-game-review
+          name: sfx-sv-002b-integrated-game-review
           path: sfx-review/
           if-no-files-found: warn
           retention-days: 7
