@@ -8,12 +8,12 @@ import type { ContentLanguage } from "../content/validation";
 import type { SoundPlayRound } from "../content/swedishSoundPlayWords";
 
 // The spoken cue is deliberately absent from every visible task heading.
-// These banks have 145 Swedish, 68 English and 22 Korean distinct source cues;
-// Swedish: 24 legacy + 107 prior reviewed + 14 explicitly selected #397 rest IDs.
+// These banks have 146 Swedish, 68 English and 22 Korean distinct source cues;
+// Swedish: 24 legacy + 107 prior reviewed + 14 explicitly selected #397 rest IDs + 1 follow-up.
 // English has 96 distinct cue/answer pairs (some cues have different correct pictures).
 // response-button permutations are NOT new basic tasks.
 const cases: readonly { language: ContentLanguage; rounds: SoundPlayRound[]; pattern: RegExp; base: number; pairs: number; heading: string }[] = [
-  { language: "sv", rounds: guidedRounds("ending"), pattern: /^Vilket ord slutar med samma ljud som (.+)\?$/u, base: 24 + 107 + 14, pairs: 24 + 107 + 14, heading: "Vilket slutar med samma ljud?" },
+  { language: "sv", rounds: guidedRounds("ending"), pattern: /^Vilket ord slutar med samma ljud som (.+)\?$/u, base: 24 + 107 + 14 + 1, pairs: 24 + 107 + 14 + 1, heading: "Vilket slutar med samma ljud?" },
   { language: "en", rounds: englishGuidedRounds("ending"), pattern: /^Which word ends with the same sound as (.+)\?$/u, base: 68, pairs: 96, heading: "Which ends with the same sound?" },
   { language: "ko", rounds: koreanEndingRounds(), pattern: /^‘([^’]+)’와 끝 받침 소리가 같은 낱말은 무엇일까요\?$/u, base: 22, pairs: 22, heading: "끝소리가 같은 말은?" },
 ];

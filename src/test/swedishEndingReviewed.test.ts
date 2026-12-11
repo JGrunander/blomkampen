@@ -20,15 +20,15 @@ describe("Swedish reviewed final-sound source integration",()=>{
   const bank=guidedRounds("ending");
   const added=reviewedSwedishEndingRounds();
   it("adds 102 independent existing IDs, keeping the 24 original tasks and 1000 variants",()=>{
-    expect(bank).toHaveLength(1145);
+    expect(bank).toHaveLength(1146);
     const legacy=bank.slice(0,1024);
     expect(new Set(legacy.map(soundRoundIdentity)).size).toBe(24);
     expect(bank.slice(1024)).toEqual(added);
-    expect(added).toHaveLength(121);
-    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(145);
-    expect(new Set(bank.map(r=>r[0])).size).toBe(145);
+    expect(added).toHaveLength(122);
+    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(146);
+    expect(new Set(bank.map(r=>r[0])).size).toBe(146);
     expect(new Set(added.map(r=>r[3]?.oralTaskId))).toEqual(selected);
-    expect(rows.filter(r=>!selected.has(r.id))).toHaveLength(7);
+    expect(rows.filter(r=>!selected.has(r.id))).toHaveLength(6);
   });
   it("keeps all 79 earlier selected IDs and activates only the 23 explicitly reviewed #57 rows",()=>{
     const earlier=[...first.entries,...second.entries].filter(row=>selected.has(row.id)&&!restById.has(row.id));
@@ -49,7 +49,8 @@ describe("Swedish reviewed final-sound source integration",()=>{
     }
   });
   it("selects exactly 14 previously authored #397 IDs with fixed choices and preserves seven held originals",()=>{
-    expect(rest.entries.map(row=>row.id)).toEqual(restIds);
+    expect(rest.entries.slice(0,14).map(row=>row.id)).toEqual(restIds);
+    expect(rest.entries.slice(14).map(row=>row.id)).toEqual(["sv-ending-20261122-199"]);
     expect(new Set(restIds).size).toBe(14);
     for (const id of restIds) {
       const original=[...first.entries,...second.entries].find(row=>row.id===id)!;
@@ -59,7 +60,7 @@ describe("Swedish reviewed final-sound source integration",()=>{
       expect(candidate.nativeSpeechApproved).toBe(false);
       expect(added.filter(row=>row[3]?.oralTaskId===id).map(row=>row.slice(0,3))).toEqual([[candidate.spokenPrompt,candidate.answer,candidate.choices]]);
     }
-    for (const n of [149,150,154,159,164,189,199]) expect(selected.has("sv-ending-20261122-"+n)).toBe(false);
+    for (const n of [149,150,154,159,164,189]) expect(selected.has("sv-ending-20261122-"+n)).toBe(false);
   });
   it("checks source identity, actual pictures, explicit phoneme facit and short speech",()=>{
     for(const round of added){
@@ -78,7 +79,7 @@ describe("Swedish reviewed final-sound source integration",()=>{
     for(const mode of ["ending","all","course"] as const){
       const queue=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.5);
       const active=queue.filter(r=>selected.has(r[3]?.oralTaskId??""));
-      expect(active).toHaveLength(121);
+      expect(active).toHaveLength(122);
       expect(new Set(active.map(r=>r[3]?.oralTaskId))).toEqual(selected);
       expect(active.every(r=>soundRoundStage(r)==="ending")).toBe(true);
     }
@@ -95,4 +96,15 @@ it("activates only two #386 n-ending replacements and preserves their held origi
     expect(swedishFinalSound(cue)).toBe("n");
     expect(reviewedSwedishEndingRounds().filter(r=>r[3]?.oralTaskId===id).map(r=>[r[0],r[1]])).toEqual([[`Vilket ord slutar med samma ljud som ${cue}?`,answer]]);
   }
+});
+
+// Follow-up uses one original ID, not another authored task or a permutation.
+it("selects original rygg/ägg ending ID once and retains its source train row",()=>{
+  const id="sv-ending-20261122-199";
+  const original=second.entries.find(row=>row.id===id)!;
+  expect(original).toMatchObject({cueWord:"rygg",answer:"tåg",choices:["tåg","banan","lamm"]});
+  expect(restById.get(id)).toMatchObject({cueWord:"rygg",answer:"ägg",choices:["ägg","banan","lamm"],nativeSpeechApproved:false,childPictureApproved:false});
+  expect(reviewedSwedishEndingRounds().filter(r=>r[3]?.oralTaskId===id).map(r=>r.slice(0,3))).toEqual([["Vilket ord slutar med samma ljud som rygg?","ägg",["ägg","banan","lamm"]]]);
+  expect(swedishFinalSound("rygg")).toBe("g");
+  expect(["ägg","banan","lamm"].map(swedishFinalSound)).toEqual(["g","n","m"]);
 });

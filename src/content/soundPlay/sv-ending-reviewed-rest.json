@@ -704,6 +704,67 @@
       "playable": false,
       "nativeSpeechApproved": false,
       "childPictureApproved": false
+    },
+    {
+      "id": "sv-ending-20261122-199",
+      "language": "sv",
+      "mode": "ending",
+      "difficulty": "easy",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som rygg?",
+      "cueWord": "rygg",
+      "cueFinalPhoneme": "g",
+      "answer": "ägg",
+      "answerFinalPhoneme": "g",
+      "correctPosition": 0,
+      "choices": [
+        "ägg",
+        "banan",
+        "lamm"
+      ],
+      "pictureChoices": [
+        {
+          "word": "ägg",
+          "picture": "🥚"
+        },
+        {
+          "word": "banan",
+          "picture": "🍌"
+        },
+        {
+          "word": "lamm",
+          "picture": "🐑"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "banan",
+          "finalPhoneme": "n",
+          "whyIncorrect": "Slutljudet är n, inte g."
+        },
+        {
+          "word": "lamm",
+          "finalPhoneme": "m",
+          "whyIncorrect": "Slutljudet är m, inte g."
+        }
+      ],
+      "editorialFocus": "Standard Swedish rygg and ägg end in /g/; use unambiguous egg picture instead of train/lok. Existing device voice and physical child-picture acceptance remain open.",
+      "reviewedAs": "editorial-overlay-pending-native-voice-picture-and-runtime",
+      "audioClip": null,
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "childPictureApproved": false
     }
-  ]
+  ],
+  "followup20261211": {
+    "baseSha": "b4bdd10054f017d5c255cee56eb5a0d54c120415",
+    "sourceId": "sv-ending-20261122-199",
+    "sourceBlob": "3ecba9825d4b9cdf283083b5da46873ff6723ff4",
+    "previousProductionProof": "https://github.com/JGrunander/blomkampen/actions/runs/48748396702/job/149857734702",
+    "review": "Standard Swedish rygg/ägg final /g/; replace ambiguous train/lok answer with existing egg; banan /n/ and lamm /m/ (får /r/) remain distinct. No new source ID or media; native speech, physical picture and production pending.",
+    "selectedBefore": 121,
+    "selectedAfter": 122,
+    "uniqueBefore": 145,
+    "uniqueAfter": 146
+  }
 }

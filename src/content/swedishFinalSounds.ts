@@ -110,5 +110,7 @@ export const swedishFinalSounds:Record<string,string>={
  steg:'g',
  fyr:'r',
  sår:'r',
+ // #397 follow-up: doubled gg in rygg has the final consonant /g/.
+ rygg:'g',
 };
 export function swedishFinalSound(word:string){const sound=swedishFinalSounds[word];if(!sound)throw new Error('Unreviewed final sound: '+word);return sound;}

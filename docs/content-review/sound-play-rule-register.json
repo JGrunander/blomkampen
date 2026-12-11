@@ -131,7 +131,7 @@
         "src/test/soundPlayEndingShortReplay.test.ts",
         "e2e/svEndingActivation.spec.ts"
       ],
-      "status": "Prior live 102 reviewed IDs and 126 distinct tasks preserved. #57 three formerly held Ren IDs re-reviewed; #535 shared fallback live proof run 47584120386/job 145875067073. Candidate expected 105 reviewed IDs and 129 distinct tasks; 1000 legacy variants preserved. All 26 #57 source rows selected; 21 later-source rows remain held. Candidate QA/production pending. Subsequent two reviewed #386 replacements prepared with independent IDs, 107 selected / 131 unique ending expected; current QA and production pending. Original held IDs 154/164 remain held. #397 selective rest candidate on c4862aabcb9da7e2628f06e64d1390d245a75a15: 14 existing source IDs, 121 selected / 145 distinct expected; 1000 legacy variants preserved, seven originals held. Candidate QA, device voice and production pending. No new authored IDs or media.",
+      "status": "Prior live 102 reviewed IDs and 126 distinct tasks preserved. #57 three formerly held Ren IDs re-reviewed; #535 shared fallback live proof run 47584120386/job 145875067073. Candidate expected 105 reviewed IDs and 129 distinct tasks; 1000 legacy variants preserved. All 26 #57 source rows selected; 21 later-source rows remain held. Candidate QA/production pending. Subsequent two reviewed #386 replacements prepared with independent IDs, 107 selected / 131 unique ending expected; current QA and production pending. Original held IDs 154/164 remain held. #397 selective rest candidate on c4862aabcb9da7e2628f06e64d1390d245a75a15: 14 existing source IDs, 121 selected / 145 distinct expected; 1000 legacy variants preserved, seven originals held. Candidate QA, device voice and production pending. No new authored IDs or media. #720 production verified in run 48748396702/job 149857734702 (121 selected / 145 distinct). Follow-up candidate adds one existing .199 ID with rygg/ägg; 122 selected / 146 distinct expected; QA and production pending.",
       "runtimeCountAtBase": 126,
       "baseSha": "4b9cb6f7d617d6626d9dd15cb76a576aa37cf911",
       "heldSourceIds": [
@@ -140,8 +140,7 @@
         "sv-ending-20261122-154",
         "sv-ending-20261122-159",
         "sv-ending-20261122-164",
-        "sv-ending-20261122-189",
-        "sv-ending-20261122-199"
+        "sv-ending-20261122-189"
       ],
       "supplementSourcePath": "src/content/soundPlay/sv-ending-001-026-20261117-source.json",
       "replacementSourcePath": "src/content/soundPlay/sv-ending-20261127-reviewed-replacements.json",
@@ -170,6 +169,16 @@
           "sv-ending-20261122-197"
         ],
         "expectedUniqueCount": 145,
+        "actualDeviceSpeech": false,
+        "productionVerified": false
+      },
+      "followupCandidate": {
+        "baseSha": "b4bdd10054f017d5c255cee56eb5a0d54c120415",
+        "sourcePR": 397,
+        "expectedAddedIds": [
+          "sv-ending-20261122-199"
+        ],
+        "expectedUniqueCount": 146,
         "actualDeviceSpeech": false,
         "productionVerified": false
       }
