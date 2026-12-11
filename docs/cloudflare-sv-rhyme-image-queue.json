@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "29_approved_pending_integration",
+  "status": "batch08_ordered_29_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -1031,6 +1031,71 @@
         "opaque": true,
         "allEdgesPureWhite": true
       }
+    },
+    {
+      "id": "glove",
+      "word": "handske",
+      "prompt": "one recognizable warm knitted winter glove with five distinct fingers, child-sized, no hand inside",
+      "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_qa",
+      "priority": 33
+    },
+    {
+      "id": "cheese",
+      "word": "ost",
+      "prompt": "one recognizable golden yellow wedge of cheese with a few round holes",
+      "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-cheese.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_qa",
+      "priority": 34
+    },
+    {
+      "id": "pizza",
+      "word": "pizza",
+      "prompt": "one complete round baked pizza seen at a slight angle, melted cheese and small red tomato toppings, no plate",
+      "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-pizza.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_qa",
+      "priority": 35
+    },
+    {
+      "id": "bread",
+      "word": "bröd",
+      "prompt": "one simple recognizable loaf of golden brown bread with clear crust and three shallow scored cuts, no plate",
+      "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bread.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_qa",
+      "priority": 36
+    },
+    {
+      "id": "foot",
+      "word": "fot",
+      "prompt": "one recognizable bare human foot with five natural toes viewed at a slight three-quarter angle, warm skin tone, no shoe, sock or leg beyond ankle",
+      "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-foot.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_qa",
+      "priority": 37
     }
   ],
   "batchRun": {
@@ -1044,7 +1109,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Transfer approved images to durable game-repo staging, dedicated branch build and tests after shared lock/safe drift margin, then production verification. Full source audit expands remaining queue beyond previously reviewed subset; next five high-frequency unmatched after alias check. Do not retry batch07.",
+  "nextStep": "Reconcile exact batch08 run and actual artifacts before new requests. Preserve all prior approved material; separate production from integration, no main writes until required QA passes.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2064,5 +2129,96 @@
       }
     ],
     "note": "Recheck source and aliases and existing active ownership before future requests; no duplicate, no generation of Work background-only corrections. 47 unmatched labels not 47 verified missing distinct concepts. Gran/skog must retain distinct concepts."
+  },
+  "batch08": {
+    "items": [
+      {
+        "id": "glove",
+        "word": "handske",
+        "prompt": "one recognizable warm knitted winter glove with five distinct fingers, child-sized, no hand inside",
+        "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_qa",
+        "priority": 33
+      },
+      {
+        "id": "cheese",
+        "word": "ost",
+        "prompt": "one recognizable golden yellow wedge of cheese with a few round holes",
+        "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-cheese.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_qa",
+        "priority": 34
+      },
+      {
+        "id": "pizza",
+        "word": "pizza",
+        "prompt": "one complete round baked pizza seen at a slight angle, melted cheese and small red tomato toppings, no plate",
+        "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-pizza.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_qa",
+        "priority": 35
+      },
+      {
+        "id": "bread",
+        "word": "bröd",
+        "prompt": "one simple recognizable loaf of golden brown bread with clear crust and three shallow scored cuts, no plate",
+        "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bread.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_qa",
+        "priority": 36
+      },
+      {
+        "id": "foot",
+        "word": "fot",
+        "prompt": "one recognizable bare human foot with five natural toes viewed at a slight three-quarter angle, warm skin tone, no shoe, sock or leg beyond ankle",
+        "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-foot.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_qa",
+        "priority": 37
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.4,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.45,
+    "nominalCumulativeUSD": 0.01384,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-11",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "workRef": "spraklekar-publicera-ordbilder",
+      "workCommit": "399878441c46cb6022217b2bfc0492a2846e47e2",
+      "note": "Recursive trees, named aliases and sprite/override metadata checked. Shared delivery manifest has no assets. These five high-priority unmatched labels are not in the approved queue. Fixed 512x512 single input/output tile, five calls maximum, $0.05 reserved against $1 cumulative; actual account free quota unknown. Do not retry uncertain calls."
+    }
   }
 }
