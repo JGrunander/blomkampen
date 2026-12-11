@@ -2,9 +2,13 @@ import type { ContentLanguage } from "./validation";
 
 type ClipUrls = Readonly<Partial<Record<string, string>>>;
 
-// Intentionally empty until an approved, commercially cleared recording has
-// a verified integrated delivery path. Do not populate with public raw MP3s.
-const approvedSwedishEffects: ClipUrls = Object.freeze({});
+// Injected only by a build with a private approved manifest; absent in ordinary
+// tests/builds. No ElevenLabs bytes are stored in the public source repository.
+declare const __BLOMKAMPEN_APPROVED_SV_EFFECTS__: ClipUrls;
+const approvedSwedishEffects: ClipUrls = Object.freeze(
+  typeof __BLOMKAMPEN_APPROVED_SV_EFFECTS__ === "undefined"
+    ? {} : __BLOMKAMPEN_APPROVED_SV_EFFECTS__,
+);
 const preserved = new Set(["dog", "piano", "guitar"]);
 
 // Both the question and its picture-replay use this resolver. No effect from
