@@ -94,5 +94,21 @@ export const swedishFinalSounds:Record<string,string>={
  vatten:'n',
  vev:'v',
  ål:'l',
+ // #397 rest candidate: individually reviewed contextual final phonemes.
+ morfar:'r',
+ syster:'r',
+ papper:'r',
+ socker:'r',
+ vinter:'r',
+ hummer:'r',
+ dörr:'r',
+ bur:'r',
+ plog:'g',
+ ägg:'g',
+ bläck:'k',
+ tur:'r',
+ steg:'g',
+ fyr:'r',
+ sår:'r',
 };
 export function swedishFinalSound(word:string){const sound=swedishFinalSounds[word];if(!sound)throw new Error('Unreviewed final sound: '+word);return sound;}

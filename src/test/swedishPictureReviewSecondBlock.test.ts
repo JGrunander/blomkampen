@@ -52,29 +52,35 @@ it('keeps the historical main path unchanged',()=>{
  const stages=['listen','rhyme','sentence','syllables','compounds','removePart','onset','oddOnset','ending','phonemes'] as const;
  expect(plan.stages.map((s:{mode:string})=>s.mode)).toEqual([...stages]);
  const banks=stages.map(mode=>playableSoundRounds('sv',mode));
- for(const [i,bank] of banks.entries())expect(bank.length,stages[i]).toBe(plan.stages[i].rawRows);
+ for(const [i,bank] of banks.entries())expect(bank.length,stages[i]).toBe(plan.stages[i].rawRows+(stages[i]==='ending'?plan.expectedRestUniqueIdDelta:0));
  const ending=banks[8];
  const addedIds=plan.additions.map((row:{id:string})=>row.id);
  const replacementIds=plan.replacementAdditions.map((row:{id:string})=>row.id);
  expect(replacementIds).toEqual(["sv-ending-20261127-replacement-154","sv-ending-20261127-replacement-164"]);
- const expectedIds=[...plan.expectedBaseEndingIds,...addedIds,...replacementIds];
+ const restIds=plan.restAdditions.map((row:{id:string})=>row.id);
+ const previousIds=[...plan.expectedBaseEndingIds,...addedIds,...replacementIds];
+ const expectedIds=[...previousIds,...restIds];
  expect(plan.expectedBaseEndingIds).toHaveLength(102);
  expect(addedIds).toEqual(['sv-ending-20261117-015','sv-ending-20261117-018','sv-ending-20261117-025']);
- expect(new Set(expectedIds).size).toBe(107);
+ expect(new Set(previousIds).size).toBe(107);
+ expect(new Set(expectedIds).size).toBe(121);
+ expect(restIds).toHaveLength(14);
  expect(replacementIds.every((id:string)=>!addedIds.includes(id))).toBe(true);
  expect(expectedIds).not.toContain('sv-ending-20261122-154');
  expect(expectedIds).not.toContain('sv-ending-20261122-164');
  expect(ending.slice(plan.legacyEndingRows).map(r=>r[3]?.oralTaskId).sort()).toEqual(expectedIds.sort());
- for(const row of [...plan.additions,...plan.replacementAdditions]){
+ for(const row of [...plan.additions,...plan.replacementAdditions,...plan.restAdditions]){
   const matches=ending.filter(r=>r[3]?.oralTaskId===row.id);
   expect(matches,row.id).toHaveLength(1);
   expect(matches[0].slice(0,3)).toEqual([row.spokenPrompt,row.answer,row.choices]);
  }
- const intermediateEnding=ending.filter(r=>!replacementIds.includes(r[3]?.oralTaskId));
+ const previousEnding=ending.filter(r=>!restIds.includes(r[3]?.oralTaskId));
+ const intermediateEnding=previousEnding.filter(r=>!replacementIds.includes(r[3]?.oralTaskId));
  const oldEnding=intermediateEnding.filter(r=>!addedIds.includes(r[3]?.oralTaskId));
  expect(oldEnding).toHaveLength(plan.expectedBaseMax);
  expect(intermediateEnding).toHaveLength(plan.expectedCandidateMax);
- expect(ending).toHaveLength(plan.expectedReplacementMax);
+ expect(previousEnding).toHaveLength(plan.expectedReplacementMax);
+ expect(ending).toHaveLength(plan.expectedRestMax);
  const reference=(source:typeof banks,max:number,block:number)=>{
   const rows:typeof ending=[];
   for(let offset=0;offset<max;offset+=block){
@@ -86,21 +92,28 @@ it('keeps the historical main path unchanged',()=>{
  expect(Math.max(...baseBanks.map(b=>b.length))).toBe(plan.expectedBaseMax);
  const intermediateBanks=banks.map((bank,i)=>i===8?intermediateEnding:bank);
  expect(Math.max(...intermediateBanks.map(b=>b.length))).toBe(plan.expectedCandidateMax);
- expect(Math.max(...banks.map(b=>b.length))).toBe(plan.expectedReplacementMax);
+ const previousBanks=banks.map((bank,i)=>i===8?previousEnding:bank);
+ expect(Math.max(...previousBanks.map(b=>b.length))).toBe(plan.expectedReplacementMax);
+ expect(Math.max(...banks.map(b=>b.length))).toBe(plan.expectedRestMax);
  const key=(r:typeof ending[number])=>JSON.stringify([r[0],r[1],[...r[2]].sort()]);
  const baseKeys=new Set(baseBanks.flatMap(b=>b.map(key)));
+ const previousKeys=new Set(previousBanks.flatMap(b=>b.map(key)));
  const candidateKeys=new Set(banks.flatMap(b=>b.map(key)));
  const intermediateKeys=new Set(intermediateBanks.flatMap(b=>b.map(key)));
  expect([...baseKeys].every(k=>intermediateKeys.has(k))).toBe(true);
  expect(intermediateKeys.size-baseKeys.size).toBe(plan.expectedUniqueIdDelta);
- expect([...intermediateKeys].every(k=>candidateKeys.has(k))).toBe(true);
- expect(candidateKeys.size-intermediateKeys.size).toBe(plan.expectedReplacementUniqueIdDelta);
+ expect([...intermediateKeys].every(k=>previousKeys.has(k))).toBe(true);
+ expect(previousKeys.size-intermediateKeys.size).toBe(plan.expectedReplacementUniqueIdDelta);
+ expect([...previousKeys].every(k=>candidateKeys.has(k))).toBe(true);
+ expect(candidateKeys.size-previousKeys.size).toBe(plan.expectedRestUniqueIdDelta);
  for(const [mode,block] of [['all',1],['course',3]] as const){
-  const expected=reference(banks,plan.expectedReplacementMax,block);
+  const expected=reference(banks,plan.expectedRestMax,block);
+  const previous=reference(previousBanks,plan.expectedReplacementMax,block);
   const intermediate=reference(intermediateBanks,plan.expectedCandidateMax,block);
   const old=reference(baseBanks,plan.expectedBaseMax,block);
   expect(intermediate.length-old.length).toBe(plan.expectedRawAllDelta);
-  expect(expected.length-intermediate.length).toBe(mode==='all'?plan.expectedReplacementRawAllDelta:plan.expectedReplacementRawCourseDelta);
+  expect(previous.length-intermediate.length).toBe(mode==='all'?plan.expectedReplacementRawAllDelta:plan.expectedReplacementRawCourseDelta);
+  expect(expected.length-previous.length).toBe(mode==='all'?plan.expectedRestRawAllDelta:plan.expectedRestRawCourseDelta);
   const actual=playableSoundRounds('sv',mode);
   const keys=actual.map(key),expectedKeys=expected.map(key);
   expect(actual).toHaveLength(expected.length);

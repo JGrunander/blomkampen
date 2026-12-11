@@ -116,7 +116,8 @@
       },
       "sourcePath": "src/content/soundPlay/sv-ending-101-150-20261122-draft.json",
       "additionalSourcePaths": [
-        "src/content/soundPlay/sv-ending-151-200-20261122-draft.json"
+        "src/content/soundPlay/sv-ending-151-200-20261122-draft.json",
+        "src/content/soundPlay/sv-ending-reviewed-rest.json"
       ],
       "bankPath": "src/content/swedishEndingReviewed.ts",
       "baseBank": "src/content/swedishListeningPath.ts",
@@ -130,30 +131,16 @@
         "src/test/soundPlayEndingShortReplay.test.ts",
         "e2e/svEndingActivation.spec.ts"
       ],
-      "status": "Prior live 102 reviewed IDs and 126 distinct tasks preserved. #57 three formerly held Ren IDs re-reviewed; #535 shared fallback live proof run 47584120386/job 145875067073. Candidate expected 105 reviewed IDs and 129 distinct tasks; 1000 legacy variants preserved. All 26 #57 source rows selected; 21 later-source rows remain held. Candidate QA/production pending. Subsequent two reviewed #386 replacements prepared with independent IDs, 107 selected / 131 unique ending expected; current QA and production pending. Original held IDs 154/164 remain held.",
+      "status": "Prior live 102 reviewed IDs and 126 distinct tasks preserved. #57 three formerly held Ren IDs re-reviewed; #535 shared fallback live proof run 47584120386/job 145875067073. Candidate expected 105 reviewed IDs and 129 distinct tasks; 1000 legacy variants preserved. All 26 #57 source rows selected; 21 later-source rows remain held. Candidate QA/production pending. Subsequent two reviewed #386 replacements prepared with independent IDs, 107 selected / 131 unique ending expected; current QA and production pending. Original held IDs 154/164 remain held. #397 selective rest candidate on c4862aabcb9da7e2628f06e64d1390d245a75a15: 14 existing source IDs, 121 selected / 145 distinct expected; 1000 legacy variants preserved, seven originals held. Candidate QA, device voice and production pending. No new authored IDs or media.",
       "runtimeCountAtBase": 126,
       "baseSha": "4b9cb6f7d617d6626d9dd15cb76a576aa37cf911",
       "heldSourceIds": [
-        "sv-ending-20261122-133",
-        "sv-ending-20261122-134",
-        "sv-ending-20261122-135",
-        "sv-ending-20261122-136",
-        "sv-ending-20261122-137",
-        "sv-ending-20261122-138",
         "sv-ending-20261122-149",
         "sv-ending-20261122-150",
         "sv-ending-20261122-154",
-        "sv-ending-20261122-157",
         "sv-ending-20261122-159",
         "sv-ending-20261122-164",
-        "sv-ending-20261122-167",
-        "sv-ending-20261122-169",
-        "sv-ending-20261122-176",
-        "sv-ending-20261122-177",
-        "sv-ending-20261122-179",
-        "sv-ending-20261122-187",
         "sv-ending-20261122-189",
-        "sv-ending-20261122-197",
         "sv-ending-20261122-199"
       ],
       "supplementSourcePath": "src/content/soundPlay/sv-ending-001-026-20261117-source.json",
@@ -161,7 +148,31 @@
       "replacementIds": [
         "sv-ending-20261127-replacement-154",
         "sv-ending-20261127-replacement-164"
-      ]
+      ],
+      "restCandidate": {
+        "baseSha": "c4862aabcb9da7e2628f06e64d1390d245a75a15",
+        "sourcePR": 397,
+        "sourceHead": "bf325743c56f90638d85c027cbcae061927914e4",
+        "expectedAddedIds": [
+          "sv-ending-20261122-133",
+          "sv-ending-20261122-134",
+          "sv-ending-20261122-135",
+          "sv-ending-20261122-136",
+          "sv-ending-20261122-137",
+          "sv-ending-20261122-138",
+          "sv-ending-20261122-157",
+          "sv-ending-20261122-167",
+          "sv-ending-20261122-169",
+          "sv-ending-20261122-176",
+          "sv-ending-20261122-177",
+          "sv-ending-20261122-179",
+          "sv-ending-20261122-187",
+          "sv-ending-20261122-197"
+        ],
+        "expectedUniqueCount": 145,
+        "actualDeviceSpeech": false,
+        "productionVerified": false
+      }
     },
     {
       "language": "sv",

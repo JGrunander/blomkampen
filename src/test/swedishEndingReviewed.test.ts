@@ -11,24 +11,27 @@ import first from "../content/soundPlay/sv-ending-101-150-20261122-draft.json";
 import second from "../content/soundPlay/sv-ending-151-200-20261122-draft.json";
 import supplement from "../content/soundPlay/sv-ending-001-026-20261117-source.json";
 import replacements from "../content/soundPlay/sv-ending-20261127-reviewed-replacements.json";
+import rest from "../content/soundPlay/sv-ending-reviewed-rest.json";
+const restIds = ["sv-ending-20261122-133","sv-ending-20261122-134","sv-ending-20261122-135","sv-ending-20261122-136","sv-ending-20261122-137","sv-ending-20261122-138","sv-ending-20261122-157","sv-ending-20261122-167","sv-ending-20261122-169","sv-ending-20261122-176","sv-ending-20261122-177","sv-ending-20261122-179","sv-ending-20261122-187","sv-ending-20261122-197"];
+const restById = new Map(rest.entries.map(row=>[row.id,row] as const));
 describe("Swedish reviewed final-sound source integration",()=>{
   const selected=new Set<string>(reviewedSwedishEndingIds);
-  const rows=[...first.entries,...second.entries,...supplement.entries,...replacements.entries];
+  const rows=[...first.entries,...second.entries,...supplement.entries,...replacements.entries].map(row=>restById.get(row.id)??row);
   const bank=guidedRounds("ending");
   const added=reviewedSwedishEndingRounds();
   it("adds 102 independent existing IDs, keeping the 24 original tasks and 1000 variants",()=>{
-    expect(bank).toHaveLength(1131);
+    expect(bank).toHaveLength(1145);
     const legacy=bank.slice(0,1024);
     expect(new Set(legacy.map(soundRoundIdentity)).size).toBe(24);
     expect(bank.slice(1024)).toEqual(added);
-    expect(added).toHaveLength(107);
-    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(131);
-    expect(new Set(bank.map(r=>r[0])).size).toBe(131);
+    expect(added).toHaveLength(121);
+    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(145);
+    expect(new Set(bank.map(r=>r[0])).size).toBe(145);
     expect(new Set(added.map(r=>r[3]?.oralTaskId))).toEqual(selected);
-    expect(rows.filter(r=>!selected.has(r.id))).toHaveLength(21);
+    expect(rows.filter(r=>!selected.has(r.id))).toHaveLength(7);
   });
   it("keeps all 79 earlier selected IDs and activates only the 23 explicitly reviewed #57 rows",()=>{
-    const earlier=[...first.entries,...second.entries].filter(row=>selected.has(row.id));
+    const earlier=[...first.entries,...second.entries].filter(row=>selected.has(row.id)&&!restById.has(row.id));
     expect(earlier).toHaveLength(79);
     expect(supplement.entries).toHaveLength(26);
     expect(supplement.selectedIds).toHaveLength(26);
@@ -44,6 +47,19 @@ describe("Swedish reviewed final-sound source integration",()=>{
       expect(selected.has(id)).toBe(true);
       expect(added.filter(r=>r[3]?.oralTaskId===id)).toHaveLength(1);
     }
+  });
+  it("selects exactly 14 previously authored #397 IDs with fixed choices and preserves seven held originals",()=>{
+    expect(rest.entries.map(row=>row.id)).toEqual(restIds);
+    expect(new Set(restIds).size).toBe(14);
+    for (const id of restIds) {
+      const original=[...first.entries,...second.entries].find(row=>row.id===id)!;
+      expect(original).toBeTruthy();
+      const candidate=restById.get(id)!;
+      expect(candidate.cueWord).toBe(original.cueWord);
+      expect(candidate.nativeSpeechApproved).toBe(false);
+      expect(added.filter(row=>row[3]?.oralTaskId===id).map(row=>row.slice(0,3))).toEqual([[candidate.spokenPrompt,candidate.answer,candidate.choices]]);
+    }
+    for (const n of [149,150,154,159,164,189,199]) expect(selected.has("sv-ending-20261122-"+n)).toBe(false);
   });
   it("checks source identity, actual pictures, explicit phoneme facit and short speech",()=>{
     for(const round of added){
@@ -62,7 +78,7 @@ describe("Swedish reviewed final-sound source integration",()=>{
     for(const mode of ["ending","all","course"] as const){
       const queue=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.5);
       const active=queue.filter(r=>selected.has(r[3]?.oralTaskId??""));
-      expect(active).toHaveLength(107);
+      expect(active).toHaveLength(121);
       expect(new Set(active.map(r=>r[3]?.oralTaskId))).toEqual(selected);
       expect(active.every(r=>soundRoundStage(r)==="ending")).toBe(true);
     }

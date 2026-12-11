@@ -3,6 +3,7 @@ import first from "./soundPlay/sv-ending-101-150-20261122-draft.json";
 import second from "./soundPlay/sv-ending-151-200-20261122-draft.json";
 import supplement from "./soundPlay/sv-ending-001-026-20261117-source.json";
 import replacements from "./soundPlay/sv-ending-20261127-reviewed-replacements.json";
+import rest from "./soundPlay/sv-ending-reviewed-rest.json";
 import { swedishFinalSound } from "./swedishFinalSounds";
 import { soundPlayPictures, soundPictureContrastKey, type SoundPlayRound } from "./swedishSoundPlayWords";
 
@@ -13,9 +14,11 @@ const selected = new Set<string>(reviewedSwedishEndingIds);
 
 export function reviewedSwedishEndingRounds(): SoundPlayRound[] {
   const sources = [...first.entries, ...second.entries, ...supplement.entries, ...replacements.entries];
+  const restById = new Map(rest.entries.map(row => [row.id, row] as const));
   const seen = new Set<string>();
   const result: SoundPlayRound[] = [];
-  for (const row of sources) {
+  for (const source of sources) {
+    const row = restById.get(source.id) ?? source;
     if (!selected.has(row.id)) continue;
     const sound = swedishFinalSound(row.cueWord);
     if (seen.has(row.id) || row.language !== "sv" || row.mode !== "ending" ||
