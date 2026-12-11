@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "queued_no_inference",
+  "status": "batch_01_dispatched_pending_artifact",
   "items": [
     {
       "id": "hat",
@@ -46,10 +46,11 @@
       "glyph": "🎩",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-hat.webp",
       "prompt": "one classic brimmed hat, no person or head",
-      "status": "verified_active_fallback_candidate_pending",
+      "status": "dispatched_attempt_not_yet_verified",
       "attempts": 0,
       "qa": "not_generated",
-      "integration": "not_started"
+      "integration": "not_started",
+      "runId": 48765287073
     },
     {
       "id": "chair",
@@ -59,10 +60,11 @@
       "glyph": "🪑",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-chair.webp",
       "prompt": "one simple wooden chair with a backrest and four legs",
-      "status": "verified_active_fallback_candidate_pending",
+      "status": "dispatched_attempt_not_yet_verified",
       "attempts": 0,
       "qa": "not_generated",
-      "integration": "not_started"
+      "integration": "not_started",
+      "runId": 48765287073
     },
     {
       "id": "mouse",
@@ -72,10 +74,11 @@
       "glyph": "🐭",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mouse.webp",
       "prompt": "one small grey mouse animal with round ears and a visible tail, not a computer mouse",
-      "status": "verified_active_fallback_candidate_pending",
+      "status": "dispatched_attempt_not_yet_verified",
       "attempts": 0,
       "qa": "not_generated",
-      "integration": "not_started"
+      "integration": "not_started",
+      "runId": 48765287073
     },
     {
       "id": "car",
@@ -85,10 +88,11 @@
       "glyph": "🚗",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-car.webp",
       "prompt": "one recognizable compact passenger car, three-quarter view",
-      "status": "verified_active_fallback_candidate_pending",
+      "status": "dispatched_attempt_not_yet_verified",
       "attempts": 0,
       "qa": "not_generated",
-      "integration": "not_started"
+      "integration": "not_started",
+      "runId": 48765287073
     },
     {
       "id": "sun",
@@ -98,10 +102,19 @@
       "glyph": "☀️",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp",
       "prompt": "one round golden sun with clear rays, no face, sky or clouds",
-      "status": "verified_active_fallback_candidate_pending",
+      "status": "dispatched_attempt_not_yet_verified",
       "attempts": 0,
       "qa": "not_generated",
-      "integration": "not_started"
+      "integration": "not_started",
+      "runId": 48765287073
     }
-  ]
+  ],
+  "batchRun": {
+    "id": 48765287073,
+    "commit": "8dd1e00a1643c3fafa102bc8787aa3b4c77621ec",
+    "url": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073",
+    "state": "in_progress_last_checked",
+    "maxAttempts": 5,
+    "doNotRedispatch": true
+  }
 }
