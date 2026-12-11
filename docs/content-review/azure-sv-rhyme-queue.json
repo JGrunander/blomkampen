@@ -38,8 +38,8 @@
     "noRetriesWithoutFreshBudget": true,
     "estimate": "Conservative planning only: Unicode codepoints plus 31 prosody markup characters per candidate; exact submitted SSML and current billing rules must be verified before an actual batch.",
     "totalBudgetSEK": 100,
-    "cumulativeReservedSEK": 46.458,
-    "remainingInternalSEK": 53.542,
+    "cumulativeReservedSEK": 54.768,
+    "remainingInternalSEK": 45.232,
     "actualBilledSEK": null,
     "ledger": "docs/content-review/azure-tts-budget-ledger.json"
   },
@@ -59,7 +59,7 @@
     "mergeBeforeApproval": false,
     "generated": 248,
     "technicalPass": 248,
-    "orderedAwaitingArtifact": 0,
+    "orderedAwaitingArtifact": 50,
     "pronunciationFeedback": "Short stressed vowels and long doubled consonants: flag for auditory review; brygga targeted IPA, not mass regeneration."
   },
   "entries": [
@@ -4949,13 +4949,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-124.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 41,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 171
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-125",
@@ -5022,13 +5029,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-126.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-127",
@@ -5051,13 +5065,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-127.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-128",
@@ -5080,13 +5101,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-128.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-129",
@@ -5194,13 +5222,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-131.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-132",
@@ -5220,13 +5255,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-132.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 38,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-133",
@@ -5246,13 +5288,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-133.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-134",
@@ -5272,13 +5321,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-134.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-135",
@@ -5338,13 +5394,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-136.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 38,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-137",
@@ -5367,13 +5430,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-137.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-138",
@@ -5437,13 +5507,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-139.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-140",
@@ -5463,13 +5540,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-140.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 39,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 169
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-141",
@@ -5490,13 +5574,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-141.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 38,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-142",
@@ -5609,13 +5700,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-144.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-145",
@@ -5635,13 +5733,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-145.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-146",
@@ -5664,13 +5769,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-146.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 39,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 169
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-147",
@@ -5734,13 +5846,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-148.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-149",
@@ -5760,13 +5879,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-149.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-150",
@@ -5787,13 +5913,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-150.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-151",
@@ -5902,13 +6035,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-153.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-154",
@@ -5928,13 +6068,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-154.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-155",
@@ -6042,13 +6189,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-157.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 39,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 169
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-158",
@@ -6112,13 +6266,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-159.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 40,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 170
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-160",
@@ -6182,13 +6343,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-161.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-162",
@@ -6297,13 +6465,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-164.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-165",
@@ -6323,13 +6498,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-165.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-166",
@@ -6350,13 +6532,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-166.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-167",
@@ -6377,13 +6566,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-167.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-168",
@@ -6405,13 +6601,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-168.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-169",
@@ -6431,13 +6634,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-169.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-170",
@@ -6545,13 +6755,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-172.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-173",
@@ -6657,13 +6874,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-175.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-176",
@@ -6684,13 +6908,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-176.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-177",
@@ -6756,13 +6987,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-178.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-179",
@@ -6918,13 +7156,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-182.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 38,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-183",
@@ -6991,13 +7236,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-184.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-185",
@@ -7145,13 +7397,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-188.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 38,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 168
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-189",
@@ -7171,13 +7430,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-189.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-190",
@@ -7322,13 +7588,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-193.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-194",
@@ -7385,13 +7658,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-195.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-196",
@@ -7452,13 +7732,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-197.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-198",
@@ -7518,13 +7805,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-199.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 37,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 167
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-200",
@@ -7548,13 +7842,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-200.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-201",
@@ -7611,13 +7912,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-202.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-203",
@@ -7641,13 +7949,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-203.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-204",
@@ -7668,13 +7983,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-204.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-205",
@@ -7694,13 +8016,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-205.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 35,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 165
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-206",
@@ -7722,13 +8051,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-206.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-207",
@@ -7785,13 +8121,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-208.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 36,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 166
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-209",
@@ -11319,13 +11662,20 @@
         "voice": "device-selected Swedish voice",
         "defaultRate": 0.85
       },
-      "candidate": null,
-      "status": "queued-credit-budget",
+      "candidate": {
+        "file": "sv-rhyme-294.mp3",
+        "batchId": "sv-rhyme-batch-006",
+        "voice": "sv-SE-SofieNeural",
+        "rate": "-10%",
+        "runId": 48824902030
+      },
+      "status": "ordered-awaiting-artifact",
       "quota": {
         "estimatedConservativeCharacters": 34,
-        "actual": null
+        "actual": null,
+        "submittedRawSsmlCodepoints": 164
       },
-      "nextStep": "Select once in a budget-reserved batch; no synthesis duplicates. Existing browser TTS stays active."
+      "nextStep": "Reconcile actual artifact before retry or any new order."
     },
     {
       "id": "sv-rhyme-295",
