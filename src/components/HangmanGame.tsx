@@ -29,7 +29,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
-import SignLanguageCharacter from "./SignLanguageCharacter";
+import SignLanguageCharacter, { usesThreeStepSign } from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
@@ -44,7 +44,7 @@ import HintCard from "./HintCard";
 import HintLanguageSelector from "./HintLanguageSelector";
 import CharacterPortrait, { portraitIdForEntry, portraitIdForMedia } from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useCompactThreeStepSign } from "./ThreeStepSign";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
@@ -864,8 +864,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const canOfferCurrentHelp = hintOfferType !== "revealLetter" || emptyLetterFields > 2;
   const shouldShowOffer = shouldOfferHelp && canOfferCurrentHelp;
   const letterHintVisible = showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette;
-  const isNarrowScreen = useIsMobile();
-  const centeredLetterHint = isNarrowScreen && !toddlerMode && !soundPlay
+  const compactThreeStep = useCompactThreeStepSign();
+  const centeredLetterHint = compactThreeStep && usesThreeStepSign(currentWord.word, currentWord.category)
+    && !toddlerMode && !soundPlay
     && hintOfferType === "revealLetter" && letterHintVisible;
 
   const dismissHintOffer = () => {
