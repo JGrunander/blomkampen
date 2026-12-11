@@ -31,20 +31,20 @@
     "sku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
-    "ttsRequests": 100,
+    "ttsRequests": 250,
     "sttRequests": 0,
     "priorListenExceptionApplies": false,
     "requireVerifiedFreeQuotaBeforeEveryBatch": false,
     "noRetriesWithoutFreshBudget": true,
     "estimate": "Conservative planning only: Unicode codepoints plus 31 prosody markup characters per candidate; exact submitted SSML and current billing rules must be verified before an actual batch.",
     "totalBudgetSEK": 100,
-    "cumulativeReservedSEK": 29.383,
-    "remainingInternalSEK": 70.617,
+    "cumulativeReservedSEK": 46.458,
+    "remainingInternalSEK": 53.542,
     "actualBilledSEK": null,
     "ledger": "docs/content-review/azure-tts-budget-ledger.json"
   },
   "qa": {
-    "status": "100-technical-pass-listening-pending",
+    "status": "248-unique-produced",
     "voice": "sv-SE-SofieNeural",
     "suggestedRate": "-10%",
     "check": [
@@ -57,9 +57,9 @@
     ],
     "preserveBrowserTts": true,
     "mergeBeforeApproval": false,
-    "generated": 100,
-    "technicalPass": 100,
-    "orderedAwaitingArtifact": 50,
+    "generated": 248,
+    "technicalPass": 248,
+    "orderedAwaitingArtifact": 0,
     "pronunciationFeedback": "Short stressed vowels and long doubled consonants: flag for auditory review; brygga targeted IPA, not mass regeneration."
   },
   "entries": [
@@ -1817,17 +1817,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-046",
@@ -1853,17 +1854,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-047",
@@ -1888,17 +1890,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-048",
@@ -1967,17 +1970,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-050",
@@ -2002,17 +2006,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-051",
@@ -2037,17 +2042,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-052",
@@ -2122,17 +2128,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-054",
@@ -2333,17 +2340,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-059",
@@ -2368,17 +2376,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-060",
@@ -2403,17 +2412,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-061",
@@ -2438,17 +2448,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 41,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-062",
@@ -2476,17 +2487,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-063",
@@ -2514,17 +2526,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-064",
@@ -2589,17 +2602,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 41,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-066",
@@ -2624,17 +2638,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-067",
@@ -2703,17 +2718,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-069",
@@ -2745,17 +2761,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-070",
@@ -2914,17 +2931,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-074",
@@ -2995,17 +3013,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-076",
@@ -3074,17 +3093,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 39,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-078",
@@ -3153,17 +3173,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-080",
@@ -3191,17 +3212,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 40,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-081",
@@ -3226,17 +3248,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-082",
@@ -3266,17 +3289,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-083",
@@ -3391,17 +3415,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-086",
@@ -3426,17 +3451,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 39,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-087",
@@ -3462,17 +3488,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-088",
@@ -3547,17 +3574,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 33,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-090",
@@ -3583,17 +3611,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-091",
@@ -3618,17 +3647,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 39,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-092",
@@ -3653,17 +3683,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-093",
@@ -3688,17 +3719,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-094",
@@ -3723,17 +3755,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-095",
@@ -3758,17 +3791,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 39,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-096",
@@ -3796,17 +3830,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 38,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-097",
@@ -3833,17 +3868,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-098",
@@ -3915,17 +3951,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-100",
@@ -3950,17 +3987,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-101",
@@ -4207,17 +4245,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-107",
@@ -4242,17 +4281,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-108",
@@ -4277,17 +4317,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-109",
@@ -4312,17 +4353,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-110",
@@ -4348,17 +4390,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-111",
@@ -4473,17 +4516,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-114",
@@ -4509,17 +4553,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-115",
@@ -4547,17 +4592,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-116",
@@ -4626,17 +4672,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 34,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-118",
@@ -4706,17 +4753,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 36,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-120",
@@ -4741,17 +4789,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-121",
@@ -4824,17 +4873,18 @@
         "batchId": "sv-rhyme-batch-005",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "pending",
-        "auditoryQa": "pending",
-        "uploadedPrivate": false,
-        "runId": 48813175893
+        "artifactId": 16535624293,
+        "runId": 48813175893,
+        "technicalQa": "pass",
+        "auditoryQa": "not-performed",
+        "uploadedPrivate": false
       },
-      "status": "ordered-awaiting-artifact",
+      "status": "technical-pass-listening-pending",
       "quota": {
         "estimatedConservativeCharacters": 35,
         "actual": null
       },
-      "nextStep": "Reconcile exact batch 005 outcome; do not retry ambiguous requests."
+      "nextStep": "Verify private import against artifact SHA256, check known pronunciation risks, integrate reversibly; individual user listening not required."
     },
     {
       "id": "sv-rhyme-123",
