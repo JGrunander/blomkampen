@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "batch09_ordered_32_approved_pending_integration",
+  "status": "35_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -1038,19 +1038,19 @@
       "prompt": "one single knitted winter glove lying flat, palm facing viewer, exactly FOUR upright fingers and ONE sideways thumb, five protrusions in total; no extra finger, no hand inside",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
-      "attempts": 1,
-      "status": "ordered_revision",
+      "attempts": 2,
+      "status": "generated_qa_flagged",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
       "integration": "blocked_by_visual_qa",
       "priority": 33,
-      "runId": 48881093724,
-      "artifactId": 16571832545,
+      "runId": 48907109782,
+      "artifactId": 16586123710,
       "artifactFile": "spraklekar-glove.webp",
       "qa": {
         "verdict": "flag",
-        "note": "Six finger-like protrusions; require five fingers total including a single thumb.",
-        "sha256": "517550bb995c59f97eb667c6751807cd545c096df4e6834e37ee794469a8d84a",
+        "note": "Four protrusions total (three fingers plus thumb); missing one finger.",
+        "sha256": "a45c35b1c7642620953b9bca3ccec39bb2ecfd5f0aa69aefc33afde5a10b9705",
         "sha256Verified": true,
         "dimensions": [
           384,
@@ -1180,19 +1180,19 @@
       "prompt": "one bare human foot with exactly five toes, simplified anatomical side three-quarter view, including a short rounded ankle completely enclosed within the picture with wide pure white margins on every side, no cropped edge, no shoe",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-foot.webp",
-      "attempts": 1,
-      "status": "ordered_revision",
+      "attempts": 2,
+      "status": "generated_qa_flagged",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
       "integration": "blocked_by_visual_qa",
       "priority": 37,
-      "runId": 48881093724,
-      "artifactId": 16571832545,
+      "runId": 48907109782,
+      "artifactId": 16586123710,
       "artifactFile": "spraklekar-foot.webp",
       "qa": {
         "verdict": "flag",
-        "note": "Leg/ankle is cropped at top edge. Require complete isolated foot with short ankle entirely inside white margin.",
-        "sha256": "acb46e6e50dc7895e783bbc2eb7a2e39885c84196079a14d238c20068dbd8fdb",
+        "note": "Four distinct visible toes; fifth not evident. White margin fixed but anatomical clarity remains insufficient.",
+        "sha256": "d371f4d9a9acb687c602eccacbf751c6a390f4a16e2a5eb6ab8e50794172b5ad",
         "sha256Verified": true,
         "dimensions": [
           384,
@@ -1200,8 +1200,8 @@
         ],
         "format": "lossless WebP",
         "opaque": true,
-        "allEdgesPureWhite": false,
-        "edgeWhiteFraction": 0.9153645833333334
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
       },
       "history": [
         {
@@ -1231,39 +1231,90 @@
       "word": "bro",
       "prompt": "one simple recognizable arched stone bridge, with a deck and one wide open arch, no river, landscape or people",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bridge.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_qa",
+      "integration": "pending_safe_window",
       "priority": 38,
-      "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec."
+      "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec.",
+      "runId": 48907109782,
+      "artifactId": 16586123710,
+      "artifactFile": "spraklekar-bridge.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable warm stone arched bridge, centered and fully visible.",
+        "sha256": "06bbc7c410da14a004494761e59c306f5fdf3a797ead041f40e0d6e5a3d81ce2",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
     },
     {
       "id": "bus",
       "word": "buss",
       "prompt": "one recognizable yellow city passenger bus, long rectangular body, side three-quarter view, several passenger windows, no lettering or road",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bus.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_qa",
+      "integration": "pending_safe_window",
       "priority": 39,
-      "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec."
+      "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec.",
+      "runId": 48907109782,
+      "artifactId": 16586123710,
+      "artifactFile": "spraklekar-bus.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable yellow city bus, fully visible, clear windows and wheels.",
+        "sha256": "a8ca9dcb5c3da7a75234eb717eec8a2d9e1257429cb117d27f46bd2731e02723",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
     },
     {
       "id": "boat",
       "word": "båt",
       "prompt": "one simple recognizable small wooden rowboat viewed from the side at a slight angle, complete hull visible, no water or scenery, no sails",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-boat.webp",
-      "attempts": 0,
-      "status": "ordered",
+      "attempts": 1,
+      "status": "generated_qa_pass",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "pending_qa",
+      "integration": "pending_safe_window",
       "priority": 40,
-      "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec."
+      "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec.",
+      "runId": 48907109782,
+      "artifactId": 16586123710,
+      "artifactFile": "spraklekar-boat.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable orange wooden rowboat, complete hull and clear outlines.",
+        "sha256": "45c17ade440574304b037515e663e05bcfb63d7866c7e1991878003fcd1ab5eb",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
     }
   ],
   "batchRun": {
@@ -1277,7 +1328,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Revise glove and foot in next bounded batch, after dedup/ownership audit, with up to 3 independently missing concepts. No batch08 redispatch. Stage 32 approved exact files, preserve originals. Main mandatory QA/deploy verification red; no bypass. Work can reuse package without regeneration.",
+  "nextStep": "Work reuses 35 approved files; resolve failed mandatory QA and production verification before integration. Reconcile ownership before next generation. Glove and foot remain revision; avoid duplicate approved motifs.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2216,12 +2267,12 @@
     "sourceRows": 1089,
     "distinctOptionWords": 152,
     "counts": {
-      "cloudflare_qa_pass_pending_integration": 32,
+      "cloudflare_qa_pass_pending_integration": 35,
       "main_named_matches": 11,
       "work_named_matches_including_pig_and_earthworm": 59,
       "work_specific_background_corrections": 3,
       "existing_sprite_review": 3,
-      "unmatched_before_semantic_audit": 44
+      "unmatched_before_semantic_audit": 41
     },
     "spriteReview": [
       "böcker",
@@ -2229,9 +2280,6 @@
       "ånglok"
     ],
     "unmatched": [
-      "bro",
-      "buss",
-      "båt",
       "dörr",
       "fiol",
       "fot",
@@ -2277,9 +2325,9 @@
     "prioritizeNext": [
       "handske (revision)",
       "fot (revision)",
-      "bro",
-      "buss",
-      "båt"
+      "dörr",
+      "fiol",
+      "glass"
     ],
     "semanticReuseChecks": [
       {
@@ -2490,19 +2538,19 @@
         "prompt": "one single knitted winter glove lying flat, palm facing viewer, exactly FOUR upright fingers and ONE sideways thumb, five protrusions in total; no extra finger, no hand inside",
         "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
-        "attempts": 1,
-        "status": "ordered_revision",
+        "attempts": 2,
+        "status": "generated_qa_flagged",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "blocked_by_visual_qa",
         "priority": 33,
-        "runId": 48881093724,
-        "artifactId": 16571832545,
+        "runId": 48907109782,
+        "artifactId": 16586123710,
         "artifactFile": "spraklekar-glove.webp",
         "qa": {
           "verdict": "flag",
-          "note": "Six finger-like protrusions; require five fingers total including a single thumb.",
-          "sha256": "517550bb995c59f97eb667c6751807cd545c096df4e6834e37ee794469a8d84a",
+          "note": "Four protrusions total (three fingers plus thumb); missing one finger.",
+          "sha256": "a45c35b1c7642620953b9bca3ccec39bb2ecfd5f0aa69aefc33afde5a10b9705",
           "sha256Verified": true,
           "dimensions": [
             384,
@@ -2542,19 +2590,19 @@
         "prompt": "one bare human foot with exactly five toes, simplified anatomical side three-quarter view, including a short rounded ankle completely enclosed within the picture with wide pure white margins on every side, no cropped edge, no shoe",
         "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-foot.webp",
-        "attempts": 1,
-        "status": "ordered_revision",
+        "attempts": 2,
+        "status": "generated_qa_flagged",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "blocked_by_visual_qa",
         "priority": 37,
-        "runId": 48881093724,
-        "artifactId": 16571832545,
+        "runId": 48907109782,
+        "artifactId": 16586123710,
         "artifactFile": "spraklekar-foot.webp",
         "qa": {
           "verdict": "flag",
-          "note": "Leg/ankle is cropped at top edge. Require complete isolated foot with short ankle entirely inside white margin.",
-          "sha256": "acb46e6e50dc7895e783bbc2eb7a2e39885c84196079a14d238c20068dbd8fdb",
+          "note": "Four distinct visible toes; fifth not evident. White margin fixed but anatomical clarity remains insufficient.",
+          "sha256": "d371f4d9a9acb687c602eccacbf751c6a390f4a16e2a5eb6ab8e50794172b5ad",
           "sha256Verified": true,
           "dimensions": [
             384,
@@ -2562,8 +2610,8 @@
           ],
           "format": "lossless WebP",
           "opaque": true,
-          "allEdgesPureWhite": false,
-          "edgeWhiteFraction": 0.9153645833333334
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
         },
         "history": [
           {
@@ -2593,39 +2641,90 @@
         "word": "bro",
         "prompt": "one simple recognizable arched stone bridge, with a deck and one wide open arch, no river, landscape or people",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bridge.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_qa",
+        "integration": "pending_safe_window",
         "priority": 38,
-        "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec."
+        "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec.",
+        "runId": 48907109782,
+        "artifactId": 16586123710,
+        "artifactFile": "spraklekar-bridge.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable warm stone arched bridge, centered and fully visible.",
+          "sha256": "06bbc7c410da14a004494761e59c306f5fdf3a797ead041f40e0d6e5a3d81ce2",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "bus",
         "word": "buss",
         "prompt": "one recognizable yellow city passenger bus, long rectangular body, side three-quarter view, several passenger windows, no lettering or road",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bus.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_qa",
+        "integration": "pending_safe_window",
         "priority": 39,
-        "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec."
+        "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec.",
+        "runId": 48907109782,
+        "artifactId": 16586123710,
+        "artifactFile": "spraklekar-bus.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable yellow city bus, fully visible, clear windows and wheels.",
+          "sha256": "a8ca9dcb5c3da7a75234eb717eec8a2d9e1257429cb117d27f46bd2731e02723",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "boat",
         "word": "båt",
         "prompt": "one simple recognizable small wooden rowboat viewed from the side at a slight angle, complete hull visible, no water or scenery, no sails",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-boat.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_qa",
+        "integration": "pending_safe_window",
         "priority": 40,
-        "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec."
+        "evidence": "Full Swedish rhyme source audit at c20f8063, main and Work unchanged 12 Dec.",
+        "runId": 48907109782,
+        "artifactId": 16586123710,
+        "artifactFile": "spraklekar-boat.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable orange wooden rowboat, complete hull and clear outlines.",
+          "sha256": "45c17ade440574304b037515e663e05bcfb63d7866c7e1991878003fcd1ab5eb",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       }
     ],
     "limit": 5,
@@ -2637,7 +2736,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-12",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_3_qa_pass_2_revision",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -2649,6 +2748,17 @@
       "workRef": "spraklekar-publicera-ordbilder",
       "workCommit": "399878441c46cb6022217b2bfc0492a2846e47e2",
       "note": "Both refs identical to previous full audit. Prior revisions are intentional, no approved duplicates. 5 fixed single tile input/output calls; no retries."
-    }
+    },
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "runId": 48907109782,
+    "artifactId": 16586123710,
+    "artifactZipSHA256": "4b4f7b568df38e9dd09309fb1938c8e19151b9b7c5d76c5b4a577d96ff19ad40",
+    "artifactExpires": "2027-01-11T00:38:08Z"
+  },
+  "handoff20261212Batch09": {
+    "approvedCount": 35,
+    "zipSHA256": "3f984ef7ed898f6a1e62f7ca1fbc0005b4d788d31245ecd889db17e9960aa4d1",
+    "note": "Actual all 35 approved files SHA256 verified; 0 integrated or deployed; two anatomical candidates excluded."
   }
 }
