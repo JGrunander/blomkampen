@@ -1598,7 +1598,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Batch 17 ordered: four remaining provisional Swedish rhyme motifs; dispatch once only; reconcile artifact before any later order. No main integration.",
+  "nextStep": "Swedish rhyme production queue complete (69 approved candidates, 0 provisional unmatched). Reconcile named main/Work/sprite matches and mandatory integration tests; do not regenerate approved candidates. Inventory other Swedish then English Språklekar against the same stable IDs and remaining USD 0.10 reserve; no main changes this pass.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2537,12 +2537,12 @@
     "sourceRows": 1089,
     "distinctOptionWords": 152,
     "counts": {
-      "cloudflare_qa_pass_pending_integration": 65,
+      "cloudflare_qa_pass_pending_integration": 69,
       "main_named_matches": 11,
       "work_named_matches_including_pig_and_earthworm": 59,
       "work_specific_background_corrections": 3,
       "existing_sprite_review": 3,
-      "unmatched_before_semantic_audit": 4,
+      "unmatched_before_semantic_audit": 0,
       "work_reuse_exclusions_since_batch10": 7
     },
     "spriteReview": [
@@ -2550,18 +2550,8 @@
       "hammare",
       "ånglok"
     ],
-    "unmatched": [
-      "tekopp",
-      "tält",
-      "väska",
-      "ö"
-    ],
-    "prioritizeNext": [
-      "tekopp",
-      "tält",
-      "väska",
-      "ö"
-    ],
+    "unmatched": [],
+    "prioritizeNext": [],
     "semanticReuseChecks": [
       {
         "word": "gris",
@@ -2574,7 +2564,7 @@
         "owner": "Work"
       }
     ],
-    "note": "Recheck source and aliases and existing active ownership before future requests; no duplicate, no generation of Work background-only corrections. 47 unmatched labels not 47 verified missing distinct concepts. Gran/skog must retain distinct concepts.",
+    "note": "All 69 production-queue labels now have approved candidates; remaining named main/Work/sprite matches are provisional and must be verified for semantic and runtime coverage, not new generation by default.",
     "reuseExclusions20261212": [
       "kaka",
       "majs",
@@ -4525,48 +4515,116 @@
         "word": "tekopp",
         "prompt": "one complete ceramic teacup with a curved handle, filled with amber tea, no saucer or extra objects",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-teacup.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference."
+        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference.",
+        "runId": 48953360280,
+        "artifactId": 16608076520,
+        "artifactFile": "spraklekar-teacup.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Complete cup with handle and visible tea.",
+          "sha256": "fe4417100adb7bf98b68c8009fd8a1ca099849eb25c333e9dfa722bea948b834",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "tent",
         "word": "tält",
         "prompt": "one pitched small camping tent, triangular doorway and clear tent shape, warm orange and teal, no people or scenery",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-tent.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference."
+        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference.",
+        "runId": 48953360280,
+        "artifactId": 16608076520,
+        "artifactFile": "spraklekar-tent.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Clearly recognizable pitched tent with triangular entrance.",
+          "sha256": "3d93636e2302badb559c04eaa0cdc6f2af2b383da3a08db2a402de338421a935",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "handbag",
         "word": "väska",
         "prompt": "one small everyday handbag with short carry handles, warm brown leather-like fabric, no brand, not a backpack",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-handbag.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference."
+        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference.",
+        "runId": 48953360280,
+        "artifactId": 16608076520,
+        "artifactFile": "spraklekar-handbag.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable complete brown handbag with carry handles.",
+          "sha256": "5dec56071ea1ca8f05194506baf03843ee90316775e97caa64b438c001478db7",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "island",
         "word": "ö",
         "prompt": "one tiny green island entirely surrounded by clearly visible blue water, simple sandy shoreline and one small tree, no horizon or other land",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-island.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference."
+        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference.",
+        "runId": 48953360280,
+        "artifactId": 16608076520,
+        "artifactFile": "spraklekar-island.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable island surrounded by blue water; stylized diamond-shaped water area accepted.",
+          "sha256": "3cc844f82926e1f3b5e15b0b5dc9b36dad06711e10f75590e6d558d81b0e7848",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       }
     ],
     "limit": 4,
@@ -4578,7 +4636,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-12",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_4_qa_pass",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -4587,6 +4645,28 @@
     },
     "duplicateCheck": {
       "note": "Current main c20f8063, Work 39987844 and 9a3fe05a trees and PR #697/#698 filenames reviewed; enforce live aliases again."
-    }
+    },
+    "verifiedAttempts": 4,
+    "doNotRedispatch": true,
+    "runId": 48953360280,
+    "artifactId": 16608076520,
+    "artifactZipSHA256": "d6e0361892ba90678c4fe0a66b9414be7207e6b4c0895d3f30afe4c7331ce5cc",
+    "artifactExpires": "2027-01-11T08:39:31Z",
+    "approvedIds": [
+      "teacup",
+      "tent",
+      "handbag",
+      "island"
+    ],
+    "revisionIds": []
+  },
+  "handoff20261212Batch17": {
+    "approvedCount": 69,
+    "zipSHA256": "900b585ed4d0662b06dfe1efcd2593e114bde523a15cab93a5a0c76f2de7cd3f",
+    "fileName": "blomkampen-cloudflare-rim-69-godkanda.zip",
+    "verifiedIds": 69,
+    "integrated": 0,
+    "runId": 48953360280,
+    "artifactId": 16608076520
   }
 }
