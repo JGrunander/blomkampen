@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "scope": "sv / Språklekar / Första ljudet (shared concept IDs)",
+  "sourceCommit": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+  "sourceFiles": [
+    "src/content/swedishSoundPlayWords.ts",
+    "src/content/swedishListeningPictures.json",
+    "src/content/swedishPictureOverrides.ts",
+    "src/pages/SwedishSoundPlay.tsx"
+  ],
+  "priorQueue": "docs/cloudflare-sv-rhyme-image-queue.json",
+  "sourceAudit": {
+    "basePictureWords": 300,
+    "exactSpriteLabels": 1000,
+    "priorApproved": 69,
+    "workBranches": [
+      "spraklekar-publicera-ordbilder@399878441c46cb6022217b2bfc0492a2846e47e2",
+      "spraklekar-gronsaker-och-mat@9a3fe05a496c1e7581280e4ae6e435aaca812da9"
+    ],
+    "workPRs": [
+      697,
+      698
+    ],
+    "note": "Five concrete active onset picture words with emoji fallback, no named asset or exact sprite/override or known semantic file alias in inspected trees/PRs. Further modes not yet exhaustively audited."
+  },
+  "pipeline": {
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "inputMaxPx": 480,
+    "generationPx": 512,
+    "deliveryPx": 384,
+    "format": "lossless WebP",
+    "background": "#FFFFFF",
+    "noRetries": true
+  },
+  "batch18": {
+    "state": "ordered_single_attempt_no_retry",
+    "limit": 5,
+    "priorReserveUSD": 0.9,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.95,
+    "nominalCumulativeUSD": 0.030794,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "reference": {
+      "runId": 48815690089,
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "items": [
+      {
+        "id": "window",
+        "word": "fönster",
+        "prompt": "one complete four-pane rectangular house window with simple wooden frame, glass panes, no outdoor scene",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-window.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window"
+      },
+      {
+        "id": "bed",
+        "word": "säng",
+        "prompt": "one complete single bed, pillow and warm-colored blanket, visible bed frame, no person",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bed.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window"
+      },
+      {
+        "id": "sofa",
+        "word": "soffa",
+        "prompt": "one comfortable two-seat upholstered sofa, warm muted orange color, complete shape",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sofa.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window"
+      },
+      {
+        "id": "mirror",
+        "word": "spegel",
+        "prompt": "one upright oval framed household mirror with simple pale reflective glass, no person or reflected scenery",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mirror.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window"
+      },
+      {
+        "id": "bathtub",
+        "word": "badkar",
+        "prompt": "one complete freestanding white bathtub with warm accent rim, simple feet, no person, no water outside",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bathtub.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window"
+      }
+    ]
+  }
+}
