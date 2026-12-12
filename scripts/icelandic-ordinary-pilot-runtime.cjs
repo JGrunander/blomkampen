@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {applyReviewedLinkClues, planIcelandicOrdinaryImport} = require('./plan-icelandic-ordinary-import.cjs');
-const {adaptIcelandicOrdinarySourceRows, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedHomeFixtureDefiniteSource, reviewedHomeFixturePluralSource, reviewedDoorPartGrammarSources, reviewedShoeRackGrammarSources, reviewedShoeRackSource, reviewedCoatRackGrammarSources, reviewedCoatRackSource, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource} = require('./icelandic-ordinary-source-adapter.cjs');
+const {adaptIcelandicOrdinarySourceRows, adaptIcelandicGrammarSource, reviewedHomeDefiniteSource, reviewedHomeFixtureDefiniteSource, reviewedHomeFixturePluralSource, reviewedDoorPartGrammarSources, reviewedShoeRackGrammarSources, reviewedShoeRackSource, reviewedCoatRackGrammarSources, reviewedCoatRackSource, reviewedHallStorageGrammarSources, reviewedHallStorageSources, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedHomePluralSource, reviewedPlumAndGarlicSource} = require('./icelandic-ordinary-source-adapter.cjs');
 const {compileGrammar} = require('./icelandic-grammar-source-05.cjs');
 const naturePlurals = require('../content/source/icelandic-251.json');
 const grammarSources = [
@@ -21,6 +21,7 @@ const grammarSources = [
   ...reviewedDoorPartGrammarSources,
   ...reviewedShoeRackGrammarSources,
   ...reviewedCoatRackGrammarSources,
+  ...reviewedHallStorageGrammarSources,
 );
 // These past-tense exercises need a separate review of their inherited clue text.
 const deferredVerbExercises = new Set(['is.grammar.16.09', 'is.grammar.16.10', 'is.grammar.16.12']);
@@ -55,7 +56,7 @@ const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15
 }, {
   sourcePath: 'content/source/icelandic-252.json',
   rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-252.json').rows),
-}, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedShoeRackSource, reviewedCoatRackSource, reviewedPlumAndGarlicSource);
+}, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedShoeRackSource, reviewedCoatRackSource, ...reviewedHallStorageSources, reviewedPlumAndGarlicSource);
 
 function addReviewedSwedishPeerEntries(catalogue) {
   const approvals = new Map(Object.entries(linkedEntries.swedishLinks).map(([sourceId, decision]) => [decision.targetEntryId, {sourceId, decision}]));
@@ -152,7 +153,7 @@ function buildIcelandicOrdinaryPilot(catalogue) {
       languageDefinition: {alphabet: icelandicAlphabet},
     }, catalogue).entries;
   });
-  assert.equal(grammarEntries.length, 90);
+  assert.equal(grammarEntries.length, 92);
   assert.equal(new Set(grammarEntries.map(entry => entry.entryId)).size, grammarEntries.length);
   const grammarRows = grammarEntries.map(entry => {
     const category = categories.get(entry.categoryIds[0]);
