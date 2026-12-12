@@ -1598,7 +1598,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "65 approved; 4 provisional unmatched labels (tekopp, tält, väska, ö). Check main and Work ownership/semantic aliases before the next max-four batch, then move to other sv/en Språklekar after verifying coverage. Integration and mandatory tests remain; no main changes.",
+  "nextStep": "Batch 17 ordered: four remaining provisional Swedish rhyme motifs; dispatch once only; reconcile artifact before any later order. No main integration.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -4517,5 +4517,76 @@
     "integrated": 0,
     "runId": 48947959922,
     "artifactId": 16604928086
+  },
+  "batch17": {
+    "items": [
+      {
+        "id": "teacup",
+        "word": "tekopp",
+        "prompt": "one complete ceramic teacup with a curved handle, filled with amber tea, no saucer or extra objects",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-teacup.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference."
+      },
+      {
+        "id": "tent",
+        "word": "tält",
+        "prompt": "one pitched small camping tent, triangular doorway and clear tent shape, warm orange and teal, no people or scenery",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-tent.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference."
+      },
+      {
+        "id": "handbag",
+        "word": "väska",
+        "prompt": "one small everyday handbag with short carry handles, warm brown leather-like fabric, no brand, not a backpack",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-handbag.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference."
+      },
+      {
+        "id": "island",
+        "word": "ö",
+        "prompt": "one tiny green island entirely surrounded by clearly visible blue water, simple sandy shoreline and one small tree, no horizon or other land",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-island.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "12 Dec: label in Swedish word source, exact and semantic aliases checked in main and Work refs; recheck fail-closed in runner before inference."
+      }
+    ],
+    "limit": 4,
+    "priorReserveUSD": 0.85,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.9,
+    "nominalCumulativeUSD": 0.029064,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "note": "Current main c20f8063, Work 39987844 and 9a3fe05a trees and PR #697/#698 filenames reviewed; enforce live aliases again."
+    }
   }
 }
