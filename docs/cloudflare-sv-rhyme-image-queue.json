@@ -1598,7 +1598,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Batch 16 ordered; dispatch once only; reconcile artifact before any later orders.",
+  "nextStep": "65 approved; 4 provisional unmatched labels (tekopp, tält, väska, ö). Check main and Work ownership/semantic aliases before the next max-four batch, then move to other sv/en Språklekar after verifying coverage. Integration and mandatory tests remain; no main changes.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2537,12 +2537,12 @@
     "sourceRows": 1089,
     "distinctOptionWords": 152,
     "counts": {
-      "cloudflare_qa_pass_pending_integration": 60,
+      "cloudflare_qa_pass_pending_integration": 65,
       "main_named_matches": 11,
       "work_named_matches_including_pig_and_earthworm": 59,
       "work_specific_background_corrections": 3,
       "existing_sprite_review": 3,
-      "unmatched_before_semantic_audit": 9,
+      "unmatched_before_semantic_audit": 4,
       "work_reuse_exclusions_since_batch10": 7
     },
     "spriteReview": [
@@ -2551,22 +2551,16 @@
       "ånglok"
     ],
     "unmatched": [
-      "regnbåge",
-      "spagetti",
-      "strumpa",
-      "tallrik",
-      "tand",
       "tekopp",
       "tält",
       "väska",
       "ö"
     ],
     "prioritizeNext": [
-      "regnbåge",
-      "spagetti",
-      "strumpa",
-      "tallrik",
-      "tand"
+      "tekopp",
+      "tält",
+      "väska",
+      "ö"
     ],
     "semanticReuseChecks": [
       {
@@ -4338,62 +4332,147 @@
         "word": "regnbåge",
         "prompt": "a simple flat rainbow arch, precisely follow the seven separate colored bands of the supplied diagram, red orange yellow green blue indigo violet, preserve all seven continuous stripes, no clouds or decorations",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rainbow.webp",
-        "attempts": 3,
-        "status": "ordered",
+        "attempts": 4,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_visual_qa",
+        "integration": "pending_safe_window",
         "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference.",
         "previousRunId": 48942608713,
-        "previousArtifactId": 16603028782
+        "previousArtifactId": 16603028782,
+        "runId": 48947959922,
+        "artifactId": 16604928086,
+        "artifactFile": "spraklekar-rainbow.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Seven distinct stripes in correct order; diagram-guided flat style.",
+          "sha256": "fe3ec96e25bc551f336f33878d5a094c5a1bbe56057a5c9d23a35db0f24223fc",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "spaghetti",
         "word": "spagetti",
         "prompt": "one small serving of long curled spaghetti noodles on a white plate, recognizable golden strands, no other food",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-spaghetti.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_visual_qa",
-        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference."
+        "integration": "pending_safe_window",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference.",
+        "runId": 48947959922,
+        "artifactId": 16604928086,
+        "artifactFile": "spraklekar-spaghetti.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable golden strands on white plate.",
+          "sha256": "885f7ce4fa17183634102d77c800d18c0c5b5ff30ecde0ef556b19a402203142",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "sock",
         "word": "strumpa",
         "prompt": "one complete colorful knitted ankle sock, clear heel and toe, no pair",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sock.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_visual_qa",
-        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference."
+        "integration": "pending_safe_window",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference.",
+        "runId": 48947959922,
+        "artifactId": 16604928086,
+        "artifactFile": "spraklekar-sock.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable knitted sock, small soft shadow accepted.",
+          "sha256": "b3a6fc388fede0cfa04687e6a8d9a61552894772e792e0860eba7c45a315ac29",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "plate",
         "word": "tallrik",
         "prompt": "one empty round ceramic dinner plate viewed from slightly above, visible rim, pale warm blue",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-plate.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_visual_qa",
-        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference."
+        "integration": "pending_safe_window",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference.",
+        "runId": 48947959922,
+        "artifactId": 16604928086,
+        "artifactFile": "spraklekar-plate.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable empty blue plate, rim visible.",
+          "sha256": "57af20f23ee5b99d85739709e0261321b6409c8ea471b6ac1354a37a14711fd3",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "tooth",
         "word": "tand",
         "prompt": "one simple clean white human molar tooth with two roots, soft pale blue outlines, no face or dental tools",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-tooth.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_visual_qa",
-        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference."
+        "integration": "pending_safe_window",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference.",
+        "runId": 48947959922,
+        "artifactId": 16604928086,
+        "artifactFile": "spraklekar-tooth.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable white molar with two roots and blue outline.",
+          "sha256": "aa2912de87f0f5b54023e2e6a07e4c96aa0662896c6ecb772302e36d209100bd",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       }
     ],
     "limit": 5,
@@ -4405,7 +4484,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-12",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_5_qa_pass",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -4414,6 +4493,29 @@
     },
     "duplicateCheck": {
       "note": "Live exact path and alias checks enforced at runtime; existing images must not be duplicated."
-    }
+    },
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "runId": 48947959922,
+    "artifactId": 16604928086,
+    "artifactZipSHA256": "e9574673118f3eb676aba7cd6b82226082f69c31649a5f7239898868da71c6d8",
+    "artifactExpires": "2027-01-11T07:38:34Z",
+    "approvedIds": [
+      "rainbow",
+      "spaghetti",
+      "sock",
+      "plate",
+      "tooth"
+    ],
+    "revisionIds": []
+  },
+  "handoff20261212Batch16": {
+    "count": 65,
+    "sha256": "f835ffb450d60c6dc4b41bf4489f8d391d0fe15626fcedc35b64c591ac66936e",
+    "filename": "blomkampen-cloudflare-rim-65-godkanda.zip",
+    "allFilesVerified": true,
+    "integrated": 0,
+    "runId": 48947959922,
+    "artifactId": 16604928086
   }
 }
