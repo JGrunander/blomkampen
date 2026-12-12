@@ -23063,7 +23063,7 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 189,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "technical-pass-listening-pending",
       "original": {
         "type": "browser-tts"
       },
@@ -23071,11 +23071,14 @@
         "batchId": "sv-sentence-batch-010",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
-        "technicalQa": "not-performed",
+        "technicalQa": "pass",
         "auditoryQa": "not-performed",
-        "uploadedPrivate": false
+        "uploadedPrivate": false,
+        "artifactId": 16641792342,
+        "runId": 49033999835,
+        "sha256": "704ddf966f4baba1798d20393b930ffda3470925af3e6b4fa5d46c55aa0634ce"
       },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "nextStep": "Manual private handoff 14 Dec; retain browser TTS; no automatic replacement or publication.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23101,7 +23104,7 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 231,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "request-error-stop-no-retry",
       "original": {
         "type": "browser-tts"
       },
@@ -23111,9 +23114,13 @@
         "rate": "-10%",
         "technicalQa": "not-performed",
         "auditoryQa": "not-performed",
-        "uploadedPrivate": false
+        "uploadedPrivate": false,
+        "artifactId": 16641792342,
+        "runId": 49033999835,
+        "errorType": "IncompleteRead",
+        "requestOutcome": "unknown"
       },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "nextStep": "Hold: request attempted, response incomplete; no automatic retry. Keep original TTS.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23139,19 +23146,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 188,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23161,6 +23161,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23177,19 +23183,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 230,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23199,6 +23198,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23215,19 +23220,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 184,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23237,6 +23235,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23253,19 +23257,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 226,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23275,6 +23272,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23291,19 +23294,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 184,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23313,6 +23309,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23329,19 +23331,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 226,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23351,6 +23346,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23367,19 +23368,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 186,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23389,6 +23383,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23405,19 +23405,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 228,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23427,6 +23420,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23443,19 +23442,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 190,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23465,6 +23457,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23481,19 +23479,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 232,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23503,6 +23494,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23519,19 +23516,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 191,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23541,6 +23531,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23557,19 +23553,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 233,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23579,6 +23568,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23595,19 +23590,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 192,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23617,6 +23605,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23633,19 +23627,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 234,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23655,6 +23642,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23671,19 +23664,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 187,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23693,6 +23679,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23709,19 +23701,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 229,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23731,6 +23716,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23747,19 +23738,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 187,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23769,6 +23753,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23785,19 +23775,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 229,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23807,6 +23790,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23823,19 +23812,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 190,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23845,6 +23827,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23861,19 +23849,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 232,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23883,6 +23864,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23899,19 +23886,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 189,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23921,6 +23901,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23937,19 +23923,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 231,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23959,6 +23938,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -23975,19 +23960,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 185,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -23997,6 +23975,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24013,19 +23997,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 227,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24035,6 +24012,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24051,19 +24034,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 195,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24073,6 +24049,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24089,19 +24071,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 237,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24111,6 +24086,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24127,19 +24108,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 189,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24149,6 +24123,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24165,19 +24145,12 @@
       "wordCount": 5,
       "conservativeRawSsmlCodepoints": 231,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24187,6 +24160,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24203,19 +24182,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 194,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24225,6 +24197,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24241,19 +24219,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 236,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24263,6 +24234,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24279,19 +24256,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 190,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24301,6 +24271,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24317,19 +24293,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 232,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24339,6 +24308,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24355,19 +24330,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 190,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24377,6 +24345,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24393,19 +24367,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 232,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24415,6 +24382,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24431,19 +24404,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 195,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24453,6 +24419,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24469,19 +24441,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 237,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24491,6 +24456,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24507,19 +24478,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 198,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24529,6 +24493,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24545,19 +24515,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 240,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24567,6 +24530,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24583,19 +24552,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 198,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24605,6 +24567,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24621,19 +24589,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 240,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24643,6 +24604,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24659,19 +24626,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 196,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24681,6 +24641,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24697,19 +24663,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 238,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24719,6 +24678,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24735,19 +24700,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 196,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24757,6 +24715,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24773,19 +24737,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 238,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24795,6 +24752,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24811,19 +24774,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 192,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24833,6 +24789,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24849,19 +24811,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 234,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24871,6 +24826,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24887,19 +24848,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 197,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24909,6 +24863,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24925,19 +24885,12 @@
       "wordCount": 6,
       "conservativeRawSsmlCodepoints": 239,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24947,6 +24900,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -24963,19 +24922,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 175,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -24985,6 +24937,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25001,19 +24959,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 217,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25023,6 +24974,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25039,19 +24996,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 176,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25061,6 +25011,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25077,19 +25033,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 218,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25099,6 +25048,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25115,19 +25070,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 172,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25137,6 +25085,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25153,19 +25107,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 214,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25175,6 +25122,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25191,19 +25144,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 173,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25213,6 +25159,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25229,19 +25181,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 215,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25251,6 +25196,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25267,19 +25218,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 176,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25289,6 +25233,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25305,19 +25255,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 218,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25327,6 +25270,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25343,19 +25292,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 175,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25365,6 +25307,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25381,19 +25329,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 217,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25403,6 +25344,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25419,19 +25366,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 176,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25441,6 +25381,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25457,19 +25403,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 218,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25479,6 +25418,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25495,19 +25440,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 177,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25517,6 +25455,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25533,19 +25477,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 219,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25555,6 +25492,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25571,19 +25514,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 172,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25593,6 +25529,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25609,19 +25551,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 214,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25631,6 +25566,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25647,19 +25588,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 173,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25669,6 +25603,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25685,19 +25625,12 @@
       "wordCount": 2,
       "conservativeRawSsmlCodepoints": 215,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25707,6 +25640,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25723,19 +25662,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 180,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25745,6 +25677,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25761,19 +25699,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 222,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25783,6 +25714,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25799,19 +25736,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 181,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25821,6 +25751,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25837,19 +25773,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 223,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25859,6 +25788,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25875,19 +25810,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 180,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25897,6 +25825,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25913,19 +25847,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 222,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25935,6 +25862,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25951,19 +25884,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 181,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -25973,6 +25899,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -25989,19 +25921,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 223,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26011,6 +25936,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26027,19 +25958,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 182,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26049,6 +25973,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26065,19 +25995,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 224,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26087,6 +26010,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26103,19 +26032,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 183,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26125,6 +26047,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26141,19 +26069,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 225,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26163,6 +26084,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26179,19 +26106,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 178,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26201,6 +26121,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26217,19 +26143,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 220,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26239,6 +26158,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26255,19 +26180,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 183,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26277,6 +26195,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26293,19 +26217,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 225,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26315,6 +26232,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26331,19 +26254,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 180,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26353,6 +26269,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26369,19 +26291,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 222,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26391,6 +26306,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26407,19 +26328,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 179,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26429,6 +26343,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26445,19 +26365,12 @@
       "wordCount": 3,
       "conservativeRawSsmlCodepoints": 221,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26467,6 +26380,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26483,19 +26402,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 180,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26505,6 +26417,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26521,19 +26439,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 222,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26543,6 +26454,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26559,19 +26476,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 185,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26581,6 +26491,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26597,19 +26513,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 227,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26619,6 +26528,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26635,19 +26550,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 185,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26657,6 +26565,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26673,19 +26587,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 227,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26695,6 +26602,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26711,19 +26624,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 186,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26733,6 +26639,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26749,19 +26661,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 228,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26771,6 +26676,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26787,19 +26698,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 183,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26809,6 +26713,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -26825,19 +26735,12 @@
       "wordCount": 4,
       "conservativeRawSsmlCodepoints": 225,
       "source": "additionalSwedishSentences",
-      "status": "reserved-not-started",
+      "status": "needs-production",
       "original": {
         "type": "browser-tts"
       },
-      "candidate": {
-        "batchId": "sv-sentence-batch-010",
-        "voice": "sv-SE-SofieNeural",
-        "rate": "-10%",
-        "technicalQa": "not-performed",
-        "auditoryQa": "not-performed",
-        "uploadedPrivate": false
-      },
-      "nextStep": "Reserved for one-shot; no retry of uncertain outcome.",
+      "candidate": null,
+      "nextStep": "Eligible for next independent batch; previous reservation released after manifest proved no request.",
       "voice": "sv-SE-SofieNeural",
       "delivery": {
         "kind": "new-recording-for-existing-browser-tts",
@@ -26847,6 +26750,12 @@
         "originalSource": "src/pages/SwedishSoundPlay.tsx",
         "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb",
         "automaticPublication": false
+      },
+      "previousUnattemptedBatch": {
+        "batchId": "sv-sentence-batch-010",
+        "runId": 49033999835,
+        "artifactId": 16641792342,
+        "confirmedNotAttempted": true
       }
     },
     {
@@ -38451,14 +38360,14 @@
     "main": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
     "note": "521 files in private manual delivery v3, offline listening page; all hashes verified. New proposed staging paths only, no automatic import.",
     "latestPrivateBatch": {
-      "batchId": "sv-sentence-batch-009",
-      "artifactId": 16640052699,
-      "runId": 49028296737,
-      "technicalPass": 100,
-      "newSentenceFiles": 100,
+      "batchId": "sv-sentence-batch-010",
+      "artifactId": 16641792342,
+      "runId": 49033999835,
+      "technicalPass": 1,
+      "newSentenceFiles": 1,
       "heldRevisionFiles": 0,
-      "privateChatZipSHA256": "bbb000f75fcb43d178e83cab0fcb0727c55147ed91813aea6ea065394ff9514e",
-      "note": "Separate private package; prior files retained; 919 non-held candidates, 2 earlier held revisions. Prior-reserve metadata corrected."
+      "privateChatZipSHA256": "62e460c2c201cfc430e46426f0380de47db21d2cbe682e1a0b7993f6c43f7d18",
+      "note": "Partial delivery; 1 complete, 1 IncompleteRead held without retry, 98 explicitly not attempted; 920 non-held + 2 earlier held Hillevi revisions."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-12",
+  "asOf": "2026-12-13",
   "currency": "SEK",
   "totalBudgetSEK": 2047.01,
   "scope": "Swedish then English Språklekar only. Use protected trial credits only. No own money, no upgrade, no external charges. Prior internal ceiling fields are historical, not current authorization.",
@@ -386,25 +386,43 @@
       "expectedUniqueFiles": 100,
       "newUniqueIds": 100,
       "revisionIds": [],
-      "reservedCodepoints": 20586,
-      "reservedSEK": 20.586,
-      "state": "reserved-not-started",
+      "reservedCodepoints": 420,
+      "reservedSEK": 0.42,
+      "state": "completed-partial-1-technical-pass-1-unknown-98-unattempted",
       "actualBilledSEK": null,
-      "notes": "Documented protected trial evidence; no live billing; reserve all raw SSML. No retries, no own money."
+      "notes": "Job failed after 2 attempts; encrypted artifact decrypted and CRC/SHA256/full decode verified for first MP3. IncompleteRead for second; retain both attempted reservations, no retry. Manifest explicitly lists remaining 98 as not attempted; release only their 20.166 SEK to avoid double reservation. No evidence of cost protection change from this transport error; actual billing unknown.",
+      "initialReservedCodepoints": 20586,
+      "initialReservedSEK": 20.586,
+      "releasedUnattemptedCodepoints": 20166,
+      "releasedUnattemptedSEK": 20.166,
+      "runId": 49033999835,
+      "workflowCommit": "4e1c8076871dc5341f3117f9793bc905f67a13a3",
+      "artifactId": 16641792342,
+      "attempted": 2,
+      "attemptedRawCodepoints": 420,
+      "generated": 1,
+      "technicalPass": 1,
+      "sttRequests": 0,
+      "notAttempted": 98,
+      "unknownOutcomeIds": [
+        "sv-sentence-0307-full"
+      ],
+      "encryptedArtifactSHA256": "c440b1d08e07be34cde00127352d8f81efb5fa1ca4ca74baf1d841c2c03200d3",
+      "innerZipSHA256": "4b21d3ea646a194aa1bf28830aae14a44cad83aadfc5ffc5fbaae7040dbfe3a9"
     }
   ],
-  "cumulativeReservedSEK": 201.7,
-  "remainingInternalSEK": 1845.31,
+  "cumulativeReservedSEK": 181.534,
+  "remainingInternalSEK": 1865.476,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "type": "documented-protected-trial-credit-conservative-ledger",
     "documentedTrialCreditSEK": 2047.01,
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1845.31,
-    "status": "authorized-reserved-pending-one-shot",
+    "estimatedUnreservedSEK": 1865.476,
+    "status": "partial-reconciled-unknown-request-held-no-retry",
     "noOwnMoney": true
   }
 }
