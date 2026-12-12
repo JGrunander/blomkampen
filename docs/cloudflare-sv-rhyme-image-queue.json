@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "52_approved_pending_integration",
+  "status": "56_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -1598,7 +1598,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Revise police car and rainbow, verify next three provisional unmatched labels against live main and Work. 52 QA approved; no repeats of approved material. Main integration requires mandatory checks and safe window.",
+  "nextStep": "Revise rainbow with explicit seven distinct arcs, then verify next provisional unmatched labels against live main and Work. 56 approved; mandatory integration checks and safe window still required.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2537,12 +2537,12 @@
     "sourceRows": 1089,
     "distinctOptionWords": 152,
     "counts": {
-      "cloudflare_qa_pass_pending_integration": 52,
+      "cloudflare_qa_pass_pending_integration": 56,
       "main_named_matches": 11,
       "work_named_matches_including_pig_and_earthworm": 59,
       "work_specific_background_corrections": 3,
       "existing_sprite_review": 3,
-      "unmatched_before_semantic_audit": 17,
+      "unmatched_before_semantic_audit": 13,
       "work_reuse_exclusions_since_batch10": 7
     },
     "spriteReview": [
@@ -2551,11 +2551,7 @@
       "ånglok"
     ],
     "unmatched": [
-      "polisbil",
       "regnbåge",
-      "ris",
-      "simbyxor",
-      "skog",
       "skola",
       "släde",
       "snö",
@@ -2570,11 +2566,11 @@
       "ö"
     ],
     "prioritizeNext": [
-      "polisbil",
       "regnbåge",
-      "ris",
-      "simbyxor",
-      "skog"
+      "skola",
+      "släde",
+      "snö",
+      "solros"
     ],
     "semanticReuseChecks": [
       {
@@ -3948,69 +3944,154 @@
         "word": "polisbil",
         "prompt": "one simple illustrated Swedish police car, compact rounded friendly silhouette, bold clean outlines, matte white body with simple blue and yellow blocks and one blue roof light bar, two visible wheels, flat stylized children's picture book drawing, NOT a photograph or detailed realistic rendering, no letters",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-police-car.webp",
-        "attempts": 1,
-        "status": "ordered",
+        "attempts": 2,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
         "priority": 58,
         "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised.",
         "previousRunId": 48931704017,
-        "previousArtifactId": 16598890200
+        "previousArtifactId": 16598890200,
+        "runId": 48937213834,
+        "artifactId": 16600593695,
+        "artifactFile": "spraklekar-police-car.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Clear simplified Swedish-style police car, child-friendly, revision pass.",
+          "sha256": "254b3e963a460d4d5b6836fc69bcd93fcf74b8e18cdfb4ee529611b79f9098c0",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "rainbow",
         "word": "regnbåge",
         "prompt": "one isolated symmetrical semicircular rainbow with EXACTLY SEVEN contiguous thick separate colored concentric arcs in this order from outside to inside: red, orange, yellow, green, blue, indigo, violet. Seven unmistakably separate bands of equal thickness, no clouds, no sky, no extra objects",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rainbow.webp",
-        "attempts": 1,
-        "status": "ordered",
+        "attempts": 2,
+        "status": "generated_qa_flagged",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_safe_window",
+        "integration": "blocked_by_visual_qa",
         "priority": 59,
         "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised.",
         "previousRunId": 48931704017,
-        "previousArtifactId": 16598890200
+        "previousArtifactId": 16598890200,
+        "runId": 48937213834,
+        "artifactId": 16600593695,
+        "artifactFile": "spraklekar-rainbow.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Six visible distinct arcs, indigo not distinct; still flagged against requested seven.",
+          "sha256": "7ea37e861e00f90c8f2fcf512770189a6639609eb1152a50fe16d1681d9e04a5",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "rice",
         "word": "ris",
         "prompt": "one small simple bowl of cooked white rice with distinct short rice grains visibly piled above the bowl, warm light blue bowl, no other food or utensils",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rice.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
         "priority": 60,
-        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised."
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised.",
+        "runId": 48937213834,
+        "artifactId": 16600593695,
+        "artifactFile": "spraklekar-rice.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable rice in bowl.",
+          "sha256": "b0c533510810ee09140dd9b0fa400c63bedac4a1e3e41e980773ced62b5d23ab",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "swimming-trunks",
         "word": "simbyxor",
         "prompt": "one pair of child-friendly blue swimming shorts with a drawstring waist, two short leg openings, isolated garment, no person, no lettering",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-swimming-trunks.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
         "priority": 61,
-        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised."
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised.",
+        "runId": 48937213834,
+        "artifactId": 16600593695,
+        "artifactFile": "spraklekar-swimming-trunks.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable drawstring swim shorts.",
+          "sha256": "a970e30dd31732f6fc6800296507b7d23a771f701e40e42e35a7b47c11c51300",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "forest",
         "word": "skog",
         "prompt": "a compact cluster of five different-height green woodland trees including spruce and leafy trees, clear simple individual trunks and canopies, no landscape background, no single isolated tree",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-forest.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
         "priority": 62,
-        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised."
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised.",
+        "runId": 48937213834,
+        "artifactId": 16600593695,
+        "artifactFile": "spraklekar-forest.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Three distinct trees, clear forest concept; five requested but not pedagogically necessary.",
+          "sha256": "d8ac8c343e9cddb9d94c9899f0184419a4dd2ba63594ce57e28cfbaa0c916275",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       }
     ],
     "limit": 5,
@@ -4022,7 +4103,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-12",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_4_qa_pass_1_revision",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -4034,6 +4115,26 @@
       "workRef": "spraklekar-publicera-ordbilder",
       "workFoodRef": "spraklekar-gronsaker-och-mat",
       "note": "Both PR filename sets checked; no exact or obvious semantic alias for five selected labels. Repeat live branch checks before HTTP."
-    }
+    },
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "runId": 48937213834,
+    "artifactId": 16600593695,
+    "artifactZipSHA256": "89816e990336732bcbc390eac502f29194eac2f73f65f3d89a6e85c23614f417",
+    "artifactExpires": "2027-01-11T05:38:14Z",
+    "approvedIds": [
+      "police-car",
+      "rice",
+      "swimming-trunks",
+      "forest"
+    ],
+    "revisionIds": [
+      "rainbow"
+    ]
+  },
+  "handoff20261212Batch14": {
+    "approvedCount": 56,
+    "zipSHA256": "d2212f59de76f2a96675b0592093a4506a9514f4ff48eea487ccb63dee6bf418",
+    "note": "All 56 individual SHA256, RGB, lossless WebP, size and pure-white perimeter verified; five technical pass, four visual pass. No integration or deploy."
   }
 }
