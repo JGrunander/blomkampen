@@ -3939,5 +3939,101 @@
     "approvedCount": 52,
     "zipSHA256": "3fb53e708ca0cbef8e019a31525a472286dcd570a9787a6a2f5aed9813c65360",
     "note": "All 52 hashes independently checked. Five new technical passes, three visually approved. No integration or deploy."
+  },
+  "batch14": {
+    "branch": "ai/cloudflare-rhyme-batch02-production",
+    "items": [
+      {
+        "id": "police-car",
+        "word": "polisbil",
+        "prompt": "one simple illustrated Swedish police car, compact rounded friendly silhouette, bold clean outlines, matte white body with simple blue and yellow blocks and one blue roof light bar, two visible wheels, flat stylized children's picture book drawing, NOT a photograph or detailed realistic rendering, no letters",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-police-car.webp",
+        "attempts": 1,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 58,
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised.",
+        "previousRunId": 48931704017,
+        "previousArtifactId": 16598890200
+      },
+      {
+        "id": "rainbow",
+        "word": "regnbåge",
+        "prompt": "one isolated symmetrical semicircular rainbow with EXACTLY SEVEN contiguous thick separate colored concentric arcs in this order from outside to inside: red, orange, yellow, green, blue, indigo, violet. Seven unmistakably separate bands of equal thickness, no clouds, no sky, no extra objects",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rainbow.webp",
+        "attempts": 1,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 59,
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised.",
+        "previousRunId": 48931704017,
+        "previousArtifactId": 16598890200
+      },
+      {
+        "id": "rice",
+        "word": "ris",
+        "prompt": "one small simple bowl of cooked white rice with distinct short rice grains visibly piled above the bowl, warm light blue bowl, no other food or utensils",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rice.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 60,
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised."
+      },
+      {
+        "id": "swimming-trunks",
+        "word": "simbyxor",
+        "prompt": "one pair of child-friendly blue swimming shorts with a drawstring waist, two short leg openings, isolated garment, no person, no lettering",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-swimming-trunks.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 61,
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised."
+      },
+      {
+        "id": "forest",
+        "word": "skog",
+        "prompt": "a compact cluster of five different-height green woodland trees including spruce and leafy trees, clear simple individual trunks and canopies, no landscape background, no single isolated tree",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-forest.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 62,
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised."
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.7,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.75,
+    "nominalCumulativeUSD": 0.02422,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "live main exact candidate paths checked",
+      "workRef": "spraklekar-publicera-ordbilder",
+      "workFoodRef": "spraklekar-gronsaker-och-mat",
+      "note": "Both PR filename sets checked; no exact or obvious semantic alias for five selected labels. Repeat live branch checks before HTTP."
+    }
   }
 }
