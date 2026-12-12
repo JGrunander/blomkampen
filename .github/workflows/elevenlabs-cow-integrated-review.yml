@@ -1,8 +1,6 @@
-name: SFX-SV-008B encrypted candidate handoff
+name: ElevenLabs SFX-SV-007 isolated production
 on:
-  push:
-    branches: [audio/elevenlabs-commercial-preview]
-    paths: ['.github/workflows/elevenlabs-cow-integrated-review.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -10,113 +8,116 @@ concurrency:
   cancel-in-progress: false
 jobs:
   generate:
-    if: github.ref == 'refs/heads/audio/elevenlabs-commercial-preview' && github.run_attempt == 1
+    if: ${{ false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
-      - name: Preflight encrypted handoff before any API use
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b4f05576da3f413a0928b2d0acaa81966707d0a
+          path: reference
+          persist-credentials: false
+          sparse-checkout: src/assets/bornholmslek/voice/azure-vad-ar-det-som-later.mp3
+          sparse-checkout-cone-mode: false
+      - name: Prepare local audio tooling before API access
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          test -s reference/src/assets/bornholmslek/voice/azure-vad-ar-det-som-later.mp3
+      - name: Verify paid plan and no overage, then generate three targeted revisions
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         shell: bash
         run: |
           set -euo pipefail
-          umask 077
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! command -v openssl >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg openssl
-          fi
-          command -v ffmpeg
-          command -v ffprobe
-          command -v openssl
-          cat > "$RUNNER_TEMP/sfx-recip.pem" <<'CERT'
-          -----BEGIN CERTIFICATE-----
-          MIIEQTCCAqmgAwIBAgIUA1nHaBv/e9+B+l/+iGn14ffZ+L0wDQYJKoZIhvcNAQEL
-          BQAwMDEuMCwGA1UEAwwlQmxvbWthbXBlbiB0ZW1wb3JhcnkgcHJpdmF0ZSBkZWxp
-          dmVyeTAeFw0yNjEyMTIxNTEwMjFaFw0yNjEyMTQxNTEwMjFaMDAxLjAsBgNVBAMM
-          JUJsb21rYW1wZW4gdGVtcG9yYXJ5IHByaXZhdGUgZGVsaXZlcnkwggGiMA0GCSqG
-          SIb3DQEBAQUAA4IBjwAwggGKAoIBgQDiuqS6jXBvyrhpHuem6sVwZtMoFVQXMTOF
-          ZQNUU3JSDk19fWXLM6YnYmX3t3gAsScEdbS8qprPoRIihcgcR/z+M1WwKqrbhTXK
-          9Cqf2APHabUOcx736tdQJ8Y/TM5UQi9WbOGlwa5IjrXoUYhiTQ7t9+eKzU1uiH9d
-          tEGf6WVGs9IpW9YqVeqzjchsZMgk2m0qqd8AGK8daX43rhtbWUr0GJRcmdemhUjC
-          3IxyC0ZNz8YA1ZNKrUTJor9p5htr7eSlehDnF3UcPQM28IuqU5U2hhNBnwYOqHJC
-          o8POl6r5lKiIN4rBVRxhQOEVObSbxXGwayNXmcuOTWKHGNaGc09iiiOLIO8MkNX5
-          fpb/9UEPkj4XK7d0VnW1RBfr6J7CzSTtqD7iWvxs/INUiDHj9sXzWq+45yG0a4oo
-          +XOgVyYBkSnuvlLrNWZEpXuiLbSysrTjNSdQYn4IUPostNzY948Dmxm4+jFDgXy0
-          5Pqd/NaiYkcjLPiBA0urB8SyiX+jY7sCAwEAAaNTMFEwHQYDVR0OBBYEFBl5dlZb
-          dvuBsOOOJc7EMM2iGKyuMB8GA1UdIwQYMBaAFBl5dlZbdvuBsOOOJc7EMM2iGKyu
-          MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAMNVRh/69/n25CVG
-          v/vQK6UKQs8Hxx97aiFdIUtImUTFQbcCfpxbCmiYXdZ5E3DOJUBKKvJ8x6QF4IrU
-          SK93IJ0shoZ0K1ExOsPze87pWDMod/q629QrYsaLgeJmdKJ8448+h2kO7vFUdbdA
-          9su+Ax1jXl7HIbHhkqbZNVjt0sIif6AB2Br9rUK05xOHUDuyxWEM0gUg85Km2MT6
-          2pqHJKkFopThB3O6uyZV028HoZmbUT27Gpz8D75V9p4sQL8guU/uxaEUM0dhVLR1
-          Q8vW9XLPYfOKLep8fxMCqjsEZmNlEcRVrani1Mq/xNbm1qantKgOng+P2lNplYHi
-          HJ8E9zeR36RRBabqJqyo1YibRSN5PcOn2qI96BKgIaskGNdxc7KhpZDwzvYWyyNp
-          VIPM6qphWdh/dQ+yDukb8vBIIU6aTMXcvdIZoxNXtZq0YB9FBZxxiixrAYZpZkyc
-          7eaLgP9I4wbwsmJFWERwRXqtOAwuBXMcWlu4alHgYGAxmCOD+g==
-          -----END CERTIFICATE-----
-          CERT
-          printf 'preflight' > "$RUNNER_TEMP/preflight.txt"
-          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/preflight.txt" -outform DER -out "$RUNNER_TEMP/preflight.cms" "$RUNNER_TEMP/sfx-recip.pem"
-          test -s "$RUNNER_TEMP/preflight.cms"
-      - name: Verify paid plan and included credit then produce one targeted revision
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: |
           python3 - <<'PY'
-          import os,json,decimal,urllib.request,urllib.error,subprocess,pathlib,hashlib,datetime
-          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"sfx008b";out.mkdir(mode=0o700)
-          m={"batch":"SFX-SV-008B","state":"started","items":[],"calls_attempted":0,"max_credits":120,"approval":"none; technical candidates only"}
-          def save():
-              (out/"manifest.json").write_text(json.dumps(m,indent=2))
+          import os, json, decimal, urllib.request, urllib.error, subprocess, re, pathlib, hashlib, base64, datetime, tempfile, shutil
+          key=os.environ.get("ELEVENLABS_API_KEY","")
+          if not key: raise SystemExit("BLOCKED: API key unavailable")
+          for tool in ("ffmpeg","ffprobe"):
+              if not shutil.which(tool): raise SystemExit("BLOCKED: missing "+tool)
+          out=pathlib.Path("sfx-review"); out.mkdir()
+          ref=pathlib.Path("reference/src/assets/bornholmslek/voice/azure-vad-ar-det-som-later.mp3")
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def measure(p):
+              x=subprocess.run(["ffmpeg","-hide_banner","-i",str(p),"-af","volumedetect","-f","null","-"],capture_output=True,text=True,check=True)
+              return {k:float(re.search(k+r"_volume:\s*(-?[\d.]+) dB",x.stderr).group(1)) for k in ("mean","max")}
+          ref_db=measure(ref)["mean"]
           def request(path,payload=None):
               req=urllib.request.Request("https://api.elevenlabs.io"+path,data=None if payload is None else json.dumps(payload).encode(),headers={"xi-api-key":key,"Content-Type":"application/json"})
               try:
-                  with urllib.request.urlopen(req,timeout=60) as r:return r.read(),r.headers
-              except urllib.error.HTTPError as e:raise RuntimeError("HTTP "+str(e.code)+" at "+path.split("?")[0]) from None
+                  with urllib.request.urlopen(req,timeout=60) as r: return r.read(),r.headers
+              except urllib.error.HTTPError as e: raise RuntimeError("HTTP "+str(e.code)+" at "+path.split("?")[0]) from None
           def quota(required):
-              s=json.loads(request("/v1/user/subscription")[0]);used=s.get("character_count");limit=s.get("character_limit");ext=s.get("max_credit_limit_extension")
-              try: zero=decimal.Decimal(str(s["current_overage"]["amount"]))==0
-              except Exception: zero=False
-              ok=s.get("tier") in {"starter","creator","pro","scale","business","enterprise"} and s.get("status")=="active" and type(used) is int and type(limit) is int and 0<=used<=limit and limit-used>=required and type(ext) is int and ext==0 and zero
-              q={"checked_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"tier":s.get("tier"),"status":s.get("status"),"remaining":limit-used if type(used) is int and type(limit) is int else None,"limit":limit,"extension":ext,"overage_zero":zero,"gate_pass":ok}
+              raw,_=request("/v1/user/subscription")
+              s=json.loads(raw)
+              used,limit,extension=s.get("character_count"),s.get("character_limit"),s.get("max_credit_limit_extension")
+              try: over=decimal.Decimal(str(s["current_overage"]["amount"]))==0
+              except Exception: over=False
+              ok=(s.get("tier") in {"starter","creator","pro","scale","business","enterprise"} and s.get("status")=="active" and type(used) is int and type(limit) is int and 0<=used<=limit and limit-used>=required and type(extension) is int and extension==0 and over)
+              q={"checked_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"tier":s.get("tier"),"status":s.get("status"),"used":used,"limit":limit,"remaining":limit-used if type(used) is int and type(limit) is int else None,"extension":extension,"overage_zero":over,"gate_pass":ok}
               print("QUOTA",json.dumps(q),flush=True)
-              if not ok:raise RuntimeError("BLOCKED: subscription gate")
+              if not ok: raise RuntimeError("BLOCKED: subscription gate")
               return q
-          try:
-              key=os.environ.get("ELEVENLABS_API_KEY","")
-              if not key:raise RuntimeError("BLOCKED: API key unavailable")
-              before=quota(120);m["initial_quota"]=before
-              prompt="A small handful of real house keys being gently shaken back and forth continuously for three seconds, several distinct softly overlapping natural metallic key jingles, close clear dry recording, steady consistent audible level throughout, no long gaps, no unnecessary fades or fluctuations, soft rounded child-friendly transients, no coins, bells, music, or voices."
-              m["calls_attempted"]=1;save()
-              data,headers=request("/v1/sound-generation?output_format=mp3_44100_128",{"text":prompt,"duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":False,"prompt_influence":0.55})
-              raw=out/"keys-raw.mp3";raw.write_bytes(data);cost=headers.get("character-cost")
-              item={"id":"keys","original_path":"src/assets/bornholmslek/ljud/keys.mp3","original_git_blob_sha1":"a21cbec1339c95fc3554ff3bcbae8d2015251cb2","raw_sha256":hashlib.sha256(data).hexdigest(),"credit_cost_header":cost,"plan":before["tier"],"prompt":prompt,"status":"candidate only","generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}
-              m["items"].append(item);save()
-              if cost is None or not cost.isdigit() or int(cost)>120:raise RuntimeError("Unexpected credit cost")
-              p=out/"keys.mp3"
-              subprocess.run(["ffmpeg","-v","error","-y","-i",str(raw),"-af","afade=t=in:st=0:d=0.025,afade=t=out:st=2.95:d=0.05,acompressor=threshold=0.025:ratio=3:attack=1:release=65:makeup=2.5,volume=3dB,alimiter=limit=0.398:level=false","-ar","44100","-ac","1","-b:a","96k",str(p)],check=True)
-              subprocess.run(["ffmpeg","-v","error","-i",str(p),"-f","null","-"],check=True)
-              item["sha256"]=hashlib.sha256(p.read_bytes()).hexdigest();item["filename"]=p.name;item["decode"]="passed";save()
-              print("SAVED keys, reported credits:",cost,flush=True)
-              m["final_quota"]=quota(0);m["state"]="generated; pending technical and auditory review"
-          except Exception as e:
-              m["state"]="stopped: "+str(e);print(m["state"],flush=True);raise
-          finally:save()
+          specs=[["phone","Telefon","A familiar gentle landline telephone ring in a quiet room, two short distinct rounded ringing bursts spread across three seconds with a brief natural pause, not an alarm clock or siren. Warm midrange, steady consistent audible level, no long fading tail, no metallic shriek, no voices, no music."],["waves","Hav","Three seconds of a gentle small ocean wave washing onto a sandy shore and softly receding, followed by another small wash. Natural close water texture, steady consistent audible level throughout, no unnecessary fades or volume fluctuations, no long silence, no wind, no birds, no music, no voices."],["keys","Nycklar","A small bunch of real metal house keys gently jingled by hand in three distinct natural movements across three seconds. Rounded soft clear metallic jingles, steady consistent audible level, no long silence, no harsh peaks, no bells or coins, no music, no voices."]]
+          originals={"phone":"c0688abff66d4cf7c8a4bd0ea0efea25ca478e9b","waves":"05fb3966c659a2e023a68bf710666085c24287b4","keys":"a21cbec1339c95fc3554ff3bcbae8d2015251cb2"}
+          assert all(0<len(p)<=450 for _,_,p in specs), "Prompt length exceeds safe limit"
+          manifest={"batch":"SFX-SV-007","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":360,"items":[],"state":"started","approval":"pending","calls_attempted":0}
+          clips=[]
+          def save():
+              (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+              if not clips:return
+              q=[{"id":i,"label":label,"audio":"data:audio/mpeg;base64,"+base64.b64encode(b).decode()} for i,label,b in clips]
+              page='''<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blomkampen – Lyssna på ljud</title><style>body{font:20px system-ui;background:#f6faf3;color:#234;max-width:680px;margin:32px auto;padding:20px}button{font:inherit;padding:15px;margin:6px;border-radius:12px;border:1px solid #6a8;background:white}h1{color:#375f35}#feedback{min-height:2em}</style><h1>🌼 Blomkampen</h1><h2>Vad är det som låter?</h2><p>Lyssna och välj rätt bild. Prova ljuden i övningen.</p><button id="play">▶ Hör ljudet</button><div id="options"></div><p id="feedback" aria-live="polite"></p><button id="next">Nästa</button><script>const items=DATA;let n=0,active=null;const options=[["phone","☎️ Telefon"],["waves","🌊 Hav"],["keys","🔑 Nycklar"]];function show(){if(active){active.pause();active=null}document.querySelector("#feedback").textContent="";document.querySelector("#options").replaceChildren(...options.map(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>document.querySelector("#feedback").textContent=id===items[n].id?"Rätt! 🌼":"Försök igen";return b}))}document.querySelector("#play").onclick=()=>{if(active)active.pause();active=new Audio(items[n].audio);active.play()};document.querySelector("#next").onclick=()=>{n=(n+1)%items.length;show()};show();</script></html>'''
+              (out/"blomkampen-sfx-review.html").write_text(page.replace("DATA",json.dumps(q,ensure_ascii=False)))
+          with tempfile.TemporaryDirectory() as td:
+              try:
+                  manifest["initial_quota"]=quota(360)
+                  for index,(id,label,prompt) in enumerate(specs):
+                      before=quota((len(specs)-index)*120)
+                      manifest["calls_attempted"]+=1
+                      save()
+                      body={"text":prompt,"duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":False,"prompt_influence":0.55}
+                      print("GENERATION_ATTEMPT",id,flush=True)
+                      data,headers=request("/v1/sound-generation?output_format=mp3_44100_128",body)
+                      raw=pathlib.Path(td)/(id+"-raw.mp3"); raw.write_bytes(data)
+                      target=pathlib.Path(td)/(id+".mp3")
+                      raw_db=measure(raw)
+                      gain=min(18,max(0,ref_db-1-raw_db["mean"]))
+                      fadein=.04
+                      fadeout=.10
+                      filt=f"afade=t=in:st=0:d={fadein},afade=t=out:st={3-fadeout}:d={fadeout},volume={gain}dB,acompressor=threshold=0.10:ratio=2.5:attack=3:release=70:makeup=1,alimiter=limit=0.398:level=false"
+                      subprocess.run(["ffmpeg","-v","error","-y","-i",str(raw),"-af",filt,"-ar","44100","-ac","1","-b:a","96k",str(target)],check=True)
+                      b=target.read_bytes()
+                      p=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target)]))
+                      duration=float(p["format"]["duration"]); levels=measure(target)
+                      format_ok=(2.8<=duration<=3.3 and p["streams"][0]["channels"]==1 and p["streams"][0]["sample_rate"]=="44100")
+                      technical_ok=format_ok and -45<levels["max"]<=-4.5 and levels["mean"]>=ref_db-7
+                      print("QA",id,duration,levels,technical_ok,flush=True)
+                      cost=headers.get("character-cost")
+                      item={"id":id,"filename":id+"-sv-elevenlabs-v4.mp3","target":"src/assets/bornholmslek/ljud/"+id+".mp3","sha256":sha(b),"raw_sha256":sha(data),"bytes":len(b),"duration_seconds":duration,"levels_dbfs":levels,"gain_db":gain,"prompt":prompt,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"plan":before["tier"],"credit_cost_header":cost,"qa":"technical format/peak pass; perceptual listening pending; flag low mean for review","status":"candidate pending owner approval","original_git_blob":originals[id],"rollback":"Keep original Git blob and v3 candidate; do not overwrite main"}
+                      item["low_level_review"]=levels["mean"]<ref_db-7
+                      item["qa"]="technical pass; perceptual listening pending" if technical_ok else "technical deviation: retain candidate for offline repair; not approved"
+                      item["technical_ok"]=technical_ok
+                      manifest["items"].append(item); clips.append((id,label,b));save()
+                      print("SAVED",id,sha(b),cost,levels,flush=True)
+                      if cost is None or not cost.isdigit() or int(cost)>120: raise RuntimeError("Unexpected credit cost; stop remaining requests")
+                  manifest["final_quota"]=quota(0)
+                  manifest["state"]="generated; awaiting owner review"
+              except Exception as e:
+                  manifest["state"]="stopped: "+str(e)
+                  print(manifest["state"],flush=True)
+                  raise
+              finally: save()
           PY
-      - name: Encrypt all audio and manifest before artifact upload
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          test -d "$RUNNER_TEMP/sfx008b"
-          mkdir -p encrypted-handoff
-          tar -czf "$RUNNER_TEMP/sfx008b.tar.gz" -C "$RUNNER_TEMP/sfx008b" .
-          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/sfx008b.tar.gz" -outform DER -out encrypted-handoff/sfx008b.cms "$RUNNER_TEMP/sfx-recip.pem"
-          test -s encrypted-handoff/sfx008b.cms
-      - name: Upload ciphertext only, never raw or embedded audio
+      - name: Preserve combined interactive game preview and manifest only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sfx-sv-008b-encrypted
-          path: encrypted-handoff/sfx008b.cms
+          name: sfx-sv-007-integrated-game-review
+          path: sfx-review/
           if-no-files-found: warn
           retention-days: 7
