@@ -187,6 +187,9 @@ for (const entry of bank.entries) {
  if (entry.language === 'sv') Object.assign(entry, clues);
  else entry.hintTranslations = { ...entry.hintTranslations, sv: clues };
 }
+const {applyPublishedClueRevisions} = require('./review-existing-content.cjs');
+const launchClueRevisions = require('../content/source/launch-sv-clue-revisions.json');
+applyPublishedClueRevisions(bank, launchClueRevisions);
 assertValid(bank);
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.

@@ -4558,5 +4558,11 @@
       "observed": "Lokal kontroll av den versionsstyrda korrigeringsfunktionen och exerciseHint på granskat källurval. Kandidatens spelresultat, fysisk iPad och akustik öppna.",
       "acceptance": "På / kan SNÖ öppnas med ?lang=sv&entry=legacy.sv.0146. På /dela/alla-ord välj Natur i kategoriväljaren och gå vidare till samma ord i kön. Prova direkt och vag ledtråd, Hör med svensk röst, bokstäverna S/N/Ö, facit och Nästa. Upprepa med MANGO och växla mellan svensk ledtråd och engelskt ord som kontroll av språkoberoende."
     }
-  ]
+  ],
+  "buildIntegration": {
+    "source": "content/source/launch-sv-clue-revisions.json",
+    "stage": "Efter historiska språkmigreringar, före validering och generering av spelbanken.",
+    "reason": "Den historiska bokmålsimporten kontrollerar ursprunglig direktledtråd för legacy.sv.0144 (TRÄD). Tidig överlagring bröt den kontrollen. Den flyttade överlagringen bevarar kontrollen och kräver varje granskat svenskt förpar vid skrivning.",
+    "firstBuildAttempt": "https://github.com/JGrunander/blomkampen/actions/runs/48952367620"
+  }
 }

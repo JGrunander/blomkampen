@@ -2,7 +2,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 /** Data-only editorial migration; no changes to game rules or input controls. */
-function applyCorrections(bank,corrections){
+function applyCorrections(bank,corrections,{variantClueScope}={}){
  const entries=new Map(bank.entries.map(e=>[e.entryId,e]));
  const categories=new Set(bank.categories.map(c=>c.id));
  const seen=new Set();
@@ -79,6 +79,7 @@ function applyCorrections(bank,corrections){
   const source=entries.get(variant.supportCluesFromEntryId);
   if(!source)throw Error('Missing reviewed support source: '+variant.entryId);
   for(const language of Object.keys(bank.languageVariants).filter(l=>l!==variant.language)){
+   if(variantClueScope&&!variantClueScope.get(source.conceptId)?.has(language))continue;
    const peers=bank.entries.filter(e=>e.conceptId===source.conceptId&&e.language===language&&e.reviewStatus==='published');
    if(language==='fi'&&peers.length===0)continue;
    if(peers.length!==1)throw Error('Ambiguous reviewed support peer: '+variant.entryId+' '+language);
@@ -91,6 +92,26 @@ function applyCorrections(bank,corrections){
  }
  return changes;
 }
+// Apply reviewed clue wording after the historical language imports have checked
+// their original source text. Refuse to overwrite a newer editorial decision.
+function applyPublishedClueRevisions(bank,revisions){
+ const entries=new Map(bank.entries.map(entry=>[entry.entryId,entry]));
+ const variantClueScope=new Map();
+ const validPair=pair=>pair&&['hint','vagueHint'].every(key=>typeof pair[key]==='string'&&pair[key].trim())&&pair.hint.trim()!==pair.vagueHint.trim();
+ const changes=revisions.map(({entryId,conceptId,displayWord,previous,reviewed})=>{
+  const entry=entries.get(entryId);
+  if(entry?.language!=='sv'||entry.reviewStatus!=='published'||entry.exerciseType!=='vocabulary'||
+     entry.conceptId!==conceptId||entry.displayWord!==displayWord||!validPair(previous)||!validPair(reviewed)){
+   throw Error('Invalid published Swedish clue review: '+entryId);
+  }
+  const pair={hint:entry.hint,vagueHint:entry.vagueHint};
+  if(!same(pair,previous)&&!same(pair,reviewed))throw Error('Published Swedish clue review no longer matches entry: '+entryId);
+  variantClueScope.set(conceptId,new Set(['sv']));
+  return {entryId,conceptId,displayWord,hint:reviewed.hint,vagueHint:reviewed.vagueHint};
+ });
+ return applyCorrections(bank,changes,{variantClueScope});
+}
+
 function readCorrections(root=path.resolve(__dirname,'..')){
  const directory=path.join(root,'content/source');
  const manifest=JSON.parse(fs.readFileSync(path.join(directory,'existing-hint-corrections.json'),'utf8'));
@@ -111,6 +132,6 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
  if(changes){bank.revision=(bank.revision??1)+1;shards.writeBank(bank);console.log('Existing-content review: '+changes+' editorial fields corrected.');}
  return changes;
 }
-module.exports={applyCorrections,applyToCatalog,readCorrections};
+module.exports={applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
 
