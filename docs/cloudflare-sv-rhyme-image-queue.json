@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "35_approved_pending_integration",
+  "status": "batch10_ordered_35_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -1035,11 +1035,11 @@
     {
       "id": "glove",
       "word": "handske",
-      "prompt": "one single knitted winter glove lying flat, palm facing viewer, exactly FOUR upright fingers and ONE sideways thumb, five protrusions in total; no extra finger, no hand inside",
+      "prompt": "one single empty five-finger knitted winter glove seen directly from above, flat palm side, four long upright finger tubes of unequal natural lengths with clear deep gaps between each adjacent tube, and exactly one shorter thumb pointing sideways. Count four fingers and one thumb, no sixth protrusion; clearly visible entire cuff",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
       "attempts": 2,
-      "status": "generated_qa_flagged",
+      "status": "ordered_revision",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
       "integration": "blocked_by_visual_qa",
@@ -1070,6 +1070,26 @@
             "verdict": "flag",
             "note": "Six finger-like protrusions; require five fingers total including a single thumb.",
             "sha256": "517550bb995c59f97eb667c6751807cd545c096df4e6834e37ee794469a8d84a",
+            "sha256Verified": true,
+            "dimensions": [
+              384,
+              384
+            ],
+            "format": "lossless WebP",
+            "opaque": true,
+            "allEdgesPureWhite": true,
+            "edgeWhiteFraction": 1
+          },
+          "status": "generated_qa_flagged"
+        },
+        {
+          "runId": 48907109782,
+          "artifactId": 16586123710,
+          "artifactFile": "spraklekar-glove.webp",
+          "qa": {
+            "verdict": "flag",
+            "note": "Four protrusions total (three fingers plus thumb); missing one finger.",
+            "sha256": "a45c35b1c7642620953b9bca3ccec39bb2ecfd5f0aa69aefc33afde5a10b9705",
             "sha256Verified": true,
             "dimensions": [
               384,
@@ -1177,11 +1197,11 @@
     {
       "id": "foot",
       "word": "fot",
-      "prompt": "one bare human foot with exactly five toes, simplified anatomical side three-quarter view, including a short rounded ankle completely enclosed within the picture with wide pure white margins on every side, no cropped edge, no shoe",
+      "prompt": "one complete isolated bare human foot viewed directly from above, pointing upward, five distinct rounded toes visible in a row from big toe to little toe, gently separated with clear outlines; top of foot and short rounded ankle entirely contained with generous white space; no shoe or second foot",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-foot.webp",
       "attempts": 2,
-      "status": "generated_qa_flagged",
+      "status": "ordered_revision",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
       "integration": "blocked_by_visual_qa",
@@ -1221,6 +1241,26 @@
             "opaque": true,
             "allEdgesPureWhite": false,
             "edgeWhiteFraction": 0.9153645833333334
+          },
+          "status": "generated_qa_flagged"
+        },
+        {
+          "runId": 48907109782,
+          "artifactId": 16586123710,
+          "artifactFile": "spraklekar-foot.webp",
+          "qa": {
+            "verdict": "flag",
+            "note": "Four distinct visible toes; fifth not evident. White margin fixed but anatomical clarity remains insufficient.",
+            "sha256": "d371f4d9a9acb687c602eccacbf751c6a390f4a16e2a5eb6ab8e50794172b5ad",
+            "sha256Verified": true,
+            "dimensions": [
+              384,
+              384
+            ],
+            "format": "lossless WebP",
+            "opaque": true,
+            "allEdgesPureWhite": true,
+            "edgeWhiteFraction": 1
           },
           "status": "generated_qa_flagged"
         }
@@ -1315,6 +1355,45 @@
         "allEdgesPureWhite": true,
         "edgeWhiteFraction": 1
       }
+    },
+    {
+      "id": "door",
+      "word": "dörr",
+      "prompt": "one closed wooden house door with a simple rectangular frame and round handle, fully visible straight-on, no wall",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-door.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_qa",
+      "priority": 41,
+      "evidence": "Full Swedish rhyme source audit at c20f8063; main and Work refs unchanged at preflight 12 Dec; exact candidate paths absent."
+    },
+    {
+      "id": "violin",
+      "word": "fiol",
+      "prompt": "one recognizable wooden violin with four strings, f-holes, bridge, curved body, neck and scroll, no bow or player",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_qa",
+      "priority": 42,
+      "evidence": "Full Swedish rhyme source audit at c20f8063; main and Work refs unchanged at preflight 12 Dec; exact candidate paths absent."
+    },
+    {
+      "id": "ice-cream",
+      "word": "glass",
+      "prompt": "one ice cream cone with one round scoop of strawberry ice cream in a waffle cone, no dish, no person",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ice-cream.webp",
+      "attempts": 0,
+      "status": "ordered",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_qa",
+      "priority": 43,
+      "evidence": "Full Swedish rhyme source audit at c20f8063; main and Work refs unchanged at preflight 12 Dec; exact candidate paths absent."
     }
   ],
   "batchRun": {
@@ -1328,7 +1407,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Work reuses 35 approved files; resolve failed mandatory QA and production verification before integration. Reconcile ownership before next generation. Glove and foot remain revision; avoid duplicate approved motifs.",
+  "nextStep": "Reconcile batch 10 exactly once before any subsequent inference; visually check five candidates. Preserve all 35 approved assets and original fallbacks. Main mandatory QA/production verification still red.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2760,5 +2839,214 @@
     "approvedCount": 35,
     "zipSHA256": "3f984ef7ed898f6a1e62f7ca1fbc0005b4d788d31245ecd889db17e9960aa4d1",
     "note": "Actual all 35 approved files SHA256 verified; 0 integrated or deployed; two anatomical candidates excluded."
+  },
+  "batch10": {
+    "items": [
+      {
+        "id": "glove",
+        "word": "handske",
+        "prompt": "one single empty five-finger knitted winter glove seen directly from above, flat palm side, four long upright finger tubes of unequal natural lengths with clear deep gaps between each adjacent tube, and exactly one shorter thumb pointing sideways. Count four fingers and one thumb, no sixth protrusion; clearly visible entire cuff",
+        "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
+        "attempts": 2,
+        "status": "ordered_revision",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "blocked_by_visual_qa",
+        "priority": 33,
+        "runId": 48907109782,
+        "artifactId": 16586123710,
+        "artifactFile": "spraklekar-glove.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Four protrusions total (three fingers plus thumb); missing one finger.",
+          "sha256": "a45c35b1c7642620953b9bca3ccec39bb2ecfd5f0aa69aefc33afde5a10b9705",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        },
+        "history": [
+          {
+            "runId": 48881093724,
+            "artifactId": 16571832545,
+            "artifactFile": "spraklekar-glove.webp",
+            "qa": {
+              "verdict": "flag",
+              "note": "Six finger-like protrusions; require five fingers total including a single thumb.",
+              "sha256": "517550bb995c59f97eb667c6751807cd545c096df4e6834e37ee794469a8d84a",
+              "sha256Verified": true,
+              "dimensions": [
+                384,
+                384
+              ],
+              "format": "lossless WebP",
+              "opaque": true,
+              "allEdgesPureWhite": true,
+              "edgeWhiteFraction": 1
+            },
+            "status": "generated_qa_flagged"
+          },
+          {
+            "runId": 48907109782,
+            "artifactId": 16586123710,
+            "artifactFile": "spraklekar-glove.webp",
+            "qa": {
+              "verdict": "flag",
+              "note": "Four protrusions total (three fingers plus thumb); missing one finger.",
+              "sha256": "a45c35b1c7642620953b9bca3ccec39bb2ecfd5f0aa69aefc33afde5a10b9705",
+              "sha256Verified": true,
+              "dimensions": [
+                384,
+                384
+              ],
+              "format": "lossless WebP",
+              "opaque": true,
+              "allEdgesPureWhite": true,
+              "edgeWhiteFraction": 1
+            },
+            "status": "generated_qa_flagged"
+          }
+        ]
+      },
+      {
+        "id": "foot",
+        "word": "fot",
+        "prompt": "one complete isolated bare human foot viewed directly from above, pointing upward, five distinct rounded toes visible in a row from big toe to little toe, gently separated with clear outlines; top of foot and short rounded ankle entirely contained with generous white space; no shoe or second foot",
+        "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-foot.webp",
+        "attempts": 2,
+        "status": "ordered_revision",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "blocked_by_visual_qa",
+        "priority": 37,
+        "runId": 48907109782,
+        "artifactId": 16586123710,
+        "artifactFile": "spraklekar-foot.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Four distinct visible toes; fifth not evident. White margin fixed but anatomical clarity remains insufficient.",
+          "sha256": "d371f4d9a9acb687c602eccacbf751c6a390f4a16e2a5eb6ab8e50794172b5ad",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        },
+        "history": [
+          {
+            "runId": 48881093724,
+            "artifactId": 16571832545,
+            "artifactFile": "spraklekar-foot.webp",
+            "qa": {
+              "verdict": "flag",
+              "note": "Leg/ankle is cropped at top edge. Require complete isolated foot with short ankle entirely inside white margin.",
+              "sha256": "acb46e6e50dc7895e783bbc2eb7a2e39885c84196079a14d238c20068dbd8fdb",
+              "sha256Verified": true,
+              "dimensions": [
+                384,
+                384
+              ],
+              "format": "lossless WebP",
+              "opaque": true,
+              "allEdgesPureWhite": false,
+              "edgeWhiteFraction": 0.9153645833333334
+            },
+            "status": "generated_qa_flagged"
+          },
+          {
+            "runId": 48907109782,
+            "artifactId": 16586123710,
+            "artifactFile": "spraklekar-foot.webp",
+            "qa": {
+              "verdict": "flag",
+              "note": "Four distinct visible toes; fifth not evident. White margin fixed but anatomical clarity remains insufficient.",
+              "sha256": "d371f4d9a9acb687c602eccacbf751c6a390f4a16e2a5eb6ab8e50794172b5ad",
+              "sha256Verified": true,
+              "dimensions": [
+                384,
+                384
+              ],
+              "format": "lossless WebP",
+              "opaque": true,
+              "allEdgesPureWhite": true,
+              "edgeWhiteFraction": 1
+            },
+            "status": "generated_qa_flagged"
+          }
+        ]
+      },
+      {
+        "id": "door",
+        "word": "dörr",
+        "prompt": "one closed wooden house door with a simple rectangular frame and round handle, fully visible straight-on, no wall",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-door.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_qa",
+        "priority": 41,
+        "evidence": "Full Swedish rhyme source audit at c20f8063; main and Work refs unchanged at preflight 12 Dec; exact candidate paths absent."
+      },
+      {
+        "id": "violin",
+        "word": "fiol",
+        "prompt": "one recognizable wooden violin with four strings, f-holes, bridge, curved body, neck and scroll, no bow or player",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_qa",
+        "priority": 42,
+        "evidence": "Full Swedish rhyme source audit at c20f8063; main and Work refs unchanged at preflight 12 Dec; exact candidate paths absent."
+      },
+      {
+        "id": "ice-cream",
+        "word": "glass",
+        "prompt": "one ice cream cone with one round scoop of strawberry ice cream in a waffle cone, no dish, no person",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ice-cream.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_qa",
+        "priority": 43,
+        "evidence": "Full Swedish rhyme source audit at c20f8063; main and Work refs unchanged at preflight 12 Dec; exact candidate paths absent."
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.5,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.55,
+    "nominalCumulativeUSD": 0.0173,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "workRef": "spraklekar-publicera-ordbilder",
+      "workCommit": "399878441c46cb6022217b2bfc0492a2846e47e2",
+      "note": "Refs unchanged from full audit; exact candidates absent including icecream alias. Two intentional revisions; three new concepts. Single input and output tile; five requests max."
+    }
   }
 }
