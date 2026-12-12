@@ -7,11 +7,11 @@
     "corrected": 248,
     "texts": 315,
     "linkedRows": null,
-    "notYetReady": 28,
+    "notYetReady": 29,
     "sourceSwedishVocabulary": 1320,
     "openSwedishVocabulary": 976,
-    "applicablePairs": 220,
-    "applicableTexts": 285
+    "applicablePairs": 219,
+    "applicableTexts": 284
   },
   "verification": {
     "contentResolver": true,
@@ -7379,7 +7379,13 @@
         "status": "rättad",
         "previousText": "Hörnan slås in framför mål. En spelare nickar, och publiken jublar."
       },
-      "note": "Förklarar vad som händer vid hörnan i två meningar som är lätta att följa."
+      "note": "Förklarar vad som händer vid hörnan i två meningar som är lätta att följa.",
+      "integrationStatus": "väntar på samordnad granskning av länkade språkvarianter",
+      "dependentEntryIds": [
+        "legacy.en.0614",
+        "legacy.sr.0612",
+        "extension.fr.sv.0588"
+      ]
     },
     {
       "entryId": "legacy.sv.0462",
@@ -8587,6 +8593,26 @@
       ],
       "reason": "De danska och norska granskningarna kräver det tidigare svenska ledtrådsparet ordagrant för den här verbformen. Den nya direkta texten ligger kvar som förslag.",
       "next": "Granska den nya svenska ledtråden tillsammans med det danska och norska underlaget. Spara den gamla formuleringen som historiskt bevis och behåll det tidigare facit, den valda böjningen och den ursprungliga luckmeningen. Aktivera bara efter riktad kontroll i samtliga tre språk."
+    },
+    {
+      "entryId": "legacy.sv.0461",
+      "conceptId": "legacy.sv.0461",
+      "displayWord": "FOTBOLL",
+      "previous": {
+        "hint": "Lagsport där man främst sparkar en boll mot motståndarnas mål.",
+        "vagueHint": "Hörnan slås in framför mål. En spelare nickar, och publiken jublar."
+      },
+      "reviewed": {
+        "hint": "Lagsport där man främst sparkar en boll mot motståndarnas mål.",
+        "vagueHint": "Efter en hörna kommer bollen högt in mot målet. En spelare nickar den och publiken jublar."
+      },
+      "dependentEntryIds": [
+        "legacy.en.0614",
+        "legacy.sr.0612",
+        "extension.fr.sv.0588"
+      ],
+      "reason": "Svensk stödledtråd för tre publicerade språkvarianter måste matcha den svenska huvudposten ordagrant. Förslaget bevaras tills de länkade ledtrådarna kan granskas och publiceras tillsammans.",
+      "next": "Verifiera den svenska omskrivningen för engelskt, serbiskt och franskt facit. Bevara deras övriga språkpar och kör katalogvalidering för samtliga varianter."
     }
   ],
   "sourceVocabularyByShard": {
@@ -11104,6 +11130,20 @@
         "content/source/norwegian-bokmal-59.json"
       ],
       "resolvedSourceContent": "De aktiva innehållsrevisionerna och granskningssignaturernas filer återställs exakt till föregående blobbar. Alla 20 förslag sparas i kön."
+    },
+    "sportVariantFollowup": {
+      "head": "9d3e17d13ef4c78f78c8e3b3628c064516da9f31",
+      "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "run": 49022296860,
+      "job": 150786569670,
+      "parkedEntryId": "legacy.sv.0461",
+      "dependentEntryIds": [
+        "legacy.en.0614",
+        "legacy.sr.0612",
+        "extension.fr.sv.0588"
+      ],
+      "validator": "src/content/validation.ts",
+      "check": "Originalparet gav noll fel. Förslaget gav samma typ av valideringsfel för alla tre berörda språkvarianterna. Det återställda originalparet gav noll."
     }
   },
   "batches": [

@@ -42,3 +42,5 @@ Utkast för Alla ord på ordinarie och delad spelyta. Svenskt ord med svensk led
 Projektets ledtrådsfunktion kontrollerades lokalt tillsammans med facit, ordnivåer, kategorier och oförändrade uppslag för övriga språk. Webbläsarprov för de nya ledtrådarna på ordinarie och delad spelyta, faktisk uppläsning och produktionsverifiering återstår.
 
 [Samordnade svenska Nybörjarförslag hos :46](https://github.com/JGrunander/blomkampen/pull/679#issuecomment-7658743322) · [Granskningskö per stabilt ID](launch-sv-word-clues-2026-12-12.json)
+
+**Status 12 december kl. 22.16.** FOTBOLL:s vaga omskrivning ligger kvar som granskat förslag. Kandidaten behåller den tidigare speltexten för FOTBOLL medan de tre länkade språkvarianterna väntar på samordnad granskning. De övriga 24 textändringarna i sportblocket ligger kvar i kandidatens aktiva urval. [Felkörning](https://github.com/JGrunander/blomkampen/actions/runs/49022296860/job/150786569670)
