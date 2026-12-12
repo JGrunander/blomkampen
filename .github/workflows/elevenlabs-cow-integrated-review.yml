@@ -1,6 +1,8 @@
-name: ElevenLabs SFX-SV-006A isolated production
+name: ElevenLabs SFX-SV-007 isolated production
 on:
-  workflow_dispatch:
+  push:
+    branches: [audio/elevenlabs-commercial-preview]
+    paths: ['.github/workflows/elevenlabs-cow-integrated-review.yml']
 permissions:
   contents: read
 concurrency:
@@ -8,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   generate:
-    if: ${{ false }}
+    if: github.ref == 'refs/heads/audio/elevenlabs-commercial-preview' && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -27,7 +29,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
           test -s reference/src/assets/bornholmslek/voice/azure-vad-ar-det-som-later.mp3
-      - name: Verify paid plan and no overage, then generate one naturally performed drum sequence
+      - name: Verify paid plan and no overage, then generate three targeted revisions
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         shell: bash
@@ -62,21 +64,22 @@ jobs:
               print("QUOTA",json.dumps(q),flush=True)
               if not ok: raise RuntimeError("BLOCKED: subscription gate")
               return q
-          specs=[["drum","Trumma","A child gently plays a real small acoustic hand drum in a quiet room for three seconds: several separate naturally varied rounded drum hits in an easy rhythm, not a copied repeating sample. Warm audible body, soft attack, consistent comfortable level, no harsh peaks, no cymbals, no other instruments, no voices or background music."]]
+          specs=[["phone","Telefon","A familiar gentle landline telephone ring in a quiet room, two short distinct rounded ringing bursts spread across three seconds with a brief natural pause, not an alarm clock or siren. Warm midrange, steady consistent audible level, no long fading tail, no metallic shriek, no voices, no music."],["waves","Hav","Three seconds of a gentle small ocean wave washing onto a sandy shore and softly receding, followed by another small wash. Natural close water texture, steady consistent audible level throughout, no unnecessary fades or volume fluctuations, no long silence, no wind, no birds, no music, no voices."],["keys","Nycklar","A small bunch of real metal house keys gently jingled by hand in three distinct natural movements across three seconds. Rounded soft clear metallic jingles, steady consistent audible level, no long silence, no harsh peaks, no bells or coins, no music, no voices."]]
+          originals={"phone":"c0688abff66d4cf7c8a4bd0ea0efea25ca478e9b","waves":"05fb3966c659a2e023a68bf710666085c24287b4","keys":"a21cbec1339c95fc3554ff3bcbae8d2015251cb2"}
           assert all(0<len(p)<=450 for _,_,p in specs), "Prompt length exceeds safe limit"
-          manifest={"batch":"SFX-SV-006A","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":120,"items":[],"state":"started","approval":"pending","calls_attempted":0}
+          manifest={"batch":"SFX-SV-007","model":"eleven_text_to_sound_v3","reference_mean_dbfs":ref_db,"estimated_max_credits":360,"items":[],"state":"started","approval":"pending","calls_attempted":0}
           clips=[]
           def save():
               (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
               if not clips:return
               q=[{"id":i,"label":label,"audio":"data:audio/mpeg;base64,"+base64.b64encode(b).decode()} for i,label,b in clips]
-              page='''<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blomkampen – Lyssna på ljud</title><style>body{font:20px system-ui;background:#f6faf3;color:#234;max-width:680px;margin:32px auto;padding:20px}button{font:inherit;padding:15px;margin:6px;border-radius:12px;border:1px solid #6a8;background:white}h1{color:#375f35}#feedback{min-height:2em}</style><h1>🌼 Blomkampen</h1><h2>Vad är det som låter?</h2><p>Lyssna och välj rätt bild. Prova ljuden i övningen.</p><button id="play">▶ Hör ljudet</button><div id="options"></div><p id="feedback" aria-live="polite"></p><button id="next">Nästa</button><script>const items=DATA;let n=0,active=null;const options=[["phone","☎️ Telefon"],["clock","⏰ Väckarklocka"],["drum","🥁 Trumma"]];function show(){if(active){active.pause();active=null}document.querySelector("#feedback").textContent="";document.querySelector("#options").replaceChildren(...options.map(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>document.querySelector("#feedback").textContent=id===items[n].id?"Rätt! 🌼":"Försök igen";return b}))}document.querySelector("#play").onclick=()=>{if(active)active.pause();active=new Audio(items[n].audio);active.play()};document.querySelector("#next").onclick=()=>{n=(n+1)%items.length;show()};show();</script></html>'''
+              page='''<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blomkampen – Lyssna på ljud</title><style>body{font:20px system-ui;background:#f6faf3;color:#234;max-width:680px;margin:32px auto;padding:20px}button{font:inherit;padding:15px;margin:6px;border-radius:12px;border:1px solid #6a8;background:white}h1{color:#375f35}#feedback{min-height:2em}</style><h1>🌼 Blomkampen</h1><h2>Vad är det som låter?</h2><p>Lyssna och välj rätt bild. Prova ljuden i övningen.</p><button id="play">▶ Hör ljudet</button><div id="options"></div><p id="feedback" aria-live="polite"></p><button id="next">Nästa</button><script>const items=DATA;let n=0,active=null;const options=[["phone","☎️ Telefon"],["waves","🌊 Hav"],["keys","🔑 Nycklar"]];function show(){if(active){active.pause();active=null}document.querySelector("#feedback").textContent="";document.querySelector("#options").replaceChildren(...options.map(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>document.querySelector("#feedback").textContent=id===items[n].id?"Rätt! 🌼":"Försök igen";return b}))}document.querySelector("#play").onclick=()=>{if(active)active.pause();active=new Audio(items[n].audio);active.play()};document.querySelector("#next").onclick=()=>{n=(n+1)%items.length;show()};show();</script></html>'''
               (out/"blomkampen-sfx-review.html").write_text(page.replace("DATA",json.dumps(q,ensure_ascii=False)))
           with tempfile.TemporaryDirectory() as td:
               try:
-                  manifest["initial_quota"]=quota(120)
+                  manifest["initial_quota"]=quota(360)
                   for index,(id,label,prompt) in enumerate(specs):
-                      before=quota((1-index)*120)
+                      before=quota((len(specs)-index)*120)
                       manifest["calls_attempted"]+=1
                       save()
                       body={"text":prompt,"duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":False,"prompt_influence":0.55}
@@ -97,13 +100,13 @@ jobs:
                       technical_ok=format_ok and -45<levels["max"]<=-4.5 and levels["mean"]>=ref_db-7
                       print("QA",id,duration,levels,technical_ok,flush=True)
                       cost=headers.get("character-cost")
-                      item={"id":id,"filename":id+"-sv-elevenlabs-v4.mp3","target":"src/assets/bornholmslek/ljud/"+id+".mp3","sha256":sha(b),"raw_sha256":sha(data),"bytes":len(b),"duration_seconds":duration,"levels_dbfs":levels,"gain_db":gain,"prompt":prompt,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"plan":before["tier"],"credit_cost_header":cost,"qa":"technical format/peak pass; perceptual listening pending; flag low mean for review","status":"candidate pending owner approval","original_git_blob":"8d3ef83909936c183e9086d54f054f1348855a88","rollback":"Keep original Git blob and v3 candidate; do not overwrite main"}
+                      item={"id":id,"filename":id+"-sv-elevenlabs-v4.mp3","target":"src/assets/bornholmslek/ljud/"+id+".mp3","sha256":sha(b),"raw_sha256":sha(data),"bytes":len(b),"duration_seconds":duration,"levels_dbfs":levels,"gain_db":gain,"prompt":prompt,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"plan":before["tier"],"credit_cost_header":cost,"qa":"technical format/peak pass; perceptual listening pending; flag low mean for review","status":"candidate pending owner approval","original_git_blob":originals[id],"rollback":"Keep original Git blob and v3 candidate; do not overwrite main"}
                       item["low_level_review"]=levels["mean"]<ref_db-7
                       item["qa"]="technical pass; perceptual listening pending" if technical_ok else "technical deviation: retain candidate for offline repair; not approved"
                       item["technical_ok"]=technical_ok
                       manifest["items"].append(item); clips.append((id,label,b));save()
                       print("SAVED",id,sha(b),cost,levels,flush=True)
-                      if cost is not None and (not cost.isdigit() or int(cost)>120): raise RuntimeError("Unexpected credit cost; stop remaining requests")
+                      if cost is None or not cost.isdigit() or int(cost)>120: raise RuntimeError("Unexpected credit cost; stop remaining requests")
                   manifest["final_quota"]=quota(0)
                   manifest["state"]="generated; awaiting owner review"
               except Exception as e:
@@ -116,7 +119,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sfx-sv-006a-integrated-game-review
+          name: sfx-sv-007-integrated-game-review
           path: sfx-review/
           if-no-files-found: warn
           retention-days: 7
