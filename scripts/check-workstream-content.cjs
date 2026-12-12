@@ -3,6 +3,10 @@ const root=path.resolve(__dirname,'..');
 const {auditBank,entrySignature}=require('./audit-existing-content.cjs');
 function inspect(bank,baseline,expansion){
  const ids=new Map(bank.entries.map(e=>[e.entryId,e]));assert.equal(ids.size,bank.entries.length,'Duplicate entry ID');
+ for(const {entryId,reviewed} of require('../content/source/launch-sv-clue-revisions.json')){
+  const entry=ids.get(entryId);
+  assert.deepEqual({hint:entry?.hint,vagueHint:entry?.vagueHint},reviewed,'Missing reviewed launch clue pair '+entryId);
+ }
  const audit=auditBank(bank,[],baseline);
  for(const k of ['missingClueLookups','unresolvedLevelConflicts'])assert.equal(audit.summary[k],0,k);
  for(const k of ['missing-direct-clue','missing-indirect-clue','identical-direct-indirect-clue','possible-answer-leak:hint','possible-answer-leak:vagueHint'])assert.equal(audit.summary.flags[k]||0,0,k);

@@ -91,6 +91,39 @@ function applyCorrections(bank,corrections){
  }
  return changes;
 }
+// The editorial review covers Swedish answers with Swedish clues. Preserve
+// existing clues and answer-form instructions for rounds in other languages.
+function applyPublishedClueRevisions(bank,revisions,equivalentEntry){
+ const entries=new Map(bank.entries.map(entry=>[entry.entryId,entry]));
+ const approved=new Map();
+ const validPair=pair=>pair&&['hint','vagueHint'].every(key=>typeof pair[key]==='string'&&pair[key].trim())&&pair.hint.trim()!==pair.vagueHint.trim();
+ for(const {entryId,conceptId,displayWord,previous,reviewed} of revisions){
+  const entry=entries.get(entryId);
+  if(approved.has(entryId)||entry?.language!=='sv'||entry.reviewStatus!=='published'||entry.exerciseType!=='vocabulary'||
+     entry.conceptId!==conceptId||entry.displayWord!==displayWord||!validPair(previous)||!validPair(reviewed)){
+   throw Error('Invalid published Swedish clue review: '+entryId);
+  }
+  const pair={hint:entry.hint,vagueHint:entry.vagueHint};
+  if(!same(pair,previous)&&!same(pair,reviewed))throw Error('Published Swedish clue review no longer matches entry: '+entryId);
+  approved.set(entryId,{entry,previous,reviewed});
+ }
+ for(const entry of bank.entries){
+  // These entries already have a clue independent of the Swedish word entry.
+  if(entry.reviewStatus!=='published'||entry.language==='sv'||entry.supportClueKey||
+     entry.hintTranslations?.sv||entry.clueTemplate==='wordclass-context')continue;
+  const peer=equivalentEntry(bank,entry,'sv');
+  const revision=approved.get(peer?.entryId);
+  if(revision){
+   // Store the meaning only. The runtime appends the answer-form instruction.
+   entry.hintTranslations={...entry.hintTranslations,sv:{...revision.previous}};
+  }
+ }
+ for(const {entry,reviewed} of approved.values()){
+  entry.hint=reviewed.hint;
+  entry.vagueHint=reviewed.vagueHint;
+ }
+}
+
 function readCorrections(root=path.resolve(__dirname,'..')){
  const directory=path.join(root,'content/source');
  const manifest=JSON.parse(fs.readFileSync(path.join(directory,'existing-hint-corrections.json'),'utf8'));
@@ -111,6 +144,6 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
  if(changes){bank.revision=(bank.revision??1)+1;shards.writeBank(bank);console.log('Existing-content review: '+changes+' editorial fields corrected.');}
  return changes;
 }
-module.exports={applyCorrections,applyToCatalog,readCorrections};
+module.exports={applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
 
