@@ -1598,7 +1598,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "60 approved, 9 provisional unmatched labels including rainbow. Consider a seven-band flat illustration reference for rainbow rather than repeat same prompt; check exact active source and Work overlap before next max-five production batch. Mandatory integration tests remain; no main changes.",
+  "nextStep": "Batch 16 ordered; dispatch once only; reconcile artifact before any later orders.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -4330,5 +4330,90 @@
     "approvedCount": 60,
     "zipSHA256": "16b7570a252dd648b976614e235d104963ab9f2c047af5b0d1f2adbe929f8af0",
     "note": "All 60 files independently reverified SHA256, 384x384 opaque RGB lossless WebP and pure-white perimeter. Five technical pass, four visual pass. No integration or deploy."
+  },
+  "batch16": {
+    "items": [
+      {
+        "id": "rainbow",
+        "word": "regnbåge",
+        "prompt": "a simple flat rainbow arch, precisely follow the seven separate colored bands of the supplied diagram, red orange yellow green blue indigo violet, preserve all seven continuous stripes, no clouds or decorations",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rainbow.webp",
+        "attempts": 3,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference.",
+        "previousRunId": 48942608713,
+        "previousArtifactId": 16603028782
+      },
+      {
+        "id": "spaghetti",
+        "word": "spagetti",
+        "prompt": "one small serving of long curled spaghetti noodles on a white plate, recognizable golden strands, no other food",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-spaghetti.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference."
+      },
+      {
+        "id": "sock",
+        "word": "strumpa",
+        "prompt": "one complete colorful knitted ankle sock, clear heel and toe, no pair",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sock.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference."
+      },
+      {
+        "id": "plate",
+        "word": "tallrik",
+        "prompt": "one empty round ceramic dinner plate viewed from slightly above, visible rim, pale warm blue",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-plate.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference."
+      },
+      {
+        "id": "tooth",
+        "word": "tand",
+        "prompt": "one simple clean white human molar tooth with two roots, soft pale blue outlines, no face or dental tools",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-tooth.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "evidence": "12 Dec: current Swedish word source contains label; Work #697/#698 changed filenames checked. Workflow must fail closed on exact or obvious alias in main and both Work refs before any inference."
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.8,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.85,
+    "nominalCumulativeUSD": 0.02768,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "note": "Live exact path and alias checks enforced at runtime; existing images must not be duplicated."
+    }
   }
 }
