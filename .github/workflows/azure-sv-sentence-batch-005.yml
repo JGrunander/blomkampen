@@ -1,0 +1,179 @@
+name: Azure Swedish sentence batch 005 (one authorized run)
+on:
+  push:
+    branches: [ai/azure-sv-rhyme-queue]
+    paths: [.github/workflows/azure-sv-sentence-batch-005.yml]
+permissions:
+  contents: read
+concurrency:
+  group: azure-sv-rhyme-production
+  cancel-in-progress: false
+jobs:
+  synthesize:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run Azure Swedish sentence batch 005 once within trial credit budget 2026-12-12 (correct preflight)'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preflight, reserve and synthesize without retries
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          command -v ffmpeg
+          command -v ffprobe
+          command -v openssl
+          cat > /tmp/azure-delivery-cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEPTCCAqWgAwIBAgIUAOiBkHxktpK72UnT78o8MDiD5qAwDQYJKoZIhvcNAQEL
+          BQAwLjEsMCoGA1UEAwwjQmxvbWthbXBlbiBBenVyZSBzZW50ZW5jZSBiYXRjaCAw
+          MDUwHhcNMjYxMjEyMDIyMzMwWhcNMjcwMTExMDIyMzMwWjAuMSwwKgYDVQQDDCNC
+          bG9ta2FtcGVuIEF6dXJlIHNlbnRlbmNlIGJhdGNoIDAwNTCCAaIwDQYJKoZIhvcN
+          AQEBBQADggGPADCCAYoCggGBANgBZP5R4ipcMA94ugyfnEfIbMV8D8SpIjr7EJ92
+          Qgh7anAs4dIfPTWkHfK55eP6RPbU+/2WlcI5JaWRH4OOjRLL09nfdPMzhaH08a+z
+          A7WuQ8hmbl6roIb/JRC15PY2uVY859hFtp2xShFAsouEBamatkSe5bO6a4fVpBJP
+          DJGuYc0jy/Q1fZ6N9SJm8HmDj42UbXgKDs/O55gYkShImW0JiOC2wRxmuQ9M17uE
+          UMSM9r9AMHapvqcS0abS4nWAJaWm8lh017k7OQdcuu8g80Ti+lQBimppF1ac7R/k
+          v5kmhq/0Rsc6naRLMsVr3LKS1uVXVQ8EKNwzGVw+4V7ItkPoiypb0lBLnedEzf4F
+          TyVYkbDqrmRfTRPbe3i5kB5cQyVV0Exzw5/m2B7wW3T6JbUYNjzFHjSngpxcra9J
+          zRfzxvxfWJGxicqyGoUtOpD66LFFbQ6cdWFyUS5/cqP0hOh2zf+pDvgWxkpPX1da
+          geEAZg7ECh06oXssDsSvo77Q8wIDAQABo1MwUTAdBgNVHQ4EFgQUCPy2YUeDTTIG
+          7vZa2REOotz3yekwHwYDVR0jBBgwFoAUCPy2YUeDTTIG7vZa2REOotz3yekwDwYD
+          VR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEApaF/mlmNn48A/F+TZ6lo
+          nfB9xTnPg/Q0uoLHygVLysvte1cyVFBDreexU30zWml5ocK6jZi/oWJ91wwxOM8C
+          j8IXmscFunlb1hqml3mhPDy4hLXm20MycyL0cZOx2gt7r/+zWmswAccyC2+1W6AM
+          QctNYIiUes1BtpXpOYa2m/dK+q9hW9Kj34t8+ec1OqWIQhJYcFYWFqis8MYCopfT
+          +AfoGlM+Y0fFgAiR0QuIgoutGHKgkvDff5dD9NfWTydzJgrSHD0GKton4KFG9m4g
+          D5ot1knv4UoSaslcoIFGIZYKi35IxyzSzPyYqTn2S8YfjWaMEuqUNUYVYE/bmS2O
+          smka64c5m1mAAfKRsKzHTWj1TfTje1kjFxCWpuKh69AZ2cMAOdSshRlphaaJvwRg
+          oaF+H3wtcQMQFDd/aLcFLOxteWsQJbg4bmE9ge2GWM9jTnxM6+aCETr8pi07vRIt
+          /KwbAcGv+GYRPSJj5wvE7bH3AXzPMr6Ahn5S8bJeF2s7
+          -----END CERTIFICATE-----
+          CERT
+          printf test > /tmp/azure-delivery-preflight.txt
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/azure-delivery-preflight.txt -outform DER -out /tmp/azure-delivery-preflight.cms /tmp/azure-delivery-cert.pem
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib, re, subprocess, time, urllib.request, urllib.error, sys
+          from xml.etree import ElementTree as ET
+          # Previous-day trial evidence (28 days remaining) only; no upgrade, no extra charge, no retries.
+          now = datetime.datetime.now(datetime.timezone.utc)
+          assert now.date().isoformat() == '2026-12-12'
+          region = os.environ.get('AZURE_SPEECH_REGION','')
+          key = os.environ.get('AZURE_SPEECH_KEY','')
+          assert region == 'swedencentral' and key
+          p = pathlib.Path('docs/content-review/azure-sv-sentence-batch-005.json')
+          raw = p.read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == '201a297f39ef05dec736479f0f810affb7f9e257'
+          data = json.loads(raw)
+          entries = data['entries']
+          assert data['voice'] == 'sv-SE-SofieNeural' and data['rate'] == '-10%'
+          assert len(entries) == len({e['id'] for e in entries}) == 14
+          assert all(e['status'] == 'planned-not-generated' and re.fullmatch(r'sv-sentence-\d{4}-(?:cue|full)',e['id']) and e['file']==e['id']+'.mp3' for e in entries)
+          ns = '{http://www.w3.org/2001/10/synthesis}'
+          for e in entries:
+              root=ET.fromstring(e['ssml'])
+              voice=root.find(ns+'voice')
+              assert root.tag==ns+'speak' and voice is not None and voice.get('name')=='sv-SE-SofieNeural'
+              prosody=voice.find(ns+'prosody')
+              assert prosody is not None and prosody.get('rate')=='-10%'
+              assert all(x.tag in {ns+'speak',ns+'voice',ns+'prosody',ns+'break'} for x in root.iter())
+              assert len(e['ssml'])==e['conservativeRawSsmlCodepoints']
+              assert len(prosody.findall(ns+'break'))==int(e['id'].endswith('-full'))
+          chars=sum(len(e['ssml']) for e in entries)
+          assert chars == 2768 and 96871+chars < 100000
+          ledger=json.loads(pathlib.Path('docs/content-review/azure-tts-budget-ledger.json').read_text())
+          assert ledger['creditEvidence']['date']=='2026-12-11' and ledger['creditEvidence']['automaticSuspension'] is True
+          assert ledger['cumulativeReservedSEK']==99.639 and ledger['remainingInternalSEK']==0.361
+          assert ledger['entries'][-1]['id']==data['batchId'] and ledger['entries'][-1]['manifestBlob']=='201a297f39ef05dec736479f0f810affb7f9e257' and ledger['entries'][-1]['state']=='reserved-not-started'
+          assert len(ledger['entries'])==13 and all(e['state'].startswith('completed') for e in ledger['entries'][1:-1])
+          assert round(sum(e['reservedSEK'] for e in ledger['entries']),3)==99.639
+          queue=json.loads(pathlib.Path('docs/content-review/azure-sv-sentence-queue.json').read_text())
+          assert len(queue['entries'])==1264 and {e['id'] for e in queue['entries'] if e['status']=='reserved-not-started'}=={e['id'] for e in entries}
+          out=pathlib.Path('sentence-delivery')
+          out.mkdir()
+          (out/'mp3').mkdir()
+          state={'batchId':data['batchId'],'voice':data['voice'],'rate':data['rate'],'actualSku':None,'actualBilledSEK':None,'budgetSEK':100,'priorPilotReservedSEK':2,'priorBatchReservedSEK':94.871,'batchReservedSEK':2.768,'cumulativeReservedSEK':99.639,'remainingInternalSEK':0.361,'rawSsmlCodepoints':chars,'attempted':0,'attemptedRawCodepoints':0,'sttRequests':0,'entries':[],'note':'Trial credit evidence from user 11 Dec; no live billing read. Technical QA only; review natural sentence prosody and word boundaries. No retries.'}
+          def save():
+              (out/'manifest.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')
+          save()
+          url='https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1'
+          errors=0
+          for e in entries:
+              # Sequential, >3.2s between starts, compatible with F0 20 requests/min.
+              row={k:e[k] for k in ('id','file','text','aliases','roles','delivery')}
+              if e.get('replacesId'): row['replacesId']=e['replacesId']
+              row['status']='attempt-reserved-no-retry'
+              state['entries'].append(row)
+              state['attempted']+=1
+              state['attemptedRawCodepoints']+=len(e['ssml'])
+              save()
+              started=time.monotonic()
+              try:
+                  request=urllib.request.Request(url,data=e['ssml'].encode('utf-8'),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':data['format'],'User-Agent':'blomkampen-sentence-pilot'},method='POST')
+                  with urllib.request.urlopen(request,timeout=25) as response:
+                      audio=response.read(2_000_001)
+                  if not 0<len(audio)<=2_000_000: raise ValueError('invalid audio size')
+                  f=out/'mp3'/e['file']
+                  f.write_bytes(audio)
+              except urllib.error.HTTPError as ex:
+                  row.update(status='http-error-stop',httpStatus=ex.code)
+                  errors+=1
+                  save()
+                  break
+              except Exception as ex:
+                  row.update(status='request-error-stop',errorType=type(ex).__name__)
+                  errors+=1
+                  save()
+                  break
+              try:
+                  probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(f)]))
+                  stream=probe['streams'][0]
+                  dur=float(probe['format']['duration'])
+                  qa=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str(f),'-af','volumedetect,silencedetect=n=-40dB:d=0.15','-f','null','-'],capture_output=True,text=True,check=True)
+                  peak=re.search(r'max_volume: (-?[0-9.]+) dB',qa.stderr)
+                  mean=re.search(r'mean_volume: (-?[0-9.]+) dB',qa.stderr)
+                  pk=float(peak.group(1)) if peak else None
+                  mn=float(mean.group(1)) if mean else None
+                  row.update(durationSeconds=dur,peakDbfs=pk,meanDbfs=mn,sha256=hashlib.sha256(audio).hexdigest(),codec=stream.get('codec_name'),sampleRate=stream.get('sample_rate'),channels=stream.get('channels'))
+                  ok=stream.get('codec_name')=='mp3' and stream.get('channels')==1 and stream.get('sample_rate')=='24000' and 0.15<=dur<=10 and pk is not None and -25<pk<0 and mn is not None and mn>-40
+                  row['status']='technical-pass-listening-pending' if ok else 'technical-review'
+                  row['silenceEvents']=[l.strip() for l in qa.stderr.splitlines() if 'silence_start:' in l or 'silence_end:' in l]
+              except Exception as ex:
+                  row.update(status='technical-review',errorType=type(ex).__name__)
+              save()
+              print(e['id'],row['status'],flush=True)
+              time.sleep(max(0,3.3-(time.monotonic()-started)))
+          state['generated']=sum(1 for _ in (out/'mp3').glob('*.mp3'))
+          state['technicalPass']=sum(e['status']=='technical-pass-listening-pending' for e in state['entries'])
+          state['notAttempted']=[e['id'] for e in entries if e['id'] not in {r['id'] for r in state['entries']}]
+          save()
+          print(json.dumps({k:state[k] for k in ['attempted','attemptedRawCodepoints','generated','technicalPass','cumulativeReservedSEK']},ensure_ascii=False))
+          if errors: sys.exit(1)
+          PY
+      - name: Seal private audio delivery before upload
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -d sentence-delivery ]; then exit 0; fi
+          python3 - <<'PY'
+          import shutil
+          shutil.make_archive('/tmp/azure-sv-sentence-batch-005','zip','sentence-delivery')
+          PY
+          mkdir -p sealed-delivery
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/azure-sv-sentence-batch-005.zip -outform DER -out sealed-delivery/azure-sv-sentence-batch-005.cms /tmp/azure-delivery-cert.pem
+          rm -f /tmp/azure-sv-sentence-batch-005.zip
+      - name: Preserve encrypted private delivery only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: azure-sv-sentence-batch-005-encrypted-delivery
+          path: sealed-delivery/
+          if-no-files-found: warn
+          retention-days: 14
