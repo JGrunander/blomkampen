@@ -3,13 +3,15 @@
   "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
   "reviewedAt": "2026-12-12T08:24:38.365Z",
   "summary": {
-    "checked": 134,
-    "corrected": 78,
-    "texts": 101,
-    "linkedRows": 502,
-    "notYetReady": 0,
+    "checked": 196,
+    "corrected": 125,
+    "texts": 168,
+    "linkedRows": null,
+    "notYetReady": 5,
     "sourceSwedishVocabulary": 1320,
-    "openSwedishVocabulary": 1186
+    "openSwedishVocabulary": 1124,
+    "applicablePairs": 120,
+    "applicableTexts": 161
   },
   "verification": {
     "contentResolver": true,
@@ -895,7 +897,12 @@
         "text": "När skuren drar bort spanar barnet åt det hållet, med solen bakom ryggen.",
         "status": "granskad"
       },
-      "note": "Undviker att använda båge ur svaret och bevarar ljusförklaringen."
+      "note": "Undviker att använda båge ur svaret och bevarar ljusförklaringen.",
+      "integrationStatus": "väntar på granskning av bundna stödledtrådar",
+      "dependentEntryIds": [
+        "legacy.en.0637",
+        "extension.fr.en.0637"
+      ]
     },
     {
       "entryId": "legacy.sv.0169",
@@ -1122,7 +1129,13 @@
         "text": "På skogsstigen kanske du måste balansera på några stenar för att hålla skorna torra.",
         "status": "rättad"
       },
-      "note": "Byter ut vattendrag och undviker att båda texterna säger litet rinnande vatten."
+      "note": "Byter ut vattendrag och undviker att båda texterna säger litet rinnande vatten.",
+      "integrationStatus": "väntar på granskning av bundna stödledtrådar",
+      "dependentEntryIds": [
+        "legacy.en.0163",
+        "legacy.sr.0163",
+        "extension.fr.en.0163"
+      ]
     },
     {
       "entryId": "legacy.sv.0179",
@@ -2323,7 +2336,13 @@
         "text": "Du kan spänna fast dig före starten och se molnen genom ett litet fönster.",
         "status": "rättad"
       },
-      "note": "Ersätter luftfarkost och låter vag visa en passagerarsituation."
+      "note": "Ersätter luftfarkost och låter vag visa en passagerarsituation.",
+      "integrationStatus": "väntar på granskning av bundna stödledtrådar",
+      "dependentEntryIds": [
+        "legacy.en.0604",
+        "legacy.sr.0602",
+        "extension.fr.sv.0598"
+      ]
     },
     {
       "entryId": "legacy.sv.0208",
@@ -2461,7 +2480,12 @@
         "text": "På en utflykt kan matsäcken ligga där medan båda händerna är fria.",
         "status": "rättad"
       },
-      "note": "Upprepar inte rygg eller axelremmar."
+      "note": "Upprepar inte rygg eller axelremmar.",
+      "integrationStatus": "väntar på granskning av bundna stödledtrådar",
+      "dependentEntryIds": [
+        "legacy.en.0605",
+        "legacy.sr.0603"
+      ]
     },
     {
       "entryId": "legacy.sv.0214",
@@ -2599,7 +2623,13 @@
         "text": "I rampen kan du rulla upp och öva på att vända eller hoppa.",
         "status": "rättad"
       },
-      "note": "Vag beskriver en aktivitet i stället för att själv upprepa bräda och hjul."
+      "note": "Vag beskriver en aktivitet i stället för att själv upprepa bräda och hjul.",
+      "integrationStatus": "väntar på granskning av bundna stödledtrådar",
+      "dependentEntryIds": [
+        "legacy.en.0608",
+        "legacy.sr.0606",
+        "extension.fr.sv.0610"
+      ]
     },
     {
       "entryId": "legacy.sv.0220",
@@ -3060,9 +3090,1534 @@
         "status": "granskad"
       },
       "note": "Glassen ger en egen situation för en kroppsdel man använder för att smaka."
+    },
+    {
+      "entryId": "legacy.sv.0240",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "FINGER",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "c565aa8d86fc66ca4853e667b6c985674176daf8fd189a2cb666978eaacc1284",
+      "reviewedPairHash": "c565aa8d86fc66ca4853e667b6c985674176daf8fd189a2cb666978eaacc1284",
+      "direct": {
+        "text": "En av de smala, rörliga delarna längst ut på handen.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Pianisten kan trycka ner en tangent med den här lilla kroppsdelen.",
+        "status": "granskad"
+      },
+      "note": "Tydlig del av handen; pianobilden fungerar som vardagsstöd."
+    },
+    {
+      "entryId": "legacy.sv.0241",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "TÅ",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "c9b9a0c77e037484ca32256d23b1771f7fa2e36764f4f23a0c3380f275ba8412",
+      "reviewedPairHash": "c9b9a0c77e037484ca32256d23b1771f7fa2e36764f4f23a0c3380f275ba8412",
+      "direct": {
+        "text": "En av de små, rörliga delarna längst fram på foten.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Den kan råka sticka ut genom ett hål längst fram i strumpan.",
+        "status": "granskad"
+      },
+      "note": "Tydligt läge på foten; strumpan ger en egen situation."
+    },
+    {
+      "entryId": "legacy.sv.0242",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "HUVUD",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "0434c57e4e65bc7630fcc850d4a9c204a4716e5913145dcdeb7971355e493689",
+      "reviewedPairHash": "0434c57e4e65bc7630fcc850d4a9c204a4716e5913145dcdeb7971355e493689",
+      "direct": {
+        "text": "Kroppsdelen som ansiktet sitter på och som innehåller hjärnan.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Cyklisten spänner fast hjälmen för att skydda den här kroppsdelen.",
+        "status": "granskad"
+      },
+      "note": "Ansikte och hjärna skiljer ordet från håret; hjälmen ger ett konkret exempel."
+    },
+    {
+      "entryId": "legacy.sv.0243",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "KNÄ",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "92989a79a734c17cc9809950e1d04de0e572611e09827d3b1ccd4e9256953f26",
+      "reviewedPairHash": "844038dafcdbaf9fecfe27f396ad05247a1a3bb89bf8eb45e5306b4046da76d5",
+      "direct": {
+        "text": "Leden där benet böjs mellan låret och underbenet.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "När du kryper kan den här delen av benet nudda golvet.",
+        "status": "rättad"
+      },
+      "note": "Kortare och lättare att läsa upp; ledens läge finns i den direkta ledtråden."
+    },
+    {
+      "entryId": "legacy.sv.0244",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "ARMBÅGE",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "4a54ed3457b60b0839a121fcdf99aae6b7510751fe5d40d953700767d89afbaa",
+      "reviewedPairHash": "60c7737df325738bf840b918783a49c7c55ae2a1b8006807f749cc6d6c7d1fd9",
+      "direct": {
+        "text": "Leden där armen böjs mellan överarmen och underarmen.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "När du vilar kinden i handen kan den här delen av armen stå mot bordet.",
+        "status": "rättad"
+      },
+      "note": "Ger en igenkännbar ställning där armen är böjd."
+    },
+    {
+      "entryId": "legacy.sv.0245",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "HALS",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "bc42e2716190ac0a68a4fe4de9b1b6d431588986e488d761b652760a75d7d8af",
+      "reviewedPairHash": "e0b5856adbf4597200f18dedc56c4af0013e1bbd21fd1264d5ec07f84d12d6ec",
+      "direct": {
+        "text": "Delen av kroppen mellan huvudet och bröstet.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "På en kall dag kan en stickad sjal hålla den här delen varm.",
+        "status": "rättad"
+      },
+      "note": "Tar bort facit ur sammansättningen halsduk och förenklar ordet bål."
+    },
+    {
+      "entryId": "legacy.sv.0246",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "AXEL",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "efb5240f3ba6c41a84678b9c4a5ee6c543833ffe132bdce5f402252b137956b9",
+      "reviewedPairHash": "0b9e6a026fa9f1c859e2f61cd7ab42c5d355ef7b4c3e274e38024737035c05cd",
+      "direct": {
+        "text": "Delen högst upp på sidan av kroppen, där armen sitter fast.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Här kan remmen till en väska vila.",
+        "status": "granskad"
+      },
+      "note": "Enklare än bålen; väskremmen ger en konkret situation."
+    },
+    {
+      "entryId": "legacy.sv.0247",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "TUMME",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "f3a55a6722c116794ad0581525ba8df1e475f6086a4f3a6da18a80e0a2efd55b",
+      "reviewedPairHash": "0ec3772c42699e724c598686185b5852025e5c968da4b661df987fd290ef5317",
+      "direct": {
+        "text": "Det korta, kraftiga fingret som sitter för sig på sidan av handen.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Det är ofta det här fingret du använder för att trycka på den långa tangenten.",
+        "status": "rättad"
+      },
+      "note": "Byter abstrakt beskrivning och långt tangentnamn mot konkreta ord."
+    },
+    {
+      "entryId": "legacy.sv.0248",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "PANNA",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "69d8cc81f52ae2676d73fd817a9ab7c23199177e41360b1ca8f9a641d4585f4c",
+      "reviewedPairHash": "f550be85e6407c851acec4a93e210c9a12314f05e9b7a18ab74a2acdfac9b988",
+      "direct": {
+        "text": "Delen av ansiktet ovanför ögonbrynen.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När luggen klipps kort kan mer av den här delen av ansiktet bli synlig.",
+        "status": "granskad"
+      },
+      "note": "Hel mening för tydligare uppläsning; luggen stödjer den vaga ledtråden."
+    },
+    {
+      "entryId": "legacy.sv.0249",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "ÖGONBRYN",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "2f4d4285874fd6df44de11dff351275c7e15941b45afd1b570d9cf741629b2f7",
+      "reviewedPairHash": "021025c8ebdefaaec4701f8f33430e1f760c6f1ef11247106cc8f5a89aefbfaf",
+      "direct": {
+        "text": "Den böjda raden av hår ovanför ett öga.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När du ser något oväntat kan du höja det utan att säga ett ord.",
+        "status": "rättad"
+      },
+      "note": "Singular och hårens läge skiljer ordet från ögonfrans."
+    },
+    {
+      "entryId": "legacy.sv.0250",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "ÖGONFRANS",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "136ab2ba91b82fd05137e694263a4f637cf98ac8d3f8bcbf45f5fd046c441a88",
+      "reviewedPairHash": "42df2ef995a1151a34f57fe5364fa5c8cfb3d3bc58eac6466198d7b0c15618fe",
+      "direct": {
+        "text": "Ett litet hårstrå längs kanten av ett ögonlock.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Ibland kan ett sånt här tunt strå hamna i ögat så att det kliar.",
+        "status": "rättad"
+      },
+      "note": "Kort observation utan den tidigare omständliga konstruktionen."
+    },
+    {
+      "entryId": "legacy.sv.0251",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "HANDLED",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "e4f493b1340ea2ac9d8fc7da8d6247228144e403ae4d3425dc58ac56a119b792",
+      "reviewedPairHash": "e4f493b1340ea2ac9d8fc7da8d6247228144e403ae4d3425dc58ac56a119b792",
+      "direct": {
+        "text": "Leden mellan handen och underarmen.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Här brukar en klocka spännas fast.",
+        "status": "granskad"
+      },
+      "note": "Tydligt läge; klockan hjälper utan att upprepa den direkta ledtråden."
+    },
+    {
+      "entryId": "legacy.sv.0252",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "HÄL",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "53c62cf2bb6975d7109872ede658b572cea0e0f2d815dfbb7a7b893371239071",
+      "reviewedPairHash": "e9fc60e4de75c35436c4ca00001280724d68ed30a557623e6fb8b1cd741b78a7",
+      "direct": {
+        "text": "Den bakersta delen av foten.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Skons bakkant kan skava mot den här delen när du promenerar.",
+        "status": "granskad"
+      },
+      "note": "Hel mening; skons bakkant ger en tydlig situation."
+    },
+    {
+      "entryId": "legacy.sv.0253",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "VRIST",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "96afd4fbddd5461fa8892286efc9d88e87b2878df63fa588718638735adf776a",
+      "reviewedPairHash": "fcd0d91ab8b303e107fe1ed54114bc70477c89e8dd8f96264e5b0ff94b908775",
+      "direct": {
+        "text": "Delen av kroppen där foten möter benet, nära fotknölarna.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När du går kan en låg strumpa glida ner förbi den här delen.",
+        "status": "rättad"
+      },
+      "note": "Naturligare lägesbeskrivning och en barnnära situation."
+    },
+    {
+      "entryId": "legacy.sv.0254",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "REVBEN",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "225cae76adc22c173a85d51d45f14f431e6af73defa91dcf87185021aca6432e",
+      "reviewedPairHash": "3f949ebe3786cb0c198ed41d7b4e24d491c0663dcff13807aa32a5cc21d1de6c",
+      "direct": {
+        "text": "Ett av de böjda benen som hjälper till att skydda hjärta och lungor.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Om du känner försiktigt på sidan av bröstet kan du känna flera hårda bågar under huden.",
+        "status": "rättad"
+      },
+      "note": "Ger ett eget sinnligt stöd utan att röja facit."
+    },
+    {
+      "entryId": "legacy.sv.0255",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "RYGGRAD",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "a15ee7afb5cf7c7c5381f6657a2e3df97b52ee2834c65b7ee1e59ac894fde9f3",
+      "reviewedPairHash": "b93f433918f494572c1ee4137f8b653134ef12a895e8315b5273a55b7fb930e8",
+      "direct": {
+        "text": "En rad av små ben som går från nacken ner genom ryggen.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Du kan sitta upprätt och böja dig framåt tack vare den här delen av kroppen.",
+        "status": "rättad"
+      },
+      "note": "Enklare fakta och en vardagsrörelse i stället för benkanal och ryggmärg."
+    },
+    {
+      "entryId": "legacy.sv.0256",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "HJÄRNA",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "6bce81e92f87d776631582a798f302f57d1d21927ef4c19f45ac1fa62b365255",
+      "reviewedPairHash": "6594abeec9bf272d152f66cd4923c83eca010a1247056b31681866c20fe5630a",
+      "direct": {
+        "text": "Den del inne i huvudet som gör att du kan tänka, minnas och styra kroppen.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Här kan du plocka fram minnet av en födelsedag utan att öppna ett fotoalbum.",
+        "status": "rättad"
+      },
+      "note": "Tydlig funktion med egen bild i den vaga ledtråden."
+    },
+    {
+      "entryId": "legacy.sv.0257",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "LUNGA",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "d5d3a2740d0167f2c208d80e7e0bde4c3d1e5971404104c102c41960482011c8",
+      "reviewedPairHash": "bf488593e7a7365767f704f3846bb98d6d9980607fee75f018bffec7c81cfae7",
+      "direct": {
+        "text": "Ett av de två organen i bröstet som fylls med luft när du andas in.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När du blåser upp en ballong har luften nyss varit inne i den här delen av kroppen.",
+        "status": "rättad"
+      },
+      "note": "Fakta om två organ och mjukare uppläsning."
+    },
+    {
+      "entryId": "legacy.sv.0258",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "LEVER",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "f21d9b03146be071b07b596ea44f22557f434ed36f5d497578b4fd5b5e32e684",
+      "reviewedPairHash": "a0b4501e6bd503d70750b22966bd8654dd66a8b9010b5119088ab72a6f8fa124",
+      "direct": {
+        "text": "Ett stort organ som bland annat tar hand om näring och bryter ner skadliga ämnen.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Det här organet gör en vätska som hjälper kroppen att ta hand om fettet i maten.",
+        "status": "rättad"
+      },
+      "note": "Behåller fakta om galla men förklarar vad den gör."
+    },
+    {
+      "entryId": "legacy.sv.0259",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "NJURE",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "5ac5fcf3b3475e5edd543e7ec3f61903c010a7ee58e50233493c8208a46e93af",
+      "reviewedPairHash": "39a1c35cacd2dd419778d28fae20676f553c45f85acee3a0b3bd64c1074cdc0c",
+      "direct": {
+        "text": "Ett bönformat organ som renar blodet och bildar kiss.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Du har oftast två av dem, en på var sida om ryggraden.",
+        "status": "rättad"
+      },
+      "note": "Barnnära ord och en precis ledtråd om läget."
+    },
+    {
+      "entryId": "legacy.sv.0260",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "MUSKEL",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "1ddb8c9c78c08b8d1f4e79f75ceddd4836bf2f5c95abd1d6abb400cb6014e68e",
+      "reviewedPairHash": "16a36b6a11e0eba0c2d7af2974742fdd7452f8a6167f1f74ae945ee9e45bfcdc",
+      "direct": {
+        "text": "En del av kroppen som kan dra ihop sig så att du kan röra dig.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Efter många hopp kan det kännas trött i den här delen av benet.",
+        "status": "rättad"
+      },
+      "note": "Undviker det abstrakta ordet vävnad för yngre spelare."
+    },
+    {
+      "entryId": "legacy.sv.0261",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "SKELETT",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-4b726f7070656e"
+      ],
+      "beforePairHash": "ee072e12aaa51364e7f7b7829cb7f209cf9fe16238b771628f53d11f932e9bf1",
+      "reviewedPairHash": "e73d1c09877c6e2bb974ea2021c202f4b4531eafc344a2edeb2664cf3ada58a7",
+      "direct": {
+        "text": "Alla ben som tillsammans håller upp kroppen.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "I klassrummet kan en modell av kroppen stå på ett stativ. På den ser du benen men ingen hud.",
+        "status": "rättad"
+      },
+      "note": "Vardagsord för stommen och den välkända klassrumsmodellen."
+    },
+    {
+      "entryId": "legacy.sv.0262",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "SKOLA",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "5b6c378773deb6f66d6f4d5e1012768378f6ffc49a1ac5ce0d90f901f19eab93",
+      "reviewedPairHash": "0d40d9a345cced76f9faf07a33ece48e18370f0df43d557857db42b0bc8801de",
+      "direct": {
+        "text": "En plats där elever får undervisning och lär sig tillsammans.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "På morgonen går många barn hit med ryggsäck och går hem igen på eftermiddagen.",
+        "status": "rättad"
+      },
+      "note": "Barnnära exempel med mindre överlapp mot den direkta ledtråden."
+    },
+    {
+      "entryId": "legacy.sv.0263",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "LÄRARE",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "27b6e3d70698555a0e3cd167f8e89ff7ddd35de3bcbf595aebb36d6c8b3642e4",
+      "reviewedPairHash": "e2fe4d9c3c7678a42a8f229c402f224941b6bab83860b07f3215c78e676a85b6",
+      "direct": {
+        "text": "En person som undervisar och hjälper elever att lära sig.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När många händer räcks upp väntar eleverna på att den här personen ska ge dem ordet.",
+        "status": "granskad"
+      },
+      "note": "Hel mening med tydlig yrkesroll; räcka upp handen ger ett eget exempel."
+    },
+    {
+      "entryId": "legacy.sv.0264",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "SKOLBÄNK",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "0235442846232a45e153c0acf918650798036a3a68033589b2a64e510dc1eb3d",
+      "reviewedPairHash": "ba01008355c9d464905eb94f49e6f27c1dfee426b5765874c5d2ee38177191c5",
+      "direct": {
+        "text": "Ett bord i klassrummet där en elev kan sitta och skriva.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När du sätter dig här har du skrivboken framför dig och plats för benen under.",
+        "status": "rättad"
+      },
+      "note": "Avgränsar mot vanligt bord genom klassrum och elevens plats."
+    },
+    {
+      "entryId": "legacy.sv.0265",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "TAVLA",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "184599b6b3a72635d5362c048ab251cfe60295454dfa6aee359080cf4e1b69c5",
+      "reviewedPairHash": "fe7d96f3c79cf1024aae504322e61fe7b8a82005d959169764618d2abcd1c5fa",
+      "direct": {
+        "text": "En stor yta i klassrummet där läraren kan skriva eller visa något.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Om du sitter längst bak behöver du kunna se det som står där.",
+        "status": "rättad"
+      },
+      "note": "Elevperspektiv och bättre kontrast mellan definition och situation."
+    },
+    {
+      "entryId": "legacy.sv.0266",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "KRITA",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "9946b052506ca397819e82cb9c05da73126931a0a949efbca23fde64f8af5934",
+      "reviewedPairHash": "7c9ab2d35738a0252d914eddb94404f37250a492517a947d12c24020d47de960",
+      "direct": {
+        "text": "En mjuk vit eller färgad pinne som du kan skriva eller rita med.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När man suddar efter den kan det bli ett fint damm på händerna.",
+        "status": "rättad"
+      },
+      "note": "Gäller både lek och klassrum; en egen följd i den vaga ledtråden."
+    },
+    {
+      "entryId": "legacy.sv.0267",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "HÄFTE",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "c178842d27ef407353f6ada0a15aab2a4bc62d80272a64d7188b9d20d3f20809",
+      "reviewedPairHash": "c178842d27ef407353f6ada0a15aab2a4bc62d80272a64d7188b9d20d3f20809",
+      "direct": {
+        "text": "Pappersblad som sitter ihop och används för att skriva eller rita.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Bläddrar du tillbaka kan du se hur din handstil har förändrats under terminen.",
+        "status": "granskad"
+      },
+      "note": "Tydlig samling blad; tillbakablick i skrivandet blir ett naturligt exempel."
+    },
+    {
+      "entryId": "legacy.sv.0268",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "PENNSKRIN",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "c63a098b0d4a1a6eb450d2e2b0e4fad0d1b5a168a4700897f3bf219a8947eaba",
+      "reviewedPairHash": "f63f7f629448864cbbfb60b86c3f80de1235d68f010db1169d49c0780ab45154",
+      "direct": {
+        "text": "En liten ask eller väska för pennor, sudd och andra små skolsaker.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När väskan skakas kan små saker skramla bakom dragkedjan.",
+        "status": "granskad"
+      },
+      "note": "Preciserar föremålet; dragkedjan och skramlet är användbara indirekta ledtrådar."
+    },
+    {
+      "entryId": "legacy.sv.0269",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "LINJAL",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "c428a562bd9a248a66f5a360956cbc7d90f1af350a36fd4697e4e380012d72dd",
+      "reviewedPairHash": "ac161ca74f3876ff21ef4f82187a0275fa893ca9786b444dc778892c8fb953ff",
+      "direct": {
+        "text": "Ett rakt redskap med streck och siffror för att rita raka linjer och mäta längd.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Det kan hjälpa dig att få alla sidor på en liten pappersruta lika långa.",
+        "status": "rättad"
+      },
+      "note": "Båda användningarna framgår; den vaga pekar på en uppgift barnet kan göra."
+    },
+    {
+      "entryId": "legacy.sv.0270",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "FÄRGPENNOR",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "a0813b85c3e879312cbc95b223f31139d821083c644a2c3cd956aa70461607b7",
+      "reviewedPairHash": "a0813b85c3e879312cbc95b223f31139d821083c644a2c3cd956aa70461607b7",
+      "direct": {
+        "text": "Pennor med olikfärgade stift som används för att rita.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "När de vässas blir det små färgade spån på bordet.",
+        "status": "granskad"
+      },
+      "note": "Facit är plural och båda texterna använder plural; färgat spån skiljer dem från vanliga blyertspennor."
+    },
+    {
+      "entryId": "legacy.sv.0271",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "RÄKNEUPPGIFT",
+      "wordLevel": "hard",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "86747d249dae099c3d30becf1b7d460de81afc83439eeb09c93c59cf2f890f58",
+      "reviewedPairHash": "865e0e9e0085d7ddcd1e18de9a1f89c3bf55f64cc01d0ac72dcab3c2aa09c478",
+      "direct": {
+        "text": "En fråga där du använder tal och räknesätt för att hitta svaret.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Du har tre äpplen och får två till. Nu ska du ta reda på hur många du har tillsammans.",
+        "status": "rättad"
+      },
+      "note": "Naturliga meningar för uppläsning utan semikolon; exemplet behåller räkneidén."
+    },
+    {
+      "entryId": "legacy.sv.0272",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "BETYG",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "72c4bda57f6cec8083701a6369961352e4c2310077add4614ef74c233efe1f9f",
+      "reviewedPairHash": "85cfced607495aeaa586c08ffbb0871419eec7b529d714fdb05700c593edaccd",
+      "direct": {
+        "text": "En bedömning i ett skolämne som visar vilka kunskaper eleven har visat.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "I skolan kan resultatet i varje ämne stå på ett papper som du får i slutet av terminen.",
+        "status": "rättad"
+      },
+      "note": "Förklarar bedömningen konkret och undviker att förutsätta att spelaren känner ordet terminsbesked."
+    },
+    {
+      "entryId": "legacy.sv.0273",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "RAST",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "d8343783347e9cce536e7f16c91de84fc551f467981e6c813827e58dd701e363",
+      "reviewedPairHash": "61bf1d18b2540e91d3fe45bfa621337b42d1440470b0dc920d43b9961cdb5a04",
+      "direct": {
+        "text": "En paus mellan lektioner då eleverna till exempel kan leka eller vila.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Bollen kommer fram när böckerna läggs undan en stund.",
+        "status": "granskad"
+      },
+      "note": "Fullständig mening; bollen och de undanlagda böckerna fungerar i den vaga ledtråden."
+    },
+    {
+      "entryId": "legacy.sv.0274",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "MELLIS",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "7d0777cd57c6aabbb169bb8f4c7b68a087de3fe573701dc1d5654021adc8ce1f",
+      "reviewedPairHash": "7d0777cd57c6aabbb169bb8f4c7b68a087de3fe573701dc1d5654021adc8ce1f",
+      "direct": {
+        "text": "En liten måltid mellan dagens större måltider.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Efter skoldagen plockar du fram ett äpple medan middagen dröjer.",
+        "status": "granskad"
+      },
+      "note": "Måltidens storlek och plats mellan huvudmålen är rätt; äpplet exemplifierar."
+    },
+    {
+      "entryId": "legacy.sv.0275",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "KOMPIS",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "e0406742295b2ed6cfcfec2703f494bcd510dbb91fc6397adb043685da3b8acf",
+      "reviewedPairHash": "e0406742295b2ed6cfcfec2703f494bcd510dbb91fc6397adb043685da3b8acf",
+      "direct": {
+        "text": "En person som du tycker om och gärna umgås med.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "När du är ny i gruppen kan den här personen bjuda in dig att vara med.",
+        "status": "granskad"
+      },
+      "note": "Tydligt vardagsord utan krav på särskild aktivitet eller plats."
+    },
+    {
+      "entryId": "legacy.sv.0276",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "LEKTION",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "e85f5e5d35c54c13f9dd337e9b2509b20eac564740c4b977da74652d5036af27",
+      "reviewedPairHash": "56cb27932eb3b9f2e8fd2e70efe0583d0919dc5e1a344998fd44296223c3d430",
+      "direct": {
+        "text": "En stund i skolan då en grupp arbetar med ett visst ämne.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Du tittar på schemat för att se när nästa stund med matte börjar.",
+        "status": "granskad"
+      },
+      "note": "Enklare än undervisningstillfälle; den vaga raden ramar in matte på schemat."
+    },
+    {
+      "entryId": "legacy.sv.0277",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "SIFFRA",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "c2a5f78e6652e2d798e240dc5ba55f5f7581782250759e510d40b403dfc1a987",
+      "reviewedPairHash": "c2a5f78e6652e2d798e240dc5ba55f5f7581782250759e510d40b403dfc1a987",
+      "direct": {
+        "text": "Ett enda tecken, till exempel 0 eller 7, som används för att skriva tal.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Du behöver två sådana tecken för att skriva tio.",
+        "status": "granskad"
+      },
+      "note": "Skiljer ett enskilt tecken från hela talet; tio fungerar som konkret exempel."
+    },
+    {
+      "entryId": "legacy.sv.0278",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "BOKSTAV",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "67699741d05dd1afb3ff694e1ef1cead2d487ffc3aa3a4c636796139b403b638",
+      "reviewedPairHash": "2e4dc0fcdb27f14ad09bd5e3b46d463666ad4233c7324a0c722cd4e8da4c5d7d",
+      "direct": {
+        "text": "Ett tecken som används för att skriva ord.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "På tangentbordet letar du efter tecknet som ditt namn börjar med.",
+        "status": "granskad"
+      },
+      "note": "Vanlig definition utan bokstavslista som talsyntes kan läsa ojämnt."
+    },
+    {
+      "entryId": "legacy.sv.0279",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "SÅNG",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "637afc42f37c9abce81cef9d7187909a3b7557485c65d67c32e42fe4fda96012",
+      "reviewedPairHash": "591ec13730471877e56997ae462b3d819a4312c2babc8b4504909862947eabb3",
+      "direct": {
+        "text": "Ett musikstycke med ord som framförs med rösten.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Någon nynnar först och sjunger sedan orden till samma melodi.",
+        "status": "rättad"
+      },
+      "note": "Ger en egen lyssningssituation i stället för att upprepa definitionen."
+    },
+    {
+      "entryId": "legacy.sv.0280",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "TECKNING",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "00c996d360b2b1f6eadd4ea825e7ecda787892ff636d6c99b6466847669f7e11",
+      "reviewedPairHash": "00c996d360b2b1f6eadd4ea825e7ecda787892ff636d6c99b6466847669f7e11",
+      "direct": {
+        "text": "En bild gjord med linjer, till exempel med blyertspenna.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Du kan sätta upp den på kylskåpet när du har lagt ifrån dig pennorna.",
+        "status": "granskad"
+      },
+      "note": "Blyertsexempel och kylskåpsscen skiljer bildens form från situationen."
+    },
+    {
+      "entryId": "legacy.sv.0281",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "IDROTT",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "07c9315950db27c8cf2562276c101c688b4a64e0434b6c0fabf621a92cef5170",
+      "reviewedPairHash": "a3c035fc3c52ae97d0bf5837f88cf5fc7eb955ebc63638ff24031e027a753c3b",
+      "direct": {
+        "text": "Skolämnet där eleverna får röra på sig och öva olika lekar och sporter.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "I dag ska klassen till hallen. Du behöver kläder som är lätta att röra sig i.",
+        "status": "rättad"
+      },
+      "note": "Naturlig svenska och en skolsituation som inte blandar ihop svaret med gymnastikskor."
+    },
+    {
+      "entryId": "legacy.sv.0282",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "LÄXA",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "8a795276b02fb9f82509bea0e97c7606d6b8c3a290e10f17c03d28b551856534",
+      "reviewedPairHash": "8a795276b02fb9f82509bea0e97c7606d6b8c3a290e10f17c03d28b551856534",
+      "direct": {
+        "text": "En skoluppgift som ska göras utanför lektionen.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "När du packar väskan på kvällen kommer du på att läraren väntar på något i morgon.",
+        "status": "granskad"
+      },
+      "note": "Tydlig skillnad mot en uppgift under lektionen; väskan kvällen före ger en egen scen."
+    },
+    {
+      "entryId": "legacy.sv.0283",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "SCHEMA",
+      "wordLevel": "hard",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "157340c1f7f222431315e62ae9b44f9a672f5311d4fb6dbe537bbc28f0bcda29",
+      "reviewedPairHash": "2e1ebb125948b698808b7d3040e219477c1350783d8cbc7376fbde09c3c0bca9",
+      "direct": {
+        "text": "En lista eller tabell som visar vad som händer olika tider under dagen eller veckan.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Du tittar här innan du bestämmer om gymnastikskorna ska med i väskan.",
+        "status": "granskad"
+      },
+      "note": "Tydlig form och tidsstruktur; skolväskan förankrar den vaga ledtråden i barnets vardag."
+    },
+    {
+      "entryId": "legacy.sv.0284",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "KLASSBOK",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "35937a0b9624e06927d7d27d72f0639861e49edfe3948fcb3f3bbdd37a9e21eb",
+      "reviewedPairHash": "35937a0b9624e06927d7d27d72f0639861e49edfe3948fcb3f3bbdd37a9e21eb",
+      "direct": {
+        "text": "Bok där läraren antecknar uppgifter om eleverna i en klass.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "När läraren ropar upp namnen kan den ligga uppslagen på skrivbordet.",
+        "status": "granskad"
+      },
+      "note": "Klassbokens traditionella användning fungerar; uppropet är en begriplig exempelstund."
+    },
+    {
+      "entryId": "legacy.sv.0285",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "LÄROBOK",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "642dae391e174a3b3fb5ded5637e8b0d82257904c0a87c009d4e16b386529495",
+      "reviewedPairHash": "642dae391e174a3b3fb5ded5637e8b0d82257904c0a87c009d4e16b386529495",
+      "direct": {
+        "text": "En bok som förklarar innehållet i ett skolämne.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Läraren säger ett sidnummer och flera elever öppnar likadana böcker.",
+        "status": "granskad"
+      },
+      "note": "Förklaringar i ett skolämne skiljer den från andra böcker; samma sida hos flera elever ger en indirekt bild."
+    },
+    {
+      "entryId": "legacy.sv.0286",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "ORDBOK",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "88b8aedab7502555815716ebead16f1cf345d05ca91778f587837ff895af5af0",
+      "reviewedPairHash": "19a2d2bee270532c2c204c896da9e84e711cec3f3ef7a4b7bc14b28a3e3b5cf9",
+      "direct": {
+        "text": "En bok där du kan slå upp ord och läsa vad de betyder.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Om du läser ett ord du aldrig hört kan du leta där, ofta i bokstavsordning.",
+        "status": "rättad"
+      },
+      "note": "Förklarar vad man gör med boken; den vaga visar hur man kan hitta rätt."
+    },
+    {
+      "entryId": "legacy.sv.0287",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "ATLAS",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "13c53bcba974ad0abc72099b319985b6f7cd0c4c2236abca211b43af2e58b8de",
+      "reviewedPairHash": "98a651d859b2055eb98fd89fe6db571e292abffa688973ecea0ff177a065b5c4",
+      "direct": {
+        "text": "En bok med kartor över olika delar av världen.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Bläddra vidare från Norden till andra världsdelar utan att lämna stolen.",
+        "status": "rättad"
+      },
+      "note": "Kartformatet är tydligt och vag ledtråd får en egen bläddringssituation."
+    },
+    {
+      "entryId": "legacy.sv.0288",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "KAPITEL",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "fd9096d003f0470276b88eb391d1c4e46c0bfab4454ea170c9b7f2f28d1e897b",
+      "reviewedPairHash": "7712c109e652c91b63ca13ebe20ee441343e309912745b8ecf0658b8a7f727eb",
+      "direct": {
+        "text": "En större del av en bok, ofta med en egen rubrik.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Du tänker läsa fram till nästa rubrik innan du släcker lampan men har svårt att lägga ifrån dig boken.",
+        "status": "rättad"
+      },
+      "note": "Nästa rubrik ger mer stöd än ordet del utan att ange facit."
+    },
+    {
+      "entryId": "legacy.sv.0289",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "PROV",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "5c63717cd6cd9ad7613cbd6fb377a8bc13c095ba1dfbcbc1784f73ae18e70251",
+      "reviewedPairHash": "5c63717cd6cd9ad7613cbd6fb377a8bc13c095ba1dfbcbc1784f73ae18e70251",
+      "direct": {
+        "text": "En uppgift eller flera frågor som används för att kontrollera vad du har lärt dig.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Du repeterar kvällen före och hoppas att minnet räcker när frågorna kommer.",
+        "status": "granskad"
+      },
+      "note": "Håller fokus på vad eleven har lärt sig; repetitionen kvällen före beskriver situationen."
+    },
+    {
+      "entryId": "legacy.sv.0290",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "DIKTAMEN",
+      "wordLevel": "hard",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "69d6cf96d18b9da6fbc4cfd2f2555d3133e7835b873b2b8f1d1237c279567dd0",
+      "reviewedPairHash": "c65c1ec4583f77a4df9417130f2f779a7dd548e2863abf1a72854cde5151f20a",
+      "direct": {
+        "text": "En skrivövning där du skriver ner det någon läser högt.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "När rösten tystnar hörs pennorna mot papperet. Sedan kommer nästa mening.",
+        "status": "rättad"
+      },
+      "note": "Tydligare rytm vid uppläsning; behåller lyssna och skriva samtidigt."
+    },
+    {
+      "entryId": "legacy.sv.0291",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "GLOSOR",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "917e7533dac0ae0e0de6426f78546500df920b062a2577c3dffb6aa7ae939357",
+      "reviewedPairHash": "e9d92da633eb00d309f37aafc8638e9eef2dfbc5398c24fc455aae9ecc3fe9e2",
+      "direct": {
+        "text": "Ord på ett språk som man övar på att förstå och stava.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "På ena sidan av ett litet kort står till exempel hund och på den andra står dog.",
+        "status": "rättad"
+      },
+      "note": "Naturligt, konkret exempel som skiljer ordövning från vanlig textläsning."
+    },
+    {
+      "entryId": "legacy.sv.0292",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "UTFLYKT",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "5bc335768c1a322d8b3c61094e9dcb10e7dd4515a64a8066171ec964c4f0fe3d",
+      "reviewedPairHash": "5bc335768c1a322d8b3c61094e9dcb10e7dd4515a64a8066171ec964c4f0fe3d",
+      "direct": {
+        "text": "En planerad tur till en plats utanför den vanliga miljön, till exempel med klassen.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "I dag väntar matsäck och buss i stället för den vanliga skoldagen.",
+        "status": "granskad"
+      },
+      "note": "Planerad tur och bytesdag med matsäck är två tydliga sätt att närma sig ordet."
+    },
+    {
+      "entryId": "legacy.sv.0293",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "FRITIDS",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "623f4643b7c9f703133fc7fa272ae734fa21a7abcdc0d20edf210ad705163afc",
+      "reviewedPairHash": "d027f3d3a419a15010ee71a923ec887375a1c41df140071ddfb71dc0ffe56d93",
+      "direct": {
+        "text": "Platsen och aktiviteterna som skolbarn kan gå till före eller efter skoldagen.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "När lektionerna är slut kan du stanna kvar och leka eller pyssla med kompisar tills du ska hem.",
+        "status": "rättad"
+      },
+      "note": "Byter det abstrakta omsorg mot en konkret vardag och tar bort antagandet att alla vuxna arbetar."
+    },
+    {
+      "entryId": "legacy.sv.0294",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "PASSARE",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "ee6e789c81ded87db6093fb89c1c1f823964435f8f147a029291a29ef5efdc23",
+      "reviewedPairHash": "c0e44cbe9c7f4f5e899fd1194a32709e213fcbe0c2b151dc1da4579e3efdc833",
+      "direct": {
+        "text": "Ett ritverktyg med två ben som hjälper dig att rita cirklar.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Ett ben står stilla medan det andra drar en rund linje.",
+        "status": "granskad"
+      },
+      "note": "Enklare formulering; den vaga raden beskriver varje bens roll."
+    },
+    {
+      "entryId": "legacy.sv.0295",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "GRADSKIVA",
+      "wordLevel": "hard",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "9123dc751ba325a30e816a0faf7f832ccd7fe6483396a879672d34868b4a1af1",
+      "reviewedPairHash": "f39cf2a069c169a2a617341f0767bb559625c55b97833062fc5e436ed2dae3d9",
+      "direct": {
+        "text": "En skiva med streck och siffror som hjälper dig att mäta vinklar.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Med det här verktyget kan du kontrollera om ett hörn är nittio grader.",
+        "status": "granskad"
+      },
+      "note": "Utformningen ger en egen definition och nittio grader ger ett pedagogiskt exempel."
+    },
+    {
+      "entryId": "legacy.sv.0296",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "MINIRÄKNARE",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "beforePairHash": "6559bdadbc5daba6bf3fb888b3f03697637cea61e64c973d7f36feae36df2d5b",
+      "reviewedPairHash": "3f5eae1d7e1236e0ac1db7a35768c9527a091f63483fcf0559bddb00ae96b350",
+      "direct": {
+        "text": "En liten apparat som kan räkna åt dig, till exempel lägga ihop två tal.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Du matar in priserna från kvittot och får snabbt hjälp att kontrollera summan.",
+        "status": "granskad"
+      },
+      "note": "Byter formellt ordförråd mot vardaglig räkning; kvittot visar en egen användning."
+    },
+    {
+      "entryId": "legacy.sv.0297",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "MAMMA",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-46616d696c6a"
+      ],
+      "beforePairHash": "8ec789655f42ca9cb587786b157b268c0d1c7ded491b816723a1f6f9d3af12a6",
+      "reviewedPairHash": "2f00ce2ebc16a0b6ca77db280dbcc9013f6047c682e2c015c0e29cc4137839d4",
+      "direct": {
+        "text": "En kvinnlig förälder till ett barn.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "Ett litet barn kan sträcka armarna mot henne när hon kommer hem och ropa ett ord med två stavelser.",
+        "status": "rättad"
+      },
+      "note": "Scen och ordlängd ger stöd utan att använda ordet mor som synonym eller ange rätt bokstäver."
+    },
+    {
+      "entryId": "legacy.sv.0298",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "PAPPA",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-46616d696c6a"
+      ],
+      "beforePairHash": "4c6d727841b1319cd23455f2c3a9da0c36ec6b59cb7c44084441cb09278706a3",
+      "reviewedPairHash": "0b1cdc3696c246ff885f2538a3a814e7dffa9c04ea75fcdc55de1b2657985e4e",
+      "direct": {
+        "text": "En manlig förälder till ett barn.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "På ett kort till fars dag kan du skriva det här vardagliga ordet för din förälder.",
+        "status": "rättad"
+      },
+      "note": "Naturlig situation med svagare stöd än den direkta definitionen."
+    },
+    {
+      "entryId": "legacy.sv.0299",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "MORMOR",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-46616d696c6a"
+      ],
+      "beforePairHash": "b7c6f17cbf2d2c0a17cc07b14ff3796a10928da53d41716a52f7a522799386c5",
+      "reviewedPairHash": "da2d870802cca830ef3f8701c5a3b3782becb756ba2f64a00c7565af34380948",
+      "direct": {
+        "text": "Kvinnan som är din mammas mamma.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Du är hennes barnbarn och din mamma är hennes dotter.",
+        "status": "granskad"
+      },
+      "note": "Hel mening; släktskapet ger ett eget perspektiv från barnbarn till dotter."
+    },
+    {
+      "entryId": "legacy.sv.0300",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "MORFAR",
+      "wordLevel": "medium",
+      "categories": [
+        "legacy-46616d696c6a"
+      ],
+      "beforePairHash": "e21cfe201125a6f8153b66d504f8dde5e30d4e93cc66dacc66ddc7424b4a60ad",
+      "reviewedPairHash": "2b091b49770104b3738c4f21fd583cd2f6f3effdc10492e6068f43740e595027",
+      "direct": {
+        "text": "Mannen som är din mammas pappa.",
+        "status": "rättad"
+      },
+      "vague": {
+        "text": "Du är hans barnbarn och din mamma är hans dotter.",
+        "status": "granskad"
+      },
+      "note": "Hel mening; släktskapet ges från barnbarnets perspektiv."
+    },
+    {
+      "entryId": "legacy.sv.0301",
+      "language": "sv",
+      "game": "Alla ord",
+      "sourcePath": "src/content/catalog/entries-00.json",
+      "reviewBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "answer": "BROR",
+      "wordLevel": "easy",
+      "categories": [
+        "legacy-46616d696c6a"
+      ],
+      "beforePairHash": "7a3c807c6f9d12e8cf47de7bc71a378e74d552584c9583c1446432db6048d4d1",
+      "reviewedPairHash": "fee198c73ecb8a622d760f25fee1299a18ea399afde962ba99af5663e1bd4d80",
+      "direct": {
+        "text": "En pojke eller man som delar minst en förälder med dig.",
+        "status": "granskad"
+      },
+      "vague": {
+        "text": "En pojke säger till dig: ”Vi har samma mamma.” Vilket ord beskriver vem han är för dig?",
+        "status": "rättad"
+      },
+      "note": "Behåller familjesituationen men gör frågan kortare och lättare att höra."
     }
   ],
-  "blockedCorrections": [],
+  "blockedCorrections": [
+    {
+      "entryId": "legacy.sv.0168",
+      "conceptId": "legacy.sv.0168",
+      "displayWord": "REGNBÅGE",
+      "previous": {
+        "hint": "En färgad båge när ljus möter vattendroppar i luften.",
+        "vagueHint": "När skuren drar bort spanar barnet åt det hållet, med solen bakom ryggen."
+      },
+      "reviewed": {
+        "hint": "Ett band i flera färger som syns på himlen när solljuset träffar regndroppar.",
+        "vagueHint": "När skuren drar bort spanar barnet åt det hållet, med solen bakom ryggen."
+      },
+      "dependentEntryIds": [
+        "legacy.en.0637",
+        "extension.fr.en.0637"
+      ],
+      "reason": "Byggvalideringen kräver samma granskade stödpar på de länkade språkvarianterna. Det befintliga paret används tills ordens stödledtrådar kan bedömas tillsammans.",
+      "next": "Granska länkade spelrundor tillsammans med svensk källpost. Tillämpa gemensam ändring bara om stöd fortfarande fungerar för samtliga facit."
+    },
+    {
+      "entryId": "legacy.sv.0178",
+      "conceptId": "legacy.sv.0178",
+      "displayWord": "BÄCK",
+      "previous": {
+        "hint": "Ett litet naturligt vattendrag.",
+        "vagueHint": "Ett litet porlande vatten som ibland går att kliva över."
+      },
+      "reviewed": {
+        "hint": "Ett litet vatten som rinner fram av sig självt i naturen.",
+        "vagueHint": "På skogsstigen kanske du måste balansera på några stenar för att hålla skorna torra."
+      },
+      "dependentEntryIds": [
+        "legacy.en.0163",
+        "legacy.sr.0163",
+        "extension.fr.en.0163"
+      ],
+      "reason": "Byggvalideringen kräver samma granskade stödpar på de länkade språkvarianterna. Det befintliga paret används tills ordens stödledtrådar kan bedömas tillsammans.",
+      "next": "Granska länkade spelrundor tillsammans med svensk källpost. Tillämpa gemensam ändring bara om stöd fortfarande fungerar för samtliga facit."
+    },
+    {
+      "entryId": "legacy.sv.0207",
+      "conceptId": "legacy.sv.0207",
+      "displayWord": "FLYGPLAN",
+      "previous": {
+        "hint": "En luftfarkost med fasta vingar.",
+        "vagueHint": "Vingarna bär farkosten när den färdas mellan flygplatser."
+      },
+      "reviewed": {
+        "hint": "Ett fordon med fasta vingar som kan flyga högt och långt.",
+        "vagueHint": "Du kan spänna fast dig före starten och se molnen genom ett litet fönster."
+      },
+      "dependentEntryIds": [
+        "legacy.en.0604",
+        "legacy.sr.0602",
+        "extension.fr.sv.0598"
+      ],
+      "reason": "Byggvalideringen kräver samma granskade stödpar på de länkade språkvarianterna. Det befintliga paret används tills ordens stödledtrådar kan bedömas tillsammans.",
+      "next": "Granska länkade spelrundor tillsammans med svensk källpost. Tillämpa gemensam ändring bara om stöd fortfarande fungerar för samtliga facit."
+    },
+    {
+      "entryId": "legacy.sv.0213",
+      "conceptId": "legacy.sv.0213",
+      "displayWord": "RYGGSÄCK",
+      "previous": {
+        "hint": "Väska man bär på ryggen",
+        "vagueHint": "Två axelremmar hjälper dig att bära packningen med händerna fria."
+      },
+      "reviewed": {
+        "hint": "Väska man bär på ryggen",
+        "vagueHint": "På en utflykt kan matsäcken ligga där medan båda händerna är fria."
+      },
+      "dependentEntryIds": [
+        "legacy.en.0605",
+        "legacy.sr.0603"
+      ],
+      "reason": "Byggvalideringen kräver samma granskade stödpar på de länkade språkvarianterna. Det befintliga paret används tills ordens stödledtrådar kan bedömas tillsammans.",
+      "next": "Granska länkade spelrundor tillsammans med svensk källpost. Tillämpa gemensam ändring bara om stöd fortfarande fungerar för samtliga facit."
+    },
+    {
+      "entryId": "legacy.sv.0219",
+      "conceptId": "legacy.sv.0219",
+      "displayWord": "SKATEBOARD",
+      "previous": {
+        "hint": "Bräda med hjul",
+        "vagueHint": "Fyra små hjul under brädan låter dig rulla och göra trick."
+      },
+      "reviewed": {
+        "hint": "Bräda med hjul",
+        "vagueHint": "I rampen kan du rulla upp och öva på att vända eller hoppa."
+      },
+      "dependentEntryIds": [
+        "legacy.en.0608",
+        "legacy.sr.0606",
+        "extension.fr.sv.0610"
+      ],
+      "reason": "Byggvalideringen kräver samma granskade stödpar på de länkade språkvarianterna. Det befintliga paret används tills ordens stödledtrådar kan bedömas tillsammans.",
+      "next": "Granska länkade spelrundor tillsammans med svensk källpost. Tillämpa gemensam ändring bara om stöd fortfarande fungerar för samtliga facit."
+    }
+  ],
   "sourceVocabularyByShard": {
     "src/content/catalog/entries-00.json": {
       "blob": "35187aa6350705f4424e4453e0ce0a576117ca3b",
@@ -3197,68 +4752,6 @@
         "legacy.sv.0127",
         "legacy.sv.0128",
         "legacy.sv.0129",
-        "legacy.sv.0240",
-        "legacy.sv.0241",
-        "legacy.sv.0242",
-        "legacy.sv.0243",
-        "legacy.sv.0244",
-        "legacy.sv.0245",
-        "legacy.sv.0246",
-        "legacy.sv.0247",
-        "legacy.sv.0248",
-        "legacy.sv.0249",
-        "legacy.sv.0250",
-        "legacy.sv.0251",
-        "legacy.sv.0252",
-        "legacy.sv.0253",
-        "legacy.sv.0254",
-        "legacy.sv.0255",
-        "legacy.sv.0256",
-        "legacy.sv.0257",
-        "legacy.sv.0258",
-        "legacy.sv.0259",
-        "legacy.sv.0260",
-        "legacy.sv.0261",
-        "legacy.sv.0262",
-        "legacy.sv.0263",
-        "legacy.sv.0264",
-        "legacy.sv.0265",
-        "legacy.sv.0266",
-        "legacy.sv.0267",
-        "legacy.sv.0268",
-        "legacy.sv.0269",
-        "legacy.sv.0270",
-        "legacy.sv.0271",
-        "legacy.sv.0272",
-        "legacy.sv.0273",
-        "legacy.sv.0274",
-        "legacy.sv.0275",
-        "legacy.sv.0276",
-        "legacy.sv.0277",
-        "legacy.sv.0278",
-        "legacy.sv.0279",
-        "legacy.sv.0280",
-        "legacy.sv.0281",
-        "legacy.sv.0282",
-        "legacy.sv.0283",
-        "legacy.sv.0284",
-        "legacy.sv.0285",
-        "legacy.sv.0286",
-        "legacy.sv.0287",
-        "legacy.sv.0288",
-        "legacy.sv.0289",
-        "legacy.sv.0290",
-        "legacy.sv.0291",
-        "legacy.sv.0292",
-        "legacy.sv.0293",
-        "legacy.sv.0294",
-        "legacy.sv.0295",
-        "legacy.sv.0296",
-        "legacy.sv.0297",
-        "legacy.sv.0298",
-        "legacy.sv.0299",
-        "legacy.sv.0300",
-        "legacy.sv.0301",
         "legacy.sv.0302",
         "legacy.sv.0303",
         "legacy.sv.0304",
@@ -5668,6 +7161,15 @@
       "workflow": "https://github.com/JGrunander/blomkampen/actions/runs/48957181034",
       "job": 150577798114,
       "cause": "Det isländska källutkastet jämför SÄNG:s gamla vaga stödledtråd. Historisk kontroll flyttas före den svenska överlagringen. Bankens publiceringskontroller ligger kvar efter överlagringen."
+    },
+    "scope": "Endast svensk ordpost och svensk ledtråd. Oberoende främmande ordspråks ledtrådar bevaras, även där de tidigare läste svensk ordpost direkt.",
+    "latestCheck": {
+      "workflow": "https://github.com/JGrunander/blomkampen/actions/runs/48968281063",
+      "job": 150612986526,
+      "cause": "13 skyddade språkvarianter kräver ett gemensamt granskat stödpar. Fem svenska ordposters revideringar ligger kvar i rättningskön.",
+      "scopedSourceRows": 1482,
+      "preservedEffectiveCluePairs": 14550,
+      "preservedFallbackPins": 259
     }
   },
   "batches": [
@@ -5683,6 +7185,13 @@
       "corrected": 35,
       "texts": 48,
       "idRange": "legacy.sv.0190–legacy.sv.0239"
+    },
+    {
+      "reviewedAt": "2026-12-12T12:21:26.386Z",
+      "checked": 62,
+      "corrected": 47,
+      "texts": 67,
+      "idRange": "legacy.sv.0240–legacy.sv.0301"
     }
   ]
 }
