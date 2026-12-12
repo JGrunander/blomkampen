@@ -296,13 +296,36 @@
       ],
       "reservedCodepoints": 20203,
       "reservedSEK": 20.203,
+      "state": "completed-100-technical-pass",
+      "actualBilledSEK": null,
+      "notes": "Run success; downloaded encrypted ZIP digest matched; decrypted locally and all 100 MP3 SHA256 and complete FFmpeg decode independently verified. 98 new sentence IDs and 2 Hillevi revisions held for auditory QA. Actual billing unknown; no automatic import; preserve full reservation.",
+      "runId": 49010575823,
+      "workflowCommit": "69af3d41ca13c83e1744efd3d50ce24d4c0c1201",
+      "artifactId": 16632139492,
+      "attempted": 100,
+      "attemptedRawCodepoints": 20203,
+      "generated": 100,
+      "technicalPass": 100,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "53ad193b9244497f9c2cabae3fda37dad96327c5f56d6a8c06d199a0f8d07f38",
+      "innerZipSHA256": "6b5ab05be413314ff29351689e939942e7f07c30eb2a4427b56e81b7e536988f"
+    },
+    {
+      "id": "sv-sentence-batch-007",
+      "pr": 713,
+      "manifestBlob": "c0bb0878aeb29579c7f99833bff5ca8b0bc73554",
+      "expectedUniqueFiles": 100,
+      "newUniqueIds": 100,
+      "revisionIds": [],
+      "reservedCodepoints": 20288,
+      "reservedSEK": 20.288,
       "state": "reserved-not-started",
       "actualBilledSEK": null,
-      "notes": "Latest 12 Dec user decision; no live balance. Full reservation includes raw SSML markup; two Hillevi revisions held separately, no automatic integration."
+      "notes": "Documented protected trial evidence; no live billing; reserve all raw SSML. No retries, no own money."
     }
   ],
-  "cumulativeReservedSEK": 119.842,
-  "remainingInternalSEK": 1927.168,
+  "cumulativeReservedSEK": 140.13,
+  "remainingInternalSEK": 1906.88,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
     "date": "2026-12-12",
@@ -311,7 +334,7 @@
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1927.168,
+    "estimatedUnreservedSEK": 1906.88,
     "status": "authorized-reserved-pending-one-shot",
     "noOwnMoney": true
   }

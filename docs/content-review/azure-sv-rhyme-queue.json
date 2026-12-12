@@ -31,15 +31,15 @@
     "sku": null,
     "remainingTtsCharacters": null,
     "remainingSttSeconds": null,
-    "ttsRequests": 311,
+    "ttsRequests": 313,
     "sttRequests": 0,
     "priorListenExceptionApplies": false,
     "requireVerifiedFreeQuotaBeforeEveryBatch": false,
     "noRetriesWithoutFreshBudget": true,
     "estimate": "Conservative planning only: Unicode codepoints plus 31 prosody markup characters per candidate; exact submitted SSML and current billing rules must be verified before an actual batch.",
     "totalBudgetSEK": 2047.01,
-    "cumulativeReservedSEK": 119.842,
-    "remainingInternalSEK": 1927.168,
+    "cumulativeReservedSEK": 140.13,
+    "remainingInternalSEK": 1906.88,
     "actualBilledSEK": null,
     "ledger": "docs/content-review/azure-tts-budget-ledger.json"
   },
@@ -780,7 +780,7 @@
         "submittedRawSsmlCodepoints": 167,
         "revisionRawSsmlCodepoints": 214
       },
-      "nextStep": "User reports v2 still sounds like bryga. Hold both original and v2 from delivery; next candidate: standard Swedish HilleviNeural, -10%, test correct short y and long g. Prior Sofie explicit IPA already failed; do not repeat it blindly. Only synthesize after live credit balance and protection verification. No change to source text or fallback.",
+      "nextStep": "Hold Hillevi v3 revision separately for auditory verification; earlier candidates rejected. Do not integrate automatically.",
       "revisionCandidate": {
         "file": "sv-rhyme-015-v2.mp3",
         "batchId": "sv-rhyme-batch-004",
@@ -796,8 +796,12 @@
         "id": "sv-rhyme-015-v3",
         "batchId": "sv-sentence-batch-006",
         "voice": "sv-SE-HilleviNeural",
-        "status": "reserved-not-started",
-        "auditoryQa": "not-performed"
+        "status": "technical-pass-listening-pending",
+        "auditoryQa": "not-performed",
+        "technicalQa": "pass",
+        "artifactId": 16632139492,
+        "runId": 49010575823,
+        "held": true
       }
     },
     {
@@ -10518,7 +10522,7 @@
         "submittedRawSsmlCodepoints": 202,
         "revisionRawSsmlCodepoints": 249
       },
-      "nextStep": "User reports v2 still sounds like bryga. Hold both original and v2 from delivery; next candidate: standard Swedish HilleviNeural, -10%, test correct short y and long g. Prior Sofie explicit IPA already failed; do not repeat it blindly. Only synthesize after live credit balance and protection verification. No change to source text or fallback.",
+      "nextStep": "Hold Hillevi v3 revision separately for auditory verification; earlier candidates rejected. Do not integrate automatically.",
       "revisionCandidate": {
         "file": "sv-rhyme-215-v2.mp3",
         "batchId": "sv-rhyme-batch-004",
@@ -10534,8 +10538,12 @@
         "id": "sv-rhyme-215-v3",
         "batchId": "sv-sentence-batch-006",
         "voice": "sv-SE-HilleviNeural",
-        "status": "reserved-not-started",
-        "auditoryQa": "not-performed"
+        "status": "technical-pass-listening-pending",
+        "auditoryQa": "not-performed",
+        "technicalQa": "pass",
+        "artifactId": 16632139492,
+        "runId": 49010575823,
+        "held": true
       }
     },
     {
