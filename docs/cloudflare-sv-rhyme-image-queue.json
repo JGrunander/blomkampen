@@ -1598,7 +1598,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Revise rainbow with explicit seven distinct arcs, then verify next provisional unmatched labels against live main and Work. 56 approved; mandatory integration checks and safe window still required.",
+  "nextStep": "Batch 15 ordered, only dispatch once. Reconcile actual artifacts before further orders.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -4136,5 +4136,98 @@
     "approvedCount": 56,
     "zipSHA256": "d2212f59de76f2a96675b0592093a4506a9514f4ff48eea487ccb63dee6bf418",
     "note": "All 56 individual SHA256, RGB, lossless WebP, size and pure-white perimeter verified; five technical pass, four visual pass. No integration or deploy."
+  },
+  "batch15": {
+    "items": [
+      {
+        "id": "rainbow",
+        "word": "regnbåge",
+        "prompt": "one flat child-friendly clean rainbow arch made of EXACTLY SEVEN visibly distinct concentric stripes of equal width: red, orange, yellow, green, bright cyan-blue, dark indigo-blue and violet-purple. Indigo must be dark blue and clearly distinct from bright blue and violet. Seven clean separate color bands, countable, no clouds, no sky, no other objects",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rainbow.webp",
+        "attempts": 2,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "priority": 59,
+        "evidence": "12 Dec: checked main and both Work image directories and PR #697/#698 changed filenames; no exact or obvious alias. Two prior flagged candidates explicitly revised.",
+        "previousRunId": 48937213834,
+        "previousArtifactId": 16600593695
+      },
+      {
+        "id": "school",
+        "word": "skola",
+        "prompt": "one recognizable Swedish elementary school building, welcoming entrance, windows and a simple schoolyard-free facade, no lettering or people",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-school.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "priority": 63,
+        "evidence": "12 Dec: pinned source audit and current main and both Work directories and PR #697/#698 filenames checked, no exact or obvious alias; runtime mapping still pending."
+      },
+      {
+        "id": "sled",
+        "word": "släde",
+        "prompt": "one classic wooden snow sled with two curved runners, side three-quarter view, no rider, no snow background",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sled.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "priority": 64,
+        "evidence": "12 Dec: pinned source audit and current main and both Work directories and PR #697/#698 filenames checked, no exact or obvious alias; runtime mapping still pending."
+      },
+      {
+        "id": "snow",
+        "word": "snö",
+        "prompt": "one small pile of fluffy white snow and a few distinct pale-blue snowflakes above it, delicate blue outlines to separate white snow from white background, no landscape",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-snow.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "priority": 65,
+        "evidence": "12 Dec: pinned source audit and current main and both Work directories and PR #697/#698 filenames checked, no exact or obvious alias; runtime mapping still pending."
+      },
+      {
+        "id": "sunflower",
+        "word": "solros",
+        "prompt": "one whole bright yellow sunflower with a dark brown seed center, green stem and two leaves, no pot",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sunflower.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_visual_qa",
+        "priority": 66,
+        "evidence": "12 Dec: pinned source audit and current main and both Work directories and PR #697/#698 filenames checked, no exact or obvious alias; runtime mapping still pending."
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.75,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.8,
+    "nominalCumulativeUSD": 0.02595,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "workRef": "spraklekar-publicera-ordbilder",
+      "workFoodRef": "spraklekar-gronsaker-och-mat",
+      "note": "Live directories and PR filenames checked; repeat before HTTP."
+    }
   }
 }
