@@ -268,9 +268,21 @@
       "revisionIds": [],
       "reservedCodepoints": 2768,
       "reservedSEK": 2.768,
-      "state": "reserved-not-started",
+      "state": "completed-14-technical-pass",
       "actualBilledSEK": null,
-      "notes": "Seven complete cue/full pairs. Preserve full reservation; no retry; encrypted delivery only. 11 Dec trial evidence still within period, no live billing."
+      "notes": "First run stopped at incorrect queue-count assertion before any HTTP request; corrected one-shot completed. All 14 MP3 SHA256 and complete FFmpeg decode verified; auditory QA not performed. Private manual delivery only, actual billing unknown; preserve reservation.",
+      "runId": 48919210580,
+      "workflowCommit": "01e653da6997053f7f88fd79761c0f7f1cd3f306",
+      "artifactId": 16592571793,
+      "attempted": 14,
+      "attemptedRawCodepoints": 2768,
+      "generated": 14,
+      "technicalPass": 14,
+      "sttRequests": 0,
+      "preflightStopRun": 48919085181,
+      "preflightStopRequests": 0,
+      "encryptedArtifactSHA256": "06ed6ba3e48e3b7c4e30911ea31b923cb45fa5e20d7d7516a32e371070f1e996",
+      "innerZipSHA256": "f709082bb6b4b70243173c68986e280e24fe0ebd9a899ff8e0417c459d0ff1d5"
     }
   ],
   "cumulativeReservedSEK": 99.639,
