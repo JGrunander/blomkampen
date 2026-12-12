@@ -233,5 +233,84 @@
     ],
     "workConflictNote": "Exact path exists on Work branch with different git blob, compare visually and choose before integration; preserve both. No collision with current main."
   },
-  "nextStep": "Remaining reserve USD 0.05, live quota and charges unverified. Reconcile all 13 Work collisions and retain approved 74 candidates. Continue deduplicated Swedish onset/ending inventory, then English only within remaining reserve, no new budget exception, no redispatch batch18. Mandatory integration tests remain blocked, no main writes."
+  "nextStep": "Batch 19 reserves final USD 0.05; no further generation until verified budget headroom or explicit new authorization. Preserve all earlier candidates; integrate only after mandatory checks.",
+  "batch19": {
+    "state": "ordered_single_attempt_no_retry",
+    "limit": 5,
+    "priorReserveUSD": 0.95,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 1,
+    "nominalCumulativeUSD": 0.032524,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "reference": {
+      "runId": 48815690089,
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "items": [
+      {
+        "id": "shower",
+        "word": "dusch",
+        "prompt": "one recognizable household shower head on a short curved pipe with several simple pale blue water streams, no person, no bathtub",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-shower.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+      },
+      {
+        "id": "soap",
+        "word": "tvål",
+        "prompt": "one simple warm pink rectangular bar of soap with rounded edges and a few small bubbles, no package, no text",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-soap.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+      },
+      {
+        "id": "toothbrush",
+        "word": "tandborste",
+        "prompt": "one complete manual toothbrush with blue handle and clearly recognizable compact bristles, no toothpaste or other objects",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-toothbrush.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+      },
+      {
+        "id": "toilet",
+        "word": "toalett",
+        "prompt": "one complete white household toilet with closed tank and open seat and lid, simple side three-quarter view, strong blue-gray contour separating white ceramic from background, no room",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-toilet.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+      },
+      {
+        "id": "bucket",
+        "word": "hink",
+        "prompt": "one complete simple household bucket with a curved carry handle, warm yellow-orange body, no water or other objects",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bucket.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+      }
+    ]
+  }
 }
