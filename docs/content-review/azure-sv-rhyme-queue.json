@@ -773,21 +773,21 @@
         "auditoryQa": "rejected-pronunciation",
         "uploadedPrivate": false
       },
-      "status": "revision-technical-pass-listening-pending",
+      "status": "needs-pronunciation-revision",
       "quota": {
         "estimatedConservativeCharacters": 37,
         "actual": null,
         "submittedRawSsmlCodepoints": 167,
         "revisionRawSsmlCodepoints": 214
       },
-      "nextStep": "Hold pronunciation review; excluded from manual delivery",
+      "nextStep": "User reports v2 still sounds like bryga. Hold both original and v2 from delivery; next candidate: standard Swedish HilleviNeural, -10%, test correct short y and long g. Prior Sofie explicit IPA already failed; do not repeat it blindly. Only synthesize after live credit balance and protection verification. No change to source text or fallback.",
       "revisionCandidate": {
         "file": "sv-rhyme-015-v2.mp3",
         "batchId": "sv-rhyme-batch-004",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "technicalQa": "pass",
-        "auditoryQa": "pending",
+        "auditoryQa": "rejected-pronunciation-user-feedback-2026-12-12",
         "uploadedPrivate": false,
         "artifactId": 16531980636,
         "runId": 48802198516
@@ -10504,21 +10504,21 @@
         "auditoryQa": "rejected-pronunciation",
         "uploadedPrivate": false
       },
-      "status": "revision-technical-pass-listening-pending",
+      "status": "needs-pronunciation-revision",
       "quota": {
         "estimatedConservativeCharacters": 54,
         "actual": null,
         "submittedRawSsmlCodepoints": 202,
         "revisionRawSsmlCodepoints": 249
       },
-      "nextStep": "Hold pronunciation review; excluded from manual delivery",
+      "nextStep": "User reports v2 still sounds like bryga. Hold both original and v2 from delivery; next candidate: standard Swedish HilleviNeural, -10%, test correct short y and long g. Prior Sofie explicit IPA already failed; do not repeat it blindly. Only synthesize after live credit balance and protection verification. No change to source text or fallback.",
       "revisionCandidate": {
         "file": "sv-rhyme-215-v2.mp3",
         "batchId": "sv-rhyme-batch-004",
         "voice": "sv-SE-SofieNeural",
         "rate": "-10%",
         "technicalQa": "pass",
-        "auditoryQa": "pending",
+        "auditoryQa": "rejected-pronunciation-user-feedback-2026-12-12",
         "uploadedPrivate": false,
         "artifactId": 16531980636,
         "runId": 48802198516
@@ -15231,5 +15231,10 @@
     "packagedRhymeFiles": 307,
     "combinedZipSHA256": "d9d95c8b6370d7098234cdff50d0f1bb4c6d34564bef201e74737aa98300a2ef",
     "existingMp3Replacements": 0
+  },
+  "scopeDecision20261212": {
+    "scope": "Swedish and English Språklekar only, Swedish first; no main game or beginner outside Språklekar until explicit approval after clue review",
+    "budget": "Verified remaining protected trial credit only; no own money; no synthesis without verified balance/protection and cost",
+    "manualIntegration": true
   }
 }
