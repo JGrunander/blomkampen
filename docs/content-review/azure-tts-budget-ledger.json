@@ -3,7 +3,7 @@
   "asOf": "2026-12-12",
   "currency": "SEK",
   "totalBudgetSEK": 100,
-  "scope": "All authorized Azure TTS production, not per run. Use trial credits only. No subscription upgrade, no external charges.",
+  "scope": "Swedish then English Språklekar only. Use protected trial credits only. No own money, no upgrade, no external charges. Prior internal ceiling fields are historical, not current authorization.",
   "creditEvidence": {
     "date": "2026-12-11",
     "source": "user-reported Azure portal screenshot",
@@ -287,5 +287,18 @@
   ],
   "cumulativeReservedSEK": 99.639,
   "remainingInternalSEK": 0.361,
-  "policy": "Before any new batch: read all ledger entries, check all pending run artifacts/logs, never retry ambiguous requests, reserve total raw SSML before generating, stop before cumulative 100 SEK; do not treat reservation as actual spend. Recheck trial protection and age of evidence. No STT production calls."
+  "policy": "Before each batch: read ledger and pending artifacts/logs, verify current credit balance, subscription spending limit/protection and applicable price, subtract only earlier commitments not already reflected in balance, reserve conservative batch amount before dispatch; no retries of ambiguous requests; no STT production calls; no own money. Old totalBudgetSEK and remainingInternalSEK retained as historical audit fields for one-shot manifests only, no longer governing authorization. No workflow dispatch with null verified balance.",
+  "currentBudgetDecision": {
+    "date": "2026-12-12",
+    "type": "verified-current-protected-trial-credit",
+    "historicalInternalBudgetSEK": 100,
+    "historicalInternalRemainingSEK": 0.361,
+    "verifiedRemainingTrialCreditSEK": null,
+    "creditProtectionVerified": false,
+    "actualBilledSEK": null,
+    "existingReservationsSEK": 99.639,
+    "availableForNewReservationsSEK": null,
+    "status": "blocked-awaiting-current-credit-balance-protection-and-cost-verification",
+    "note": "Do not double-count earlier reservations if included in verified balance. Reconcile unposted usage before any new reservation. No change to prior reservation entries."
+  }
 }
