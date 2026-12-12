@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   synthesize:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run Azure Swedish sentence batch 005 once within trial credit budget 2026-12-12'
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run Azure Swedish sentence batch 005 once within trial credit budget 2026-12-12 (correct preflight)'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -94,7 +94,7 @@ jobs:
           assert len(ledger['entries'])==13 and all(e['state'].startswith('completed') for e in ledger['entries'][1:-1])
           assert round(sum(e['reservedSEK'] for e in ledger['entries']),3)==99.639
           queue=json.loads(pathlib.Path('docs/content-review/azure-sv-sentence-queue.json').read_text())
-          assert len(queue['entries'])==1364 and {e['id'] for e in queue['entries'] if e['status']=='reserved-not-started'}=={e['id'] for e in entries}
+          assert len(queue['entries'])==1264 and {e['id'] for e in queue['entries'] if e['status']=='reserved-not-started'}=={e['id'] for e in entries}
           out=pathlib.Path('sentence-delivery')
           out.mkdir()
           (out/'mp3').mkdir()
