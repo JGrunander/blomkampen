@@ -191,7 +191,8 @@ for (const entry of bank.entries) {
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
 const {applyPublishedClueRevisions} = require('./review-existing-content.cjs');
 const launchClueRevisions = require('../content/source/launch-sv-clue-revisions.json');
-applyPublishedClueRevisions(bank, launchClueRevisions);
+const {equivalentEntry,sameExercise}=loadTS('src/content/exercises.ts');
+applyPublishedClueRevisions(bank, launchClueRevisions, equivalentEntry);
 assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
@@ -211,7 +212,6 @@ const entries=bank.entries.filter(e=>e.reviewStatus==='published').map(({reviewN
 // Canonical peers already supply native clues through exerciseHint. Avoid shipping
 // the identical eight translations on every peer; retain all independent clues
 // for legacy variants and language-specific grammar exercises.
-const {sameExercise}=loadTS('src/content/exercises.ts');
 const byConcept=new Map();
 for(const e of entries){if(!byConcept.has(e.conceptId))byConcept.set(e.conceptId,[]);byConcept.get(e.conceptId).push(e);}
 for(const e of entries){
