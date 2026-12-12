@@ -187,11 +187,12 @@ for (const entry of bank.entries) {
  if (entry.language === 'sv') Object.assign(entry, clues);
  else entry.hintTranslations = { ...entry.hintTranslations, sv: clues };
 }
+// The Icelandic draft validator checks the historical vocabulary references.
+require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
 const {applyPublishedClueRevisions} = require('./review-existing-content.cjs');
 const launchClueRevisions = require('../content/source/launch-sv-clue-revisions.json');
 applyPublishedClueRevisions(bank, launchClueRevisions);
 assertValid(bank);
-require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
