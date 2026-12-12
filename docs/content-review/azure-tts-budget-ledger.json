@@ -2,7 +2,7 @@
   "version": 1,
   "asOf": "2026-12-12",
   "currency": "SEK",
-  "totalBudgetSEK": 100,
+  "totalBudgetSEK": 2047.01,
   "scope": "Swedish then English Språklekar only. Use protected trial credits only. No own money, no upgrade, no external charges. Prior internal ceiling fields are historical, not current authorization.",
   "creditEvidence": {
     "date": "2026-12-11",
@@ -15,7 +15,7 @@
     "protectionDocumentation": "https://learn.microsoft.com/en-us/azure/billing/billing-spending-limit"
   },
   "reservationRateSEKPerMillionRawSSMLCodepoints": 1000,
-  "rateNote": "Conservative internal planning ceiling, not the actual Azure tariff; standard prebuilt Sofie only. All raw SSML reserved, including markup and any future retries. Stop if credit protection no longer supported.",
+  "rateNote": "Conservative 1000 SEK per million raw SSML codepoints for standard prebuilt Sofie/Hillevi; not measured tariff. No HD/custom voices. Historical documented protected trial credit only; no own money.",
   "entries": [
     {
       "id": "sv-listen-pilot-prior",
@@ -283,22 +283,36 @@
       "preflightStopRequests": 0,
       "encryptedArtifactSHA256": "06ed6ba3e48e3b7c4e30911ea31b923cb45fa5e20d7d7516a32e371070f1e996",
       "innerZipSHA256": "f709082bb6b4b70243173c68986e280e24fe0ebd9a899ff8e0417c459d0ff1d5"
+    },
+    {
+      "id": "sv-sentence-batch-006",
+      "pr": 713,
+      "manifestBlob": "0e321c5a6e3f993de3dfdf24f2586fe2e02be4e7",
+      "expectedUniqueFiles": 100,
+      "newUniqueIds": 98,
+      "revisionIds": [
+        "sv-rhyme-015-v3",
+        "sv-rhyme-215-v3"
+      ],
+      "reservedCodepoints": 20203,
+      "reservedSEK": 20.203,
+      "state": "reserved-not-started",
+      "actualBilledSEK": null,
+      "notes": "Latest 12 Dec user decision; no live balance. Full reservation includes raw SSML markup; two Hillevi revisions held separately, no automatic integration."
     }
   ],
-  "cumulativeReservedSEK": 99.639,
-  "remainingInternalSEK": 0.361,
-  "policy": "Before each batch: read ledger and pending artifacts/logs, verify current credit balance, subscription spending limit/protection and applicable price, subtract only earlier commitments not already reflected in balance, reserve conservative batch amount before dispatch; no retries of ambiguous requests; no STT production calls; no own money. Old totalBudgetSEK and remainingInternalSEK retained as historical audit fields for one-shot manifests only, no longer governing authorization. No workflow dispatch with null verified balance.",
+  "cumulativeReservedSEK": 119.842,
+  "remainingInternalSEK": 1927.168,
+  "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
     "date": "2026-12-12",
-    "type": "verified-current-protected-trial-credit",
-    "historicalInternalBudgetSEK": 100,
-    "historicalInternalRemainingSEK": 0.361,
-    "verifiedRemainingTrialCreditSEK": null,
-    "creditProtectionVerified": false,
+    "type": "documented-protected-trial-credit-conservative-ledger",
+    "documentedTrialCreditSEK": 2047.01,
+    "creditEvidenceDate": "2026-12-11",
+    "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "existingReservationsSEK": 99.639,
-    "availableForNewReservationsSEK": null,
-    "status": "blocked-awaiting-current-credit-balance-protection-and-cost-verification",
-    "note": "Do not double-count earlier reservations if included in verified balance. Reconcile unposted usage before any new reservation. No change to prior reservation entries."
+    "estimatedUnreservedSEK": 1927.168,
+    "status": "authorized-reserved-pending-one-shot",
+    "noOwnMoney": true
   }
 }

@@ -37,9 +37,9 @@
     "requireVerifiedFreeQuotaBeforeEveryBatch": false,
     "noRetriesWithoutFreshBudget": true,
     "estimate": "Conservative planning only: Unicode codepoints plus 31 prosody markup characters per candidate; exact submitted SSML and current billing rules must be verified before an actual batch.",
-    "totalBudgetSEK": 100,
-    "cumulativeReservedSEK": 99.639,
-    "remainingInternalSEK": 0.361,
+    "totalBudgetSEK": 2047.01,
+    "cumulativeReservedSEK": 119.842,
+    "remainingInternalSEK": 1927.168,
     "actualBilledSEK": null,
     "ledger": "docs/content-review/azure-tts-budget-ledger.json"
   },
@@ -791,6 +791,13 @@
         "uploadedPrivate": false,
         "artifactId": 16531980636,
         "runId": 48802198516
+      },
+      "pendingRevision": {
+        "id": "sv-rhyme-015-v3",
+        "batchId": "sv-sentence-batch-006",
+        "voice": "sv-SE-HilleviNeural",
+        "status": "reserved-not-started",
+        "auditoryQa": "not-performed"
       }
     },
     {
@@ -10522,6 +10529,13 @@
         "uploadedPrivate": false,
         "artifactId": 16531980636,
         "runId": 48802198516
+      },
+      "pendingRevision": {
+        "id": "sv-rhyme-215-v3",
+        "batchId": "sv-sentence-batch-006",
+        "voice": "sv-SE-HilleviNeural",
+        "status": "reserved-not-started",
+        "auditoryQa": "not-performed"
       }
     },
     {
@@ -15234,7 +15248,7 @@
   },
   "scopeDecision20261212": {
     "scope": "Swedish and English Språklekar only, Swedish first; no main game or beginner outside Språklekar until explicit approval after clue review",
-    "budget": "Verified remaining protected trial credit only; no own money; no synthesis without verified balance/protection and cost",
+    "budget": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
     "manualIntegration": true
   }
 }
