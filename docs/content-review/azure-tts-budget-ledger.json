@@ -319,13 +319,36 @@
       "revisionIds": [],
       "reservedCodepoints": 20288,
       "reservedSEK": 20.288,
+      "state": "completed-100-technical-pass",
+      "actualBilledSEK": null,
+      "notes": "Actual job success; encrypted artifact decrypted locally, all 100 individual SHA256 and complete FFmpeg decode independently verified. Auditory QA not performed; no automatic import; preserve full reservation.",
+      "runId": 49015805207,
+      "workflowCommit": "6d2f3ae58287475579fcfe8fc7a759829be32d2d",
+      "artifactId": 16633709587,
+      "attempted": 100,
+      "attemptedRawCodepoints": 20288,
+      "generated": 100,
+      "technicalPass": 100,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "7a0103f46385e7afe9fe3f7edff9d94289b5840fcefdf4fe4ff8433c544e3a0e",
+      "innerZipSHA256": "8d7e7b7ee100cdbea58d261d359583c5b3ae36b01157d0b7b79f132df19ab199"
+    },
+    {
+      "id": "sv-sentence-batch-008",
+      "pr": 713,
+      "manifestBlob": "07dda38a0855373cb5414e4ae06c8cc7c60145bc",
+      "expectedUniqueFiles": 100,
+      "newUniqueIds": 100,
+      "revisionIds": [],
+      "reservedCodepoints": 20312,
+      "reservedSEK": 20.312,
       "state": "reserved-not-started",
       "actualBilledSEK": null,
       "notes": "Documented protected trial evidence; no live billing; reserve all raw SSML. No retries, no own money."
     }
   ],
-  "cumulativeReservedSEK": 140.13,
-  "remainingInternalSEK": 1906.88,
+  "cumulativeReservedSEK": 160.442,
+  "remainingInternalSEK": 1886.568,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
     "date": "2026-12-12",
@@ -334,7 +357,7 @@
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1906.88,
+    "estimatedUnreservedSEK": 1886.568,
     "status": "authorized-reserved-pending-one-shot",
     "noOwnMoney": true
   }
