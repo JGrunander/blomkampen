@@ -211,10 +211,10 @@
     "revisionIds": []
   },
   "handoff": {
-    "approvedCount": 74,
-    "zipSHA256": "b52a6ff9e4613cb66e4e97bd053473ad5deff0fdead1c59de84aaf00a2c0975c",
-    "fileName": "blomkampen-cloudflare-74-godkanda.zip",
-    "verifiedIds": 74,
+    "approvedCount": 79,
+    "zipSHA256": "475717745ecaf41e85addb8de456f418e4ecc6f06f620a7c0f2cfdbcd7fe714f",
+    "fileName": "blomkampen-cloudflare-79-godkanda.zip",
+    "verifiedIds": 79,
     "integrated": 0,
     "workPathConflicts": [
       "hat",
@@ -233,9 +233,9 @@
     ],
     "workConflictNote": "Exact path exists on Work branch with different git blob, compare visually and choose before integration; preserve both. No collision with current main."
   },
-  "nextStep": "Batch 19 reserves final USD 0.05; no further generation until verified budget headroom or explicit new authorization. Preserve all earlier candidates; integrate only after mandatory checks.",
+  "nextStep": "Global conservative reserve exhausted (USD 1/1); actual billing and quota unverified. Stop external generation pending verified headroom or explicit new authorization. Preserve 79 approved candidates; compare 13 Work conflicts; continue nonbillable inventory, mapping, tests and integration in safe window. No main changes or schedule change.",
   "batch19": {
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_5_qa_pass",
     "limit": 5,
     "priorReserveUSD": 0.95,
     "additionalReserveUSD": 0.05,
@@ -256,61 +256,155 @@
         "word": "dusch",
         "prompt": "one recognizable household shower head on a short curved pipe with several simple pale blue water streams, no person, no bathtub",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-shower.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept.",
+        "runId": 48964310631,
+        "artifactId": 16612676003,
+        "artifactFile": "spraklekar-shower.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable shower head and blue water streams; no other object.",
+          "sha256": "130e2620f5487b644cc0b5f710324bfcfae59c675097aea39befba40e144a331",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       },
       {
         "id": "soap",
         "word": "tvål",
         "prompt": "one simple warm pink rectangular bar of soap with rounded edges and a few small bubbles, no package, no text",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-soap.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept.",
+        "runId": 48964310631,
+        "artifactId": 16612676003,
+        "artifactFile": "spraklekar-soap.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable pink bar of soap; surface droplets instead of foam bubbles accepted.",
+          "sha256": "7d791a122df0f1ab9da968bfd3fe361c5a44c964734492ae132886c3e2fa8c35",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       },
       {
         "id": "toothbrush",
         "word": "tandborste",
         "prompt": "one complete manual toothbrush with blue handle and clearly recognizable compact bristles, no toothpaste or other objects",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-toothbrush.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept.",
+        "runId": 48964310631,
+        "artifactId": 16612676003,
+        "artifactFile": "spraklekar-toothbrush.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Complete blue manual toothbrush and distinct bristles.",
+          "sha256": "f80dfc06b1038a12b247ccee50a0efc6e43685b75d94def60299a8bf5c775835",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       },
       {
         "id": "toilet",
         "word": "toalett",
         "prompt": "one complete white household toilet with closed tank and open seat and lid, simple side three-quarter view, strong blue-gray contour separating white ceramic from background, no room",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-toilet.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept.",
+        "runId": 48964310631,
+        "artifactId": 16612676003,
+        "artifactFile": "spraklekar-toilet.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable white toilet with visible bowl and cistern; lid not separately depicted, accepted.",
+          "sha256": "000de9b043f3aeaaea5eae1c5a17a54b8a2aac3f58dc1414812f9beb6bc61d40",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       },
       {
         "id": "bucket",
         "word": "hink",
         "prompt": "one complete simple household bucket with a curved carry handle, warm yellow-orange body, no water or other objects",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bucket.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
-        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept."
+        "evidence": "Active base picture word in swedishSoundPlayWords.ts; exact sprite labels, override, prior queue and main/Work paths checked; no existing matching concept.",
+        "runId": 48964310631,
+        "artifactId": 16612676003,
+        "artifactFile": "spraklekar-bucket.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Complete warm yellow bucket, visible handle.",
+          "sha256": "60f7976dbd1a817d89078b69a377fda0ea8e9c53e568d016403bf87e2986e967",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       }
-    ]
+    ],
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "runId": 48964310631,
+    "artifactId": 16612676003,
+    "artifactZipSHA256": "ff32fbb2529fbf99d3e3239eb14304a87e9bec4e2055b7ae9a414d2e3a54bb2f",
+    "artifactExpires": "2027-01-11T10:39:55Z",
+    "approvedIds": [
+      "shower",
+      "soap",
+      "toothbrush",
+      "toilet",
+      "bucket"
+    ],
+    "revisionIds": []
   }
 }
