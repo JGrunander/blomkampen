@@ -80,9 +80,9 @@ export function cancelSpeech(): void {
   }
 }
 
-function loadVoices(language: GameLanguage, text: string): Promise<void> {
+function loadVoices(language: GameLanguage, text: string, allowedVoiceLocales?: readonly string[]): Promise<void> {
   const synth = window.speechSynthesis;
-  if (getBestVoice(language, text)) return Promise.resolve();
+  if (allowedVoiceLocales?.length === 0 || getBestVoice(language, text, [], allowedVoiceLocales)) return Promise.resolve();
   return new Promise((resolve) => {
     const finish = () => {
       clearTimeout(timer);
@@ -90,7 +90,7 @@ function loadVoices(language: GameLanguage, text: string): Promise<void> {
       resolve();
     };
     const changed = () => {
-      if (getBestVoice(language, text)) finish();
+      if (getBestVoice(language, text, [], allowedVoiceLocales)) finish();
     };
     const timer = setTimeout(finish, 1200);
     synth.addEventListener("voiceschanged", changed);
@@ -98,7 +98,12 @@ function loadVoices(language: GameLanguage, text: string): Promise<void> {
   });
 }
 
-export function getBestVoice(language: GameLanguage, text = "", excluded: SpeechSynthesisVoice[] = []): SpeechSynthesisVoice | null {
+export function getBestVoice(
+  language: GameLanguage,
+  text = "",
+  excluded: SpeechSynthesisVoice[] = [],
+  allowedVoiceLocales?: readonly string[],
+): SpeechSynthesisVoice | null {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
   const voices = window.speechSynthesis.getVoices();
   if (voices.length === 0) return null;
@@ -107,6 +112,7 @@ export function getBestVoice(language: GameLanguage, text = "", excluded: Speech
   const langTags = language === "sr"
     ? (cyrillic ? ["sr-Cyrl-RS", "sr-RS", "sr"] : ["sr-Latn-RS", "sr-RS", "sr"])
     : LANG_TAGS[language];
+  const allowed = allowedVoiceLocales && new Set(allowedVoiceLocales.map(locale => locale.replace(/_/g, "-").toLowerCase()));
   let bestVoice: SpeechSynthesisVoice | null = null;
   let bestScore = -1;
 
@@ -114,6 +120,7 @@ export function getBestVoice(language: GameLanguage, text = "", excluded: Speech
     if (excluded.includes(voice)) continue;
     if (typeof navigator !== "undefined" && navigator.onLine === false && !voice.localService) continue;
     const tag = voice.lang.replace(/_/g, "-").toLowerCase();
+    if (allowed && !allowed.has(tag)) continue;
     // Never explicitly select a Serbian voice for the opposite writing system.
     if (language === "sr" && ((cyrillic && tag.includes("-latn")) || (!cyrillic && tag.includes("-cyrl")))) continue;
     const score = scoreVoice(voice, langTags);
@@ -137,7 +144,13 @@ export function getLangTag(language: GameLanguage): string {
 export async function speakText(
   text: string,
   language: GameLanguage,
-  options?: { rate?: number; pitch?: number; volume?: number }
+  options?: {
+    rate?: number;
+    pitch?: number;
+    volume?: number;
+    allowedVoiceLocales?: readonly string[];
+    notifyMissingVoice?: boolean;
+  }
 ): Promise<SpeechResult> {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return "unavailable";
   text = text.normalize("NFC").trim();
@@ -149,12 +162,15 @@ export async function speakText(
   if (isAudioMuted()) return "cancelled";
 
   // Ensure voices are loaded
-  await loadVoices(language, text);
+  const allowedVoiceLocales = options?.allowedVoiceLocales;
+  await loadVoices(language, text, allowedVoiceLocales);
   if (requestId !== speechRequestId || isAudioMuted()) return "cancelled";
 
-  const voice = getBestVoice(language, text);
+  const voice = getBestVoice(language, text, [], allowedVoiceLocales);
   if (!voice) {
-    toast.info(MISSING_VOICE[language], { id: "speech-voice-unavailable" });
+    if (options?.notifyMissingVoice !== false) {
+      toast.info(MISSING_VOICE[language], { id: "speech-voice-unavailable" });
+    }
     return "unavailable";
   }
 
@@ -179,7 +195,7 @@ export async function speakText(
       if (requestId !== speechRequestId || isAudioMuted()) { finish("cancelled"); return; }
       // Retry once with another matching voice only if no speech has begun.
       if (!started && !retried && ["network", "voice-unavailable", "synthesis-unavailable", "synthesis-failed"].includes(event.error)) {
-        const fallback = getBestVoice(language, text, [selectedVoice]);
+        const fallback = getBestVoice(language, text, [selectedVoice], allowedVoiceLocales);
         if (fallback) { startVoice(fallback, true); return; }
       }
       finish(event.error === "canceled" || event.error === "interrupted" ? "cancelled" : "error");
