@@ -1,8 +1,6 @@
 name: ElevenLabs SFX-SV-006A isolated production
 on:
-  push:
-    branches: [audio/elevenlabs-commercial-preview]
-    paths: ['.github/workflows/elevenlabs-cow-integrated-review.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -10,7 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   generate:
-    if: github.ref == 'refs/heads/audio/elevenlabs-commercial-preview' && github.run_attempt == 1
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
