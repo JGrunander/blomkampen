@@ -33,7 +33,7 @@
     "noRetries": true
   },
   "batch18": {
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_5_qa_pass_one_local_revision",
     "limit": 5,
     "priorReserveUSD": 0.9,
     "additionalReserveUSD": 0.05,
@@ -54,56 +54,184 @@
         "word": "fönster",
         "prompt": "one complete four-pane rectangular house window with simple wooden frame, glass panes, no outdoor scene",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-window.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_safe_window"
+        "integration": "pending_safe_window",
+        "runId": 48958869699,
+        "artifactId": 16610397594,
+        "artifactFile": "spraklekar-window.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable complete four-pane window.",
+          "sha256": "c61035c33b69fabc44803963f42bdb418c8d3a169a737210c2462723806177bf",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       },
       {
         "id": "bed",
         "word": "säng",
         "prompt": "one complete single bed, pillow and warm-colored blanket, visible bed frame, no person",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bed.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_safe_window"
+        "integration": "pending_safe_window",
+        "runId": 48958869699,
+        "artifactId": 16610397594,
+        "artifactFile": "spraklekar-bed.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Complete single bed with pillow and blanket.",
+          "sha256": "a7f4eb51993b1fbdcce2af9ffa49950bdeea7c6d9e668692e1fae73a2950be06",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       },
       {
         "id": "sofa",
         "word": "soffa",
         "prompt": "one comfortable two-seat upholstered sofa, warm muted orange color, complete shape",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sofa.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_safe_window"
+        "integration": "pending_safe_window",
+        "runId": 48958869699,
+        "artifactId": 16610397594,
+        "artifactFile": "spraklekar-sofa.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Warm complete two-seat sofa.",
+          "sha256": "db0cd9b0b238f427c92ce9b587734cd3dc507eff4231df9ee1d05bf21c28e5f9",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       },
       {
         "id": "mirror",
         "word": "spegel",
         "prompt": "one upright oval framed household mirror with simple pale reflective glass, no person or reflected scenery",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mirror.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_safe_window"
+        "integration": "pending_safe_window",
+        "runId": 48958869699,
+        "artifactId": 16610397594,
+        "artifactFile": "spraklekar-mirror.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable framed oval mirror.",
+          "sha256": "da829a201cc404cf52b2934850259d41472b5961611bf0c826bf9caac0adc45b",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true
+        }
       },
       {
         "id": "bathtub",
         "word": "badkar",
         "prompt": "one complete freestanding white bathtub with warm accent rim, simple feet, no person, no water outside",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-bathtub.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_safe_window"
+        "integration": "pending_safe_window",
+        "runId": 48958869699,
+        "artifactId": 16610397594,
+        "artifactFile": "spraklekar-bathtub.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Original generated raw PNG was visually correct; pipeline near-white cleanup eroded the tub. Reprocessed raw locally with tighter threshold, visually verified; no further inference.",
+          "sha256": "91e8d0a11229d39c07e1dacfde1c99293c3f05554e8fbc486889d6b131cdd622",
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "sha256Verified": true,
+          "revision": {
+            "originalCandidateSHA256": "6eed6659dad478848d3fd106402f21894b90755a2aba6330de18b34900b469e3",
+            "rawFile": "bathtub-raw.png",
+            "rawSHA256": "82535f84ac7fdc81d15929261b1f85e1a63f654f5522cfa1eb4ddd1743a90e68",
+            "method": "RGB resize 384x384 LANCZOS; flood fill connected to perimeter where min RGB >=250 and max-min <=5, set white; save lossless WebP",
+            "pillow": "11.3.0 runner raw; local Pillow version to be confirmed if exact byte reconstruction is needed",
+            "revisedLocally": true,
+            "noNewInference": true,
+            "deliveryFile": "blomkampen-cloudflare-74-godkanda.zip"
+          }
+        }
       }
-    ]
-  }
+    ],
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "runId": 48958869699,
+    "artifactId": 16610397594,
+    "artifactZipSHA256": "c074f93935de931f1a6bb6de89fb1da86e9e0351be6bcabd18d3a8e6a372855b",
+    "artifactExpires": "2027-01-11T09:40:07Z",
+    "approvedIds": [
+      "window",
+      "bed",
+      "sofa",
+      "mirror",
+      "bathtub"
+    ],
+    "revisionIds": []
+  },
+  "handoff": {
+    "approvedCount": 74,
+    "zipSHA256": "b52a6ff9e4613cb66e4e97bd053473ad5deff0fdead1c59de84aaf00a2c0975c",
+    "fileName": "blomkampen-cloudflare-74-godkanda.zip",
+    "verifiedIds": 74,
+    "integrated": 0,
+    "workPathConflicts": [
+      "hat",
+      "chair",
+      "car",
+      "sun",
+      "house",
+      "cake",
+      "milk",
+      "tomato",
+      "waffle",
+      "onion",
+      "cheese",
+      "bread",
+      "ice-cream"
+    ],
+    "workConflictNote": "Exact path exists on Work branch with different git blob, compare visually and choose before integration; preserve both. No collision with current main."
+  },
+  "nextStep": "Remaining reserve USD 0.05, live quota and charges unverified. Reconcile all 13 Work collisions and retain approved 74 candidates. Continue deduplicated Swedish onset/ending inventory, then English only within remaining reserve, no new budget exception, no redispatch batch18. Mandatory integration tests remain blocked, no main writes."
 }
