@@ -3554,5 +3554,96 @@
     "approvedCount": 44,
     "zipSHA256": "5da8a1ae68e53c1eb67456521d503a352fad935117ff8aab5c3067cde686403e",
     "note": "All 44 actual file hashes, opaque RGB, 384x384 lossless WebP and white perimeters reverified; no integration or deployment."
+  },
+  "batch12": {
+    "items": [
+      {
+        "id": "helicopter",
+        "word": "helikopter",
+        "prompt": "one recognizable small red civilian helicopter with cockpit, landing skids, clearly visible main rotor and tail rotor, complete aircraft, no scenery",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-helicopter.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "priority": 48,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      },
+      {
+        "id": "ice-cube",
+        "word": "isbit",
+        "prompt": "one single translucent pale blue ice cube with softly rounded corners and clear blue edges, not a glass or gemstone, no water or extra ice cubes",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ice-cube.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "priority": 49,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      },
+      {
+        "id": "basket",
+        "word": "korg",
+        "prompt": "one empty woven wicker basket with a curved carrying handle, complete single basket, no contents",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-basket.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "priority": 50,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      },
+      {
+        "id": "sausage",
+        "word": "korv",
+        "prompt": "one simple curved cooked sausage with a warm reddish brown color and recognizable rounded ends, no bread or plate",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sausage.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "priority": 51,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      },
+      {
+        "id": "ruler",
+        "word": "linjal",
+        "prompt": "one straight yellow wooden school ruler with visible evenly spaced small measurement tick marks, no text or numbers, entire ruler visible, no pencil",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ruler.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_generation",
+        "priority": 52,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.6,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.65,
+    "nominalCumulativeUSD": 0.02076,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "live main exact candidate paths checked",
+      "workRef": "spraklekar-publicera-ordbilder",
+      "workFoodRef": "spraklekar-gronsaker-och-mat",
+      "note": "Both PR filename sets checked; no exact or obvious semantic alias for five selected labels. Repeat live branch checks before HTTP."
+    }
   }
 }
