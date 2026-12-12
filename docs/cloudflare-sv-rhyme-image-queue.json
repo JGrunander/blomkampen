@@ -3744,5 +3744,97 @@
     "approvedCount": 49,
     "zipSHA256": "894b6b23308745dda6b7292b4c8bed09b064101eaebd0ea9a0c36783543a0f13",
     "note": "Actual all 49 files individually reverified for SHA256, RGB opacity, lossless 384x384 WebP and white perimeters; no integration or deployment."
+  },
+  "batch13": {
+    "branch": "ai/cloudflare-rhyme-batch02-production",
+    "items": [
+      {
+        "id": "mouth",
+        "word": "mun",
+        "prompt": "one friendly simple smiling closed mouth, isolated natural pink lips with clear outline, no face, teeth or tongue",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mouth.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 53,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      },
+      {
+        "id": "trophy",
+        "word": "pokal",
+        "prompt": "one golden winner trophy cup with two handles and a stable pedestal, complete silhouette, no lettering",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-trophy.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 54,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      },
+      {
+        "id": "police-car",
+        "word": "polisbil",
+        "prompt": "one recognizable Swedish-style white police patrol car with blue and yellow side markings and a blue roof light bar, no legible text, complete vehicle, no scenery",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-police-car.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 55,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      },
+      {
+        "id": "rainbow",
+        "word": "regnbåge",
+        "prompt": "one simple colorful arched rainbow with distinct red orange yellow green blue indigo violet bands, no clouds or sun",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rainbow.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 56,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      },
+      {
+        "id": "ring",
+        "word": "ring",
+        "prompt": "one simple gold finger ring with a small clear gemstone, complete loop, no hand or box",
+        "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ring.webp",
+        "attempts": 0,
+        "status": "ordered",
+        "owner": "Cloudflare",
+        "currentRender": "emoji_fallback",
+        "integration": "pending_safe_window",
+        "priority": 57,
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+      }
+    ],
+    "limit": 5,
+    "priorReserveUSD": 0.65,
+    "additionalReserveUSD": 0.05,
+    "cumulativeReserveUSD": 0.7,
+    "nominalCumulativeUSD": 0.02249,
+    "actualChargeUSD": null,
+    "quotaVerified": false,
+    "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "priceChecked": "2026-12-12",
+    "state": "ordered_single_attempt_no_retry",
+    "reference": {
+      "runId": 48815690089,
+      "artifact": "cloudflare-sv-rhyme-batch-02",
+      "file": "spraklekar-book.webp",
+      "sha256": "86e681a0c162736d3ca6501f85fb8850ebe86700981d8b2da89ac01d9e02627f"
+    },
+    "duplicateCheck": {
+      "main": "live main exact candidate paths checked",
+      "workRef": "spraklekar-publicera-ordbilder",
+      "workFoodRef": "spraklekar-gronsaker-och-mat",
+      "note": "Both PR filename sets checked; no exact or obvious semantic alias for five selected labels. Repeat live branch checks before HTTP."
+    }
   }
 }
