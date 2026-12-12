@@ -4,14 +4,14 @@
   "reviewedAt": "2026-12-12T08:24:38.365Z",
   "summary": {
     "checked": 260,
-    "corrected": 179,
-    "texts": 243,
+    "corrected": 178,
+    "texts": 242,
     "linkedRows": null,
-    "notYetReady": 7,
+    "notYetReady": 8,
     "sourceSwedishVocabulary": 1320,
     "openSwedishVocabulary": 1060,
-    "applicablePairs": 172,
-    "applicableTexts": 234
+    "applicablePairs": 170,
+    "applicableTexts": 232
   },
   "verification": {
     "contentResolver": true,
@@ -4583,16 +4583,20 @@
         "legacy-46616d696c6a"
       ],
       "beforePairHash": "01e591cf0758bdf2ffb2be584499140e31facd202a06a08c15772fdbceb3511a",
-      "reviewedPairHash": "eb3e6b3e0da439dad1735dbb50820af9d4846e79a1b6fdf4bd7d394c17be1354",
+      "reviewedPairHash": "01e591cf0758bdf2ffb2be584499140e31facd202a06a08c15772fdbceb3511a",
       "direct": {
-        "text": "En man som är bror till din mamma.",
-        "status": "rättad"
+        "text": "Mammas bror",
+        "status": "granskad"
       },
       "vague": {
         "text": "Hans mamma är också din mammas mamma.",
         "status": "granskad"
       },
-      "note": "Hel mening för uppläsning, och den vaga ger relationen via mormor."
+      "note": "Behåller den korta och entydiga ledtråden ”Mammas bror”. Samma text används i den svenska släktrundan och skiljer mammans sida från pappans. Ordinarie ledtrådsformat tillför slutpunkten.",
+      "integrationStatus": "befintlig ledtråd godkänd",
+      "dependentEntryIds": [
+        "shared.extra.uncle.sv"
+      ]
     },
     {
       "entryId": "legacy.sv.0305",
@@ -5052,7 +5056,13 @@
         "text": "Smala blanka remsor fångar ljuset mellan grenarna.",
         "status": "granskad"
       },
-      "note": "Beskrivningen omfattar fler användningar; den vaga leder till granpynt."
+      "note": "Beskrivningen omfattar fler användningar; den vaga leder till granpynt.",
+      "integrationStatus": "väntar på gemensam granskning av högtidsledtrådar",
+      "dependentEntryIds": [
+        "danish.holiday.scope.1",
+        "extension.fr.sv.0324",
+        "legacy.sv.0324.fi"
+      ]
     },
     {
       "entryId": "legacy.sv.0325",
@@ -6132,6 +6142,26 @@
       ],
       "reason": "Den danska målposten jämförs fält för fält med sitt versionsstyrda källunderlag. Den föreslagna svenska ändringen hade samma effektiva ledtråd i danska spelrundor men skulle lägga till en uttrycklig svensk översättning i den danska posten.",
       "next": "Granska och versionera en explicit svensk stödledtråd för den danska rundan samtidigt med den svenska källrättningen. Bevara danishSemantic132:s exakta kontroll."
+    },
+    {
+      "entryId": "legacy.sv.0324",
+      "conceptId": "legacy.sv.0324",
+      "displayWord": "GLITTER",
+      "previous": {
+        "hint": "Det glänser på granen som dekoration",
+        "vagueHint": "Smala blanka remsor fångar ljuset mellan grenarna."
+      },
+      "reviewed": {
+        "hint": "Små, glittrande bitar eller remsor som man pyntar med.",
+        "vagueHint": "Smala blanka remsor fångar ljuset mellan grenarna."
+      },
+      "dependentEntryIds": [
+        "danish.holiday.scope.1",
+        "extension.fr.sv.0324",
+        "legacy.sv.0324.fi"
+      ],
+      "reason": "Den svenska högtidsposten är ett versionsbundet underlag för danish-124, som skiljer blank dekoration från lösa remsor, pysselglitter och en papperskedja. Den nya bredare texten behöver samordnas med den avgränsningen.",
+      "next": "Granska vad som avses med GLITTER i julkategorin och de länkade ordens ledtrådar innan någon text ändras."
     }
   ],
   "sourceVocabularyByShard": {
@@ -8659,6 +8689,30 @@
         "result": "5 passerade; tidsgräns i engelska Nybörjare på / med global röstnotis och lokal reservtext.",
         "coordination": 679
       }
+    },
+    "latestRegression": {
+      "candidate": "e8b41f1e5cc2426aa20023fe6adfccf202ca6326",
+      "testMerge": "31672ea25afad94dd101413e3c3c9493bff9d76a",
+      "workflow": "https://github.com/JGrunander/blomkampen/actions/runs/48985216108",
+      "job": 150666996858,
+      "baselineArtifact": 16559925933,
+      "candidateArtifact": 16622156307,
+      "totalTests": 14114,
+      "changedResults": 2,
+      "missingResults": 0,
+      "cases": [
+        {
+          "entryId": "legacy.sv.0324",
+          "test": "danishMeaning124.test.ts",
+          "disposition": "Högtidsledtråden behålls i spelet och det svenska förslaget i rättningskön."
+        },
+        {
+          "entryId": "legacy.sv.0304",
+          "test": "sharedVocabulary.test.ts",
+          "disposition": "Den korta ledtråden Mammas bror är godkänd och behålls i båda användningarna."
+        }
+      ],
+      "scopedReproduction": "Samma svenska textavvikelser reproducerades med ledtrådskoden, historiska danska källrader, svensk källbank, verkliga släktalias och ledtrådsformattering."
     }
   },
   "batches": [
