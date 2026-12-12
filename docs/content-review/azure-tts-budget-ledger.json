@@ -258,9 +258,22 @@
       "sttRequests": 0,
       "encryptedArtifactSHA256": "55c494c9557d1cbab474c54f485a798e2efc357f4ac765d51c0c97f64ace284a",
       "innerZipSHA256": "5a7eb3f19293c8dfe42a3f9c8bf886110329a580515f0220baf8cbfb439c641e"
+    },
+    {
+      "id": "sv-sentence-batch-005",
+      "pr": 713,
+      "manifestBlob": "201a297f39ef05dec736479f0f810affb7f9e257",
+      "expectedUniqueFiles": 14,
+      "newUniqueIds": 14,
+      "revisionIds": [],
+      "reservedCodepoints": 2768,
+      "reservedSEK": 2.768,
+      "state": "reserved-not-started",
+      "actualBilledSEK": null,
+      "notes": "Seven complete cue/full pairs. Preserve full reservation; no retry; encrypted delivery only. 11 Dec trial evidence still within period, no live billing."
     }
   ],
-  "cumulativeReservedSEK": 96.871,
-  "remainingInternalSEK": 3.129,
+  "cumulativeReservedSEK": 99.639,
+  "remainingInternalSEK": 0.361,
   "policy": "Before any new batch: read all ledger entries, check all pending run artifacts/logs, never retry ambiguous requests, reserve total raw SSML before generating, stop before cumulative 100 SEK; do not treat reservation as actual spend. Recheck trial protection and age of evidence. No STT production calls."
 }
