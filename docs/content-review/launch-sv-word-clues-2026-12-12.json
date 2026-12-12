@@ -7,11 +7,11 @@
     "corrected": 125,
     "texts": 168,
     "linkedRows": null,
-    "notYetReady": 5,
+    "notYetReady": 7,
     "sourceSwedishVocabulary": 1320,
     "openSwedishVocabulary": 1124,
-    "applicablePairs": 120,
-    "applicableTexts": 161
+    "applicablePairs": 118,
+    "applicableTexts": 159
   },
   "verification": {
     "contentResolver": true,
@@ -4423,7 +4423,11 @@
         "text": "Ett litet barn kan sträcka armarna mot henne när hon kommer hem och ropa ett ord med två stavelser.",
         "status": "rättad"
       },
-      "note": "Scen och ordlängd ger stöd utan att använda ordet mor som synonym eller ange rätt bokstäver."
+      "note": "Scen och ordlängd ger stöd utan att använda ordet mor som synonym eller ange rätt bokstäver.",
+      "integrationStatus": "väntar på granskning av låst dansk målpost",
+      "dependentEntryIds": [
+        "danish.family.legacy.sv.0297"
+      ]
     },
     {
       "entryId": "legacy.sv.0298",
@@ -4515,7 +4519,11 @@
         "text": "En pojke säger till dig: ”Vi har samma mamma.” Vilket ord beskriver vem han är för dig?",
         "status": "rättad"
       },
-      "note": "Behåller familjesituationen men gör frågan kortare och lättare att höra."
+      "note": "Behåller familjesituationen men gör frågan kortare och lättare att höra.",
+      "integrationStatus": "väntar på granskning av låst dansk målpost",
+      "dependentEntryIds": [
+        "danish.family.legacy.sv.0301"
+      ]
     }
   ],
   "blockedCorrections": [
@@ -4616,6 +4624,42 @@
       ],
       "reason": "Byggvalideringen kräver samma granskade stödpar på de länkade språkvarianterna. Det befintliga paret används tills ordens stödledtrådar kan bedömas tillsammans.",
       "next": "Granska länkade spelrundor tillsammans med svensk källpost. Tillämpa gemensam ändring bara om stöd fortfarande fungerar för samtliga facit."
+    },
+    {
+      "entryId": "legacy.sv.0297",
+      "conceptId": "legacy.sv.0297",
+      "displayWord": "MAMMA",
+      "previous": {
+        "hint": "En kvinnlig förälder till ett barn.",
+        "vagueHint": "Ett vardagligt namn på den som också kallas mor."
+      },
+      "reviewed": {
+        "hint": "En kvinnlig förälder till ett barn.",
+        "vagueHint": "Ett litet barn kan sträcka armarna mot henne när hon kommer hem och ropa ett ord med två stavelser."
+      },
+      "dependentEntryIds": [
+        "danish.family.legacy.sv.0297"
+      ],
+      "reason": "Den danska målposten jämförs fält för fält med sitt versionsstyrda källunderlag. Den föreslagna svenska ändringen hade samma effektiva ledtråd i danska spelrundor men skulle lägga till en uttrycklig svensk översättning i den danska posten.",
+      "next": "Granska och versionera en explicit svensk stödledtråd för den danska rundan samtidigt med den svenska källrättningen. Bevara danishSemantic132:s exakta kontroll."
+    },
+    {
+      "entryId": "legacy.sv.0301",
+      "conceptId": "legacy.sv.0301",
+      "displayWord": "BROR",
+      "previous": {
+        "hint": "En pojke eller man som delar minst en förälder med dig.",
+        "vagueHint": "En pojke säger: ”Din mamma är också min mamma.” Vad är han till dig?"
+      },
+      "reviewed": {
+        "hint": "En pojke eller man som delar minst en förälder med dig.",
+        "vagueHint": "En pojke säger till dig: ”Vi har samma mamma.” Vilket ord beskriver vem han är för dig?"
+      },
+      "dependentEntryIds": [
+        "danish.family.legacy.sv.0301"
+      ],
+      "reason": "Den danska målposten jämförs fält för fält med sitt versionsstyrda källunderlag. Den föreslagna svenska ändringen hade samma effektiva ledtråd i danska spelrundor men skulle lägga till en uttrycklig svensk översättning i den danska posten.",
+      "next": "Granska och versionera en explicit svensk stödledtråd för den danska rundan samtidigt med den svenska källrättningen. Bevara danishSemantic132:s exakta kontroll."
     }
   ],
   "sourceVocabularyByShard": {
@@ -7170,6 +7214,24 @@
       "scopedSourceRows": 1482,
       "preservedEffectiveCluePairs": 14550,
       "preservedFallbackPins": 259
+    },
+    "regressionFollowup": {
+      "previousCandidate": "6e315b9db2c81e8b4aa9c942fe8205c98fdee330",
+      "testMerge": "66c9fd4c88d022f8cbcd6c546661b1d009a2ce94",
+      "workflow": "https://github.com/JGrunander/blomkampen/actions/runs/48973686046",
+      "job": 150630059779,
+      "baselineArtifact": 16559925933,
+      "candidateArtifact": 16616668187,
+      "comparedTests": 14114,
+      "previousUnchangedFailures": 147,
+      "changedResults": 2,
+      "missingResults": 0,
+      "affectedTestFile": "src/test/danishSemantic132.test.ts",
+      "inactiveSwedishPairs": [
+        "legacy.sv.0297",
+        "legacy.sv.0301"
+      ],
+      "scopedReproduction": "Båda ursprungliga danska bankposterna är djupt lika sina källrader efter att de två svenska förslagen tagits ur den aktiva listan. Den föregående revisionen kunde reproduceras som ett extra hintTranslations.sv-fält på vardera dansk post trots identisk speltext."
     }
   },
   "batches": [
