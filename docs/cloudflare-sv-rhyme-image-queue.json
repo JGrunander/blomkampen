@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "49_approved_pending_integration",
+  "status": "52_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -1598,7 +1598,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Verify remaining provisional unmatched labels against live main and Work #697/#698 before generation. 49 QA approved; no repeats of batch12. Main integration requires mandatory checks and safe window.",
+  "nextStep": "Revise police car and rainbow, verify next three provisional unmatched labels against live main and Work. 52 QA approved; no repeats of approved material. Main integration requires mandatory checks and safe window.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2537,12 +2537,12 @@
     "sourceRows": 1089,
     "distinctOptionWords": 152,
     "counts": {
-      "cloudflare_qa_pass_pending_integration": 49,
+      "cloudflare_qa_pass_pending_integration": 52,
       "main_named_matches": 11,
       "work_named_matches_including_pig_and_earthworm": 59,
       "work_specific_background_corrections": 3,
       "existing_sprite_review": 3,
-      "unmatched_before_semantic_audit": 20,
+      "unmatched_before_semantic_audit": 17,
       "work_reuse_exclusions_since_batch10": 7
     },
     "spriteReview": [
@@ -2551,11 +2551,8 @@
       "ånglok"
     ],
     "unmatched": [
-      "mun",
-      "pokal",
       "polisbil",
       "regnbåge",
-      "ring",
       "ris",
       "simbyxor",
       "skog",
@@ -2573,11 +2570,11 @@
       "ö"
     ],
     "prioritizeNext": [
-      "mun",
-      "pokal",
       "polisbil",
       "regnbåge",
-      "ring"
+      "ris",
+      "simbyxor",
+      "skog"
     ],
     "semanticReuseChecks": [
       {
@@ -3753,65 +3750,150 @@
         "word": "mun",
         "prompt": "one friendly simple smiling closed mouth, isolated natural pink lips with clear outline, no face, teeth or tongue",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mouth.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
         "priority": 53,
-        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked.",
+        "runId": 48931704017,
+        "artifactId": 16598890200,
+        "artifactFile": "spraklekar-mouth.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable friendly pink mouth with clear lip contours.",
+          "sha256": "b454c59f02776af6f285ea0ea186e00dc416364abc990ef804fc6c6cc40fa99e",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "trophy",
         "word": "pokal",
         "prompt": "one golden winner trophy cup with two handles and a stable pedestal, complete silhouette, no lettering",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-trophy.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
         "priority": 54,
-        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked.",
+        "runId": 48931704017,
+        "artifactId": 16598890200,
+        "artifactFile": "spraklekar-trophy.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Clear gold trophy with handles and pedestal.",
+          "sha256": "ec29ad7b557224a15873188dd569de98088a619c3d52a8db07da0784ee9f3a7d",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "police-car",
         "word": "polisbil",
         "prompt": "one recognizable Swedish-style white police patrol car with blue and yellow side markings and a blue roof light bar, no legible text, complete vehicle, no scenery",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-police-car.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_flagged",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_safe_window",
+        "integration": "blocked_by_visual_qa",
         "priority": 55,
-        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked.",
+        "runId": 48931704017,
+        "artifactId": 16598890200,
+        "artifactFile": "spraklekar-police-car.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Recognizable police car, but too realistic and complex compared with approved child-friendly illustration style; revise.",
+          "sha256": "77d57cf1f3c56a313854ba5ebc1dbcc62cb5f064465323cde02a1d71e24e6080",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "rainbow",
         "word": "regnbåge",
         "prompt": "one simple colorful arched rainbow with distinct red orange yellow green blue indigo violet bands, no clouds or sun",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-rainbow.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_flagged",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_safe_window",
+        "integration": "blocked_by_visual_qa",
         "priority": 56,
-        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked.",
+        "runId": 48931704017,
+        "artifactId": 16598890200,
+        "artifactFile": "spraklekar-rainbow.webp",
+        "qa": {
+          "verdict": "flag",
+          "note": "Only four distinct color bands visible rather than seven requested; revise.",
+          "sha256": "dbdbd468c23b92b5f4ca9ff55d58abeb1ac60d7b810165f365c3f24e17efe967",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "ring",
         "word": "ring",
         "prompt": "one simple gold finger ring with a small clear gemstone, complete loop, no hand or box",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-ring.webp",
-        "attempts": 0,
-        "status": "ordered",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
         "integration": "pending_safe_window",
         "priority": 57,
-        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked."
+        "evidence": "Provisional unmatched active Swedish rhyme label; exact paths checked absent on main and both Work refs 12 Dec; Work PR changed filenames checked.",
+        "runId": 48931704017,
+        "artifactId": 16598890200,
+        "artifactFile": "spraklekar-ring.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Simple recognizable gold ring with gem.",
+          "sha256": "784cae982dd506f4fb38a929689847039a6ca9443944953aab1512dcab324d8e",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       }
     ],
     "limit": 5,
@@ -3823,7 +3905,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-12",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_3_qa_pass_2_revision",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -3835,6 +3917,27 @@
       "workRef": "spraklekar-publicera-ordbilder",
       "workFoodRef": "spraklekar-gronsaker-och-mat",
       "note": "Both PR filename sets checked; no exact or obvious semantic alias for five selected labels. Repeat live branch checks before HTTP."
-    }
+    },
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "runId": 48931704017,
+    "artifactId": 16598890200,
+    "artifactZipSHA256": "6951a9dab5cb429bead0a9dc1a2f84beedace5af42127fb60a2111d51f63fcca",
+    "artifactExpires": "2027-01-11T04:37:38Z",
+    "approvedIds": [
+      "mouth",
+      "trophy",
+      "ring"
+    ],
+    "revisionIds": [
+      "police-car",
+      "rainbow"
+    ],
+    "note": "Manifest batch label sv-rhyme-12 is inherited typo; actual run, file hashes, seeds, exact queue and artifact identify batch13."
+  },
+  "handoff20261212Batch13": {
+    "approvedCount": 52,
+    "zipSHA256": "3fb53e708ca0cbef8e019a31525a472286dcd570a9787a6a2f5aed9813c65360",
+    "note": "All 52 hashes independently checked. Five new technical passes, three visually approved. No integration or deploy."
   }
 }
