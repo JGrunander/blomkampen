@@ -36,7 +36,7 @@
     "actualChargeUSD": null
   },
   "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
-  "status": "39_approved_pending_integration",
+  "status": "44_approved_pending_integration",
   "items": [
     {
       "id": "hat",
@@ -1035,22 +1035,22 @@
     {
       "id": "glove",
       "word": "handske",
-      "prompt": "one single empty five-finger knitted winter glove seen directly from above, flat palm side, four long upright finger tubes of unequal natural lengths with clear deep gaps between each adjacent tube, and exactly one shorter thumb pointing sideways. Count four fingers and one thumb, no sixth protrusion; clearly visible entire cuff",
+      "prompt": "one single empty yellow gardening glove laid flat, viewed from the palm side, four distinctly separated upright finger tubes and one shorter side thumb; use separate orange tips on each of the four upright fingers to make their count visually explicit, natural glove shape, entire cuff, no hand inside",
       "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
       "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
-      "attempts": 3,
-      "status": "generated_qa_flagged",
+      "attempts": 4,
+      "status": "generated_qa_pass",
       "owner": "Cloudflare",
       "currentRender": "emoji_fallback",
-      "integration": "blocked_by_visual_qa",
+      "integration": "pending_safe_window",
       "priority": 33,
-      "runId": 48914045914,
-      "artifactId": 16589492058,
+      "runId": 48920298105,
+      "artifactId": 16592893256,
       "artifactFile": "spraklekar-glove.webp",
       "qa": {
-        "verdict": "flag",
-        "note": "Four protrusions, three fingers plus thumb; one missing. Do not integrate.",
-        "sha256": "87346189a540b9ef5e0c5a6bf013b634b7cadf579503d93c0d93bb9fd2681a9d",
+        "verdict": "pass",
+        "note": "Four distinct upright fingers plus one side thumb, five in total; recognizable empty gardening glove.",
+        "sha256": "3e913875edab61396585f34671064f4c6d084ba13b07578eed32a1e0521489ec",
         "sha256Verified": true,
         "dimensions": [
           384,
@@ -1090,6 +1090,26 @@
             "verdict": "flag",
             "note": "Four protrusions total (three fingers plus thumb); missing one finger.",
             "sha256": "a45c35b1c7642620953b9bca3ccec39bb2ecfd5f0aa69aefc33afde5a10b9705",
+            "sha256Verified": true,
+            "dimensions": [
+              384,
+              384
+            ],
+            "format": "lossless WebP",
+            "opaque": true,
+            "allEdgesPureWhite": true,
+            "edgeWhiteFraction": 1
+          },
+          "status": "generated_qa_flagged"
+        },
+        {
+          "runId": 48914045914,
+          "artifactId": 16589492058,
+          "artifactFile": "spraklekar-glove.webp",
+          "qa": {
+            "verdict": "flag",
+            "note": "Four protrusions, three fingers plus thumb; one missing. Do not integrate.",
+            "sha256": "87346189a540b9ef5e0c5a6bf013b634b7cadf579503d93c0d93bb9fd2681a9d",
             "sha256Verified": true,
             "dimensions": [
               384,
@@ -1445,6 +1465,126 @@
         "allEdgesPureWhite": true,
         "edgeWhiteFraction": 1
       }
+    },
+    {
+      "id": "candy",
+      "word": "godis",
+      "prompt": "three small clearly recognizable colorful wrapped candies, no package or text",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-candy.webp",
+      "attempts": 1,
+      "status": "generated_qa_pass",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_safe_window",
+      "priority": 44,
+      "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked.",
+      "runId": 48920298105,
+      "artifactId": 16592893256,
+      "artifactFile": "spraklekar-candy.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Three distinct colorful wrapped candies, isolated.",
+        "sha256": "c7339965ac4235eb42088a1d7fbb270fa9c6ccc030fe487be7cee5465bedfeb7",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
+    },
+    {
+      "id": "spruce",
+      "word": "gran",
+      "prompt": "one whole evergreen spruce tree with unmistakable tiered triangular needle branches and a short trunk, no Christmas decoration, no scenery",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-spruce.webp",
+      "attempts": 1,
+      "status": "generated_qa_pass",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_safe_window",
+      "priority": 45,
+      "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked.",
+      "runId": 48920298105,
+      "artifactId": 16592893256,
+      "artifactFile": "spraklekar-spruce.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable spruce, distinct from deciduous tree, no decorations.",
+        "sha256": "b305cf59160c090e8ce4587a97a6a95fe88403bf2054bb971da298c1d157785d",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
+    },
+    {
+      "id": "scarf",
+      "word": "halsduk",
+      "prompt": "one knitted winter scarf with two fringed ends, gently curved to show its length, no person or other clothing",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-scarf.webp",
+      "attempts": 1,
+      "status": "generated_qa_pass",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_safe_window",
+      "priority": 46,
+      "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked.",
+      "runId": 48920298105,
+      "artifactId": 16592893256,
+      "artifactFile": "spraklekar-scarf.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable knitted scarf with two fringed ends, fully visible.",
+        "sha256": "523fd660a910533a48c600aef5d0b9dac41a0da9432f6d935c32cbfe804eba96",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
+    },
+    {
+      "id": "hamburger",
+      "word": "hamburgare",
+      "prompt": "one recognizable hamburger with rounded sesame bun, patty and lettuce, no plate or extras",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-hamburger.webp",
+      "attempts": 1,
+      "status": "generated_qa_pass",
+      "owner": "Cloudflare",
+      "currentRender": "emoji_fallback",
+      "integration": "pending_safe_window",
+      "priority": 47,
+      "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked.",
+      "runId": 48920298105,
+      "artifactId": 16592893256,
+      "artifactFile": "spraklekar-hamburger.webp",
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable sesame bun, patty and lettuce, no extras.",
+        "sha256": "528f01c9339c7e00458a6ece4f3694f40e2af28774a52e41551522479b47ba4a",
+        "sha256Verified": true,
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "edgeWhiteFraction": 1
+      }
     }
   ],
   "batchRun": {
@@ -1458,7 +1598,7 @@
     "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
     "verifiedAttempts": 5
   },
-  "nextStep": "Batch 11 reserved, no redispatch after an uncertain order; seven Work existing concepts excluded from generation.",
+  "nextStep": "Verify remaining provisional unmatched labels against main and Work #697/#698 before generation. 44 QA approved, seven Work reuse exclusions. Do not regenerate glove, candy, spruce, scarf, hamburger. No main integration until mandatory checks pass.",
   "batch02": {
     "branch": "ai/cloudflare-rhyme-batch02-production",
     "items": [
@@ -2397,12 +2537,13 @@
     "sourceRows": 1089,
     "distinctOptionWords": 152,
     "counts": {
-      "cloudflare_qa_pass_pending_integration": 39,
+      "cloudflare_qa_pass_pending_integration": 44,
       "main_named_matches": 11,
       "work_named_matches_including_pig_and_earthworm": 59,
       "work_specific_background_corrections": 3,
       "existing_sprite_review": 3,
-      "unmatched_before_semantic_audit": 37
+      "unmatched_before_semantic_audit": 25,
+      "work_reuse_exclusions_since_batch10": 7
     },
     "spriteReview": [
       "böcker",
@@ -2410,24 +2551,14 @@
       "ånglok"
     ],
     "unmatched": [
-      "godis",
-      "gran",
-      "halsduk",
-      "hamburgare",
-      "handske",
       "helikopter",
       "isbit",
-      "kaka",
       "korg",
       "korv",
       "linjal",
-      "majs",
-      "morot",
       "mun",
-      "paprika",
       "pokal",
       "polisbil",
-      "potatis",
       "regnbåge",
       "ring",
       "ris",
@@ -2439,21 +2570,19 @@
       "solros",
       "spagetti",
       "strumpa",
-      "svamp",
       "tallrik",
       "tand",
       "tekopp",
       "tält",
       "väska",
-      "ägg",
       "ö"
     ],
     "prioritizeNext": [
-      "handske (revision, use a different explicit anatomy strategy after three four/six-finger errors)",
-      "godis",
-      "gran",
-      "halsduk",
-      "hamburgare"
+      "helikopter",
+      "isbit",
+      "korg",
+      "korv",
+      "linjal"
     ],
     "semanticReuseChecks": [
       {
@@ -3176,19 +3305,19 @@
         "prompt": "one single empty yellow gardening glove laid flat, viewed from the palm side, four distinctly separated upright finger tubes and one shorter side thumb; use separate orange tips on each of the four upright fingers to make their count visually explicit, natural glove shape, entire cuff, no hand inside",
         "evidence": "High-priority unmatched option from full Swedish rhyme source audit at c20f8063; recursive main and Work image names and Swedish sprite/override aliases rechecked 2026-12-11",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-glove.webp",
-        "attempts": 3,
-        "status": "revision_planned",
+        "attempts": 4,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "blocked_by_visual_qa",
+        "integration": "pending_safe_window",
         "priority": 33,
-        "runId": 48914045914,
-        "artifactId": 16589492058,
+        "runId": 48920298105,
+        "artifactId": 16592893256,
         "artifactFile": "spraklekar-glove.webp",
         "qa": {
-          "verdict": "flag",
-          "note": "Four protrusions, three fingers plus thumb; one missing. Do not integrate.",
-          "sha256": "87346189a540b9ef5e0c5a6bf013b634b7cadf579503d93c0d93bb9fd2681a9d",
+          "verdict": "pass",
+          "note": "Four distinct upright fingers plus one side thumb, five in total; recognizable empty gardening glove.",
+          "sha256": "3e913875edab61396585f34671064f4c6d084ba13b07578eed32a1e0521489ec",
           "sha256Verified": true,
           "dimensions": [
             384,
@@ -3239,6 +3368,26 @@
               "edgeWhiteFraction": 1
             },
             "status": "generated_qa_flagged"
+          },
+          {
+            "runId": 48914045914,
+            "artifactId": 16589492058,
+            "artifactFile": "spraklekar-glove.webp",
+            "qa": {
+              "verdict": "flag",
+              "note": "Four protrusions, three fingers plus thumb; one missing. Do not integrate.",
+              "sha256": "87346189a540b9ef5e0c5a6bf013b634b7cadf579503d93c0d93bb9fd2681a9d",
+              "sha256Verified": true,
+              "dimensions": [
+                384,
+                384
+              ],
+              "format": "lossless WebP",
+              "opaque": true,
+              "allEdgesPureWhite": true,
+              "edgeWhiteFraction": 1
+            },
+            "status": "generated_qa_flagged"
           }
         ]
       },
@@ -3247,52 +3396,120 @@
         "word": "godis",
         "prompt": "three small clearly recognizable colorful wrapped candies, no package or text",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-candy.webp",
-        "attempts": 0,
-        "status": "new",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
+        "integration": "pending_safe_window",
         "priority": 44,
-        "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked."
+        "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked.",
+        "runId": 48920298105,
+        "artifactId": 16592893256,
+        "artifactFile": "spraklekar-candy.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Three distinct colorful wrapped candies, isolated.",
+          "sha256": "c7339965ac4235eb42088a1d7fbb270fa9c6ccc030fe487be7cee5465bedfeb7",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "spruce",
         "word": "gran",
         "prompt": "one whole evergreen spruce tree with unmistakable tiered triangular needle branches and a short trunk, no Christmas decoration, no scenery",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-spruce.webp",
-        "attempts": 0,
-        "status": "new",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
+        "integration": "pending_safe_window",
         "priority": 45,
-        "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked."
+        "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked.",
+        "runId": 48920298105,
+        "artifactId": 16592893256,
+        "artifactFile": "spraklekar-spruce.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable spruce, distinct from deciduous tree, no decorations.",
+          "sha256": "b305cf59160c090e8ce4587a97a6a95fe88403bf2054bb971da298c1d157785d",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "scarf",
         "word": "halsduk",
         "prompt": "one knitted winter scarf with two fringed ends, gently curved to show its length, no person or other clothing",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-scarf.webp",
-        "attempts": 0,
-        "status": "new",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
+        "integration": "pending_safe_window",
         "priority": 46,
-        "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked."
+        "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked.",
+        "runId": 48920298105,
+        "artifactId": 16592893256,
+        "artifactFile": "spraklekar-scarf.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable knitted scarf with two fringed ends, fully visible.",
+          "sha256": "523fd660a910533a48c600aef5d0b9dac41a0da9432f6d935c32cbfe804eba96",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       },
       {
         "id": "hamburger",
         "word": "hamburgare",
         "prompt": "one recognizable hamburger with rounded sesame bun, patty and lettuce, no plate or extras",
         "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-hamburger.webp",
-        "attempts": 0,
-        "status": "new",
+        "attempts": 1,
+        "status": "generated_qa_pass",
         "owner": "Cloudflare",
         "currentRender": "emoji_fallback",
-        "integration": "pending_generation",
+        "integration": "pending_safe_window",
         "priority": 47,
-        "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked."
+        "evidence": "Full Swedish rhyme source audit at c20f8063; exact main and Work paths checked 12 Dec; #697 and #698 changed filenames and #698 mapping checked.",
+        "runId": 48920298105,
+        "artifactId": 16592893256,
+        "artifactFile": "spraklekar-hamburger.webp",
+        "qa": {
+          "verdict": "pass",
+          "note": "Recognizable sesame bun, patty and lettuce, no extras.",
+          "sha256": "528f01c9339c7e00458a6ece4f3694f40e2af28774a52e41551522479b47ba4a",
+          "sha256Verified": true,
+          "dimensions": [
+            384,
+            384
+          ],
+          "format": "lossless WebP",
+          "opaque": true,
+          "allEdgesPureWhite": true,
+          "edgeWhiteFraction": 1
+        }
       }
     ],
     "limit": 5,
@@ -3304,7 +3521,7 @@
     "quotaVerified": false,
     "priceSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
     "priceChecked": "2026-12-12",
-    "state": "ordered_single_attempt_no_retry",
+    "state": "complete_5_qa_pass",
     "reference": {
       "runId": 48815690089,
       "artifact": "cloudflare-sv-rhyme-batch-02",
@@ -3317,6 +3534,25 @@
       "workCommit": "399878441c46cb6022217b2bfc0492a2846e47e2",
       "workFoodCommit": "9a3fe05a496c1e7581280e4ae6e435aaca812da9",
       "note": "Exact main and Work paths checked; both Work PR changed filenames and #698 mapping reviewed. Recheck all three sources before inference."
-    }
+    },
+    "verifiedAttempts": 5,
+    "doNotRedispatch": true,
+    "runId": 48920298105,
+    "artifactId": 16592893256,
+    "artifactZipSHA256": "ac971871b048b247477b010c53bd618d0f4e770fb191318c91e44f16369e3d3b",
+    "artifactExpires": "2027-01-11T02:38:09Z",
+    "approvedIds": [
+      "glove",
+      "candy",
+      "spruce",
+      "scarf",
+      "hamburger"
+    ],
+    "revisionIds": []
+  },
+  "handoff20261212Batch11": {
+    "approvedCount": 44,
+    "zipSHA256": "5da8a1ae68e53c1eb67456521d503a352fad935117ff8aab5c3067cde686403e",
+    "note": "All 44 actual file hashes, opaque RGB, 384x384 lossless WebP and white perimeters reverified; no integration or deployment."
   }
 }
