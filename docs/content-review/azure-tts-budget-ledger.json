@@ -511,13 +511,35 @@
       "revisionIds": [],
       "reservedCodepoints": 20638,
       "reservedSEK": 20.638,
+      "state": "completed-100-runner-technical-pass-local-pending",
+      "actualBilledSEK": null,
+      "notes": "Actual job success, 100 individual runner technical pass; downloaded encrypted ZIP digest and CRC verified. Independent internal MP3 SHA256/decode pending: original recovery ZIP batch 006 not accessible in current context. Retain full reservation; never resynthesize these IDs.",
+      "runId": 49066563222,
+      "workflowCommit": "0e2c9c989b7d7d4fc07a1f5560eca54c224cb69c",
+      "artifactId": 16655844940,
+      "attempted": 100,
+      "attemptedRawCodepoints": 20638,
+      "generated": 100,
+      "technicalPass": 100,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "03d961ce069f6da57fbc15cf733079d597b35a6ff2dd5714b1850c53bf86491b"
+    },
+    {
+      "id": "sv-sentence-batch-016",
+      "pr": 713,
+      "manifestBlob": "3d9386e1818753995cd43611565f3b594800572d",
+      "expectedUniqueFiles": 100,
+      "newUniqueIds": 100,
+      "revisionIds": [],
+      "reservedCodepoints": 20692,
+      "reservedSEK": 20.692,
       "state": "reserved-not-started",
       "actualBilledSEK": null,
-      "notes": "Independent new IDs only. Excludes unknown outcome and all previous candidates. Protected documented trial per latest user, no live billing assertion."
+      "notes": "Independent new IDs only. Batch 015 confirmed via actual logs and encrypted outer digest; independent local QA outstanding. Fresh public recipient certificate; private recovery ZIP in owner chat only. No own money."
     }
   ],
-  "cumulativeReservedSEK": 284.572,
-  "remainingInternalSEK": 1762.438,
+  "cumulativeReservedSEK": 305.264,
+  "remainingInternalSEK": 1741.746,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
     "date": "2026-12-13",
@@ -526,7 +548,7 @@
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1762.438,
+    "estimatedUnreservedSEK": 1741.746,
     "status": "reserved-not-started",
     "noOwnMoney": true
   }
