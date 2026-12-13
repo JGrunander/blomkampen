@@ -188,6 +188,8 @@ const signAlphabetNextLabels: Record<ContentLanguage, string> = {
 };
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailure, initialMistakeSettingsLocked, initialAllowDifficultyChange, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel, sharedEdition }: HangmanGameProps = {}) => {
+  const launchEdition = window.location.pathname.replace(/\/$/, '') === '/dela/svenska/engelska';
+  const launchLanguage = (value: Language): Language => launchEdition && value !== 'sv' && value !== 'en' ? 'en' : value;
   const hasCustomWords = !!customWords && customWords.length > 0;
   const signAlphabet = { type: 'category', categoryKey: 'Teckenspråk Alfabet' } as const;
   const signCommon = { type: 'category', categoryKey: 'Teckenspråk Vanliga' } as const;
@@ -249,11 +251,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       // URL override (used by /titel-preview iframes): ?lang=sv|en|sr
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
-      if (isContentLanguage(urlLang)) return urlLang;
+      if (isContentLanguage(urlLang)) return launchLanguage(urlLang);
     } catch (error) {
       console.warn("Could not read word language from URL", error);
     }
-    return DEFAULT_LANGUAGE;
+    return launchLanguage(DEFAULT_LANGUAGE);
   });
 
   const [toolActive, setToolActive] = useState(false);
@@ -368,10 +370,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
     fetchGeo().then((country) => {
       if (controller.signal.aborted) return;
-      setStartLanguage(languageForCountry(country));
+      setStartLanguage(launchLanguage(languageForCountry(country)));
       if (urlLangLocked || manualLanguageChoice.current) return;
       const geoLang = country ? languageForCountry(country) : null;
-      const next = geoLang ?? DEFAULT_LANGUAGE;
+      const next = launchLanguage(geoLang ?? DEFAULT_LANGUAGE);
       setLanguage(next);
       if (sharedEdition === 'sound') setSoundPlayMode(next === 'sv' || next === 'en' || next === 'fi' ? 'course' : 'all');
       // Hints follow the same language as the words by default
@@ -485,7 +487,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const [potType, setPotType] = useState<PotType>("terracotta");
   
   // Hint language (separate from game language)
-  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(()=>{if(forcedHintLanguage)return forcedHintLanguage;const support=new URLSearchParams(window.location.search).get('support');return isContentLanguage(support)?support:language;});
+  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(()=>{if(forcedHintLanguage)return forcedHintLanguage;const support=new URLSearchParams(window.location.search).get('support');return isContentLanguage(support)?launchLanguage(support):language;});
   
   const soundPlayEligible = !hasCustomWords && !isSharedCategory;
   const soundPlay = soundPlayEligible && soundPlaySelected;
@@ -1004,6 +1006,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language, nextPilot: IcelandicPilotMode | null = null) => {
+    if (launchEdition && newLanguage !== 'sv' && newLanguage !== 'en') return;
     manualLanguageChoice.current = true;
     setWordLevelNotice(null);
     setPendingWordLevelNotice(null);
@@ -1047,7 +1050,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   }, [difficulty, wordFilter, hintDifficulty, isSharedCategory, pickWord, newWordUndo.clear]);
 
   // The pilot uses reviewed Swedish/Icelandic pairs and the ordinary Swedish UI.
-  const offerPilot = hasIcelandicPilot && !sharedExercise && !soundPlay;
+  const offerPilot = !launchEdition && hasIcelandicPilot && !sharedExercise && !soundPlay;
   const pilotWordChoice = offerPilot ? {
     selected: icelandicWord,
     onSelect: () => handleLanguageChange('sv', icelandicClue ? 'is-is' : 'is-sv'),
@@ -1073,6 +1076,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     onSelect: () => changePilotClue(icelandicWord ? 'is-is' : 'sv-is'),
   } : undefined;
   const handleHintLanguageChange = (next: HintLanguage) => {
+    if (launchEdition && next !== 'sv' && next !== 'en') return;
     if (icelandicWord && next !== 'sv') return;
     if (icelandicClue) changePilotClue(icelandicWord ? 'is-sv' : null);
     setHintLanguage(next);
@@ -1547,8 +1551,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         }} transition={{
           delay: 0.2
         }}>
-              {!hasCustomWords && !signFilter && !soundPlay && <LanguageSelector language={language} icelandic={pilotWordChoice} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value, value === 'sv' && icelandicClue ? 'sv-is' : null); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
-              {!hasCustomWords && soundPlay && <LanguageSelector language={language} onLanguageChange={value => {
+              {!hasCustomWords && !signFilter && !soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} icelandic={pilotWordChoice} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value, value === 'sv' && icelandicClue ? 'sv-is' : null); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
+              {!hasCustomWords && soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} onLanguageChange={value => {
                 setMobileGameSettingsOpen(false);
                 if (value === language) return;
                 handleLanguageChange(value);
@@ -1569,7 +1573,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               {<button type="button" className="inline-flex items-center justify-center gap-1 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#ffa06c] to-[#a63b16] h-12 px-3 sm:h-14 sm:px-4 shrink-0 text-white shadow-[0_4px_8px_#0003]" ref={leftTriggerRef} aria-label={gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} aria-expanded={mobileGameSettingsOpen} onClick={() => { if (sizeMenuOpen) dismissSizeSettings(); else setMobileGameSettingsOpen(v => !v); }}><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" className="h-7 w-7 drop-shadow-[0_1px_1px_#63250e] sm:h-8 sm:w-8" fill="none" stroke="currentColor" strokeWidth="4.25" strokeLinecap="round"><path d="M7 8h18M7 16h18M7 24h18"/></svg><ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 drop-shadow-[0_1px_1px_#63250e] transition-transform sm:h-5 sm:w-5 ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3.5} /></button>}
 </div>
               <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] max-h-[65dvh] overflow-y-auto -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
-{mobileGameSettingsOpen && <GameTools language={language} canTeach={!sharedExercise && !sharedEdition} onActiveChange={setToolActive} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}
+{mobileGameSettingsOpen && <GameTools language={language} canTeach={!sharedExercise} onActiveChange={setToolActive} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}
 {mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} reduced={!!sharedEdition} onSelect={target => {
                 setPracticePickerOpen(false);
                 setMobileGameSettingsOpen(false);
@@ -1722,6 +1726,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           </div>
           {!soundPlay && showHint && displayedHint && (
             <HintLanguageSelector
+              launchEdition={launchEdition}
               available={availableHintLanguages}
               hintLanguage={hintLanguage}
               uiLanguage={language}
