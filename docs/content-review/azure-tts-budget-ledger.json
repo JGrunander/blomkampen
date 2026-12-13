@@ -648,13 +648,36 @@
       "revisionIds": [],
       "reservedCodepoints": 19366,
       "reservedSEK": 19.366,
+      "state": "completed-100-technical-pass",
+      "actualBilledSEK": null,
+      "notes": "100/100 independently SHA256 verified and full FFmpeg decoded; 50 full replays interior silence 1.664–1.715 s; auditory QA pending. No retry or integration; retain full reservation.",
+      "runId": 49098584025,
+      "workflowCommit": "ecac3b3e2b0e2817f1eda5ef727b2d6d5cdd8ebe",
+      "artifactId": 16670420207,
+      "attempted": 100,
+      "attemptedRawCodepoints": 19366,
+      "generated": 100,
+      "technicalPass": 100,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "d47e1d9dfc973ede9cf1e54f90924bfb2533e7024e40857b00c57d1b78856287",
+      "innerZipSHA256": "c819557ba7e2699986450d83581d4ae33fa552514cadb64a92f1e5b5489914d9"
+    },
+    {
+      "id": "sv-syllable-batch-005",
+      "pr": 713,
+      "manifestBlob": "f5e1d41d5bd3b713681542cde42fddf52f4326d7",
+      "expectedUniqueFiles": 100,
+      "newUniqueIds": 100,
+      "revisionIds": [],
+      "reservedCodepoints": 19433,
+      "reservedSEK": 19.433,
       "state": "reserved-not-started",
       "actualBilledSEK": null,
       "notes": "100 never-attempted Swedish syllable playback texts; prior reuses and risk word brygga excluded; protected trial; existing owner recipient certificate; no retries."
     }
   ],
-  "cumulativeReservedSEK": 394.361,
-  "remainingInternalSEK": 1652.649,
+  "cumulativeReservedSEK": 413.794,
+  "remainingInternalSEK": 1633.216,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
     "date": "2026-12-13",
@@ -663,7 +686,7 @@
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1652.649,
+    "estimatedUnreservedSEK": 1633.216,
     "status": "reserved-not-started",
     "noOwnMoney": true
   }
