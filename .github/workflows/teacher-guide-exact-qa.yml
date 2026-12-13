@@ -58,10 +58,33 @@ jobs:
             }
           }
           EOF
+      - name: Isolate exact candidate guide cases from unrelated legacy Node imports
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const source = fs.readFileSync('e2e/teacher.spec.ts', 'utf8');
+          const marker = 'for (const lang of ["sv", "en"] as const) {';
+          const start = source.indexOf(marker);
+          assert(start > 0);
+          const cases = source.slice(start);
+          assert.equal(cases.split(marker).length - 1, 2);
+          assert(cases.includes('test("teacher guide "'));
+          assert(cases.includes('test("language play guide "'));
+          const imports = [
+            'import { test, expect } from "@playwright/test";',
+            'import { teacherText } from "../src/content/teacherLocale";',
+            'test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("blomkampen.audioIntroSeen", "1")); });',
+          ].join('\n');
+          fs.writeFileSync('e2e/teacher-guide-isolated-exact.spec.ts', imports + '\n' + cases);
+          assert(fs.readFileSync('e2e/teacher-guide-isolated-exact.spec.ts', 'utf8').endsWith(cases));
+          JS
+          npx playwright test e2e/teacher-guide-isolated-exact.spec.ts e2e/teacher-about-exact.spec.ts --list | tee /tmp/teacher-guide-list.txt
+          grep -Eq 'Total: 16 tests in 2 files' /tmp/teacher-guide-list.txt
       - name: Run existing 12 plus 4 supplementary browser cases
         env:
           E2E_PRODUCTION: '1'
-        run: npx playwright test e2e/teacher.spec.ts e2e/teacher-about-exact.spec.ts --grep 'teacher guide|language play guide' --reporter=list,json
+        run: npx playwright test e2e/teacher-guide-isolated-exact.spec.ts e2e/teacher-about-exact.spec.ts --reporter=list,json
       - name: Save browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
