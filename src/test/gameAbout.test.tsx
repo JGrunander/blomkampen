@@ -5,12 +5,13 @@ import GameTools from '@/components/GameTools';
 import { GameAbout } from '@/components/GameAbout';
 import { gameTitles } from '@/content/gameLocale';
 import { aboutGame } from '@/content/aboutGame';
+import { teacherText } from '@/content/teacherLocale';
 import { languageOptions } from '@/content/languages';
 import type { ContentLanguage } from '@/content/validation';
 afterEach(cleanup);
-function Example({language, soundPlay}: {language: ContentLanguage; soundPlay?: boolean}) {
+function Example({language, soundPlay, canTeach = true}: {language: ContentLanguage; soundPlay?: boolean; canTeach?: boolean}) {
  return <MemoryRouter><GameAbout language={language} soundPlay={soundPlay} />
-  <GameTools language={language} canTeach zoom={()=>{}} onActiveChange={()=>{}} /></MemoryRouter>;
+  <GameTools language={language} canTeach={canTeach} zoom={()=>{}} onActiveChange={()=>{}} /></MemoryRouter>;
 }
 function openArticle(index:number) {
  fireEvent.click(document.querySelector('button[aria-controls$="about-body"]')!);
@@ -46,4 +47,18 @@ describe('title information view', () => {
   fireEvent.keyDown(screen.getByRole('dialog'), {key: 'Escape'});
   expect(screen.queryByRole('dialog')).toBeNull();
  });
+});
+
+for(const lang of ['sv','en'] as const) for(const canTeach of [true,false]) it(`shows all language play explanations and respects teacher visibility: ${lang}/${canTeach}`,()=>{
+ render(<Example language={lang} soundPlay canTeach={canTeach}/>);
+ fireEvent.click(document.querySelector('button[aria-controls$="about-body"]')!);
+ const teacherRead=screen.queryByRole('button',{name:(lang==='sv'?'Läs ':'Read ')+teacherText(lang,'title'),exact:true});
+ if(canTeach) expect(teacherRead).toBeInTheDocument();
+ else expect(teacherRead).toBeNull();
+ fireEvent.click(document.querySelector('[data-guide-index="3"]')!);
+ const dialog=screen.getByRole('dialog',{name:lang==='sv'?'Om Språklekar':'About Language Play'});
+ expect(dialog.querySelectorAll('section')).toHaveLength(lang==='sv'?14:16);
+ expect(screen.getByRole('heading',{name:lang==='sv'?'Blomkampen nybörjare':'Blomkampen beginner'})).toBeVisible();
+ fireEvent.keyDown(dialog,{key:'Escape'});
+ expect(screen.queryByRole('dialog')).toBeNull();
 });
