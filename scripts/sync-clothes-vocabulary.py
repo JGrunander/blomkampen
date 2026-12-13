@@ -22,7 +22,7 @@ FIXED={
  'CUFFS':['Ändarna på skjortärmarna, vid handlederna.','The ends of shirt sleeves at the wrists.','Крајеви рукава кошуље код ручних зглобова.'],
  'SUSPENDERS':['Band över axlarna som håller byxorna uppe.','Straps over the shoulders that hold trousers up.','Траке преко рамена које држе панталоне.'],
  'COVERALLS':['Ett plagg där överdel och två byxben sitter ihop.','A one-piece garment joining the upper body and two trouser legs.','Једноделна одећа која спаја горњи део са две ногавице.'],
- 'WINTER HAT':['Mjuk huvudbonad som värmer när det är kallt.','A soft head covering that keeps you warm in cold weather.','Мека покривка за главу која греје када је хладно.'],
+ 'WINTER HAT':['Ett mjukt plagg som du har på huvudet för att hålla dig varm.','A soft head covering that keeps you warm in cold weather.','Мека покривка за главу која греје када је хладно.'],
  'RAIN JACKET':['Kort ytterplagg som skyddar överkroppen mot regn.','A short outer garment that keeps the upper body dry in rain.','Кратка горња одећа која штити тело од кише.'],
 }
 bank=json.loads(PATH.read_text());before=json.dumps(bank,ensure_ascii=False,sort_keys=True)
