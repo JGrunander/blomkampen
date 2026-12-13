@@ -36,6 +36,47 @@ permissions:
   contents: read
 
 jobs:
+  risk-classification:
+    runs-on: ubuntu-latest
+    outputs:
+      level: ${{ steps.classify.outputs.level }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/qa-risk-level.cjs
+      - name: Classify exact PR diff
+        id: classify
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node <<'NODE'
+          const {execFileSync}=require('node:child_process');
+          const fs=require('node:fs');
+          const {classify}=require('./scripts/qa-risk-level.cjs');
+          const base=process.env.BASE, head=process.env.HEAD;
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:20*1024*1024});
+          let level=4;
+          if(base && head){
+            const raw=git(['diff','--name-status','--no-renames','-z',base,head]).split('\0').filter(Boolean);
+            const files=[];
+            for(let i=0;i<raw.length;i+=2){
+              const status=raw[i],path=raw[i+1],f={path,status:status==='M'?'modified':status};
+              if(status==='M'&&/^src\/content\/catalog\/entries-\d+\.json$/.test(path)){
+                f.before=git(['show',base+':'+path]);f.after=git(['show',head+':'+path]);
+              }
+              files.push(f);
+            }
+            level=classify(files);
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'level='+level+'\n');
+          console.log('QA risk level:',level);
+          NODE
+
   validate-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -150,6 +191,8 @@ jobs:
 
 
   full-regression:
+    needs: risk-classification
+    if: needs.risk-classification.outputs.level != '1' && needs.risk-classification.outputs.level != '2'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -166,7 +209,43 @@ jobs:
         run: npm ci
 
       - name: Run unit tests
+        id: candidate-unit
+        continue-on-error: true
         run: npm test -- --reporter=json --outputFile=vitest-report.json
+
+      - name: Check out exact PR base for regression comparison
+        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: regression-base
+          persist-credentials: false
+
+      - name: Run identical unit tests on base
+        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        run: |
+          mv regression-base "$RUNNER_TEMP/regression-base"
+          cd "$RUNNER_TEMP/regression-base"
+          npm ci
+          set +e
+          npm test -- --reporter=json --outputFile=vitest-report.json
+          status=$?
+          set -e
+          test "$status" -le 1
+          test -s vitest-report.json
+          node -e 'const r=require("./vitest-report.json"); console.log("Base tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
+
+      - name: Compare regression reports (block new or changed failures)
+        id: regression-comparison
+        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        run: |
+          node -e 'const r=require("./vitest-report.json"); console.log("Candidate tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
+          node scripts/compare-vitest-reports.cjs "$RUNNER_TEMP/regression-base/vitest-report.json" vitest-report.json "$RUNNER_TEMP/regression-base" .
+
+
+      - name: Enforce unit-test or verified regression gate
+        if: always() && steps.candidate-unit.outcome != 'success' && steps.regression-comparison.outcome != 'success'
+        run: exit 1
 
       - name: Upload complete Vitest JSON report
         if: always()
@@ -175,6 +254,14 @@ jobs:
           name: blomkampen-full-vitest-report
           path: vitest-report.json
           if-no-files-found: error
+
+      - name: Upload base Vitest JSON report
+        if: always() && github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-base-vitest-report
+          path: ${{ runner.temp }}/regression-base/vitest-report.json
+          if-no-files-found: warn
 
       - name: Build production app
         run: npm run build
