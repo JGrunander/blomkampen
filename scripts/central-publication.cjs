@@ -8,6 +8,9 @@ const queueComment = 7679677087;
 const liveBuild = 'https://blomkampen.joakimgrunander.workers.dev/build-info.json';
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const surfaces = ['/','/dela/alla-ord'];
+const clueSource = 'content/source/launch-sv-clue-revisions.json';
+const clueTarget = 'src/content/published.json';
+const clueFields = { direct: 'hint', vague: 'vagueHint' };
 
 function demand(condition, message) {
   if (!condition) throw new Error(message);
@@ -36,12 +39,58 @@ function nextPackage(queue) {
   return queue.packages.find(item => item.state !== 'published');
 }
 
+function clueManifest(item) {
+  const manifest = item.integrationManifest;
+  demand(manifest?.kind === 'launch-clue-revisions' &&
+    manifest.source?.path === clueSource && sha(manifest.source.blob) &&
+    manifest.targetPath === clueTarget && Array.isArray(manifest.changes),
+    'Missing or unsupported integration manifest for ' + item.id);
+  return manifest;
+}
+
+function verifyClueManifest(item, source) {
+  const manifest = clueManifest(item);
+  demand(source?.sha === manifest.source.blob && source.path === clueSource &&
+    source.encoding === 'base64' && typeof source.content === 'string',
+    'Manifest source blob does not match the candidate');
+  const rows = JSON.parse(Buffer.from(source.content, 'base64').toString('utf8'));
+  demand(Array.isArray(rows), 'Invalid clue revision source');
+  const expected = new Map();
+  const entries = new Set();
+  for (const row of rows) {
+    demand(typeof row.entryId === 'string' && row.entryId && !entries.has(row.entryId) &&
+      typeof row.displayWord === 'string' && row.displayWord, 'Invalid or duplicate clue source entry');
+    entries.add(row.entryId);
+    for (const [type, field] of Object.entries(clueFields)) {
+      const before = row.previous?.[field];
+      const after = row.reviewed?.[field];
+      demand(typeof before === 'string' && before.trim() && typeof after === 'string' && after.trim(),
+        'Clue source is missing before/after text for ' + row.entryId);
+      if (before !== after) expected.set(row.entryId + ':' + type, { row, field, before, after });
+    }
+  }
+  const contentIds = new Set(item.contentIds);
+  demand(expected.size === contentIds.size && expected.size === manifest.changes.length,
+    'Clue manifest must cover every changed field and queued ID');
+  for (const change of manifest.changes) {
+    const revision = expected.get(change.id);
+    demand(revision && contentIds.has(change.id) && change.entryId === revision.row.entryId &&
+      change.name === revision.row.displayWord && change.language === 'sv' && change.mode === 'alla-ord' &&
+      ['easy', 'medium', 'hard'].includes(change.level) &&
+      change.operation === 'replace' && change.id === change.entryId + ':' + change.clueType &&
+      change.field === revision.field && change.previous === revision.before && change.next === revision.after,
+      'Clue manifest mismatch or duplicate: ' + change.id);
+    expected.delete(change.id);
+  }
+  return manifest.changes.length;
+}
+
 function evaluate(queue, evidence) {
   const item = nextPackage(queue);
   if (!item) return { state: 'empty' };
   const result = { id: item.id, pr: item.pr, head: item.head, base: item.base };
   if (item.state !== 'queued') return { ...result, state: item.state };
-  const { main, live, pr, checks, baseReport, candidateReport, receipt } = evidence;
+  const { main, live, pr, checks, baseReport, candidateReport, receipt, source } = evidence;
   demand(main === item.base && live === main && pr.base?.sha === main &&
     pr.base?.ref === 'main' && pr.head?.sha === item.head && pr.number === item.pr &&
     pr.state === 'open' && !pr.draft && pr.mergeable === true, 'PR or deployed base changed, or mergeability is unverified');
@@ -56,7 +105,8 @@ function evaluate(queue, evidence) {
   demand(receipt.id === item.evidence.receiptComment && receipt.issue_url.endsWith('/issues/'+item.pr) &&
     receipt.body.includes(item.head) && receipt.body.includes(main) &&
     surfaces.every(route => item.evidence.targetedSurfaces.includes(route)), 'Missing targeted QA receipt');
-  return { ...result, state: 'qa-ready-dry-run', contentCount: item.contentIds.length, main, live };
+  const manifestCount = verifyClueManifest(item, source);
+  return { ...result, state: 'qa-ready-dry-run', contentCount: item.contentIds.length, manifestCount, main, live };
 }
 
 async function run({ eventPath, repo, token }) {
@@ -72,15 +122,16 @@ async function run({ eventPath, repo, token }) {
   }
   const note = await get('/issues/comments/'+queueComment);
   demand(note.issue_url.endsWith('/issues/'+journal), 'Queue note is outside the release journal');
-  const manifest = note.body.match(/```json\n([\s\S]*?)\n```/);
-  demand(manifest, 'Release journal has no manifest');
-  const queue = JSON.parse(manifest[1]);
+  const queueBlock = note.body.match(/```json\n([\s\S]*?)\n```/);
+  demand(queueBlock, 'Release journal has no queue block');
+  const queue = JSON.parse(queueBlock[1]);
   const item = nextPackage(queue);
   if (!item || item.state !== 'queued') return evaluate(queue);
   const { evidence } = item;
+  const manifest = clueManifest(item);
   demand(Number.isSafeInteger(evidence.receiptComment) && Number.isSafeInteger(evidence.regressionBaseArtifact) &&
     Number.isSafeInteger(evidence.regressionCandidateArtifact), 'Invalid QA evidence references');
-  const [main,pr,checks,baseReport,candidateReport,receipt,live] = await Promise.all([
+  const [main,pr,checks,baseReport,candidateReport,receipt,live,source] = await Promise.all([
     get('/git/ref/heads/main'),
     get('/pulls/'+item.pr),
     get('/commits/'+item.head+'/check-runs?per_page=100'),
@@ -91,11 +142,15 @@ async function run({ eventPath, repo, token }) {
       demand(response.ok, 'Cannot read Cloudflare production revision');
       return response.json();
     }),
+    get('/contents/'+manifest.source.path+'?ref='+item.head),
   ]);
   demand(checks.total_count === checks.check_runs.length, 'Check inventory is incomplete');
-  const result = evaluate(queue, {main:main.object.sha,pr,checks:checks.check_runs,baseReport,candidateReport,receipt,live:live.commit});
-  const freshMain = await get('/git/ref/heads/main');
-  demand(freshMain.object.sha === result.main, 'Main moved during the read-only trial');
+  const result = evaluate(queue, {main:main.object.sha,pr,checks:checks.check_runs,baseReport,candidateReport,receipt,live:live.commit,source});
+  const [freshMain, freshNote, freshPr] = await Promise.all([
+    get('/git/ref/heads/main'), get('/issues/comments/'+queueComment), get('/pulls/'+item.pr),
+  ]);
+  demand(freshMain.object.sha === result.main && freshPr.head.sha === result.head && freshNote.body === note.body,
+    'Main, candidate or release queue changed during the read-only trial');
   return result;
 }
 
