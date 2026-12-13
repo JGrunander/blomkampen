@@ -442,9 +442,19 @@
       "revisionIds": [],
       "reservedCodepoints": 20562,
       "reservedSEK": 20.562,
-      "state": "reserved-not-started",
+      "state": "completed-100-technical-pass",
       "actualBilledSEK": null,
-      "notes": "Independent new IDs only. Excludes unknown outcome and all previous candidates. Protected documented trial per latest user, no live billing assertion."
+      "notes": "Actual job success; encrypted artifact decrypted, CRC, all 100 individual SHA256 and complete FFmpeg decode independently verified; auditory QA pending. Preserve full reservation; no automatic import.",
+      "runId": 49051350091,
+      "workflowCommit": "954aec5fbfca1b8d9bcb775274cc5ab8d2ae8b9d",
+      "artifactId": 16649851242,
+      "attempted": 100,
+      "attemptedRawCodepoints": 20562,
+      "generated": 100,
+      "technicalPass": 100,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "3d2207f28b298b5a71404351e51c846ad6852bfb689ca401dc24eff0467edeb2",
+      "innerZipSHA256": "3292edcd89bb5ff50f51792b0f45d3f0cfc5a1d2ee9abde735c00266e3f931d6"
     }
   ],
   "cumulativeReservedSEK": 222.672,
@@ -458,7 +468,7 @@
     "liveBillingVerified": false,
     "actualBilledSEK": null,
     "estimatedUnreservedSEK": 1824.338,
-    "status": "reserved-not-started",
+    "status": "completed-100-technical-pass",
     "noOwnMoney": true
   }
 }
