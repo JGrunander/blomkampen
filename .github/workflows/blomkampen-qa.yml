@@ -176,11 +176,13 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: regression-base
+          persist-credentials: false
 
       - name: Run identical unit tests on base
         if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
-        working-directory: regression-base
         run: |
+          mv regression-base "$RUNNER_TEMP/regression-base"
+          cd "$RUNNER_TEMP/regression-base"
           npm ci
           set +e
           npm test -- --reporter=json --outputFile=vitest-report.json
@@ -188,11 +190,14 @@ jobs:
           set -e
           test "$status" -le 1
           test -s vitest-report.json
+          node -e 'const r=require("./vitest-report.json"); console.log("Base tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
 
       - name: Compare regression reports (shadow, no gate relaxation)
         if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
         run: |
-          node scripts/compare-vitest-reports.cjs regression-base/vitest-report.json vitest-report.json regression-base . 
+          node -e 'const r=require("./vitest-report.json"); console.log("Candidate tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
+          node scripts/compare-vitest-reports.cjs "$RUNNER_TEMP/regression-base/vitest-report.json" vitest-report.json "$RUNNER_TEMP/regression-base" .
+
 
       - name: Preserve existing unit-test gate until comparison is validated
         if: always() && steps.candidate-unit.outcome != 'success'
@@ -205,6 +210,14 @@ jobs:
           name: blomkampen-full-vitest-report
           path: vitest-report.json
           if-no-files-found: error
+
+      - name: Upload base Vitest JSON report
+        if: always() && github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-base-vitest-report
+          path: ${{ runner.temp }}/regression-base/vitest-report.json
+          if-no-files-found: warn
 
       - name: Build production app
         run: npm run build
