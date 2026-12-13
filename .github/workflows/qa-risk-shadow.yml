@@ -1,0 +1,38 @@
+name: QA risk classification (shadow)
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test classifier
+        run: node scripts/qa-risk-level.cjs
+      - name: Classify actual diff without changing existing gates
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node <<'NODE'
+          const {execFileSync}=require('node:child_process');
+          const {classify}=require('./scripts/qa-risk-level.cjs');
+          const base=process.env.BASE, head=process.env.HEAD;
+          const git=(args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:20*1024*1024});
+          const raw=git(['diff','--name-status','--no-renames','-z',base,head]).split('\0').filter(Boolean);
+          const files=[];
+          for(let i=0;i<raw.length;i+=2){
+            const status=raw[i],path=raw[i+1],f={path,status:status==='M'?'modified':status};
+            if(status==='M'&&/^src\/content\/catalog\/entries-\d+\.json$/.test(path)){
+              f.before=git(['show',base+':'+path]);f.after=git(['show',head+':'+path]);
+            }
+            files.push(f);
+          }
+          console.log('QA risk level:',classify(files));
+          NODE
