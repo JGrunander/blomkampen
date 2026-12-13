@@ -16,6 +16,17 @@ function demand(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function validProductionReceipt(item) {
+  const receipt = item.production;
+  return receipt?.pr === item.pr && receipt.head === item.head && sha(receipt.merge) &&
+    receipt.servedBefore === receipt.merge && receipt.servedAfter === receipt.merge &&
+    Array.isArray(receipt.contentIds) && receipt.contentIds.length === item.contentIds.length &&
+    new Set(receipt.contentIds).size === item.contentIds.length &&
+    item.contentIds.every(id => receipt.contentIds.includes(id)) &&
+    surfaces.every(route => receipt.probes?.some(probe => probe.route === route &&
+      Number.isSafeInteger(probe.runId) && probe.runId > 0 && probe.commit === receipt.merge));
+}
+
 function nextPackage(queue) {
   demand(queue.schemaVersion === 1 && Array.isArray(queue.packages), 'Invalid release queue');
   const packages = new Set(), content = new Set();
@@ -31,9 +42,7 @@ function nextPackage(queue) {
     }
     packages.add(item.id);
     if (item.state === 'published') {
-      demand(item.production?.pr === item.pr && item.production?.head === item.head &&
-        sha(item.production?.merge) &&
-        surfaces.every(route => item.production?.surfaces?.includes(route)), 'Publication receipt is incomplete');
+      demand(validProductionReceipt(item), 'Publication receipt is incomplete');
     }
   }
   return queue.packages.find(item => item.state !== 'published');
@@ -85,10 +94,28 @@ function verifyClueManifest(item, source) {
   return manifest.changes.length;
 }
 
+function observeMergedPackage(item, { main, live, pr, mergeCommit }) {
+  const merge = pr.merge_commit_sha;
+  demand(pr.merged === true && pr.number === item.pr && pr.base?.ref === 'main' &&
+    pr.head?.sha === item.head && sha(merge) && mergeCommit?.sha === merge &&
+    mergeCommit.parents?.length === 2 && mergeCommit.parents[0].sha === item.base &&
+    mergeCommit.parents[1].sha === item.head,
+    'Cannot reconcile merge with the queued head and base');
+  demand(main === merge, 'Main moved past the queued merge; production needs reconciliation');
+  return {
+    state: live === merge ? 'ready-for-production-probes' : 'awaiting_live',
+    merge, main, live, contentIds: item.contentIds, surfaces,
+  };
+}
+
 function evaluate(queue, evidence) {
   const item = nextPackage(queue);
   if (!item) return { state: 'empty' };
   const result = { id: item.id, pr: item.pr, head: item.head, base: item.base };
+  if (item.state === 'awaiting_live' || (item.state === 'queued' && evidence?.pr?.merged === true)) {
+    demand(evidence?.pr, 'An integrated package needs GitHub and production revision evidence');
+    return { ...result, ...observeMergedPackage(item, evidence) };
+  }
   if (item.state !== 'queued') return { ...result, state: item.state };
   const { main, live, pr, checks, baseReport, candidateReport, receipt, source } = evidence;
   demand(main === item.base && live === main && pr.base?.sha === main &&
@@ -126,32 +153,42 @@ async function run({ eventPath, repo, token }) {
   demand(queueBlock, 'Release journal has no queue block');
   const queue = JSON.parse(queueBlock[1]);
   const item = nextPackage(queue);
-  if (!item || item.state !== 'queued') return evaluate(queue);
+  if (!item || item.state === 'awaiting_qa') return evaluate(queue);
+  const readMain = () => get('/git/ref/heads/main').then(ref => ref.object.sha);
+  const readPr = () => get('/pulls/'+item.pr);
+  const readLive = () => fetch(liveBuild, { signal: AbortSignal.timeout(20000), cache: 'no-store' }).then(response => {
+    demand(response.ok, 'Cannot read Cloudflare production revision');
+    return response.json();
+  }).then(build => build.commit);
+  const [main, pr] = await Promise.all([readMain(), readPr()]);
+  async function confirmUnchanged(result) {
+    const [freshMain, freshNote, freshPr] = await Promise.all([
+      readMain(), get('/issues/comments/'+queueComment), readPr(),
+    ]);
+    demand(freshMain === result.main && freshPr.head.sha === result.head &&
+      freshPr.merged === pr.merged && freshNote.body === note.body,
+      'Main, candidate or release queue changed during the read-only trial');
+    return result;
+  }
+  if (item.state === 'awaiting_live' || pr.merged) {
+    demand(pr.merged === true && sha(pr.merge_commit_sha), 'Missing GitHub merge evidence for queued package');
+    const [mergeCommit, live] = await Promise.all([get('/git/commits/'+pr.merge_commit_sha), readLive()]);
+    return confirmUnchanged(evaluate(queue, { main, pr, mergeCommit, live }));
+  }
   const { evidence } = item;
   const manifest = clueManifest(item);
   demand(Number.isSafeInteger(evidence.receiptComment) && Number.isSafeInteger(evidence.regressionBaseArtifact) &&
     Number.isSafeInteger(evidence.regressionCandidateArtifact), 'Invalid QA evidence references');
-  const [main,pr,checks,baseReport,candidateReport,receipt,live,source] = await Promise.all([
-    get('/git/ref/heads/main'),
-    get('/pulls/'+item.pr),
+  const [checks,baseReport,candidateReport,receipt,live,source] = await Promise.all([
     get('/commits/'+item.head+'/check-runs?per_page=100'),
     get('/actions/artifacts/'+evidence.regressionBaseArtifact),
     get('/actions/artifacts/'+evidence.regressionCandidateArtifact),
     get('/issues/comments/'+evidence.receiptComment),
-    fetch(liveBuild, { signal: AbortSignal.timeout(20000), cache: 'no-store' }).then(response => {
-      demand(response.ok, 'Cannot read Cloudflare production revision');
-      return response.json();
-    }),
+    readLive(),
     get('/contents/'+manifest.source.path+'?ref='+item.head),
   ]);
   demand(checks.total_count === checks.check_runs.length, 'Check inventory is incomplete');
-  const result = evaluate(queue, {main:main.object.sha,pr,checks:checks.check_runs,baseReport,candidateReport,receipt,live:live.commit,source});
-  const [freshMain, freshNote, freshPr] = await Promise.all([
-    get('/git/ref/heads/main'), get('/issues/comments/'+queueComment), get('/pulls/'+item.pr),
-  ]);
-  demand(freshMain.object.sha === result.main && freshPr.head.sha === result.head && freshNote.body === note.body,
-    'Main, candidate or release queue changed during the read-only trial');
-  return result;
+  return confirmUnchanged(evaluate(queue, { main, pr, checks:checks.check_runs, baseReport, candidateReport, receipt, live, source }));
 }
 
 if (require.main === module) {

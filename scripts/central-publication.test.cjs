@@ -29,6 +29,12 @@ const evidence = { main,live:main,source,pr:{number:738,state:'open',head:{sha:h
   baseReport:{id:1,workflow_run:{head_sha:main}},candidateReport:{id:2,workflow_run:{head_sha:head}},
   receipt:{id:3,issue_url:'https://api.github.com/repos/JGrunander/blomkampen/issues/738',body:main+' '+head} };
 const update = first => ({...queue,packages:[first,second]});
+const merge = 'c'.repeat(40);
+const mergedEvidence = {
+  main:merge, live:main,
+  pr:{...evidence.pr, state:'closed', merged:true, merge_commit_sha:merge},
+  mergeCommit:{sha:merge, parents:[{sha:main},{sha:head}]},
+};
 
 test('first queued package is read without consuming it', () => {
   const copy = structuredClone(queue);
@@ -39,14 +45,36 @@ test('first queued package is read without consuming it', () => {
 });
 test('a replaced or cancelled waiting run does not drop the durable first row', () => {
   assert.equal(nextPackage(queue).pr,738);
-  assert.equal(evaluate(update({...first,state:'awaiting_live'})).pr,738);
-  assert.equal(evaluate(update({...first,state:'awaiting_live'})).state,'awaiting_live');
+  const pending = update({...first,state:'awaiting_live'});
+  assert.equal(evaluate(pending,mergedEvidence).pr,738);
+  assert.equal(evaluate(pending,mergedEvidence).state,'awaiting_live');
 });
 test('second package requires full production receipt on both surfaces', () => {
-  const production={pr:738,head,merge:'c'.repeat(40),surfaces:['/']};
+  const production={pr:738,head,merge,servedBefore:merge,servedAfter:merge,contentIds:[clue.id],
+    probes:[{route:'/',runId:12,commit:merge}]};
   assert.throws(()=>nextPackage(update({...first,state:'published',production})),/receipt is incomplete/);
-  production.surfaces.push('/dela/alla-ord');
+  production.probes.push({route:'/dela/alla-ord',runId:12,commit:merge});
+  for (const patch of [{servedAfter:main},{contentIds:['other-id']},{head:main}]) {
+    assert.throws(()=>nextPackage(update({...first,state:'published',production:{...production,...patch}})),
+      /receipt is incomplete/);
+  }
   assert.equal(nextPackage(update({...first,state:'published',production})).pr,739);
+});
+
+test('a merge observed before the journal was updated resumes the same package', () => {
+  assert.equal(evaluate(queue,mergedEvidence).state,'awaiting_live');
+  const result = evaluate(queue,{...mergedEvidence,live:merge});
+  assert.equal(result.state,'ready-for-production-probes');
+  assert.deepEqual(result.contentIds,[clue.id]);
+  assert.deepEqual(result.surfaces,['/','/dela/alla-ord']);
+  assert.equal(nextPackage(queue).pr,738);
+  assert.equal(queue.packages[0].state,'queued');
+});
+
+test('a different merge ancestry or later main revision requires reconciliation', () => {
+  assert.throws(()=>evaluate(queue,{...mergedEvidence,
+    mergeCommit:{sha:merge,parents:[{sha:head},{sha:main}]}}),/reconcile merge/);
+  assert.throws(()=>evaluate(queue,{...mergedEvidence,main}),/Main moved past/);
 });
 test('duplicate content cannot enter the queue', () => {
   assert.throws(()=>nextPackage({...queue,packages:[first,{...second,contentIds:first.contentIds}]}),/Duplicate/);
