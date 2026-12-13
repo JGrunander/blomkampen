@@ -1,0 +1,71 @@
+name: Teacher guide exact candidate QA
+on:
+  push:
+    branches: [qa/teacher-guide-739-exact-20261213]
+    paths: [.github/workflows/teacher-guide-exact-qa.yml]
+permissions:
+  contents: read
+jobs:
+  teacher-guide:
+    if: github.repository == 'JGrunander/blomkampen'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2112428a53aaa4be2d35132a9cf7e3797e99adcf
+          persist-credentials: false
+      - name: Confirm exact candidate
+        run: test "$(git rev-parse HEAD)" = 2112428a53aaa4be2d35132a9cf7e3797e99adcf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Check opening the guide from About the game
+        run: |
+          cat > e2e/teacher-about-exact.spec.ts <<'EOF'
+          import { test, expect } from '@playwright/test';
+          import { teacherInfo } from '../src/content/aboutTeacher';
+          import { teacherText } from '../src/content/teacherLocale';
+          for (const lang of ['sv','en'] as const) {
+            for (const viewport of [{width:390,height:844},{width:1180,height:820}]) {
+              test('about teacher guide '+lang+' '+viewport.width, async ({page}) => {
+                await page.setViewportSize(viewport);
+                await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+                await page.goto('/?lang='+lang);
+                await page.locator('[data-start-game="sound"]').click();
+                await expect(page.locator('[data-sound-play]')).toBeVisible();
+                const settings=page.getByRole('button',{name:lang==='sv'?'Spelinställningar':'Game settings',exact:true});
+                if(await settings.getAttribute('aria-expanded')!=='true') await settings.click();
+                const overlay=page.locator('[data-game-settings-overlay]');
+                await overlay.getByRole('button',{name:lang==='sv'?'Om spelet':'About the game',exact:true}).click();
+                const read=overlay.getByRole('button',{name:(lang==='sv'?'Läs ':'Read ')+teacherText(lang,'title'),exact:true});
+                await read.click();
+                const dlg=page.getByRole('dialog',{name:teacherInfo(lang).title,exact:true});
+                await expect(dlg).toBeVisible();
+                await expect(dlg).toHaveAttribute('lang',lang);
+                await expect(dlg.locator('section')).toHaveCount(12);
+                const last=dlg.getByRole('heading',{name:lang==='sv'?'Dela och följ upp':'Sharing and follow-up',exact:true});
+                await last.scrollIntoViewIfNeeded();
+                await expect(last).toBeInViewport();
+                expect(await dlg.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+                await page.keyboard.press('Escape');
+                await expect(dlg).toHaveCount(0);
+              });
+            }
+          }
+          EOF
+      - name: Run existing 12 plus 4 supplementary browser cases
+        env:
+          E2E_PRODUCTION: '1'
+        run: npx playwright test e2e/teacher.spec.ts e2e/teacher-about-exact.spec.ts --grep 'teacher guide|language play guide' --reporter=list,json
+      - name: Save browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: teacher-guide-exact-failure
+          path: test-results/
+          if-no-files-found: ignore
