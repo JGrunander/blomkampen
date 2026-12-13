@@ -833,13 +833,35 @@
       "revisionIds": [],
       "reservedCodepoints": 19533,
       "reservedSEK": 19.533,
+      "state": "completed-100-runner-technical-pass-independent-qa-pending",
+      "actualBilledSEK": null,
+      "notes": "100 exact reserved IDs passed runner technical checks; encrypted artifact downloaded, outer SHA256 and ZIP CRC match. Recipient private key unavailable in this execution; independent per-MP3 hash/decode and auditory QA pending. No retries; keep full reserve.",
+      "runId": 49146771261,
+      "workflowCommit": "d0c057a4612954001d47af460095b9dde72fa2e5",
+      "artifactId": 16690122863,
+      "attempted": 100,
+      "attemptedRawCodepoints": 19533,
+      "generated": 100,
+      "technicalPass": 100,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "691d2742aaa9e2d7be6d4a7c53fbf99c82dcc23066654c635756ab73c21f3fc8"
+    },
+    {
+      "id": "sv-syllable-batch-013",
+      "pr": 713,
+      "manifestBlob": "432611fb6680faec175a9d29d0ceb29462b9b850",
+      "expectedUniqueFiles": 9,
+      "newUniqueIds": 9,
+      "revisionIds": [],
+      "reservedCodepoints": 1779,
+      "reservedSEK": 1.779,
       "state": "reserved-not-started",
       "actualBilledSEK": null,
-      "notes": "100 never-attempted Swedish syllable playback texts; prior reuses and risk word brygga excluded; protected trial; existing owner recipient certificate; no retries."
+      "notes": "Nine never-attempted Swedish syllable playback texts; risk word brygga excluded; protected trial; existing owner recipient certificate; no retries."
     }
   ],
-  "cumulativeReservedSEK": 550.181,
-  "remainingInternalSEK": 1496.829,
+  "cumulativeReservedSEK": 551.96,
+  "remainingInternalSEK": 1495.05,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
     "date": "2026-12-13",
