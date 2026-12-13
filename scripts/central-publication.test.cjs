@@ -30,10 +30,12 @@ const evidence = { main,live:main,source,pr:{number:738,state:'open',head:{sha:h
   receipt:{id:3,issue_url:'https://api.github.com/repos/JGrunander/blomkampen/issues/738',body:main+' '+head} };
 const update = first => ({...queue,packages:[first,second]});
 const merge = 'c'.repeat(40);
+const tree = {sha:'e'.repeat(40)};
 const mergedEvidence = {
   main:merge, live:main,
   pr:{...evidence.pr, state:'closed', merged:true, merge_commit_sha:merge},
-  mergeCommit:{sha:merge, parents:[{sha:main},{sha:head}]},
+  mergeCommit:{sha:merge, tree, parents:[{sha:main},{sha:head}]},
+  candidateCommit:{sha:head, tree},
 };
 
 test('first queued package is read without consuming it', () => {
@@ -75,6 +77,17 @@ test('a different merge ancestry or later main revision requires reconciliation'
   assert.throws(()=>evaluate(queue,{...mergedEvidence,
     mergeCommit:{sha:merge,parents:[{sha:head},{sha:main}]}}),/reconcile merge/);
   assert.throws(()=>evaluate(queue,{...mergedEvidence,main}),/Main moved past/);
+});
+
+test('a squash result needs the exact base parent and previously verified candidate tree', () => {
+  const mergeCommit = {...mergedEvidence.mergeCommit, parents:[{sha:main}]};
+  assert.equal(evaluate(queue,{...mergedEvidence,mergeCommit,live:merge}).state,'ready-for-production-probes');
+  for (const patch of [{parents:[{sha:head}]},{tree:{sha:main}}]) {
+    assert.throws(()=>evaluate(queue,{...mergedEvidence,mergeCommit:{...mergeCommit,...patch}}),
+      /reconcile merge/);
+  }
+  assert.throws(()=>evaluate(queue,{...mergedEvidence,mergeCommit,candidateCommit:{sha:main,tree}}),
+    /reconcile merge/);
 });
 test('duplicate content cannot enter the queue', () => {
   assert.throws(()=>nextPackage({...queue,packages:[first,{...second,contentIds:first.contentIds}]}),/Duplicate/);

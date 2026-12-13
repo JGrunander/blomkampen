@@ -94,13 +94,16 @@ function verifyClueManifest(item, source) {
   return manifest.changes.length;
 }
 
-function observeMergedPackage(item, { main, live, pr, mergeCommit }) {
+function observeMergedPackage(item, { main, live, pr, mergeCommit, candidateCommit }) {
   const merge = pr.merge_commit_sha;
+  const parents = mergeCommit?.parents;
+  const exactTree = candidateCommit?.sha === item.head && sha(candidateCommit.tree?.sha) &&
+    mergeCommit?.tree?.sha === candidateCommit.tree.sha;
+  const exactParents = parents?.[0]?.sha === item.base &&
+    (parents.length === 1 || (parents.length === 2 && parents[1].sha === item.head));
   demand(pr.merged === true && pr.number === item.pr && pr.base?.ref === 'main' &&
     pr.head?.sha === item.head && sha(merge) && mergeCommit?.sha === merge &&
-    mergeCommit.parents?.length === 2 && mergeCommit.parents[0].sha === item.base &&
-    mergeCommit.parents[1].sha === item.head,
-    'Cannot reconcile merge with the queued head and base');
+    exactParents && exactTree, 'Cannot reconcile merge with the queued head, base and candidate tree');
   demand(main === merge, 'Main moved past the queued merge; production needs reconciliation');
   return {
     state: live === merge ? 'ready-for-production-probes' : 'awaiting_live',
@@ -172,8 +175,10 @@ async function run({ eventPath, repo, token }) {
   }
   if (item.state === 'awaiting_live' || pr.merged) {
     demand(pr.merged === true && sha(pr.merge_commit_sha), 'Missing GitHub merge evidence for queued package');
-    const [mergeCommit, live] = await Promise.all([get('/git/commits/'+pr.merge_commit_sha), readLive()]);
-    return confirmUnchanged(evaluate(queue, { main, pr, mergeCommit, live }));
+    const [mergeCommit, candidateCommit, live] = await Promise.all([
+      get('/git/commits/'+pr.merge_commit_sha), get('/git/commits/'+item.head), readLive(),
+    ]);
+    return confirmUnchanged(evaluate(queue, { main, pr, mergeCommit, candidateCommit, live }));
   }
   const { evidence } = item;
   const manifest = clueManifest(item);
