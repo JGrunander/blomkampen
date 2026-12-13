@@ -556,13 +556,36 @@
       "revisionIds": [],
       "reservedCodepoints": 10722,
       "reservedSEK": 10.722,
+      "state": "completed-50-technical-pass",
+      "actualBilledSEK": null,
+      "notes": "Independent ZIP CRC, SHA256 and complete MP3 decode passed 50/50; auditory QA pending. Full reservation retained.",
+      "runId": 49076479367,
+      "workflowCommit": "10b71b9ed36064d87cb0ed5c9df491cef5d4b0de",
+      "artifactId": 16659972835,
+      "attempted": 50,
+      "attemptedRawCodepoints": 10722,
+      "generated": 50,
+      "technicalPass": 50,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "6e6f6d2b5ebeaf6f3006e0fae806b98a7201ae050f708e396e61fd353764235f",
+      "innerZipSHA256": "3e99ea73c0b846f66b079e39baeec6beb393ec6eade311fd5de58700d6c90db5"
+    },
+    {
+      "id": "sv-syllable-batch-001",
+      "pr": 713,
+      "manifestBlob": "5bbfeacf9b0480c8fed5c31758ff56d89db41059",
+      "expectedUniqueFiles": 100,
+      "newUniqueIds": 100,
+      "revisionIds": [],
+      "reservedCodepoints": 20033,
+      "reservedSEK": 20.033,
       "state": "reserved-not-started",
       "actualBilledSEK": null,
-      "notes": "Final 50 never-attempted sentence IDs, protected trial; reuse batch-016 public recipient certificate (owner has recovery ZIP), no retry or integration."
+      "notes": "100 never-attempted Swedish syllable playback texts; prior rhyme/sentence cues excluded; protected trial; existing owner recipient certificate; no retries."
     }
   ],
-  "cumulativeReservedSEK": 315.986,
-  "remainingInternalSEK": 1731.024,
+  "cumulativeReservedSEK": 336.019,
+  "remainingInternalSEK": 1710.991,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
     "date": "2026-12-13",
@@ -571,7 +594,7 @@
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1731.024,
+    "estimatedUnreservedSEK": 1710.991,
     "status": "reserved-not-started",
     "noOwnMoney": true
   }
