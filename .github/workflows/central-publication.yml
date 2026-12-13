@@ -35,7 +35,3 @@ jobs:
       - run: node scripts/central-publication.cjs
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Hold the proof window for competing trial runs
-        run: sleep 18
-
-# Isolated concurrency proof C
