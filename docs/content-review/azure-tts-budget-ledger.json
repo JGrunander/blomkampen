@@ -579,13 +579,36 @@
       "revisionIds": [],
       "reservedCodepoints": 20033,
       "reservedSEK": 20.033,
+      "state": "completed-100-technical-pass",
+      "actualBilledSEK": null,
+      "notes": "Actual run success; decrypted artifact, CRC, all 100 individual SHA256 and complete FFmpeg decode independently verified. 66 full replays have interior silence >1.2 s, actual pronunciation and perceived pace/pauses require auditory QA. Preserve full reservation; no automatic import.",
+      "runId": 49082357846,
+      "workflowCommit": "0301a65d8a9ec3ea58b4da198c6597af8a26a452",
+      "artifactId": 16662972025,
+      "attempted": 100,
+      "attemptedRawCodepoints": 20033,
+      "generated": 100,
+      "technicalPass": 100,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "0fad12cb6ac29c3c14bd3725bd3431113c44680c6375e311abd33311bbf22305",
+      "innerZipSHA256": "5b1b476056a584183b0849bf2bd0825671e281b53e0a968fadc514dac4e21e91"
+    },
+    {
+      "id": "sv-syllable-batch-002",
+      "pr": 713,
+      "manifestBlob": "b8ee0a604938ab957916907d67a47e3d1f2f26e4",
+      "expectedUniqueFiles": 100,
+      "newUniqueIds": 100,
+      "revisionIds": [],
+      "reservedCodepoints": 19496,
+      "reservedSEK": 19.496,
       "state": "reserved-not-started",
       "actualBilledSEK": null,
-      "notes": "100 never-attempted Swedish syllable playback texts; prior rhyme/sentence cues excluded; protected trial; existing owner recipient certificate; no retries."
+      "notes": "100 never-attempted Swedish syllable playback texts; prior reuses and risk word brygga excluded; protected trial; existing owner recipient certificate; no retries."
     }
   ],
-  "cumulativeReservedSEK": 336.019,
-  "remainingInternalSEK": 1710.991,
+  "cumulativeReservedSEK": 355.515,
+  "remainingInternalSEK": 1691.495,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
     "date": "2026-12-13",
@@ -594,7 +617,7 @@
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1710.991,
+    "estimatedUnreservedSEK": 1691.495,
     "status": "reserved-not-started",
     "noOwnMoney": true
   }
