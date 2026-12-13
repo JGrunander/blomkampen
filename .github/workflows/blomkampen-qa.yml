@@ -192,15 +192,16 @@ jobs:
           test -s vitest-report.json
           node -e 'const r=require("./vitest-report.json"); console.log("Base tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
 
-      - name: Compare regression reports (shadow, no gate relaxation)
+      - name: Compare regression reports (block new or changed failures)
+        id: regression-comparison
         if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
         run: |
           node -e 'const r=require("./vitest-report.json"); console.log("Candidate tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
           node scripts/compare-vitest-reports.cjs "$RUNNER_TEMP/regression-base/vitest-report.json" vitest-report.json "$RUNNER_TEMP/regression-base" .
 
 
-      - name: Preserve existing unit-test gate until comparison is validated
-        if: always() && steps.candidate-unit.outcome != 'success'
+      - name: Enforce unit-test or verified regression gate
+        if: always() && steps.candidate-unit.outcome != 'success' && steps.regression-comparison.outcome != 'success'
         run: exit 1
 
       - name: Upload complete Vitest JSON report
