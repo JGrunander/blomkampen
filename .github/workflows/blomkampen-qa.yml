@@ -166,7 +166,37 @@ jobs:
         run: npm ci
 
       - name: Run unit tests
+        id: candidate-unit
+        continue-on-error: true
         run: npm test -- --reporter=json --outputFile=vitest-report.json
+
+      - name: Check out exact PR base for regression comparison
+        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: regression-base
+
+      - name: Run identical unit tests on base
+        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        working-directory: regression-base
+        run: |
+          npm ci
+          set +e
+          npm test -- --reporter=json --outputFile=vitest-report.json
+          status=$?
+          set -e
+          test "$status" -le 1
+          test -s vitest-report.json
+
+      - name: Compare regression reports (shadow, no gate relaxation)
+        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        run: |
+          node scripts/compare-vitest-reports.cjs regression-base/vitest-report.json vitest-report.json regression-base . 
+
+      - name: Preserve existing unit-test gate until comparison is validated
+        if: always() && steps.candidate-unit.outcome != 'success'
+        run: exit 1
 
       - name: Upload complete Vitest JSON report
         if: always()
