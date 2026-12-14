@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, evaluate, verifyWaitingFilePackage } = require('./central-publication.cjs');
+const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt } = require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
 const cluePath = 'content/source/launch-sv-clue-revisions.json';
@@ -146,4 +146,29 @@ test('waiting package verifies exact file changes and existing checks without be
   assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,baseFiles:[{path,sha:head}]}),/Unexpected file/);
   assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,receipt:{...liveEvidence.receipt,body:head}}),/QA receipt/);
   assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,browser:{...liveEvidence.browser,steps:[]}}),/browser preflight/);
+});
+
+test('a live clue receipt combines both route results with the exact public test run', () => {
+  const publicRepository = 'JGrunander/blomkampen-webbtest';
+  const item = {...first,observedProduction:{
+    commit:merge,exactClueRows:1,targetedBrowserCases:4,evidenceComment:6,
+    publicSuiteFix:{repository:publicRepository,verifiedProductionCommit:merge,verifiedHostedCases:2,
+      receiptComment:7,head,premergeRun:8,premergeJob:9},
+  }};
+  const revision = {state:'ready-for-production-probes',merge};
+  const ownerNote = {author_association:'OWNER',issue_url:'https://api.github.com/repos/JGrunander/blomkampen/issues/731'};
+  const evidence = {
+    targetedReceipt:{...ownerNote,id:6,body:merge+' '+head+' `/` `/dela/alla-ord`'},
+    publicReceipt:{...ownerNote,id:7,body:merge+' '+head+' 8 9'},
+    publicRun:{id:8,repository:{full_name:publicRepository},head_sha:head,event:'pull_request',conclusion:'success'},
+    publicJob:{id:9,run_id:8,conclusion:'success',steps:[{name:'Provspela den publicerade versionen',conclusion:'success'}]},
+  };
+  assert.equal(verifyDeployedClueReceipt(item,revision,evidence).state,'production-evidence-confirmed');
+  assert.throws(()=>verifyDeployedClueReceipt(item,{...revision,merge:head},evidence),/Incomplete/);
+  assert.throws(()=>verifyDeployedClueReceipt(item,revision,{...evidence,
+    targetedReceipt:{...evidence.targetedReceipt,author_association:'NONE'}}),/both routes/);
+  assert.throws(()=>verifyDeployedClueReceipt(item,revision,{...evidence,
+    publicRun:{...evidence.publicRun,head_sha:main}}),/does not match/);
+  assert.throws(()=>verifyDeployedClueReceipt(item,revision,{...evidence,
+    publicJob:{...evidence.publicJob,steps:[]}}),/does not match/);
 });

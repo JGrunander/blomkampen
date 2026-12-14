@@ -3,6 +3,7 @@
 const { readFile } = require('node:fs/promises');
 
 const repository = 'JGrunander/blomkampen';
+const publicWebbtest = 'JGrunander/blomkampen-webbtest';
 const journal = 731;
 const queueComment = 7679677087;
 const liveBuild = 'https://blomkampen.joakimgrunander.workers.dev/build-info.json';
@@ -111,6 +112,32 @@ function observeMergedPackage(item, { main, live, pr, mergeCommit, candidateComm
   };
 }
 
+function verifyDeployedClueReceipt(item, revision, { targetedReceipt, publicReceipt, publicRun, publicJob }) {
+  const observation = item.observedProduction;
+  const trial = observation?.publicSuiteFix;
+  demand(revision.state === 'ready-for-production-probes' && observation?.commit === revision.merge &&
+    observation.exactClueRows === item.contentIds.length && observation.targetedBrowserCases >= 4 &&
+    trial?.repository === publicWebbtest && trial.verifiedProductionCommit === revision.merge &&
+    trial.verifiedHostedCases >= 2, 'Incomplete recorded production verification');
+
+  const isJournalReceipt = (receipt, id) => receipt?.id === id && receipt.author_association === 'OWNER' &&
+    receipt.issue_url.endsWith('/issues/'+journal) && receipt.body.includes(revision.merge);
+  demand(isJournalReceipt(targetedReceipt, observation.evidenceComment) &&
+    targetedReceipt.body.includes(item.head) && surfaces.every(route => targetedReceipt.body.includes('`'+route+'`')),
+    'Missing owner-recorded targeted production results for both routes');
+  demand(isJournalReceipt(publicReceipt, trial.receiptComment) &&
+    publicReceipt.body.includes(trial.head) && publicReceipt.body.includes(String(trial.premergeRun)) &&
+    publicReceipt.body.includes(String(trial.premergeJob)), 'Missing owner-recorded public production test revision');
+
+  demand(publicRun?.id === trial.premergeRun && publicRun.repository?.full_name === publicWebbtest &&
+    publicRun.head_sha === trial.head && publicRun.event === 'pull_request' && publicRun.conclusion === 'success' &&
+    publicJob?.id === trial.premergeJob && publicJob.run_id === publicRun.id && publicJob.conclusion === 'success' &&
+    publicJob.steps?.some(step => step.name === 'Provspela den publicerade versionen' && step.conclusion === 'success'),
+    'Public production test run or execution does not match the recorded proof');
+  return { state:'production-evidence-confirmed', verifiedClueFields:observation.exactClueRows,
+    targetedCases:observation.targetedBrowserCases, publicCases:trial.verifiedHostedCases, publicRun:publicRun.id };
+}
+
 function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, baseReport, candidateReport, receipt, browser }) {
   const { evidence, integrationManifest } = item;
   demand(main === item.base && pr.number === item.pr && pr.base?.ref === 'main' &&
@@ -206,9 +233,11 @@ function evaluate(queue, evidence) {
 async function run({ eventPath, repo, token }) {
   const event = JSON.parse(await readFile(eventPath, 'utf8'));
   demand(repo === repository && event.repository?.full_name === repository && token, 'Invalid Actions repository context');
-  async function get(endpoint) {
-    const response = await fetch('https://api.github.com/repos/'+repository+endpoint, {
-      headers: { authorization: 'Bearer '+token, accept: 'application/vnd.github+json' },
+  async function get(endpoint, target = repository) {
+    const headers = { accept:'application/vnd.github+json' };
+    if (target === repository) headers.authorization = 'Bearer '+token;
+    const response = await fetch('https://api.github.com/repos/'+target+endpoint, {
+      headers,
       signal: AbortSignal.timeout(20000),
     });
     demand(response.ok, 'GitHub read failed: '+endpoint+' ('+response.status+')');
@@ -243,8 +272,24 @@ async function run({ eventPath, repo, token }) {
       get('/git/commits/'+pr.merge_commit_sha), get('/git/commits/'+item.head), readLive(),
     ]);
     const result = evaluate(queue, { main, pr, mergeCommit, candidateCommit, live });
-    const followUp = await rehearseSuccessor(queue,item,main,get);
-    return confirmUnchanged({ ...result, followUp });
+    const followUpPromise = rehearseSuccessor(queue,item,main,get);
+    let productionProof;
+    const trial = item.observedProduction?.publicSuiteFix;
+    if (result.state === 'ready-for-production-probes' && trial && item.integrationManifest?.kind === 'launch-clue-revisions') {
+      try {
+        const [targetedReceipt, publicReceipt, publicRun, jobs] = await Promise.all([
+          get('/issues/comments/'+item.observedProduction.evidenceComment),
+          get('/issues/comments/'+trial.receiptComment),
+          get('/actions/runs/'+trial.premergeRun,publicWebbtest),
+          get('/actions/runs/'+trial.premergeRun+'/jobs?per_page=50',publicWebbtest),
+        ]);
+        productionProof = verifyDeployedClueReceipt(item,result,{targetedReceipt,publicReceipt,publicRun,
+          publicJob:jobs.jobs?.find(job => job.id === trial.premergeJob)});
+      } catch (error) {
+        productionProof = { state:'production-evidence-unconfirmed', reason:error.message };
+      }
+    }
+    return confirmUnchanged({ ...result, followUp:await followUpPromise, productionProof });
   }
   const { evidence } = item;
   const manifest = clueManifest(item);
@@ -267,4 +312,4 @@ if (require.main === module) {
     .then(result => console.log(JSON.stringify({...result,wroteMain:false,changedQueue:false})))
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { nextPackage, evaluate, verifyWaitingFilePackage };
+module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt };
