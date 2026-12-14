@@ -66,7 +66,7 @@ for (const viewport of [{width:390,height:844}, {width:1024,height:768}, {width:
     await expect(settings.getByRole('button').filter({hasText:/^(Om spelet|Lärarläge|Zooma spelet)$/})).toHaveText(['Om spelet','Lärarläge','Zooma spelet']);
     await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
     await page.getByRole('button',{name:'Ord på: Svenska',exact:true}).click();
-    const menu = page.getByRole('dialog');
+    const menu = page.locator('[data-language-menu="plain"]');
     await expect(menu.locator('button[aria-label]')).toHaveCount(launchLanguages.length);
     expect(await menu.locator('button[aria-label]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label')))).toEqual(launchLanguages);
     for (const [i,name] of launchLanguages.entries()) {
@@ -81,7 +81,9 @@ for (const viewport of [{width:390,height:844}, {width:1024,height:768}, {width:
     await expect(page.getByRole('button',{name:'Word in: English',exact:true})).toBeVisible();
     await expect(page).toHaveURL(/\/dela\/svenska\/engelska\?lang=en$/);
     await page.getByRole('button',{name:'Hint in: English',exact:true}).click();
-    const hintMenu = page.getByRole('dialog');
+    const hintMenu = page.locator('[data-language-menu="crayon"]');
+    await expect(hintMenu.locator('button[aria-label]')).toHaveCount(launchLanguages.length);
+    expect(await hintMenu.locator('button[aria-label]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label')))).toEqual(launchLanguages);
     for (const [i,name] of launchLanguages.entries()) {
       const option = hintMenu.getByRole('button',{name,exact:true});
       if (i<2) await expect(option).toBeEnabled();
@@ -90,6 +92,28 @@ for (const viewport of [{width:390,height:844}, {width:1024,height:768}, {width:
     await hintMenu.getByRole('button',{name:'Svenska',exact:true}).click();
     await expect(page.getByRole('button',{name:'Hint in: Svenska',exact:true})).toBeVisible();
   });
+ // P0: Direct entry and reload must preserve teacher access, independent of edition or viewport.
+ for (const route of ['/', '/dela', launchPath, '/dela/alla-ord', '/dela/spraklekar', '/dela/teckensprak/alfabet']) {
+   test(`teacher access after direct navigation and reload: ${route} at ${viewport.width}x${viewport.height}`, async ({page}) => {
+     await page.setViewportSize(viewport);
+     await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
+     await page.goto(route + '?lang=sv');
+     for (let visit=0; visit<2; visit++) {
+       if (visit) await page.reload();
+       if (!route.includes('/spraklekar') && !route.includes('/teckensprak/')) {
+         await page.locator('[data-start-game="word"]').click();
+       }
+       const trigger=page.getByRole('button',{name:'Spelinställningar',exact:true});
+       await trigger.click();
+       const settings=page.locator('[data-game-settings-overlay]');
+       await expect(settings.getByRole('button',{name:'Lärarläge',exact:true})).toBeVisible();
+       await expect(settings.getByRole('button').filter({hasText:/^(Om spelet|Lärarläge|Zooma spelet)$/})).toHaveText(['Om spelet','Lärarläge','Zooma spelet']);
+       await settings.getByRole('button',{name:'Lärarläge',exact:true}).click();
+       await expect(settings.getByRole('link',{name:'Öppna lärarläget',exact:true})).toBeVisible();
+     }
+   });
+ }
+
 }
 
 test('launch rejects unsupported direct language parameters and ordinary Dela keeps its languages', async ({page}) => {
@@ -107,8 +131,9 @@ test('launch rejects unsupported direct language parameters and ordinary Dela ke
   await expect(page.getByRole('button',{name:'Lärarläge',exact:true})).toBeVisible();
 });
 
-test('launch category QR stays in the launch edition and hides teacher tools only for the recipient', async ({page}) => {
-  await page.setViewportSize({width:390,height:844});
+for (const viewport of [{width:390,height:844}, {width:1024,height:768}, {width:1280,height:800}]) {
+test(`launch category QR stays in the launch edition and hides teacher tools only for the recipient at ${viewport.width}x${viewport.height}`, async ({page}) => {
+  await page.setViewportSize(viewport);
   await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
   await page.goto(launchPath + '?lang=sv');
   await page.locator('[data-start-game="word"]').click();
@@ -136,10 +161,16 @@ test('launch category QR stays in the launch edition and hides teacher tools onl
   await expect(settings.getByRole('button',{name:'Lärarläge',exact:true})).toHaveCount(0);
   await settings.getByRole('button',{name:'Om spelet',exact:true}).click();
   await expect(settings.getByText('Lärarläge',{exact:true})).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('[data-game-keyboard]')).toBeVisible();
+  await page.getByRole('button',{name:'Stäng',exact:true}).click();
+  await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
+  await expect(settings.getByRole('button',{name:'Om spelet',exact:true})).toBeVisible();
+  await expect(settings.getByRole('button',{name:'Lärarläge',exact:true})).toHaveCount(0);
 });
 
-test('ordinary Dela on mobile opens teacher mode and its real pupil QR has no teacher controls', async ({page}) => {
-  await page.setViewportSize({width:390,height:844});
+test(`ordinary Dela opens teacher mode and its real pupil QR has no teacher controls at ${viewport.width}x${viewport.height}`, async ({page}) => {
+  await page.setViewportSize(viewport);
   await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
   await page.goto('/dela?lang=sv');
   await page.locator('[data-start-game="word"]').click();
@@ -163,4 +194,10 @@ test('ordinary Dela on mobile opens teacher mode and its real pupil QR has no te
   const settings=page.locator('[data-game-settings-overlay]');
   await expect(settings.getByRole('button',{name:'Om spelet',exact:true})).toBeVisible();
   await expect(settings.getByRole('button',{name:'Lärarläge',exact:true})).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText('Ett djur som jamar.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
+  await expect(settings.getByRole('button',{name:'Om spelet',exact:true})).toBeVisible();
+  await expect(settings.getByRole('button',{name:'Lärarläge',exact:true})).toHaveCount(0);
 });
+}
