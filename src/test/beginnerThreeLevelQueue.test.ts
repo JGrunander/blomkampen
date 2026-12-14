@@ -110,7 +110,7 @@ describe("Beginner three-level queue",()=>{
 import { reviewedEnglishBeginnerBanks } from "../content/beginnerEnglishReviewed";
 describe("Partial reviewed beginner registration",()=>{
  it("uses the actual English Easy bank without exposing empty later levels",()=>{
-  const banks=reviewedEnglishBeginnerBanks;
+  const banks={...reviewedEnglishBeginnerBanks,medium:[]};
   expect(activeBeginnerLevels(banks)).toEqual(["easy"]);
   let state=newBeginnerSession(banks,()=>0.17);
   const seen=new Set<string>();
@@ -153,5 +153,49 @@ describe("Partial reviewed beginner registration",()=>{
   expect(()=>newBeginnerSession({...full,medium:[full.medium[0],...full.medium.slice(0,49)]})).toThrow();
   expect(()=>newBeginnerSession({...full,medium:full.easy})).toThrow();
   expect(()=>newBeginnerSession({...full,medium:[{...full.medium[0],incorrectKeys:["X","X"]},...full.medium.slice(1)]})).toThrow();
+ });
+});
+
+import { reviewedEnglishMediumIds, reviewedEnglishMediumWords } from "../content/beginnerEnglishReviewed";
+import mediumManifest from "../content/beginnerEnglishMediumReviewed.json";
+describe("Reviewed English Medium candidate",()=>{
+ it("uses the independent 50-ID manifest, no generated distractors or Hard fallback",()=>{
+  const banks=reviewedEnglishBeginnerBanks;
+  expect(activeBeginnerLevels(banks)).toEqual(["easy","medium"]);
+  expect(banks.medium).toBe(reviewedEnglishMediumWords);
+  expect(reviewedEnglishMediumIds).toEqual(mediumManifest.rows.map(row=>row.id));
+  expect(new Set(reviewedEnglishMediumIds).size).toBe(50);
+  expect(new Set(banks.medium.map(row=>row.word)).size).toBe(50);
+  expect(banks.hard).toEqual([]);
+  for(const [i,row] of banks.medium.entries()){
+   const source=mediumManifest.rows[i];
+   expect(row.level).toBe("medium");
+   expect(firstLetterRevealed(row).size).toBe(0);
+   expect([...beginnerVisibleKeys(row)].sort()).toEqual([...source.word,...source.incorrectKeys].sort());
+   expect(row.spokenAnswer).toBe(row.word.toLowerCase());
+   expect(row.clue.toUpperCase()).not.toContain(row.word);
+  }
+ });
+ it("runs three real Medium cycles and retains both bags across level switches",()=>{
+  const banks=reviewedEnglishBeginnerBanks;
+  let state=newBeginnerSession(banks,()=>0.17);
+  let seen=new Set<string>();
+  for(let n=0;n<150;n++){
+   const easyBag=state.bags.easy;
+   const previous=beginnerCurrent(state,banks).word;
+   state=beginnerAdvance(state,banks,"medium",()=>0.17);
+   const target=beginnerCurrent(state,banks).word;
+   expect(target).not.toBe(previous);
+   expect(seen.has(target)).toBe(false);
+   seen.add(target);
+   expect(state.bags.easy).toBe(easyBag);
+   expect(beginnerPreFilled(state,banks).size).toBe(0);
+   const mediumBag=state.bags.medium;
+   state=beginnerAdvance(state,banks,"easy",()=>0.17);
+   expect(state.bags.medium).toBe(mediumBag);
+   expect(beginnerPreFilled(state,banks).size).toBe(1);
+   if((n+1)%50===0){expect(seen.size).toBe(50);seen=new Set();}
+  }
+  expect(()=>beginnerAdvance(state,banks,"hard")).toThrow(/Inactive beginner level/);
  });
 });
