@@ -1,0 +1,2965 @@
+{
+  "date": "2026-12-14",
+  "batchId": "sv-ending-cue-batch-001",
+  "scope": "Swedish Språklekar / Sista ljudet / standalone main-word replay; planning only, no dispatch or reservation",
+  "owner": "Azure #713",
+  "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+  "sourcePrivateMainSha": "5afa4be8627f5933065bdc73b9503520bc07528d",
+  "expectedPlanningHead": "ae49f633aa06d30e68bbe51b54090c45e4de5694",
+  "sourceEvidence": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7697246834",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7707848251",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7712977739"
+  ],
+  "priorQueueBlobs": [
+    "14ac1eb9cc1e20401a10dc75cab3eafc2ec4b87a",
+    "21a59c5990b3ac00fb04b77cbe802c5d5f4b706b",
+    "88c3bc6c9857dafb24417e8b9553a96988188402",
+    "f0bb67b0437c7b0b8cde5ae5241a79d5d053d946",
+    "4a121ca4daa5083cda2d2adda33b054e0c34a423"
+  ],
+  "recipientCertSHA256": "0b727193e8e5257f93541f267d4f2ab1d8c090331215bf992cb7433731ce03f1",
+  "recipientProbeRun": 49385130344,
+  "voice": "sv-SE-SofieNeural",
+  "rate": "-10%",
+  "format": "audio-24khz-96kbitrate-mono-mp3",
+  "costGate": {
+    "documentedTrialCreditSEK": 2047.01,
+    "priorReservedSEK": 573.741,
+    "plannedRawSsmlCodepoints": 12053,
+    "plannedConservativeReserveSEK": 12.053,
+    "reservationState": "not-reserved",
+    "actualBilledSEK": null,
+    "liveBalanceVerified": false,
+    "protectionEvidenceDate": "2026-12-11",
+    "noOwnMoney": true
+  },
+  "held": [
+    {
+      "semanticKey": "löv",
+      "reason": "Existing phonemes-clips/lov.mp3 evidence; confirm natural whole-word clip reuse before new synthesis. Do not equate lov and löv."
+    }
+  ],
+  "entries": [
+    {
+      "id": "sv-ending-cue-vas",
+      "text": "Vas",
+      "aliases": [
+        "Vas",
+        "vas"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vas</prosody></voice></speak>",
+      "file": "sv-ending-cue-vas.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "vas",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-vas.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-vit",
+      "text": "Vit",
+      "aliases": [
+        "Vit",
+        "vit"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vit</prosody></voice></speak>",
+      "file": "sv-ending-cue-vit.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "vit",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-vit.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-tak",
+      "text": "Tak",
+      "aliases": [
+        "Tak",
+        "tak"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Tak</prosody></voice></speak>",
+      "file": "sv-ending-cue-tak.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "tak",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-tak.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-ram",
+      "text": "Ram",
+      "aliases": [
+        "Ram",
+        "ram"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Ram</prosody></voice></speak>",
+      "file": "sv-ending-cue-ram.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "ram",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-ram.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-slut",
+      "text": "Slut",
+      "aliases": [
+        "Slut",
+        "slut"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Slut</prosody></voice></speak>",
+      "file": "sv-ending-cue-slut.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "slut",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-slut.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-hjul",
+      "text": "Hjul",
+      "aliases": [
+        "Hjul",
+        "hjul"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Hjul</prosody></voice></speak>",
+      "file": "sv-ending-cue-hjul.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "hjul",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-hjul.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-lek",
+      "text": "Lek",
+      "aliases": [
+        "Lek",
+        "lek"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Lek</prosody></voice></speak>",
+      "file": "sv-ending-cue-lek.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "lek",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-lek.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-sak",
+      "text": "Sak",
+      "aliases": [
+        "Sak",
+        "sak"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Sak</prosody></voice></speak>",
+      "file": "sv-ending-cue-sak.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "sak",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-sak.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-ben",
+      "text": "Ben",
+      "aliases": [
+        "Ben",
+        "ben"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Ben</prosody></voice></speak>",
+      "file": "sv-ending-cue-ben.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "ben",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-ben.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-vaen",
+      "text": "Vän",
+      "aliases": [
+        "Vän",
+        "vän"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vän</prosody></voice></speak>",
+      "file": "sv-ending-cue-vaen.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "vän",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-vaen.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-brev",
+      "text": "Brev",
+      "aliases": [
+        "Brev",
+        "brev"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Brev</prosody></voice></speak>",
+      "file": "sv-ending-cue-brev.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "brev",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-brev.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-komet",
+      "text": "Komet",
+      "aliases": [
+        "Komet",
+        "komet"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Komet</prosody></voice></speak>",
+      "file": "sv-ending-cue-komet.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "komet",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-komet.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-palett",
+      "text": "Palett",
+      "aliases": [
+        "Palett",
+        "palett"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Palett</prosody></voice></speak>",
+      "file": "sv-ending-cue-palett.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 167,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "palett",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-palett.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-is",
+      "text": "Is",
+      "aliases": [
+        "Is",
+        "is"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Is</prosody></voice></speak>",
+      "file": "sv-ending-cue-is.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 163,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "is",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-is.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-dans",
+      "text": "Dans",
+      "aliases": [
+        "Dans",
+        "dans"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Dans</prosody></voice></speak>",
+      "file": "sv-ending-cue-dans.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "dans",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-dans.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-blus",
+      "text": "Blus",
+      "aliases": [
+        "Blus",
+        "blus"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Blus</prosody></voice></speak>",
+      "file": "sv-ending-cue-blus.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "blus",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-blus.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-pall",
+      "text": "Pall",
+      "aliases": [
+        "Pall",
+        "pall"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Pall</prosody></voice></speak>",
+      "file": "sv-ending-cue-pall.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "pall",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-pall.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-kaal",
+      "text": "Kål",
+      "aliases": [
+        "Kål",
+        "kål"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Kål</prosody></voice></speak>",
+      "file": "sv-ending-cue-kaal.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "kål",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-kaal.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-vanten",
+      "text": "Vanten",
+      "aliases": [
+        "Vanten",
+        "vanten"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vanten</prosody></voice></speak>",
+      "file": "sv-ending-cue-vanten.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 167,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "vanten",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-vanten.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-rum",
+      "text": "Rum",
+      "aliases": [
+        "Rum",
+        "rum"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Rum</prosody></voice></speak>",
+      "file": "sv-ending-cue-rum.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "rum",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-rum.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-hem",
+      "text": "Hem",
+      "aliases": [
+        "Hem",
+        "hem"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Hem</prosody></voice></speak>",
+      "file": "sv-ending-cue-hem.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "hem",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-hem.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-koek",
+      "text": "Kök",
+      "aliases": [
+        "Kök",
+        "kök"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Kök</prosody></voice></speak>",
+      "file": "sv-ending-cue-koek.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "kök",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-koek.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-saeck",
+      "text": "Säck",
+      "aliases": [
+        "Säck",
+        "säck"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Säck</prosody></voice></speak>",
+      "file": "sv-ending-cue-saeck.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "säck",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-saeck.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-lock",
+      "text": "Lock",
+      "aliases": [
+        "Lock",
+        "lock"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Lock</prosody></voice></speak>",
+      "file": "sv-ending-cue-lock.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "lock",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-lock.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-park",
+      "text": "Park",
+      "aliases": [
+        "Park",
+        "park"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Park</prosody></voice></speak>",
+      "file": "sv-ending-cue-park.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "park",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-park.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-syster",
+      "text": "Syster",
+      "aliases": [
+        "Syster",
+        "syster"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Syster</prosody></voice></speak>",
+      "file": "sv-ending-cue-syster.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 167,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "syster",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-syster.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-socker",
+      "text": "Socker",
+      "aliases": [
+        "Socker",
+        "socker"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Socker</prosody></voice></speak>",
+      "file": "sv-ending-cue-socker.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 167,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "socker",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-socker.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-vinter",
+      "text": "Vinter",
+      "aliases": [
+        "Vinter",
+        "vinter"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vinter</prosody></voice></speak>",
+      "file": "sv-ending-cue-vinter.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 167,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "vinter",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-vinter.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-karta",
+      "text": "Karta",
+      "aliases": [
+        "Karta",
+        "karta"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Karta</prosody></voice></speak>",
+      "file": "sv-ending-cue-karta.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "karta",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-karta.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-gunga",
+      "text": "Gunga",
+      "aliases": [
+        "Gunga",
+        "gunga"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Gunga</prosody></voice></speak>",
+      "file": "sv-ending-cue-gunga.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "gunga",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-gunga.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-haexa",
+      "text": "Häxa",
+      "aliases": [
+        "Häxa",
+        "häxa"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Häxa</prosody></voice></speak>",
+      "file": "sv-ending-cue-haexa.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "häxa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-haexa.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-hav",
+      "text": "Hav",
+      "aliases": [
+        "Hav",
+        "hav"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Hav</prosody></voice></speak>",
+      "file": "sv-ending-cue-hav.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "hav",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-hav.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-halv",
+      "text": "Halv",
+      "aliases": [
+        "Halv",
+        "halv"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Halv</prosody></voice></speak>",
+      "file": "sv-ending-cue-halv.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "halv",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-halv.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-oliv",
+      "text": "Oliv",
+      "aliases": [
+        "Oliv",
+        "oliv"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Oliv</prosody></voice></speak>",
+      "file": "sv-ending-cue-oliv.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "oliv",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-oliv.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-stav",
+      "text": "Stav",
+      "aliases": [
+        "Stav",
+        "stav"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Stav</prosody></voice></speak>",
+      "file": "sv-ending-cue-stav.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "stav",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-stav.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-klass",
+      "text": "Klass",
+      "aliases": [
+        "Klass",
+        "klass"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Klass</prosody></voice></speak>",
+      "file": "sv-ending-cue-klass.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "klass",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-klass.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-tvaal",
+      "text": "Tvål",
+      "aliases": [
+        "Tvål",
+        "tvål"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Tvål</prosody></voice></speak>",
+      "file": "sv-ending-cue-tvaal.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "tvål",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-tvaal.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-lim",
+      "text": "Lim",
+      "aliases": [
+        "Lim",
+        "lim"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Lim</prosody></voice></speak>",
+      "file": "sv-ending-cue-lim.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "lim",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-lim.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-filt",
+      "text": "Filt",
+      "aliases": [
+        "Filt",
+        "filt"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Filt</prosody></voice></speak>",
+      "file": "sv-ending-cue-filt.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "filt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-filt.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-kompass",
+      "text": "Kompass",
+      "aliases": [
+        "Kompass",
+        "kompass"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Kompass</prosody></voice></speak>",
+      "file": "sv-ending-cue-kompass.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 168,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "kompass",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-kompass.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-kam",
+      "text": "Kam",
+      "aliases": [
+        "Kam",
+        "kam"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Kam</prosody></voice></speak>",
+      "file": "sv-ending-cue-kam.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "kam",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-kam.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-kork",
+      "text": "Kork",
+      "aliases": [
+        "Kork",
+        "kork"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Kork</prosody></voice></speak>",
+      "file": "sv-ending-cue-kork.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "kork",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-kork.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-bur",
+      "text": "Bur",
+      "aliases": [
+        "Bur",
+        "bur"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Bur</prosody></voice></speak>",
+      "file": "sv-ending-cue-bur.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "bur",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-bur.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-vev",
+      "text": "Vev",
+      "aliases": [
+        "Vev",
+        "vev"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vev</prosody></voice></speak>",
+      "file": "sv-ending-cue-vev.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "vev",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-vev.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-plog",
+      "text": "Plog",
+      "aliases": [
+        "Plog",
+        "plog"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Plog</prosody></voice></speak>",
+      "file": "sv-ending-cue-plog.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "plog",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-plog.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-kanna",
+      "text": "Kanna",
+      "aliases": [
+        "Kanna",
+        "kanna"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Kanna</prosody></voice></speak>",
+      "file": "sv-ending-cue-kanna.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "kanna",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-kanna.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-groet",
+      "text": "Gröt",
+      "aliases": [
+        "Gröt",
+        "gröt"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Gröt</prosody></voice></speak>",
+      "file": "sv-ending-cue-groet.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "gröt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-groet.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-saas",
+      "text": "Sås",
+      "aliases": [
+        "Sås",
+        "sås"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Sås</prosody></voice></speak>",
+      "file": "sv-ending-cue-saas.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "sås",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-saas.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-aal",
+      "text": "Ål",
+      "aliases": [
+        "Ål",
+        "ål"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Ål</prosody></voice></speak>",
+      "file": "sv-ending-cue-aal.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 163,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "ål",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-aal.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-apan",
+      "text": "Apan",
+      "aliases": [
+        "Apan",
+        "apan"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Apan</prosody></voice></speak>",
+      "file": "sv-ending-cue-apan.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "apan",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-apan.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-blaeck",
+      "text": "Bläck",
+      "aliases": [
+        "Bläck",
+        "bläck"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Bläck</prosody></voice></speak>",
+      "file": "sv-ending-cue-blaeck.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "bläck",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-blaeck.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-tur",
+      "text": "Tur",
+      "aliases": [
+        "Tur",
+        "tur"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Tur</prosody></voice></speak>",
+      "file": "sv-ending-cue-tur.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "tur",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-tur.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-lov",
+      "text": "Lov",
+      "aliases": [
+        "Lov",
+        "lov"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Lov</prosody></voice></speak>",
+      "file": "sv-ending-cue-lov.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "lov",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-lov.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-steg",
+      "text": "Steg",
+      "aliases": [
+        "Steg",
+        "steg"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Steg</prosody></voice></speak>",
+      "file": "sv-ending-cue-steg.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "steg",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-steg.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-noet",
+      "text": "Nöt",
+      "aliases": [
+        "Nöt",
+        "nöt"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Nöt</prosody></voice></speak>",
+      "file": "sv-ending-cue-noet.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "nöt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-noet.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-prins",
+      "text": "Prins",
+      "aliases": [
+        "Prins",
+        "prins"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Prins</prosody></voice></speak>",
+      "file": "sv-ending-cue-prins.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "prins",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-prins.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-fil",
+      "text": "Fil",
+      "aliases": [
+        "Fil",
+        "fil"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Fil</prosody></voice></speak>",
+      "file": "sv-ending-cue-fil.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "fil",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-fil.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-trumman",
+      "text": "Trumman",
+      "aliases": [
+        "Trumman",
+        "trumman"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Trumman</prosody></voice></speak>",
+      "file": "sv-ending-cue-trumman.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 168,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "trumman",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-trumman.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-skum",
+      "text": "Skum",
+      "aliases": [
+        "Skum",
+        "skum"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Skum</prosody></voice></speak>",
+      "file": "sv-ending-cue-skum.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "skum",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-skum.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-folk",
+      "text": "Folk",
+      "aliases": [
+        "Folk",
+        "folk"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Folk</prosody></voice></speak>",
+      "file": "sv-ending-cue-folk.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "folk",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-folk.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-fyr",
+      "text": "Fyr",
+      "aliases": [
+        "Fyr",
+        "fyr"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Fyr</prosody></voice></speak>",
+      "file": "sv-ending-cue-fyr.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "fyr",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-fyr.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-pirat",
+      "text": "Pirat",
+      "aliases": [
+        "Pirat",
+        "pirat"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Pirat</prosody></voice></speak>",
+      "file": "sv-ending-cue-pirat.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "pirat",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-pirat.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-adress",
+      "text": "Adress",
+      "aliases": [
+        "Adress",
+        "adress"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Adress</prosody></voice></speak>",
+      "file": "sv-ending-cue-adress.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 167,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "adress",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-adress.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-sjal",
+      "text": "Sjal",
+      "aliases": [
+        "Sjal",
+        "sjal"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Sjal</prosody></voice></speak>",
+      "file": "sv-ending-cue-sjal.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "sjal",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-sjal.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-korven",
+      "text": "Korven",
+      "aliases": [
+        "Korven",
+        "korven"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Korven</prosody></voice></speak>",
+      "file": "sv-ending-cue-korven.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 167,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "korven",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-korven.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-kraem",
+      "text": "Kräm",
+      "aliases": [
+        "Kräm",
+        "kräm"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Kräm</prosody></voice></speak>",
+      "file": "sv-ending-cue-kraem.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "kräm",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-kraem.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-bank",
+      "text": "Bank",
+      "aliases": [
+        "Bank",
+        "bank"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Bank</prosody></voice></speak>",
+      "file": "sv-ending-cue-bank.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "bank",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-bank.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-saar",
+      "text": "Sår",
+      "aliases": [
+        "Sår",
+        "sår"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Sår</prosody></voice></speak>",
+      "file": "sv-ending-cue-saar.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 164,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "sår",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-saar.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-tjuv",
+      "text": "Tjuv",
+      "aliases": [
+        "Tjuv",
+        "tjuv"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Tjuv</prosody></voice></speak>",
+      "file": "sv-ending-cue-tjuv.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "tjuv",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-tjuv.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-rygg",
+      "text": "Rygg",
+      "aliases": [
+        "Rygg",
+        "rygg"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Rygg</prosody></voice></speak>",
+      "file": "sv-ending-cue-rygg.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "rygg",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-rygg.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-lista",
+      "text": "Lista",
+      "aliases": [
+        "Lista",
+        "lista"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Lista</prosody></voice></speak>",
+      "file": "sv-ending-cue-lista.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "lista",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-lista.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-persikan",
+      "text": "Persikan",
+      "aliases": [
+        "Persikan",
+        "persikan"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Persikan</prosody></voice></speak>",
+      "file": "sv-ending-cue-persikan.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 169,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "persikan",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-persikan.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-cue-nyckeln",
+      "text": "Nyckeln",
+      "aliases": [
+        "Nyckeln",
+        "nyckeln"
+      ],
+      "roles": [
+        "ending-main-word-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Nyckeln</prosody></voice></speak>",
+      "file": "sv-ending-cue-nyckeln.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 168,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "nyckeln",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-cue-nyckeln.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    }
+  ]
+}
