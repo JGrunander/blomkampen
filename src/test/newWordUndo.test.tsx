@@ -3,15 +3,14 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HangmanGame from '@/components/HangmanGame';
 import BeginnerSoundPlay from '@/pages/BeginnerSoundPlay';
-import { reviewedSwedishBeginnerBanks } from '@/content/beginnerSwedishReviewed';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/content/runtime', () => ({ publishedCatalog: { categories: [], entries: [], languageVariants: { sv: { locale: 'sv-SE' }, en: { locale: 'en-GB' } } }, publishedWords: () => [{ word: 'SOL', hint: 'En stjärna.', category: 'Natur', difficulty: 'easy' }, { word: 'HUS', hint: 'Här bor man.', category: 'Natur', difficulty: 'easy' }] }));
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 vi.mock('@/utils/speechHelper', () => ({ speakText: vi.fn(async () => 'spoken'), cancelSpeech: vi.fn() }));
 vi.mock('@/utils/bornholmslekSuccessTone', () => ({ playBornholmslekSuccessTone: vi.fn(), stopBornholmslekSuccessTone: vi.fn() }));
-vi.mock('@/components/WordDisplay', () => ({ default: ({ word, guessedLetters }: { word: string; guessedLetters: Set<string> }) =>
-  <output data-testid="round" data-word={word}>{[...guessedLetters].sort().join('')}</output> }));
+vi.mock('@/components/WordDisplay', () => ({ default: ({ word, guessedLetters, revealedPositions }: { word: string; guessedLetters: Set<string>; revealedPositions?: ReadonlySet<number> }) =>
+  <output data-testid="round" data-word={word}>{revealedPositions ? [...word].filter((_, index) => revealedPositions.has(index)).join('') : [...guessedLetters].sort().join('')}</output> }));
 vi.mock('@/components/FlowerDisplay', () => ({ default: ({ wrongGuesses }: { wrongGuesses: number }) =>
   <output data-testid="errors">{wrongGuesses}</output>, getFlowerColors: () => ['red'] }));
 vi.mock('@/components/GameStatus', () => ({ default: ({ gameWon, gameLost, onNewGame }: { gameWon: boolean; gameLost: boolean; onNewGame: () => void }) =>
@@ -45,12 +44,16 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
     const old = word();
     press(mode === 'beginner' ? old[1] : old[0]);
     // Use a genuinely visible beginner distractor; main accepts all alphabet keys.
-    const wrongKey = mode === 'beginner' ? reviewedSwedishBeginnerBanks.easy.find(row=>row.word===old)!.incorrectKeys[0] : 'Z';
+    const wrongKey = mode === 'beginner'
+      ? screen.getAllByRole('button', { name: /^[A-ZÅÄÖ]$/u }).map(button => button.getAttribute('aria-label')!)
+        .find(letter => !old.includes(letter))!
+      : 'Z';
+    const distractor = () => screen.getByRole('button', { name: wrongKey, exact: true });
     press(wrongKey);
     const letters = screen.getByTestId('round').textContent;
     const errors = screen.getByTestId('errors').textContent;
     expect(errors).toBe(mode === 'beginner' ? '0' : '1');
-    if (mode === 'beginner') expect(letters).toContain(wrongKey);
+    if (mode === 'beginner') expect(distractor()).toBeDisabled();
     next();
     expect(word()).not.toBe(old);
     expect(screen.getByTestId('round').textContent).toBe(mode === 'beginner' ? word()[0] : '');
@@ -61,12 +64,13 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
     expect(screen.getByTestId('errors').textContent).toBe(errors);
     expect(screen.getByRole('button', { name: 'Nytt ord' })).toBeInTheDocument();
     if (mode === 'beginner') {
+      expect(distractor()).toBeDisabled();
       press('Backspace');
-      expect(screen.getByTestId('round').textContent).not.toContain(wrongKey);
+      expect(distractor()).toBeEnabled();
       expect(screen.getByTestId('round').textContent).toContain(old[1]);
       expect(screen.getByTestId('errors').textContent).toBe('0');
       press(wrongKey);
-      expect(screen.getByTestId('round').textContent).toContain(wrongKey);
+      expect(distractor()).toBeDisabled();
       expect(screen.getByTestId('errors').textContent).toBe('0');
     }
   });
