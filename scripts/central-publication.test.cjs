@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge } =
+const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees } =
   require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
@@ -147,6 +147,36 @@ test('waiting package verifies exact file changes and existing checks without be
   assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,baseFiles:[{path,sha:head}]}),/Unexpected file/);
   assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,receipt:{...liveEvidence.receipt,body:head}}),/QA receipt/);
   assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,browser:{...liveEvidence.browser,steps:[]}}),/browser preflight/);
+
+  const addedPath = 'public/sound-play/fixture.webp';
+  const addition = { ...waiting, integrationManifest:{kind:'file-delta',files:[{path:addedPath,before:null,after:head}]} };
+  const addedEvidence = {...liveEvidence,files:[{filename:addedPath,sha:head,status:'added'}]};
+  assert.equal(verifyWaitingFilePackage(addition,addedEvidence).fileCount,1);
+  assert.throws(()=>verifyWaitingFilePackage(addition,{...addedEvidence,baseFiles:[{path:addedPath,sha:main}]}),/Unexpected file/);
+  assert.throws(()=>verifyWaitingFilePackage(addition,{...addedEvidence,files:[{filename:addedPath,sha:head,status:'unsupported'}]}),/Unexpected file/);
+  const duplicate = {...waiting,integrationManifest:{kind:'file-delta',files:[
+    {path,before:main,after:head},{path:addedPath,before:null,after:head},
+  ]}};
+  assert.throws(()=>verifyWaitingFilePackage(duplicate,{...addedEvidence,files:[addedEvidence.files[0],addedEvidence.files[0]]}),/Unexpected file/);
+});
+
+test('complete pinned git trees find 206 image changes and reject a truncated or non-regular tree', () => {
+  const image = (i,value,mode='100644') => ({
+    path:'src/assets/bornholmslek/bildbank/spraklekar-fixture'+i+'.webp',sha:value,type:'blob',mode,
+  });
+  const retained = {path:'src/retained.ts',sha:blob,type:'blob',mode:'100644'};
+  const root = {path:'src',sha:head,type:'tree',mode:'040000'};
+  const base = {truncated:false,tree:[root,retained,...Array.from({length:19},(_,i)=>image(i,main))]};
+  const candidate = {truncated:false,tree:[root,retained,...Array.from({length:206},(_,i)=>image(i,head))]};
+  const summary = compareFileTrees(base,candidate);
+  assert.equal(summary.files.filter(file=>file.status==='added').length,187);
+  assert.equal(summary.files.filter(file=>file.status==='modified').length,19);
+  assert.throws(()=>compareFileTrees(base,{...candidate,truncated:true}),/Incomplete/);
+  assert.throws(()=>compareFileTrees(base,{...candidate,tree:[...candidate.tree,retained]}),/Invalid git file tree/);
+  const unexpected = {...candidate,tree:[...candidate.tree,image(206,head,'120000')]};
+  assert.equal(compareFileTrees(base,unexpected).files.at(-1).status,'unsupported');
+  assert.equal(compareFileTrees(base,{...candidate,tree:candidate.tree.filter(file=>file!==retained)})
+    .files.find(file=>file.filename===retained.path).status,'unsupported');
 });
 
 test('a live clue receipt combines both route results with the exact public test run', () => {

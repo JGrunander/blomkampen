@@ -165,12 +165,16 @@ function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, ba
     'Waiting candidate or base changed');
   const expected = new Map(integrationManifest.files.map(file => [file.path, file]));
   demand(expected.size > 0 && expected.size === integrationManifest.files.length &&
-    files.length === expected.size && baseFiles.length === expected.size, 'Waiting package file set differs from manifest');
+    files.length === expected.size, 'Waiting package file set differs from manifest');
+  const knownBase = new Map(baseFiles.map(file => [file.path, file.sha]));
+  demand(knownBase.size === baseFiles.length, 'Duplicate waiting package base path');
   for (const file of files) {
     const revision = expected.get(file.filename);
-    demand(revision && file.status === 'modified' && sha(revision.before) && sha(revision.after) &&
-      revision.before !== revision.after && file.sha === revision.after &&
-      baseFiles.some(baseFile => baseFile.path === file.filename && baseFile.sha === revision.before),
+    const addition = revision?.before === null && file.status === 'added' && !knownBase.has(file.filename);
+    const replacement = sha(revision?.before) && file.status === 'modified' &&
+      knownBase.get(file.filename) === revision.before;
+    demand(revision && (addition || replacement) && sha(revision.after) &&
+      revision.before !== revision.after && file.sha === revision.after,
       'Unexpected file or blob in waiting package: ' + file.filename);
     expected.delete(file.filename);
   }
@@ -192,14 +196,46 @@ function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, ba
     state:'waiting-package-qa-confirmed', queueState:item.state };
 }
 
+function compareFileTrees(base, candidate) {
+  function index(snapshot) {
+    demand(snapshot?.truncated === false && Array.isArray(snapshot.tree), 'Incomplete git file tree');
+    const files = snapshot.tree.filter(file => file.type !== 'tree');
+    const byPath = new Map(files.map(file => [file.path, file]));
+    demand(byPath.size === files.length && files.every(file => typeof file.path === 'string' && sha(file.sha)),
+      'Invalid git file tree');
+    return byPath;
+  }
+  const before = index(base);
+  const after = index(candidate);
+  const files = [];
+  for (const path of new Set([...before.keys(), ...after.keys()])) {
+    const old = before.get(path);
+    const next = after.get(path);
+    if (old?.sha === next?.sha && old?.mode === next?.mode && old?.type === next?.type) continue;
+    const regular = next?.type === 'blob' && next.mode === '100644';
+    const status = regular && !old ? 'added'
+      : regular && old?.type === 'blob' && old.mode === next.mode ? 'modified'
+        : 'unsupported';
+    files.push({ filename:path, sha:next?.sha, status });
+  }
+  return { files, baseFiles:[...before.values()] };
+}
+
 async function rehearseFilePackage(waiting, main, get) {
   try {
-    const { evidence, integrationManifest } = waiting;
-    const [pr,files,baseFiles,checks,baseReport,candidateReport,receipt,browser] = await Promise.all([
+    const { evidence } = waiting;
+    async function treeFor(revision) {
+      demand(sha(revision), 'Invalid git commit revision');
+      const commit = await get('/git/commits/'+revision);
+      demand(commit.sha === revision && sha(commit.tree?.sha), 'Git tree is not pinned to the requested commit');
+      const tree = await get('/git/trees/'+commit.tree.sha+'?recursive=1');
+      demand(tree.sha === commit.tree.sha, 'Git tree revision differs from pinned commit');
+      return tree;
+    }
+    const [pr,baseTree,headTree,checks,baseReport,candidateReport,receipt,browser] = await Promise.all([
       get('/pulls/'+waiting.pr),
-      get('/pulls/'+waiting.pr+'/files?per_page=100'),
-      Promise.all(integrationManifest.files.map(file =>
-        get('/contents/'+file.path.split('/').map(encodeURIComponent).join('/')+'?ref='+waiting.base))),
+      treeFor(waiting.base),
+      treeFor(waiting.head),
       get('/commits/'+waiting.head+'/check-runs?per_page=100'),
       get('/actions/artifacts/'+evidence.regressionBaseArtifact),
       get('/actions/artifacts/'+evidence.regressionCandidateArtifact),
@@ -208,7 +244,7 @@ async function rehearseFilePackage(waiting, main, get) {
     ]);
     demand(checks.total_count === checks.check_runs.length, 'Waiting package check inventory is incomplete');
     const result = verifyWaitingFilePackage(waiting, {
-      main,pr,files,baseFiles,checks:checks.check_runs,baseReport,candidateReport,receipt,browser,
+      main,pr,...compareFileTrees(baseTree,headTree),checks:checks.check_runs,baseReport,candidateReport,receipt,browser,
     });
     const currentPr = await get('/pulls/'+waiting.pr);
     demand(currentPr.head?.sha === result.head && currentPr.base?.sha === result.base &&
@@ -369,4 +405,4 @@ if (require.main === module) {
     .then(result => console.log(JSON.stringify({...result,wroteMain:false,changedQueue:false})))
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge };
+module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees };
