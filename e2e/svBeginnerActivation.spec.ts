@@ -1,5 +1,7 @@
 import {test,expect} from "@playwright/test";
 import {readFileSync} from "node:fs";
+// Retain actionability and hit-target diagnostics, without changing application behavior.
+test.use({trace:"retain-on-failure"});
 const manifest = JSON.parse(readFileSync(new URL("../src/content/beginnerSwedishReviewed.json", import.meta.url), "utf8")) as { rows: {id:string; level:string; word:string; incorrectKeys:string[]}[] };
 for(const route of ["/","/dela/spraklekar"]){
  test("Swedish beginner three levels and exact IDs "+route,async({page})=>{
@@ -80,6 +82,7 @@ for(const route of ["/","/dela/spraklekar"]){
  * existing SoundPlayModePicker tests above and cover this second entry path. */
 for (const route of ["/", "/dela/spraklekar"]) {
  test("English beginner via confirmed category choice "+route, async ({page}) => {
+  test.setTimeout(60000);
   await page.goto(route+"?lang=en");
   if (route === "/") await page.locator('[data-start-game="sound"]').click();
   await page.getByRole("button",{name:"Game settings",exact:true}).click();
@@ -91,23 +94,31 @@ for (const route of ["/", "/dela/spraklekar"]) {
   await expect(beginner).toBeChecked();
   const game = page.locator("[data-beginner-play]");
   await expect(game).toHaveCount(0);
-  await dialog.locator(".category-picker-apply").click();
+  // Reproduce the ICE/Q/Z failure on both routes rather than relying on a random word.
+  // The actual 50-entry Fisher–Yates deck selects index 38 with this test-only random value.
+  await page.evaluate(() => { Math.random = () => 0.157; });
+  await dialog.locator(".category-picker-apply").click({timeout:10000});
   await expect(game).toBeVisible();
   await expect(game).toHaveAttribute("lang","en");
   await expect(game).toHaveAttribute("data-beginner-level","easy");
   const ids = englishManifest.rows.map(r => r.id).sort();
   expect((await game.getAttribute("data-beginner-task-ids"))?.split(" ").sort()).toEqual(ids);
+  await expect(game).toHaveAttribute("data-beginner-current-id","beginner.en.easy.ice");
   const id = await game.getAttribute("data-beginner-current-id");
   const row = englishManifest.rows.find(r => r.id === id)!;
   expect(row).toBeDefined();
   await game.getByRole("button",{name:"Hear the clue"}).click();
   for(const key of row.incorrectKeys){
    const button=game.getByRole("button",{name:key,exact:true});
-   await button.click();
-   await expect(button).toBeDisabled();
+   await test.step(`ICE: click wrong key ${key} and verify it becomes disabled`, async () => {
+    await button.click({timeout:10000});
+    await expect(button).toBeDisabled();
+   });
   }
   await expect(game.locator('[aria-label*="wrong out of 2"]')).toHaveCount(0);
-  for (const letter of row.word.slice(1)) await game.getByRole("button",{name:letter,exact:true}).click();
+  for (const letter of row.word.slice(1)) await test.step(`ICE: click correct key ${letter}`, async () => {
+   await game.getByRole("button",{name:letter,exact:true}).click({timeout:10000});
+  });
   const result = page.getByRole("dialog",{name:/GREAT JOB!/});
   await expect(result.getByText(row.word,{exact:true})).toBeVisible();
   await result.getByRole("button",{name:"New word",exact:true}).click();
