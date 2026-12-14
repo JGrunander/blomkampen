@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { materialBatchId } from './material-file-manifest.mjs';
 import { initialState, nextBatch, reconcileSource, recordOutcome } from './material-intake.mjs';
 
 const checkpointPath = 'checkpoints/material-intake-v1.json';
@@ -38,8 +38,7 @@ function prepareHandoff(state, now) {
     const { id, kind, scope, sha256, target } = state.records[key];
     return { id, kind, scope, sha256, target };
   });
-  const identity = createHash('sha256').update(JSON.stringify(materials)).digest('hex');
-  return { id: 'asset-intake-' + identity.slice(0, 32), materials };
+  return { id: materialBatchId(materials), materials };
 }
 
 // Reserve immutable batch membership before contacting the existing queue.
@@ -134,8 +133,7 @@ export async function acknowledgeHandoff(storage, receipt, now) {
   return handleSnapshot(storage, state => {
     // Reconstruct from the receipt, so later uploads cannot change the
     // membership of an already accepted batch during an interrupted run.
-    const identity = createHash('sha256').update(JSON.stringify(receipt.materials)).digest('hex');
-    if (!receipt.materials.length || receipt.id !== 'asset-intake-' + identity.slice(0, 32)) {
+    if (!receipt.materials.length || receipt.id !== materialBatchId(receipt.materials)) {
       throw Error('Central handoff receipt membership mismatch');
     }
     const keys = receipt.materials.map(material => {

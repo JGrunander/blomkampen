@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
 import { initialState, nextBatch, reconcileSource, recordOutcome } from './material-intake.mjs';
+import { materialBatchId, prepareMaterialFileManifest } from './material-file-manifest.mjs';
 import { persistIntake, persistHandoff, acknowledgeHandoff, runMaterialIntake, githubCheckpointStorage } from './material-intake-checkpoint.mjs';
 
 const start = 1_000;
@@ -359,4 +360,66 @@ test('a deferred batch leaves later work eligible and is acknowledged independen
   assert.equal(writes.length, 5);
   assert.equal(Object.values(JSON.parse(durable.bytes).records).filter(item => item.status === 'queued').length, 76);
   assert.equal((await run(now + 3_600_002)).status, 'no-ready-batch');
+});
+
+function fileManifestFixture(t) {
+  const repo = fixture(t);
+  const imagePath = 'src/assets/bild.webp';
+  const audioPath = 'public/speech/sv/voice.mp3';
+  const base = repo.commit({ [imagePath]: 'previous image', 'keep.txt': 'keep' });
+  const head = repo.commit({ [imagePath]: 'replacement image', [audioPath]: 'approved recording' });
+  const materials = [
+    { id: 'bild', kind: 'images', scope: 'shared', target: imagePath, sha256: sha256('replacement image') },
+    { id: 'voice', kind: 'speech', scope: 'sv', target: audioPath, sha256: sha256('approved recording') },
+  ];
+  const approvedTargets = [
+    { ...materials[0], approved: true, before: repo.git('rev-parse', base + ':' + imagePath) },
+    { ...materials[1], approved: true, before: null, deliveryAllowed: true, privateSource: 'private-box/recording.mp3' },
+  ];
+  const technicalReport = { accepted: materials.map(({ id, kind, sha256 }) => ({ id, kind, sha256 })), rejected: [] };
+  return { repo, materials, options: { directory: repo.directory,
+    batch: { id: materialBatchId(materials), materials }, base, head, pr: 123, approvedTargets, technicalReport } };
+}
+
+test('approved material yields a deterministic central file manifest with exact prior and new blobs', t => {
+  const { repo, materials, options } = fileManifestFixture(t);
+  const result = prepareMaterialFileManifest(options);
+  assert.deepEqual(prepareMaterialFileManifest(options), result);
+  assert.equal(result.id, options.batch.id);
+  assert.equal(result.state, 'awaiting_qa');
+  assert.deepEqual(result.contentIds, ['images:shared:bild', 'speech:sv:voice']);
+  assert.deepEqual(result.integrationManifest, { kind: 'file-delta', files: materials.map(({ target }, index) => ({
+    path: target, before: options.approvedTargets[index].before, after: repo.git('rev-parse', options.head + ':' + target),
+  })) });
+  assert.doesNotMatch(JSON.stringify(result), /private-box|approved recording|deliveryAllowed|receipt|queued/);
+  assert.equal(repo.git('status', '--porcelain'), '');
+});
+
+test('central file manifest rejects changed hashes, prior revisions, denied audio and incomplete technical proof', t => {
+  const { repo, materials, options } = fileManifestFixture(t);
+  const changed = repo.commit({ [materials[1].target]: 'different recording' });
+  assert.throws(() => prepareMaterialFileManifest({ ...options, head: changed }), /Candidate bytes differ/);
+  const approvals = structuredClone(options.approvedTargets);
+  approvals[1].deliveryAllowed = false;
+  assert.throws(() => prepareMaterialFileManifest({ ...options, approvedTargets: approvals }), /delivery approval/);
+  approvals[1].deliveryAllowed = true;
+  approvals[0].before = null;
+  assert.throws(() => prepareMaterialFileManifest({ ...options, approvedTargets: approvals }), /unexpected prior revision/);
+  const technicalReport = structuredClone(options.technicalReport);
+  technicalReport.accepted[1].sha256 = 'f'.repeat(64);
+  assert.throws(() => prepareMaterialFileManifest({ ...options, technicalReport }), /technical acceptance/);
+  technicalReport.accepted.pop();
+  assert.throws(() => prepareMaterialFileManifest({ ...options, technicalReport }), /exact material batch/);
+});
+
+test('central file manifest rejects unintended files, wrong ancestry and altered batch membership', t => {
+  const { repo, materials, options } = fileManifestFixture(t);
+  const extra = repo.commit({ 'keep.txt': 'unintended change' });
+  assert.throws(() => prepareMaterialFileManifest({ ...options, head: extra }), /file set/);
+  assert.throws(() => prepareMaterialFileManifest({ ...options, base: extra }), /declared base/);
+  assert.throws(() => prepareMaterialFileManifest({ ...options, batch: { ...options.batch, materials: materials.slice(1) } }), /batch identity/);
+  repo.git('checkout', '--detach', options.head);
+  repo.git('update-index', '--chmod=+x', materials[0].target);
+  repo.git('commit', '-qm', 'Unintended mode change');
+  assert.throws(() => prepareMaterialFileManifest({ ...options, head: repo.git('rev-parse', 'HEAD') }), /unsupported file operations/);
 });
