@@ -23,9 +23,9 @@
     "cfFiles": 58,
     "svSourceLabels": 1300,
     "enSourceLabels": 1300,
-    "svWordMappings": 200,
+    "svWordMappings": 199,
     "enWordMappings": 146,
-    "unresolvedSourceLabels": 2254,
+    "unresolvedSourceLabels": 2255,
     "environmentalConcepts": 23,
     "environmentalWithCandidate": 19,
     "mainExistingBankFiles": 19,
@@ -3889,21 +3889,19 @@
       "previousBlob": null,
       "candidateBlob": "8117a1140d481b1346182f6af4db1dc68848a5a3",
       "operation": "add",
-      "designStatus": "uploaded; visual acceptance pending",
+      "designStatus": "uploaded; held pending explicit semantic/visual acceptance and fallback-preserving QA",
       "alphaEvidence": "previous package QA; not independently decoded here",
       "aliases": {
-        "sv": [
-          "ren"
-        ],
+        "sv": [],
         "en": []
       },
       "sourceModes": [
         "shared-word-picture"
       ],
       "uploaded": true,
-      "integratedInCandidate": true,
+      "integratedInCandidate": false,
       "published": false,
-      "remaining": "exact candidate QA, visual alpha/edge check, runtime and production verification"
+      "remaining": "Preserve original 🦌❄️ fallback for ren (distinct from hjort); exact image remains staged, no regeneration. Eight required browser cases failed when global alias displaced established two-glyph fallback. Re-enable only with independent visual acceptance and explicit fallback regression coverage."
     },
     {
       "id": "rhinoceros",
@@ -34789,6 +34787,19 @@
       "integrated": null,
       "published": null,
       "remaining": "review exact meaning and existing assets first; not a new-image order"
+    },
+    {
+      "sourceId": "sv:ren",
+      "language": "sv",
+      "word": "ren",
+      "existingSource": "🦌❄️",
+      "sourceBank": "swedishSoundPlayWords.ts",
+      "conceptId": "reindeer",
+      "designStatus": "candidate exists; mapping held for established fallback contract",
+      "uploaded": true,
+      "integrated": false,
+      "published": false,
+      "remaining": "Visual distinction from hjort and fallback-preserving browser QA; not a new-image order"
     }
   ],
   "environmental": [
@@ -35149,7 +35160,14 @@
       "remaining": "transfer exact bytes; no generation"
     }
   ],
-  "excludedSvMappings": [],
+  "excludedSvMappings": [
+    {
+      "word": "ren",
+      "id": "reindeer",
+      "reason": "Required existing svEndingActivation browser fallback contract; mapping deferred, image retained.",
+      "evidence": "https://github.com/JGrunander/blomkampen/actions/runs/49290856190/job/151657620358"
+    }
+  ],
   "environmentalSourceVerification": {
     "main": "744bf6ce08f6fcfebf85c27ed348708f503c0e3d",
     "path": "src/content/objectSoundPlay.ts",

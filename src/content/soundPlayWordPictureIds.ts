@@ -141,7 +141,6 @@ export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Part
     "raket": "rocket",
     "räv": "fox",
     "regnbåge": "rainbow",
-    "ren": "reindeer",
     "ring": "ring",
     "ris": "rice",
     "ros": "rose",
