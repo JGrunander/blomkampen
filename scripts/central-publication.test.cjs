@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees } =
+const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase } =
   require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
@@ -248,4 +248,31 @@ test('a live merge plan is pinned and remains read-only even when its QA is conf
   assert.equal(planFileMerge(q,{...inputs,live:head}).proposedRequest,undefined);
   assert.equal(planFileMerge(q,{...inputs,verified:{...verified,head:main}}).proposedRequest,undefined);
   assert.throws(()=>planFileMerge(q,{...inputs,pr:{...pr,head:{sha:main}}}),/different queue item/);
+});
+
+test('a stale but exact file package can be projected onto newer main without reusing QA', () => {
+  const replacement = 'src/content/aboutGame.ts', addition = 'public/sound/add.webp';
+  const file = (path,sha,mode='100644',type='blob') => ({path,sha,mode,type});
+  const tree = (...files) => ({truncated:false,tree:files});
+  const item = {...second,base:main,head,integrationManifest:{kind:'file-delta',files:[
+    {path:replacement,before:blob,after:head},{path:addition,before:null,after:blob},
+  ]}};
+  const inputs = {main:merge,pr:{...evidence.pr,number:item.pr},oldBaseTree:tree(file(replacement,blob)),
+    candidateTree:tree(file(replacement,head),file(addition,blob)),
+    currentMainTree:tree(file(replacement,blob),file('src/new.ts',merge)),
+    ancestry:{status:'ahead',behind_by:0,base_commit:{sha:main},merge_base_commit:{sha:main}},
+  };
+  const saved = structuredClone(item);
+  assert.deepEqual(planFileRebase(item,inputs), {state:'rebase-plan-read-only',canWriteMain:false,pr:item.pr,
+    head,previousBase:main,expectedBase:merge,fileCount:2,conflicts:[],qa:'fresh-base-and-head-required'});
+  assert.deepEqual(item,saved);
+  const advance = tree(file(replacement,head),file('public/sound',blob));
+  assert.deepEqual(planFileRebase(item,{...inputs,currentMainTree:advance}).conflicts,[replacement,addition]);
+  assert.deepEqual(planFileRebase(item,{...inputs,currentMainTree:tree(file(replacement,blob,'100755'),
+    file(addition,blob,'040000','tree'))}).conflicts,[replacement,addition]);
+  assert.throws(()=>planFileRebase(item,{...inputs,ancestry:{...inputs.ancestry,behind_by:1}}),/descendant/);
+  assert.throws(()=>planFileRebase(item,{...inputs,currentMainTree:{truncated:true,tree:[]}}),/Incomplete/);
+  assert.throws(()=>planFileRebase(item,{...inputs,candidateTree:tree(...inputs.candidateTree.tree,
+    file('src/extra.ts',head))}),/file set/);
+  assert.throws(()=>planFileRebase(item,{...inputs,pr:{...inputs.pr,head:{sha:merge}}}),/different queue item/);
 });

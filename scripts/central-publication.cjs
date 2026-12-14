@@ -158,11 +158,7 @@ function verifyDeployedClueReceipt(item, revision, { targetedReceipt, publicRece
     targetedCases:observation.targetedBrowserCases, publicCases:trial.verifiedHostedCases, publicRun:publicRun.id };
 }
 
-function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, baseReport, candidateReport, receipt, browser }) {
-  const { evidence, integrationManifest } = item;
-  demand(main === item.base && pr.number === item.pr && pr.base?.ref === 'main' &&
-    pr.base.sha === main && pr.head?.sha === item.head && pr.state === 'open',
-    'Waiting candidate or base changed');
+function verifyExactFileDelta(integrationManifest, files, baseFiles) {
   const expected = new Map(integrationManifest.files.map(file => [file.path, file]));
   demand(expected.size > 0 && expected.size === integrationManifest.files.length &&
     files.length === expected.size, 'Waiting package file set differs from manifest');
@@ -178,6 +174,14 @@ function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, ba
       'Unexpected file or blob in waiting package: ' + file.filename);
     expected.delete(file.filename);
   }
+}
+
+function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, baseReport, candidateReport, receipt, browser }) {
+  const { evidence, integrationManifest } = item;
+  demand(main === item.base && pr.number === item.pr && pr.base?.ref === 'main' &&
+    pr.base.sha === main && pr.head?.sha === item.head && pr.state === 'open',
+    'Waiting candidate or base changed');
+  verifyExactFileDelta(integrationManifest, files, baseFiles);
   for (const name of ['validate-and-test','word-bank-qa','Workers Builds: blomkampen']) {
     const exact = checks.filter(check => check.name === name && check.head_sha === item.head);
     demand(exact.length === 1 && exact[0].conclusion === 'success', 'Missing exact waiting package check: ' + name);
@@ -196,17 +200,18 @@ function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, ba
     state:'waiting-package-qa-confirmed', queueState:item.state };
 }
 
+function treeIndex(snapshot) {
+  demand(snapshot?.truncated === false && Array.isArray(snapshot.tree), 'Incomplete git file tree');
+  const byPath = new Map(snapshot.tree.map(file => [file.path, file]));
+  demand(byPath.size === snapshot.tree.length &&
+    snapshot.tree.every(file => typeof file.path === 'string' && file.path && sha(file.sha)), 'Invalid git file tree');
+  return byPath;
+}
+
 function compareFileTrees(base, candidate) {
-  function index(snapshot) {
-    demand(snapshot?.truncated === false && Array.isArray(snapshot.tree), 'Incomplete git file tree');
-    const files = snapshot.tree.filter(file => file.type !== 'tree');
-    const byPath = new Map(files.map(file => [file.path, file]));
-    demand(byPath.size === files.length && files.every(file => typeof file.path === 'string' && sha(file.sha)),
-      'Invalid git file tree');
-    return byPath;
-  }
-  const before = index(base);
-  const after = index(candidate);
+  const regularPaths = tree => new Map([...treeIndex(tree)].filter(([, file]) => file.type !== 'tree'));
+  const before = regularPaths(base);
+  const after = regularPaths(candidate);
   const files = [];
   for (const path of new Set([...before.keys(), ...after.keys()])) {
     const old = before.get(path);
@@ -221,21 +226,44 @@ function compareFileTrees(base, candidate) {
   return { files, baseFiles:[...before.values()] };
 }
 
+function planFileRebase(item, { main, pr, oldBaseTree, candidateTree, currentMainTree, ancestry }) {
+  demand(item.integrationManifest?.kind === 'file-delta' && sha(main) && main !== item.base &&
+    pr.number === item.pr && pr.head?.sha === item.head && pr.base?.ref === 'main' && pr.state === 'open',
+    'Cannot plan rebase for a different queue item or head');
+  demand(ancestry?.status === 'ahead' && ancestry.behind_by === 0 &&
+    ancestry.base_commit?.sha === item.base && ancestry.merge_base_commit?.sha === item.base,
+    'Current main is not a verified descendant of the queued base');
+  const {files,baseFiles} = compareFileTrees(oldBaseTree,candidateTree);
+  verifyExactFileDelta(item.integrationManifest,files,baseFiles);
+  const current = treeIndex(currentMainTree);
+  const conflicts = [];
+  for (const {path,before} of item.integrationManifest.files) {
+    const now = current.get(path);
+    const parents = path.split('/').slice(0,-1).map((_,i,parts)=>parts.slice(0,i+1).join('/'));
+    if ((before === null ? now !== undefined : now?.sha !== before || now.mode !== '100644' || now.type !== 'blob') ||
+      parents.some(parent => current.has(parent) && current.get(parent).type !== 'tree')) conflicts.push(path);
+  }
+  return {state:conflicts.length ? 'rebase-conflict' : 'rebase-plan-read-only', canWriteMain:false,
+    pr:item.pr, head:item.head, previousBase:item.base, expectedBase:main,
+    fileCount:files.length, conflicts, qa:'fresh-base-and-head-required'};
+}
+
+async function treeFor(revision, get) {
+  demand(sha(revision), 'Invalid git commit revision');
+  const commit = await get('/git/commits/'+revision);
+  demand(commit.sha === revision && sha(commit.tree?.sha), 'Git tree is not pinned to the requested commit');
+  const tree = await get('/git/trees/'+commit.tree.sha+'?recursive=1');
+  demand(tree.sha === commit.tree.sha, 'Git tree revision differs from pinned commit');
+  return tree;
+}
+
 async function rehearseFilePackage(waiting, main, get) {
   try {
     const { evidence } = waiting;
-    async function treeFor(revision) {
-      demand(sha(revision), 'Invalid git commit revision');
-      const commit = await get('/git/commits/'+revision);
-      demand(commit.sha === revision && sha(commit.tree?.sha), 'Git tree is not pinned to the requested commit');
-      const tree = await get('/git/trees/'+commit.tree.sha+'?recursive=1');
-      demand(tree.sha === commit.tree.sha, 'Git tree revision differs from pinned commit');
-      return tree;
-    }
     const [pr,baseTree,headTree,checks,baseReport,candidateReport,receipt,browser] = await Promise.all([
       get('/pulls/'+waiting.pr),
-      treeFor(waiting.base),
-      treeFor(waiting.head),
+      treeFor(waiting.base,get),
+      treeFor(waiting.head,get),
       get('/commits/'+waiting.head+'/check-runs?per_page=100'),
       get('/actions/artifacts/'+evidence.regressionBaseArtifact),
       get('/actions/artifacts/'+evidence.regressionCandidateArtifact),
@@ -380,6 +408,13 @@ async function run({ eventPath, repo, token }) {
     return confirmUnchanged({ ...result, followUp:await followUpPromise, productionProof });
   }
   if (item.integrationManifest?.kind === 'file-delta') {
+    if (item.base !== main) {
+      const [oldBaseTree,candidateTree,currentMainTree,ancestry] = await Promise.all([
+        treeFor(item.base,get),treeFor(item.head,get),treeFor(main,get),get('/compare/'+item.base+'...'+main),
+      ]);
+      const rebase = planFileRebase(item,{main,pr,oldBaseTree,candidateTree,currentMainTree,ancestry});
+      return confirmUnchanged({id:item.id,head:item.head,base:item.base,main,rebase});
+    }
     const [verified,live] = await Promise.all([rehearseFilePackage(item,main,get),readLive()]);
     return confirmUnchanged({ id:item.id, pr:item.pr, head:item.head, base:item.base, main, live,
       qa:verified, publication:planFileMerge(queue,{main,live,pr,verified}) });
@@ -405,4 +440,5 @@ if (require.main === module) {
     .then(result => console.log(JSON.stringify({...result,wroteMain:false,changedQueue:false})))
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees };
+module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
+  compareFileTrees, planFileRebase };
