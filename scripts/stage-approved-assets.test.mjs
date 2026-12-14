@@ -94,3 +94,68 @@ test('staging rejects unauthorized private effects, altered bytes and duplicate 
   assert.doesNotMatch(result.stdout, /private\.mp3|synthetic private source/);
   assert.equal(fs.existsSync(files.output), false);
 });
+
+function wave(silent = false) {
+  const samples = 1_600;
+  const bytes = Buffer.alloc(44 + samples * 2);
+  bytes.write('RIFF', 0);
+  bytes.writeUInt32LE(bytes.length - 8, 4);
+  bytes.write('WAVEfmt ', 8);
+  bytes.writeUInt32LE(16, 16);
+  bytes.writeUInt16LE(1, 20);
+  bytes.writeUInt16LE(1, 22);
+  bytes.writeUInt32LE(8_000, 24);
+  bytes.writeUInt32LE(16_000, 28);
+  bytes.writeUInt16LE(2, 32);
+  bytes.writeUInt16LE(16, 34);
+  bytes.write('data', 36);
+  bytes.writeUInt32LE(bytes.length - 44, 40);
+  if (!silent) for (let i = 0; i < samples; i++) bytes.writeInt16LE(i % 40 < 20 ? 2_000 : -2_000, 44 + 2 * i);
+  return bytes;
+}
+
+test('approved Swedish and English speech stages byte-for-byte in separate language indexes', t => {
+  const files = fixture(t);
+  const sample = wave();
+  const sv = files.asset('sv-voice', 'sv.wav', sample, { kind: 'speech', scope: 'sv', deliveryAllowed: true });
+  const mp3 = spawnSync('ffmpeg', ['-v', 'error', '-f', 'wav', '-i', 'pipe:0', '-codec:a', 'libmp3lame',
+    '-f', 'mp3', 'pipe:1'], { input: sample });
+  assert.equal(mp3.status, 0, mp3.stderr?.toString());
+  const en = files.asset('en-voice', 'en.mp3', mp3.stdout, { kind: 'speech', scope: 'en', deliveryAllowed: true });
+  const effect = files.asset('effect', 'effect.mp3', mp3.stdout,
+    { kind: 'effects', deliveryAllowed: true });
+  assert.equal(files.run([sv, en, effect], false).status, 0);
+  const index = JSON.parse(fs.readFileSync(path.join(files.output, 'index.json'), 'utf8'));
+  assert.deepEqual(Object.keys(index.speech), ['sv', 'en']);
+  const svFile = index.speech.sv[sv.id].file;
+  const enFile = index.speech.en[en.id].file;
+  assert.match(svFile, /^speech\/sv\//);
+  assert.match(enFile, /^speech\/en\//);
+  assert.deepEqual(fs.readFileSync(path.join(files.output, svFile)), sample);
+  assert.deepEqual(fs.readFileSync(path.join(files.output, enFile)), mp3.stdout);
+  assert.equal(index.speech.sv[sv.id].fallback, 'original');
+  assert.deepEqual(fs.readFileSync(path.join(files.output, index.effects[effect.id].file)), mp3.stdout);
+});
+
+test('bad or held recording is individually rejected without exposing the audio source', t => {
+  const files = fixture(t);
+  const approved = { kind: 'speech', scope: 'sv', deliveryAllowed: true };
+  const tone = wave();
+  const rows = [
+    files.asset('unlicensed', 'private-unlicensed.wav', tone, { ...approved, deliveryAllowed: false }),
+    files.asset('sv-rhyme-015', 'private-held.wav', tone, approved),
+    files.asset('sv-rhyme-215', 'private-held-full.wav', tone, approved),
+    files.asset('wrong-language', 'private-other.wav', tone, { ...approved, scope: 'de' }),
+    files.asset('silence', 'private-silence.wav', wave(true), approved),
+    files.asset('mislabelled', 'private-mislabelled.mp3', tone, approved),
+    files.asset('valid', 'private-valid.wav', tone, approved),
+  ];
+  const result = files.run(rows);
+  assert.equal(result.status, 1, result.stderr);
+  const report = JSON.parse(result.stdout);
+  assert.deepEqual(report.accepted.map(row => row.id), ['valid']);
+  assert.deepEqual(report.rejected.map(row => row.reason), ['private-delivery-unapproved',
+    'speech-held-for-review', 'speech-held-for-review', 'invalid-asset-scope', 'audio-silent', 'audio-decode-failed']);
+  assert.doesNotMatch(result.stdout, /private-(?:silence|valid|held|other)\./);
+  assert.equal(fs.existsSync(files.output), false);
+});

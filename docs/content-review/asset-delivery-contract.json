@@ -75,5 +75,25 @@
     ],
     "pixelProof": "decoded-transparent-corners-and-opaque-subject",
     "visualReview": "check for colored halos and verify the image in the exercise on both surfaces"
+  },
+  "audioStaging": {
+    "speechFormats": [
+      "MP3",
+      "WAV"
+    ],
+    "effectFormats": [
+      "MP3"
+    ],
+    "speechLanguages": [
+      "sv",
+      "en"
+    ],
+    "privateDeliveryApproval": "deliveryAllowed must be true",
+    "retainedSwedishFallbackIds": [
+      "sv-rhyme-015",
+      "sv-rhyme-215"
+    ],
+    "maximumDecodedSeconds": 120,
+    "validation": "successful decode and nonzero audio; preserve the exact original bytes and fallback; verify pronunciation, mapping and playback separately"
   }
 }

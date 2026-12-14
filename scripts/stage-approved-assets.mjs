@@ -5,10 +5,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const imageFormats = { '.png': 'png_pipe', '.webp': 'webp_pipe' };
+const audioFormats = { '.mp3': 'mp3', '.wav': 'wav' };
 const maxBytes = 5 * 1024 * 1024;
 const maxPixels = 4 * 1024 * 1024;
+const maxAudioSeconds = 120;
+const validationSampleRate = 8_000;
 const stageableStates = new Set(['ready', 'integrated', 'production-verified']);
+const heldSwedishSpeech = new Set(['sv-rhyme-015', 'sv-rhyme-215']);
 const validId = id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(id);
+
+function audioRejection(bytes, format) {
+  const maxOutputBytes = maxAudioSeconds * validationSampleRate * 2;
+  const decoded = spawnSync('ffmpeg', [
+    '-hide_banner', '-v', 'error', '-xerror', '-threads', '1',
+    '-protocol_whitelist', 'pipe', '-f', format, '-i', 'pipe:0',
+    '-map', '0:a:0', '-vn', '-sn', '-dn', '-ac', '1', '-ar', String(validationSampleRate),
+    '-t', String(maxAudioSeconds + 1), '-f', 's16le', 'pipe:1',
+  ], { input: bytes, maxBuffer: maxOutputBytes + validationSampleRate * 2 + 4096, timeout: 5000 });
+  if (decoded.error?.code === 'ENOENT') throw Error('Audio preflight requires ffmpeg');
+  if (decoded.error || decoded.status !== 0 || !decoded.stdout?.length) return 'audio-decode-failed';
+  if (decoded.stdout.length > maxOutputBytes) return 'audio-too-long';
+  if (!decoded.stdout.some(byte => byte !== 0)) return 'audio-silent';
+  return null;
+}
 
 function imageRejection(bytes, format) {
   const decoded = spawnSync('ffmpeg', [
@@ -41,8 +60,10 @@ function imageRejection(bytes, format) {
 function inspectAsset(bank, asset, idCount) {
   if (idCount !== 1 || !validId(asset.id)) return 'invalid-or-duplicate-id';
   if (asset.qa?.passed !== true || asset.qa?.rejected === true || !asset.fallback) return 'qa-or-fallback-missing';
-  if (asset.scope !== 'language-independent') return 'invalid-shared-scope';
-  if (asset.kind === 'effects' && asset.deliveryAllowed !== true) return 'private-delivery-unapproved';
+  const speech = asset.kind === 'speech';
+  if (speech ? !['sv', 'en'].includes(asset.scope) : asset.scope !== 'language-independent') return 'invalid-asset-scope';
+  if (speech && asset.scope === 'sv' && heldSwedishSpeech.has(asset.id)) return 'speech-held-for-review';
+  if (asset.kind !== 'images' && asset.deliveryAllowed !== true) return 'private-delivery-unapproved';
   if (typeof asset.bankFile !== 'string' || path.isAbsolute(asset.bankFile)) return 'invalid-bank-path';
 
   let file, bytes;
@@ -57,15 +78,14 @@ function inspectAsset(bank, asset, idCount) {
   }
   if (bytes.length > maxBytes) return 'unsupported-bank-object';
   const extension = path.extname(file).toLowerCase();
-  if (asset.kind === 'effects' ? extension !== '.mp3' : !Object.hasOwn(imageFormats, extension)) {
-    return 'unexpected-format';
-  }
+  const formats = asset.kind === 'images' ? imageFormats : audioFormats;
+  if (!Object.hasOwn(formats, extension) || (asset.kind === 'effects' && extension !== '.mp3')) return 'unexpected-format';
   if (crypto.createHash('sha256').update(bytes).digest('hex') !== asset.sha256) return 'hash-mismatch';
-  if (asset.kind === 'images') {
-    const rejection = imageRejection(bytes, imageFormats[extension]);
-    if (rejection) return rejection;
-  }
-  return { asset, bytes, name: asset.kind + '/' + asset.id + '-' + asset.sha256.slice(0, 12) + extension };
+  const rejection = asset.kind === 'images'
+    ? imageRejection(bytes, formats[extension]) : audioRejection(bytes, formats[extension]);
+  if (rejection) return rejection;
+  const directory = speech ? 'speech/' + asset.scope : asset.kind;
+  return { asset, bytes, name: directory + '/' + asset.id + '-' + asset.sha256.slice(0, 12) + extension };
 }
 
 const [bankArg, manifestArg, outputArg] = process.argv.slice(2);
@@ -77,7 +97,7 @@ const bank = fs.realpathSync(bankArg);
 const manifest = JSON.parse(fs.readFileSync(manifestArg, 'utf8'));
 if (manifest.version !== 1 || !Array.isArray(manifest.assets)) throw Error('Invalid asset manifest');
 const eligible = manifest.assets.filter(asset => stageableStates.has(asset?.state) &&
-  ['effects', 'images'].includes(asset.kind));
+  ['effects', 'images', 'speech'].includes(asset.kind));
 const idCounts = new Map();
 for (const { id } of eligible) idCounts.set(id, (idCounts.get(id) ?? 0) + 1);
 const jobs = [], rejected = [];
@@ -104,7 +124,8 @@ if (dryRun || rejected.length) {
       const target = path.join(out, name);
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, bytes, { flag: 'wx' });
-      index[asset.kind][asset.id] = { file: name, fallback: asset.fallback };
+      const entries = asset.kind === 'speech' ? ((index.speech ??= {})[asset.scope] ??= {}) : index[asset.kind];
+      entries[asset.id] = { file: name, fallback: asset.fallback };
     }
     fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index, null, 2) + '\n', { flag: 'wx' });
   } catch (error) {
