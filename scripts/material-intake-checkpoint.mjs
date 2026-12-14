@@ -1,5 +1,5 @@
 import { materialBatchId } from './material-file-manifest.mjs';
-import { initialState, nextBatch, reconcileSource, recordOutcome } from './material-intake.mjs';
+import { initialState, nextBatch, reconcileSource, recordOutcome, SourceReconciliationError } from './material-intake.mjs';
 
 const checkpointPath = 'checkpoints/material-intake-v1.json';
 const privateRepository = 'JGrunander/blomkampen-audio';
@@ -26,8 +26,25 @@ const handleSnapshot = async (storage, update) => {
 
 // Persist the detected records and source cursors in the same commit.
 export async function persistIntake(storage, sources, now) {
-  return handleSnapshot(storage, state =>
-    sources.reduce((current, source) => reconcileSource(current, source, now), state));
+  const names = sources.map(source => source.source);
+  if (new Set(names).size !== names.length) throw Error('Duplicate source snapshot');
+  return handleSnapshot(storage, state => sources.reduce((current, source) => {
+    try {
+      const verified = reconcileSource(current, source, now);
+      if (verified.sourceFailures?.[source.source]) {
+        delete verified.sourceFailures[source.source];
+        if (!Object.keys(verified.sourceFailures).length) delete verified.sourceFailures;
+      }
+      return verified;
+    } catch (error) {
+      if (!(error instanceof SourceReconciliationError)) throw error;
+      // Do not advance this source cursor. Keep a sanitized finding with the
+      // other successful source cursors in the same durable checkpoint.
+      return { ...current, sourceFailures: {
+        ...current.sourceFailures, [source.source]: { reason: error.reason, observedHead: source.head },
+      } };
+    }
+  }, state));
 }
 
 function prepareHandoff(state, now) {

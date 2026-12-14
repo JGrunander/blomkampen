@@ -423,3 +423,37 @@ test('central file manifest rejects unintended files, wrong ancestry and altered
   repo.git('commit', '-qm', 'Unintended mode change');
   assert.throws(() => prepareMaterialFileManifest({ ...options, head: repo.git('rev-parse', 'HEAD') }), /unsupported file operations/);
 });
+
+test('a temporarily unavailable private source retains its checkpoint while images continue', async t => {
+  const pictures = fixture(t);
+  const audio = fixture(t);
+  const first = audio.commit({ 'inbox/voice.mp3': 'previous voice' });
+  const second = audio.commit({ 'inbox/next.mp3': 'new voice' });
+  const pictureHead = pictures.commit({ 'inbox/picture.webp': 'image' });
+  let durable = { head: 'a'.repeat(40), bytes: null };
+  const storage = () => ({ read: () => ({ ...durable }), write(expected, bytes) {
+    assert.equal(durable.head, expected);
+    durable = { head: sha256(bytes).slice(0, 40), bytes };
+    return durable.head;
+  } });
+  const audioSource = (head, directory = audio.directory) => ({
+    source: 'private-audio', head, directory, prefixes: ['inbox'], approvals: [
+      { ...image('inbox/voice.mp3', 'voice', 'previous voice', 'public/voice.mp3'), kind: 'speech', scope: 'sv', deliveryAllowed: true },
+      { ...image('inbox/next.mp3', 'next', 'new voice', 'public/next.mp3'), kind: 'speech', scope: 'sv', deliveryAllowed: true },
+    ],
+  });
+  const pictureSource = { source: 'images', head: pictureHead, directory: pictures.directory, prefixes: ['inbox'],
+    approvals: [image('inbox/picture.webp', 'picture', 'image')] };
+  await persistIntake(storage(), [audioSource(first)], start);
+  const partial = await persistIntake(storage(), [audioSource(second, audio.directory + '/unavailable-private-path'), pictureSource], due);
+  assert.equal(partial.state.checkpoints['private-audio'], first);
+  assert.equal(partial.state.checkpoints.images, pictureHead);
+  assert.deepEqual(partial.state.sourceFailures, { 'private-audio': { reason: 'source-unavailable', observedHead: second } });
+  assert.doesNotMatch(JSON.stringify(partial.state.sourceFailures), /unavailable-private-path/);
+  assert.deepEqual(nextBatch(partial.state, due + 300_000), ['images:shared:picture']);
+  const restore = await persistIntake(storage(), [audioSource(second), pictureSource], due + 300_000);
+  assert.equal(restore.state.checkpoints['private-audio'], second);
+  assert.equal(restore.state.sourceFailures, undefined);
+  assert.deepEqual(nextBatch(restore.state, due + 600_000), ['speech:sv:voice', 'images:shared:picture', 'speech:sv:next']);
+  assert.equal((await persistIntake(storage(), [audioSource(second), pictureSource], due + 600_000)).changed, false);
+});

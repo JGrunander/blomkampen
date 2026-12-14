@@ -10,9 +10,23 @@ const recordKey = ({ kind, id, scope }) => [kind, scope, id].join(':');
 const fileHash = bytes => createHash('sha256').update(bytes).digest('hex');
 const safePath = path => typeof path === 'string' &&
   /^[a-zA-Z0-9_./-]+$/.test(path) && !path.split('/').some(part => ['', '.', '..'].includes(part));
-const git = (directory, args, encoding = 'utf8') => execFileSync('git', args, {
-  cwd: directory, encoding, maxBuffer: 8 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
-});
+export class SourceReconciliationError extends Error {
+  constructor(reason, message) {
+    super(message);
+    this.reason = reason;
+  }
+}
+
+function git(directory, args, encoding = 'utf8') {
+  try {
+    return execFileSync('git', args, {
+      cwd: directory, encoding, maxBuffer: 8 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
+    });
+  } catch (error) {
+    if (error instanceof TypeError) throw error;
+    throw new SourceReconciliationError('source-unavailable', 'Source git snapshot could not be read');
+  }
+}
 
 export const initialState = () => ({ version: 1, checkpoints: {}, records: {}, rejected: {} });
 
@@ -26,7 +40,8 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
   const firstParent = git(directory, ['rev-list', '--first-parent', '--reverse', head]).trim().split('\n');
   const prior = state.checkpoints[source];
   const index = prior ? firstParent.indexOf(prior) : -1;
-  if (prior && index < 0) throw Error('Source history diverged; preserve the verified checkpoint');
+  if (prior && index < 0) throw new SourceReconciliationError('source-history-diverged',
+    'Source history diverged; preserve the verified checkpoint');
   if (!Array.isArray(approvals) || new Set(approvals.map(approval => approval.path)).size !== approvals.length) {
     throw Error('Duplicate or invalid approved source paths');
   }
@@ -95,7 +110,7 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
 
 export function nextBatch(state, now) {
   const selected = Object.values(state.records)
-    .filter(record => record.status === 'pending' && record.readyAt <= now)
+    .filter(record => record.status === 'pending' && record.readyAt <= now && !state.sourceFailures?.[record.source])
     .sort((left, right) => left.readyAt - right.readyAt ||
       (left.key < right.key ? -1 : Number(left.key > right.key)));
   const remaining = { ...kindLimits };
