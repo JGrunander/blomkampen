@@ -302,8 +302,61 @@ test('uncertain central handoffs back off and stop writes, but accept a later re
   }
   assert.equal((await run(now)).status, 'awaiting-reconciliation');
   assert.equal(sent, 4);
-  receipt = JSON.parse(durable.bytes).handoff;
+  receipt = Object.values(JSON.parse(durable.bytes).deferredHandoffs)[0].batch;
   assert.equal((await run(now + 1)).status, 'queued');
   assert.equal(sent, 4);
   assert.equal(JSON.parse(durable.bytes).records[key].status, 'queued');
+});
+
+test('a deferred batch leaves later work eligible and is acknowledged independently after restart', async () => {
+  const state = initialState();
+  for (let index = 0; index < 76; index++) {
+    const id = 'image-' + String(index).padStart(2, '0');
+    const key = 'images:shared:' + id;
+    state.records[key] = { key, kind: 'images', scope: 'shared', id,
+      sha256: sha256(id), target: 'bank/' + id + '.webp', status: 'pending', attempts: 0, readyAt: due };
+  }
+  let durable = { head: 'a'.repeat(40), bytes: JSON.stringify(state) };
+  const storage = () => ({
+    read: () => ({ ...durable }),
+    write(expected, bytes) {
+      assert.equal(expected, durable.head);
+      durable = { head: sha256(bytes).slice(0, 40), bytes };
+      return durable.head;
+    },
+  });
+  const writes = [];
+  let delayedReceipt;
+  let lookups = 0;
+  const queue = {
+    getAcceptedBatch(id) {
+      if (id === writes[0]?.id) lookups++;
+      return delayedReceipt?.id === id ? delayedReceipt : null;
+    },
+    stageOnce(batch) {
+      writes.push(structuredClone(batch));
+      return batch.materials.length === 1 ? batch : null;
+    },
+  };
+  const run = now => runMaterialIntake({ storage: storage(), queue, sources: [], now });
+  let now = due;
+  for (const delay of [300_000, 600_000, 1_200_000, 2_400_000]) {
+    assert.equal((await run(now)).status, 'awaiting-receipt');
+    now += delay;
+  }
+  const first = writes[0];
+  assert.equal(first.materials.length, 75);
+  assert.deepEqual(await run(now), { status: 'awaiting-reconciliation', id: first.id });
+  assert.deepEqual(Object.values(JSON.parse(durable.bytes).deferredHandoffs)[0].batch, first);
+  assert.equal((await run(now + 1)).status, 'queued');
+  assert.deepEqual(writes.map(batch => batch.materials.length), [75, 75, 75, 75, 1]);
+  assert.equal(JSON.parse(durable.bytes).records['images:shared:image-75'].status, 'queued');
+  const before = lookups;
+  delayedReceipt = first;
+  assert.equal((await run(now + 3_600_000)).status, 'awaiting-reconciliation');
+  assert.equal(lookups, before);
+  assert.deepEqual(await run(now + 3_600_001), { status: 'queued', id: first.id });
+  assert.equal(writes.length, 5);
+  assert.equal(Object.values(JSON.parse(durable.bytes).records).filter(item => item.status === 'queued').length, 76);
+  assert.equal((await run(now + 3_600_002)).status, 'no-ready-batch');
 });

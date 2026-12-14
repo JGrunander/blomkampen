@@ -7,6 +7,8 @@ const checkpointBranch = 'material-intake-checkpoint';
 const exactSha = /^[a-f0-9]{40}$/;
 const handoffMaxAttempts = 4;
 const handoffRetryMs = 300_000;
+const reconcileIntervalMs = 3_600_000;
+const materialKey = ({ kind, scope, id }) => [kind, scope, id].join(':');
 
 const handleSnapshot = async (storage, update) => {
   const { head, bytes } = await storage.read();
@@ -49,13 +51,40 @@ export async function persistHandoff(storage, now) {
   });
 }
 
+async function reconcileDeferredHandoff(storage, queue, now) {
+  let batch;
+  await handleSnapshot(storage, state => {
+    const due = Object.values(state.deferredHandoffs ?? {})
+      .filter(item => item.nextCheckAt <= now)
+      .sort((left, right) => left.nextCheckAt - right.nextCheckAt)[0];
+    if (!due) return state;
+    batch = due.batch;
+    return {
+      ...state,
+      deferredHandoffs: {
+        ...state.deferredHandoffs,
+        [batch.id]: { ...due, nextCheckAt: now + reconcileIntervalMs },
+      },
+    };
+  });
+  if (!batch) return null;
+  const receipt = await queue.getAcceptedBatch(batch.id);
+  if (!receipt) return null;
+  if (receipt.id !== batch.id) throw Error('Central queue returned a different batch ID');
+  await acknowledgeHandoff(storage, receipt, now);
+  return { status: 'queued', id: batch.id };
+}
+
 // Record the attempt before any external write. A timeout is indeterminate,
 // so the next run always checks the existing queue before trying again.
 export async function runMaterialIntake({ storage, queue, sources, now }) {
   await persistIntake(storage, sources, now);
+  const recovered = await reconcileDeferredHandoff(storage, queue, now);
+  if (recovered) return recovered;
   const { state } = await persistHandoff(storage, now);
   const batch = state.handoff;
-  if (!batch) return { status: 'no-ready-batch' };
+  if (!batch) return { status: Object.keys(state.deferredHandoffs ?? {}).length
+    ? 'awaiting-reconciliation' : 'no-ready-batch' };
 
   const receipt = await queue.getAcceptedBatch(batch.id);
   if (receipt) {
@@ -68,16 +97,25 @@ export async function runMaterialIntake({ storage, queue, sources, now }) {
     if (current.handoff?.id !== batch.id) return current;
     const attempts = current.handoffAttempts?.count ?? 0;
     const nextAt = current.handoffAttempts?.nextAt ?? 0;
-    if (attempts >= handoffMaxAttempts || now < nextAt) return current;
+    if (now < nextAt) return current;
+    if (attempts >= handoffMaxAttempts) {
+      const deferred = batch.materials.reduce((snapshot, material) =>
+        recordOutcome(snapshot, materialKey(material), { type: 'defer-handoff' }, now), current);
+      deferred.deferredHandoffs = {
+        ...current.deferredHandoffs,
+        [batch.id]: { batch, nextCheckAt: now + 1 },
+      };
+      delete deferred.handoff;
+      delete deferred.handoffAttempts;
+      return deferred;
+    }
     return {
       ...current,
       handoffAttempts: { count: attempts + 1, nextAt: now + handoffRetryMs * 2 ** attempts },
     };
   });
-  if (!changed) {
-    return { status: (updated.handoffAttempts?.count ?? 0) >= handoffMaxAttempts
-      ? 'awaiting-reconciliation' : 'waiting', id: batch.id };
-  }
+  if (updated.deferredHandoffs?.[batch.id]) return { status: 'awaiting-reconciliation', id: batch.id };
+  if (!changed) return { status: 'waiting', id: batch.id };
   // The adapter must be idempotent by the full batch identity, even after an
   // uncertain outcome. Transport failures leave the reserved batch untouched.
   const accepted = await queue.stageOnce(batch);
@@ -100,8 +138,9 @@ export async function acknowledgeHandoff(storage, receipt, now) {
     if (!receipt.materials.length || receipt.id !== 'asset-intake-' + identity.slice(0, 32)) {
       throw Error('Central handoff receipt membership mismatch');
     }
-    const keys = receipt.materials.map(({ kind, scope, id, sha256, target }) => {
-      const key = [kind, scope, id].join(':');
+    const keys = receipt.materials.map(material => {
+      const { sha256, target } = material;
+      const key = materialKey(material);
       const item = Object.hasOwn(state.records, key) && state.records[key];
       if (!item || item.sha256 !== sha256 || item.target !== target ||
           (item.status === 'queued' && item.packageId !== receipt.id)) {
@@ -111,12 +150,19 @@ export async function acknowledgeHandoff(storage, receipt, now) {
     });
     if (new Set(keys).size !== keys.length) throw Error('Duplicate material in central receipt');
     if (keys.every(key => state.records[key].status === 'queued')) return state;
-    if (state.handoff?.id !== receipt.id) throw Error('Central receipt does not match the reserved batch');
+    const active = state.handoff?.id === receipt.id;
+    if (!active && !state.deferredHandoffs?.[receipt.id]) {
+      throw Error('Central receipt does not match the reserved batch');
+    }
     const accepted = keys.reduce((current, key) => current.records[key].status === 'queued'
       ? current
       : recordOutcome(current, key, { type: 'queued', packageId: receipt.id }, now), state);
-    delete accepted.handoff;
-    delete accepted.handoffAttempts;
+    if (active) {
+      delete accepted.handoff;
+      delete accepted.handoffAttempts;
+    } else {
+      delete accepted.deferredHandoffs[receipt.id];
+    }
     return accepted;
   });
 }

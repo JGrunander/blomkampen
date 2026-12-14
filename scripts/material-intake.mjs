@@ -105,7 +105,8 @@ export function nextBatch(state, now) {
 // A transient failure never moves the source cursor or discards the record.
 // Only an acknowledged central handoff can transition it to queued.
 export function recordOutcome(state, key, outcome, now) {
-  if (!Object.hasOwn(state.records, key) || state.records[key].status !== 'pending') {
+  const status = Object.hasOwn(state.records, key) && state.records[key].status;
+  if (status !== 'pending' && !(status === 'handoff-deferred' && outcome.type === 'queued')) {
     throw Error('Material record is not pending');
   }
   const next = structuredClone(state);
@@ -113,6 +114,8 @@ export function recordOutcome(state, key, outcome, now) {
   if (outcome.type === 'queued' && /^[-a-z0-9]{1,100}$/.test(outcome.packageId)) {
     record.status = 'queued';
     record.packageId = outcome.packageId;
+  } else if (outcome.type === 'defer-handoff') {
+    record.status = 'handoff-deferred';
   } else if (outcome.type === 'retry') {
     record.attempts++;
     record.readyAt = now + settleMs * 2 ** (record.attempts - 1);
