@@ -30,7 +30,11 @@
     "environmentalWithCandidate": 19,
     "mainExistingBankFiles": 19,
     "uniqueRequiredMotifs": null,
-    "publishedNewFiles": 0
+    "publishedNewFiles": 0,
+    "environmentalActiveConcepts": 19,
+    "environmentalInactiveConcepts": 4,
+    "environmentalActiveWithCandidate": 19,
+    "environmentalActiveMissingCandidate": 0
   },
   "assets": [
     {
@@ -34798,8 +34802,14 @@
       "existingGlyph": "🚪",
       "mainBlob": null,
       "candidateBlob": null,
-      "designStatus": "requires review; do not generate before inventory",
-      "runtimeModesVerified": null
+      "designStatus": "inactive listening concept; preserve original audio, no image order for this mode",
+      "runtimeModesVerified": null,
+      "activeInListeningSource": false,
+      "originalAudio": {
+        "path": "src/assets/bornholmslek/ljud/knock.mp3",
+        "blob": "1850069ca068bc6427aa4004243ce09b6bc83769"
+      },
+      "remaining": "No action in Lyssna på ljud; concept is explicitly excluded by current objectSoundPlay.ts. Independently review other modes if applicable."
     },
     {
       "id": "phone",
@@ -34812,7 +34822,8 @@
       "mainBlob": "149f1c0be0de579b9244ea9c391dae94a0f2d230",
       "candidateBlob": "7b41c85d936089f8d822ff4cbf56d8498555bc1d",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "piano",
@@ -34825,7 +34836,8 @@
       "mainBlob": "8c25a994c669d54ac02ebd01731fc9ba82655e0a",
       "candidateBlob": "e4099c55631351a81d52d473c0dc9218bd7fd32a",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "drum",
@@ -34838,7 +34850,8 @@
       "mainBlob": "1f2b5d30539a76c4f7dde0032976dbf6d8710696",
       "candidateBlob": "5f1ffd2af5d9cae4e1e35da8c59b59228f959843",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "clock",
@@ -34851,7 +34864,8 @@
       "mainBlob": "be73123b391899bb3543e0a3bce5b18f10de443a",
       "candidateBlob": "dc2b55624300fa0e4a84f6ec05156b2e56c65b8c",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "flute",
@@ -34864,7 +34878,8 @@
       "mainBlob": "7bc77641fd3e269e91953f76eff87c907c6a11a9",
       "candidateBlob": "0b3baa344c74827f45f7a4c1d471c328df9f6d81",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "siren",
@@ -34877,7 +34892,8 @@
       "mainBlob": "01096cf0ae79ceae1bf4a16864a88a8a60a415d9",
       "candidateBlob": "65987c2ce29771821a476b21df4fd7173f29db54",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "engine",
@@ -34890,7 +34906,8 @@
       "mainBlob": "2833dbdaf3f918e62b22fb5b930fc48894bbef88",
       "candidateBlob": "2de32d1e95d89568f4ed6baf92952a76584ae271",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "rain",
@@ -34902,8 +34919,14 @@
       "existingGlyph": "🌧️",
       "mainBlob": null,
       "candidateBlob": null,
-      "designStatus": "requires review; do not generate before inventory",
-      "runtimeModesVerified": null
+      "designStatus": "inactive listening concept; preserve original audio, no image order for this mode",
+      "runtimeModesVerified": null,
+      "activeInListeningSource": false,
+      "originalAudio": {
+        "path": "src/assets/bornholmslek/ljud/rain.mp3",
+        "blob": "0b837e52ff81b2824dac9b7167073f2489441020"
+      },
+      "remaining": "No action in Lyssna på ljud; concept is explicitly excluded by current objectSoundPlay.ts. Independently review other modes if applicable."
     },
     {
       "id": "guitar",
@@ -34916,7 +34939,8 @@
       "mainBlob": "bcb042a5c637a18cb566458e14fe5eb33c7bb5be",
       "candidateBlob": "65282519a188239e0c3f630ddf7517fbf60db982",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "ticking",
@@ -34928,8 +34952,14 @@
       "existingGlyph": "🕰️",
       "mainBlob": null,
       "candidateBlob": null,
-      "designStatus": "requires review; do not generate before inventory",
-      "runtimeModesVerified": null
+      "designStatus": "inactive listening concept; preserve original audio, no image order for this mode",
+      "runtimeModesVerified": null,
+      "activeInListeningSource": false,
+      "originalAudio": {
+        "path": "src/assets/bornholmslek/ljud/ticking.mp3",
+        "blob": "3c2f35cfd08689a418337d0e480397afc3cb7714"
+      },
+      "remaining": "No action in Lyssna på ljud; concept is explicitly excluded by current objectSoundPlay.ts. Independently review other modes if applicable."
     },
     {
       "id": "dog",
@@ -34942,7 +34972,8 @@
       "mainBlob": "13b7f8f9203f5684356ceda686e3faac69b24aa7",
       "candidateBlob": "3e88df06203da52a921966153c63d5a35606ca7d",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "snowstorm",
@@ -34954,8 +34985,14 @@
       "existingGlyph": "🌨️💨",
       "mainBlob": null,
       "candidateBlob": null,
-      "designStatus": "requires review; do not generate before inventory",
-      "runtimeModesVerified": null
+      "designStatus": "inactive listening concept; preserve original audio, no image order for this mode",
+      "runtimeModesVerified": null,
+      "activeInListeningSource": false,
+      "originalAudio": {
+        "path": "src/assets/bornholmslek/ljud/snowstorm.wav",
+        "blob": "cbba74918ec2049fc9d31755988a22604a15c5ed"
+      },
+      "remaining": "No action in Lyssna på ljud; concept is explicitly excluded by current objectSoundPlay.ts. Independently review other modes if applicable."
     },
     {
       "id": "cat",
@@ -34968,7 +35005,8 @@
       "mainBlob": "6dfdae6e09f5cd137e9f350952c4d39f8a1e3739",
       "candidateBlob": "0039a233e0326342d1d682c7f291f82cbbd645c8",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "cow",
@@ -34981,7 +35019,8 @@
       "mainBlob": "54eb169e045358fe96d82b236e0f5d4af28585ed",
       "candidateBlob": "70438ec31fd00a0c67a6243a34397e9c99ffdbda",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "sheep",
@@ -34994,7 +35033,8 @@
       "mainBlob": "5096a418248db62cea00d013e876d44b174af5f1",
       "candidateBlob": "4f59f02f9e15d47cbf6ec79dbfd2e347a2aadb64",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "horse",
@@ -35007,7 +35047,8 @@
       "mainBlob": "411c2bcac231f6d1aaeedea4edcca8bcd6520efb",
       "candidateBlob": "1fbcc2b2b56b758e1b71ecec8b6a0fda075fbbc6",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "duck",
@@ -35020,7 +35061,8 @@
       "mainBlob": "3686585383b0174f7524a3dd50890b71aedad066",
       "candidateBlob": "a64a51ed3f3bef6043b7038d0fabfe3c0a5c89d5",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "bird",
@@ -35033,7 +35075,8 @@
       "mainBlob": "f1104faf63fc6c12c031005136e083d450556b59",
       "candidateBlob": "58ca4855dea87aae7a3502e0815603f3f78fe9bf",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "waves",
@@ -35046,7 +35089,8 @@
       "mainBlob": "8f7ec7a4bd441aa3e573a9d434bc076d3527b88e",
       "candidateBlob": "ae1149f03ff37c2bdd011b5752126601c2cf15d7",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "keys",
@@ -35059,7 +35103,8 @@
       "mainBlob": "9b025d416724bb1939448d3c1cbb2eed60cb4290",
       "candidateBlob": "eba644a4093fe29b9e5b6837000c053a0860b231",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "clap",
@@ -35072,7 +35117,8 @@
       "mainBlob": "7f71a8cd3ee1b26cc044950cd56754552d466176",
       "candidateBlob": "71aa489cc42aff4ad6abd5f38247995577fb78da",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     },
     {
       "id": "bee",
@@ -35085,7 +35131,8 @@
       "mainBlob": "deb88e0175e3c2188f0f75569f3955dd57c0a203",
       "candidateBlob": "3dfd42ea25b3a5676aae91c69e16730be4a7b518",
       "designStatus": "candidate uploaded",
-      "runtimeModesVerified": null
+      "runtimeModesVerified": null,
+      "activeInListeningSource": true
     }
   ],
   "held": [
@@ -35102,5 +35149,17 @@
       "remaining": "transfer exact bytes; no generation"
     }
   ],
-  "excludedSvMappings": []
+  "excludedSvMappings": [],
+  "environmentalSourceVerification": {
+    "main": "744bf6ce08f6fcfebf85c27ed348708f503c0e3d",
+    "path": "src/content/objectSoundPlay.ts",
+    "blob": "4614f8df262a7d7c74e1c203962977d099a93646",
+    "excludedIds": [
+      "knock",
+      "rain",
+      "ticking",
+      "snowstorm"
+    ],
+    "scope": "Source metadata only, not browser, audio or production acceptance."
+  }
 }
