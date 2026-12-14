@@ -1,0 +1,138 @@
+import { createHash } from 'node:crypto';
+import { initialState, nextBatch, reconcileSource, recordOutcome } from './material-intake.mjs';
+
+const checkpointPath = 'checkpoints/material-intake-v1.json';
+const privateRepository = 'JGrunander/blomkampen-audio';
+const checkpointBranch = 'material-intake-checkpoint';
+const exactSha = /^[a-f0-9]{40}$/;
+
+const handleSnapshot = async (storage, update) => {
+  const { head, bytes } = await storage.read();
+  if (!exactSha.test(head)) throw Error('Could not verify checkpoint branch head');
+  const state = bytes === null ? initialState() : JSON.parse(bytes);
+  if (state.version !== 1 || !state.checkpoints || !state.records || !state.rejected) {
+    throw Error('Unknown or incomplete material checkpoint');
+  }
+  const next = update(state);
+  if (JSON.stringify(next) === JSON.stringify(state)) return { state, head, changed: false };
+  const revision = await storage.write(head, JSON.stringify(next, null, 2) + '\n');
+  if (!exactSha.test(revision)) throw Error('Checkpoint write could not be verified; re-read before retry');
+  return { state: next, head: revision, changed: true };
+};
+
+// Persist the detected records and source cursors in the same commit.
+export async function persistIntake(storage, sources, now) {
+  return handleSnapshot(storage, state =>
+    sources.reduce((current, source) => reconcileSource(current, source, now), state));
+}
+
+function prepareHandoff(state, now) {
+  if (state.handoff) return state.handoff;
+  const keys = nextBatch(state, now);
+  if (!keys.length) return null;
+  const materials = keys.map(key => {
+    const { id, kind, scope, sha256, target } = state.records[key];
+    return { id, kind, scope, sha256, target };
+  });
+  const identity = createHash('sha256').update(JSON.stringify(materials)).digest('hex');
+  return { id: 'asset-intake-' + identity.slice(0, 32), materials };
+}
+
+// Reserve immutable batch membership before contacting the existing queue.
+// If this worker dies after writing there, its successor reuses the same ID.
+export async function persistHandoff(storage, now) {
+  return handleSnapshot(storage, state => {
+    const handoff = prepareHandoff(state, now);
+    return handoff ? { ...state, handoff } : state;
+  });
+}
+
+// The caller obtains this receipt from the existing central queue, after
+// validation and draft preparation. Taking a batch does not mark it queued.
+export async function acknowledgeHandoff(storage, receipt, now) {
+  if (!receipt || !/^asset-intake-[a-f0-9]{32}$/.test(receipt.id) || !Array.isArray(receipt.materials)) {
+    throw Error('Invalid central handoff receipt');
+  }
+  return handleSnapshot(storage, state => {
+    // Reconstruct from the receipt, so later uploads cannot change the
+    // membership of an already accepted batch during an interrupted run.
+    const identity = createHash('sha256').update(JSON.stringify(receipt.materials)).digest('hex');
+    if (!receipt.materials.length || receipt.id !== 'asset-intake-' + identity.slice(0, 32)) {
+      throw Error('Central handoff receipt membership mismatch');
+    }
+    const keys = receipt.materials.map(({ kind, scope, id, sha256, target }) => {
+      const key = [kind, scope, id].join(':');
+      const item = Object.hasOwn(state.records, key) && state.records[key];
+      if (!item || item.sha256 !== sha256 || item.target !== target ||
+          (item.status === 'queued' && item.packageId !== receipt.id)) {
+        throw Error('Central receipt does not match the stored material');
+      }
+      return key;
+    });
+    if (new Set(keys).size !== keys.length) throw Error('Duplicate material in central receipt');
+    if (keys.every(key => state.records[key].status === 'queued')) return state;
+    if (state.handoff?.id !== receipt.id) throw Error('Central receipt does not match the reserved batch');
+    const accepted = keys.reduce((current, key) => current.records[key].status === 'queued'
+      ? current
+      : recordOutcome(current, key, { type: 'queued', packageId: receipt.id }, now), state);
+    delete accepted.handoff;
+    return accepted;
+  });
+}
+
+export function githubCheckpointStorage(token, request = globalThis.fetch) {
+  if (!token) throw Error('Private checkpoint access unavailable');
+  const [owner, name] = privateRepository.split('/');
+  let verifiedHead;
+  async function graphql(query, variables) {
+    const result = await request('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+      body: JSON.stringify({ query, variables }),
+    });
+    if (!result.ok) throw Error('Private checkpoint request failed: HTTP ' + result.status);
+    const body = await result.json();
+    if (body.errors?.length) throw Error('Private checkpoint request rejected; re-read before retry');
+    if (body.data?.repository && !body.data.repository.isPrivate) {
+      throw Error('Checkpoint storage must remain private');
+    }
+    return body.data;
+  }
+  return {
+    async read() {
+      verifiedHead = undefined;
+      const { repository } = await graphql(`query($owner:String!,$name:String!,$ref:String!) {
+        repository(owner:$owner,name:$name) { isPrivate ref(qualifiedName:$ref) { target { oid } } }
+      }`, { owner, name, ref: 'refs/heads/' + checkpointBranch });
+      if (repository?.isPrivate !== true || !exactSha.test(repository.ref?.target?.oid)) {
+        throw Error('Approved private checkpoint branch does not exist');
+      }
+      const head = repository.ref.target.oid;
+      const pinned = await graphql(`query($owner:String!,$name:String!,$file:String!) {
+        repository(owner:$owner,name:$name) { isPrivate object(expression:$file) { ... on Blob { text isTruncated } } }
+      }`, { owner, name, file: head + ':' + checkpointPath });
+      if (pinned.repository?.isPrivate !== true || pinned.repository.object?.isTruncated) {
+        throw Error('Could not read the complete private checkpoint');
+      }
+      const object = pinned.repository.object;
+      if (object && typeof object.text !== 'string') throw Error('Checkpoint path is not a text blob');
+      verifiedHead = head;
+      return { head, bytes: object?.text ?? null };
+    },
+    async write(expectedHead, bytes) {
+      if (!exactSha.test(expectedHead) || verifiedHead !== expectedHead) {
+        throw Error('Read the verified private checkpoint before writing');
+      }
+      verifiedHead = undefined;
+      const { createCommitOnBranch } = await graphql(`mutation($input:CreateCommitOnBranchInput!) {
+        createCommitOnBranch(input:$input) { commit { oid } }
+      }`, { input: {
+        branch: { repositoryNameWithOwner: privateRepository, branchName: checkpointBranch },
+        expectedHeadOid: expectedHead,
+        message: { headline: 'Record material intake checkpoint' },
+        fileChanges: { additions: [{ path: checkpointPath, contents: Buffer.from(bytes).toString('base64') }] },
+      } });
+      return createCommitOnBranch?.commit?.oid;
+    },
+  };
+}

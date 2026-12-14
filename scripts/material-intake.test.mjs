@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync, readFileSync, renameSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { initialState, nextBatch, reconcileSource, recordOutcome } from './material-intake.mjs';
+import { persistIntake, persistHandoff, acknowledgeHandoff, githubCheckpointStorage } from './material-intake-checkpoint.mjs';
 
 const start = 1_000;
 const due = start + 300_000;
@@ -138,4 +139,77 @@ test('a divergent source history never overwrites the last checkpoint', t => {
   const other = repo.commit({ 'inbox/c.webp': 'C' });
   assert.throws(() => simulate(state, repo, other, []), /history diverged/);
   assert.equal(state.checkpoints.images, second);
+});
+
+test('checkpoint and batch survive a worker restart and a later push before central receipt', async t => {
+  const repo = fixture(t);
+  const checkpoint = join(repo.directory, '..', repo.directory.split('/').at(-1) + '.checkpoint');
+  t.after(() => rmSync(checkpoint, { force: true }));
+  const readDisk = () => {
+    try { return JSON.parse(readFileSync(checkpoint)); }
+    catch (error) { if (error.code === 'ENOENT') return { head: 'a'.repeat(40), bytes: null }; throw error; }
+  };
+  const storage = () => ({
+    read: readDisk,
+    write(expected, bytes) {
+      assert.equal(readDisk().head, expected);
+      const head = sha256(bytes).slice(0, 40);
+      writeFileSync(checkpoint + '.next', JSON.stringify({ head, bytes }));
+      renameSync(checkpoint + '.next', checkpoint);
+      return head;
+    },
+  });
+  const first = repo.commit({ 'inbox/one.webp': 'one' });
+  const approvals = [image('inbox/one.webp', 'one', 'one'), image('inbox/two.webp', 'two', 'two')];
+  const source = head => ({ source: 'images', directory: repo.directory, head, prefixes: ['inbox'], approvals });
+  await persistIntake(storage(), [source(first)], start);
+  assert.equal((await persistHandoff(storage(), due - 1)).changed, false);
+  const reserved = (await persistHandoff(storage(), due)).state.handoff;
+  assert.deepEqual(Object.keys(reserved.materials[0]), ['id', 'kind', 'scope', 'sha256', 'target']);
+
+  const second = repo.commit({ 'inbox/two.webp': 'two' });
+  await persistIntake(storage(), [source(second)], due);
+  const resumed = await persistHandoff(storage(), due + 300_000);
+  assert.deepEqual(resumed.state.handoff, reserved);
+  const acknowledged = await acknowledgeHandoff(storage(), reserved, due + 300_000);
+  assert.equal(acknowledged.state.records['images:shared:one'].status, 'queued');
+  assert.equal(acknowledged.state.records['images:shared:two'].status, 'pending');
+  assert.equal((await acknowledgeHandoff(storage(), reserved, due + 300_000)).changed, false);
+  assert.deepEqual((await persistHandoff(storage(), due + 300_000)).state.handoff.materials.map(row => row.id), ['two']);
+});
+
+test('private checkpoint GitHub adapter pins reads and rejects a stale competing write', async () => {
+  let head = 'a'.repeat(40);
+  let bytes = null;
+  const queries = [];
+  const request = async (url, options) => {
+    assert.equal(url, 'https://api.github.com/graphql');
+    const body = JSON.parse(options.body);
+    queries.push(body);
+    let response;
+    if (body.variables.ref) {
+      response = { data: { repository: { isPrivate: true, ref: { target: { oid: head } } } } };
+    } else if (body.variables.file) {
+      assert.equal(body.variables.file, head + ':checkpoints/material-intake-v1.json');
+      response = { data: { repository: { isPrivate: true, object: bytes && { text: bytes } } } };
+    } else {
+      const input = body.variables.input;
+      assert.deepEqual(input.branch, { repositoryNameWithOwner: 'JGrunander/blomkampen-audio', branchName: 'material-intake-checkpoint' });
+      if (input.expectedHeadOid !== head) response = { errors: [{ message: 'stale fixture' }] };
+      else {
+        bytes = Buffer.from(input.fileChanges.additions[0].contents, 'base64').toString('utf8');
+        head = 'b'.repeat(40);
+        response = { data: { createCommitOnBranch: { commit: { oid: head } } } };
+      }
+    }
+    return { ok: true, json: async () => response };
+  };
+  const one = githubCheckpointStorage('fixture', request);
+  const two = githubCheckpointStorage('fixture', request);
+  await assert.rejects(() => one.write(head, 'unverified'), /Read the verified private checkpoint/);
+  await Promise.all([one.read(), two.read()]);
+  assert.equal(await one.write('a'.repeat(40), '{"version":1}'), 'b'.repeat(40));
+  await assert.rejects(() => two.write('a'.repeat(40), 'discarded'), /re-read before retry/);
+  assert.equal(bytes, '{"version":1}');
+  assert.equal(queries.length, 6);
 });
