@@ -1,11 +1,159 @@
-name: ElevenLabs SFX 018Q completed - disarmed
+name: SFX-EXPAND-002 private encrypted 15 unattempted motifs
 on:
-  workflow_dispatch:
+  push:
+    branches: [audio/elevenlabs-commercial-preview]
+    paths: ['.github/workflows/elevenlabs-cow-integrated-review.yml']
 permissions:
   contents: read
+concurrency:
+  group: elevenlabs-commercial-preview
+  cancel-in-progress: false
 jobs:
-  inactive:
-    if: ${{ false }}
+  generate:
+    if: github.ref == 'refs/heads/audio/elevenlabs-commercial-preview' && github.run_attempt == 1
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - run: echo 'Read-only quota check completed; no production armed'
+      - name: Preflight previously verified private encrypted transfer
+        run: |
+          set -euo pipefail
+          umask 077
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! command -v openssl >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg openssl
+          fi
+          command -v ffmpeg
+          command -v ffprobe
+          command -v openssl
+          cat > "$RUNNER_TEMP/sfx-recip.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIETzCCAregAwIBAgIUCJvhsSFZMRXSGY9W25vUTQiadcUwDQYJKoZIhvcNAQEL
+          BQAwNzE1MDMGA1UEAwwsQmxvbWthbXBlbiBwcml2YXRlIGhhbmRvZmYgMjAyNjEy
+          MTQgYmF0Y2gwMDIwHhcNMjYxMjE0MjAxMTQzWhcNMjYxMjIxMjAxMTQzWjA3MTUw
+          MwYDVQQDDCxCbG9ta2FtcGVuIHByaXZhdGUgaGFuZG9mZiAyMDI2MTIxNCBiYXRj
+          aDAwMjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKUlyO/siMdrECUl
+          L5QLwoA8+L79cSlk02YxIqZe+bBdJ1x3HD2qjy3pTGkXA0XRNrPYWmr1m84ma4Zf
+          WeA7sjYcga4cMqgY8pric2jdLXGbHBi+ofvs9HUxHAH9R5/3GdbQLjUdpv/rTh3n
+          2I2i0SuzsaBDJN11Ua6pexf3lE5W9tlSXknNrjheca6xPL2890mDrrUxrEYMtx1C
+          UOKgGzu+l+irMFGgKKEAnqdC6tuAyxDCHrErCJJuhaT/W8LZNjwkb3tC+s2PHAu4
+          /kFZTadKuIRTXswWNcev8tFLgrM63ntVFhqryFS8dzFTT+rtZfjSGHG70YUypbFJ
+          VGQTOshl2Mo/ztXpFG+oPMySro2QiKfIvHE164FQY9zoCUVmI1v+N/QkRHpRc2Gs
+          M3iEyoqr2Xtiuc8j+A0TQ8YZVWpfMFR8A8IyxVG5Trk3S9Sc7z7qc2ieSBEhE0tE
+          YK2GwMoKiPhQhXzPHyRwDead2yZlzaEAOve2D6QGOclyrNU0wwIDAQABo1MwUTAd
+          BgNVHQ4EFgQUlDNyolndWFg5/zyb3b/c9RgV6iowHwYDVR0jBBgwFoAUlDNyolnd
+          WFg5/zyb3b/c9RgV6iowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOC
+          AYEAS514Pa4sLbZ0q+DyfgkDOKbXNxCuv1EGSzFht8AbUkSM7ULaiHs+hFZKmCgx
+          La+4rGvKKdyFcbBAfYKI5mBOV0lwuD/USlMH3hjxkS5iECG0qkTYijZRTtA5lmq9
+          uq8tqgD0PtYj28GLqlT3TAwCyBoebsMM0r5NHTG5tqGni1duu+UPdyhedzQgvLre
+          zXlFzvKkghdwmtNlECmnd/DGTMVx4Z+yhvM0RmeMrZuq3BraqjpG8RTWcCNXdw7r
+          R+N4EXctqygJJdJ+W+dHmOHjPXPQRN4tsU6MHrQa11o3XuJVqIyFcd4HLXIGy5Xd
+          cv5cfZqSPisXB/mkdU3YhHzJau8933KQ2PBplWFBv7YBortLK/XwP3DpZ4zM2izG
+          O3dttfxkIYMUtwgofOkXXJSDdylHH9kSSPM35Tyheaw4ddeyLhLLrfcQaGPs0bT7
+          cJ13L0ZjTwgs0EzIsegSPrb0VZXapoaBqiJnQJDC2TPzsNEe9JXPYkuYt4sgRevd
+          DOaJ
+          -----END CERTIFICATE-----
+          CERT
+          printf 'preflight' > "$RUNNER_TEMP/test.txt"
+          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/test.txt" -outform DER -out "$RUNNER_TEMP/test.cms" "$RUNNER_TEMP/sfx-recip.pem"
+          test -s "$RUNNER_TEMP/test.cms"
+      - name: Strict included Starter gate and bounded batch
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MOTIFS: '[["bicycle_bell","Two gentle recognizable bicycle bell rings, round metallic tone, no telephone alarm or harsh piercing ring."],["vacuum","Steady recognizable household vacuum cleaner suction motor, smooth soft broadband tone, no shrill peaks."],["water_tap","Clearly recognizable steady water flowing from a household faucet into a sink, distinct splash, no outdoor stream."],["scissors","Three clear natural scissors snips cutting paper, soft crisp metal sound, no harsh scraping."],["hairdryer","Steady recognizable handheld hair dryer fan blowing, rounded smooth airflow motor, no vacuum suction."],["toilet","Recognizable soft toilet flush water swirl, distinct short flush, no abrupt loud mechanical impact."],["microwave","Gentle microwave end-of-cycle two soft beeps after a brief low motor hum, no alarm or telephone ring."],["trumpet","Two or three warm mellow recognizable acoustic trumpet notes, no fanfare or piercing high notes."],["violin","Two or three warm smoothly bowed recognizable violin notes, no squeaky attack or accompaniment."],["maracas","Three or four gentle rhythmic maraca shakes with natural seed rattle, no drums or other instruments."],["accordion","A short pair of warm recognizable accordion notes or chords, clear bellows reed timbre, no accompaniment."],["footsteps","Three or four natural calm walking footsteps on a firm floor, gentle distinct footfalls, no door knock."],["bouncing_ball","Three natural hollow rubber ball bounces on a floor, decreasing bounce intervals, soft rounded impacts."],["paper","A few natural gentle close paper rustles and crinkles, clearly distinguishable from dry leaves, no tearing."],["goat","Two natural gentle goat bleats with a characteristic slightly nasal voice, no sheep."]]'
+          SFX_STANDARD: ' Natural and child-friendly; clear, warm, gentle, recognizable to young children. Consistent comfortable audible level on small speakers, not quiet or muffled. Natural pauses and transients, no startling peaks, harsh frequencies, distracting background, music or voices. About three seconds.'
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import os,json,decimal,urllib.request,urllib.error,subprocess,pathlib,hashlib,datetime,re,math
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"sfx-expand-002";root.mkdir(mode=0o700)
+          (root/"raw").mkdir(); (root/"elevenlabs/sv").mkdir(parents=True)
+          items=json.loads(os.environ["MOTIFS"])
+          suffix=os.environ["SFX_STANDARD"]
+          m={"batch":"SFX-EXPAND-002","package":"sfx-object-listen-expand-31","main_base":"744bf6ce08f6fcfebf85c27ed348708f503c0e3d","private_base":"5afa4be8627f5933065bdc73b9503520bc07528d","items":[],"planned_ids":[i[0] for i in items],"calls_attempted":0,"max_credit_ceiling":1800,"reported_credits":0,"state":"started","approval":"technical candidates only; auditory review pending","license":"Starter; ElevenCreative terms Exhibit 4, integrated game use subject to terms; no standalone distribution"}
+          def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+          def save():
+              p=root/"manifest.tmp";p.write_text(json.dumps(m,indent=2,ensure_ascii=False));p.replace(root/"manifest.json")
+          def req(path,payload=None):
+              request=urllib.request.Request("https://api.elevenlabs.io"+path,data=None if payload is None else json.dumps(payload).encode(),headers={"xi-api-key":key,"Content-Type":"application/json"})
+              try:
+                  with urllib.request.urlopen(request,timeout=60) as r:return r.read(),r.headers
+              except urllib.error.HTTPError as e:raise RuntimeError("HTTP "+str(e.code)+" at "+path.split("?")[0]) from None
+          def quota(required):
+              s=json.loads(req("/v1/user/subscription")[0]);used=s.get("character_count");limit=s.get("character_limit");ext=s.get("max_credit_limit_extension")
+              try:zero=decimal.Decimal(str(s["current_overage"]["amount"]))==0
+              except Exception:zero=False
+              valid=type(used) is int and type(limit) is int and 0<=used<=limit
+              ok=s.get("tier")=="starter" and s.get("status")=="active" and valid and limit-used>=required and type(ext) is int and ext==0 and zero
+              q={"checked_at_utc":now(),"tier":s.get("tier"),"status":s.get("status"),"remaining":limit-used if valid else None,"limit":limit,"extension":ext,"overage_zero":zero,"gate_pass":ok}
+              print("QUOTA",json.dumps(q),flush=True)
+              if not ok:raise RuntimeError("BLOCKED: Starter included credit gate")
+              return q
+          def measure(p):
+              z=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",str(p),"-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True,check=True)
+              tail=z.stderr.rsplit("Summary:",1)[-1]
+              a=re.search(r"I:\s*(-?[\d.]+)\s+LUFS",tail);b=re.search(r"Peak:\s*(-?[\d.]+)\s+dBFS",tail)
+              if not a or not b:raise ValueError("unmeasurable audio")
+              return float(a.group(1)),float(b.group(1))
+          try:
+              key=os.environ.get("ELEVENLABS_API_KEY","")
+              if not key:raise RuntimeError("BLOCKED: API key unavailable")
+              if len(items)!=15 or len({i[0] for i in items})!=15:raise RuntimeError("invalid batch")
+              if any(len(i[1]+suffix)>450 for i in items):raise RuntimeError("Prompt length exceeds 450 characters")
+              m["initial_quota"]=quota(120*len(items));save()
+              if m["initial_quota"]["remaining"] > 38031:raise RuntimeError("BLOCKED: prior 420-credit batch not yet fully reconciled")
+              for ident,prompt in items:
+                  before=quota(120)
+                  item={"id":ident,"language":"shared","mode":"object-listen","operation":"add","previous_git_blob":None,"logical_target":"src/assets/bornholmslek/ljud/"+ident+".mp3","private_target":"elevenlabs/sv/"+ident+".mp3","prompt":prompt+suffix,"quota_before":before,"status":"call_started; do not retry if outcome unknown","started_at":now()}
+                  m["items"].append(item);m["calls_attempted"]+=1;save()
+                  data,headers=req("/v1/sound-generation?output_format=mp3_44100_128",{"text":item["prompt"],"duration_seconds":3,"model_id":"eleven_text_to_sound_v3","loop":False,"prompt_influence":0.55})
+                  raw=root/"raw"/(ident+".mp3");raw.write_bytes(data)
+                  cost=headers.get("character-cost")
+                  item.update({"raw_file":str(raw.relative_to(root)),"raw_sha256":hashlib.sha256(data).hexdigest(),"credit_cost_header":cost,"generated_at":now(),"status":"raw saved; technical review pending"})
+                  save()
+                  if cost is None or not cost.isdigit() or not 0<int(cost)<=120:raise RuntimeError("Unexpected credit cost; stop further calls")
+                  m["reported_credits"]+=int(cost);save()
+                  try:
+                      il,pk=measure(raw)
+                      if il<-45 or pk<-45:raise ValueError("raw inaudible")
+                      gain=max(-24,min(12,-20-il,-3.0-pk))
+                      p=root/"elevenlabs/sv"/(ident+".mp3")
+                      subprocess.run(["ffmpeg","-v","error","-y","-i",str(raw),"-af",f"volume={gain:.2f}dB","-ar","44100","-ac","1","-b:a","128k",str(p)],check=True,capture_output=True)
+                      subprocess.run(["ffmpeg","-v","error","-i",str(p),"-f","null","-"],check=True,capture_output=True)
+                      probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration:stream=codec_name,sample_rate,channels","-of","json",str(p)]))
+                      dur=float(probe["format"]["duration"]); out_i,out_p=measure(p)
+                      item.update({"raw_lufs":il,"raw_true_peak_db":pk,"gain_db":round(gain,2),"duration_seconds":dur,"lufs":out_i,"true_peak_db":out_p,"candidate_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"codec":probe["streams"][0]["codec_name"],"sample_rate":probe["streams"][0]["sample_rate"],"channels":probe["streams"][0]["channels"],"decode":"passed","auditory_qa":"not performed","rollback":"no prior canonical file; remove only this addition if rollback needed"})
+                      if not (2<=dur<=4 and -35<=out_i<=-12 and out_p<=-1 and item["codec"]=="mp3"):
+                          item["status"]="held: technical threshold";p.rename(root/"raw"/(ident+"-processed-held.mp3"))
+                      else:item["status"]="technical candidate; auditory QA pending";item["candidate_file"]=str(p.relative_to(root))
+                  except Exception as e:
+                      item["status"]="held: technical QA failed";item["qa_error_type"]=type(e).__name__
+                      p=root/"elevenlabs/sv"/(ident+".mp3")
+                      if p.exists():p.rename(root/"raw"/(ident+"-processed-held.mp3"))
+                  save()
+                  print("SAVED",ident,"cost",cost,"status",item["status"],flush=True)
+              m["final_quota"]=quota(0);m["state"]="completed; private candidate handoff"
+          except Exception as e:
+              m["state"]="stopped: "+str(e) if isinstance(e,RuntimeError) else "stopped: "+type(e).__name__
+              print(m["state"],flush=True)
+              raise
+          finally:save()
+          PY
+      - name: Encrypt saved results even on failure
+        if: always()
+        run: |
+          set -euo pipefail
+          umask 077
+          test -d "$RUNNER_TEMP/sfx-expand-002"
+          mkdir -p encrypted-handoff
+          tar -czf "$RUNNER_TEMP/sfx-expand-002.tar.gz" -C "$RUNNER_TEMP/sfx-expand-002" .
+          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/sfx-expand-002.tar.gz" -outform DER -out encrypted-handoff/sfx-expand-002.cms "$RUNNER_TEMP/sfx-recip.pem"
+          test -s encrypted-handoff/sfx-expand-002.cms
+      - name: Upload ciphertext only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sfx-expand-002-encrypted
+          path: encrypted-handoff/sfx-expand-002.cms
+          if-no-files-found: error
+          retention-days: 7
