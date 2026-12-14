@@ -1,0 +1,60 @@
+name: Azure private handoff synthetic probe 20261214 v2
+on:
+  push:
+    branches: [ai/azure-sv-rhyme-queue]
+    paths: [.github/workflows/azure-private-handoff-probe-20261214.yml]
+permissions:
+  contents: read
+concurrency:
+  group: azure-sv-rhyme-production
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Test Azure private handoff 20261214 v2 with synthetic fixture only'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Seal synthetic fixture only (no secrets or API)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/recipient.cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIETzCCAregAwIBAgIUDDtaF/ArTv9qKozxFrq90dZln7gwDQYJKoZIhvcNAQEL
+          BQAwNzE1MDMGA1UEAwwsQmxvbWthbXBlbiBBenVyZSBwcml2YXRlIGhhbmRvZmYg
+          MjAyNjEyMTQgdjIwHhcNMjYxMjE0MjAyNzMxWhcNMjcwMzE0MjAyNzMxWjA3MTUw
+          MwYDVQQDDCxCbG9ta2FtcGVuIEF6dXJlIHByaXZhdGUgaGFuZG9mZiAyMDI2MTIx
+          NCB2MjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAJIo4AnBFguP4m34
+          GhrQJ6L3ZxTkzbOy8ev1RGh5xUGTSkKPgCoOW3DZVTbiZhaAV7MW+H/3wyJm4FsZ
+          0VvQBqkDbRYBemY6sO7eNGM3ZEhn57XLbFDXW400e5mBlpvtjUP6wyAulywE/p9L
+          jSxnSfusAFSaMhcFHzMbMAtA0/bjXPZTlcoVxV8qqSzXKVL9Ue/ByW0Y5DggCBT7
+          vxWDfhdIwa2kMeHf0FhgQC1TXcM9PdLsFr6Ua1JzSGRWKDGJoV2S7kAM9ARre+eu
+          kwU4gYnHBTnV58bTmvYyE+3+CE+a4L81idKzgWR6v+HlFhGAd2kxtdsXrHO3bFa1
+          x1nC6OgzFsHE/VIk+bSrn3nzonB5+urHqvxhbHx1qBSzVZvdVcc02Y7O6Aht9f5t
+          c9gVuxj5eCsGqFkdqXUwYcqMT9oB1bTHIguLPg/ZcOjry4hXdiTAjw+nS1Qo8iVo
+          Ot8HETlenVxKs1TSKJ28sHDdrGfwUBA8yz2c59DwZxi8jYe2KwIDAQABo1MwUTAd
+          BgNVHQ4EFgQUkMFxcrbbzwHTSMQ1i3lHS7Nvi6gwHwYDVR0jBBgwFoAUkMFxcrbb
+          zwHTSMQ1i3lHS7Nvi6gwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOC
+          AYEAK5wUlYpcpuRdMZ+Q0a6Xjh0QIapuA8c/d4h+QLui5OaLXY1eB4S6m1oCUHVR
+          nL8d/iOjM+DforBIxeEspxBQrAi02cnIDzdvRcUOSjulYWqBrA2XqW7YtKtW8mL4
+          Sxc1V2sIYJDL6yIA2X5cb0/kO0MMzEjCy0FAm5j4Hd3QZ4KouNX0hzk2lxMqJDTT
+          kmGA1Nrrkuix4HSQWjDcSc74SfwsP4IE0/4G7blyjH0N6OBKIb+KaRCqmnQerTy/
+          6sLqztUO3uSoWt+Khh4lIicfFnmOdvu3vvMxAUonce4TRD/sIn4MjoH14LB3zBlm
+          E7096YOupJgL061B1iASRKIBgXld6SXP3palJelbDmaCU2QuDHY27CqXYlkEGD51
+          WqA+5wsvbsHOHDh0TTjB7CwStJ3Jj2PiXxCh63Xg95SA0k1Zb15Hk4ZjdoDxeUJf
+          cSKt2xnkx4lN0NzDv4i26q6w06eAbaQHT5rYBT/2AaCdj1hzxgDicqCEV9ThlCnD
+          MLKg
+          -----END CERTIFICATE-----
+          CERT
+          printf 'Blomkampen Azure private handoff synthetic probe 20261214 v2\n' > /tmp/fixture.txt
+          echo '03d9e5e78db21c3ca2c10a5418080134d754cbb5c503a6ab5dee606ad2741464  /tmp/fixture.txt' | sha256sum -c -
+          openssl x509 -in /tmp/recipient.cert.pem -noout -fingerprint -sha256
+          mkdir sealed-delivery
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/fixture.txt -outform DER -out sealed-delivery/fixture.cms /tmp/recipient.cert.pem
+          sha256sum sealed-delivery/fixture.cms
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azure-handoff-probe-20261214-v2
+          path: sealed-delivery/fixture.cms
+          if-no-files-found: error
+          retention-days: 7
