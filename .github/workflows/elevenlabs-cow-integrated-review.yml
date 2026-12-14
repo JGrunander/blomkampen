@@ -1,4 +1,4 @@
-name: SFX-EXPAND-001 private encrypted 15 motif batch
+name: SFX-EXPAND-001B private encrypted 14 unattempted motifs
 on:
   push:
     branches: [audio/elevenlabs-commercial-preview]
@@ -58,18 +58,18 @@ jobs:
       - name: Strict included Starter gate and bounded batch
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          MOTIFS: '[["frog","Two or three rounded natural pond frog croaks, close and distinct, no insect or water background."],["pig","Two recognizable soft pig oinks, warm rounded snout sound, no other animals."],["rooster","One recognizable natural rooster crow, gently rounded high frequencies, no other birds."],["owl","Two distinct soft low owl hoots, spaced naturally, no forest ambience."],["elephant","One gentle rounded elephant trumpet call, unmistakably animal, no brass instrument or other animals."],["lion","One deep recognizable restrained lion roar, distant and rounded, not aggressive or frightening."],["mouse","Two or three soft but clearly audible natural mouse squeaks, rounded rather than piercing."],["thunder","A clearly identifiable distant soft rolling thunder rumble, gradual onset, no crack, lightning impact or rain."],["wind","Soft natural steady outdoor wind whoosh, distinct from rain and stream, no whistling or scary howling."],["stream","Gentle clear shallow stream bubbling over pebbles, continuous rounded trickle, no rain or waves."],["leaves","Several natural dry leaves rustling softly outdoors, no footsteps or paper."],["train","Recognizable rhythmic train wheels rolling on rails, soft clack rhythm, no horn or screeching brakes."],["airplane","Smooth distant airplane engine passing, steady rounded jet hum, no helicopter rotor or airport noises."],["helicopter","Distinct steady rhythmic helicopter rotor thup, gently rounded bass and treble, no other engine or wind."],["tractor","Recognizable slow rhythmic tractor diesel engine gently idling, rounded chugging, no revving or horn."]]'
-          SFX_STANDARD: ' Natural, child-friendly, authentic and clearly identifiable by young children. Comfortable warm rounded timbre, comfortably audible and consistent perceived loudness throughout the sounding portions, balanced against Sofie''s voice and audible on small iPad speakers; not quiet or muffled. Preserve natural pauses and transients. No startling peaks, harsh piercing frequencies, distracting background, music or voices (except requested sound). Approximately three seconds.'
+          MOTIFS: '[["pig","Two recognizable soft pig oinks, warm rounded snout sound, no other animals."],["rooster","One recognizable natural rooster crow, gently rounded high frequencies, no other birds."],["owl","Two distinct soft low owl hoots, spaced naturally, no forest ambience."],["elephant","One gentle rounded elephant trumpet call, unmistakably animal, no brass instrument or other animals."],["lion","One deep recognizable restrained lion roar, distant and rounded, not aggressive or frightening."],["mouse","Two or three soft but clearly audible natural mouse squeaks, rounded rather than piercing."],["thunder","A clearly identifiable distant soft rolling thunder rumble, gradual onset, no crack, lightning impact or rain."],["wind","Soft natural steady outdoor wind whoosh, distinct from rain and stream, no whistling or scary howling."],["stream","Gentle clear shallow stream bubbling over pebbles, continuous rounded trickle, no rain or waves."],["leaves","Several natural dry leaves rustling softly outdoors, no footsteps or paper."],["train","Recognizable rhythmic train wheels rolling on rails, soft clack rhythm, no horn or screeching brakes."],["airplane","Smooth distant airplane engine passing, steady rounded jet hum, no helicopter rotor or airport noises."],["helicopter","Distinct steady rhythmic helicopter rotor thup, gently rounded bass and treble, no other engine or wind."],["tractor","Recognizable slow rhythmic tractor diesel engine gently idling, rounded chugging, no revving or horn."]]'
+          SFX_STANDARD: ' Natural and child-friendly; clear, warm, gentle, recognizable to young children. Consistent comfortable audible level on small speakers, not quiet or muffled. Natural pauses and transients, no startling peaks, harsh frequencies, distracting background, music or voices. About three seconds.'
         run: |
           set -euo pipefail
           umask 077
           python3 - <<'PY'
           import os,json,decimal,urllib.request,urllib.error,subprocess,pathlib,hashlib,datetime,re,math
-          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"sfx-expand-001";root.mkdir(mode=0o700)
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"sfx-expand-001b";root.mkdir(mode=0o700)
           (root/"raw").mkdir(); (root/"elevenlabs/sv").mkdir(parents=True)
           items=json.loads(os.environ["MOTIFS"])
           suffix=os.environ["SFX_STANDARD"]
-          m={"batch":"SFX-EXPAND-001","package":"sfx-object-listen-expand-31","main_base":"744bf6ce08f6fcfebf85c27ed348708f503c0e3d","private_base":"5afa4be8627f5933065bdc73b9503520bc07528d","items":[],"planned_ids":[i[0] for i in items],"calls_attempted":0,"max_credit_ceiling":1800,"reported_credits":0,"state":"started","approval":"technical candidates only; auditory review pending","license":"Starter; ElevenCreative terms Exhibit 4, integrated game use subject to terms; no standalone distribution"}
+          m={"batch":"SFX-EXPAND-001B","package":"sfx-object-listen-expand-31","main_base":"744bf6ce08f6fcfebf85c27ed348708f503c0e3d","private_base":"5afa4be8627f5933065bdc73b9503520bc07528d","items":[],"planned_ids":[i[0] for i in items],"calls_attempted":0,"max_credit_ceiling":1680,"reported_credits":0,"state":"started","approval":"technical candidates only; auditory review pending","license":"Starter; ElevenCreative terms Exhibit 4, integrated game use subject to terms; no standalone distribution"}
           def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
           def save():
               p=root/"manifest.tmp";p.write_text(json.dumps(m,indent=2,ensure_ascii=False));p.replace(root/"manifest.json")
@@ -97,7 +97,8 @@ jobs:
           try:
               key=os.environ.get("ELEVENLABS_API_KEY","")
               if not key:raise RuntimeError("BLOCKED: API key unavailable")
-              if len(items)!=15 or len({i[0] for i in items})!=15:raise RuntimeError("invalid batch")
+              if len(items)!=14 or len({i[0] for i in items})!=14:raise RuntimeError("invalid batch")
+              if any(len(i[1]+suffix)>450 for i in items):raise RuntimeError("Prompt length exceeds 450 characters")
               m["initial_quota"]=quota(120*len(items));save()
               for ident,prompt in items:
                   before=quota(120)
@@ -141,16 +142,16 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/sfx-expand-001"
+          test -d "$RUNNER_TEMP/sfx-expand-001b"
           mkdir -p encrypted-handoff
-          tar -czf "$RUNNER_TEMP/sfx-expand-001.tar.gz" -C "$RUNNER_TEMP/sfx-expand-001" .
-          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/sfx-expand-001.tar.gz" -outform DER -out encrypted-handoff/sfx-expand-001.cms "$RUNNER_TEMP/sfx-recip.pem"
-          test -s encrypted-handoff/sfx-expand-001.cms
+          tar -czf "$RUNNER_TEMP/sfx-expand-001b.tar.gz" -C "$RUNNER_TEMP/sfx-expand-001b" .
+          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/sfx-expand-001b.tar.gz" -outform DER -out encrypted-handoff/sfx-expand-001b.cms "$RUNNER_TEMP/sfx-recip.pem"
+          test -s encrypted-handoff/sfx-expand-001b.cms
       - name: Upload ciphertext only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sfx-expand-001-encrypted
-          path: encrypted-handoff/sfx-expand-001.cms
+          name: sfx-expand-001b-encrypted
+          path: encrypted-handoff/sfx-expand-001b.cms
           if-no-files-found: error
           retention-days: 7
