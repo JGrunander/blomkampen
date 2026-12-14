@@ -192,10 +192,7 @@ function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, ba
     state:'waiting-package-qa-confirmed', queueState:item.state };
 }
 
-async function rehearseSuccessor(queue, active, main, get) {
-  const waiting = queue.packages[queue.packages.indexOf(active) + 1];
-  if (waiting?.state !== 'awaiting_qa' || waiting.integrationManifest?.kind !== 'file-delta' ||
-    !waiting.dependsOn?.includes(active.id)) return undefined;
+async function rehearseFilePackage(waiting, main, get) {
   try {
     const { evidence, integrationManifest } = waiting;
     const [pr,files,baseFiles,checks,baseReport,candidateReport,receipt,browser] = await Promise.all([
@@ -220,6 +217,39 @@ async function rehearseSuccessor(queue, active, main, get) {
   } catch (error) {
     return { pr:waiting.pr, state:'waiting-package-qa-unconfirmed', reason:error.message };
   }
+}
+
+function rehearseSuccessor(queue, active, main, get) {
+  const waiting = queue.packages[queue.packages.indexOf(active) + 1];
+  if (waiting?.state === 'awaiting_qa' && waiting.integrationManifest?.kind === 'file-delta' &&
+    waiting.dependsOn?.includes(active.id)) return rehearseFilePackage(waiting,main,get);
+}
+
+function planFileMerge(queue, { main, live, pr, verified }) {
+  const item = nextPackage(queue);
+  demand(item?.integrationManifest?.kind === 'file-delta' &&
+    item.base === main && pr.base?.ref === 'main' && pr.base.sha === main &&
+    pr.state === 'open' && pr.number === item.pr && pr.head?.sha === item.head,
+    'Cannot plan merge for a different queue item, base, or head');
+  const blockers = ['central-writer-migration-unverified'];
+  if (item.state !== 'queued') blockers.push('queue-item-not-released');
+  if (pr.draft) blockers.push('pull-request-is-draft');
+  if (pr.mergeable !== true) blockers.push('mergeability-unconfirmed');
+  if (live !== main) blockers.push('deployed-base-differs');
+  const publishedIds = new Set(queue.packages.filter(row => row.state === 'published').map(row => row.id));
+  if (!Array.isArray(item.dependsOn) || !item.dependsOn.every(id => publishedIds.has(id))) {
+    blockers.push('dependency-not-production-verified');
+  }
+  const qaConfirmed = verified?.state === 'waiting-package-qa-confirmed' &&
+    verified.pr === item.pr && verified.head === item.head && verified.base === item.base;
+  if (!qaConfirmed) blockers.push('exact-qa-unconfirmed');
+  return {
+    state:'merge-plan-read-only', canWriteMain:false, blockers,
+    ...(qaConfirmed && live === main ? {
+      expectedBase:main,
+      proposedRequest:{method:'PUT',path:'/pulls/'+item.pr+'/merge',body:{sha:item.head,merge_method:'squash'}},
+    } : {}),
+  };
 }
 
 function evaluate(queue, evidence) {
@@ -269,7 +299,7 @@ async function run({ eventPath, repo, token }) {
   demand(queueBlock, 'Release journal has no queue block');
   const queue = JSON.parse(queueBlock[1]);
   const item = nextPackage(queue);
-  if (!item || item.state === 'awaiting_qa') return evaluate(queue);
+  if (!item || (item.state === 'awaiting_qa' && item.integrationManifest?.kind !== 'file-delta')) return evaluate(queue);
   const readMain = () => get('/git/ref/heads/main').then(ref => ref.object.sha);
   const readPr = () => get('/pulls/'+item.pr);
   const readLive = () => fetch(liveBuild, { signal: AbortSignal.timeout(20000), cache: 'no-store' }).then(response => {
@@ -282,7 +312,9 @@ async function run({ eventPath, repo, token }) {
       readMain(), get('/issues/comments/'+queueComment), readPr(),
     ]);
     demand(freshMain === result.main && freshPr.head.sha === result.head &&
-      freshPr.merged === pr.merged && freshNote.body === note.body,
+      freshPr.merged === pr.merged && freshPr.base.sha === pr.base.sha &&
+      freshPr.state === pr.state && freshPr.draft === pr.draft &&
+      freshPr.mergeable === pr.mergeable && freshNote.body === note.body,
       'Main, candidate or release queue changed during the read-only trial');
     return result;
   }
@@ -311,6 +343,11 @@ async function run({ eventPath, repo, token }) {
     }
     return confirmUnchanged({ ...result, followUp:await followUpPromise, productionProof });
   }
+  if (item.integrationManifest?.kind === 'file-delta') {
+    const [verified,live] = await Promise.all([rehearseFilePackage(item,main,get),readLive()]);
+    return confirmUnchanged({ id:item.id, pr:item.pr, head:item.head, base:item.base, main, live,
+      qa:verified, publication:planFileMerge(queue,{main,live,pr,verified}) });
+  }
   const { evidence } = item;
   const manifest = clueManifest(item);
   demand(Number.isSafeInteger(evidence.receiptComment) && Number.isSafeInteger(evidence.regressionBaseArtifact) &&
@@ -332,4 +369,4 @@ if (require.main === module) {
     .then(result => console.log(JSON.stringify({...result,wroteMain:false,changedQueue:false})))
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt };
+module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge };

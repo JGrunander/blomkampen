@@ -2,7 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt } = require('./central-publication.cjs');
+const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge } =
+  require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
 const cluePath = 'content/source/launch-sv-clue-revisions.json';
@@ -195,4 +196,26 @@ test('a closing receipt releases the next package only with the counted IDs and 
   const centralVerification = {...done.observedProduction.centralVerification,countedContentIds:[]};
   assert.throws(()=>nextPackage(update({...done,observedProduction:{...done.observedProduction,centralVerification}})),
     /receipt is incomplete/);
+});
+
+test('a live merge plan is pinned and remains read-only even when its QA is confirmed', () => {
+  const item = {...second,dependsOn:[],integrationManifest:{kind:'file-delta'}};
+  const q = {schemaVersion:1,packages:[item]};
+  const pr = {...evidence.pr,number:739,draft:true};
+  const verified = {pr:739,head,base:main,state:'waiting-package-qa-confirmed'};
+  const inputs = {main,live:main,pr,verified};
+  const result = planFileMerge(q,inputs);
+  assert.equal(result.canWriteMain,false);
+  assert.equal(result.expectedBase,main);
+  assert.deepEqual(result.proposedRequest,{method:'PUT',path:'/pulls/739/merge',body:{sha:head,merge_method:'squash'}});
+  assert.deepEqual(result.blockers,
+    ['central-writer-migration-unverified','queue-item-not-released','pull-request-is-draft']);
+  const queued = {schemaVersion:1,packages:[{...item,state:'queued'}]};
+  assert.deepEqual(planFileMerge(queued,{...inputs,pr:{...pr,draft:false}}).blockers,
+    ['central-writer-migration-unverified']);
+  assert.ok(planFileMerge({schemaVersion:1,packages:[{...item,dependsOn:['incomplete']}]},inputs)
+    .blockers.includes('dependency-not-production-verified'));
+  assert.equal(planFileMerge(q,{...inputs,live:head}).proposedRequest,undefined);
+  assert.equal(planFileMerge(q,{...inputs,verified:{...verified,head:main}}).proposedRequest,undefined);
+  assert.throws(()=>planFileMerge(q,{...inputs,pr:{...pr,head:{sha:main}}}),/different queue item/);
 });
