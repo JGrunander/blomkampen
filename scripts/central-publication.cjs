@@ -111,6 +111,70 @@ function observeMergedPackage(item, { main, live, pr, mergeCommit, candidateComm
   };
 }
 
+function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, baseReport, candidateReport, receipt, browser }) {
+  const { evidence, integrationManifest } = item;
+  demand(main === item.base && pr.number === item.pr && pr.base?.ref === 'main' &&
+    pr.base.sha === main && pr.head?.sha === item.head && pr.state === 'open',
+    'Waiting candidate or base changed');
+  const expected = new Map(integrationManifest.files.map(file => [file.path, file]));
+  demand(expected.size > 0 && expected.size === integrationManifest.files.length &&
+    files.length === expected.size && baseFiles.length === expected.size, 'Waiting package file set differs from manifest');
+  for (const file of files) {
+    const revision = expected.get(file.filename);
+    demand(revision && file.status === 'modified' && sha(revision.before) && sha(revision.after) &&
+      revision.before !== revision.after && file.sha === revision.after &&
+      baseFiles.some(baseFile => baseFile.path === file.filename && baseFile.sha === revision.before),
+      'Unexpected file or blob in waiting package: ' + file.filename);
+    expected.delete(file.filename);
+  }
+  for (const name of ['validate-and-test','word-bank-qa','Workers Builds: blomkampen']) {
+    const exact = checks.filter(check => check.name === name && check.head_sha === item.head);
+    demand(exact.length === 1 && exact[0].conclusion === 'success', 'Missing exact waiting package check: ' + name);
+  }
+  demand(baseReport.id === evidence.regressionBaseArtifact && baseReport.workflow_run?.head_sha === main &&
+    candidateReport.id === evidence.regressionCandidateArtifact && candidateReport.workflow_run?.head_sha === item.head &&
+    !baseReport.expired && !candidateReport.expired && evidence.regressionFindings === 0 &&
+    receipt.id === evidence.regressionReceiptComment && receipt.issue_url.endsWith('/issues/'+journal) &&
+    receipt.body.includes(main) && receipt.body.includes(item.head) &&
+    receipt.body.includes(String(evidence.targetedBrowserRun)), 'Missing exact waiting package QA receipt');
+  demand(browser.id === evidence.targetedBrowserJob && browser.run_id === evidence.targetedBrowserRun &&
+    browser.conclusion === 'success' &&
+    browser.steps?.some(step => step.name === 'Confirm exact candidate' && step.conclusion === 'success'),
+    'Missing successful targeted browser preflight');
+  return { pr:item.pr, head:item.head, base:item.base, fileCount:files.length,
+    state:'waiting-package-qa-confirmed', queueState:item.state };
+}
+
+async function rehearseSuccessor(queue, active, main, get) {
+  const waiting = queue.packages[queue.packages.indexOf(active) + 1];
+  if (waiting?.state !== 'awaiting_qa' || waiting.integrationManifest?.kind !== 'file-delta' ||
+    !waiting.dependsOn?.includes(active.id)) return undefined;
+  try {
+    const { evidence, integrationManifest } = waiting;
+    const [pr,files,baseFiles,checks,baseReport,candidateReport,receipt,browser] = await Promise.all([
+      get('/pulls/'+waiting.pr),
+      get('/pulls/'+waiting.pr+'/files?per_page=100'),
+      Promise.all(integrationManifest.files.map(file =>
+        get('/contents/'+file.path.split('/').map(encodeURIComponent).join('/')+'?ref='+waiting.base))),
+      get('/commits/'+waiting.head+'/check-runs?per_page=100'),
+      get('/actions/artifacts/'+evidence.regressionBaseArtifact),
+      get('/actions/artifacts/'+evidence.regressionCandidateArtifact),
+      get('/issues/comments/'+evidence.regressionReceiptComment),
+      get('/actions/jobs/'+evidence.targetedBrowserJob),
+    ]);
+    demand(checks.total_count === checks.check_runs.length, 'Waiting package check inventory is incomplete');
+    const result = verifyWaitingFilePackage(waiting, {
+      main,pr,files,baseFiles,checks:checks.check_runs,baseReport,candidateReport,receipt,browser,
+    });
+    const currentPr = await get('/pulls/'+waiting.pr);
+    demand(currentPr.head?.sha === result.head && currentPr.base?.sha === result.base &&
+      currentPr.state === 'open', 'Waiting PR changed during the read-only trial');
+    return result;
+  } catch (error) {
+    return { pr:waiting.pr, state:'waiting-package-qa-unconfirmed', reason:error.message };
+  }
+}
+
 function evaluate(queue, evidence) {
   const item = nextPackage(queue);
   if (!item) return { state: 'empty' };
@@ -178,7 +242,9 @@ async function run({ eventPath, repo, token }) {
     const [mergeCommit, candidateCommit, live] = await Promise.all([
       get('/git/commits/'+pr.merge_commit_sha), get('/git/commits/'+item.head), readLive(),
     ]);
-    return confirmUnchanged(evaluate(queue, { main, pr, mergeCommit, candidateCommit, live }));
+    const result = evaluate(queue, { main, pr, mergeCommit, candidateCommit, live });
+    const followUp = await rehearseSuccessor(queue,item,main,get);
+    return confirmUnchanged({ ...result, followUp });
   }
   const { evidence } = item;
   const manifest = clueManifest(item);
@@ -201,4 +267,4 @@ if (require.main === module) {
     .then(result => console.log(JSON.stringify({...result,wroteMain:false,changedQueue:false})))
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { nextPackage, evaluate };
+module.exports = { nextPackage, evaluate, verifyWaitingFilePackage };

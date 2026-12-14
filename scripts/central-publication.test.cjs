@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, evaluate } = require('./central-publication.cjs');
+const { nextPackage, evaluate, verifyWaitingFilePackage } = require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
 const cluePath = 'content/source/launch-sv-clue-revisions.json';
@@ -123,4 +123,27 @@ test('unlisted source changes or a duplicated manifest change stop the trial', (
   const integrationManifest = {...first.integrationManifest,changes:[clue,clue]};
   assert.throws(()=>evaluate(update({...first,integrationManifest,contentIds:[clue.id,secondId]}),
     {...evidence,source:changedSource}),/duplicate/);
+});
+
+test('waiting package verifies exact file changes and existing checks without being promoted', () => {
+  const path = 'src/content/aboutGame.ts';
+  const waiting = {
+    ...second,
+    integrationManifest:{kind:'file-delta',files:[{path,before:main,after:head}]},
+    evidence:{...first.evidence,regressionReceiptComment:4,targetedBrowserRun:5,targetedBrowserJob:6},
+  };
+  const liveEvidence = {
+    ...evidence, pr:{...evidence.pr,number:739,draft:true},
+    files:[{filename:path,sha:head,status:'modified'}],baseFiles:[{path,sha:main}],
+    receipt:{id:4,issue_url:'https://api.github.com/repos/JGrunander/blomkampen/issues/731',body:main+' '+head+' 5'},
+    browser:{id:6,run_id:5,conclusion:'success',steps:[{name:'Confirm exact candidate',conclusion:'success'}]},
+  };
+  assert.deepEqual(verifyWaitingFilePackage(waiting,liveEvidence), {
+    pr:739,head,base:main,fileCount:1,state:'waiting-package-qa-confirmed',queueState:'awaiting_qa',
+  });
+  assert.equal(nextPackage({...queue,packages:[first,waiting]}).pr,738);
+  assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,files:[...liveEvidence.files,{filename:'unapproved'}]}),/file set/);
+  assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,baseFiles:[{path,sha:head}]}),/Unexpected file/);
+  assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,receipt:{...liveEvidence.receipt,body:head}}),/QA receipt/);
+  assert.throws(()=>verifyWaitingFilePackage(waiting,{...liveEvidence,browser:{...liveEvidence.browser,steps:[]}}),/browser preflight/);
 });
