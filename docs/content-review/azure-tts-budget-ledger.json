@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-14",
   "currency": "SEK",
   "totalBudgetSEK": 2047.01,
   "scope": "Swedish then English Språklekar only. Use protected trial credits only. No own money, no upgrade, no external charges. Prior internal ceiling fields are historical, not current authorization.",
@@ -867,20 +867,37 @@
       "technicalPass": 9,
       "sttRequests": 0,
       "encryptedArtifactSHA256": "2499c9c8dd3ee32010338d296d246ddddd730f7b043d872949495b40a764e1ed"
+    },
+    {
+      "id": "sv-compound-batch-001",
+      "pr": 713,
+      "manifestBlob": "1a72143ab5f711a8b33a92011a38b95dff854498",
+      "expectedUniqueFiles": 98,
+      "newUniqueIds": 96,
+      "revisionIds": [],
+      "comparisonIds": [
+        "sv-rhyme-015-v4",
+        "sv-rhyme-215-v4"
+      ],
+      "reservedCodepoints": 20951,
+      "reservedSEK": 20.951,
+      "state": "reserved-not-started",
+      "actualBilledSEK": null,
+      "notes": "96 guided Swedish compound prompts and two separately held requested Mattias comparisons; no retries, no main integration."
     }
   ],
-  "cumulativeReservedSEK": 551.96,
-  "remainingInternalSEK": 1495.05,
+  "cumulativeReservedSEK": 572.911,
+  "remainingInternalSEK": 1474.099,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "type": "documented-protected-trial-credit-conservative-ledger",
     "documentedTrialCreditSEK": 2047.01,
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1495.05,
-    "status": "completed-reconciled",
+    "estimatedUnreservedSEK": 1474.099,
+    "status": "reserved-not-started",
     "noOwnMoney": true
   }
 }
