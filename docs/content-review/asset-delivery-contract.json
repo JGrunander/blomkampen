@@ -66,8 +66,14 @@
     "unchangedBudgets": true
   },
   "imageStandard": {
-    "background": "#FFFFFF",
+    "background": "transparent-alpha",
     "style": "warm child-friendly illustration, clear outlines, natural colors, minimal watercolor, recognizable subject",
-    "reuseAcrossLanguages": true
+    "reuseAcrossLanguages": true,
+    "formats": [
+      "PNG",
+      "WebP"
+    ],
+    "pixelProof": "decoded-transparent-corners-and-opaque-subject",
+    "visualReview": "check for colored halos and verify the image in the exercise on both surfaces"
   }
 }

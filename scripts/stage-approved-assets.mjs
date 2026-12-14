@@ -1,35 +1,115 @@
-// Stage verified assets from a local private bank into a build-only directory.
-// No network access, no credentials, no writes to tracked originals.
+// Preflight or stage an approved manifest into a new build-only directory.
+import { spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+
+const imageFormats = { '.png': 'png_pipe', '.webp': 'webp_pipe' };
+const maxBytes = 5 * 1024 * 1024;
+const maxPixels = 4 * 1024 * 1024;
+const stageableStates = new Set(['ready', 'integrated', 'production-verified']);
+const validId = id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(id);
+
+function imageRejection(bytes, format) {
+  const decoded = spawnSync('ffmpeg', [
+    '-hide_banner', '-v', 'error', '-xerror', '-threads', '1',
+    '-max_pixels', String(maxPixels), '-protocol_whitelist', 'pipe',
+    '-f', format, '-i', 'pipe:0', '-filter_threads', '1',
+    '-vf', 'format=rgba,alphaextract', '-c:v', 'pam', '-pix_fmt', 'gray',
+    '-threads', '1', '-frames:v', '1', '-f', 'image2pipe', 'pipe:1',
+  ], { input: bytes, maxBuffer: maxPixels + 4096, timeout: 5000 });
+  if (decoded.error?.code === 'ENOENT') throw Error('Image preflight requires ffmpeg');
+  if (decoded.error || decoded.status !== 0 || !decoded.stdout) return 'image-decode-failed';
+
+  const headerEnd = decoded.stdout.indexOf('\nENDHDR\n');
+  if (headerEnd < 0 || headerEnd > 256) return 'image-decode-failed';
+  const header = decoded.stdout.toString('ascii', 0, headerEnd);
+  const dimensions = /^P7\nWIDTH (\d+)\nHEIGHT (\d+)\nDEPTH 1\nMAXVAL 255\nTUPLTYPE GRAYSCALE$/.exec(header);
+  if (!dimensions) return 'image-decode-failed';
+  const [, widthValue, heightValue] = dimensions;
+  const width = Number(widthValue), height = Number(heightValue);
+  const alpha = decoded.stdout.subarray(headerEnd + '\nENDHDR\n'.length);
+  if (!width || !height || alpha.length !== width * height || alpha.length > maxPixels) {
+    return 'image-decode-failed';
+  }
+  if (!alpha.includes(0)) return 'image-has-no-transparent-pixels';
+  if (!alpha.includes(255)) return 'image-has-no-opaque-subject';
+  const corners = [0, width - 1, (height - 1) * width, alpha.length - 1];
+  return corners.every(index => alpha[index] === 0) ? null : 'image-corners-not-transparent';
+}
+
+function inspectAsset(bank, asset, idCount) {
+  if (idCount !== 1 || !validId(asset.id)) return 'invalid-or-duplicate-id';
+  if (asset.qa?.passed !== true || asset.qa?.rejected === true || !asset.fallback) return 'qa-or-fallback-missing';
+  if (asset.scope !== 'language-independent') return 'invalid-shared-scope';
+  if (asset.kind === 'effects' && asset.deliveryAllowed !== true) return 'private-delivery-unapproved';
+  if (typeof asset.bankFile !== 'string' || path.isAbsolute(asset.bankFile)) return 'invalid-bank-path';
+
+  let file, bytes;
+  try {
+    file = fs.realpathSync(path.resolve(bank, asset.bankFile));
+    if (!file.startsWith(bank + path.sep)) return 'unsafe-bank-path';
+    const stat = fs.statSync(file);
+    if (!stat.isFile() || stat.size > maxBytes) return 'unsupported-bank-object';
+    bytes = fs.readFileSync(file);
+  } catch {
+    return 'unreadable-bank-object';
+  }
+  if (bytes.length > maxBytes) return 'unsupported-bank-object';
+  const extension = path.extname(file).toLowerCase();
+  if (asset.kind === 'effects' ? extension !== '.mp3' : !Object.hasOwn(imageFormats, extension)) {
+    return 'unexpected-format';
+  }
+  if (crypto.createHash('sha256').update(bytes).digest('hex') !== asset.sha256) return 'hash-mismatch';
+  if (asset.kind === 'images') {
+    const rejection = imageRejection(bytes, imageFormats[extension]);
+    if (rejection) return rejection;
+  }
+  return { asset, bytes, name: asset.kind + '/' + asset.id + '-' + asset.sha256.slice(0, 12) + extension };
+}
+
 const [bankArg, manifestArg, outputArg] = process.argv.slice(2);
-if (!bankArg || !manifestArg || !outputArg) throw Error('Usage: node scripts/stage-approved-assets.mjs BANK MANIFEST OUTPUT');
-const bank=fs.realpathSync(bankArg), out=path.resolve(outputArg);
-if(fs.existsSync(out)) throw Error('Output must be a new build-only directory');
-const manifest=JSON.parse(fs.readFileSync(manifestArg,'utf8'));
-const jobs=[], ids=new Set();
-for(const a of manifest.assets){
- if(!['ready','integrated','production-verified'].includes(a.state)) continue;
- if(!['effects','images'].includes(a.kind)) continue;
- if(a.qa?.passed!==true || a.qa?.rejected===true || !a.fallback) throw Error('QA/fallback missing: '+a.id);
- if(!/^[a-z0-9][a-z0-9-]*$/.test(a.id) || ids.has(a.id)) throw Error('Invalid/duplicate ID: '+a.id);
- ids.add(a.id);
- if(a.scope!=='language-independent') throw Error('Shared asset must be language-independent: '+a.id);
- if(typeof a.bankFile!=='string' || path.isAbsolute(a.bankFile)) throw Error('Invalid bank path');
- const file=fs.realpathSync(path.resolve(bank,a.bankFile));
- if(!file.startsWith(bank+path.sep) || !fs.statSync(file).isFile()) throw Error('Unsafe bank path');
- const ext=path.extname(file).toLowerCase();
- if(!(a.kind==='effects'?['.mp3']:['.webp','.png','.jpg','.jpeg']).includes(ext)) throw Error('Unexpected format');
- const bytes=fs.readFileSync(file);
- if(crypto.createHash('sha256').update(bytes).digest('hex')!==a.sha256) throw Error('Hash mismatch: '+a.id);
- jobs.push({a,bytes,name:a.kind+'/'+a.id+'-'+a.sha256.slice(0,12)+ext});
+if (!bankArg || !manifestArg || !outputArg || process.argv.length !== 5) {
+  throw Error('Usage: node scripts/stage-approved-assets.mjs BANK MANIFEST OUTPUT|--dry-run');
 }
-fs.mkdirSync(out,{recursive:false});
-const index={effects:{},images:{}};
-for(const {a,bytes,name} of jobs){
- const dest=path.join(out,name);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes,{flag:'wx'});
- index[a.kind][a.id]={file:name,fallback:a.fallback};
+const dryRun = outputArg === '--dry-run';
+const bank = fs.realpathSync(bankArg);
+const manifest = JSON.parse(fs.readFileSync(manifestArg, 'utf8'));
+if (manifest.version !== 1 || !Array.isArray(manifest.assets)) throw Error('Invalid asset manifest');
+const eligible = manifest.assets.filter(asset => stageableStates.has(asset?.state) &&
+  ['effects', 'images'].includes(asset.kind));
+const idCounts = new Map();
+for (const { id } of eligible) idCounts.set(id, (idCounts.get(id) ?? 0) + 1);
+const jobs = [], rejected = [];
+for (const asset of eligible) {
+  const result = inspectAsset(bank, asset, idCounts.get(asset.id));
+  if (typeof result === 'string') {
+    const id = validId(asset.id) ? asset.id : null;
+    rejected.push({ id, kind: asset.kind, reason: result });
+  } else jobs.push(result);
 }
-fs.writeFileSync(path.join(out,'index.json'),JSON.stringify(index,null,2)+'\n',{flag:'wx'});
-console.log('Staged '+jobs.length+' assets; deployment and playback QA still required.');
+
+if (dryRun || rejected.length) {
+  const accepted = jobs.map(({ asset: { id, kind, sha256 } }) => ({ id, kind, sha256 }));
+  console.log(JSON.stringify({ accepted, rejected }, null, 2));
+  if (rejected.length) process.exitCode = 1;
+} else {
+  // The caller supplies a new path. A conflicted manifest must not result in
+  // an index that looks like the entire package was staged successfully.
+  const out = path.resolve(outputArg);
+  fs.mkdirSync(out);
+  try {
+    const index = { effects: {}, images: {} };
+    for (const { asset, bytes, name } of jobs) {
+      const target = path.join(out, name);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, bytes, { flag: 'wx' });
+      index[asset.kind][asset.id] = { file: name, fallback: asset.fallback };
+    }
+    fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index, null, 2) + '\n', { flag: 'wx' });
+  } catch (error) {
+    fs.rmSync(out, { recursive: true, force: true });
+    throw error;
+  }
+  console.log('Staged ' + jobs.length + ' assets; deployment and playback QA still required.');
+}
