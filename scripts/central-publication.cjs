@@ -19,13 +19,33 @@ function demand(condition, message) {
 
 function validProductionReceipt(item) {
   const receipt = item.production;
-  return receipt?.pr === item.pr && receipt.head === item.head && sha(receipt.merge) &&
-    receipt.servedBefore === receipt.merge && receipt.servedAfter === receipt.merge &&
-    Array.isArray(receipt.contentIds) && receipt.contentIds.length === item.contentIds.length &&
-    new Set(receipt.contentIds).size === item.contentIds.length &&
-    item.contentIds.every(id => receipt.contentIds.includes(id)) &&
-    surfaces.every(route => receipt.probes?.some(probe => probe.route === route &&
+  if (receipt?.pr !== item.pr || receipt.head !== item.head || !sha(receipt.merge) ||
+    receipt.servedBefore !== receipt.merge || receipt.servedAfter !== receipt.merge ||
+    !sameContentIds(receipt.contentIds, item.contentIds)) return false;
+  if (receipt.kind !== 'combined-clue-production') {
+    return surfaces.every(route => receipt.probes?.some(probe => probe.route === route &&
       Number.isSafeInteger(probe.runId) && probe.runId > 0 && probe.commit === receipt.merge));
+  }
+  const observation = item.observedProduction;
+  const verification = observation?.centralVerification;
+  const publicTest = observation?.publicSuiteFix;
+  return item.integrationManifest?.kind === 'launch-clue-revisions' &&
+    observation?.commit === receipt.merge && publicTest?.verifiedProductionCommit === receipt.merge &&
+    publicTest.repository === publicWebbtest && publicTest.verifiedHostedCases >= 2 &&
+    observation.targetedBrowserCases >= 4 &&
+    verification?.state === 'production-evidence-confirmed' &&
+    verification.verifiedClueFields === item.contentIds.length &&
+    sameContentIds(verification.countedContentIds, item.contentIds) &&
+    receipt.targetedReceiptComment === observation.evidenceComment &&
+    receipt.publicRun === publicTest.premergeRun && receipt.validationRun === verification.run &&
+    receipt.validationReceiptComment === verification.receiptComment &&
+    [receipt.targetedReceiptComment,receipt.publicRun,receipt.validationRun,receipt.validationReceiptComment]
+      .every(id => Number.isSafeInteger(id) && id > 0);
+}
+
+function sameContentIds(actual, expected) {
+  return Array.isArray(actual) && actual.length === expected.length &&
+    new Set(actual).size === expected.length && expected.every(id => actual.includes(id));
 }
 
 function nextPackage(queue) {

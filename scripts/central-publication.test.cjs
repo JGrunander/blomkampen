@@ -172,3 +172,27 @@ test('a live clue receipt combines both route results with the exact public test
   assert.throws(()=>verifyDeployedClueReceipt(item,revision,{...evidence,
     publicJob:{...evidence.publicJob,steps:[]}}),/does not match/);
 });
+
+test('a closing receipt releases the next package only with the counted IDs and matching verification', () => {
+  const done = {...first,state:'published',production:{
+    kind:'combined-clue-production',pr:738,head,merge,servedBefore:merge,servedAfter:merge,
+    contentIds:[clue.id],targetedReceiptComment:1,publicRun:2,validationRun:3,validationReceiptComment:4,
+  },observedProduction:{
+    commit:merge,targetedBrowserCases:4,evidenceComment:1,
+    publicSuiteFix:{repository:'JGrunander/blomkampen-webbtest',verifiedProductionCommit:merge,
+      verifiedHostedCases:2,premergeRun:2},
+    centralVerification:{state:'production-evidence-confirmed',verifiedClueFields:1,
+      countedContentIds:[clue.id],run:3,receiptComment:4},
+  }};
+  const q = update(done);
+  const saved = structuredClone(q);
+  assert.equal(nextPackage(q).pr,739);
+  assert.equal(nextPackage(q).pr,739);
+  assert.deepEqual(q,saved);
+  for (const patch of [{servedAfter:main},{publicRun:99},{contentIds:['other-id']}]) {
+    assert.throws(()=>nextPackage(update({...done,production:{...done.production,...patch}})),/receipt is incomplete/);
+  }
+  const centralVerification = {...done.observedProduction.centralVerification,countedContentIds:[]};
+  assert.throws(()=>nextPackage(update({...done,observedProduction:{...done.observedProduction,centralVerification}})),
+    /receipt is incomplete/);
+});
