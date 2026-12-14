@@ -1592,6 +1592,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               }} />}
 {!sharedExercise && <GameCategorySelector
                 reduced={!!sharedEdition}
+                sharePath={launchEdition ? "/dela/svenska/engelska" : undefined}
                 signShareDefaults={{ withoutFailure: signWithoutFailure, maxWrong: maxWrongGuesses }}
                 language={language}
                 hintLanguage={hintLanguage}
