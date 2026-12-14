@@ -23,9 +23,9 @@
     "cfFiles": 58,
     "svSourceLabels": 1300,
     "enSourceLabels": 1300,
-    "svWordMappings": 199,
+    "svWordMappings": 194,
     "enWordMappings": 146,
-    "unresolvedSourceLabels": 2255,
+    "unresolvedSourceLabels": 2260,
     "environmentalConcepts": 23,
     "environmentalWithCandidate": 19,
     "mainExistingBankFiles": 19,
@@ -283,21 +283,19 @@
       "previousBlob": null,
       "candidateBlob": "84dacd4bbc6172821e622a2310cf0cb9077799c0",
       "operation": "add",
-      "designStatus": "uploaded; visual acceptance pending",
+      "designStatus": "uploaded; held pending visual acceptance and existing SVG contract",
       "alphaEvidence": "previous package QA; not independently decoded here",
       "aliases": {
-        "sv": [
-          "badboll"
-        ],
+        "sv": [],
         "en": []
       },
       "sourceModes": [
         "shared-word-picture"
       ],
       "uploaded": true,
-      "integratedInCandidate": true,
+      "integratedInCandidate": false,
       "published": false,
-      "remaining": "exact candidate QA, visual alpha/edge check, runtime and production verification"
+      "remaining": "Keep candidate unchanged; current reviewed SVG must remain active until visual/semantic acceptance and independently justified regression coverage. Not a new-image order."
     },
     {
       "id": "bear",
@@ -1928,21 +1926,19 @@
       "previousBlob": null,
       "candidateBlob": "afc0cf52deb5073c24c69db467ddbd1538998044",
       "operation": "add",
-      "designStatus": "uploaded; visual acceptance pending",
+      "designStatus": "uploaded; held pending visual acceptance and existing SVG contract",
       "alphaEvidence": "previous package QA; not independently decoded here",
       "aliases": {
-        "sv": [
-          "gaffel"
-        ],
+        "sv": [],
         "en": []
       },
       "sourceModes": [
         "shared-word-picture"
       ],
       "uploaded": true,
-      "integratedInCandidate": true,
+      "integratedInCandidate": false,
       "published": false,
-      "remaining": "exact candidate QA, visual alpha/edge check, runtime and production verification"
+      "remaining": "Keep candidate unchanged; current reviewed SVG must remain active until visual/semantic acceptance and independently justified regression coverage. Not a new-image order."
     },
     {
       "id": "fox",
@@ -2694,21 +2690,19 @@
       "previousBlob": null,
       "candidateBlob": "5dc3e7022701e7c70fbc58a840b635e559ff8283",
       "operation": "add",
-      "designStatus": "uploaded; visual acceptance pending",
+      "designStatus": "uploaded; held pending visual acceptance and existing SVG contract",
       "alphaEvidence": "previous package QA; not independently decoded here",
       "aliases": {
-        "sv": [
-          "lamm"
-        ],
+        "sv": [],
         "en": []
       },
       "sourceModes": [
         "shared-word-picture"
       ],
       "uploaded": true,
-      "integratedInCandidate": true,
+      "integratedInCandidate": false,
       "published": false,
-      "remaining": "exact candidate QA, visual alpha/edge check, runtime and production verification"
+      "remaining": "Keep candidate unchanged; current reviewed SVG must remain active until visual/semantic acceptance and independently justified regression coverage. Not a new-image order."
     },
     {
       "id": "lemon",
@@ -3731,21 +3725,19 @@
       "previousBlob": null,
       "candidateBlob": "9a7b4b835732d6612f471d5cdcfb856bd34f64b5",
       "operation": "add",
-      "designStatus": "uploaded; visual acceptance pending",
+      "designStatus": "uploaded; held pending visual acceptance and existing SVG contract",
       "alphaEvidence": "previous package QA; not independently decoded here",
       "aliases": {
-        "sv": [
-          "simbassäng"
-        ],
+        "sv": [],
         "en": []
       },
       "sourceModes": [
         "shared-word-picture"
       ],
       "uploaded": true,
-      "integratedInCandidate": true,
+      "integratedInCandidate": false,
       "published": false,
-      "remaining": "exact candidate QA, visual alpha/edge check, runtime and production verification"
+      "remaining": "Keep candidate unchanged; current reviewed SVG must remain active until visual/semantic acceptance and independently justified regression coverage. Not a new-image order."
     },
     {
       "id": "potato",
@@ -4122,21 +4114,19 @@
       "previousBlob": null,
       "candidateBlob": "88d070864c8f14c8f54f25de4e641bdcfacb1cd4",
       "operation": "add",
-      "designStatus": "uploaded; visual acceptance pending",
+      "designStatus": "uploaded; held pending visual acceptance and existing SVG contract",
       "alphaEvidence": "previous package QA; not independently decoded here",
       "aliases": {
-        "sv": [
-          "kastrull"
-        ],
+        "sv": [],
         "en": []
       },
       "sourceModes": [
         "shared-word-picture"
       ],
       "uploaded": true,
-      "integratedInCandidate": true,
+      "integratedInCandidate": false,
       "published": false,
-      "remaining": "exact candidate QA, visual alpha/edge check, runtime and production verification"
+      "remaining": "Keep candidate unchanged; current reviewed SVG must remain active until visual/semantic acceptance and independently justified regression coverage. Not a new-image order."
     },
     {
       "id": "sausage",
@@ -34800,6 +34790,71 @@
       "integrated": false,
       "published": false,
       "remaining": "Visual distinction from hjort and fallback-preserving browser QA; not a new-image order"
+    },
+    {
+      "sourceId": "sv:lamm",
+      "language": "sv",
+      "word": "lamm",
+      "existingSource": "🐑",
+      "sourceBank": "swedishSoundPlayWords.ts",
+      "conceptId": "lamb",
+      "designStatus": "candidate exists; mapping held for established SVG contract",
+      "uploaded": true,
+      "integrated": false,
+      "published": false,
+      "remaining": "Preserve /sound-play/lamb.svg pending visual and semantic acceptance; not a new-image order"
+    },
+    {
+      "sourceId": "sv:badboll",
+      "language": "sv",
+      "word": "badboll",
+      "existingSource": "🏖️🏐",
+      "sourceBank": "swedishSoundPlayWords.ts",
+      "conceptId": "beach-ball",
+      "designStatus": "candidate exists; mapping held for established SVG contract",
+      "uploaded": true,
+      "integrated": false,
+      "published": false,
+      "remaining": "Preserve /sound-play/beach-ball.svg pending visual and semantic acceptance; not a new-image order"
+    },
+    {
+      "sourceId": "sv:gaffel",
+      "language": "sv",
+      "word": "gaffel",
+      "existingSource": "🍴",
+      "sourceBank": "swedishSoundPlayWords.ts",
+      "conceptId": "fork",
+      "designStatus": "candidate exists; mapping held for established SVG contract",
+      "uploaded": true,
+      "integrated": false,
+      "published": false,
+      "remaining": "Preserve /sound-play/fork.svg pending visual and semantic acceptance; not a new-image order"
+    },
+    {
+      "sourceId": "sv:kastrull",
+      "language": "sv",
+      "word": "kastrull",
+      "existingSource": "🍲🥄",
+      "sourceBank": "swedishSoundPlayWords.ts",
+      "conceptId": "saucepan",
+      "designStatus": "candidate exists; mapping held for established SVG contract",
+      "uploaded": true,
+      "integrated": false,
+      "published": false,
+      "remaining": "Preserve /sound-play/saucepan.svg pending visual and semantic acceptance; not a new-image order"
+    },
+    {
+      "sourceId": "sv:simbassäng",
+      "language": "sv",
+      "word": "simbassäng",
+      "existingSource": "🏊",
+      "sourceBank": "swedishSoundPlayWords.ts",
+      "conceptId": "pool",
+      "designStatus": "candidate exists; mapping held for established SVG contract",
+      "uploaded": true,
+      "integrated": false,
+      "published": false,
+      "remaining": "Preserve /sound-play/pool.svg pending visual and semantic acceptance; not a new-image order"
     }
   ],
   "environmental": [
@@ -35166,6 +35221,36 @@
       "id": "reindeer",
       "reason": "Required existing svEndingActivation browser fallback contract; mapping deferred, image retained.",
       "evidence": "https://github.com/JGrunander/blomkampen/actions/runs/49290856190/job/151657620358"
+    },
+    {
+      "word": "lamm",
+      "id": "lamb",
+      "reason": "Exact base/head comparison: existing reviewed SVG contract regressed when the global alias was enabled. Mapping held; candidate preserved.",
+      "evidence": "https://github.com/JGrunander/blomkampen/actions/runs/49301680150/artifacts/16760625362"
+    },
+    {
+      "word": "badboll",
+      "id": "beach-ball",
+      "reason": "Exact base/head comparison: existing reviewed SVG contract regressed when the global alias was enabled. Mapping held; candidate preserved.",
+      "evidence": "https://github.com/JGrunander/blomkampen/actions/runs/49301680150/artifacts/16760625362"
+    },
+    {
+      "word": "gaffel",
+      "id": "fork",
+      "reason": "Exact base/head comparison: existing reviewed SVG contract regressed when the global alias was enabled. Mapping held; candidate preserved.",
+      "evidence": "https://github.com/JGrunander/blomkampen/actions/runs/49301680150/artifacts/16760625362"
+    },
+    {
+      "word": "kastrull",
+      "id": "saucepan",
+      "reason": "Exact base/head comparison: existing reviewed SVG contract regressed when the global alias was enabled. Mapping held; candidate preserved.",
+      "evidence": "https://github.com/JGrunander/blomkampen/actions/runs/49301680150/artifacts/16760625362"
+    },
+    {
+      "word": "simbassäng",
+      "id": "pool",
+      "reason": "Exact base/head comparison: existing reviewed SVG contract regressed when the global alias was enabled. Mapping held; candidate preserved.",
+      "evidence": "https://github.com/JGrunander/blomkampen/actions/runs/49301680150/artifacts/16760625362"
     }
   ],
   "environmentalSourceVerification": {

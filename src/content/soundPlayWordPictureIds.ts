@@ -1,5 +1,5 @@
 // Reviewed Swedish links from #698 and the exact Cloudflare handoff; English links require the same explicit source label and meaning. Preserve separate meanings and fallbacks.
-// Bathtub/knife and non-exact English aliases remain pending. No source word/answer is changed.
+// Bathtub/knife, reviewed SVG holds and non-exact English aliases remain pending. No source word/answer is changed.
 export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Partial<Record<string, string>>>>> = {
   "sv": {
     "ägg": "egg",
@@ -12,7 +12,6 @@ export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Part
     "äpple": "apple",
     "aubergine": "eggplant",
     "avokado": "avocado",
-    "badboll": "beach-ball",
     "bagel": "bagel",
     "banan": "banana",
     "båt": "boat",
@@ -50,7 +49,6 @@ export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Part
     "flygplan": "airplane",
     "fönster": "window",
     "fot": "foot",
-    "gaffel": "fork",
     "gås": "goose",
     "get": "goat",
     "giraff": "giraffe",
@@ -83,7 +81,6 @@ export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Part
     "kamel": "dromedary",
     "känguru": "kangaroo",
     "kanin": "rabbit",
-    "kastrull": "saucepan",
     "katt": "cat",
     "kiwi": "kiwifruit",
     "klänning": "dress",
@@ -97,7 +94,6 @@ export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Part
     "krokodil": "crocodile",
     "kyckling": "chick",
     "lama": "llama",
-    "lamm": "lamb",
     "lejon": "lion",
     "linjal": "ruler",
     "lök": "onion",
@@ -147,7 +143,6 @@ export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Part
     "säl": "seal",
     "sallad": "salad",
     "säng": "bed",
-    "simbassäng": "pool",
     "simbyxor": "swimming-trunks",
     "skål": "bowl",
     "skalbagge": "beetle",
