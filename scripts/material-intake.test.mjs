@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync, readFileSync, renameSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { promisify } from 'node:util';
 import test from 'node:test';
 import { initialState, nextBatch, reconcileSource, recordOutcome } from './material-intake.mjs';
-import { persistIntake, persistHandoff, acknowledgeHandoff, githubCheckpointStorage } from './material-intake-checkpoint.mjs';
+import { persistIntake, persistHandoff, acknowledgeHandoff, runMaterialIntake, githubCheckpointStorage } from './material-intake-checkpoint.mjs';
 
 const start = 1_000;
 const due = start + 300_000;
@@ -212,4 +213,97 @@ test('private checkpoint GitHub adapter pins reads and rejects a stale competing
   await assert.rejects(() => two.write('a'.repeat(40), 'discarded'), /re-read before retry/);
   assert.equal(bytes, '{"version":1}');
   assert.equal(queries.length, 6);
+});
+
+test('parallel Git pushes from two repositories survive a central write with lost acknowledgement', async t => {
+  const imageRepo = fixture(t);
+  const audioRepo = fixture(t);
+  for (const repo of [imageRepo, audioRepo]) repo.git('init', '--bare', '-q', '.git/remote.git');
+  const push = repo => promisify(execFile)('git', ['push', '-q', '.git/remote.git', 'HEAD:refs/heads/uploads'], { cwd: repo.directory });
+  const imageApprovals = ['one', 'two', 'three'].map(id => image('inbox/' + id + '.webp', id, id));
+  imageRepo.commit({ 'inbox/one.webp': 'one' });
+  const audioPath = 'inbox/effect.mp3';
+  audioRepo.commit({ [audioPath]: 'synthetic-only' });
+  await Promise.all([push(imageRepo), push(audioRepo)]);
+  imageRepo.commit({ 'inbox/two.webp': 'two' });
+  await push(imageRepo); // Its webhook is deliberately not delivered.
+  const sources = () => [
+    { source: 'images', directory: join(imageRepo.directory, '.git/remote.git'),
+      head: imageRepo.git('--git-dir=.git/remote.git', 'rev-parse', 'uploads'),
+      prefixes: ['inbox'], approvals: imageApprovals },
+    { source: 'private-audio', directory: join(audioRepo.directory, '.git/remote.git'),
+      head: audioRepo.git('--git-dir=.git/remote.git', 'rev-parse', 'uploads'), prefixes: ['inbox'],
+      approvals: [{ ...image(audioPath, 'effect', 'synthetic-only', 'approved/effect.mp3'),
+        kind: 'effects', deliveryAllowed: true }] },
+  ];
+  let durable = { head: 'a'.repeat(40), bytes: null };
+  const storage = {
+    read: () => ({ ...durable }),
+    write(expected, bytes) {
+      assert.equal(expected, durable.head);
+      durable = { head: sha256(bytes).slice(0, 40), bytes };
+      return durable.head;
+    },
+  };
+  const received = new Map();
+  let deliveries = 0;
+  const queue = {
+    getAcceptedBatch: id => received.get(id),
+    stageOnce(batch) {
+      deliveries++;
+      received.set(batch.id, structuredClone(batch));
+      throw Error('fixture disconnect after central commit');
+    },
+  };
+  const run = now => runMaterialIntake({ storage, queue, sources: sources(), now });
+  assert.equal((await run(start)).status, 'no-ready-batch');
+  await assert.rejects(() => run(due), /fixture disconnect/);
+  const originalBatch = [...received.values()][0];
+  assert.equal(originalBatch.materials.length, 3);
+  assert.doesNotMatch(JSON.stringify(originalBatch), /inbox|synthetic-only|remote\.git/);
+  imageRepo.commit({ 'inbox/three.webp': 'three' });
+  await push(imageRepo);
+  assert.deepEqual(await run(due + 1), { status: 'queued', id: originalBatch.id });
+  assert.equal(deliveries, 1);
+  const recovered = JSON.parse(durable.bytes);
+  assert.equal(recovered.records['images:shared:three'].status, 'pending');
+  assert.equal(Object.values(recovered.records).filter(row => row.status === 'queued').length, 3);
+  assert.equal(recovered.checkpoints.images, sources()[0].head);
+  assert.equal(recovered.checkpoints['private-audio'], sources()[1].head);
+  assert.equal(recovered.handoff, undefined);
+});
+
+test('uncertain central handoffs back off and stop writes, but accept a later receipt', async () => {
+  const key = 'images:shared:photo';
+  const state = initialState();
+  state.records[key] = { key, kind: 'images', scope: 'shared', id: 'photo',
+    sha256: sha256('image'), target: 'bank/photo.webp', status: 'pending', attempts: 0, readyAt: due };
+  let durable = { head: 'a'.repeat(40), bytes: JSON.stringify(state) };
+  const storage = {
+    read: () => ({ ...durable }),
+    write(expected, bytes) {
+      assert.equal(expected, durable.head);
+      durable = { head: sha256(bytes).slice(0, 40), bytes };
+      return durable.head;
+    },
+  };
+  let sent = 0;
+  let receipt;
+  const queue = {
+    getAcceptedBatch: () => receipt,
+    stageOnce() { sent++; return null; },
+  };
+  const run = now => runMaterialIntake({ storage, queue, sources: [], now });
+  let now = due;
+  for (const delay of [300_000, 600_000, 1_200_000, 2_400_000]) {
+    assert.equal((await run(now)).status, 'awaiting-receipt');
+    assert.match((await run(now + delay - 1)).status, /waiting|awaiting-reconciliation/);
+    now += delay;
+  }
+  assert.equal((await run(now)).status, 'awaiting-reconciliation');
+  assert.equal(sent, 4);
+  receipt = JSON.parse(durable.bytes).handoff;
+  assert.equal((await run(now + 1)).status, 'queued');
+  assert.equal(sent, 4);
+  assert.equal(JSON.parse(durable.bytes).records[key].status, 'queued');
 });

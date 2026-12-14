@@ -5,6 +5,8 @@ const checkpointPath = 'checkpoints/material-intake-v1.json';
 const privateRepository = 'JGrunander/blomkampen-audio';
 const checkpointBranch = 'material-intake-checkpoint';
 const exactSha = /^[a-f0-9]{40}$/;
+const handoffMaxAttempts = 4;
+const handoffRetryMs = 300_000;
 
 const handleSnapshot = async (storage, update) => {
   const { head, bytes } = await storage.read();
@@ -47,6 +49,44 @@ export async function persistHandoff(storage, now) {
   });
 }
 
+// Record the attempt before any external write. A timeout is indeterminate,
+// so the next run always checks the existing queue before trying again.
+export async function runMaterialIntake({ storage, queue, sources, now }) {
+  await persistIntake(storage, sources, now);
+  const { state } = await persistHandoff(storage, now);
+  const batch = state.handoff;
+  if (!batch) return { status: 'no-ready-batch' };
+
+  const receipt = await queue.getAcceptedBatch(batch.id);
+  if (receipt) {
+    if (receipt.id !== batch.id) throw Error('Central queue returned a different batch ID');
+    await acknowledgeHandoff(storage, receipt, now);
+    return { status: 'queued', id: batch.id };
+  }
+
+  const { changed, state: updated } = await handleSnapshot(storage, current => {
+    if (current.handoff?.id !== batch.id) return current;
+    const attempts = current.handoffAttempts?.count ?? 0;
+    const nextAt = current.handoffAttempts?.nextAt ?? 0;
+    if (attempts >= handoffMaxAttempts || now < nextAt) return current;
+    return {
+      ...current,
+      handoffAttempts: { count: attempts + 1, nextAt: now + handoffRetryMs * 2 ** attempts },
+    };
+  });
+  if (!changed) {
+    return { status: (updated.handoffAttempts?.count ?? 0) >= handoffMaxAttempts
+      ? 'awaiting-reconciliation' : 'waiting', id: batch.id };
+  }
+  // The adapter must be idempotent by the full batch identity, even after an
+  // uncertain outcome. Transport failures leave the reserved batch untouched.
+  const accepted = await queue.stageOnce(batch);
+  if (!accepted) return { status: 'awaiting-receipt', id: batch.id };
+  if (accepted.id !== batch.id) throw Error('Central queue returned a different batch ID');
+  await acknowledgeHandoff(storage, accepted, now);
+  return { status: 'queued', id: batch.id };
+}
+
 // The caller obtains this receipt from the existing central queue, after
 // validation and draft preparation. Taking a batch does not mark it queued.
 export async function acknowledgeHandoff(storage, receipt, now) {
@@ -76,6 +116,7 @@ export async function acknowledgeHandoff(storage, receipt, now) {
       ? current
       : recordOutcome(current, key, { type: 'queued', packageId: receipt.id }, now), state);
     delete accepted.handoff;
+    delete accepted.handoffAttempts;
     return accepted;
   });
 }
