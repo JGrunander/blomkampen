@@ -1,0 +1,89 @@
+name: Språklekar isolated mask repair
+on:
+  push:
+    branches: [qa/spraklekar-picture-pixels-744-20261214]
+    paths: ['.github/workflows/spraklekar-picture-mask-repair-744.yml']
+permissions:
+  contents: read
+concurrency: spraklekar-picture-pixels-744-readonly
+jobs:
+  mask-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ac5c23079b1e177d5c1f6e63a4809d24ae07232c
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: src/assets/bornholmslek/bildbank
+      - uses: actions/checkout@v4
+        with:
+          ref: 399878441c46cb6022217b2bfc0492a2846e47e2
+          path: original-697
+          persist-credentials: false
+          sparse-checkout: src/assets/bornholmslek/bildbank
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a3fe05a496c1e7581280e4ae6e435aaca812da9
+          path: original-698
+          persist-credentials: false
+          sparse-checkout: src/assets/bornholmslek/bildbank
+      - name: Install independent pinned image libraries
+        run: python -m pip install --disable-pip-version-check Pillow==12.3.0 scipy==1.17.0 numpy==2.3.5
+      - name: Reproduce reviewed mask fixes without generation
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scipy import ndimage as ndi
+          from PIL import Image
+          from pathlib import Path
+          import hashlib,json,base64,subprocess
+          expected={'candidate':'ac5c23079b1e177d5c1f6e63a4809d24ae07232c','original-697':'399878441c46cb6022217b2bfc0492a2846e47e2','original-698':'9a3fe05a496c1e7581280e4ae6e435aaca812da9'}
+          for d,sha in expected.items(): assert subprocess.check_output(['git','-C',d,'rev-parse','HEAD'],text=True).strip()==sha
+          pairs={
+            'egg':('original-698','5c8cfab232989783389e98917e5943abb70ae242','60afd08cf53e3b049119978984a25f349fddb2c2','7c3ce8b9e4843bb5d528f3dbe2639fbb879a3358d5f7540fec1d830a9296a99f'),
+            'goose':('original-697','b8c9200fcac0d11047240af7e3a4675fdbcd3835','b536cf186f43c9ed82acaa6d557718e6f0f6481b','269ef848a0f875f535db25840b501d13730dfca14873f86168d0f33912f9e503'),
+            'ice-cream':('original-698','eac257b78c20443c8d1870f9a5afe019248c0613','2c6f730a8800e9c7fd44ee052f4c4b41bc215703','ddcb870c931911bb67d5171bf816dcc3467a9c8b42f3f085ebe110c42015bb07'),
+            'jellyfish':('original-697','04636a9e5e783f138d629b5fde063a9c14b6f6fb','0248e07ac762b7ea078d25b9c2a2870713047da7','6815866af9b39f4c642d4353ea037c2f088fe30dcfd805a282e26878a5bd3ce0'),
+            'swan':('original-697','ec1e727bb8e04bac6faf4df7683bf9436cda0937','26cbf8f40581e5ce2711156d29d9464a8b4f1300','ff683fe8c7564264140af0c97891120f4c37320af6416dfdb50b08a3f4471b45')}
+          out=Path('repaired744');out.mkdir()
+          def disk(r):
+              y,x=np.ogrid[-r:r+1,-r:r+1];return x*x+y*y<=r*r
+          def largest(mask):
+              labels,n=ndi.label(mask,structure=np.ones((3,3)));counts=np.bincount(labels.ravel());counts[0]=0;return labels==counts.argmax()
+          def blob(data): return hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
+          rows=[]
+          for id,(origin,cs,os,expected_rgba) in pairs.items():
+              cp=Path('candidate','src/assets/bornholmslek/bildbank',f'spraklekar-{id}.webp')
+              op=Path(origin,'src/assets/bornholmslek/bildbank',f'spraklekar-{id}.webp')
+              assert blob(cp.read_bytes())==cs and blob(op.read_bytes())==os
+              c=np.array(Image.open(cp).convert('RGBA'));o=np.array(Image.open(op).convert('RGBA'));before=c.copy();a=c[:,:,3].copy();m=largest(a>8)
+              if id=='jellyfish':
+                  ys,xs=np.where(m);a[:,:max(0,xs.min()-12)]=0;a[:,min(384,xs.max()+13):]=0;c[:,:,3]=a
+              else:
+                  filled=ndi.binary_fill_holes(ndi.binary_closing(m,structure=disk(3)))
+                  interior=ndi.binary_erosion(filled,structure=disk(2))
+                  if id=='egg': interior[315:,:]=False
+                  if id=='goose': interior[300:,:]=False
+                  fix=interior & (a<255)
+                  c[fix,:3]=o[fix,:3];c[fix,3]=255
+                  assert np.array_equal(c[before[:,:,3]==255],before[before[:,:,3]==255])
+              assert np.all(c[0,:,3]==0) and np.all(c[-1,:,3]==0) and np.all(c[:,0,3]==0) and np.all(c[:,-1,3]==0)
+              path=out/f'{id}.webp';Image.fromarray(c).save(path,lossless=True,method=6,exact=True)
+              decoded=np.array(Image.open(path).convert('RGBA'));assert np.array_equal(decoded[c[:,:,3]>0],c[c[:,:,3]>0]);assert np.array_equal(decoded[:,:,3],c[:,:,3])
+              rgba=hashlib.sha256(decoded.tobytes()).hexdigest(); assert rgba==expected_rgba,(id,rgba)
+              data=path.read_bytes()
+              row={'id':id,'sourceBlob':os,'previousBlob':cs,'newBlob':blob(data),'sha256':hashlib.sha256(data).hexdigest(),'rgbaSha256':rgba,'changedAlpha':int((before[:,:,3]!=c[:,:,3]).sum()),'bytes':len(data)}
+              rows.append(row);print('REPAIR_ROW',json.dumps(row,sort_keys=True))
+              encoded=base64.b64encode(data).decode()
+              for i in range(0,len(encoded),2048):print('REPAIR_B64',id,i//2048,encoded[i:i+2048])
+          (out/'manifest.json').write_text(json.dumps(rows,indent=2))
+          print('REPAIR_SUMMARY',len(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: picture-mask-repair-744
+          path: repaired744/
+          retention-days: 7
