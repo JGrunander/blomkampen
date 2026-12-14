@@ -51,6 +51,7 @@ export default function SharedEdition() {
   return (
     <Routes>
       <Route index element={<SharedGame mode="words" />} />
+      <Route path="svenska/engelska" element={<SharedGame mode="words" />} />
       <Route path="alla-ord" element={<SharedGame mode="words" />} />
       <Route path="spraklekar" element={<SharedGame mode="sound" />} />
       <Route path="teckensprak" element={<SignPractice />} />
