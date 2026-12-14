@@ -1,11 +1,58 @@
-name: ElevenLabs SFX 018Q completed - disarmed
+name: SFX 2026-12-14 encrypted handoff synthetic test
 on:
-  workflow_dispatch:
+  push:
+    branches: [audio/elevenlabs-commercial-preview]
+    paths: ['.github/workflows/elevenlabs-cow-integrated-review.yml']
 permissions:
   contents: read
+concurrency:
+  group: elevenlabs-commercial-preview
+  cancel-in-progress: false
 jobs:
-  inactive:
-    if: ${{ false }}
+  test:
+    if: github.ref == 'refs/heads/audio/elevenlabs-commercial-preview' && github.run_attempt == 1
     runs-on: ubuntu-24.04
+    timeout-minutes: 3
     steps:
-      - run: echo 'Read-only quota check completed; no production armed'
+      - name: Synthetic roundtrip only (no secrets or API)
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEPTCCAqWgAwIBAgIUJUqNtiRU4hb8IAqmmhZNQu01Pe8wDQYJKoZIhvcNAQEL
+          BQAwLjEsMCoGA1UEAwwjQmxvbWthbXBlbiBwcml2YXRlIGhhbmRvZmYgMjAyNjEy
+          MTQwHhcNMjYxMjE0MTkwNDQ2WhcNMjYxMjIxMTkwNDQ2WjAuMSwwKgYDVQQDDCNC
+          bG9ta2FtcGVuIHByaXZhdGUgaGFuZG9mZiAyMDI2MTIxNDCCAaIwDQYJKoZIhvcN
+          AQEBBQADggGPADCCAYoCggGBAKnerdJxhxIcg5BCA1S43/49ehcwHL6LWMETzCQo
+          dlT3ZUQd4xmHZ1VEvUbKv4vgtOOVG+uK2Ba+xWBflYrZ/qGbT7hqhyrfhaw3ZILx
+          y96Z7jMs8QR3tKQa7ecp0Uh41f4fCGenyI+KX9RHnCQ1iHlIHJbu1mAjO3BXhkxe
+          Xw1HA4Is1R/CCCzjmcJ7iVsn+/yB84ae5f/0IfOQn0NTca+TrppG9zGW+YhJwXQA
+          9GV/HO8k5z3P4Gk+HNiVgpbOR3njEKiM/9txXh71JQx12ROJIE0VOQtZODqWRILx
+          OT/OLSr+JTmReZCEgLBnXyA/zZOnKlIS/DKdOeB+2JzU1G0zIV+Q2yJDAl1N+3kv
+          oi89VM2+4SAfP7ZvT7M3c1TpTnDZzbmybthb1tsX+HQvqJjCE0kVd6s/oY8PEUuZ
+          hj27PPw+RXojlUIeQEmpBDuOAvJd1kglIRzCx2sng88eCR5w3oJKQlIKF1ZFZV0v
+          47+xPDh/SUPkb1aG+DADN67cbQIDAQABo1MwUTAdBgNVHQ4EFgQUNpkW0yhppQAE
+          uXonGKLsOimLW8cwHwYDVR0jBBgwFoAUNpkW0yhppQAEuXonGKLsOimLW8cwDwYD
+          VR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAXJiKRteA+ydBOM4KO329
+          mg4+sp1c2tZj+rxpvGuxzzlV8coK+zHGHGEDRPdIvA7kLcZMMPDMft6w1c0b3hSx
+          5uPdPulvinFlYKk/Wc1+sLDswjhX4+GLBssZfYPM0CzCoo251bm+N7AmqbSMovqN
+          85uJ8KpiMQESbQj+kLHAd0J/AXjyaBH30qRF9VUq0sFA1jZeDbhzOcwhq6rZSIZM
+          CrpLb/FaH4EvN44RSmisnxkKB3E/XSMIozTKpw9wdYesuBjyTAyAx/XY4XI55LmW
+          6tz4lN/Fi65AkQgzY7b+VoKOsla3mJu1KneLWRDtNrVRM3BY8OEWEbYQdqlF3L1c
+          5qA6ro0GYTYuEhkkORwl8x7pRnycAeLgJl6afuKManCm52qsOXw6nD26gi0lCV90
+          s4S1BdZnSJeNY8Qc5Km5Pyshbc9GJdPghRLvAeoL3kPlO4giDDeTmM0Gfo2+sfIV
+          e4HfOiGQbi9TBdmt8NmOwdfU4OgrQmiTf8BbtzY4OL7O
+          -----END CERTIFICATE-----
+          CERT
+          printf 'blomkampen-private-handoff-test-20261214' > "$RUNNER_TEMP/test.txt"
+          mkdir encrypted-handoff
+          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/test.txt" -outform DER -out encrypted-handoff/test.cms "$RUNNER_TEMP/recipient.pem"
+          test -s encrypted-handoff/test.cms
+          sha256sum "$RUNNER_TEMP/test.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sfx-20261214-synthetic-encrypted
+          path: encrypted-handoff/test.cms
+          if-no-files-found: error
+          retention-days: 7
