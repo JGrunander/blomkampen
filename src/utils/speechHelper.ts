@@ -154,7 +154,12 @@ export async function speakText(
 
   const voice = getBestVoice(language, text);
   if (!voice) {
-    toast.info(MISSING_VOICE[language], { id: "speech-voice-unavailable" });
+    // Inform about the missing voice without intercepting the game keyboard.
+    // This passive notice has no action button; it remains visible and announced.
+    toast.info(MISSING_VOICE[language], {
+      id: "speech-voice-unavailable",
+      style: { pointerEvents: "none" },
+    });
     return "unavailable";
   }
 
