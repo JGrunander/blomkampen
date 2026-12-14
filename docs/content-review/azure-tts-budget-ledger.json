@@ -881,9 +881,19 @@
       ],
       "reservedCodepoints": 20951,
       "reservedSEK": 20.951,
-      "state": "reserved-not-started",
+      "state": "completed-98-runner-technical-pass-independent-qa-pending",
       "actualBilledSEK": null,
-      "notes": "96 guided Swedish compound prompts and two separately held requested Mattias comparisons; no retries, no main integration."
+      "notes": "All 98 exact manifest IDs passed runner QA; outer ZIP SHA256 and CRC independently verified, inner MP3 hashes/decode and auditory QA pending because recipient key unavailable in this run. No retry; preserve full reserve. Mattias comparisons not replacements.",
+      "runId": 49235167368,
+      "jobId": 151468180351,
+      "workflowCommit": "4c3c2dcf760aebab3df7274136b4fdd80738de33",
+      "artifactId": 16726567587,
+      "attempted": 98,
+      "attemptedRawCodepoints": 20951,
+      "generated": 98,
+      "technicalPass": 98,
+      "sttRequests": 0,
+      "encryptedArtifactSHA256": "6a370417bea9890d4e945e8c95390c9d74d5017622397425897870f0ac5d21c1"
     }
   ],
   "cumulativeReservedSEK": 572.911,
@@ -897,7 +907,7 @@
     "liveBillingVerified": false,
     "actualBilledSEK": null,
     "estimatedUnreservedSEK": 1474.099,
-    "status": "reserved-not-started",
+    "status": "completed-reconciled",
     "noOwnMoney": true
   }
 }
