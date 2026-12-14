@@ -1,0 +1,62 @@
+name: Språklekar isolated original mask comparison
+on:
+  push:
+    branches: [qa/spraklekar-picture-pixels-744-20261214]
+    paths: ['.github/workflows/spraklekar-picture-originals-744.yml']
+permissions:
+  contents: read
+concurrency: spraklekar-picture-pixels-744-readonly
+jobs:
+  source-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ac5c23079b1e177d5c1f6e63a4809d24ae07232c
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: src/assets/bornholmslek/bildbank
+      - uses: actions/checkout@v4
+        with:
+          ref: 399878441c46cb6022217b2bfc0492a2846e47e2
+          path: original-697
+          persist-credentials: false
+          sparse-checkout: src/assets/bornholmslek/bildbank
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a3fe05a496c1e7581280e4ae6e435aaca812da9
+          path: original-698
+          persist-credentials: false
+          sparse-checkout: src/assets/bornholmslek/bildbank
+      - name: Recover five exact candidate and original pairs
+        run: |
+          python - <<'PY'
+          import hashlib, pathlib, shutil, json, subprocess
+          expected = {'candidate':'ac5c23079b1e177d5c1f6e63a4809d24ae07232c','original-697':'399878441c46cb6022217b2bfc0492a2846e47e2','original-698':'9a3fe05a496c1e7581280e4ae6e435aaca812da9'}
+          for d, sha in expected.items():
+              assert subprocess.check_output(['git','-C',d,'rev-parse','HEAD'],text=True).strip()==sha
+          pairs={
+            'egg':('original-698','5c8cfab232989783389e98917e5943abb70ae242','60afd08cf53e3b049119978984a25f349fddb2c2'),
+            'goose':('original-697','b8c9200fcac0d11047240af7e3a4675fdbcd3835','b536cf186f43c9ed82acaa6d557718e6f0f6481b'),
+            'ice-cream':('original-698','eac257b78c20443c8d1870f9a5afe019248c0613','2c6f730a8800e9c7fd44ee052f4c4b41bc215703'),
+            'jellyfish':('original-697','04636a9e5e783f138d629b5fde063a9c14b6f6fb','0248e07ac762b7ea078d25b9c2a2870713047da7'),
+            'swan':('original-697','ec1e727bb8e04bac6faf4df7683bf9436cda0937','26cbf8f40581e5ce2711156d29d9464a8b4f1300')}
+          out=pathlib.Path('mask-source-pairs');out.mkdir()
+          records=[]
+          for name,(origin,cs,os) in pairs.items():
+              for kind,d,expected_blob in [('candidate','candidate',cs),('original',origin,os)]:
+                  p=pathlib.Path(d,'src/assets/bornholmslek/bildbank',f'spraklekar-{name}.webp')
+                  data=p.read_bytes()
+                  blob=hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
+                  assert blob==expected_blob, (name,kind,blob)
+                  (out/f'{name}-{kind}.webp').write_bytes(data)
+                  records.append({'id':name,'kind':kind,'sha':blob,'commit':expected[d]})
+          (out/'manifest.json').write_text(json.dumps(records,indent=2))
+          print('VERIFIED_PAIRS',len(records))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picture-originals-744
+          path: mask-source-pairs/
+          retention-days: 7
