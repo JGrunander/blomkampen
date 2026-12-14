@@ -12,6 +12,7 @@ const surfaces = ['/','/dela/alla-ord'];
 const clueSource = 'content/source/launch-sv-clue-revisions.json';
 const clueTarget = 'src/content/published.json';
 const clueFields = { direct: 'hint', vague: 'vagueHint' };
+const layoutTestStep = 'Run npx playwright test e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts';
 
 function demand(condition, message) {
   if (!condition) throw new Error(message);
@@ -176,7 +177,27 @@ function verifyExactFileDelta(integrationManifest, files, baseFiles) {
   }
 }
 
-function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, baseReport, candidateReport, receipt, browser }) {
+function verifyTargetedBrowser(item, browser, browserRun) {
+  const { evidence } = item;
+  demand(browser.id === evidence.targetedBrowserJob && browser.run_id === evidence.targetedBrowserRun &&
+    browser.conclusion === 'success', 'Missing successful targeted browser preflight');
+  if (evidence.targetedBrowserProof === 'standard-layout') {
+    demand(browserRun?.id === browser.run_id && browserRun.head_sha === item.head &&
+      browser.head_sha === item.head && browserRun.repository?.full_name === repository &&
+      browserRun.head_repository?.full_name === repository && browserRun.event === 'pull_request' &&
+      browserRun.path === '.github/workflows/layout-qa.yml' && browserRun.conclusion === 'success' &&
+      browserRun.pull_requests?.some(pr => pr.number === item.pr && pr.head?.sha === item.head && pr.base?.sha === item.base) &&
+      browser.name === 'layout' &&
+      browser.steps?.some(step => step.name === layoutTestStep && step.conclusion === 'success'),
+      'Standard layout browser proof does not match the candidate revision');
+    return;
+  }
+  demand(evidence.targetedBrowserProof === undefined &&
+    browser.steps?.some(step => step.name === 'Confirm exact candidate' && step.conclusion === 'success'),
+    'Missing successful SHA-pinned browser preflight');
+}
+
+function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, baseReport, candidateReport, receipt, browser, browserRun }) {
   const { evidence, integrationManifest } = item;
   demand(main === item.base && pr.number === item.pr && pr.base?.ref === 'main' &&
     pr.base.sha === main && pr.head?.sha === item.head && pr.state === 'open',
@@ -192,10 +213,7 @@ function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, ba
     receipt.id === evidence.regressionReceiptComment && receipt.issue_url.endsWith('/issues/'+journal) &&
     receipt.body.includes(main) && receipt.body.includes(item.head) &&
     receipt.body.includes(String(evidence.targetedBrowserRun)), 'Missing exact waiting package QA receipt');
-  demand(browser.id === evidence.targetedBrowserJob && browser.run_id === evidence.targetedBrowserRun &&
-    browser.conclusion === 'success' &&
-    browser.steps?.some(step => step.name === 'Confirm exact candidate' && step.conclusion === 'success'),
-    'Missing successful targeted browser preflight');
+  verifyTargetedBrowser(item,browser,browserRun);
   return { pr:item.pr, head:item.head, base:item.base, fileCount:files.length,
     state:'waiting-package-qa-confirmed', queueState:item.state };
 }
@@ -260,7 +278,10 @@ async function treeFor(revision, get) {
 async function rehearseFilePackage(waiting, main, get) {
   try {
     const { evidence } = waiting;
-    const [pr,baseTree,headTree,checks,baseReport,candidateReport,receipt,browser] = await Promise.all([
+    demand(Number.isSafeInteger(evidence?.targetedBrowserRun) && evidence.targetedBrowserRun > 0 &&
+      Number.isSafeInteger(evidence.targetedBrowserJob) && evidence.targetedBrowserJob > 0,
+      'Current candidate is waiting for targeted browser evidence');
+    const [pr,baseTree,headTree,checks,baseReport,candidateReport,receipt,browser,browserRun] = await Promise.all([
       get('/pulls/'+waiting.pr),
       treeFor(waiting.base,get),
       treeFor(waiting.head,get),
@@ -269,10 +290,12 @@ async function rehearseFilePackage(waiting, main, get) {
       get('/actions/artifacts/'+evidence.regressionCandidateArtifact),
       get('/issues/comments/'+evidence.regressionReceiptComment),
       get('/actions/jobs/'+evidence.targetedBrowserJob),
+      evidence.targetedBrowserProof === 'standard-layout'
+        ? get('/actions/runs/'+evidence.targetedBrowserRun) : undefined,
     ]);
     demand(checks.total_count === checks.check_runs.length, 'Waiting package check inventory is incomplete');
     const result = verifyWaitingFilePackage(waiting, {
-      main,pr,...compareFileTrees(baseTree,headTree),checks:checks.check_runs,baseReport,candidateReport,receipt,browser,
+      main,pr,...compareFileTrees(baseTree,headTree),checks:checks.check_runs,baseReport,candidateReport,receipt,browser,browserRun,
     });
     const currentPr = await get('/pulls/'+waiting.pr);
     demand(currentPr.head?.sha === result.head && currentPr.base?.sha === result.base &&
@@ -441,4 +464,4 @@ if (require.main === module) {
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
 module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
-  compareFileTrees, planFileRebase };
+  compareFileTrees, planFileRebase, verifyTargetedBrowser };

@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase } =
+const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase, verifyTargetedBrowser } =
   require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
@@ -275,4 +275,27 @@ test('a stale but exact file package can be projected onto newer main without re
   assert.throws(()=>planFileRebase(item,{...inputs,candidateTree:tree(...inputs.candidateTree.tree,
     file('src/extra.ts',head))}),/file set/);
   assert.throws(()=>planFileRebase(item,{...inputs,pr:{...inputs.pr,head:{sha:merge}}}),/different queue item/);
+});
+
+test('standard layout result is accepted only with the exact repository, PR, base, head, job and test step', () => {
+  const item = {...second, pr:742, base:main, head, evidence:{
+    targetedBrowserProof:'standard-layout',targetedBrowserJob:16,targetedBrowserRun:17,
+  }};
+  const repository = {full_name:'JGrunander/blomkampen'};
+  const job = {id:16,run_id:17,name:'layout',head_sha:head,conclusion:'success',steps:[
+    {name:'Run npx playwright test e2e/screenFit.spec.ts e2e/mobilePortrait.spec.ts e2e/startChoice.spec.ts',conclusion:'success'},
+  ]};
+  const run = {id:17,head_sha:head,repository,head_repository:repository,event:'pull_request',
+    path:'.github/workflows/layout-qa.yml',conclusion:'success',pull_requests:[{number:742,head:{sha:head},base:{sha:main}}]};
+  assert.doesNotThrow(()=>verifyTargetedBrowser(item,job,run));
+  for (const patch of [{head_sha:main},{repository:{full_name:'other/repo'}},{head_repository:{full_name:'other/repo'}},
+    {path:'.github/workflows/other.yml'},{conclusion:'failure'},{event:'push'},
+    {pull_requests:[{number:742,head:{sha:head},base:{sha:blob}}]}]) {
+    assert.throws(()=>verifyTargetedBrowser(item,job,{...run,...patch}),/does not match/);
+  }
+  for (const patch of [{head_sha:main},{name:'other'},{steps:[{...job.steps[0],conclusion:'failure'}]},
+    {steps:[{name:'Confirm exact candidate',conclusion:'success'}]}]) {
+    assert.throws(()=>verifyTargetedBrowser(item,{...job,...patch},run),/does not match/);
+  }
+  assert.throws(()=>verifyTargetedBrowser(item,{...job,run_id:42},run),/preflight/);
 });
