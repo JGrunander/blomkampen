@@ -151,10 +151,10 @@ test('ordinary Dela on mobile opens teacher mode and its real pupil QR has no te
   await page.getByLabel('Ordlistans namn',{exact:true}).fill('QR-test');
   await page.getByLabel('Klistra in glosor',{exact:true}).fill('KATT = Ett djur som jamar.');
   await page.getByRole('button',{name:'Lägg in glosorna',exact:true}).click();
-  await page.getByRole('button',{name:'Spara ordlista',exact:true}).click();
+  await page.getByRole('button',{name:'Spara ordlistan',exact:true}).click();
   await page.reload();
-  await page.getByRole('button',{name:'Dela',exact:true}).click();
-  await expect(page.getByRole('img',{name:/QR-kod/})).toBeVisible();
+  await page.getByRole('button',{name:'Dela ordlistan',exact:true}).click();
+  await expect(page.getByRole('img',{name:'QR för särskild ordlista',exact:true})).toBeVisible();
   const link=await page.getByRole('textbox').inputValue();
   expect(link).toContain('#lista=');
   await page.goto(link);
