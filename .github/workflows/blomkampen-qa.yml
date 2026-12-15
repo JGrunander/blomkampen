@@ -290,13 +290,30 @@ jobs:
           path: ${{ runner.temp }}/regression-base/vitest-report.json
           if-no-files-found: warn
 
+  full-browser:
+    needs: full-regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Build production app
         run: npm run build
 
       - name: Install Chromium for end-to-end tests
         run: npx playwright install --with-deps chromium
 
-      - name: Run browser end-to-end tests
+      - name: Run complete browser end-to-end suite
         run: npm run test:e2e -- --workers=4
 
       - name: Upload browser failure reports
