@@ -1959,9 +1959,9 @@
       "revisionIds": [],
       "reservedCodepoints": 20643,
       "reservedSEK": 20.643,
-      "state": "reserved-not-started",
+      "state": "completed-89-runner-technical-pass-encrypted-artifact-downloaded",
       "actualBilledSEK": null,
-      "notes": "Independent new Sofie picture/odd-onset prompts in exact shuffled order; existing CMS v2 recipient; auditory QA pending. No retry.",
+      "notes": "89 exact reserved IDs match manifest and runner; encrypted artifact downloaded, outer SHA256 and ZIP CRC independently verified. Existing CMS v2 private recipient key unavailable; inner independent QA and listening pending. No retry; manual integration.",
       "reservedIds": [
         "sv-remove-part-picture-regn",
         "sv-remove-part-picture-stjarna",
@@ -2052,7 +2052,17 @@
         "sv-odd-onset-007-perm-05-full",
         "sv-odd-onset-007-perm-06-cue",
         "sv-odd-onset-007-perm-06-full"
-      ]
+      ],
+      "runId": 49529659789,
+      "workflowCommit": "e1da5b27586ac984e5f13166ad3c6d1d5df46c6f",
+      "jobId": 152490342984,
+      "artifactId": 16873835890,
+      "artifactSHA256": "6a64fc935b8cf4f9106e5e6e8f414a74eda40f09e35ad2d682b0eb5fa050eab5",
+      "attempted": 89,
+      "attemptedRawCodepoints": 20643,
+      "generated": 89,
+      "technicalPass": 89,
+      "sttRequests": 0
     }
   ],
   "cumulativeReservedSEK": 721.457,
@@ -2066,7 +2076,7 @@
     "liveBillingVerified": false,
     "actualBilledSEK": null,
     "estimatedUnreservedSEK": 1325.553,
-    "status": "reserved-not-started",
+    "status": "completed-89-runner-technical-pass-encrypted-artifact-downloaded",
     "noOwnMoney": true
   }
 }
