@@ -1,0 +1,69 @@
+name: Impact route diagnostic
+on:
+  push:
+    branches: [qa/risk-impact-20261215]
+permissions:
+  contents: read
+jobs:
+  impact-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: node --test scripts/qa-impact-plan.test.cjs
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Construct actual local-only clue change on exact fixture
+        id: fixture
+        run: |
+          base=$(git rev-parse HEAD)
+          node <<'NODE'
+          const fs=require('node:fs');
+          const file='src/content/catalog/entries-00.json';
+          const rows=JSON.parse(fs.readFileSync(file,'utf8'));
+          const e=rows.find(x=>x.entryId==='legacy.sv.0000');
+          if(!e)throw new Error('Missing fixture');
+          e.hint='Ett husdjur med morrhår som gärna spinner.';
+          e.vagueHint='En liten jägare som ofta sover vid ett soligt fönster.';
+          fs.writeFileSync(file,JSON.stringify(rows,null,1)+'\n');
+          NODE
+          git add src/content/catalog/entries-00.json
+          git -c user.name=QA -c user.email=qa@localhost commit -m 'Local diagnostic fixture only'
+          candidate=$(git rev-parse HEAD)
+          node scripts/qa-impact-plan.cjs "$base" "$candidate"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+      - name: Require narrow selection on actual git diff
+        env:
+          SCOPE: ${{ steps.fixture.outputs.scope }}
+        run: test "$SCOPE" = native-clues
+      - name: Build changed fixture and verify exact changed clue
+        env:
+          QA_IMPACT_PLAN: ${{ steps.fixture.outputs.plan }}
+          QA_IMPACT_SIDE: after
+          E2E_PRODUCTION: '1'
+        run: |
+          npm run build
+          npx playwright test --config=qa-impact.playwright.config.ts --reporter=line,json
+      - name: Build exact baseline and verify prior clue
+        env:
+          BASE: ${{ steps.fixture.outputs.base }}
+          QA_IMPACT_PLAN: ${{ steps.fixture.outputs.plan }}
+          QA_IMPACT_SIDE: before
+          E2E_PRODUCTION: '1'
+        run: |
+          git checkout --detach "$BASE"
+          npm run build
+          npx playwright test --config=qa-impact.playwright.config.ts --reporter=line,json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impact-diagnostic-evidence
+          path: test-results/
+          if-no-files-found: warn
