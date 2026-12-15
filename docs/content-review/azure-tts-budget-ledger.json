@@ -1047,9 +1047,9 @@
       "revisionIds": [],
       "reservedCodepoints": 19710,
       "reservedSEK": 19.71,
-      "state": "reserved-not-started",
+      "state": "in-progress-no-retry",
       "actualBilledSEK": null,
-      "notes": "Exact first 100 full runtime questions, no retries; retain full conservative reserve pending outcome.",
+      "notes": "Exact 100 full runtime questions reserved. GitHub run in progress in preflight/synthesis; actual requests and result not yet known. No retry; preserve full reserve and encrypted partial results.",
       "reservedIds": [
         "sv-ending-full-pil",
         "sv-ending-full-vas",
@@ -1151,7 +1151,10 @@
         "sv-ending-full-steg",
         "sv-ending-full-krona",
         "sv-ending-full-noet"
-      ]
+      ],
+      "runId": 49438551675,
+      "jobId": 152181774820,
+      "workflowCommit": "9eb03919665c61e3cc42725b08e7a29e4ffb5906"
     }
   ],
   "cumulativeReservedSEK": 605.504,
@@ -1165,7 +1168,7 @@
     "liveBillingVerified": false,
     "actualBilledSEK": null,
     "estimatedUnreservedSEK": 1441.506,
-    "status": "reserved-not-started",
+    "status": "in-progress-no-retry",
     "noOwnMoney": true
   }
 }
