@@ -37,6 +37,10 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
   if (!Array.isArray(prefixes) || !prefixes.length || prefixes.some(prefix => !safePath(prefix))) {
     throw Error('Missing source paths');
   }
+  if (git(directory, ['rev-parse', '--is-shallow-repository']).trim() !== 'false') {
+    throw new SourceReconciliationError('source-history-incomplete',
+      'Source history is incomplete; preserve the verified checkpoint');
+  }
   const firstParent = git(directory, ['rev-list', '--first-parent', '--reverse', head]).trim().split('\n');
   const prior = state.checkpoints[source];
   const index = prior ? firstParent.indexOf(prior) : -1;
@@ -48,7 +52,6 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
   const mappings = new Map(approvals.map(approval => [approval.path, approval]));
   const next = structuredClone(state);
   const inspect = (commit, path) => {
-      if (!safePath(path) || !/\.(webp|png|mp3|wav|zip)$/i.test(path)) return;
       const [tree] = git(directory, ['ls-tree', '-l', commit, '--', path]).split('\t');
       const [mode, type, blob, size] = tree.trim().split(/\s+/);
       if (!sha.test(blob)) throw Error('Missing source object');
@@ -89,7 +92,7 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
       delete next.rejected[rejectionKey];
   };
   for (const priorRejection of Object.values(state.rejected)) {
-    if (priorRejection.source !== source) continue;
+    if (priorRejection.source !== source || !safePath(priorRejection.path)) continue;
     const entry = mappings.get(priorRejection.path);
     if (entry?.approved && (source !== 'private-audio' || entry.deliveryAllowed) &&
         ['missing-approved-mapping', 'private-delivery-unapproved', 'file-hash-mismatch'].includes(priorRejection.reason)) {
@@ -99,9 +102,20 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
   for (const [offset, commit] of firstParent.slice(index + 1).entries()) {
     const parent = firstParent[index + offset];
     const diff = parent
-      ? git(directory, ['diff', '--no-renames', '--name-only', '--diff-filter=AMT', '-z', parent, commit, '--', ...prefixes])
-      : git(directory, ['ls-tree', '-r', '-z', '--name-only', commit, '--', ...prefixes]);
-    for (const path of diff.split('\0').filter(Boolean).sort()) inspect(commit, path);
+      ? git(directory, ['diff', '--no-renames', '--name-only', '--diff-filter=AMT', '-z', parent, commit, '--', ...prefixes], 'latin1')
+      : git(directory, ['ls-tree', '-r', '-z', '--name-only', commit, '--', ...prefixes], 'latin1');
+    for (const rawPath of diff.split('\0').filter(Boolean).sort()) {
+      if (!/\.(webp|png|mp3|wav|zip)$/i.test(rawPath)) continue;
+      const path = Buffer.from(rawPath, 'latin1').toString('utf8');
+      if (safePath(path)) {
+        inspect(commit, path);
+      } else {
+        // Keep the rejection in the private checkpoint and preserve distinct
+        // filenames even if their byte sequences decode to the same text.
+        const key = source + ':path:' + commit + ':' + fileHash(Buffer.from(rawPath, 'latin1'));
+        next.rejected[key] = { source, path, commit, reason: 'unsupported-source-path' };
+      }
+    }
     // The caller must persist records, rejections and the cursor atomically.
     next.checkpoints[source] = commit;
   }

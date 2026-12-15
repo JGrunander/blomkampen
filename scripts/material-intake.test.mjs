@@ -457,3 +457,68 @@ test('a temporarily unavailable private source retains its checkpoint while imag
   assert.deepEqual(nextBatch(restore.state, due + 600_000), ['speech:sv:voice', 'images:shared:picture', 'speech:sv:next']);
   assert.equal((await persistIntake(storage(), [audioSource(second), pictureSource], due + 600_000)).changed, false);
 });
+
+test('a shallow first scan cannot checkpoint over a historical upload deleted from the latest tree', async t => {
+  const uploaded = fixture(t);
+  const destination = fixture(t);
+  const middlePath = 'inbox/voice.mp3';
+  const first = uploaded.commit({ 'README.md': 'fixture source' });
+  const middle = uploaded.commit({ [middlePath]: 'earlier recording' });
+  uploaded.git('rm', '-q', middlePath);
+  uploaded.git('commit', '-qm', 'Remove recording from current snapshot');
+  const latest = uploaded.git('rev-parse', 'HEAD');
+  const shallow = join(destination.directory, '.git', 'shallow-clone');
+  destination.git('clone', '--quiet', '--depth=1', 'file://' + uploaded.directory, shallow);
+  const approvedAudio = { ...image(middlePath, 'voice', 'earlier recording', 'public/voice.mp3'),
+    kind: 'speech', scope: 'sv', deliveryAllowed: true };
+  const audio = { source: 'private-audio', directory: shallow, head: latest, prefixes: ['inbox'],
+    approvals: [approvedAudio] };
+  const pictureHead = destination.commit({ 'inbox/other.webp': 'image' });
+  const pictures = { source: 'images', directory: destination.directory, head: pictureHead, prefixes: ['inbox'],
+    approvals: [image('inbox/other.webp', 'other', 'image')] };
+  let durable = { head: 'a'.repeat(40), bytes: null };
+  const storage = {
+    read: () => ({ ...durable }),
+    write(expected, bytes) {
+      assert.equal(expected, durable.head);
+      durable = { head: sha256(bytes).slice(0, 40), bytes };
+      return durable.head;
+    },
+  };
+  const rejected = await persistIntake(storage, [audio, pictures], start);
+  assert.equal(rejected.state.checkpoints['private-audio'], undefined);
+  assert.equal(rejected.state.checkpoints.images, pictureHead);
+  assert.deepEqual(rejected.state.sourceFailures, {
+    'private-audio': { reason: 'source-history-incomplete', observedHead: latest },
+  });
+  assert.equal((await persistIntake(storage, [audio, pictures], due)).changed, false);
+
+  const existing = simulate(initialState(), uploaded, first, [approvedAudio], start, 'private-audio');
+  assert.throws(() => reconcileSource(existing, audio, due), { reason: 'source-history-incomplete' });
+  assert.equal(existing.checkpoints['private-audio'], first);
+
+  destination.git('-C', shallow, 'fetch', '--quiet', '--unshallow');
+  const resumed = await persistIntake(storage, [audio, pictures], due);
+  assert.equal(resumed.state.checkpoints['private-audio'], latest);
+  assert.equal(resumed.state.records['speech:sv:voice'].commit, middle);
+  assert.equal(resumed.state.records['speech:sv:voice'].sha256, approvedAudio.sha256);
+  assert.equal(resumed.state.sourceFailures, undefined);
+  assert.deepEqual(nextBatch(resumed.state, due + 300_000), ['images:shared:other', 'speech:sv:voice']);
+});
+
+test('unsupported media names appear in the rejection report and the same push keeps its valid files', t => {
+  const repo = fixture(t);
+  const first = repo.commit({ 'README.md': 'fixture source' });
+  const previous = simulate(initialState(), repo, first, []);
+  const badPath = 'inbox/önskad bild.webp';
+  const goodPath = 'inbox/approved.webp';
+  const head = repo.commit({ [badPath]: 'image with an unsupported path', [goodPath]: 'mapped image' });
+  const approvals = [image(goodPath, 'approved', 'mapped image')];
+  const reconciled = simulate(previous, repo, head, approvals);
+  assert.deepEqual(nextBatch(reconciled, due), ['images:shared:approved']);
+  assert.equal(reconciled.checkpoints.images, head);
+  assert.deepEqual(Object.values(reconciled.rejected), [{
+    source: 'images', path: badPath, commit: head, reason: 'unsupported-source-path',
+  }]);
+  assert.deepEqual(simulate(reconciled, repo, head, approvals, due), reconciled);
+});
