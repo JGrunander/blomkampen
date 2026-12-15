@@ -48,6 +48,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/qa-risk-level.cjs
+      - run: node scripts/qa-browser-priority.cjs
       - name: Classify exact PR diff
         id: classify
         env:
@@ -323,17 +324,85 @@ jobs:
         run: npm run test:e2e -- --list --shard=${{ matrix.shard }}/4
 
       - name: Run complete browser end-to-end shard
-        run: npm run test:e2e -- --workers=2 --shard=${{ matrix.shard }}/4
+        id: candidate-browser
+        run: |
+          set +e
+          PLAYWRIGHT_JSON_OUTPUT_NAME="candidate-playwright-${{ matrix.shard }}.json" npm run test:e2e -- --reporter=json --workers=2 --shard=${{ matrix.shard }}/4
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          test "$status" -le 1
+          test -s "candidate-playwright-${{ matrix.shard }}.json"
+          if [ -d test-results ]; then mv test-results "candidate-test-results-${{ matrix.shard }}"; fi
 
-      - name: Upload browser failure reports
-        if: failure()
+      - name: Resolve exact browser comparison base
+        id: browser-base
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-${PUSH_BEFORE:-}}"
+          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
+            base=$(git rev-parse HEAD^)
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+          echo "Browser base $base; candidate $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check out exact PR base app
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.browser-base.outputs.sha }}
+          path: browser-base
+
+      - name: Install exact base dependencies
+        working-directory: browser-base
+        run: npm ci
+
+      - name: Build exact PR base app
+        working-directory: browser-base
+        run: npm run build
+
+      - name: Run identical browser shard against exact PR base app
+        id: base-browser
+        env:
+          BASE_PORT: 8082
+        run: |
+          cd browser-base
+          npm run preview -- --host 127.0.0.1 --port "$BASE_PORT" > "$RUNNER_TEMP/base-preview-${{ matrix.shard }}.log" 2>&1 &
+          server_pid=$!
+          cd "$GITHUB_WORKSPACE"
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            curl --fail --silent "http://127.0.0.1:$BASE_PORT" >/dev/null && break
+            test "$attempt" -lt 30
+            sleep 1
+          done
+          set +e
+          HTTPS_PROXY= HTTP_PROXY= ALL_PROXY= NO_PROXY=127.0.0.1,localhost E2E_DEPLOYED_URL="http://127.0.0.1:$BASE_PORT" PLAYWRIGHT_JSON_OUTPUT_NAME="base-playwright-${{ matrix.shard }}.json" npm run test:e2e -- --reporter=json --workers=2 --shard=${{ matrix.shard }}/4
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          test "$status" -le 1
+          test -s "base-playwright-${{ matrix.shard }}.json"
+          if [ -d test-results ]; then mv test-results "base-test-results-${{ matrix.shard }}"; fi
+
+      - name: Compare exact base and candidate browser results as P1–P4
+        run: |
+          node scripts/qa-browser-priority.cjs "base-playwright-${{ matrix.shard }}.json" "candidate-playwright-${{ matrix.shard }}.json" "browser-qa-follow-up-${{ matrix.shard }}.json"
+
+      - name: Upload complete browser comparison evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: blomkampen-full-playwright-report-${{ matrix.shard }}
           path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
+            candidate-playwright-${{ matrix.shard }}.json
+            base-playwright-${{ matrix.shard }}.json
+            browser-qa-follow-up-${{ matrix.shard }}.json
+            candidate-test-results-${{ matrix.shard }}/
+            base-test-results-${{ matrix.shard }}/
+            ${{ runner.temp }}/base-preview-${{ matrix.shard }}.log
+          if-no-files-found: warn
 
   full-browser:
     needs: [full-regression, full-browser-shard]

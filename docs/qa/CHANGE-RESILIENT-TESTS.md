@@ -14,6 +14,7 @@ Befintliga obligatoriska checks samt P1/P2-spärrar och central mergeägare best
 - Varje ändring med nytt/ändrat beteende ska komplettera eller uppdatera relevanta tester i samma PR. Ändra inte assertioner bara för att göra dem gröna. Testa negativa fall, borttagna/ogiltiga referenser och blockerande fel.
 - Använd befintlig konservativ riskklassificering i #741: okänd eller gemensam förändring kräver bredare QA. Låg-risk-undantag först efter verifierad riskmodell och godkända obligatoriska kontroller.
 - För baselinejämförelse: exakt app-SHA på båda sidor, identiska relevanta testdefinitioner och miljö. Teständringar som avsiktligt verifierar ett nytt kontrakt märks tydligt. Saknade rapporter, samlingsfel och oväntade skip får aldrig räknas som godkänt.
+- Full browser-QA använder samma kandidatdefinitioner mot kandidatappen och exakt PR-basapp i varje shard. Båda kompletta Playwright-JSON-rapporterna och den maskinella P1–P4-jämförelsen sparas i samma körningsartefakt. Ny, ändrad eller saknad testidentitet/status/normaliserad diagnos är P2; endast exakt identiskt tidigare browserfel är P4. Körnings- eller rapportfel är P1.
 - För varje testblock: bevara resultat per stabil identitet, diagnos, commit, matris och tidsåtgång. Följ upp befintliga P3/P4 i #756 utan att nedgradera nya eller verkliga produktfel.
 
 ## Verifieringsordning
