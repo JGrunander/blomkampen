@@ -299,3 +299,16 @@ test('standard layout result is accepted only with the exact repository, PR, bas
   }
   assert.throws(()=>verifyTargetedBrowser(item,{...job,run_id:42},run),/preflight/);
 });
+
+test('central P1–P4 evidence requires successful exact complete run and matching artifact trio',()=>{
+  const {verifyPriorityEvidence}=require('./central-publication.cjs');
+  const item={...first,evidence:{...first.evidence,regressionPriorityRun:88,regressionPriorityArtifact:9}};
+  const repo={full_name:'JGrunander/blomkampen'};
+  const art=(id,name)=>({id,name,expired:false,workflow_run:{id:88,head_sha:head}});
+  const run={id:88,head_sha:head,repository:repo,head_repository:repo,event:'pull_request',path:'.github/workflows/blomkampen-qa.yml',status:'completed',conclusion:'success',pull_requests:[{number:item.pr,head:{sha:head},base:{ref:'main',sha:main}}]};
+  const jobs={total_count:4,jobs:['risk-classification','validate-and-test','word-bank-qa','full-regression'].map(name=>({name,run_id:88,conclusion:'success',steps:['Validate candidate content (P1)','Check out exact PR base for regression comparison','Run identical unit tests on base','Compare complete regression reports and classify P1–P4','Upload prioritized follow-up queue','Build production app','Run browser end-to-end tests'].map(name=>({name,conclusion:'success'}))}))};
+  const proof={run,jobs,baseReport:art(1,'blomkampen-base-vitest-report'),candidateReport:art(2,'blomkampen-full-vitest-report'),followUp:art(9,'blomkampen-qa-follow-up')};
+  assert.equal(verifyPriorityEvidence(item,proof),true);
+  for(const change of [{run:{...run,head_sha:main}},{run:{...run,conclusion:'failure'}},{followUp:{...proof.followUp,expired:true}},{baseReport:art(1,'wrong')}]) assert.throws(()=>verifyPriorityEvidence(item,{...proof,...change}));
+  assert.throws(()=>verifyPriorityEvidence({...item,evidence:{...item.evidence,regressionFindings:1}},proof));
+});

@@ -8,7 +8,7 @@ function fixture(){
   const item={id:'pictures-1',owner:':46',pr:100,base,head,state:'queued',dependsOn:[],contentIds:['one']};
   const body='\x60\x60\x60json\n'+JSON.stringify({schemaVersion:1,packages:[item]})+'\n\x60\x60\x60';
   const plan={id:item.id,base,head,pr:item.pr,queueRevision:createHash('sha256').update(body).digest('hex'),
-    qa:{state:'waiting-package-qa-confirmed'},publication:{state:'merge-plan-read-only',
+    qa:{state:'waiting-package-qa-confirmed',priorityVerified:true},publication:{state:'merge-plan-read-only',
     blockers:['central-writer-migration-unverified'],proposedRequest:{method:'PUT',path:'/pulls/100/merge',body:{sha:head,merge_method:'squash'}}}};
   let writes=0,main=base,merged=false;
   const pull=()=>({number:100,state:merged?'closed':'open',draft:false,mergeable:true,
@@ -41,4 +41,9 @@ test('already merged retry does not duplicate a merge',async()=>{
 test('merged but divergent tree stops rather than falsely reporting success',async()=>{
   const f=fixture();f.api.readCommit=async id=>({sha:id,tree:{sha:id===head?tree:base},parents:[{sha:base}]});
   await assert.rejects(publishOnce(f.api),/Merge happened but/);assert.equal(f.writes(),1);
+});
+
+test('legacy QA receipt cannot authorize a live merge',async()=>{
+  const f=fixture();delete f.api.plan.qa.priorityVerified;
+  await assert.rejects(publishOnce(f.api),/P1–P4 proof/);assert.equal(f.writes(),0);
 });

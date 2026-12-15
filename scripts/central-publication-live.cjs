@@ -29,6 +29,8 @@ async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive
   if (!enabled) return {state:'disabled',wroteMain:false};
   const proposed = plannedRequest(plan);
   if (!proposed) return {state:plan.state ?? 'not-ready',wroteMain:false};
+  requireProof(plan.priorityVerified === true || plan.qa?.priorityVerified === true,
+    'Current central P1–P4 proof required; historical receipts are read-only');
   const {head, base, pr} = plan;
   requireProof(sha(head) && sha(base) && Number.isSafeInteger(pr) && pr > 0 &&
     /^[a-f0-9]{64}$/.test(plan.queueRevision) &&
