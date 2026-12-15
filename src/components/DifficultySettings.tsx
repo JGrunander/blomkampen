@@ -237,7 +237,7 @@ const DifficultySettings = ({
 
   if (hintsOnly) {
     const label = gameTextForHints[language] ?? gameTextForHints.en;
-    return <Button variant="outline" className="difficulty-settings-trigger rounded-full border-2 border-border h-10 sm:h-12 px-3 sm:px-4 gap-2"
+    return <Button data-testid="difficulty-settings-trigger" variant="outline" className="difficulty-settings-trigger rounded-full border-2 border-border h-10 sm:h-12 px-3 sm:px-4 gap-2"
       onClick={() => onHintDifficultyChange(hintDifficulty === "easy" ? "hard" : "easy")}
       aria-label={label + ": " + (hintDifficulty === "hard" ? t.vague : t.clear)}>
       <Lightbulb className="w-5 h-5 text-foreground" />
@@ -251,6 +251,7 @@ const DifficultySettings = ({
         <Button 
           variant="outline" 
           size="sm" 
+          data-testid="difficulty-settings-trigger"
           className={`difficulty-settings-trigger rounded-full border-2 btn-bounce h-11 sm:h-12 min-h-11 shrink-0 max-w-full py-0 px-2 sm:px-3 gap-1.5 sm:gap-2 whitespace-nowrap border-border hover:border-foreground/40 hover:bg-background`}
           title={t.changeDifficulty}
           aria-label={t.changeDifficulty + ' ' + selectedLevelLabel}
@@ -287,7 +288,7 @@ const DifficultySettings = ({
           {(!isSuperHard || wordLevelDisabled) && <div className="space-y-2">
               <p className="text-sm md:text-base font-semibold text-foreground">{t.wordDifficulty}</p>
               <div className="grid grid-cols-3 gap-2" role="group" aria-label={t.wordDifficulty}>
-                {WORD_LEVELS.map(level => <Button key={level} size="sm"
+                {WORD_LEVELS.map(level => <Button key={level} data-testid={`word-level-${level}`} size="sm"
                   disabled={wordLevelDisabled || !available[level]}
                   aria-pressed={!wordLevelDisabled && selected.includes(level)}
                   variant="outline"
@@ -321,7 +322,7 @@ const DifficultySettings = ({
                     <Zap className="w-2.5 h-2.5 mr-1" />
                     {t.clear}
                   </Button>
-                  <Button size="sm" disabled={hintLevelDisabled} aria-pressed={!hintLevelDisabled && hintDifficulty === "hard"} variant={!hintLevelDisabled && hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${!hintLevelDisabled && hintDifficulty === "hard" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
+                  <Button data-testid="hint-difficulty-hard" size="sm" disabled={hintLevelDisabled} aria-pressed={!hintLevelDisabled && hintDifficulty === "hard"} variant={!hintLevelDisabled && hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${!hintLevelDisabled && hintDifficulty === "hard" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
                     <Brain className="w-2.5 h-2.5 mr-1" />
                     {t.vague}
                   </Button>

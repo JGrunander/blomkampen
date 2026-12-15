@@ -323,6 +323,8 @@ jobs:
         run: npm run test:e2e -- --list --shard=${{ matrix.shard }}/4
 
       - name: Run complete browser end-to-end shard
+        env:
+          E2E_PRODUCTION: '1'
         run: npm run test:e2e -- --workers=2 --shard=${{ matrix.shard }}/4
 
       - name: Upload browser failure reports

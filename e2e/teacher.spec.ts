@@ -1,3 +1,4 @@
+import {expectWin} from './helpers/gameControls';
 import { test, expect, type Page } from "@playwright/test";
 import { teacherText } from "../src/content/teacherLocale";
 import { encodeWordlist, type Wordlist } from "../src/utils/teacherWordlists";
@@ -84,16 +85,13 @@ for (const lang of Object.keys(samples) as ContentLanguage[]) {
       );
       await pupil.goto(link);
       await expect(
-        pupil.getByText("Teacher clue " + lang, { exact: true }),
+        pupil.getByText("Teacher clue " + lang + (lang === "ja" || lang === "zh-Hans" ? "。" : "."), { exact: true }),
       ).toBeVisible();
       await expect(
         pupil.getByText("📚 Class " + lang, { exact: true }).first(),
       ).toBeVisible();
       for (const c of new Set(samples[lang])) await guess(pupil, c);
-      await expect(pupil.getByRole("heading", { level: 2 })).toBeVisible();
-      await expect(
-        pupil.getByText(samples[lang], { exact: true }).first(),
-      ).toBeVisible();
+      await expectWin(pupil,samples[lang]);
       await pupilContext.close();
     },
   );

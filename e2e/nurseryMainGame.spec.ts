@@ -14,7 +14,8 @@ test('nursery words use the ordinary flower game and show a masked lyric sentenc
 });
 test('Music offers only one ordinary Barnvisor category without the removed birthday category',async({page})=>{
  await page.goto('/?lang=sv');
- await page.locator('.category-picker-trigger').click();
+ await page.locator('[data-start-game="word"]').click();
+ await page.locator('button.category-picker-trigger').filter({hasText:'Alla ord'}).click();
  await page.getByRole('radio',{name:/Välj kategorier själv/}).click();
  const music=page.locator('.category-picker-group').filter({has:page.locator('summary',{hasText:'Musik'})});
  await expect(music).toBeVisible();

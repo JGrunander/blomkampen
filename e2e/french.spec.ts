@@ -1,3 +1,4 @@
+import {expectWin,chooseLanguage} from './helpers/gameControls';
 import {test,expect} from '@playwright/test';
 test.beforeEach(async({page})=>{await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));});
 for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1180,height:820}])test('French accents and long words fit '+viewport.width,async({page})=>{
@@ -6,9 +7,9 @@ for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:118
  await expect(page.getByRole('heading',{name:'DUEL FLORAL',exact:true})).toBeVisible();
  await expect(page.locator('html')).toHaveAttribute('lang','fr');
  for(const c of ['É','L','P','H','A','N','T'])await page.getByRole('button',{name:c,exact:true}).click();
- await expect(page.getByRole('button',{name:/Rejouer !/})).toBeVisible();
+ await expectWin(page,'ÉLÉPHANT');
  await page.goto('/?lang=fr&entry=extension.fr.sv.0311&support=sv');
- await expect(page.getByText('Mormors mamma',{exact:true})).toBeVisible();
+ await expect(page.getByText('Mormors mamma.',{exact:true})).toBeVisible();
  expect(await page.locator('body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
  await page.waitForTimeout(4000);
  await page.screenshot({path:'test-results/french-'+viewport.width+'.png',fullPage:true});
@@ -16,11 +17,10 @@ for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:118
 test('French apostrophe and ligature can be solved and Swedish clues preserve the round',async({page})=>{
  await page.goto('/?lang=fr&entry=extension.fr.sv.0331');
  for(const c of new Set("FEU D'ARTIFICE"))if(c!=="'"&&c!==' ')await page.getByRole('button',{name:c,exact:true}).click();
- await expect(page.getByRole('button',{name:/Rejouer !/})).toBeVisible();
+ await expectWin(page,"FEU D'ARTIFICE");
  await page.goto('/?lang=fr&entry=subject.body.heart.fr');
  await page.getByRole('button',{name:'Œ',exact:true}).click();
- await page.getByRole('button',{name:/^Indice en :/}).click();
- await page.getByRole('dialog').getByRole('button',{name:'Svenska',exact:true}).click();
+ await chooseLanguage(page,'crayon','Svenska');
  await expect(page.getByRole('button',{name:'Œ',exact:true})).toBeDisabled();
  await expect(page.locator('html')).toHaveAttribute('lang','fr');
 });

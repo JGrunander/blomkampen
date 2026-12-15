@@ -90,7 +90,7 @@ function WarthogClue() {
   return <><path d="M64 131Q37 113 31 87" fill="none" stroke="#8F7B69" strokeWidth="5"/><path d="M30 86 26 77 35 79" fill="#6A5B4E"/><path d="M65 143 61 173H76L84 144M132 140 139 173H154L150 136" fill="#A58A71"/><ellipse cx="109" cy="119" rx="57" ry="37" fill="#A58A71"/><path d="M153 96 147 67 171 83 189 66 190 96" fill="#A58A71"/><path d="M146 95Q176 83 191 105L210 122 204 141 174 142 146 124Z" fill="#A58A71"/><ellipse cx="202" cy="130" rx="13" ry="12" fill="#BDA08C"/><circle cx="206" cy="129" r="3" fill={ink}/><circle cx="177" cy="106" r="3" fill={ink}/><path d="M181 135Q161 129 168 111Q165 139 193 143Z" fill="#F1E8CC"/><path d="M82 87 89 76 99 85 109 75 119 84 130 80" fill="#746252"/></>;
 }
 export default function CharacterPortrait({characterId,className,...rest}:{characterId:PortraitId;className?:string}&Omit<SVGProps<SVGSVGElement>,'children'>) {
-  return <svg width="232" height="188" viewBox="0 0 232 188" xmlns="http://www.w3.org/2000/svg" {...rest} className={className} role="presentation" aria-hidden="true">
+  return <svg width="232" height="188" viewBox="0 0 232 188" xmlns="http://www.w3.org/2000/svg" role="presentation" aria-hidden="true" {...rest} className={className}>
     <rect x="1" y="1" width="230" height="186" rx="25" fill="#F7F4E9"/>
     <ellipse cx="116" cy="173" rx="94" ry="7" fill="#DEDCCC"/>
     <g stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

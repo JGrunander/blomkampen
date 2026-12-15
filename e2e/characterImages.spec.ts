@@ -7,7 +7,7 @@ test('image questions show a portrait and accept alphabet guesses, never drag co
  await page.goto('/?lang=sv&entry=pop.image.simba.sv');
  const portrait=page.getByTestId('character-picture-question');
  await expect(portrait).toBeVisible();
- await expect(portrait.locator('svg')).toBeVisible();
+ await expect(portrait).toHaveJSProperty('tagName','svg');
  await expect(portrait).toHaveAttribute('aria-label',/Vilken karaktär passar ledtrådarna till/);
  await expect(page.getByRole('button',{name:/Dra & Släpp/})).toHaveCount(0);
  await expect(page.getByRole('button',{name:'S',exact:true})).toBeVisible();

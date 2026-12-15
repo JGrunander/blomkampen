@@ -1,0 +1,40 @@
+name: Browser contract diagnostic
+on:
+  push:
+    branches: [qa/browser-contract-repair-20261215]
+permissions:
+  contents: read
+jobs:
+  focused-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: shared
+            specs: e2e/shared-game.spec.ts e2e/french.spec.ts
+          - group: clues
+            specs: e2e/feelingCoreReview.spec.ts e2e/feelingNextReview.spec.ts e2e/characterImages.spec.ts e2e/nurseryMainGame.spec.ts
+          - group: teacher
+            specs: e2e/teacher.spec.ts
+    env:
+      E2E_PRODUCTION: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test ${{ matrix.specs }} --workers=2 --reporter=line,html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-contract-${{ matrix.group }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn

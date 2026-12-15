@@ -1,3 +1,4 @@
+import {expectWin,openDifficulty} from './helpers/gameControls';
 import {test,expect,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
@@ -17,12 +18,11 @@ for(const [language,key] of pairs)test('feeling has both Swedish clue levels and
  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
  await page.goto('/?lang='+language+'&entry='+encodeURIComponent(entry.entryId)+'&support=sv');
  await expect(page.getByText(support.hint,{exact:true})).toBeVisible();
- await page.locator('button:has(svg.lucide-sparkles)').first().click();
- await page.locator('[role=dialog] button:has(svg.lucide-brain)').click();
+ await openDifficulty(page);
+ await page.getByTestId('hint-difficulty-hard').click();
  await page.keyboard.press('Escape');
  await expect(page.getByText(support.vagueHint,{exact:true})).toBeVisible();
  const answer=entry.acceptedAnswers[0];
  for(const c of new Set<string>(answer))if(/\p{L}/u.test(c))await guess(page,c);
- await expect(page.getByRole('heading',{level:2})).toBeVisible();
- await expect(page.getByRole('paragraph').filter({hasText:new RegExp('^'+answer+'$')})).toBeVisible();
+ await expectWin(page,answer);
 });

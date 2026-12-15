@@ -120,7 +120,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
         >
           {gameWon && <Confetti />}
           
-          <Dialog.Content asChild aria-modal="true" lang={language}
+          <Dialog.Content asChild aria-modal="true" lang={language} data-testid="game-result" data-outcome={gameWon ? "won" : "lost"}
             onOpenAutoFocus={event => {
               previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
               event.preventDefault();
@@ -162,7 +162,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             
             <Dialog.Description asChild><div className="flex flex-col items-center gap-2 lg:gap-3 mb-5 lg:mb-7">
               <p className="text-muted-foreground lg:text-lg">{getWordLabel()}</p>
-              <p lang={speechLanguage} className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 lg:px-7 lg:py-3 text-2xl lg:text-3xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
+              <p data-testid="game-result-word" lang={speechLanguage} className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 lg:px-7 lg:py-3 text-2xl lg:text-3xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
             </div></Dialog.Description>
             <Button
               variant="outline"
@@ -174,6 +174,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             </Button>
             {replayIssue && <p role="alert" className="mt-2 text-sm">{replayIssue}</p>}
             <Button
+              data-testid="game-result-next"
               ref={nextActionRef}
               onClick={handleNewGame}
               className={`${actionButtonClass} mt-3 border-[#efb51d] bg-gradient-to-b from-[#ffe47a] to-[#f9c632] !text-[#422454] hover:from-[#ffeb99] hover:to-[#f6bb22] focus-visible:ring-[#9c6508]`}
