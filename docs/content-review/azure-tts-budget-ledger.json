@@ -1276,9 +1276,9 @@
       "revisionIds": [],
       "reservedCodepoints": 9075,
       "reservedSEK": 9.075,
-      "state": "reserved-not-started",
+      "state": "in-progress-no-retry",
       "actualBilledSEK": null,
-      "notes": "Remaining full questions; exact source and current queue dedup verified. No retry; private encrypted handoff only.",
+      "notes": "One-shot trigger observed in_progress (setup). No retry, exact actual outcome pending; preserve full reservation.",
       "reservedIds": [
         "sv-ending-full-prins",
         "sv-ending-full-fil",
@@ -1326,7 +1326,10 @@
         "sv-ending-full-banan",
         "sv-ending-full-persikan",
         "sv-ending-full-nyckeln"
-      ]
+      ],
+      "runId": 49454823104,
+      "jobId": 152237068499,
+      "workflowCommit": "d4e394d47013ca6737170d0b7225316a1f0627cb"
     }
   ],
   "cumulativeReservedSEK": 614.579,
