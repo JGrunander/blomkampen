@@ -19,8 +19,7 @@ jobs:
       - run: node --test scripts/qa-impact-plan.test.cjs
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Construct actual local-only clue change on exact fixture
-        id: fixture
+      - name: Prove original shadowed edit is blocked before build
         run: |
           base=$(git rev-parse HEAD)
           node <<'NODE'
@@ -28,13 +27,54 @@ jobs:
           const file='src/content/catalog/entries-00.json';
           const rows=JSON.parse(fs.readFileSync(file,'utf8'));
           const e=rows.find(x=>x.entryId==='legacy.sv.0000');
-          if(!e)throw new Error('Missing fixture');
+          if(!e)throw new Error('Missing original fixture');
           e.hint='Ett husdjur med morrhår som gärna spinner.';
-          e.vagueHint='En liten jägare som ofta sover vid ett soligt fönster.';
           fs.writeFileSync(file,JSON.stringify(rows,null,1)+'\n');
           NODE
           git add src/content/catalog/entries-00.json
-          git -c user.name=QA -c user.email=qa@localhost commit -m 'Local diagnostic fixture only'
+          git -c user.name=QA -c user.email=qa@localhost commit -m 'Local shadowed fixture only'
+          candidate=$(git rev-parse HEAD)
+          if node scripts/qa-impact-plan.cjs "$base" "$candidate" > "$RUNNER_TEMP/shadow.log" 2>&1; then
+            echo "Shadowed change incorrectly accepted"; exit 1
+          fi
+          cat "$RUNNER_TEMP/shadow.log"
+          grep -F 'P1: shadowed catalog edit' "$RUNNER_TEMP/shadow.log"
+          grep -F 'legacy.sv.0000' "$RUNNER_TEMP/shadow.log"
+          git checkout --detach "$base"
+      - name: Construct actual local-only unshadowed clue change
+        id: fixture
+        run: |
+          base=$(git rev-parse HEAD)
+          node <<'NODE'
+          const fs=require('node:fs');
+          const {readOverlays,impact}=require('./scripts/qa-impact-plan.cjs');
+          const {corrections,launch}=readOverlays(p=>fs.readFileSync(p,'utf8'));
+          const excluded=new Set([...corrections,...launch].map(x=>x.entryId));
+          const dir='src/content/catalog';
+          let found=false;
+          for(const filename of fs.readdirSync(dir).filter(p=>/^entries-\d+\.json$/.test(p)).sort()){
+            const file=dir+'/'+filename;
+            const rows=JSON.parse(fs.readFileSync(file,'utf8'));
+            for(const e of rows){
+              if(excluded.has(e.entryId)||e.language!=='sv'||!e.entryId.startsWith('legacy.sv.')||
+                  e.supportCluesFromEntryId||e.clueTemplate||!e.hint||!e.vagueHint||!e.acceptedAnswers?.[0])continue;
+              const answer=e.acceptedAnswers[0];
+              if(!/^[A-ZÅÄÖ]+$/.test(answer))continue;
+              const word=new RegExp('(?:^|[^\\p{L}\\p{N}])'+answer+'(?=$|[^\\p{L}\\p{N}])','iu');
+              if(word.test(e.hint)||word.test(e.vagueHint)||word.test('Tänk på betydelsen.'))continue;
+              const edited={...e,hint:e.hint.replace(/[.!?]$/,'')+'. Tänk på betydelsen.'};
+              if(impact([{status:'M',path:file,before:JSON.stringify([e]),after:JSON.stringify([edited])}]).scope!=='native-clues')continue;
+              Object.assign(e,edited);
+              fs.writeFileSync(file,JSON.stringify(rows,null,1)+'\n');
+              console.log('Unshadowed local fixture ID: '+e.entryId);
+              found=true;break;
+            }
+            if(found)break;
+          }
+          if(!found)throw new Error('No unshadowed native fixture available; do not lower QA scope');
+          NODE
+          git add src/content/catalog
+          git -c user.name=QA -c user.email=qa@localhost commit -m 'Local unshadowed diagnostic fixture only'
           candidate=$(git rev-parse HEAD)
           node scripts/qa-impact-plan.cjs "$base" "$candidate"
           echo "base=$base" >> "$GITHUB_OUTPUT"
@@ -58,12 +98,77 @@ jobs:
           QA_IMPACT_SIDE: before
           E2E_PRODUCTION: '1'
         run: |
-          git checkout --detach "$BASE"
+          git reset --hard "$BASE"
           npm run build
           npx playwright test --config=qa-impact.playwright.config.ts --reporter=line,json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: impact-diagnostic-evidence
+          path: test-results/
+          if-no-files-found: warn
+  authoritative-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Change the actual authoritative source locally
+        id: source
+        run: |
+          base=$(git rev-parse HEAD)
+          node <<'NODE'
+          const fs=require('node:fs');
+          const file='content/source/existing-review/sv.json';
+          const rows=JSON.parse(fs.readFileSync(file,'utf8'));
+          const e=rows.find(x=>x.entryId==='legacy.sv.0000');
+          if(!e)throw new Error('Missing authoritative fixture');
+          const before={hint:e.hint,vagueHint:e.vagueHint};
+          e.hint='Ett husdjur med morrhår som gärna spinner.';
+          e.vagueHint='En liten jägare som ofta sover vid ett soligt fönster.';
+          const after={hint:e.hint,vagueHint:e.vagueHint};
+          fs.writeFileSync(file,JSON.stringify(rows,null,2)+'\n');
+          // This is a browser probe manifest only. The real planner must select full
+          // QA for editorial corrections until their peer dependencies are covered.
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'probe='+JSON.stringify({scope:'native-clues',entries:[{id:e.entryId,language:'sv',answer:'KATT',before,after}]})+'\n');
+          NODE
+          git add content/source/existing-review/sv.json
+          git -c user.name=QA -c user.email=qa@localhost commit -m 'Local authoritative diagnostic fixture only'
+          candidate=$(git rev-parse HEAD)
+          node scripts/qa-impact-plan.cjs "$base" "$candidate"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - name: Require full QA for unverified editorial dependencies
+        env:
+          SCOPE: ${{ steps.source.outputs.scope }}
+        run: test "$SCOPE" = full
+      - name: Verify the changed authoritative clue in actual production build
+        env:
+          QA_IMPACT_PLAN: ${{ steps.source.outputs.probe }}
+          QA_IMPACT_SIDE: after
+          E2E_PRODUCTION: '1'
+        run: |
+          npm run build
+          npx playwright test --config=qa-impact.playwright.config.ts --reporter=line,json
+      - name: Verify original authoritative clue on exact base
+        env:
+          BASE: ${{ steps.source.outputs.base }}
+          QA_IMPACT_PLAN: ${{ steps.source.outputs.probe }}
+          QA_IMPACT_SIDE: before
+          E2E_PRODUCTION: '1'
+        run: |
+          git reset --hard "$BASE"
+          npm run build
+          npx playwright test --config=qa-impact.playwright.config.ts --reporter=line,json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: authoritative-source-evidence
           path: test-results/
           if-no-files-found: warn

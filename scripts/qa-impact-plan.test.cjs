@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {impact}=require('./qa-impact-plan.cjs');
+const {impact,sourceConflicts}=require('./qa-impact-plan.cjs');
 const entry={entryId:'legacy.sv.0000',language:'sv',exerciseType:'vocabulary',reviewStatus:'published',acceptedAnswers:['KATT'],hint:'En vanlig huskamrat',vagueHint:'En liten jägare'};
 const file=(a=entry,b={...entry,hint:'Ett husdjur som spinner'})=>({status:'M',path:'src/content/catalog/entries-00.json',before:JSON.stringify([a]),after:JSON.stringify([b])});
 test('native hint selects only targeted route and exact ID',()=>{const p=impact([file()]);assert.equal(p.scope,'native-clues');assert.deepEqual(p.shards,[1]);assert.equal(p.entries[0].id,entry.entryId);assert.equal(p.entries[0].before.hint,entry.hint)});
@@ -22,3 +22,8 @@ for(const [name,files] of [
  ['duplicate ID',[file(),file()]],
  ['empty',[]]
 ])test(name+' escalates to full QA',()=>{const p=impact(files);assert.equal(p.scope,'full');assert.deepEqual(p.shards,[1,2,3,4]);});
+
+test('raw change overwritten by the editorial source blocks',()=>{const c={entryId:entry.entryId,hint:entry.hint,source:'content/source/existing-review/sv.json'};assert.deepEqual(sourceConflicts([file()],[c],[]),[{entryId:entry.entryId,field:'hint',source:c.source}]);});
+test('aligned raw and authoritative source does not conflict',()=>assert.deepEqual(sourceConflicts([file()],[{entryId:entry.entryId,hint:'Ett husdjur som spinner',source:'review'}],[]),[]));
+test('launch source takes precedence',()=>assert.equal(sourceConflicts([file()],[{entryId:entry.entryId,hint:'Ett husdjur som spinner'}],[{entryId:entry.entryId,reviewed:{hint:'Different'}}])[0].source,'content/source/launch-sv-clue-revisions.json'));
+test('unshadowed raw entry remains eligible',()=>assert.deepEqual(sourceConflicts([file()],[],[]),[]));

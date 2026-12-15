@@ -39,6 +39,51 @@ function impact(files) {
   return {scope:'native-clues',reason:'only native sv/en vocabulary clue text changed',entries,shards:[1],coverage:FOCUSED};
 }
 
+// Build applies editorial overlays before publication. A raw edit that is
+// contradicted by an authoritative revision must fail early, even in mixed PRs.
+function sourceConflicts(files, corrections, launch) {
+  const sources=new Map();
+  for(const c of corrections) {
+    for(const field of ['hint','vagueHint']) if(typeof c[field]==='string')
+      sources.set(c.entryId+'\0'+field,{value:c[field],source:c.source});
+  }
+  for(const c of launch) {
+    for(const field of ['hint','vagueHint']) if(typeof c.reviewed?.[field]==='string')
+      sources.set(c.entryId+'\0'+field,{value:c.reviewed[field],source:'content/source/launch-sv-clue-revisions.json'});
+  }
+  const conflicts=[];
+  for(const f of files) {
+    if(f.status!=='M'||!CATALOG.test(f.path))continue;
+    const before=JSON.parse(f.before),after=JSON.parse(f.after);
+    if(!Array.isArray(before)||!Array.isArray(after))continue;
+    const old=new Map(before.map(e=>[e.entryId,e]));
+    for(const e of after) {
+      const prior=old.get(e.entryId); if(!prior)continue;
+      for(const field of ['hint','vagueHint']) {
+        const overlay=sources.get(e.entryId+'\0'+field);
+        if(overlay && prior[field]!==e[field] && e[field]!==overlay.value)
+          conflicts.push({entryId:e.entryId,field,source:overlay.source});
+      }
+    }
+  }
+  return conflicts;
+}
+function readOverlays(read) {
+  const prefix='content/source/';
+  const name=prefix+'existing-hint-corrections.json';
+  const manifest=JSON.parse(read(name));
+  const corrections=Array.isArray(manifest)?manifest.map(c=>({...c,source:name})):
+    (assert(manifest.schemaVersion===2&&Array.isArray(manifest.files),'Invalid editorial corrections manifest'),
+    manifest.files.flatMap(file=>{
+      assert(/^existing-review\/[a-zA-Z-]+\.json$/.test(file),'Invalid editorial correction filename');
+      const path=prefix+file;
+      return JSON.parse(read(path)).map(c=>({...c,source:path}));
+    }));
+  const launch=JSON.parse(read(prefix+'launch-sv-clue-revisions.json'));
+  assert(Array.isArray(launch),'Invalid launch corrections');
+  return {corrections,launch};
+}
+
 function fromGit(base, candidate) {
   const git=(args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:30*1024*1024});
   assert(/^[a-f0-9]{40}$/.test(base)&&/^[a-f0-9]{40}$/.test(candidate),'exact commit SHA required');
@@ -53,6 +98,11 @@ function fromGit(base, candidate) {
       f.before=git(['show',base+':'+path]);f.after=git(['show',candidate+':'+path]);
     }
     files.push(f);
+  }
+  if(files.some(f=>f.status==='M'&&CATALOG.test(f.path))){
+    const {corrections,launch}=readOverlays(path=>git(['show',candidate+':'+path]));
+    const conflicts=sourceConflicts(files,corrections,launch);
+    assert(!conflicts.length,'P1: shadowed catalog edit; update the authoritative review source or align both sources: '+JSON.stringify(conflicts));
   }
   return {...impact(files),base,candidate,files:files.map(({status,path})=>({status,path}))};
 }
@@ -70,4 +120,4 @@ if(require.main===module){
   if(!base||!candidate)writeOutputs({scope:'full',reason:'non-PR or unspecified comparison',entries:[],shards:[1,2,3,4],coverage:FULL});
   else writeOutputs(fromGit(base,candidate));
 }
-module.exports={impact,fromGit};
+module.exports={impact,fromGit,sourceConflicts,readOverlays};
