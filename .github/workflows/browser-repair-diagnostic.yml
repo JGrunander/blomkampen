@@ -34,8 +34,27 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Record exact checkout
+      - name: Record exact app checkout
         run: git rev-parse HEAD
+      - name: Check out identical focused test definitions for baseline
+        if: matrix.label == 'exact-base'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: repair-test-harness
+          persist-credentials: false
+          sparse-checkout: |
+            e2e/content.spec.ts
+            e2e/categorySharing.spec.ts
+            e2e/hand-alphabet-menu.spec.ts
+          sparse-checkout-cone-mode: false
+      - name: Use same focused test definitions without altering baseline application
+        if: matrix.label == 'exact-base'
+        run: |
+          cp repair-test-harness/e2e/{content,categorySharing,hand-alphabet-menu}.spec.ts e2e/
+          rm -rf repair-test-harness
+          git diff --stat
+          git diff --name-only | grep -v '^e2e/' && exit 1 || true
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
