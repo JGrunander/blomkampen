@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "currency": "SEK",
   "totalBudgetSEK": 2047.01,
   "scope": "Swedish then English Språklekar only. Use protected trial credits only. No own money, no upgrade, no external charges. Prior internal ceiling fields are historical, not current authorization.",
@@ -937,20 +937,33 @@
       "encryptedArtifactSHA256": "769240a2e3e339d92afa8319d9cde377b0469fccd2e336679cd6f6ba166a5349",
       "independentTechnicalQa": "pass-2026-12-14",
       "privateHandoffPackageSHA256": "8c876cf971f47d067c62a508e40c80decd73d93ad66a9e2480533ae3b3cd4ef8"
+    },
+    {
+      "id": "sv-ending-cue-batch-001",
+      "pr": 713,
+      "manifestBlob": "189de091147820b47c6588f7ea747eb3e1eb2cda",
+      "expectedUniqueFiles": 73,
+      "newUniqueIds": 73,
+      "revisionIds": [],
+      "reservedCodepoints": 12053,
+      "reservedSEK": 12.053,
+      "state": "reserved-not-started",
+      "actualBilledSEK": null,
+      "notes": "Exact manifest 189de091, 73 Swedish main-word replay candidates, v2 recipient locally verified. Conservative reservation only; no retries of attempted/unknown requests; do not integrate. Prior immutable manifest remains planning evidence."
     }
   ],
-  "cumulativeReservedSEK": 573.741,
-  "remainingInternalSEK": 1473.269,
+  "cumulativeReservedSEK": 585.794,
+  "remainingInternalSEK": 1461.216,
   "policy": "Latest user 12 Dec permits 2047.01 SEK documented trial credit with conservative cumulative journal; exact live balance or ARM access not required absent evidence of changed subscription/expiry/external usage. No upgrade or own money. Reserve before dispatch, reconcile artifacts, no retries of uncertain requests. Up to 100 Swedish then English Språklekar only.",
   "currentBudgetDecision": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "type": "documented-protected-trial-credit-conservative-ledger",
     "documentedTrialCreditSEK": 2047.01,
     "creditEvidenceDate": "2026-12-11",
     "liveBillingVerified": false,
     "actualBilledSEK": null,
-    "estimatedUnreservedSEK": 1474.099,
-    "status": "completed-reconciled",
+    "estimatedUnreservedSEK": 1461.216,
+    "status": "reserved-not-started",
     "noOwnMoney": true
   }
 }
