@@ -1,6 +1,7 @@
 'use strict';
 
 const { readFile } = require('node:fs/promises');
+const { createHash } = require('node:crypto');
 
 const repository = 'JGrunander/blomkampen';
 const publicWebbtest = 'JGrunander/blomkampen-webbtest';
@@ -403,7 +404,7 @@ async function run({ eventPath, repo, token }) {
       freshPr.state === pr.state && freshPr.draft === pr.draft &&
       freshPr.mergeable === pr.mergeable && freshNote.body === note.body,
       'Main, candidate or release queue changed during the read-only trial');
-    return result;
+    return {...result, queueRevision:createHash('sha256').update(note.body).digest('hex')};
   }
   if (item.state === 'awaiting_live' || pr.merged) {
     demand(pr.merged === true && sha(pr.merge_commit_sha), 'Missing GitHub merge evidence for queued package');
@@ -463,5 +464,5 @@ if (require.main === module) {
     .then(result => console.log(JSON.stringify({...result,wroteMain:false,changedQueue:false})))
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
+module.exports = { run, nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
   compareFileTrees, planFileRebase, verifyTargetedBrowser };

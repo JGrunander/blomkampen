@@ -7,6 +7,9 @@ on:
       - .github/workflows/central-publication.yml
       - scripts/central-publication.cjs
       - scripts/central-publication.test.cjs
+      - scripts/central-publication-live.cjs
+      - scripts/central-publication-live.test.cjs
+      - .github/workflows/central-publication-live.yml
 
 concurrency:
   group: blomkampen-central-publication
@@ -31,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/central-publication.test.cjs
+      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs
       - run: node scripts/central-publication.cjs
         env:
           GH_TOKEN: ${{ github.token }}

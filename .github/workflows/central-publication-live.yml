@@ -1,0 +1,32 @@
+name: Central publication (serialized release)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+  repository_dispatch:
+    types: [blomkampen-material-ready]
+concurrency:
+  group: blomkampen-central-publication
+  cancel-in-progress: false
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+  actions: read
+  issues: read
+jobs:
+  publish:
+    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main' && vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs
+      - name: Verify and merge at most one exact queued candidate
+        run: node scripts/central-publication-live.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
+          BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}
