@@ -2,14 +2,20 @@ import {afterEach,it,expect} from 'vitest';
 import {render,cleanup} from '@testing-library/react';
 import {readFileSync} from 'node:fs';
 import {Picture} from '@/pages/SwedishSoundPlay';
-import {swedishPictureOverrides} from '@/content/swedishPictureOverrides';
+import {swedishSoundPlayPictureIds} from '@/content/swedishSoundPlayPictureIds';
+import {soundPlayIllustration} from '@/content/soundPlayPictureBank';
 import {soundPlayWords,soundPictureContrastKey} from '@/content/swedishSoundPlayWords';
 import {playableSoundRounds} from '@/content/playableSoundRounds';
 afterEach(cleanup);
-it.each(['simbassäng','badboll','gaffel','kastrull'])('renders the reviewed concrete drawing for %s without revealing its name',word=>{
- const {container}=render(<Picture word={word}/>);const img=container.querySelector('img')!;
- expect(img.getAttribute('src')).toBe(swedishPictureOverrides[word]);expect(img.getAttribute('alt')).toBe('');expect(img.getAttribute('aria-hidden')).toBe('true');expect(container.textContent).toBe('');
- const svg=readFileSync('public'+swedishPictureOverrides[word],'utf8');expect(svg).toContain('viewBox="0 0 96 96"');expect(svg).not.toMatch(/<text|<script|<foreignObject|href=/);
+it.each(Object.entries(swedishSoundPlayPictureIds))('renders the registered drawing for %s without revealing its name', (word, conceptId) => {
+ const illustration = soundPlayIllustration(conceptId!);
+ expect(illustration).toBeTruthy();
+ const { container } = render(<Picture word={word} />);
+ const img = container.querySelector('img')!;
+ expect(img.getAttribute('src')).toBe(illustration);
+ expect(img.getAttribute('alt')).toBe('');
+ expect(img.getAttribute('aria-hidden')).toBe('true');
+ expect(container.textContent).toBe('');
 });
 it('keeps all 300 legacy words and sound parts, applying only the later reviewed lamb and forest symbols',()=>{
  const report=JSON.parse(readFileSync('docs/content-review/sound-play-sv-09.json','utf8'));

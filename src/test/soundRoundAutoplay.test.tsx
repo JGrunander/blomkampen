@@ -54,7 +54,7 @@ it('shows retry feedback on unavailable autoplay and retries the introduction',a
  fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound('sv',playableSoundRounds('sv','rhyme')[0],'rhyme')}));await act(async()=>{});expect(vi.mocked(speakText).mock.calls[1][0]).toBe(first);
 });
 it('renders one lamb drawing with no plant or extra symbol',()=>{
- const {container}=render(<Picture word="lamm"/>);expect(container.querySelector('img')?.getAttribute('src')).toBe('/sound-play/lamb.svg');expect(container.textContent).toBe('');
+ const {container}=render(<Picture word="lamm"/>);expect(container.querySelector('img')?.getAttribute('src')).toMatch(/spraklekar-lamb.*\.webp$/);expect(container.textContent).toBe('');
 });
 
 
