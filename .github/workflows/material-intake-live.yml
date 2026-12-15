@@ -53,6 +53,7 @@ jobs:
         run: node game/scripts/material-intake-live.mjs
         env:
           BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
       - name: Allow five-minute upload coalescing
         if: github.event_name == 'push' || github.event_name == 'repository_dispatch'
         run: sleep 300
@@ -77,3 +78,5 @@ jobs:
         run: node game/scripts/material-intake-live.mjs
         env:
           BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
+

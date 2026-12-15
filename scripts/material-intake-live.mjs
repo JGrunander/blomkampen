@@ -2,7 +2,9 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { githubCheckpointStorage, persistIntake } from './material-intake-checkpoint.mjs';
+import { githubCheckpointStorage, persistIntake, runMaterialIntake } from './material-intake-checkpoint.mjs';
+
+import { githubImageQueue } from './material-image-handoff.mjs';
 
 const repository = 'JGrunander/blomkampen';
 const approvalPath = 'docs/content-review/material-intake-approvals.json';
@@ -68,12 +70,20 @@ async function main() {
   const audio = resolve(process.env.GITHUB_WORKSPACE, 'private-audio');
   if (!existsSync(join(images, '.git')) || !existsSync(join(audio, '.git'))) throw Error('Required source checkout missing');
   // No private filenames, contents or approvals are printed to the public log.
-  const result = await scan({ storage: githubCheckpointStorage(token), sources: [
-    sourceSnapshot(images, 'images'), sourceSnapshot(audio, 'private-audio'),
-  ] });
+  const storage = githubCheckpointStorage(token);
+  const imageSource = sourceSnapshot(images, 'images');
+  const result = await scan({ storage, sources: [imageSource, sourceSnapshot(audio, 'private-audio')] });
   console.log(JSON.stringify(result));
   if (result.failedSources.length) process.exitCode = 1;
+  // Only public image bytes are allowed in the candidate PR. Private audio is
+  // detected and retained, never copied into the game source.
+  if (process.env.BLOMKAMPEN_PUBLICATION_TOKEN && !result.failedSources.includes('images')) {
+    const queue = githubImageQueue({token:process.env.BLOMKAMPEN_PUBLICATION_TOKEN,source:imageSource,storage});
+    const handoff = await runMaterialIntake({storage,queue,sources:[imageSource],now:Date.now()});
+    console.log(JSON.stringify({imageHandoff:handoff.status}));
+  } else console.log(JSON.stringify({imageHandoff:'not-enabled-or-source-unavailable'}));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch(() => { console.error('Material scan failed; private checkpoint unchanged or must be re-read before retry. Check source access and manifest format.'); process.exitCode = 1; });
 }
+
