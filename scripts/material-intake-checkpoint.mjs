@@ -1,5 +1,5 @@
 import { materialBatchId } from './material-file-manifest.mjs';
-import { initialState, nextBatch, reconcileSource, recordOutcome, SourceReconciliationError } from './material-intake.mjs';
+import { eligibleMaterial, initialState, nextBatch, reconcileSource, recordOutcome, SourceReconciliationError } from './material-intake.mjs';
 
 const checkpointPath = 'checkpoints/material-intake-v1.json';
 const privateRepository = 'JGrunander/blomkampen-audio';
@@ -47,9 +47,9 @@ export async function persistIntake(storage, sources, now) {
   }, state));
 }
 
-function prepareHandoff(state, now) {
+function prepareHandoff(state, now, availableSources) {
   if (state.handoff) return state.handoff;
-  const keys = nextBatch(state, now);
+  const keys = nextBatch(state, now, availableSources);
   if (!keys.length) return null;
   const materials = keys.map(key => {
     const { id, kind, scope, sha256, target } = state.records[key];
@@ -60,11 +60,41 @@ function prepareHandoff(state, now) {
 
 // Reserve immutable batch membership before contacting the existing queue.
 // If this worker dies after writing there, its successor reuses the same ID.
-export async function persistHandoff(storage, now) {
+function canHandOff(state, batch, availableSources) {
+  return batch.materials.every(material => {
+    const item = state.records[materialKey(material)];
+    return eligibleMaterial(state, item, availableSources) &&
+      item.sha256 === material.sha256 && item.target === material.target;
+  });
+}
+
+export async function persistHandoff(storage, now, availableSources) {
   return handleSnapshot(storage, state => {
-    const handoff = prepareHandoff(state, now);
+    const resumed = !state.handoff && Object.values(state.deferredHandoffs ?? {}).find(item =>
+      item.suspendedAttempts && canHandOff(state, item.batch, availableSources));
+    if (resumed) {
+      const current = structuredClone(state);
+      current.handoff = resumed.batch;
+      current.handoffAttempts = resumed.suspendedAttempts;
+      delete current.deferredHandoffs[resumed.batch.id];
+      for (const material of resumed.batch.materials) current.records[materialKey(material)].status = 'pending';
+      return current;
+    }
+    const handoff = prepareHandoff(state, now, availableSources);
     return handoff ? { ...state, handoff } : state;
   });
+}
+
+function deferHandoff(state, batch, now, suspendedAttempts) {
+  const deferred = batch.materials.reduce((snapshot, material) =>
+    recordOutcome(snapshot, materialKey(material), { type: 'defer-handoff' }, now), state);
+  deferred.deferredHandoffs = {
+    ...state.deferredHandoffs,
+    [batch.id]: { batch, nextCheckAt: now + 1, ...(suspendedAttempts && { suspendedAttempts }) },
+  };
+  delete deferred.handoff;
+  delete deferred.handoffAttempts;
+  return deferred;
 }
 
 async function reconcileDeferredHandoff(storage, queue, now) {
@@ -95,9 +125,10 @@ async function reconcileDeferredHandoff(storage, queue, now) {
 // so the next run always checks the existing queue before trying again.
 export async function runMaterialIntake({ storage, queue, sources, now }) {
   await persistIntake(storage, sources, now);
+  const availableSources = new Set(sources.map(source => source.source));
   const recovered = await reconcileDeferredHandoff(storage, queue, now);
   if (recovered) return recovered;
-  const { state } = await persistHandoff(storage, now);
+  const { state } = await persistHandoff(storage, now, availableSources);
   const batch = state.handoff;
   if (!batch) return { status: Object.keys(state.deferredHandoffs ?? {}).length
     ? 'awaiting-reconciliation' : 'no-ready-batch' };
@@ -109,27 +140,30 @@ export async function runMaterialIntake({ storage, queue, sources, now }) {
     return { status: 'queued', id: batch.id };
   }
 
+  let held = false;
   const { changed, state: updated } = await handleSnapshot(storage, current => {
     if (current.handoff?.id !== batch.id) return current;
     const attempts = current.handoffAttempts?.count ?? 0;
+    if (!canHandOff(current, batch, availableSources)) {
+      held = true;
+      if (attempts) {
+        return deferHandoff(current, batch, now, attempts < handoffMaxAttempts ? current.handoffAttempts : null);
+      }
+      const recycled = { ...current };
+      delete recycled.handoff;
+      return recycled;
+    }
     const nextAt = current.handoffAttempts?.nextAt ?? 0;
     if (now < nextAt) return current;
     if (attempts >= handoffMaxAttempts) {
-      const deferred = batch.materials.reduce((snapshot, material) =>
-        recordOutcome(snapshot, materialKey(material), { type: 'defer-handoff' }, now), current);
-      deferred.deferredHandoffs = {
-        ...current.deferredHandoffs,
-        [batch.id]: { batch, nextCheckAt: now + 1 },
-      };
-      delete deferred.handoff;
-      delete deferred.handoffAttempts;
-      return deferred;
+      return deferHandoff(current, batch, now);
     }
     return {
       ...current,
       handoffAttempts: { count: attempts + 1, nextAt: now + handoffRetryMs * 2 ** attempts },
     };
   });
+  if (held) return { status: 'approval-held', id: batch.id };
   if (updated.deferredHandoffs?.[batch.id]) return { status: 'awaiting-reconciliation', id: batch.id };
   if (!changed) return { status: 'waiting', id: batch.id };
   // The adapter must be idempotent by the full batch identity, even after an

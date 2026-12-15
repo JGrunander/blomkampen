@@ -13,6 +13,29 @@ const recordKey = ({ kind, id, scope }) => [kind, scope, id].join(':');
 const fileHash = bytes => createHash('sha256').update(bytes).digest('hex');
 const safePath = path => typeof path === 'string' &&
   /^[a-zA-Z0-9_./-]+$/.test(path) && !path.split('/').some(part => ['', '.', '..'].includes(part));
+
+function matchesRevision(record, approval, scope) {
+  return approval && approval.id === record.id && approval.kind === record.kind &&
+    scope === record.scope && approval.sha256 === record.sha256 && approval.target === record.target;
+}
+
+function stillApproved(state, record, mappings, zipMappings) {
+  if (!record.member) {
+    const approval = mappings.get(record.path);
+    return matchesRevision(record, approval, approval?.scope) && approval.approved === true &&
+      (!approval.blob || approval.blob === record.blob) &&
+      (record.source !== 'private-audio' || approval.deliveryAllowed === true);
+  }
+  const key = record.path + ':' + record.blob;
+  const zip = zipMappings.get(key);
+  const examined = state.archives?.[key];
+  if (!zip || examined?.plan !== zip.plan || !examined.report || examined.report.error) return false;
+  const approval = zip.archive.members.find(member => member?.id === record.id && member.bankFile === record.member);
+  const scope = approval?.kind === 'effects' ? 'shared' : approval?.scope;
+  return matchesRevision(record, approval, scope) && approval.deliveryAllowed === true &&
+    !examined.report.rejected.some(rejection => rejection.id === record.id) &&
+    !examined.mappingRejections.some(rejection => rejection.id === record.id);
+}
 export class SourceReconciliationError extends Error {
   constructor(reason, message) {
     super(message);
@@ -62,7 +85,7 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
         !Array.isArray(archive.members) || archive.members.length > 1000 || zipMappings.has(key)) {
       throw Error('Invalid or duplicate approved archive mapping');
     }
-    zipMappings.set(key, archive);
+    zipMappings.set(key, { archive, plan: fileHash(JSON.stringify(archive)) });
   }
   const addRecord = (entry, origin, reject) => {
     const key = recordKey(entry);
@@ -150,9 +173,9 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
   }
   let scanned = 0;
   for (const [key, archive] of Object.entries(next.archives ?? {})) {
-    const approval = zipMappings.get(key);
-    if (!approval) continue;
-    const plan = fileHash(JSON.stringify(approval));
+    const zip = zipMappings.get(key);
+    if (!zip) continue;
+    const { archive: approval, plan } = zip;
     if (archive.plan === plan) continue;
     const attempts = archive.retry?.plan === plan ? archive.retry.attempts : 0;
     if (attempts && (attempts >= maxAttempts || archive.retry.readyAt > now)) continue;
@@ -183,12 +206,22 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
         { path: archive.path, blob: archive.blob, commit: archive.commit, member }, reject);
     }
   }
+  for (const record of Object.values(next.records)) {
+    if (record.source !== source) continue;
+    if (stillApproved(next, record, mappings, zipMappings)) delete record.approvalHeld;
+    else record.approvalHeld = true;
+  }
   return next;
 }
 
-export function nextBatch(state, now) {
+export function eligibleMaterial(state, record, availableSources) {
+  return record && !record.approvalHeld && !state.sourceFailures?.[record.source] &&
+    (!availableSources || availableSources.has(record.source));
+}
+
+export function nextBatch(state, now, availableSources) {
   const selected = Object.values(state.records)
-    .filter(record => record.status === 'pending' && record.readyAt <= now && !state.sourceFailures?.[record.source])
+    .filter(record => record.status === 'pending' && record.readyAt <= now && eligibleMaterial(state, record, availableSources))
     .sort((left, right) => left.readyAt - right.readyAt ||
       (left.key < right.key ? -1 : Number(left.key > right.key)));
   const remaining = { ...kindLimits };

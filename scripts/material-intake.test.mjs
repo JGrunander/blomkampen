@@ -274,11 +274,13 @@ test('parallel Git pushes from two repositories survive a central write with los
   assert.equal(recovered.handoff, undefined);
 });
 
-test('uncertain central handoffs back off and stop writes, but accept a later receipt', async () => {
+test('uncertain central handoffs back off and stop writes, but accept a later receipt', async t => {
   const key = 'images:shared:photo';
-  const state = initialState();
-  state.records[key] = { key, kind: 'images', scope: 'shared', id: 'photo',
-    sha256: sha256('image'), target: 'bank/photo.webp', status: 'pending', attempts: 0, readyAt: due };
+  const repo = fixture(t);
+  const head = repo.commit({ 'inbox/photo.webp': 'image' });
+  const sources = [{ source: 'images', directory: repo.directory, head, prefixes: ['inbox'],
+    approvals: [image('inbox/photo.webp', 'photo', 'image')] }];
+  const state = reconcileSource(initialState(), sources[0], start);
   let durable = { head: 'a'.repeat(40), bytes: JSON.stringify(state) };
   const storage = {
     read: () => ({ ...durable }),
@@ -294,7 +296,7 @@ test('uncertain central handoffs back off and stop writes, but accept a later re
     getAcceptedBatch: () => receipt,
     stageOnce() { sent++; return null; },
   };
-  const run = now => runMaterialIntake({ storage, queue, sources: [], now });
+  const run = now => runMaterialIntake({ storage, queue, sources, now });
   let now = due;
   for (const delay of [300_000, 600_000, 1_200_000, 2_400_000]) {
     assert.equal((await run(now)).status, 'awaiting-receipt');
@@ -309,14 +311,13 @@ test('uncertain central handoffs back off and stop writes, but accept a later re
   assert.equal(JSON.parse(durable.bytes).records[key].status, 'queued');
 });
 
-test('a deferred batch leaves later work eligible and is acknowledged independently after restart', async () => {
-  const state = initialState();
-  for (let index = 0; index < 76; index++) {
-    const id = 'image-' + String(index).padStart(2, '0');
-    const key = 'images:shared:' + id;
-    state.records[key] = { key, kind: 'images', scope: 'shared', id,
-      sha256: sha256(id), target: 'bank/' + id + '.webp', status: 'pending', attempts: 0, readyAt: due };
-  }
+test('a deferred batch leaves later work eligible and is acknowledged independently after restart', async t => {
+  const repo = fixture(t);
+  const ids = Array.from({ length: 76 }, (_, index) => 'image-' + String(index).padStart(2, '0'));
+  const approvals = ids.map(id => image('inbox/' + id + '.webp', id, id));
+  const head = repo.commit(Object.fromEntries(approvals.map(item => [item.path, item.id])));
+  const sources = [{ source: 'images', directory: repo.directory, head, prefixes: ['inbox'], approvals }];
+  const state = reconcileSource(initialState(), sources[0], start);
   let durable = { head: 'a'.repeat(40), bytes: JSON.stringify(state) };
   const storage = () => ({
     read: () => ({ ...durable }),
@@ -339,7 +340,7 @@ test('a deferred batch leaves later work eligible and is acknowledged independen
       return batch.materials.length === 1 ? batch : null;
     },
   };
-  const run = now => runMaterialIntake({ storage: storage(), queue, sources: [], now });
+  const run = now => runMaterialIntake({ storage: storage(), queue, sources, now });
   let now = due;
   for (const delay of [300_000, 600_000, 1_200_000, 2_400_000]) {
     assert.equal((await run(now)).status, 'awaiting-receipt');
@@ -680,4 +681,120 @@ test('archive budget defers later bundles durably and processes them on the next
   assert.equal(Object.keys(recovered.records).length, 3);
   assert.deepEqual(nextBatch(recovered, due), ['speech:sv:voice-0', 'speech:sv:voice-1']);
   assert.deepEqual(nextBatch(recovered, 2 * due), ['speech:sv:voice-0', 'speech:sv:voice-1', 'speech:sv:voice-2']);
+});
+
+test('a current direct approval is required even if the private source head has not moved', t => {
+  const repo = fixture(t);
+  const path = 'inbox/voice.mp3';
+  const head = repo.commit({ [path]: 'synthetic voice' });
+  const granted = { ...audioMember(path, 'synthetic voice'), path, approved: true };
+  const snapshot = approvals => ({ source: 'private-audio', directory: repo.directory, head,
+    prefixes: ['inbox'], approvals });
+  const pending = reconcileSource(initialState(), snapshot([granted]), start);
+  const key = 'speech:sv:voice';
+  assert.deepEqual(nextBatch(pending, due), [key]);
+  for (const approvals of [[], [{ ...granted, approved: false }], [{ ...granted, deliveryAllowed: false }],
+    [{ ...granted, sha256: 'a'.repeat(64) }], [{ ...granted, blob: 'b'.repeat(40) }],
+    [{ ...granted, scope: 'en' }], [{ ...granted, target: 'public/other.mp3' }]]) {
+    const held = reconcileSource(pending, snapshot(approvals), due);
+    assert.deepEqual(nextBatch(held, due), []);
+    assert.deepEqual(held.records[key], { ...pending.records[key], approvalHeld: true });
+    assert.equal(held.checkpoints['private-audio'], head);
+    const reapproved = reconcileSource(held, snapshot([granted]), due);
+    assert.deepEqual(reapproved, pending);
+  }
+});
+
+test('revoking one ZIP member holds its exact revision while an approved sibling stays eligible', t => {
+  const repo = fixture(t);
+  const path = 'inbox/uploads.zip';
+  const bytes = zippedAudio({ 'first.mp3': 'one', 'second.mp3': 'two' });
+  const head = repo.commit({ [path]: bytes });
+  const [first, second] = [audioMember('first.mp3', 'one'), audioMember('second.mp3', 'two')];
+  const bundle = sourceArchive(repo, head, path, bytes, [first, second]);
+  const snapshot = archives => ({ source: 'private-audio', directory: repo.directory, head,
+    prefixes: ['inbox'], approvals: [], archives });
+  const pending = reconcileSource(initialState(), snapshot([bundle]), start);
+  assert.deepEqual(nextBatch(pending, due), ['speech:sv:first', 'speech:sv:second']);
+  const held = reconcileSource(pending, snapshot([{ ...bundle, members: [{ ...first, deliveryAllowed: false }, second] }]), due);
+  assert.deepEqual(nextBatch(held, due), ['speech:sv:second']);
+  assert.equal(held.records['speech:sv:first'].approvalHeld, true);
+  assert.deepEqual(nextBatch(reconcileSource(held, snapshot([]), due), due), []);
+  const resumed = reconcileSource(held, snapshot([bundle]), due);
+  assert.deepEqual(resumed, pending);
+});
+
+function approvalHandoffFixture(t) {
+  const repo = fixture(t);
+  const firstPath = 'inbox/first.webp';
+  const secondPath = 'inbox/second.webp';
+  const head = repo.commit({ [firstPath]: 'first', [secondPath]: 'second' });
+  const first = image(firstPath, 'first', 'first');
+  const second = image(secondPath, 'second', 'second');
+  let durable = { head: 'a'.repeat(40), bytes: null };
+  const storage = {
+    read: () => ({ ...durable }),
+    write: (expected, bytes) => {
+      assert.equal(expected, durable.head);
+      durable = { head: sha256(bytes).slice(0, 40), bytes };
+      return durable.head;
+    },
+  };
+  const sources = approvals => [{ source: 'images', directory: repo.directory, head, prefixes: ['inbox'], approvals }];
+  const recorded = [];
+  const receipts = new Map();
+  const queue = {
+    getAcceptedBatch: id => receipts.get(id),
+    stageOnce(batch) {
+      recorded.push(batch);
+      return batch.materials[0].id === 'second' ? batch : null;
+    },
+  };
+  return { storage, sources, first, second, recorded, receipts,
+    run(now, approvals) {
+      return runMaterialIntake({ storage, queue, sources: approvals ? sources(approvals) : [], now });
+    },
+    state: () => JSON.parse(durable.bytes),
+  };
+}
+
+test('an unattempted reservation is released without a central write when the source was not rechecked', async t => {
+  const f = approvalHandoffFixture(t);
+  await f.run(start, [f.first]);
+  const reserved = (await persistHandoff(f.storage, due)).state.handoff;
+  assert.deepEqual(await f.run(due), { status: 'approval-held', id: reserved.id });
+  assert.equal(f.recorded.length, 0);
+  assert.equal(f.state().handoff, undefined);
+  assert.equal((await f.run(due + 1, [f.first])).status, 'awaiting-receipt');
+  assert.equal(f.recorded[0].id, reserved.id);
+});
+
+test('revocation suspends an uncertain reservation without stopping another eligible batch', async t => {
+  const f = approvalHandoffFixture(t);
+  await f.run(start, [f.first]);
+  assert.equal((await f.run(due, [f.first])).status, 'awaiting-receipt');
+  const attempted = f.recorded[0];
+  const later = due + 300_000;
+  assert.deepEqual(await f.run(later, [f.second]), { status: 'approval-held', id: attempted.id });
+  assert.equal(f.recorded.length, 1);
+  assert.equal(f.state().deferredHandoffs[attempted.id].suspendedAttempts.count, 1);
+  assert.equal(f.state().records['images:shared:first'].approvalHeld, true);
+  assert.equal((await f.run(later + 300_000, [f.second])).status, 'queued');
+  assert.equal(f.recorded[1].materials[0].id, 'second');
+  assert.equal((await f.run(later + 300_001, [f.first, f.second])).status, 'awaiting-receipt');
+  assert.equal(f.recorded[2].id, attempted.id);
+  assert.equal(f.state().handoffAttempts.count, 2);
+});
+
+test('a receipt found after revocation records the earlier handoff without sending it again', async t => {
+  const f = approvalHandoffFixture(t);
+  await f.run(start, [f.first]);
+  await f.run(due, [f.first]);
+  const attempted = f.recorded[0];
+  await f.run(due + 1, []);
+  f.receipts.set(attempted.id, attempted);
+  assert.deepEqual(await f.run(due + 2, []), { status: 'queued', id: attempted.id });
+  assert.equal(f.recorded.length, 1);
+  assert.equal(f.state().records['images:shared:first'].status, 'queued');
+  assert.equal(f.state().records['images:shared:first'].approvalHeld, true);
 });
