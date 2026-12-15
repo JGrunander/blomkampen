@@ -522,3 +522,162 @@ test('unsupported media names appear in the rejection report and the same push k
   }]);
   assert.deepEqual(simulate(reconciled, repo, head, approvals, due), reconciled);
 });
+
+function zippedAudio(entries) {
+  return execFileSync('python3', ['-c', [
+    'import io,json,sys,zipfile',
+    'buffer = io.BytesIO()',
+    'with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:',
+    '    for path, data in json.load(sys.stdin).items():',
+    '        archive.writestr(path, data)',
+    'sys.stdout.buffer.write(buffer.getvalue())',
+  ].join('\n')], { input: JSON.stringify(entries) });
+}
+
+const audioMember = (bankFile, bytes, attrs = {}) => {
+  const id = bankFile.split('/').at(-1).slice(0, -4);
+  return { id, bankFile, kind: 'speech', scope: 'sv', sha256: sha256(bytes),
+    target: 'public/voice/' + id + '.mp3', state: 'ready', qa: { passed: true },
+    fallback: 'tts', deliveryAllowed: true, ...attrs };
+};
+
+function sourceArchive(repo, commit, path, bytes, members) {
+  return { path, blob: repo.git('rev-parse', commit + ':' + path), sha256: sha256(bytes), root: '.', members };
+}
+
+test('reconciliation remembers a deleted historical ZIP and processes later private approvals exactly once', async t => {
+  const repo = fixture(t);
+  const path = 'inbox/voice.zip';
+  const speech = 'nested/en-clip.mp3';
+  const effect = 'nested/other-effect.mp3';
+  const denied = 'nested/denied.mp3';
+  const archive = zippedAudio({ [speech]: 'voice-proof', [effect]: 'effect-proof', [denied]: 'denied-proof',
+    'index.json': '{"deliveryAllowed":true}' });
+  const first = repo.commit({ [path]: archive });
+  repo.git('rm', '-q', path);
+  const latest = repo.commit({ 'inbox/note.txt': 'archive retained in history' });
+  const bundle = sourceArchive(repo, first, path, archive, [
+    audioMember(speech, 'voice-proof', { scope: 'en' }),
+    audioMember(effect, 'effect-proof', { kind: 'effects', scope: 'language-independent',
+      target: 'src/assets/other-effect.mp3' }),
+    audioMember(denied, 'denied-proof', { deliveryAllowed: false }),
+  ]);
+  let stored = { head: 'a'.repeat(40), bytes: null };
+  const storage = {
+    read: () => ({ ...stored }),
+    write: (expected, bytes) => {
+      assert.equal(expected, stored.head);
+      stored = { head: sha256(bytes).slice(0, 40), bytes };
+      return stored.head;
+    },
+  };
+  const sources = archives => [{ source: 'private-audio', directory: repo.directory,
+    head: latest, prefixes: ['inbox'], approvals: [], archives }];
+  let result = await persistIntake(storage, sources([]), start);
+  assert.equal(result.state.checkpoints['private-audio'], latest);
+  assert.equal(Object.values(result.state.archives)[0].commit, first);
+  assert.deepEqual(result.state.records, {});
+
+  result = await persistIntake(storage, sources([{ ...bundle, sha256: 'b'.repeat(64) }]), due);
+  assert.equal(Object.values(result.state.archives)[0].report.error, 'archive-digest-mismatch');
+  assert.deepEqual(result.state.records, {});
+  result = await persistIntake(storage, sources([bundle]), due);
+  assert.equal(result.state.records['speech:en:en-clip'].member, speech);
+  assert.equal(result.state.records['effects:shared:other-effect'].blob, bundle.blob);
+  assert.deepEqual(Object.values(result.state.archives)[0].report.rejected,
+    [{ id: 'denied', reason: 'private-delivery-unapproved' }]);
+  assert.deepEqual(nextBatch(result.state, due + 300_000), ['effects:shared:other-effect', 'speech:en:en-clip']);
+  assert.equal((await persistIntake(storage, sources([bundle]), due + 300_000)).changed, false);
+  const { state: started } = await persistHandoff(storage, due + 300_000);
+  assert.equal(started.handoff.materials.length, 2);
+  assert.doesNotMatch(JSON.stringify(started.handoff), /nested\/|inbox\/|denied/);
+});
+
+test('legacy ZIP rejection is reconsidered and a large archive drains at the existing speech limit', t => {
+  const repo = fixture(t);
+  const path = 'inbox/backlog.zip';
+  const entries = Array.from({ length: 151 }, (_, index) =>
+    ['nested/voice-' + String(index).padStart(3, '0') + '.mp3', 'voice-' + index]);
+  const bytes = zippedAudio(Object.fromEntries(entries));
+  const head = repo.commit({ [path]: bytes });
+  const bundle = sourceArchive(repo, head, path, bytes, entries.map(([name, data]) => audioMember(name, data)));
+  const state = initialState();
+  state.checkpoints['private-audio'] = head;
+  const rejected = 'private-audio:' + path + ':' + bundle.blob;
+  state.rejected[rejected] = { source: 'private-audio', path, blob: bundle.blob,
+    commit: head, reason: 'unsupported-source-object' };
+  const snapshot = { source: 'private-audio', directory: repo.directory, head,
+    prefixes: ['inbox'], approvals: [], archives: [bundle] };
+  let recovered = reconcileSource(state, snapshot, start);
+  assert.equal(recovered.rejected[rejected], undefined);
+  const first = nextBatch(recovered, due);
+  assert.equal(first.length, 150);
+  for (const key of first) recovered = recordOutcome(recovered, key, { type: 'queued', packageId: 'batch-1' }, due);
+  assert.deepEqual(nextBatch(recovered, due), ['speech:sv:voice-150']);
+  assert.deepEqual(reconcileSource(recovered, snapshot, due), recovered);
+});
+
+test('mixed ZIP checks preserve a good target when another approved mapping is unsafe or unauthorized', t => {
+  const repo = fixture(t);
+  const path = 'inbox/source.zip';
+  const bytes = zippedAudio({ 'good.mp3': 'one', 'bad.mp3': 'two', 'not-approved.mp3': 'three' });
+  const head = repo.commit({ [path]: bytes });
+  const bundle = sourceArchive(repo, head, path, bytes, [
+    audioMember('good.mp3', 'one'),
+    audioMember('bad.mp3', 'two', { target: '.github/workflows/no.mp3' }),
+    audioMember('not-approved.mp3', 'three', { deliveryAllowed: false }),
+  ]);
+  const snapshot = { source: 'private-audio', directory: repo.directory, head,
+    prefixes: ['inbox'], approvals: [], archives: [bundle] };
+  const result = reconcileSource(initialState(), snapshot, start);
+  assert.deepEqual(nextBatch(result, due), ['speech:sv:good']);
+  assert.deepEqual(Object.values(result.archives)[0].mappingRejections, [{ id: 'bad', reason: 'invalid-approved-target' }]);
+  assert.equal(result.checkpoints['private-audio'], head);
+  assert.throws(() => reconcileSource(initialState(), { ...snapshot, source: 'images' }, start),
+    /invalid or duplicate approved archive mapping/i);
+});
+
+test('unavailable archive reads stop after four bounded attempts without dropping the archive or later material', t => {
+  const repo = fixture(t);
+  const bytes = 'available recording';
+  const head = repo.commit({ 'inbox/good.mp3': bytes });
+  const path = 'inbox/unavailable.zip';
+  const blob = 'a'.repeat(40);
+  const key = path + ':' + blob;
+  const snapshot = { source: 'private-audio', directory: repo.directory, head, prefixes: ['inbox'],
+    approvals: [{ ...audioMember('inbox/good.mp3', bytes), path: 'inbox/good.mp3', approved: true }],
+    archives: [{ path, blob, sha256: 'b'.repeat(64), root: '.', members: [] }] };
+  let state = initialState();
+  state.archives = { [key]: { path, blob, commit: head } };
+  let now = start;
+  for (const [index, delay] of [300_000, 600_000, 1_200_000, 2_400_000].entries()) {
+    state = reconcileSource(state, snapshot, now);
+    assert.equal(state.archives[key].retry.attempts, index + 1);
+    assert.equal(state.archives[key].retry.readyAt, now + delay);
+    assert.deepEqual(reconcileSource(state, snapshot, now + delay - 1), state);
+    now += delay;
+  }
+  assert.equal(state.checkpoints['private-audio'], head);
+  assert.deepEqual(nextBatch(state, now), ['speech:sv:good']);
+  assert.deepEqual(reconcileSource(state, snapshot, now + 86_400_000), state);
+  assert.equal(state.archives[key].plan, undefined);
+});
+
+test('archive budget defers later bundles durably and processes them on the next scan of the same head', t => {
+  const repo = fixture(t);
+  const bytes = zippedAudio({ 'voice.mp3': 'synthetic data' });
+  const uploads = ['inbox/a.zip', 'inbox/b.zip', 'inbox/c.zip'];
+  const head = repo.commit(Object.fromEntries(uploads.map(path => [path, bytes])));
+  const archives = uploads.map((path, index) => sourceArchive(repo, head, path, bytes,
+    [audioMember('voice.mp3', 'synthetic data', { id: 'voice-' + index, target: 'public/voice-' + index + '.mp3' })]));
+  const snapshot = { source: 'private-audio', directory: repo.directory, head,
+    prefixes: ['inbox'], approvals: [], archives };
+  const first = reconcileSource(initialState(), snapshot, start);
+  assert.equal(first.checkpoints['private-audio'], head);
+  assert.equal(Object.keys(first.archives).length, 3);
+  assert.equal(Object.keys(first.records).length, 2);
+  const recovered = reconcileSource(JSON.parse(JSON.stringify(first)), snapshot, due);
+  assert.equal(Object.keys(recovered.records).length, 3);
+  assert.deepEqual(nextBatch(recovered, due), ['speech:sv:voice-0', 'speech:sv:voice-1']);
+  assert.deepEqual(nextBatch(recovered, 2 * due), ['speech:sv:voice-0', 'speech:sv:voice-1', 'speech:sv:voice-2']);
+});

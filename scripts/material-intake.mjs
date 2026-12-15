@@ -1,11 +1,14 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { readApprovedArchive } from './material-intake-archive.mjs';
 
 const sha = /^[a-f0-9]{40}$/;
 const hash = /^[a-f0-9]{64}$/;
 const kindLimits = { images: 75, speech: 150, effects: 30 };
 const maxAttempts = 4;
 const settleMs = 5 * 60 * 1000;
+const maxArchiveBytes = 32 * 1024 * 1024;
+const archivesPerScan = 2;
 const recordKey = ({ kind, id, scope }) => [kind, scope, id].join(':');
 const fileHash = bytes => createHash('sha256').update(bytes).digest('hex');
 const safePath = path => typeof path === 'string' &&
@@ -32,7 +35,7 @@ export const initialState = () => ({ version: 1, checkpoints: {}, records: {}, r
 
 // Each first-parent transition represents the snapshot actually pushed to the
 // source ref. A missed notification never substitutes for the stored cursor.
-export function reconcileSource(state, { source, directory, head, prefixes, approvals }, now) {
+export function reconcileSource(state, { source, directory, head, prefixes, approvals, archives = [] }, now) {
   if (!['images', 'private-audio'].includes(source) || !sha.test(head)) throw Error('Invalid source snapshot');
   if (!Array.isArray(prefixes) || !prefixes.length || prefixes.some(prefix => !safePath(prefix))) {
     throw Error('Missing source paths');
@@ -51,6 +54,31 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
   }
   const mappings = new Map(approvals.map(approval => [approval.path, approval]));
   const next = structuredClone(state);
+  const zipMappings = new Map();
+  for (const archive of archives) {
+    const key = [archive.path, archive.blob].join(':');
+    if (source !== 'private-audio' || !safePath(archive.path) || !/\.zip$/i.test(archive.path) ||
+        !sha.test(archive.blob) || !hash.test(archive.sha256) || typeof archive.root !== 'string' ||
+        !Array.isArray(archive.members) || archive.members.length > 1000 || zipMappings.has(key)) {
+      throw Error('Invalid or duplicate approved archive mapping');
+    }
+    zipMappings.set(key, archive);
+  }
+  const addRecord = (entry, origin, reject) => {
+    const key = recordKey(entry);
+    const record = next.records[key];
+    if (record && (record.sha256 !== entry.sha256 || record.target !== entry.target)) {
+      return reject('stable-id-conflict');
+    }
+    if (!record && Object.values(next.records).some(candidate => candidate.target === entry.target)) {
+      return reject('target-conflict');
+    }
+    next.records[key] ??= {
+      key, kind: entry.kind, id: entry.id, scope: entry.scope, source,
+      ...origin, target: entry.target, sha256: entry.sha256,
+      status: 'pending', attempts: 0, readyAt: now + settleMs,
+    };
+  };
   const inspect = (commit, path) => {
       const [tree] = git(directory, ['ls-tree', '-l', commit, '--', path]).split('\t');
       const [mode, type, blob, size] = tree.trim().split(/\s+/);
@@ -60,6 +88,14 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
       const reject = reason => {
         next.rejected[rejectionKey] = { source, path, commit, blob, reason };
       };
+      if (source === 'private-audio' && /\.zip$/i.test(path)) {
+        if (mode !== '100644' || type !== 'blob' || Number(size) > maxArchiveBytes) {
+          return reject('unsupported-private-archive');
+        }
+        (next.archives ??= {})[path + ':' + blob] ??= { path, blob, commit };
+        delete next.rejected[rejectionKey];
+        return;
+      }
       if (mode !== '100644' || type !== 'blob' || Number(size) > 5 * 1024 * 1024) {
         return reject('unsupported-source-object');
       }
@@ -76,23 +112,16 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
       if (actual !== entry.sha256) {
         return reject('file-hash-mismatch');
       }
-      const key = recordKey(entry);
-      const record = next.records[key];
-      if (record && (record.sha256 !== actual || record.target !== entry.target)) {
-        return reject('stable-id-conflict');
-      }
-      if (!record && Object.values(next.records).some(candidate => candidate.target === entry.target)) {
-        return reject('target-conflict');
-      }
-      next.records[key] ??= {
-        key, kind: entry.kind, id: entry.id, scope: entry.scope, source,
-        path, target: entry.target, sha256: actual, blob, commit,
-        status: 'pending', attempts: 0, readyAt: now + settleMs,
-      };
       delete next.rejected[rejectionKey];
+      addRecord(entry, { path, blob, commit }, reject);
   };
   for (const priorRejection of Object.values(state.rejected)) {
     if (priorRejection.source !== source || !safePath(priorRejection.path)) continue;
+    if (source === 'private-audio' && /\.zip$/i.test(priorRejection.path) &&
+        ['missing-approved-mapping', 'unsupported-source-object'].includes(priorRejection.reason)) {
+      inspect(priorRejection.commit, priorRejection.path);
+      continue;
+    }
     const entry = mappings.get(priorRejection.path);
     if (entry?.approved && (source !== 'private-audio' || entry.deliveryAllowed) &&
         ['missing-approved-mapping', 'private-delivery-unapproved', 'file-hash-mismatch'].includes(priorRejection.reason)) {
@@ -118,6 +147,41 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
     }
     // The caller must persist records, rejections and the cursor atomically.
     next.checkpoints[source] = commit;
+  }
+  let scanned = 0;
+  for (const [key, archive] of Object.entries(next.archives ?? {})) {
+    const approval = zipMappings.get(key);
+    if (!approval) continue;
+    const plan = fileHash(JSON.stringify(approval));
+    if (archive.plan === plan) continue;
+    const attempts = archive.retry?.plan === plan ? archive.retry.attempts : 0;
+    if (attempts && (attempts >= maxAttempts || archive.retry.readyAt > now)) continue;
+    if (scanned === archivesPerScan) break;
+    scanned++;
+    let prepared;
+    try {
+      prepared = readApprovedArchive(directory, archive.blob, approval);
+    } catch {
+      archive.retry = { plan, attempts: attempts + 1, readyAt: now + settleMs * 2 ** attempts };
+      continue;
+    }
+    const { members, report } = prepared;
+    archive.plan = plan;
+    archive.report = report;
+    archive.mappingRejections = [];
+    delete archive.retry;
+    for (const item of members) {
+      const { id, kind, bankFile: member, sha256, target } = item;
+      const scope = kind === 'effects' ? 'shared' : item.scope;
+      const reject = reason => archive.mappingRejections.push({ id, reason });
+      if (!safePath(target) || !/^(?:public\/|src\/assets\/)/.test(target) ||
+          target.split('/').includes('.git') || target.slice(-4).toLowerCase() !== member.slice(-4).toLowerCase()) {
+        reject('invalid-approved-target');
+        continue;
+      }
+      addRecord({ kind, scope, id, sha256, target },
+        { path: archive.path, blob: archive.blob, commit: archive.commit, member }, reject);
+    }
   }
   return next;
 }
