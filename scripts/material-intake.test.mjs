@@ -798,3 +798,23 @@ test('a receipt found after revocation records the earlier handoff without sendi
   assert.equal(f.state().records['images:shared:first'].status, 'queued');
   assert.equal(f.state().records['images:shared:first'].approvalHeld, true);
 });
+
+
+test('a replacement of a queued image waits until exact prior target is in main and is idempotent', t => {
+  const r=fixture(t), path='inbox/one.webp', target='bank/one.webp';
+  const first=r.commit({[path]:'old'});
+  const oldBlob=r.git('rev-parse',first+':'+path);
+  let state=simulate(initialState(),r,first,[image(path,'one','old',target)]);
+  state=recordOutcome(state,'images:shared:one',{type:'queued',packageId:'old-batch'},due);
+  const second=r.commit({[path]:'new'});
+  const freshBlob=r.git('rev-parse',second+':'+path);
+  const fresh={...image(path,'one','new',target),before:oldBlob,blob:freshBlob};
+  const held=simulate(state,r,second,[fresh],due+1);
+  assert.equal(held.records['images:shared:one'].blob,oldBlob);
+  assert.equal(Object.values(held.rejected).at(-1).reason,'stable-id-conflict');
+  const third=r.commit({[target]:'old'});
+  const replaced=simulate(held,r,third,[fresh],due+2);
+  assert.equal(replaced.records['images:shared:one'].blob,freshBlob);
+  assert.equal(replaced.records['images:shared:one'].status,'pending');
+  assert.deepEqual(simulate(replaced,r,third,[fresh],due+3),replaced);
+});

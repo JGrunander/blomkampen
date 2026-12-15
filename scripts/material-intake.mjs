@@ -91,7 +91,16 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
     const key = recordKey(entry);
     const record = next.records[key];
     if (record && (record.sha256 !== entry.sha256 || record.target !== entry.target)) {
-      return reject('stable-id-conflict');
+      // A new image revision may reuse its stable ID only after the previous
+      // acknowledged bytes are actually in main. Pending/deferred work and
+      // unrelated target changes stay isolated, never overwritten blindly.
+      const targetBlob = git(directory, ['ls-tree', head, '--', entry.target]).trim().split(/\s+/)[2];
+      const replacement = source === 'images' && record.source === source &&
+        record.status === 'queued' && record.target === entry.target &&
+        sha.test(record.blob) && entry.before === record.blob && targetBlob === record.blob &&
+        entry.blob === origin.blob;
+      if (!replacement) return reject('stable-id-conflict');
+      delete next.records[key];
     }
     if (!record && Object.values(next.records).some(candidate => candidate.target === entry.target)) {
       return reject('target-conflict');
@@ -147,7 +156,7 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
     }
     const entry = mappings.get(priorRejection.path);
     if (entry?.approved && (source !== 'private-audio' || entry.deliveryAllowed) &&
-        ['missing-approved-mapping', 'private-delivery-unapproved', 'file-hash-mismatch'].includes(priorRejection.reason)) {
+        ['missing-approved-mapping', 'private-delivery-unapproved', 'file-hash-mismatch', ...(source === 'images' ? ['stable-id-conflict'] : [])].includes(priorRejection.reason)) {
       inspect(priorRejection.commit, priorRejection.path);
     }
   }
@@ -251,3 +260,4 @@ export function recordOutcome(state, key, outcome, now) {
   }
   return next;
 }
+
