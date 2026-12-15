@@ -1,0 +1,1891 @@
+{
+  "date": "2026-12-15",
+  "batchId": "sv-ending-full-batch-002",
+  "scope": "Swedish Språklekar / Sista ljudet / exact full question 101–146 of 146",
+  "owner": "Azure #713",
+  "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+  "sourcePrivateMainSha": "5afa4be8627f5933065bdc73b9503520bc07528d",
+  "expectedPlanningHead": "798c892985acdcd09cbff2b8394e28fbd2a3d5e3",
+  "sourceEvidence": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7717393845",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7719223998",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7721148202"
+  ],
+  "sourceBlobs": [
+    "76874d1e40fab261a9dfeef524a4a6ddfa142d43",
+    "927d17a40bdb7df40afbb0e8305de541fb9211dd",
+    "16b07510745298475f11518e3a8392f89bf5790c",
+    "3ecba9825d4b9cdf283083b5da46873ff6723ff4",
+    "bd2a69d1f9ea19bf9d84977ede2ec68a91a31596",
+    "774f3fd723033ee0e847af1057ff720ecfbcc36e",
+    "923fce2aec870427b79ac968df077557c9453ce0"
+  ],
+  "priorQueueBlobs": [
+    "14ac1eb9cc1e20401a10dc75cab3eafc2ec4b87a",
+    "21a59c5990b3ac00fb04b77cbe802c5d5f4b706b",
+    "88c3bc6c9857dafb24417e8b9553a96988188402",
+    "f0bb67b0437c7b0b8cde5ae5241a79d5d053d946",
+    "4a121ca4daa5083cda2d2adda33b054e0c34a423",
+    "189de091147820b47c6588f7ea747eb3e1eb2cda",
+    "9e9b40109bf787cd8bbcb118b8d702be6f1c45a7"
+  ],
+  "recipientCertSHA256": "0b727193e8e5257f93541f267d4f2ab1d8c090331215bf992cb7433731ce03f1",
+  "recipientProbeRun": 49385130344,
+  "voice": "sv-SE-SofieNeural",
+  "rate": "-10%",
+  "format": "audio-24khz-96kbitrate-mono-mp3",
+  "costGate": {
+    "documentedTrialCreditSEK": 2047.01,
+    "priorReservedSEK": 605.504,
+    "plannedRawSsmlCodepoints": 9075,
+    "plannedConservativeReserveSEK": 9.075,
+    "reservationState": "reserved-not-started",
+    "actualBilledSEK": null,
+    "liveBalanceVerified": false,
+    "protectionEvidenceDate": "2026-12-11",
+    "noOwnMoney": true
+  },
+  "remainingFullQuestions": 0,
+  "entries": [
+    {
+      "id": "sv-ending-full-prins",
+      "text": "Vilket slutar med samma ljud? … prins",
+      "aliases": [
+        "Vilket slutar med samma ljud? … prins"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … prins</prosody></voice></speak>",
+      "file": "sv-ending-full-prins.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "prins",
+        "sourceId": "sv-ending-20261122-182",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-prins.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-fil",
+      "text": "Vilket slutar med samma ljud? … fil",
+      "aliases": [
+        "Vilket slutar med samma ljud? … fil"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … fil</prosody></voice></speak>",
+      "file": "sv-ending-full-fil.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "fil",
+        "sourceId": "sv-ending-20261122-183",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-fil.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-trumman",
+      "text": "Vilket slutar med samma ljud? … trumman",
+      "aliases": [
+        "Vilket slutar med samma ljud? … trumman"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … trumman</prosody></voice></speak>",
+      "file": "sv-ending-full-trumman.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 200,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "trumman",
+        "sourceId": "sv-ending-20261122-184",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-trumman.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-skum",
+      "text": "Vilket slutar med samma ljud? … skum",
+      "aliases": [
+        "Vilket slutar med samma ljud? … skum"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … skum</prosody></voice></speak>",
+      "file": "sv-ending-full-skum.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "skum",
+        "sourceId": "sv-ending-20261122-185",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-skum.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-folk",
+      "text": "Vilket slutar med samma ljud? … folk",
+      "aliases": [
+        "Vilket slutar med samma ljud? … folk"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … folk</prosody></voice></speak>",
+      "file": "sv-ending-full-folk.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "folk",
+        "sourceId": "sv-ending-20261122-186",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-folk.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-fyr",
+      "text": "Vilket slutar med samma ljud? … fyr",
+      "aliases": [
+        "Vilket slutar med samma ljud? … fyr"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … fyr</prosody></voice></speak>",
+      "file": "sv-ending-full-fyr.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "fyr",
+        "sourceId": "sv-ending-20261122-187",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-fyr.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-liv",
+      "text": "Vilket slutar med samma ljud? … liv",
+      "aliases": [
+        "Vilket slutar med samma ljud? … liv"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … liv</prosody></voice></speak>",
+      "file": "sv-ending-full-liv.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "liv",
+        "sourceId": "sv-ending-20261122-188",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-liv.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-fika",
+      "text": "Vilket slutar med samma ljud? … fika",
+      "aliases": [
+        "Vilket slutar med samma ljud? … fika"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … fika</prosody></voice></speak>",
+      "file": "sv-ending-full-fika.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "fika",
+        "sourceId": "sv-ending-20261122-190",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-fika.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-pirat",
+      "text": "Vilket slutar med samma ljud? … pirat",
+      "aliases": [
+        "Vilket slutar med samma ljud? … pirat"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … pirat</prosody></voice></speak>",
+      "file": "sv-ending-full-pirat.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "pirat",
+        "sourceId": "sv-ending-20261122-191",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-pirat.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-adress",
+      "text": "Vilket slutar med samma ljud? … adress",
+      "aliases": [
+        "Vilket slutar med samma ljud? … adress"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … adress</prosody></voice></speak>",
+      "file": "sv-ending-full-adress.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 199,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "adress",
+        "sourceId": "sv-ending-20261122-192",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-adress.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-sjal",
+      "text": "Vilket slutar med samma ljud? … sjal",
+      "aliases": [
+        "Vilket slutar med samma ljud? … sjal"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … sjal</prosody></voice></speak>",
+      "file": "sv-ending-full-sjal.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "sjal",
+        "sourceId": "sv-ending-20261122-193",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-sjal.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-korven",
+      "text": "Vilket slutar med samma ljud? … korven",
+      "aliases": [
+        "Vilket slutar med samma ljud? … korven"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … korven</prosody></voice></speak>",
+      "file": "sv-ending-full-korven.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 199,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "korven",
+        "sourceId": "sv-ending-20261122-194",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-korven.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-kraem",
+      "text": "Vilket slutar med samma ljud? … kräm",
+      "aliases": [
+        "Vilket slutar med samma ljud? … kräm"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … kräm</prosody></voice></speak>",
+      "file": "sv-ending-full-kraem.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "kräm",
+        "sourceId": "sv-ending-20261122-195",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-kraem.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-bank",
+      "text": "Vilket slutar med samma ljud? … bank",
+      "aliases": [
+        "Vilket slutar med samma ljud? … bank"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … bank</prosody></voice></speak>",
+      "file": "sv-ending-full-bank.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "bank",
+        "sourceId": "sv-ending-20261122-196",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-bank.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-saar",
+      "text": "Vilket slutar med samma ljud? … sår",
+      "aliases": [
+        "Vilket slutar med samma ljud? … sår"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … sår</prosody></voice></speak>",
+      "file": "sv-ending-full-saar.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "sår",
+        "sourceId": "sv-ending-20261122-197",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-saar.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-tjuv",
+      "text": "Vilket slutar med samma ljud? … tjuv",
+      "aliases": [
+        "Vilket slutar med samma ljud? … tjuv"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … tjuv</prosody></voice></speak>",
+      "file": "sv-ending-full-tjuv.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "tjuv",
+        "sourceId": "sv-ending-20261122-198",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-tjuv.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-rygg",
+      "text": "Vilket slutar med samma ljud? … rygg",
+      "aliases": [
+        "Vilket slutar med samma ljud? … rygg"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … rygg</prosody></voice></speak>",
+      "file": "sv-ending-full-rygg.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "rygg",
+        "sourceId": "sv-ending-20261122-199",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-rygg.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-lista",
+      "text": "Vilket slutar med samma ljud? … lista",
+      "aliases": [
+        "Vilket slutar med samma ljud? … lista"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … lista</prosody></voice></speak>",
+      "file": "sv-ending-full-lista.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "lista",
+        "sourceId": "sv-ending-20261122-200",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-lista.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-bil",
+      "text": "Vilket slutar med samma ljud? … bil",
+      "aliases": [
+        "Vilket slutar med samma ljud? … bil"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … bil</prosody></voice></speak>",
+      "file": "sv-ending-full-bil.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "bil",
+        "sourceId": "sv-ending-20261117-001",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-bil.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-stol",
+      "text": "Vilket slutar med samma ljud? … stol",
+      "aliases": [
+        "Vilket slutar med samma ljud? … stol"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … stol</prosody></voice></speak>",
+      "file": "sv-ending-full-stol.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "stol",
+        "sourceId": "sv-ending-20261117-002",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-stol.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-skaal",
+      "text": "Vilket slutar med samma ljud? … skål",
+      "aliases": [
+        "Vilket slutar med samma ljud? … skål"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … skål</prosody></voice></speak>",
+      "file": "sv-ending-full-skaal.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "skål",
+        "sourceId": "sv-ending-20261117-003",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-skaal.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-cykel",
+      "text": "Vilket slutar med samma ljud? … cykel",
+      "aliases": [
+        "Vilket slutar med samma ljud? … cykel"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … cykel</prosody></voice></speak>",
+      "file": "sv-ending-full-cykel.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "cykel",
+        "sourceId": "sv-ending-20261117-004",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-cykel.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-gris",
+      "text": "Vilket slutar med samma ljud? … gris",
+      "aliases": [
+        "Vilket slutar med samma ljud? … gris"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … gris</prosody></voice></speak>",
+      "file": "sv-ending-full-gris.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "gris",
+        "sourceId": "sv-ending-20261117-005",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-gris.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-ris",
+      "text": "Vilket slutar med samma ljud? … ris",
+      "aliases": [
+        "Vilket slutar med samma ljud? … ris"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … ris</prosody></voice></speak>",
+      "file": "sv-ending-full-ris.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "ris",
+        "sourceId": "sv-ending-20261117-006",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-ris.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-mus",
+      "text": "Vilket slutar med samma ljud? … mus",
+      "aliases": [
+        "Vilket slutar med samma ljud? … mus"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … mus</prosody></voice></speak>",
+      "file": "sv-ending-full-mus.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "mus",
+        "sourceId": "sv-ending-20261117-007",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-mus.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-fot",
+      "text": "Vilket slutar med samma ljud? … fot",
+      "aliases": [
+        "Vilket slutar med samma ljud? … fot"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … fot</prosody></voice></speak>",
+      "file": "sv-ending-full-fot.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "fot",
+        "sourceId": "sv-ending-20261117-008",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-fot.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-ost",
+      "text": "Vilket slutar med samma ljud? … ost",
+      "aliases": [
+        "Vilket slutar med samma ljud? … ost"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … ost</prosody></voice></speak>",
+      "file": "sv-ending-full-ost.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "ost",
+        "sourceId": "sv-ending-20261117-009",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-ost.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-katt",
+      "text": "Vilket slutar med samma ljud? … katt",
+      "aliases": [
+        "Vilket slutar med samma ljud? … katt"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … katt</prosody></voice></speak>",
+      "file": "sv-ending-full-katt.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "katt",
+        "sourceId": "sv-ending-20261117-010",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-katt.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-fisk",
+      "text": "Vilket slutar med samma ljud? … fisk",
+      "aliases": [
+        "Vilket slutar med samma ljud? … fisk"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … fisk</prosody></voice></speak>",
+      "file": "sv-ending-full-fisk.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "fisk",
+        "sourceId": "sv-ending-20261117-011",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-fisk.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-mask",
+      "text": "Vilket slutar med samma ljud? … mask",
+      "aliases": [
+        "Vilket slutar med samma ljud? … mask"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … mask</prosody></voice></speak>",
+      "file": "sv-ending-full-mask.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "mask",
+        "sourceId": "sv-ending-20261117-012",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-mask.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-bok",
+      "text": "Vilket slutar med samma ljud? … bok",
+      "aliases": [
+        "Vilket slutar med samma ljud? … bok"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … bok</prosody></voice></speak>",
+      "file": "sv-ending-full-bok.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "bok",
+        "sourceId": "sv-ending-20261117-013",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-bok.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-duva",
+      "text": "Vilket slutar med samma ljud? … duva",
+      "aliases": [
+        "Vilket slutar med samma ljud? … duva"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … duva</prosody></voice></speak>",
+      "file": "sv-ending-full-duva.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "duva",
+        "sourceId": "sv-ending-20261117-014",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-duva.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-paeron",
+      "text": "Vilket slutar med samma ljud? … päron",
+      "aliases": [
+        "Vilket slutar med samma ljud? … päron"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … päron</prosody></voice></speak>",
+      "file": "sv-ending-full-paeron.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "päron",
+        "sourceId": "sv-ending-20261117-015",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-paeron.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-citron",
+      "text": "Vilket slutar med samma ljud? … citron",
+      "aliases": [
+        "Vilket slutar med samma ljud? … citron"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … citron</prosody></voice></speak>",
+      "file": "sv-ending-full-citron.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 199,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "citron",
+        "sourceId": "sv-ending-20261117-016",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-citron.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-melon",
+      "text": "Vilket slutar med samma ljud? … melon",
+      "aliases": [
+        "Vilket slutar med samma ljud? … melon"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … melon</prosody></voice></speak>",
+      "file": "sv-ending-full-melon.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "melon",
+        "sourceId": "sv-ending-20261117-017",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-melon.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-lejon",
+      "text": "Vilket slutar med samma ljud? … lejon",
+      "aliases": [
+        "Vilket slutar med samma ljud? … lejon"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … lejon</prosody></voice></speak>",
+      "file": "sv-ending-full-lejon.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "lejon",
+        "sourceId": "sv-ending-20261117-018",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-lejon.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-raev",
+      "text": "Vilket slutar med samma ljud? … räv",
+      "aliases": [
+        "Vilket slutar med samma ljud? … räv"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … räv</prosody></voice></speak>",
+      "file": "sv-ending-full-raev.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "räv",
+        "sourceId": "sv-ending-20261117-019",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-raev.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-loev",
+      "text": "Vilket slutar med samma ljud? … löv",
+      "aliases": [
+        "Vilket slutar med samma ljud? … löv"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … löv</prosody></voice></speak>",
+      "file": "sv-ending-full-loev.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "löv",
+        "sourceId": "sv-ending-20261117-020",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-loev.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-groda",
+      "text": "Vilket slutar med samma ljud? … groda",
+      "aliases": [
+        "Vilket slutar med samma ljud? … groda"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … groda</prosody></voice></speak>",
+      "file": "sv-ending-full-groda.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "groda",
+        "sourceId": "sv-ending-20261117-021",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-groda.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-myra",
+      "text": "Vilket slutar med samma ljud? … myra",
+      "aliases": [
+        "Vilket slutar med samma ljud? … myra"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … myra</prosody></voice></speak>",
+      "file": "sv-ending-full-myra.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "myra",
+        "sourceId": "sv-ending-20261117-022",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-myra.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-panda",
+      "text": "Vilket slutar med samma ljud? … panda",
+      "aliases": [
+        "Vilket slutar med samma ljud? … panda"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … panda</prosody></voice></speak>",
+      "file": "sv-ending-full-panda.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "panda",
+        "sourceId": "sv-ending-20261117-023",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-panda.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-sko",
+      "text": "Vilket slutar med samma ljud? … sko",
+      "aliases": [
+        "Vilket slutar med samma ljud? … sko"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … sko</prosody></voice></speak>",
+      "file": "sv-ending-full-sko.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 196,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "sko",
+        "sourceId": "sv-ending-20261117-024",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-sko.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-svan",
+      "text": "Vilket slutar med samma ljud? … svan",
+      "aliases": [
+        "Vilket slutar med samma ljud? … svan"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … svan</prosody></voice></speak>",
+      "file": "sv-ending-full-svan.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 197,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "svan",
+        "sourceId": "sv-ending-20261117-025",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-svan.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-banan",
+      "text": "Vilket slutar med samma ljud? … banan",
+      "aliases": [
+        "Vilket slutar med samma ljud? … banan"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … banan</prosody></voice></speak>",
+      "file": "sv-ending-full-banan.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 198,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "banan",
+        "sourceId": "sv-ending-20261117-026",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-banan.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-persikan",
+      "text": "Vilket slutar med samma ljud? … persikan",
+      "aliases": [
+        "Vilket slutar med samma ljud? … persikan"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … persikan</prosody></voice></speak>",
+      "file": "sv-ending-full-persikan.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 201,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "persikan",
+        "sourceId": "sv-ending-20261127-replacement-154",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-persikan.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-ending-full-nyckeln",
+      "text": "Vilket slutar med samma ljud? … nyckeln",
+      "aliases": [
+        "Vilket slutar med samma ljud? … nyckeln"
+      ],
+      "roles": [
+        "ending-full-question"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket slutar med samma ljud? … nyckeln</prosody></voice></speak>",
+      "file": "sv-ending-full-nyckeln.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "conservativeRawSsmlCodepoints": 200,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "ending",
+        "semanticKey": "nyckeln",
+        "sourceId": "sv-ending-20261127-replacement-164",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/ending/sv-ending-full-nyckeln.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    }
+  ]
+}
