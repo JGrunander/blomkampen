@@ -14,6 +14,37 @@ function normalizeReason(message, roots = []) {
   return starts.length ? reason.slice(0, Math.min(...starts)).trim() : reason;
 }
 
+function diagnosticSignature(reason) {
+  const text = String(reason || '')
+    .replace(/\n\nCall log:[\s\S]*$/i, '')
+    .replace(/\n\n\s*\d+\s*\|[\s\S]*$/i, '')
+    .trim();
+  if (!text || /^Test timeout of \d+ms exceeded\.?$/i.test(text)) return '';
+  const firstLine = text.split('\n')[0]
+    .replace(/resolved to \d+ elements/i, 'resolved to multiple elements')
+    .replace(/timeout of \d+ms/i, 'timeout')
+    .trim();
+  if (/strict mode violation/i.test(firstLine)) return firstLine;
+  const details = text.split('\n').slice(1)
+    .map(line => line.trim())
+    .filter(line => /^(Locator|Expected|Received):/i.test(line))
+    .map(line => line.replace(/Timeout:\s*\d+ms/i, 'Timeout'));
+  return [firstLine, ...details].join('\n');
+}
+
+function comparableResult(value) {
+  return {
+    expectedStatus: value.expectedStatus,
+    attempts: value.attempts.map(attempt => {
+      if (!['failed', 'timedOut', 'interrupted'].includes(attempt.status)) return attempt;
+      return {
+        status: 'failed',
+        reasons: [...new Set(attempt.reasons.map(diagnosticSignature).filter(Boolean))].sort(),
+      };
+    }),
+  };
+}
+
 function inventory(reportPath, roots = []) {
   const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
   assert(report && Array.isArray(report.suites), 'Invalid Playwright JSON report');
@@ -96,7 +127,7 @@ function compare(base, candidate) {
       priorities.P2++;
       continue;
     }
-    if (JSON.stringify(old) === JSON.stringify(current)) {
+    if (JSON.stringify(comparableResult(old)) === JSON.stringify(comparableResult(current))) {
       if (hasFailure(current)) {
         findings.push({priority: 'P4', problem: 'identical baseline browser failure', key: identity, result: current});
         priorities.P4++;
@@ -146,10 +177,29 @@ function selfTest() {
   assert.equal(compare(new Map(), result(pass)).blocking, false);
   assert.equal(compare(result(fail), result(pass)).resolved.length, 1);
   assert.equal(normalizeReason('/tmp/a/file.ts:1\n\nIgnored nodes: x', ['/tmp/a']), 'file.ts:1');
-  console.log('8 browser priority assertions passed');
+  const strictBase = {expectedStatus: 'passed', attempts: [{status: 'failed', reasons: [
+    "Error: locator.click: Error: strict mode violation: locator('.trigger') resolved to 2 elements:\nold suggestion\n\nCall log:\n  - waiting",
+  ]}]};
+  const strictCandidate = {expectedStatus: 'passed', attempts: [{status: 'failed', reasons: [
+    "Error: locator.click: Error: strict mode violation: locator('.trigger') resolved to 3 elements:\nnew suggestion\n\nCall log:\n  - waiting",
+  ]}]};
+  assert.equal(compare(result(strictBase), result(strictCandidate)).priorities.P4, 1);
+  const timeoutCandidate = {expectedStatus: 'passed', attempts: [{status: 'timedOut', reasons: [
+    "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('same')\nExpected: visible\nError: element(s) not found\n\nCall log:\n  - Test ended.",
+    'Test timeout of 30000ms exceeded.',
+  ]}]};
+  const failedBase = {expectedStatus: 'passed', attempts: [{status: 'failed', reasons: [
+    "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('same')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - waiting",
+  ]}]};
+  assert.equal(compare(result(failedBase), result(timeoutCandidate)).priorities.P4, 1);
+  const changedLocator = {expectedStatus: 'passed', attempts: [{status: 'failed', reasons: [
+    "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('different')\nExpected: visible\nError: element(s) not found",
+  ]}]};
+  assert.equal(compare(result(failedBase), result(changedLocator)).priorities.P2, 1);
+  console.log('11 browser priority assertions passed');
 }
 
-module.exports = {compare, inventory, normalizeReason};
+module.exports = {compare, diagnosticSignature, inventory, normalizeReason};
 if (require.main === module) {
   if (process.argv.length === 2) selfTest();
   else run(process.argv.slice(2));
