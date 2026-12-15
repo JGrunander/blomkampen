@@ -5,7 +5,7 @@ import { Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { reviewedSwedishBeginnerBanks, reviewedSwedishBeginnerIds, beginnerTaskId } from "@/content/beginnerSwedishReviewed";
 import { reviewedEnglishBeginnerBanks, beginnerEnglishTaskId } from "@/content/beginnerEnglishReviewed";
-import { beginnerPrefilledIndex, beginnerRevealedPositions, beginnerRoundLetters, beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
+import { beginnerPrefilledIndex, beginnerRevealedPositions, beginnerRoundLetters, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
 import { activeBeginnerLevels, newBeginnerSession, beginnerCurrent, beginnerAdvance, type BeginnerSession } from "@/content/beginnerSession";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
@@ -56,9 +56,8 @@ function BeginnerSoundPlaySession({
   const current = banks && session ? beginnerCurrent(session,banks) : undefined;
   const english = language === "en";
   const title = english ? "Blomkampen beginner" : "Blomkampen nybörjare";
-  const roundChoices = (word: string, round = current): readonly string[] =>
-    language === "sv" ? beginnerRoundLetters(word, "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ")
-      : round ? [...beginnerVisibleKeys(round)] : [];
+  const roundChoices = (word: string): readonly string[] =>
+    beginnerRoundLetters(word, english ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ");
   const answer = current?.word ?? "";
   const [roundLetters, setRoundLetters] = useState<readonly string[]>(() => answer ? roundChoices(answer) : []);
   const revealedPositions = useMemo(
@@ -97,7 +96,7 @@ function BeginnerSoundPlaySession({
       const upcoming = beginnerAdvance(session, banks, nextLevel);
       const round = beginnerCurrent(upcoming, banks);
       setSession(upcoming);
-      setRoundLetters(roundChoices(round.word, round));
+      setRoundLetters(roundChoices(round.word));
     }
     setGuessHistory([]);
   };
@@ -189,7 +188,7 @@ function BeginnerSoundPlaySession({
 
   const hear = useCallback(() => playText(current?.clue ?? "", english ? "The clue could not be read aloud. Read the text and try again." : "Ledtråden kunde inte läsas upp. Läs texten och försök igen."), [current, playText, english]);
   const hearAnswer = () => {
-    if (won) playText(answer, english ? "The word could not be read aloud. Try again." : "Ordet kunde inte läsas upp. Försök igen.");
+    if (won) playText(english ? (current?.spokenAnswer ?? answer.toLocaleLowerCase("en")) : answer, english ? "The word could not be read aloud. Try again." : "Ordet kunde inte läsas upp. Försök igen.");
   };
 
   // A new word should speak automatically. Changing mute preferences must
