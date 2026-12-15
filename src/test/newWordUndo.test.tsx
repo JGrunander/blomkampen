@@ -48,7 +48,7 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
       ? screen.getAllByRole('button', { name: /^[A-ZÅÄÖ]$/u }).map(button => button.getAttribute('aria-label')!)
         .find(letter => !old.includes(letter))!
       : 'Z';
-    const distractor = () => screen.getByRole('button', { name: wrongKey, exact: true });
+    const distractor = () => screen.getByRole('button', { name: wrongKey });
     press(wrongKey);
     const letters = screen.getByTestId('round').textContent;
     const errors = screen.getByTestId('errors').textContent;
