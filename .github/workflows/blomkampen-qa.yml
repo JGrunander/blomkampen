@@ -290,10 +290,16 @@ jobs:
           path: ${{ runner.temp }}/regression-base/vitest-report.json
           if-no-files-found: warn
 
-  full-browser:
+  full-browser-shard:
+    name: full-browser-shard (${{ matrix.shard }}/4)
     needs: full-regression
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -313,16 +319,32 @@ jobs:
       - name: Install Chromium for end-to-end tests
         run: npx playwright install --with-deps chromium
 
-      - name: Run complete browser end-to-end suite
-        run: npm run test:e2e -- --workers=4
+      - name: List browser tests assigned to this shard
+        run: npm run test:e2e -- --list --shard=${{ matrix.shard }}/4
+
+      - name: Run complete browser end-to-end shard
+        run: npm run test:e2e -- --workers=2 --shard=${{ matrix.shard }}/4
 
       - name: Upload browser failure reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: blomkampen-full-playwright-report
+          name: blomkampen-full-playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
           if-no-files-found: ignore
 
+  full-browser:
+    needs: [full-regression, full-browser-shard]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all four browser shards and unit regression to succeed
+        env:
+          UNIT_RESULT: ${{ needs.full-regression.result }}
+          BROWSER_RESULT: ${{ needs.full-browser-shard.result }}
+        run: |
+          test "$UNIT_RESULT" = success
+          test "$BROWSER_RESULT" = success
