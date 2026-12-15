@@ -111,7 +111,7 @@ import { reviewedEnglishBeginnerBanks } from "../content/beginnerEnglishReviewed
 describe("Partial reviewed beginner registration",()=>{
  it("uses the actual English Easy bank without exposing empty later levels",()=>{
   const banks=reviewedEnglishBeginnerBanks;
-  expect(activeBeginnerLevels(banks)).toEqual(["easy"]);
+  expect(activeBeginnerLevels(banks)).toEqual(["easy","medium"]);
   let state=newBeginnerSession(banks,()=>0.17);
   const seen=new Set<string>();
   for(let n=0;n<150;n++){
@@ -124,7 +124,11 @@ describe("Partial reviewed beginner registration",()=>{
    state=next;
    if((n+1)%50===0){expect(seen.size).toBe(50);seen.clear();}
   }
-  expect(()=>beginnerAdvance(state,banks,"medium")).toThrow(/Inactive beginner level/);
+  const mediumState=beginnerAdvance(state,banks,"medium",()=>0.17);
+  expect(beginnerPrefilledIndex(mediumState.level)).toBe(2);
+  expect(banks.medium).toHaveLength(50);
+  expect(new Set(banks.medium.map(row=>row.word)).size).toBe(50);
+  expect(banks.medium.every(row=>row.spokenAnswer===row.word.toLowerCase())).toBe(true);
   expect(()=>beginnerAdvance(state,banks,"hard")).toThrow(/Inactive beginner level/);
  });
  it("enables complete Medium independently of unapproved Hard and preserves the Easy queue",()=>{
@@ -163,4 +167,10 @@ it("draws two Swedish distractors without replacement and preserves repeated ans
   expect([...beginnerRevealedPositions("SÅS", ["S"], beginnerPrefilledIndex("medium"))]).toEqual([2, 0]);
   expect([...beginnerRevealedPositions("SÅS", ["S"], beginnerPrefilledIndex("hard"))]).toEqual([0]);
   expect([...beginnerRevealedPositions("SÅS", ["S", "S", "Å"])]).toEqual([0, 2, 1]);
+});
+
+it("draws two English distractors from A–Z without replacing answer occurrences", () => {
+  const tiles = beginnerRoundLetters("WEB", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", () => 0.999);
+  expect(tiles).toEqual(["W", "E", "B", "Z", "Y"]);
+  expect(beginnerRoundLetters("EEL", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", () => 0)).toEqual(["E", "E", "L", "A", "B"]);
 });
