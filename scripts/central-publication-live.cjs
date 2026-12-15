@@ -4,6 +4,7 @@
 // normal PR merge; it never pushes main, bypasses branch protection or counts a deployment.
 const { createHash } = require('node:crypto');
 const { run, nextPackage } = require('./central-publication.cjs');
+const { adoptImagePackage } = require('./central-image-adoption.cjs');
 const repository = 'JGrunander/blomkampen';
 const journal = 731;
 const queueComment = 7679677087;
@@ -78,7 +79,6 @@ async function main(env=process.env) {
   }
   requireProof(env.GH_TOKEN && env.BLOMKAMPEN_PUBLICATION_TOKEN,
     'Missing BLOMKAMPEN_PUBLICATION_TOKEN; no merge attempted');
-  const plan = await run({eventPath:env.GITHUB_EVENT_PATH,repo:repository,token:env.GH_TOKEN});
   async function get(path, method='GET', body) {
     const token = method==='GET' ? env.GH_TOKEN : env.BLOMKAMPEN_PUBLICATION_TOKEN;
     const response = await fetch('https://api.github.com/repos/'+repository+path,{
@@ -89,11 +89,18 @@ async function main(env=process.env) {
     requireProof(response.ok, 'GitHub request failed ('+response.status+'); check state before retrying');
     return response.json();
   }
+  const readQueue = () => get('/issues/comments/'+queueComment).then(note=>{
+    requireProof(note.issue_url.endsWith('/issues/'+journal),'Unexpected release journal'); return note;
+  });
+  const readMain = () => get('/git/ref/heads/main').then(ref=>ref.object.sha);
+  const adoption = await adoptImagePackage({read:get, readQueue, readMain, repository,
+    writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body})});
+  console.log(JSON.stringify(adoption));
+  if (['image-adopted-awaiting-qa','image-adoption-stale'].includes(adoption.state)) return;
+  const plan = await run({eventPath:env.GITHUB_EVENT_PATH,repo:repository,token:env.GH_TOKEN});
   const result = await publishOnce({plan,enabled:true,
-    readQueue:()=>get('/issues/comments/'+queueComment).then(note=>{
-      requireProof(note.issue_url.endsWith('/issues/'+journal),'Unexpected release journal'); return note;
-    }),
-    readMain:()=>get('/git/ref/heads/main').then(ref=>ref.object.sha),
+    readQueue,
+    readMain,
     readPr:pr=>get('/pulls/'+pr),
     readLive:async()=>{const r=await fetch(liveBuild,{cache:'no-store',signal:AbortSignal.timeout(15000)});
       requireProof(r.ok,'Live build-info unavailable'); return (await r.json()).commit;},

@@ -52,7 +52,7 @@ function sameContentIds(actual, expected) {
 
 function nextPackage(queue) {
   demand(queue.schemaVersion === 1 && Array.isArray(queue.packages), 'Invalid release queue');
-  const packages = new Set(), content = new Set();
+  const packages = new Set(), content = new Map(), imageHashes = new Map();
   for (const item of queue.packages) {
     demand(typeof item.id === 'string' && item.id && !packages.has(item.id), 'Duplicate or invalid package ID');
     demand(Number.isSafeInteger(item.pr) && item.pr > 0 && sha(item.head) && sha(item.base) &&
@@ -60,8 +60,23 @@ function nextPackage(queue) {
     demand(['awaiting_qa','queued','awaiting_live','published'].includes(item.state), 'Invalid release state');
     demand(Array.isArray(item.contentIds) && item.contentIds.length, 'Package needs stable content IDs');
     for (const id of item.contentIds) {
-      demand(typeof id === 'string' && id && !content.has(id), 'Duplicate or invalid content ID');
-      content.add(id);
+      demand(typeof id === 'string' && id, 'Duplicate or invalid content ID');
+      const previous = content.get(id);
+      const image = item.materialEvidence?.find?.(row =>
+        row.kind === 'images' && row.scope === 'shared' && id === 'images:shared:' + row.id &&
+        /^[a-f0-9]{64}$/.test(row.sha256));
+      const file = image && item.integrationManifest?.kind === 'file-delta' &&
+        item.integrationManifest.files?.find?.(entry => entry.path === image.target);
+      const hashes = imageHashes.get(id) ?? new Set();
+      demand(!previous || (previous.item.state === 'published' && previous.file && file &&
+        previous.file.path === file.path && sha(file.before) && sha(file.after) &&
+        file.before === previous.file.after && file.after !== file.before && !hashes.has(image.sha256)),
+      'Duplicate or invalid content ID');
+      content.set(id, { item, file });
+      if (file) {
+        hashes.add(image.sha256);
+        imageHashes.set(id, hashes);
+      }
     }
     packages.add(item.id);
     if (item.state === 'published') {
