@@ -34,7 +34,7 @@ export function sourceSnapshot(directory, source) {
     [...new Set(git(directory, ['log', '--first-parent', '--format=', '--name-only', head])
       .split('\n').filter(Boolean).map(path => path.split('/')[0])
       .filter(root => safePrefix.test(root) && root !== '.' && root !== '..' && root !== 'docs'))];
-  return { source, directory, head, prefixes: roots.length ? roots : ['material-inbox'], approvals, archives };
+  return { source, directory, head, prefixes: roots.length ? roots : ['material-inbox'], approvals, archives: source === 'images' ? [] : archives };
 }
 
 export function summarize(state, now) {
@@ -64,26 +64,28 @@ async function main() {
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
   if (process.env.GITHUB_REPOSITORY !== repository || event.repository?.full_name !== repository ||
       process.env.GITHUB_REF !== 'refs/heads/main') throw Error('Run only in the trusted main workflow');
-  const token = process.env.BLOMKAMPEN_AUDIO_TOKEN;
-  if (!token) throw Error('Missing private source/checkpoint access: configure BLOMKAMPEN_AUDIO_TOKEN');
+  const lane = process.env.MATERIAL_INTAKE_LANE;
+  if (!['images','private-audio'].includes(lane)) throw Error('Select exactly one intake lane');
   const images = resolve(process.env.GITHUB_WORKSPACE, 'game');
   const audio = resolve(process.env.GITHUB_WORKSPACE, 'private-audio');
-  if (!existsSync(join(images, '.git')) || !existsSync(join(audio, '.git'))) throw Error('Required source checkout missing');
-  // No private filenames, contents or approvals are printed to the public log.
-  const storage = githubCheckpointStorage(token);
-  const imageSource = sourceSnapshot(images, 'images');
-  const result = await scan({ storage, sources: [imageSource, sourceSnapshot(audio, 'private-audio')] });
+  const imageOnly = lane === 'images';
+  const directory = imageOnly ? images : audio;
+  const checkpointToken = imageOnly ? process.env.GITHUB_TOKEN : process.env.BLOMKAMPEN_CHECKPOINT_TOKEN;
+  if (!checkpointToken) throw Error('Missing scoped checkpoint access');
+  if (!existsSync(join(directory, '.git'))) throw Error('Required source checkout missing');
+  const storage = githubCheckpointStorage(checkpointToken, globalThis.fetch, imageOnly);
+  const source = sourceSnapshot(directory, lane);
+  const result = await scan({ storage, sources: [source] });
   console.log(JSON.stringify(result));
   if (result.failedSources.length) process.exitCode = 1;
-  // Only public image bytes are allowed in the candidate PR. Private audio is
-  // detected and retained, never copied into the game source.
-  if (process.env.BLOMKAMPEN_PUBLICATION_TOKEN && !result.failedSources.includes('images')) {
-    const queue = githubImageQueue({token:process.env.BLOMKAMPEN_PUBLICATION_TOKEN,source:imageSource,storage});
-    const handoff = await runMaterialIntake({storage,queue,sources:[imageSource],now:Date.now()});
+  if (imageOnly && process.env.BLOMKAMPEN_PUBLICATION_TOKEN && !result.failedSources.includes('images')) {
+    const queue = githubImageQueue({token:process.env.BLOMKAMPEN_PUBLICATION_TOKEN,source,storage});
+    const handoff = await runMaterialIntake({storage,queue,sources:[source],now:Date.now()});
     console.log(JSON.stringify({imageHandoff:handoff.status}));
-  } else console.log(JSON.stringify({imageHandoff:'not-enabled-or-source-unavailable'}));
+  } else if (imageOnly) console.log(JSON.stringify({imageHandoff:'not-enabled-or-source-unavailable'}));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch(() => { console.error('Material scan failed; private checkpoint unchanged or must be re-read before retry. Check source access and manifest format.'); process.exitCode = 1; });
 }
+
 

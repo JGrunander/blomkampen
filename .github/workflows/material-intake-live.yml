@@ -10,25 +10,68 @@ on:
     types: [blomkampen-source-upload]
   schedule:
     - cron: '46 * * * *'
-concurrency:
-  group: blomkampen-material-intake
-  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
-  scan:
+  images:
     if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: blomkampen-material-intake-images
+      cancel-in-progress: false
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Require scoped private source and checkpoint access
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: game
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record public image uploads independently
+        run: node game/scripts/material-intake-live.mjs
+        env:
+          MATERIAL_INTAKE_LANE: images
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Allow five-minute upload coalescing
+        if: github.event_name == 'push' || github.event_name == 'repository_dispatch'
+        run: sleep 300
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: github.event_name == 'push' || github.event_name == 'repository_dispatch'
+        with:
+          path: game
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Ensure media decoder is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+            sudo apt-get "${sources[@]}" -o Acquire::Retries=2 update
+            sudo apt-get "${sources[@]}" -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg
+          fi
+      - name: Reconcile and prepare approved image candidate
+        run: node game/scripts/material-intake-live.mjs
+        env:
+          MATERIAL_INTAKE_LANE: images
+          GITHUB_TOKEN: ${{ github.token }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
+  private-audio:
+    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main' && github.event_name != 'push'
+    concurrency:
+      group: blomkampen-material-intake-private
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Require independent private source and checkpoint access
         env:
           BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
+          BLOMKAMPEN_CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
         run: |
-          if [ -z "$BLOMKAMPEN_AUDIO_TOKEN" ]; then
-            echo "::error::Configure BLOMKAMPEN_AUDIO_TOKEN for blomkampen-audio contents read/write"
-            exit 1
-          fi
+          test -n "$BLOMKAMPEN_AUDIO_TOKEN" || { echo '::error::Private source read token missing'; exit 1; }
+          test -n "$BLOMKAMPEN_CHECKPOINT_TOKEN" || { echo '::error::Separate private checkpoint write token missing'; exit 1; }
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: game
@@ -50,33 +93,8 @@ jobs:
             sudo apt-get "${sources[@]}" -o Acquire::Retries=2 update
             sudo apt-get "${sources[@]}" -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg
           fi
-      - name: Include uploaded materials in durable private checkpoint
+      - name: Record private uploads without publishing source data
         run: node game/scripts/material-intake-live.mjs
         env:
-          BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
-          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
-      - name: Allow five-minute upload coalescing
-        if: github.event_name == 'push' || github.event_name == 'repository_dispatch'
-        run: sleep 300
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        if: github.event_name == 'push' || github.event_name == 'repository_dispatch'
-        with:
-          path: game
-          ref: main
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        if: github.event_name == 'push' || github.event_name == 'repository_dispatch'
-        with:
-          repository: JGrunander/blomkampen-audio
-          path: private-audio
-          ref: main
-          fetch-depth: 0
-          token: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
-          persist-credentials: false
-      - name: Reconcile the accumulated material
-        if: github.event_name == 'push' || github.event_name == 'repository_dispatch'
-        run: node game/scripts/material-intake-live.mjs
-        env:
-          BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
-          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
+          MATERIAL_INTAKE_LANE: private-audio
+          BLOMKAMPEN_CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}

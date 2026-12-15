@@ -216,9 +216,28 @@ export async function acknowledgeHandoff(storage, receipt, now) {
   });
 }
 
-export function githubCheckpointStorage(token, request = globalThis.fetch) {
-  if (!token) throw Error('Private checkpoint access unavailable');
-  const [owner, name] = privateRepository.split('/');
+export function githubCheckpointStorage(token, request = globalThis.fetch, imageOnly = false) {
+  if (!token) throw Error('Checkpoint access unavailable');
+  const repositoryName = imageOnly ? 'JGrunander/blomkampen' : privateRepository;
+  const branchName = imageOnly ? 'material-intake-image-checkpoint' : checkpointBranch;
+  const [owner, name] = repositoryName.split('/');
+  const privateExpected = !imageOnly;
+  function validateScope(bytes) {
+    if (!imageOnly || bytes === null) return;
+    const state = JSON.parse(bytes);
+    // Never use the public checkpoint for private sources, even accidentally.
+    const imagePath = p => typeof p === 'string' && p.startsWith('material-inbox/images/');
+    const material = row => row.kind === 'images' && row.scope === 'shared' &&
+      /^src\/assets\/bornholmslek\/bildbank\/spraklekar-[a-z0-9-]+\.webp$/.test(row.target);
+    const batch = b => b && Array.isArray(b.materials) && b.materials.every(material);
+    if (state.version !== 1 || Object.keys(state.checkpoints ?? {}).some(k => k !== 'images') ||
+      Object.keys(state.sourceFailures ?? {}).some(k => k !== 'images') || Object.keys(state.archives ?? {}).length ||
+      Object.values(state.records ?? {}).some(row => row.source !== 'images' || !imagePath(row.path) || !material(row)) ||
+      Object.values(state.rejected ?? {}).some(row => row.source !== 'images' || !imagePath(row.path)) ||
+      (state.handoff && !batch(state.handoff)) || Object.values(state.deferredHandoffs ?? {}).some(row => !batch(row.batch))) {
+      throw Error('Image checkpoint cannot contain private or out-of-scope material');
+    }
+  }
   let verifiedHead;
   async function graphql(query, variables) {
     const result = await request('https://api.github.com/graphql', {
@@ -229,8 +248,8 @@ export function githubCheckpointStorage(token, request = globalThis.fetch) {
     if (!result.ok) throw Error('Private checkpoint request failed: HTTP ' + result.status);
     const body = await result.json();
     if (body.errors?.length) throw Error('Private checkpoint request rejected; re-read before retry');
-    if (body.data?.repository && !body.data.repository.isPrivate) {
-      throw Error('Checkpoint storage must remain private');
+    if (body.data?.repository && body.data.repository.isPrivate !== privateExpected) {
+      throw Error(imageOnly ? 'Image checkpoint repository must be public' : 'Checkpoint storage must remain private');
     }
     return body.data;
   }
@@ -239,19 +258,20 @@ export function githubCheckpointStorage(token, request = globalThis.fetch) {
       verifiedHead = undefined;
       const { repository } = await graphql(`query($owner:String!,$name:String!,$ref:String!) {
         repository(owner:$owner,name:$name) { isPrivate ref(qualifiedName:$ref) { target { oid } } }
-      }`, { owner, name, ref: 'refs/heads/' + checkpointBranch });
-      if (repository?.isPrivate !== true || !exactSha.test(repository.ref?.target?.oid)) {
-        throw Error('Approved private checkpoint branch does not exist');
+      }`, { owner, name, ref: 'refs/heads/' + branchName });
+      if (repository?.isPrivate !== privateExpected || !exactSha.test(repository.ref?.target?.oid)) {
+        throw Error('Approved checkpoint branch does not exist');
       }
       const head = repository.ref.target.oid;
       const pinned = await graphql(`query($owner:String!,$name:String!,$file:String!) {
         repository(owner:$owner,name:$name) { isPrivate object(expression:$file) { ... on Blob { text isTruncated } } }
       }`, { owner, name, file: head + ':' + checkpointPath });
-      if (pinned.repository?.isPrivate !== true || pinned.repository.object?.isTruncated) {
+      if (pinned.repository?.isPrivate !== privateExpected || pinned.repository.object?.isTruncated) {
         throw Error('Could not read the complete private checkpoint');
       }
       const object = pinned.repository.object;
       if (object && typeof object.text !== 'string') throw Error('Checkpoint path is not a text blob');
+      validateScope(object?.text ?? null);
       verifiedHead = head;
       return { head, bytes: object?.text ?? null };
     },
@@ -259,11 +279,12 @@ export function githubCheckpointStorage(token, request = globalThis.fetch) {
       if (!exactSha.test(expectedHead) || verifiedHead !== expectedHead) {
         throw Error('Read the verified private checkpoint before writing');
       }
+      validateScope(bytes);
       verifiedHead = undefined;
       const { createCommitOnBranch } = await graphql(`mutation($input:CreateCommitOnBranchInput!) {
         createCommitOnBranch(input:$input) { commit { oid } }
       }`, { input: {
-        branch: { repositoryNameWithOwner: privateRepository, branchName: checkpointBranch },
+        branch: { repositoryNameWithOwner: repositoryName, branchName },
         expectedHeadOid: expectedHead,
         message: { headline: 'Record material intake checkpoint' },
         fileChanges: { additions: [{ path: checkpointPath, contents: Buffer.from(bytes).toString('base64') }] },
@@ -272,3 +293,4 @@ export function githubCheckpointStorage(token, request = globalThis.fetch) {
     },
   };
 }
+

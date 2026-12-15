@@ -44,3 +44,31 @@ test('private source records previously uploaded root archives with no approval,
   assert.equal(result.ready,0);
   assert.doesNotMatch(JSON.stringify(result),/Azure|ElevenLabs/);
 });
+
+
+test('public image checkpoint cannot accept any private source or audio material', async () => {
+  const { githubCheckpointStorage } = await import('./material-intake-checkpoint.mjs');
+  let writes = 0;
+  const request = async (_url, options) => {
+    const {variables} = JSON.parse(options.body);
+    let data;
+    if (variables.ref) {
+      assert.equal(variables.name, 'blomkampen');
+      assert.equal(variables.ref,'refs/heads/material-intake-image-checkpoint');
+      data={repository:{isPrivate:false,ref:{target:{oid:'a'.repeat(40)}}}};
+    } else if(variables.file){data={repository:{isPrivate:false,object:null}};}
+    else {writes++; assert.equal(variables.input.branch.repositoryNameWithOwner,'JGrunander/blomkampen');data={createCommitOnBranch:{commit:{oid:'b'.repeat(40)}}};}
+    return {ok:true,json:async()=>({data})};
+  };
+  const s = githubCheckpointStorage('fake', request, true);
+  await s.read();
+  for(const payload of [
+    {version:1,checkpoints:{'private-audio':'a'.repeat(40)},records:{},rejected:{}},
+    {version:1,checkpoints:{},records:{one:{kind:'speech',source:'private-audio'}},rejected:{}},
+    {version:1,checkpoints:{},records:{},rejected:{},archives:{one:{path:'private.zip'}}},
+    {version:1,checkpoints:{},records:{},rejected:{one:{source:'private-audio',path:'x.mp3'}}},
+  ]) await assert.rejects(()=>s.write('a'.repeat(40),JSON.stringify(payload)),/Image checkpoint cannot/);
+  assert.equal(writes,0);
+  await s.write('a'.repeat(40),JSON.stringify({version:1,checkpoints:{images:'a'.repeat(40)},records:{},rejected:{}}));
+  assert.equal(writes,1);
+});
