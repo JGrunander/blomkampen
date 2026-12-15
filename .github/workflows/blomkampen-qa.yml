@@ -192,9 +192,8 @@ jobs:
 
   full-regression:
     needs: risk-classification
-    if: needs.risk-classification.outputs.level != '1' && needs.risk-classification.outputs.level != '2'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -208,25 +207,46 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit tests
+      - name: Validate candidate content (P1)
+        run: npm run content:build
+
+      - name: Run unit tests and retain complete report
         id: candidate-unit
-        continue-on-error: true
-        run: npm test -- --reporter=json --outputFile=vitest-report.json
+        run: |
+          set +e
+          npm test -- --reporter=json --outputFile=vitest-report.json
+          status=$?
+          set -e
+          test "$status" -le 1
+          test -s vitest-report.json
+
+      - name: Resolve comparison base
+        id: baseline
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-${PUSH_BEFORE:-}}"
+          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
+            git fetch --depth=2 origin "$GITHUB_SHA"
+            base=$(git rev-parse HEAD^)
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+          echo "Base $base; candidate $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check out exact PR base for regression comparison
-        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ steps.baseline.outputs.sha }}
           path: regression-base
           persist-credentials: false
 
       - name: Run identical unit tests on base
-        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
         run: |
           mv regression-base "$RUNNER_TEMP/regression-base"
           cd "$RUNNER_TEMP/regression-base"
           npm ci
+          npm run content:build
           set +e
           npm test -- --reporter=json --outputFile=vitest-report.json
           status=$?
@@ -235,16 +255,15 @@ jobs:
           test -s vitest-report.json
           node -e 'const r=require("./vitest-report.json"); console.log("Base tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
 
-      - name: Compare regression reports (block new or changed failures)
+      - name: Compare complete regression reports and classify P1–P4
         id: regression-comparison
-        if: github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
         run: |
           node -e 'const r=require("./vitest-report.json"); console.log("Candidate tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
-          node scripts/compare-vitest-reports.cjs "$RUNNER_TEMP/regression-base/vitest-report.json" vitest-report.json "$RUNNER_TEMP/regression-base" .
+          node scripts/qa-risk-level.cjs --compare "$RUNNER_TEMP/regression-base/vitest-report.json" vitest-report.json "$RUNNER_TEMP/regression-base" . qa-follow-up.json
 
 
-      - name: Enforce unit-test or verified regression gate
-        if: always() && steps.candidate-unit.outcome != 'success' && steps.regression-comparison.outcome != 'success'
+      - name: Enforce complete regression comparison
+        if: always() && steps.regression-comparison.outcome != 'success'
         run: exit 1
 
       - name: Upload complete Vitest JSON report
@@ -255,8 +274,16 @@ jobs:
           path: vitest-report.json
           if-no-files-found: error
 
+      - name: Upload prioritized follow-up queue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-qa-follow-up
+          path: qa-follow-up.json
+          if-no-files-found: warn
+
       - name: Upload base Vitest JSON report
-        if: always() && github.event_name == 'pull_request' && steps.candidate-unit.outcome == 'failure'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: blomkampen-base-vitest-report
