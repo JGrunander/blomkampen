@@ -9,7 +9,7 @@ on:
   repository_dispatch:
     types: [blomkampen-source-upload]
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '46 * * * *'
 concurrency:
   group: blomkampen-material-intake
   cancel-in-progress: false
