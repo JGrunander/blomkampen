@@ -3,6 +3,8 @@ on:
   push:
     branches: [ai/asset-delivery-coordination]
     paths:
+      - scripts/prepare-private-audio-archive.py
+      - scripts/prepare-private-audio-archive.test.py
       - scripts/material-intake.mjs
       - scripts/material-intake-checkpoint.mjs
       - scripts/material-file-manifest.mjs
@@ -36,3 +38,4 @@ jobs:
           fi
           ffmpeg -version
       - run: node --test scripts/material-intake.test.mjs scripts/stage-approved-assets.test.mjs
+      - run: python3 scripts/prepare-private-audio-archive.test.py
