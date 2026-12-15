@@ -27,3 +27,14 @@ test('raw change overwritten by the editorial source blocks',()=>{const c={entry
 test('aligned raw and authoritative source does not conflict',()=>assert.deepEqual(sourceConflicts([file()],[{entryId:entry.entryId,hint:'Ett husdjur som spinner',source:'review'}],[]),[]));
 test('launch source takes precedence',()=>assert.equal(sourceConflicts([file()],[{entryId:entry.entryId,hint:'Ett husdjur som spinner'}],[{entryId:entry.entryId,reviewed:{hint:'Different'}}])[0].source,'content/source/launch-sv-clue-revisions.json'));
 test('unshadowed raw entry remains eligible',()=>assert.deepEqual(sourceConflicts([file()],[],[]),[]));
+
+const {editorialImpact}=require('./qa-impact-plan.cjs');
+const source='content/source/existing-review/sv.json';
+const raw={...entry,conceptId:'core.cat',displayWord:'KATT'};
+const review={entryId:raw.entryId,conceptId:raw.conceptId,displayWord:raw.displayWord,hint:raw.hint,vagueHint:raw.vagueHint};
+const reviewFile={status:'M',path:source,before:JSON.stringify([review]),after:JSON.stringify([{...review,hint:'Ett husdjur som spinner'}])};
+const overlays={corrections:[{...review,source}],launch:[]};
+test('real editorial source requires effective comparison before narrowing',()=>assert.equal(editorialImpact([reviewFile],[raw],overlays).scope,'review-pending'));
+test('authoritative metadata changes require full',()=>assert.equal(editorialImpact([{...reviewFile,after:JSON.stringify([{...review,difficulty:'hard'}])}],[raw],overlays).scope,'full'));
+test('later source override prevents narrow editorial selection',()=>assert.equal(editorialImpact([reviewFile],[raw],{...overlays,launch:[review]}).scope,'full'));
+test('unknown canonical entry requires full',()=>assert.equal(editorialImpact([reviewFile],[],overlays).scope,'full'));

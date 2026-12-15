@@ -31,7 +31,7 @@ function impact(files) {
         return fallback('entry not covered by narrow native clue contract: '+b.entryId);
       if (![oldHint,oldVague,newHint,newVague].every(x=>typeof x==='string'&&x.trim()))
         return fallback('missing direct or indirect clue: '+b.entryId);
-      entries.push({id:b.entryId,language:b.language,answer:b.acceptedAnswers[0],
+      entries.push({id:b.entryId,language:b.language,conceptId:b.conceptId,answer:b.acceptedAnswers[0],
         before:{hint:oldHint,vagueHint:oldVague},after:{hint:newHint,vagueHint:newVague}});
     }
   }
@@ -84,6 +84,37 @@ function readOverlays(read) {
   return {corrections,launch};
 }
 
+const REVIEW = /^content\/source\/existing-review\/(sv|en)\.json$/;
+function editorialImpact(files,catalog,overlays) {
+  const full=reason=>({scope:'full',reason,entries:[],shards:[1,2,3,4],coverage:FULL});
+  if(!files.length||files.some(f=>f.status!=='M'||!REVIEW.test(f.path)))return full('mixed or unverified source');
+  const native=new Map(catalog.map(e=>[e.entryId,e]));
+  const launch=new Set(overlays.launch.map(e=>e.entryId));
+  const sources=new Map(overlays.corrections.map(e=>[e.entryId,e.source]));
+  const entries=[];
+  for(const f of files){
+    const lang=REVIEW.exec(f.path)[1],a=JSON.parse(f.before),b=JSON.parse(f.after);
+    if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return full('editorial structure changed');
+    for(let i=0;i<a.length;i++){
+      if(isDeepStrictEqual(a[i],b[i]))continue;
+      const {hint:oldHint,vagueHint:oldVague,...old}=a[i],{hint:newHint,vagueHint:newVague,...next}=b[i];
+      if(!isDeepStrictEqual(old,next))return full('editorial metadata or identity changed');
+      const e=native.get(next.entryId);
+      if(!e||e.language!==lang||e.exerciseType!=='vocabulary'||e.reviewStatus!=='published'||
+         e.conceptId!==next.conceptId||e.displayWord!==next.displayWord||sources.get(e.entryId)!==f.path||
+         launch.has(e.entryId)||e.requiredMediaId||e.supportClueKey||e.exercisePrompt||
+         e.acceptedAnswers?.length!==1||!/^[A-ZÅÄÖ]+$/.test(e.acceptedAnswers[0]))
+        return full('entry has unverified native source or later override: '+next.entryId);
+      if(![oldHint,oldVague,newHint,newVague].every(x=>typeof x==='string'&&x.trim()))
+        return full('missing editorial clue pair');
+      entries.push({id:e.entryId,language:lang,conceptId:e.conceptId,answer:e.acceptedAnswers[0],source:f.path,
+        before:{hint:oldHint,vagueHint:oldVague},after:{hint:newHint,vagueHint:newVague}});
+    }
+  }
+  if(!entries.length||new Set(entries.map(e=>e.id)).size!==entries.length)return full('empty or duplicate editorial targets');
+  return {scope:'review-pending',reason:'authoritative clue-only change; effective dependencies must be verified before reduced QA',entries,shards:[1,2,3,4],coverage:FULL};
+}
+
 function fromGit(base, candidate) {
   const git=(args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:30*1024*1024});
   assert(/^[a-f0-9]{40}$/.test(base)&&/^[a-f0-9]{40}$/.test(candidate),'exact commit SHA required');
@@ -94,7 +125,7 @@ function fromGit(base, candidate) {
   const files=[];
   for(let i=0;i<raw.length;i+=2){
     const status=raw[i],path=raw[i+1],f={status,path};
-    if(status==='M'&&CATALOG.test(path)){
+    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path))){
       f.before=git(['show',base+':'+path]);f.after=git(['show',candidate+':'+path]);
     }
     files.push(f);
@@ -104,7 +135,15 @@ function fromGit(base, candidate) {
     const conflicts=sourceConflicts(files,corrections,launch);
     assert(!conflicts.length,'P1: shadowed catalog edit; update the authoritative review source or align both sources: '+JSON.stringify(conflicts));
   }
-  return {...impact(files),base,candidate,files:files.map(({status,path})=>({status,path}))};
+  let plan=impact(files);
+  if(files.length&&files.every(f=>f.status==='M'&&REVIEW.test(f.path))){
+    const read=path=>git(['show',candidate+':'+path]);
+    const paths=git(['ls-tree','-r','--name-only',candidate,'src/content/catalog']).trim().split('\n').filter(p=>CATALOG.test(p));
+    const catalog=paths.flatMap(p=>JSON.parse(read(p)));
+    plan=editorialImpact(files,catalog,readOverlays(read));
+  }
+  if(plan.scope==='native-clues')plan={...plan,scope:'review-pending',reason:'raw clue-only change; effective dependencies must be verified before reduced QA',shards:[1,2,3,4],coverage:FULL};
+  return {...plan,base,candidate,files:files.map(({status,path})=>({status,path}))};
 }
 function writeOutputs(plan) {
   // Avoid Actions output-size limits; escalation is safe and explicit.
@@ -120,4 +159,4 @@ if(require.main===module){
   if(!base||!candidate)writeOutputs({scope:'full',reason:'non-PR or unspecified comparison',entries:[],shards:[1,2,3,4],coverage:FULL});
   else writeOutputs(fromGit(base,candidate));
 }
-module.exports={impact,fromGit,sourceConflicts,readOverlays};
+module.exports={impact,fromGit,sourceConflicts,readOverlays,editorialImpact,writeOutputs};

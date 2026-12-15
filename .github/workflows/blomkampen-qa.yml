@@ -86,9 +86,9 @@ jobs:
           NODE
 
       - name: Verify impact selection and fail-closed cases
-        run: node --test scripts/qa-impact-plan.test.cjs
-      - name: Plan tests from exact tested candidate
-        id: impact
+        run: node --test scripts/qa-impact-plan.test.cjs scripts/qa-effective-impact.test.cjs
+      - name: Propose tests from exact tested candidate
+        id: proposal
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
@@ -96,6 +96,33 @@ jobs:
             node scripts/qa-impact-plan.cjs "$BASE" "$(git rev-parse HEAD)"
           else
             node scripts/qa-impact-plan.cjs
+          fi
+
+      - name: Install for effective source comparison
+        if: steps.proposal.outputs.scope == 'review-pending'
+        run: npm ci
+
+      - name: Build exact base and candidate content before selecting smaller QA
+        if: steps.proposal.outputs.scope == 'review-pending'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -e
+          git worktree add --detach "$RUNNER_TEMP/qa-impact-base" "$BASE"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/qa-impact-base/node_modules"
+          (cd "$RUNNER_TEMP/qa-impact-base" && npm run content:build)
+          npm run content:build
+
+      - name: Resolve final impact scope from actual effective content
+        id: impact
+        env:
+          QA_IMPACT_PLAN: ${{ steps.proposal.outputs.plan }}
+          PROPOSAL_SCOPE: ${{ steps.proposal.outputs.scope }}
+        run: |
+          if [ "$PROPOSAL_SCOPE" = review-pending ]; then
+            node scripts/qa-effective-impact.cjs "$RUNNER_TEMP/qa-impact-base/src/content/published.json" src/content/published.json
+          else
+            node -e 'require("./scripts/qa-impact-plan.cjs").writeOutputs(JSON.parse(process.env.QA_IMPACT_PLAN))'
           fi
 
   validate-and-test:
