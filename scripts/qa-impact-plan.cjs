@@ -115,6 +115,28 @@ function editorialImpact(files,catalog,overlays) {
   return {scope:'review-pending',reason:'authoritative clue-only change; effective dependencies must be verified before reduced QA',entries,shards:[1,2,3,4],coverage:FULL};
 }
 
+const LAUNCH='content/source/launch-sv-clue-revisions.json';
+function launchImpact(files,catalog){
+  const full=reason=>({scope:'full',reason,entries:[],shards:[1,2,3,4],coverage:FULL});
+  if(files.length!==1||files[0].status!=='M'||files[0].path!==LAUNCH)return full('mixed launch source');
+  const a=JSON.parse(files[0].before),b=JSON.parse(files[0].after);
+  if(!Array.isArray(a)||!Array.isArray(b)||b.length<=a.length)return full('launch revision is not append-only');
+  const old=new Map(a.map(e=>[e.entryId,e])),next=new Map(b.map(e=>[e.entryId,e]));
+  if(old.size!==a.length||next.size!==b.length||a.some(e=>!isDeepStrictEqual(e,next.get(e.entryId))))return full('previous launch revisions changed');
+  const rows=new Map(catalog.map(e=>[e.entryId,e])),entries=[];
+  for(const r of b.filter(x=>!old.has(x.entryId))){
+    const e=rows.get(r.entryId);
+    if(!e||e.language!=='sv'||e.exerciseType!=='vocabulary'||e.reviewStatus!=='published'||
+       e.conceptId!==r.conceptId||e.displayWord!==r.displayWord||e.acceptedAnswers?.length!==1||
+       !/^[A-ZÅÄÖ]+$/.test(e.acceptedAnswers[0])||e.requiredMediaId||e.supportClueKey||e.exercisePrompt||
+       !isDeepStrictEqual(Object.keys(r).sort(),['conceptId','displayWord','entryId','previous','reviewed'])||
+       ![r.previous,r.reviewed].every(p=>p&&isDeepStrictEqual(Object.keys(p).sort(),['hint','vagueHint'])&&Object.values(p).every(x=>typeof x==='string'&&x.trim()))||
+       isDeepStrictEqual(r.previous,r.reviewed))return full('unverified launch revision '+r.entryId);
+    entries.push({id:e.entryId,language:'sv',conceptId:e.conceptId,answer:e.acceptedAnswers[0],source:LAUNCH,before:r.previous,after:r.reviewed});
+  }
+  return {scope:'review-pending',reason:'append-only reviewed Swedish launch clues; effective dependency comparison required',entries,shards:[1,2,3,4],coverage:FULL};
+}
+
 function fromGit(base, candidate) {
   const git=(args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:30*1024*1024});
   assert(/^[a-f0-9]{40}$/.test(base)&&/^[a-f0-9]{40}$/.test(candidate),'exact commit SHA required');
@@ -125,7 +147,7 @@ function fromGit(base, candidate) {
   const files=[];
   for(let i=0;i<raw.length;i+=2){
     const status=raw[i],path=raw[i+1],f={status,path};
-    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path))){
+    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path)||path===LAUNCH)){
       f.before=git(['show',base+':'+path]);f.after=git(['show',candidate+':'+path]);
     }
     files.push(f);
@@ -136,11 +158,11 @@ function fromGit(base, candidate) {
     assert(!conflicts.length,'P1: shadowed catalog edit; update the authoritative review source or align both sources: '+JSON.stringify(conflicts));
   }
   let plan=impact(files);
-  if(files.length&&files.every(f=>f.status==='M'&&REVIEW.test(f.path))){
+  if(files.length&&files.every(f=>f.status==='M'&&(REVIEW.test(f.path)||f.path===LAUNCH))){
     const read=path=>git(['show',candidate+':'+path]);
     const paths=git(['ls-tree','-r','--name-only',candidate,'src/content/catalog']).trim().split('\n').filter(p=>CATALOG.test(p));
     const catalog=paths.flatMap(p=>JSON.parse(read(p)));
-    plan=editorialImpact(files,catalog,readOverlays(read));
+    plan=files.length===1&&files[0].path===LAUNCH?launchImpact(files,catalog):editorialImpact(files,catalog,readOverlays(read));
   }
   if(plan.scope==='native-clues')plan={...plan,scope:'review-pending',reason:'raw clue-only change; effective dependencies must be verified before reduced QA',shards:[1,2,3,4],coverage:FULL};
   return {...plan,base,candidate,files:files.map(({status,path})=>({status,path}))};
@@ -159,4 +181,4 @@ if(require.main===module){
   if(!base||!candidate)writeOutputs({scope:'full',reason:'non-PR or unspecified comparison',entries:[],shards:[1,2,3,4],coverage:FULL});
   else writeOutputs(fromGit(base,candidate));
 }
-module.exports={impact,fromGit,sourceConflicts,readOverlays,editorialImpact,writeOutputs};
+module.exports={impact,fromGit,sourceConflicts,readOverlays,editorialImpact,launchImpact,writeOutputs};

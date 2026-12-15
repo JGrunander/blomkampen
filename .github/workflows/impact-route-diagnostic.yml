@@ -18,22 +18,22 @@ jobs:
           cache: npm
       - run: node --test scripts/qa-impact-plan.test.cjs scripts/qa-effective-impact.test.cjs
       - run: npm ci
-      - name: Construct real source-only diff on local fixture
+      - name: Construct real reviewed SNÖ delivery candidate locally
         id: proposal
         run: |
           base=$(git rev-parse HEAD)
           node <<'NODE'
           const fs=require('node:fs');
-          const file='content/source/existing-review/sv.json';
+          const file='content/source/launch-sv-clue-revisions.json';
           const rows=JSON.parse(fs.readFileSync(file,'utf8'));
-          const e=rows.find(x=>x.entryId==='legacy.sv.0000');
-          if(!e)throw new Error('Missing authoritative fixture');
-          e.hint='Ett husdjur med morrhår som gärna spinner.';
-          e.vagueHint='En liten jägare som ofta sover vid ett soligt fönster.';
+          // Exact already reviewed source row from #730 head 6b2050d6; no new content.
+          const e={"entryId":"legacy.sv.0146","conceptId":"core.snow","displayWord":"SNÖ","previous":{"hint":"Nederbörd som faller som flingor av iskristaller.","vagueHint":"Barnet rullar tre vita bollar och letar efter en morot till näsan."},"reviewed":{"hint":"Vita flingor av is som faller från molnen.","vagueHint":"Barnet rullar tre vita bollar och letar efter en morot till näsan."}};
+          if(rows.some(x=>x.entryId===e.entryId))throw new Error('SNÖ already present; do not duplicate');
+          rows.push(e);
           fs.writeFileSync(file,JSON.stringify(rows,null,2)+'\n');
           NODE
-          git add content/source/existing-review/sv.json
-          git -c user.name=QA -c user.email=qa@localhost commit -m 'Local source impact fixture only'
+          git add content/source/launch-sv-clue-revisions.json
+          git -c user.name=QA -c user.email=qa@localhost commit -m 'Local proof of reviewed SNÖ from PR 730'
           candidate=$(git rev-parse HEAD)
           node scripts/qa-impact-plan.cjs "$base" "$candidate"
           echo "base=$base" >> "$GITHUB_OUTPUT"

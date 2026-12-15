@@ -13,3 +13,13 @@ test('native plus actual peer dependency are both covered',()=>{const p=run();as
 test('unexpected structural change falls back',()=>assert.equal(run(old,{...next,entries:[{...next.entries[0],acceptedAnswers:['HUND']},peer]}).scope,'full'));
 test('missing effective source change falls back',()=>assert.throws(()=>run(old,old),/P1: intended clue not effective/));
 test('unrelated clue change falls back',()=>assert.equal(run(old,{...next,entries:[next.entries[0],{...peer,hint:'unexpected'}]}).scope,'full'));
+
+test('redundant explicit storage with unchanged effective meaning is verified',()=>{
+  const preserved={...peer,hintTranslations:{sv:pair}};
+  const p=effectiveImpact(plan,old,{...next,entries:[next.entries[0],preserved]},(b,e,l)=>e.hintTranslations?.[l]||hint(b,e,l),x=>x);
+  assert.equal(p.scope,'native-clues');assert.equal(p.stored[0].representationOnly,true);
+});
+test('unrelated or dormant wrong stored clue cannot narrow',()=>{
+  const wrong={...peer,hintTranslations:{sv:{hint:'wrong',vagueHint:'wrong'}}};
+  assert.equal(run(old,{...next,entries:[next.entries[0],wrong]}).scope,'full');
+});

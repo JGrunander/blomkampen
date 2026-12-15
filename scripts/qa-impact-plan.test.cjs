@@ -38,3 +38,9 @@ test('real editorial source requires effective comparison before narrowing',()=>
 test('authoritative metadata changes require full',()=>assert.equal(editorialImpact([{...reviewFile,after:JSON.stringify([{...review,difficulty:'hard'}])}],[raw],overlays).scope,'full'));
 test('later source override prevents narrow editorial selection',()=>assert.equal(editorialImpact([reviewFile],[raw],{...overlays,launch:[review]}).scope,'full'));
 test('unknown canonical entry requires full',()=>assert.equal(editorialImpact([reviewFile],[],overlays).scope,'full'));
+
+const {launchImpact}=require('./qa-impact-plan.cjs');
+const launch={entryId:raw.entryId,conceptId:raw.conceptId,displayWord:raw.displayWord,previous:{hint:raw.hint,vagueHint:raw.vagueHint},reviewed:{hint:'Ett husdjur som spinner',vagueHint:raw.vagueHint}};
+const launchFile={status:'M',path:'content/source/launch-sv-clue-revisions.json',before:'[]',after:JSON.stringify([launch])};
+test('append-only approved launch source waits for effective comparison',()=>assert.equal(launchImpact([launchFile],[raw]).scope,'review-pending'));
+test('changing historic launch record does not narrow',()=>assert.equal(launchImpact([{...launchFile,before:JSON.stringify([launch]),after:JSON.stringify([{...launch,reviewed:{...launch.reviewed,hint:'changed'}}])}],[raw]).scope,'full'));

@@ -42,13 +42,37 @@ function effectiveImpact(plan,oldBank,newBank,exerciseHint,formatHintText){
     }
   }
   if(plan.entries.some(e=>!affected.some(a=>a.id===e.id&&a.language===e.language)))return fallback('no visible native change');
-  // A changed but unused translation may affect a future path; keep full QA for
-  // raw clue deltas that do not correspond to a verified live clue dependency.
-  const affectedIDs=new Set(affected.map(a=>a.id));
-  for(const [id,e]of oldMap)if(!equal(e,newMap.get(id))&&!affectedIDs.has(id))
-    return fallback('unverified stored clue delta: '+id);
+  // Build deduplication may store an explicit translation that previously
+  // resolved through a peer (or remove one). Prove identical live meaning
+  // on both sides and exact relationship; do not ignore dormant changes.
+  const stored=[];
+  const related=(e,t,lang)=>t.id===e.entryId||t.conceptId===e.conceptId||
+    e.translationEntryIds?.[lang]===t.id||e.supportCluesFromEntryId===t.id;
+  const isEffective=(pair,live,e,lang)=>{
+    if(!pair)return true; // absent: verified by runtime resolution
+    const instruction=e.answerFormInstructions?.[lang];
+    const expected=instruction?{hint:pair.hint+'\n'+instruction,vagueHint:pair.vagueHint+'\n'+instruction}:pair;
+    return equal(expected,live);
+  };
+  for(const [id,e]of oldMap){
+    const n=newMap.get(id);
+    if((e.hint!==n.hint||e.vagueHint!==n.vagueHint)&&!plan.entries.some(t=>t.id===id))
+      return fallback('unexpected stored native clue delta: '+id);
+    if(e.hint===n.hint&&e.vagueHint===n.vagueHint&&equal(e.hintTranslations,n.hintTranslations))continue;
+    for(const lang of new Set([...Object.keys(e.hintTranslations||{}),...Object.keys(n.hintTranslations||{})])){
+      const a=e.hintTranslations?.[lang],b=n.hintTranslations?.[lang];
+      if(equal(a,b))continue;
+      if(!(byLang.get(lang)||[]).some(t=>related(e,t,lang)))return fallback('unrelated stored clue delta: '+id+'/'+lang);
+      const oldLive=exerciseHint(oldBank,e,lang),newLive=exerciseHint(newBank,n,lang);
+      if(!isEffective(a,oldLive,e,lang)||!isEffective(b,newLive,n,lang))
+        return fallback('stored clue delta not equivalent to actual runtime: '+id+'/'+lang);
+      if(!equal(oldLive,newLive)&&!affected.some(x=>x.id===id&&x.language===lang))
+        return fallback('unverified effective stored clue: '+id+'/'+lang);
+      stored.push({id,language:lang,representationOnly:equal(oldLive,newLive)});
+    }
+  }
   return {...plan,scope:'native-clues',reason:'exact effective bank comparison; all changed clue pairs mapped to source IDs',shards:[1],
-    coverage:['content:build','word-bank-qa','unit:catalog/sharedGame/runtimeHints','effective:all entries and supported languages','browser:exact changed native entries'],affected};
+    coverage:['content:build','word-bank-qa','unit:catalog/sharedGame/runtimeHints','effective:all entries and supported languages','browser:exact changed native entries'],affected,stored};
 }
 if(require.main===module){
   const [basePath,candidatePath]=process.argv.slice(2);
