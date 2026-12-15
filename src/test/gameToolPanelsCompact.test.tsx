@@ -12,7 +12,7 @@ it('uses the compact height only on collapsed settings headers', () => {
     onActiveChange={vi.fn()}
   />);
   const headers = ['Om spelet', 'Lärarläge', 'Zooma spelet'].map(name =>
-    screen.getByRole('button', { name, exact: true })
+    screen.getByRole('button', { name })
   );
   const frame = headers[0].closest('section')?.parentElement;
   expect(frame).toHaveClass('rounded-xl', 'border', 'border-slate-300');
