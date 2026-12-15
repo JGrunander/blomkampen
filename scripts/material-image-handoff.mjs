@@ -31,7 +31,7 @@ export function inspectImages({ batch, state, source }) {
       const record = state.records['images:shared:' + id];
       const approval = source.approvals.find(row => row.path === record?.path && row.id === id && row.kind === kind && row.scope === scope && row.sha256 === sha256 && row.target === target && row.approved === true);
       requireProof(record && record.source === 'images' && !record.approvalHeld && record.sha256 === sha256 && sha.test(record.blob) && approval && record.path.startsWith('material-inbox/images/') && (approval.before === null || sha.test(approval.before)), 'Missing current approval or expected previous blob');
-      requireProof(!approval.blob || approval.blob === record.blob, 'Source revision was not approved');
+      requireProof(approval.blob === record.blob, 'Source revision was not approved');
       const bytes = git(source.directory, ['cat-file','blob',record.blob], 'buffer');
       requireProof(createHash('sha256').update(bytes).digest('hex') === sha256, 'Pinned source bytes changed');
       const bankFile = id + '.webp';
@@ -55,6 +55,7 @@ export function githubImageQueue({ token, source, storage, request = globalThis.
     const res = await request('https://api.github.com/repos/'+repo+path,{method,headers:{authorization:'Bearer '+token,accept:'application/vnd.github+json','content-type':'application/json'},...(body && {body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)});
     if (allowMissing && res.status===404) return null;
     requireProof(res.ok, 'Image handoff API returned HTTP '+res.status+'; re-read state before retry');
+    if (res.status===204) return null;
     return res.json();
   }
   async function getAcceptedBatch(id) {
@@ -110,6 +111,9 @@ export function githubImageQueue({ token, source, storage, request = globalThis.
     const body='Automatic approved image intake. Central :16 owner: validate exact head/base and adopt this manifest into #731, then run ordinary QA and production verification. No private source files.\n\n```json\n'+JSON.stringify(manifest,null,2)+'\n```';
     const pr=await api('/pulls','POST',{title:'Materialintag – '+entries.length+' bilder ('+batch.id+')',head:branch,base:'main',body,draft:true});
     requireProof(pr.head.sha===head && pr.base.sha===base,'PR created but revision changed; reconcile before proceeding');
+    // This is a wake-up signal. The draft stays discoverable if the dispatch
+    // fails or its pending run is replaced by another event.
+    await api('/dispatches','POST',{event_type:'blomkampen-material-ready'});
     return null; // No canonical receipt until the central owner adopts the PR.
   }
   return {getAcceptedBatch,stageOnce};

@@ -25,6 +25,7 @@ function fixture({main=base,prior=null,exists=[],journal=[]}={}){
    else if(path==='/git/commits'&&method==='POST')data={sha:head};
    else if(path==='/git/refs'&&method==='POST'){ref=head;data={ref:body.ref,object:{sha:head}};}
    else if(path==='/pulls'&&method==='POST'){data={number:12,head:{ref:branch,sha:head},base:{ref:'main',sha:base},state:'open',body:body.body};prs=[data];}
+   else if(path==='/dispatches'&&method==='POST')status=204;
    else throw Error('Unexpected request '+method+' '+path);
    return {ok:status<300,status,json:async()=>data};
  }});
@@ -33,6 +34,7 @@ function fixture({main=base,prior=null,exists=[],journal=[]}={}){
 test('creates only a draft exact image PR, then reuses it without another write',async()=>{
  const {queue,calls}=fixture();assert.equal(await queue.stageOnce(batch),null);const pr=calls.find(c=>c.path==='/pulls'&&c.method==='POST');assert.equal(pr.body.draft,true);assert.equal(pr.body.head,branch);assert.equal(pr.body.base,'main');assert.equal(calls.find(c=>c.path==='/git/trees').body.tree[0].sha,blob);
  assert.equal(await queue.stageOnce(batch),null);assert.equal(calls.filter(c=>c.method==='POST'&&c.path==='/pulls').length,1);assert.equal(calls.filter(c=>c.method==='PUT'||c.method==='PATCH').length,0);
+ const signals=calls.filter(c=>c.method==='POST'&&c.path==='/dispatches');assert.equal(signals.length,1);assert.deepEqual(signals[0].body,{event_type:'blomkampen-material-ready'});
 });
 test('only the canonical queue receipt marks handoff accepted',async()=>{
  const {queue}=fixture({journal:[{id:batch.id,materialEvidence:materials}]});assert.deepEqual(await queue.getAcceptedBatch(batch.id),batch);
@@ -56,5 +58,7 @@ test('real pinned transparent WebP passes decoding and exact-byte acceptance',as
  const bytes=execFileSync('ffmpeg',['-hide_banner','-v','error','-f','rawvideo','-pix_fmt','rgba','-s','4x4','-i','pipe:0','-frames:v','1','-c:v','libwebp','-lossless','1','-f','webp','pipe:1'],{input:rgba});
  writeFileSync(join(directory,path),bytes);const blob=execFileSync('git',['hash-object','-w',path],{cwd:directory,encoding:'utf8'}).trim();const sha256=createHash('sha256').update(bytes).digest('hex');
  const material={...materials[0],sha256};const list=[material];const state={records:{'images:shared:sol':{...material,source:'images',path,blob}}};const source={source:'images',directory,approvals:[{...material,path,blob,before:null,approved:true}]};assert.deepEqual(inspectImages({batch:{id:materialBatchId(list),materials:list},state,source}),[{path:target,before:null,after:blob}]);
+ source.approvals[0].blob=undefined;assert.throws(()=>inspectImages({batch:{id:materialBatchId(list),materials:list},state,source}),/Source revision was not approved/);
+ source.approvals[0].blob=blob;
  source.approvals[0].before=undefined;assert.throws(()=>inspectImages({batch:{id:materialBatchId(list),materials:list},state,source}),/Missing current approval/);
 });
