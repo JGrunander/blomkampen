@@ -95,3 +95,36 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
     });
   }
 }
+
+// Assignment roundtrip is part of the existing targeted sound-play QA job.
+
+const shareHref=(route:string, selections:[string,string|null][], locale='sv', extra:Record<string,string>={})=>{
+ const params=new URLSearchParams({lang:locale,support:locale,...extra});
+ selections.forEach(selection=>params.append('sound',JSON.stringify(selection)));
+ return route+'?'+params.toString();
+};
+for(const route of ['/','/dela','/dela/svenska/engelska','/dela/spraklekar']){
+ test('shared sound exercise restores the chosen mode and hides teacher mode: '+route,async({page})=>{
+  await page.addInitScript(()=>{localStorage.setItem('blomkampen.audioIntroSeen','1');localStorage.setItem('blomkampen.hideSizeText','1');});
+  await page.goto(shareHref(route,[['rhyme',null]]));
+  const game=page.locator('[data-game-mode="sound"]');
+  await expect(game).toHaveAttribute('data-pupil-assignment','true');
+  await expect(game).toHaveAttribute('data-sound-mode','rhyme');
+  await expect(page.locator('[data-sound-play]')).toBeVisible();
+  await page.getByRole('button',{name:'Spelinställningar'}).click();
+  await expect(page.getByText('Lärarläge',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Välj träning'})).toHaveCount(0);
+ });
+}
+test('multiple choices remain selected and beginner link locks level',async({page})=>{
+ await page.goto(shareHref('/dela',[['rhyme',null],['onset',null]]));
+ await expect(page.locator('[data-game-mode="sound"]')).toHaveAttribute('data-sound-selections',JSON.stringify([{mode:'rhyme'},{mode:'onset'}]));
+ await page.goto(shareHref('/dela/svenska/engelska',[['beginner',null]],'sv',{beginnerLevel:'easy'}));
+ await expect(page.locator('[data-beginner-play]')).toHaveAttribute('data-beginner-level','easy');
+ await expect(page.getByRole('group',{name:'Välj nivå'})).toHaveCount(0);
+});
+test('unknown sound assignment is rejected rather than opening all words',async({page})=>{
+ await page.goto(shareHref('/',[['rhyme','removed-bank']]));
+ await expect(page.getByRole('alert')).toContainText('Den delade kategorin finns inte längre');
+ await expect(page.locator('[data-sound-play]')).toHaveCount(0);
+});

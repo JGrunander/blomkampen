@@ -9,7 +9,7 @@ import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia, commonSignTheme, commonSignThemes } from '@/content/media';
 import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, wordLevelLabels, type WordLevel, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
-import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
+import {readSharedSignSettings, sharedSelection, sharedSoundSelection, readSharedExerciseSettings, selectionIds} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
 import GameTools from './GameTools';
 import { GameAbout } from './GameAbout';
@@ -50,7 +50,9 @@ import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerWords, beginnerCourseDestination } from "@/content/beginnerWords";
-import SoundPlayModePicker, {type SoundCategorySelection} from "./SoundPlayModePicker";
+import ShareCategories from "./ShareCategories";
+import type { BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
+import SoundPlayModePicker, {soundShareOptions, type SoundCategorySelection} from "./SoundPlayModePicker";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import WholeGameSearch from "./WholeGameSearch";
 import GameCategorySelector from "./GameCategorySelector";
@@ -202,10 +204,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
   // A practice route (including sign practice) is not itself a pupil assignment.
   // Category shares and actual teacher wordlists are the only pupil contexts.
-  const isPupilAssignment = hasCustomWords || isSharedCategory;
+  const isSharedSound = !hasCustomWords && new URLSearchParams(window.location.search).has('sound');
+  const sharedExerciseSettings = readSharedExerciseSettings(window.location.search);
+  const isPupilAssignment = hasCustomWords || isSharedCategory || isSharedSound;
   const sharedExercise = isPupilAssignment || !!signFilter;
   const allowDifficultyChange = hasCustomWords ? initialAllowDifficultyChange === true
-    : !isSharedCategory || readSharedSignSettings(window.location.search).allowDifficultyChange === true;
+    : !(isSharedCategory || isSharedSound) || readSharedSignSettings(window.location.search).allowDifficultyChange === true;
 
   const [pilotMode, setPilotMode] = useState<IcelandicPilotMode | null>(null);
   const icelandicWord = pilotUsesIcelandicWords(pilotMode);
@@ -230,7 +234,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         return shuffledPicker.current(pool, 'icelandic-pilot:' + mode, lastWord) ?? emptyWord(lang, 'easy');
       }
       const allWords = availableWords(lang);
-      const pool = (isSharedCategory && !allowDifficultyChange && filter) || usesCategoryWordLevels(filter)
+      const pool = (isSharedCategory && !allowDifficultyChange && !sharedExerciseSettings.wordLevels && filter) || usesCategoryWordLevels(filter)
         ? allWords.filter(word => wordMatchesFilter(word, filter!))
         : eligibleGameplayWords(allWords, diff, lang, filter);
       if (filter?.type === 'multi' && filter.selections.every(item => item.type === 'wordclass')) {
@@ -245,7 +249,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       }
       return shuffledPicker.current(pool, 'built-in:' + lang, lastWord) ?? emptyWord(lang, selectedWordLevels(diff).includes('hard') ? 'hard' : 'easy');
     },
-    [customWords, isSharedCategory, availableWords, allowDifficultyChange, pilotMode],
+    [customWords, isSharedCategory, availableWords, allowDifficultyChange, pilotMode, window.location.search],
   );
 
   const [language, setLanguage] = useState<Language>(() => {
@@ -301,13 +305,24 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     };
   }, [mobileGameSettingsOpen, difficultyPanelOpen, practicePickerOpen, toolActive]);
 
-  const [soundPlaySelected, setSoundPlaySelected] = useState(sharedEdition === 'sound');
+  const [initialSoundShare] = useState(() => {
+    if (!isSharedSound) return {selections:null,invalid:false};
+    try {
+      if (signFilter) throw new Error('Invalid assignment route');
+      const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+      if (requestedLanguage !== language) throw new Error('Unavailable language');
+      return {selections:sharedSoundSelection(window.location.search,soundShareOptions(language)),invalid:false};
+    } catch { return {selections:null,invalid:true}; }
+  });
+  const firstSoundShare = initialSoundShare.selections?.length === 1 ? initialSoundShare.selections[0] : undefined;
+  const [soundPlaySelected, setSoundPlaySelected] = useState(sharedEdition === 'sound' || !!initialSoundShare.selections);
   const [soundPlayMode, setSoundPlayMode] = useState<SoundPlayMode>(() =>
-    sharedEdition === 'sound' && (language === 'sv' || language === 'en' || language === 'fi') ? 'course' : 'all',
+    firstSoundShare?.mode ?? (initialSoundShare.selections ? 'all' : sharedEdition === 'sound' && (language === 'sv' || language === 'en' || language === 'fi') ? 'course' : 'all'),
   );
+  const [beginnerLevel,setBeginnerLevel]=useState<BeginnerLevel>(sharedExerciseSettings.beginnerLevel??'easy');
   const [soundPlaySelection, setSoundPlaySelection] = useState(0);
-  const [soundCategory, setSoundCategory] = useState<{language: Language; mode: SoundPlayMode; id: string}>();
-  const [soundCategorySelections,setSoundCategorySelections]=useState<SoundCategorySelection[]>([]);
+  const [soundCategory, setSoundCategory] = useState<{language: Language; mode: SoundPlayMode; id: string}>(()=>firstSoundShare?.categoryId?{language,mode:firstSoundShare.mode,id:firstSoundShare.categoryId}:undefined);
+  const [soundCategorySelections,setSoundCategorySelections]=useState<SoundCategorySelection[]>(()=>initialSoundShare.selections??[]);
   const soundCategoryId = soundCategory?.language === language && soundCategory.mode === soundPlayMode ? soundCategory.id : undefined;
 
   const urlLangLocked = (() => {
@@ -457,6 +472,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       && (!signFilter || wordMatchesFilter(entry, wordFilter)))
     : undefined;
   const [difficulty, setDifficulty] = useState<WordLevelSelection>(() => {
+    if (isSharedCategory && sharedExerciseSettings.wordLevels) return sharedExerciseSettings.wordLevels;
     if ((hasCustomWords || isSharedCategory) && allowDifficultyChange) return WORD_LEVELS;
     if (signFilter) {
       return requestedEntry?.difficulty ?? WORD_LEVELS.find(level => eligibleGameplayWords(availableWords(language), level, language, wordFilter).length) ?? DEFAULT_DIFFICULTY;
@@ -484,8 +500,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const mistakeSettingsLocked = hasCustomWords ? initialMistakeSettingsLocked ?? true : sharedMistakesLocked;
   const [babblarnaMistakes, setBabblarnaMistakes] = useState(false);
   const [showHint, setShowHint] = useState(true);
-  const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>(initialHintDifficulty ?? "easy");
-  const [activeHintDifficulty, setActiveHintDifficulty] = useState<HintDifficulty>(initialHintDifficulty ?? "easy");
+  const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>(initialHintDifficulty ?? (isSharedCategory ? sharedExerciseSettings.hintDifficulty : undefined) ?? "easy");
+  const [activeHintDifficulty, setActiveHintDifficulty] = useState<HintDifficulty>(initialHintDifficulty ?? (isSharedCategory ? sharedExerciseSettings.hintDifficulty : undefined) ?? "easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
   const [potType, setPotType] = useState<PotType>("terracotta");
   
@@ -942,10 +958,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   }, [showHint, activeHintDifficulty, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty, gameOver, canOfferCurrentHelp, hasCustomWords]);
 
   const handleHintDifficultyChange = useCallback((newDifficulty: HintDifficulty) => {
-    if (hasCustomWords) return;
+    if (hasCustomWords || isSharedCategory && !allowDifficultyChange) return;
     setHintDifficulty(newDifficulty);
     setActiveHintDifficulty(newDifficulty);
-  }, [hasCustomWords]);
+  }, [hasCustomWords, isSharedCategory, allowDifficultyChange]);
 
   // Update maxWrongGuesses without resetting the current word
   const handleMaxWrongChange = useCallback((newMax: number) => {
@@ -1171,12 +1187,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const sharedSelectionApplied = useRef(false);
   const [invalidSharedSelection, setInvalidSharedSelection] = useState(false);
   useEffect(() => {
-    if ((sharedEdition && !reducedWords) || hasCustomWords || sharedSelectionApplied.current) return;
+    if ((sharedEdition && !reducedWords) || hasCustomWords || isSharedSound || sharedSelectionApplied.current) return;
     sharedSelectionApplied.current = true;
     try {
       const groups = buildCategoryMenu(language, reducedWords);
-      const filter = sharedSelection(window.location.search, menuGroupOrder.flatMap(group => groups[group]), reducedWords);
+      let filter = sharedSelection(window.location.search, menuGroupOrder.flatMap(group => groups[group]), reducedWords);
       if (filter) {
+        const theme = commonSignThemes.find(theme=>theme===sharedExerciseSettings.signTheme);
+        if(theme && filter.type==='category' && filter.categoryKey==='Teckenspråk Vanliga') filter={...filter,signTheme:theme};
         handleWordFilterChange(filter);
         const settings = readSharedSignSettings(window.location.search);
         if (settings.withoutFailure !== undefined || settings.maxWrong !== undefined) {
@@ -1189,7 +1207,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     } catch {
       setInvalidSharedSelection(true);
     }
-  }, [sharedEdition, reducedWords, hasCustomWords, language, handleWordFilterChange]);
+  }, [sharedEdition, reducedWords, hasCustomWords, isSharedSound, language, handleWordFilterChange]);
 
   // Word class info stays until manually closed
 
@@ -1223,7 +1241,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     setUserSetRowCount(true);
   };
 
-  if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
+  if (invalidSharedSelection || initialSoundShare.invalid) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
   const sizePanel = (
     <div id={sizePanelId} ref={sizePanelRef} data-visible={sizeMenuOpen}
@@ -1403,8 +1421,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     .map(option => option.code);
 
   return (
-    <div data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
-      {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && startLanguage && <GameStartChoice
+    <div data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-pupil-assignment={isPupilAssignment || undefined} data-sound-mode={soundPlay ? soundPlayMode : undefined} data-sound-selections={soundPlay && initialSoundShare.selections ? JSON.stringify(initialSoundShare.selections) : undefined} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+      {!signFilter && sharedEdition !== 'sound' && !isPupilAssignment && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && startLanguage && <GameStartChoice
         language={startLanguage}
         onOpenChange={setStartDialogOpen}
         onChoose={game => {
@@ -1555,7 +1573,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           delay: 0.2
         }}>
               {!hasCustomWords && !signFilter && !soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} icelandic={pilotWordChoice} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value, value === 'sv' && icelandicClue ? 'sv-is' : null); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
-              {!hasCustomWords && soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} onLanguageChange={value => {
+              {!isPupilAssignment && soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} onLanguageChange={value => {
                 setMobileGameSettingsOpen(false);
                 if (value === language) return;
                 handleLanguageChange(value);
@@ -1596,7 +1614,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 {!sharedExercise && <GameCategorySelector
                 reduced={!!sharedEdition}
                 sharePath={launchEdition ? "/dela/svenska/engelska" : undefined}
-                signShareDefaults={{ withoutFailure: signWithoutFailure, maxWrong: maxWrongGuesses }}
+                signShareDefaults={{ withoutFailure: withoutFailure, maxWrong: maxWrongGuesses }}
+                exerciseShareDefaults={{wordLevels:selectedWordLevels(difficulty),hintDifficulty,beginnerLevel:soundPlayMode==='beginner'?beginnerLevel:'easy',signTheme:wordFilter.type==='category'?wordFilter.signTheme:undefined}}
+                soundCurrent={{mode:soundPlayMode,...(soundCategoryId?{categoryId:soundCategoryId}:{})}}
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
@@ -1627,6 +1647,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={value => { setToddlerInputMode(value); setMobileGameSettingsOpen(false); }}
               />}
+              {signFilter && !isPupilAssignment && <details className="w-full rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
+                <summary className="category-share-toggle">{gameText(language,"Dela övningen","Share the exercise","Подели вежбу")}</summary>
+                <ShareCategories language={language} support={hintLanguage} destinationPath="/dela" ids={selectionIds(wordFilter,buildCategoryMenu(language,true).signs)} label={gameText(language,"Teckenspråk","Sign language","Знаковни језик")}
+                  signDefaults={{withoutFailure,maxWrong:maxWrongGuesses}} exerciseSettings={{wordLevels:selectedWordLevels(difficulty),hintDifficulty,signTheme:wordFilter.type==='category'?wordFilter.signTheme:undefined}} />
+              </details>}
               {sharedExercise && isSignCategory && (
                 <span className="category-picker-trigger" style={{ cursor: "default" }}>
                   {wordFilter.type === "multi"
@@ -1636,7 +1661,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                       : gameText(language, "🤟 Vanliga tecken", "🤟 Common signs", "🤟 Уобичајени знакови")}
                 </span>
               )}
-              {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && (
+              {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && !isPupilAssignment && (
                 <label className="relative z-50 mb-1 flex items-center gap-2 text-sm font-bold text-purple-950">
                   {gameText(language, "Tema", "Theme", "Тема")}
                   <select
@@ -1674,7 +1699,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                   handleWordFilterChange(mainGameWordFilter());
                 }}>{gameText(language, "Till huvudmenyn", "Main menu", "Главни мени")}</button>
               )}
-              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={(mode, categoryId) => {
+              {soundPlay && !isSharedSound && <SoundPlayModePicker language={language} value={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={(mode, categoryId) => {
                 setSoundCategorySelections([]);
                 setSoundCategory(categoryId ? {language, mode, id:categoryId} : undefined);
                 setMobileGameSettingsOpen(false);
@@ -1741,7 +1766,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 </motion.div>
         </div>
 
-        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
+        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} initialLevel={isSharedSound?sharedExerciseSettings.beginnerLevel:undefined} lockLevel={isSharedSound&&!allowDifficultyChange} onLevelChange={setBeginnerLevel} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">

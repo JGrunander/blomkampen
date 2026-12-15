@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {categoryShareUrl,selectionIds,sharedSelection} from '../utils/categorySharing';
+import {categoryShareUrl,selectionIds,sharedSelection,soundShareUrl,sharedSoundSelection,readSharedExerciseSettings,readSharedSignSettings} from '../utils/categorySharing';
 import type {MenuOption} from '../content/categoryMenu';
 const options: MenuOption[] = [
  {id:'animals',label:'Djur',filter:{type:'category',categoryKey:'Djur'}},
@@ -24,4 +24,33 @@ describe('category sharing',()=>{
   expect(()=>categoryShareUrl('https://example.com','sv','sv',[])).toThrow();
  });
  it('deduplicates categories',()=>expect(sharedSelection('?category=animals&category=animals',options)).toEqual(options[0].filter));
+});
+
+describe('sound exercise sharing',()=>{
+ const allowed = [{mode:'all' as const},{mode:'course' as const},{mode:'beginner' as const},{mode:'rhyme' as const},{mode:'onset' as const,categoryId:'reviewed-onset'}];
+ it.each(['/','/dela','/dela/svenska/engelska','/dela/spraklekar'])('round trips every permitted selection and independent language on %s',path=>{
+  for (const choices of [...allowed.map(x=>[x]),allowed.slice(3)]) {
+   const url=new URL(soundShareUrl('https://example.com/old#secret','sv','en',choices,path));
+   expect(url.pathname).toBe(path);expect(url.hash).toBe('');
+   expect(url.searchParams.get('lang')).toBe('sv');expect(url.searchParams.get('support')).toBe('en');
+   expect(sharedSoundSelection(url.search,allowed)).toEqual(choices);
+   expect(sharedSelection(url.search,options)).toBeNull();
+  }
+ });
+ it('round trips beginner level and opt-in changes',()=>{
+  const url=new URL(soundShareUrl('https://example.com','sv','sv',[{mode:'beginner'}],'/',true,{beginnerLevel:'medium'}));
+  expect(readSharedExerciseSettings(url.search).beginnerLevel).toBe('medium');
+  expect(readSharedSignSettings(url.search).allowDifficultyChange).toBe(true);
+ });
+ it('rejects unknown mode, unknown bank, missing value, mixed assignment types and incompatible mixed modes',()=>{
+  const q=(choices:unknown[])=>'?'+new URLSearchParams(choices.map(c=>['sound',JSON.stringify(c)])).toString();
+  for(const query of [q([['missing',null]]),q([['onset','unknown']]),'?sound=',q([['all',null],['rhyme',null]]),q([['rhyme',null]])+'&category=animals']) expect(()=>sharedSoundSelection(query,allowed)).toThrow();
+  expect(sharedSoundSelection('?lang=sv',allowed)).toBeNull();
+ });
+ it('keeps new word settings without changing legacy category identifiers',()=>{
+  const url=new URL(categoryShareUrl('https://example.com','sv','en',['signs'],'/dela',{withoutFailure:true,maxWrong:6},{wordLevels:['easy','hard'],hintDifficulty:'hard',signTheme:'Färger'}));
+  expect(sharedSelection(url.search,options)).toEqual(options[2].filter);
+  expect(readSharedExerciseSettings(url.search)).toEqual({wordLevels:['easy','hard'],hintDifficulty:'hard',signTheme:'Färger'});
+  expect(readSharedSignSettings(url.search).withoutFailure).toBe(true);
+ });
 });

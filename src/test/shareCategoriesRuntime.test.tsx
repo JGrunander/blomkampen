@@ -1,6 +1,7 @@
 import {fireEvent,render,screen,act} from '@testing-library/react';
 import {afterEach,expect,it,vi} from 'vitest';
 import ShareCategories from '@/components/ShareCategories';
+import QRCode from 'qrcode';
 const originalClipboard=Object.getOwnPropertyDescriptor(navigator,'clipboard');
 const originalShare=Object.getOwnPropertyDescriptor(navigator,'share');
 afterEach(()=>{
@@ -75,4 +76,16 @@ it('does not offer sharing for an empty or disabled selection',()=>{
   expect(screen.getByRole('button',{name})).toBeDisabled();
  }
  expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+});
+
+it('generates one identical URL for QR and copy with multiple sound choices',async()=>{
+ const qr=vi.spyOn(QRCode,'toDataURL').mockResolvedValue('data:image/png;base64,abc' as never);
+ render(<ShareCategories language="sv" support="en" ids={[]} label="Hitta rim, Första ljudet" soundSelections={[{mode:'rhyme'},{mode:'onset'}]} destinationPath="/dela/svenska/engelska"/>);
+ fireEvent.click(screen.getByRole('button',{name:'Visa QR-kod'}));
+ const url=new URL((screen.getByRole('textbox') as HTMLInputElement).value);
+ expect(url.pathname).toBe('/dela/svenska/engelska');
+ expect(url.searchParams.getAll('sound')).toEqual(['["rhyme",null]','["onset",null]']);
+ expect(url.searchParams.has('category')).toBe(false);
+ expect(await screen.findByRole('img',{name:/Visa QR-kod/})).toHaveAttribute('src',expect.stringContaining('data:image/'));
+ expect(qr).toHaveBeenCalledWith(url.toString(),expect.anything());
 });
