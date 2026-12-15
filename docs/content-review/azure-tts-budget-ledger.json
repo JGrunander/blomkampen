@@ -1747,9 +1747,9 @@
       "revisionIds": [],
       "reservedCodepoints": 23712,
       "reservedSEK": 23.712,
-      "state": "reserved-not-started",
+      "state": "completed-100-runner-technical-pass-listening-pending",
       "actualBilledSEK": null,
-      "notes": "Independent new Sofie removal prompts, existing CMS v2 recipient; auditory QA pending. No retry.",
+      "notes": "100 exact runner technical passes; outer ZIP independently downloaded/hash/CRC verified; independent inner QA and listening pending. No retry.",
       "reservedIds": [
         "sv-remove-part-next50c-20261122-020-cue",
         "sv-remove-part-next50c-20261122-020-full",
@@ -1851,7 +1851,15 @@
         "sv-remove-part-next51d-20261122-026-full",
         "sv-remove-part-next51d-20261122-027-cue",
         "sv-remove-part-next51d-20261122-027-full"
-      ]
+      ],
+      "generated": 100,
+      "technicalPass": 100,
+      "attempted": 100,
+      "attemptedRawCodepoints": 23712,
+      "runId": 49507527394,
+      "jobId": 152413432378,
+      "artifactId": 16863171531,
+      "artifactSHA256": "a8da3818c2eb597b3e3d51e8d0a0cadff077b7025baa5caa3a7b87520d7a1693"
     }
   ],
   "cumulativeReservedSEK": 685.584,
@@ -1865,7 +1873,7 @@
     "liveBillingVerified": false,
     "actualBilledSEK": null,
     "estimatedUnreservedSEK": 1361.426,
-    "status": "reserved-not-started",
+    "status": "completed-100-runner-technical-pass-listening-pending",
     "noOwnMoney": true
   }
 }
