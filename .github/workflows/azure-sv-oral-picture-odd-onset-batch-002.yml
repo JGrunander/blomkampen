@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   synthesize:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run exact 96 Swedish ordered odd-onset prompts once'
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run exact 96 Swedish ordered odd-onset prompts once after verified zero-call preflight stop'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -117,7 +117,7 @@ jobs:
           assert ledger['creditEvidence']['date']=='2026-12-11' and ledger['creditEvidence']['automaticSuspension'] is True
           assert ledger['creditEvidence']['availableSEK']==2047.01 and ledger['creditEvidence']['daysRemaining']==28
           assert ledger['cumulativeReservedSEK']==744.257 and ledger['remainingInternalSEK']==1302.753
-          assert ledger['entries'][-1]['id']==data['batchId'] and ledger['entries'][-1]['manifestBlob']=='dd1095eb36329a4aa04fbfd41a78568c3aa7bbfd' and ledger['entries'][-1]['state']=='reserved-not-started'
+          assert ledger['entries'][-1]['id']==data['batchId'] and ledger['entries'][-1]['manifestBlob']=='7524f41e4c6ce080ba2efdbe1434c7c919835a32' and ledger['entries'][-1]['state']=='reserved-not-started'
           assert ledger['entries'][-1]['reservedIds']==ids and len(ledger['entries'])==49 and all(e['state'].startswith('completed') for e in ledger['entries'][1:-1])
           assert round(sum(e['reservedSEK'] for e in ledger['entries']),3)==744.257 < 2047.01
           out=pathlib.Path('oral-picture-odd-onset-delivery')
