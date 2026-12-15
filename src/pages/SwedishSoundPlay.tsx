@@ -716,7 +716,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       </div>
         {audioIssue && (
-          <p role="status" className="text-red-700 font-bold text-center">
+          <p role="status" className="sr-only">
             ({language === "sv" && audioIssue === objectSoundCopy.sv.error ? (
               <>
                 Ljudet kunde inte spelas – tryck på{" "}
