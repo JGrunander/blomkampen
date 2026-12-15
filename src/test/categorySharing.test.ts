@@ -54,3 +54,19 @@ describe('sound exercise sharing',()=>{
   expect(readSharedSignSettings(url.search).withoutFailure).toBe(true);
  });
 });
+
+describe('explicit permission to change shared languages',()=>{
+ const links=(allowLanguageChange:boolean)=>[
+  categoryShareUrl('https://example.com','sv','en',['signs'],'/dela',undefined,{allowLanguageChange}),
+  soundShareUrl('https://example.com','sv','en',[{mode:'rhyme'}],'/dela',false,{allowLanguageChange}),
+ ];
+ it.each([false,true])('preserves both starting languages and permissions (%s)',allow=>{
+  for(const href of links(allow)){
+   const url=new URL(href);
+   expect(url.searchParams.get('lang')).toBe('sv');
+   expect(url.searchParams.get('support')).toBe('en');
+   expect(readSharedExerciseSettings(url.search).allowLanguageChange===true).toBe(allow);
+  }
+  expect(readSharedExerciseSettings('?changeLanguage=0').allowLanguageChange).toBeUndefined();
+ });
+});

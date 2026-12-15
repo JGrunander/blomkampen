@@ -74,7 +74,7 @@ export function sharedSoundSelection(search: string, allowed: readonly SoundCate
   return result;
 }
 
-export type SharedExerciseSettings = { wordLevels?: readonly WordLevel[]; hintDifficulty?: 'easy'|'hard'; beginnerLevel?: BeginnerLevel; signTheme?: string };
+export type SharedExerciseSettings = { wordLevels?: readonly WordLevel[]; hintDifficulty?: 'easy'|'hard'; beginnerLevel?: BeginnerLevel; signTheme?: string; allowLanguageChange?: boolean };
 export function readSharedExerciseSettings(search: string): SharedExerciseSettings {
   const params = new URLSearchParams(search);
   const levels = [...new Set(params.getAll('wordLevel'))];
@@ -86,6 +86,7 @@ export function readSharedExerciseSettings(search: string): SharedExerciseSettin
     ...(hint==='easy'||hint==='hard' ? {hintDifficulty:hint} : {}),
     ...(beginner==='easy'||beginner==='medium'||beginner==='hard' ? {beginnerLevel:beginner} : {}),
     ...(theme ? {signTheme:theme} : {}),
+    ...(params.get('changeLanguage') === '1' ? {allowLanguageChange:true} : {}),
   };
 }
 function addExerciseSettings(url: URL, settings?: SharedExerciseSettings) {
@@ -94,6 +95,7 @@ function addExerciseSettings(url: URL, settings?: SharedExerciseSettings) {
   if (settings.hintDifficulty) url.searchParams.set('hintLevel', settings.hintDifficulty);
   if (settings.beginnerLevel) url.searchParams.set('beginnerLevel', settings.beginnerLevel);
   if (settings.signTheme) url.searchParams.set('signTheme', settings.signTheme);
+  if (settings.allowLanguageChange) url.searchParams.set('changeLanguage','1');
 }
 export function soundShareUrl(origin: string, language: string, support: string, selections: readonly SoundCategorySelection[], path = '/', allowDifficultyChange = false, settings?: SharedExerciseSettings): string {
   if (!selections.length) throw new Error('Empty sound selection');

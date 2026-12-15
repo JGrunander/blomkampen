@@ -89,3 +89,25 @@ it('generates one identical URL for QR and copy with multiple sound choices',asy
  expect(await screen.findByRole('img',{name:/Visa QR-kod/})).toHaveAttribute('src',expect.stringContaining('data:image/'));
  expect(qr).toHaveBeenCalledWith(url.toString(),expect.anything());
 });
+
+it.each([false,true])('locks language by default and uses the same unlocked URL for QR and link (sound=%s)',async(sound)=>{
+ const qr=vi.spyOn(QRCode,'toDataURL').mockResolvedValue('data:image/png;base64,abc' as never);
+ render(<ShareCategories {...props} ids={sound?[]:props.ids} soundSelections={sound?[{mode:'rhyme'}]:undefined}/>);
+ const toggle=screen.getByRole('checkbox',{name:'Tillåt ändring av språk'});
+ expect(toggle).not.toBeChecked();
+ fireEvent.click(screen.getByRole('button',{name:'Visa QR-kod'}));
+ const original=new URL((screen.getByRole('textbox') as HTMLInputElement).value);
+ expect(original.searchParams.has('changeLanguage')).toBe(false);
+ expect(original.searchParams.get('lang')).toBe('sv');
+ expect(original.searchParams.get('support')).toBe('en');
+ await screen.findByRole('img',{name:/Visa QR-kod/});
+ fireEvent.click(toggle);
+ expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+ fireEvent.click(screen.getByRole('button',{name:'Visa QR-kod'}));
+ const unlocked=new URL((screen.getByRole('textbox') as HTMLInputElement).value);
+ expect(unlocked.searchParams.get('changeLanguage')).toBe('1');
+ expect(unlocked.searchParams.get('lang')).toBe('sv');
+ expect(unlocked.searchParams.get('support')).toBe('en');
+ await screen.findByRole('img',{name:/Visa QR-kod/});
+ expect(qr).toHaveBeenLastCalledWith(unlocked.toString(),expect.anything());
+});

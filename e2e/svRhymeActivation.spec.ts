@@ -128,3 +128,34 @@ test('unknown sound assignment is rejected rather than opening all words',async(
  await expect(page.getByRole('alert')).toContainText('Den delade kategorin finns inte längre');
  await expect(page.locator('[data-sound-play]')).toHaveCount(0);
 });
+
+test('language lock is default and unlocked word/hint choices do not rewrite the shared link',async({page})=>{
+ const locked='/dela/svenska/engelska?lang=sv&support=en&category=all';
+ await page.goto(locked);
+ const word=page.getByRole('button',{name:/Ord på.*Svenska/i});
+ const hint=page.getByRole('button',{name:/Ledtråd på.*English/i});
+ await expect(word).toBeDisabled();
+ await expect(hint).toBeDisabled();
+ await page.goto(locked+'&changeLanguage=1');
+ await expect(word).toBeEnabled();
+ await expect(hint).toBeEnabled();
+ await word.click();
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await expect(page.getByRole('button',{name:/Word in.*English/i})).toBeVisible();
+ expect(new URL(page.url()).searchParams.get('lang')).toBe('sv');
+ await expect(page.locator('[data-pupil-assignment]')).toBeVisible();
+ await page.reload();
+ await expect(word).toBeEnabled();
+ await expect(hint).toBeEnabled();
+});
+
+test('unlocked sound language preserves the shared exercise and original URL',async({page})=>{
+ await page.goto(shareHref('/dela/svenska/engelska',[['rhyme',null]]));
+ await expect(page.getByRole('button',{name:/Ord på.*Svenska/i})).toBeDisabled();
+ await page.goto(shareHref('/dela/svenska/engelska',[['rhyme',null]],'sv',{changeLanguage:'1'}));
+ await page.getByRole('button',{name:/Ord på.*Svenska/i}).click();
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await expect(page.getByRole('button',{name:/Word in.*English/i})).toBeVisible();
+ await expect(page.locator('[data-game-mode="sound"]')).toHaveAttribute('data-sound-mode','rhyme');
+ expect(new URL(page.url()).searchParams.get('lang')).toBe('sv');
+});

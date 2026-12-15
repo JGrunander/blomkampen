@@ -24,8 +24,10 @@ export default function ShareCategories({language, support, ids, label, disabled
  const [signSettings, setSignSettings] = useState(signDefaults);
  const settings = signDefaults ? signSettings ?? signDefaults : undefined;
  const [allowBeginnerLevels,setAllowBeginnerLevels] = useState(false);
+ const [allowLanguageChange,setAllowLanguageChange] = useState(false);
+ const shareSettings = {...exerciseSettings, allowLanguageChange};
  const beginner = soundSelections?.length===1 && soundSelections[0].mode==='beginner';
- const url = soundSelections ? (soundSelections.length ? soundShareUrl(window.location.origin,language,support,soundSelections,destinationPath,beginner && allowBeginnerLevels,beginner ? exerciseSettings : undefined) : '') : ids.length ? categoryShareUrl(window.location.origin, language, support, ids, destinationPath, settings, exerciseSettings) : '';
+ const url = soundSelections ? (soundSelections.length ? soundShareUrl(window.location.origin,language,support,soundSelections,destinationPath,beginner && allowBeginnerLevels,beginner ? shareSettings : {allowLanguageChange}) : '') : ids.length ? categoryShareUrl(window.location.origin, language, support, ids, destinationPath, settings, shareSettings) : '';
  const sv = language === 'sv';
  return <>
   {beginner && <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
@@ -56,12 +58,16 @@ export default function ShareCategories({language, support, ids, label, disabled
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={!!settings.allowDifficultyChange}
       onChange={event => setSignSettings({...settings, allowDifficultyChange: event.target.checked})} />
-    {sv ? 'Låt spelaren öppna svårighetsinställningarna' : 'Let the player open difficulty settings'}
+    {sv ? 'Tillåt ändring av svårighetsgrad' : 'Allow difficulty changes'}
    </label>
    <p className="text-muted-foreground">{sv
-    ? 'Övning, språk och de här inställningarna följer med i både länken och QR-koden.'
-    : 'The exercise, languages and these settings are included in both the link and QR code.'}</p>
+    ? 'Om rutan inte är ikryssad är svårighetsgraden låst för den som spelar. Övning, språk och de här inställningarna följer med i både länken och QR-koden.'
+    : 'If the box is not checked, the difficulty level is locked for the player. The exercise, languages and these settings are included in both the link and QR code.'}</p>
   </fieldset>}
+  <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
+   <label className="flex items-center gap-2"><input type="checkbox" checked={allowLanguageChange} onChange={event=>setAllowLanguageChange(event.target.checked)}/>{sv ? 'Tillåt ändring av språk' : 'Allow language changes'}</label>
+   <p className="text-muted-foreground">{sv ? 'Om rutan inte är ikryssad är språkvalen låsta för den som spelar. Övningen startar alltid med de valda språken.' : 'If the box is not checked, language choices are locked for the player. The exercise always starts with the selected languages.'}</p>
+  </fieldset>
   <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
  </>;
 }
