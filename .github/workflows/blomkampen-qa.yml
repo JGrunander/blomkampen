@@ -297,7 +297,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run browser end-to-end tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --workers=4
 
       - name: Upload browser failure reports
         if: failure()
