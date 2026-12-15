@@ -1,0 +1,78 @@
+name: Private audio preflight on public runner (one shot)
+on:
+  push:
+    branches: [test/public-runner-private-audio-20261215]
+    paths: ['.github/workflows/private-audio-public-runner-test.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/test/public-runner-private-audio-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Require existing scoped audio access
+        env:
+          AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
+        run: |
+          if [ -z "$AUDIO_TOKEN" ]; then
+            echo "::error::Existing private-source credential BLOMKAMPEN_AUDIO_TOKEN is unavailable."
+            exit 1
+          fi
+      - name: Read private archive without persisting credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JGrunander/blomkampen-audio
+          ref: main
+          token: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
+          persist-credentials: false
+          path: private-audio
+      - name: Ensure decoder available
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+            sudo apt-get "${sources[@]}" -o Acquire::Retries=2 update
+            sudo apt-get "${sources[@]}" -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg
+          fi
+      - name: Validate archive and approved member bytes without releasing data
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, zipfile
+          root = pathlib.Path("private-audio")
+          try:
+              manifest = json.loads((root / "docs/content-review/material-intake-approvals.json").read_text())
+              assert manifest["version"] == 1
+              assert isinstance(manifest["archives"], list)
+              verified = 0
+              mapped_archives = 0
+              for archive in manifest["archives"]:
+                  file = root / archive["path"]
+                  assert file.resolve().is_relative_to(root.resolve())
+                  assert hashlib.sha256(file.read_bytes()).hexdigest() == archive["sha256"]
+                  with zipfile.ZipFile(file) as z:
+                      for member in archive["members"]:
+                          if not (member.get("deliveryAllowed") is True and member.get("state") == "ready" and member.get("qa", {}).get("passed") is True):
+                              continue
+                          if member["id"] in {"sv-rhyme-015", "sv-rhyme-215"}:
+                              continue
+                          info = z.getinfo(member["bankFile"])
+                          assert info.file_size <= 5 * 1024 * 1024
+                          data = z.read(info)
+                          assert hashlib.sha256(data).hexdigest() == member["sha256"]
+                          fmt = pathlib.Path(info.filename).suffix.lower()[1:]
+                          assert fmt in {"mp3", "wav"}
+                          result = subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-protocol_whitelist", "pipe", "-f", fmt, "-i", "pipe:0", "-map", "0:a:0", "-ac", "1", "-ar", "8000", "-t", "121", "-f", "s16le", "pipe:1"], input=data, capture_output=True, timeout=15)
+                          assert result.returncode == 0 and 0 < len(result.stdout) <= 120 * 8000 * 2 and any(result.stdout)
+                          verified += 1
+                  mapped_archives += 1
+              azure = root / "Blomkampen-Azure-SV-URVAL.zip"
+              with zipfile.ZipFile(azure) as z:
+                  azure_count = sum(not i.is_dir() and pathlib.Path(i.filename).suffix.lower() in {".mp3", ".wav"} for i in z.infolist())
+              print(json.dumps({"approved_members_decoded": verified, "mapped_archives": mapped_archives, "azure_audio_members_present": azure_count, "published": 0}))
+              assert verified > 0 and azure_count > 0
+          except Exception:
+              raise SystemExit("Private archive preflight failed. No payload exported.") from None
+          PY
+      - name: Remove private checkout
+        if: always()
+        run: rm -rf -- private-audio
