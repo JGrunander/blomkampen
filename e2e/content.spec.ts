@@ -36,9 +36,15 @@ test('control panel fits a phone without page-level horizontal overflow',async({
 test('control panel fits a landscape iPad',async({page})=>{await page.setViewportSize({width:1024,height:768});const editor=await panel(page);await expect(editor.getByRole('heading',{name:'Ord, kategorier och språk'})).toBeVisible();expect(await editor.locator('body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);await page.screenshot({path:'test-results/panel-ipad.png',fullPage:true});});
 
 test('old draft warning survives saving and reconciliation requires explicit choices',async({page})=>{
+ // The real catalog and IndexedDB are large; give the complete persistence flow time.
+ test.setTimeout(90_000);
  await page.goto('/?lang=sv');
  const bank=currentCatalog();
- bank.entries[0].hint='Min gamla lokala ledtråd';
+ const entryId='legacy.sv.0000';
+ const localEntry=bank.entries.find(entry=>entry.entryId===entryId);
+ if(!localEntry)throw new Error('Missing local draft fixture '+entryId);
+ const localHint='Min gamla lokala ledtråd';
+ localEntry.hint=localHint;
  await page.evaluate(bank=>new Promise<void>((resolve,reject)=>{
    const open=indexedDB.open('blomkampen.content.drafts',1);
    open.onupgradeneeded=()=>open.result.createObjectStore('drafts');
@@ -48,18 +54,33 @@ test('old draft warning survives saving and reconciliation requires explicit cho
  const editor=await panel(page);
  const warning=editor.getByText('Ditt lokala utkast bygger på en äldre ordbank.',{exact:false});
  await expect(warning).toBeVisible();
- await editor.getByLabel('Sök ord och ledtrådar').fill('legacy.sv.0000');
- await editor.getByRole('button',{name:'Redigera',exact:true}).click();
- await editor.getByRole('button',{name:'Spara ord',exact:true}).click();
+ await editor.getByLabel('Sök ord och ledtrådar').fill(entryId);
+ const row=editor.getByTestId('content-entry-'+entryId);
+ await expect(row.getByRole('cell',{name:localHint,exact:true})).toBeVisible();
+ await row.getByRole('button',{name:'Redigera',exact:true}).click();
+ const editDialog=editor.getByRole('dialog',{name:/Redigera ord/});
+ await expect(editDialog.getByRole('textbox',{name:'Ledtråd',exact:true})).toHaveValue(localHint);
+ await editDialog.getByRole('button',{name:'Spara ord',exact:true}).click();
+ await expect(editDialog).toBeHidden();
  await expect(warning).toBeVisible();
  await expect(editor.getByRole('button',{name:'Exportera ordbank',exact:true})).toBeDisabled();
  await editor.getByRole('button',{name:'Jämför med senaste',exact:true}).click();
  const dialog=editor.getByRole('dialog');
- await dialog.getByLabel('Behåll lokal:',{exact:false}).check();
+ const keepLocal=dialog.getByLabel(`Behåll lokal: ${localEntry.language} · ${localEntry.displayWord} · ${entryId}`,{exact:true});
+ await expect(keepLocal).not.toBeChecked();
+ await keepLocal.check();
+ await expect(keepLocal).toBeChecked();
+ await expect(dialog.getByText(/1 valda\./)).toBeVisible();
  await dialog.getByRole('button',{name:'Utgå från senaste och för över valda ändringar'}).click();
+ await expect(dialog).toBeHidden();
  await expect(warning).toHaveCount(0);
  await expect(editor.getByRole('button',{name:'Exportera ordbank',exact:true})).toBeEnabled();
- await expect(editor.getByRole('cell',{name:'Min gamla lokala ledtråd',exact:true})).toBeVisible();
+ await expect(row.getByRole('cell',{name:localHint,exact:true})).toBeVisible();
+ await page.reload();
+ await editor.getByLabel('Sök ord och ledtrådar').fill(entryId);
+ await expect(row.getByRole('cell',{name:localHint,exact:true})).toBeVisible();
+ await expect(warning).toHaveCount(0);
+ await expect(editor.getByRole('button',{name:'Exportera ordbank',exact:true})).toBeEnabled();
 });
 
 test('Swedish alphabet has no extra accented E and CAFÉ is solvable with E',async({page})=>{
