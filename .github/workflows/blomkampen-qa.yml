@@ -141,6 +141,26 @@ jobs:
           (cd "$RUNNER_TEMP/qa-impact-base" && npm run content:build)
           npm run content:build
 
+      - name: Verify media tooling and intake contracts
+        timeout-minutes: 10
+        env:
+          BASE: ${{ steps.exact-base.outputs.base }}
+          CANDIDATE: ${{ steps.exact-base.outputs.candidate }}
+          PROPOSAL_SCOPE: ${{ steps.proposal.outputs.scope }}
+        run: |
+          set -euo pipefail
+          changed=$(git diff --name-only "$BASE" "$CANDIDATE")
+          if [ "$PROPOSAL_SCOPE" != source-intake-pending ] && ! grep -Eq '^([.]github/workflows/blomkampen-qa[.]yml|scripts/(qa-source-intake|material-intake|material-image-handoff|stage-approved-assets)[^/]*[.](cjs|mjs))$' <<< "$changed"; then
+            exit 0
+          fi
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+          node --test scripts/material-intake.test.mjs scripts/material-intake-live.test.mjs scripts/material-image-handoff.test.mjs scripts/stage-approved-assets.test.mjs
+
       - name: Build and verify image source-intake runtime identity
         if: steps.proposal.outputs.scope == 'source-intake-pending'
         env:
@@ -152,7 +172,6 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/qa-intake-base/node_modules"
           (cd "$RUNNER_TEMP/qa-intake-base" && npm run build)
           npm run build
-          node --test scripts/material-intake.test.mjs scripts/material-intake-live.test.mjs scripts/material-image-handoff.test.mjs scripts/stage-approved-assets.test.mjs
 
       - name: Resolve final impact scope from actual effective content
         id: impact
