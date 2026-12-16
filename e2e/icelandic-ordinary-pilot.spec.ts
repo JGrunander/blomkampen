@@ -185,8 +185,14 @@ for (const route of routes) for (const viewport of devices) for (const wordsInIc
     }
     const result = page.getByRole('dialog');
     await expect(result.getByText(answer,{exact:true})).toBeVisible();
+    const answerLocale = wordsInIcelandic ? 'is-IS' : 'sv-SE';
+    // speechHelper intentionally lowercases a single uppercase letter for natural speech.
+    // Preserve accents and all multi-letter words exactly, and require a new replay call.
+    const normalizedAnswer = answer.normalize('NFC').trim();
+    const spokenAnswer = /^\p{Lu}$/u.test(normalizedAnswer) ? normalizedAnswer.toLocaleLowerCase(answerLocale) : normalizedAnswer;
+    const beforeReplay = (await speech()).length;
     await result.getByRole('button',{name:'Läs upp igen',exact:true}).click();
-    await expect.poll(speech).toContainEqual({lang:wordsInIcelandic?'is-IS':'sv-SE',text:answer});
+    await expect.poll(async () => (await speech()).slice(beforeReplay)).toContainEqual({lang:answerLocale,text:spokenAnswer});
     const beforeNext = await readId();
     await result.getByRole('button',{name:'Nästa',exact:true}).click();
     await expect(result).toBeHidden();
