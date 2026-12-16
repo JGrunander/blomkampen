@@ -14,7 +14,7 @@ for (const { route, viewport, categoryChoice } of surfaces) {
     });
     await page.goto(`${route}?lang=sv`);
     await page.locator('[data-start-game="word"]').click();
-    const categoryPicker = page.locator('button.category-picker-trigger');
+    const categoryPicker = page.getByRole('button', { name: 'Alla ord', exact: true });
     if (!(await categoryPicker.isVisible())) {
       await page.getByRole('button', { name: 'Spelinställningar', exact: true }).click();
     }

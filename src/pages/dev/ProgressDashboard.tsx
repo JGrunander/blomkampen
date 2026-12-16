@@ -24,7 +24,7 @@ type DayKey='ordinaryAdded'|'soundAdded';
 
 function TrendBars({days,kind,title}:{days:ProgressDay[];kind:DayKey;title:string}) {
  const max=Math.max(1,...days.map(row=>row[kind]??0));
- return <div className="space-y-2">
+ return <div className="min-w-0 max-w-full space-y-2">
   <h4 className="font-semibold text-sm">{title}</h4>
   <div className="overflow-x-auto pb-1">
    <div className="flex w-max min-w-full items-end justify-between gap-2" role="img" aria-label={title+' per kalenderdag i Sverige; streck betyder att mätning saknas'}>
@@ -103,7 +103,7 @@ export default function ProgressDashboard() {
      <option value={7}>7 dagar</option><option value={14}>14 dagar</option><option value={30}>30 dagar</option>
     </select></label>
    </div>
-   <div className="grid gap-4 lg:grid-cols-2">
+   <div className="grid min-w-0 gap-4 lg:grid-cols-2">
     <TrendBars days={history} kind="ordinaryAdded" title=":16 · Nya katalogposter per dag"/>
     <TrendBars days={history} kind="soundAdded" title=":46 · Nya grunduppgifter per dag"/>
    </div>
