@@ -45,7 +45,7 @@ jobs:
               zero_overage=False
           valid_counts=type(used) is int and type(limit) is int and 0<=used<=limit
           remaining=limit-used if valid_counts else None
-          approved=tier in {"starter","creator","pro","scale","business","enterprise"} and status=="active" and type(extension) is int and extension==0 and zero_overage and valid_counts
+          approved=tier=="starter" and status=="active" and type(extension) is int and extension==0 and zero_overage and valid_counts
           safe={"checked_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"tier":tier,"status":status,"used":used,"limit":limit,"remaining":remaining,"max_credit_limit_extension":extension,"current_overage_zero":zero_overage,"next_reset_unix":s.get("next_character_count_reset_unix"),"subscription_gate_pass":approved,"generation_calls":0,"note":"Read-only. Recheck before any generation; no authorization to distribute standalone audio."}
           print(json.dumps(safe,ensure_ascii=True))
           if not approved:
