@@ -2589,3 +2589,71 @@ button.round-graphite:hover { background: #373841; color: white; }
     width: var(--title-flower-size,44px); height: var(--title-flower-size,44px);
   }
 }
+
+/* Tablet hand alphabet: reserve the actual middle well in the same flex row.
+   Equal column gaps measure from the card and the scaled flower canvas. */
+.word-game-shell[data-centered-sign-alphabet] .sign-flower-row.sign-flower-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: clamp(12px, 3.5vw, 40px);
+  max-width: 100%;
+}
+.word-game-shell[data-centered-sign-alphabet] .sign-flower-row > .sign-character {
+  margin-inline: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.word-game-shell[data-centered-sign-alphabet] .sign-flower-row > .sign-alphabet-target {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.word-game-shell[data-centered-sign-alphabet] .sign-alphabet-target [data-sign-round-answer],
+.word-game-shell[data-centered-sign-alphabet] .sign-alphabet-target [data-short-answer] > div {
+  padding-inline: 0;
+}
+.word-game-shell[data-centered-sign-alphabet] .sign-alphabet-target [data-sign-round-answer].flex > div {
+  width: 36px;
+  height: 42px;
+}
+@media (min-width: 768px) {
+  .word-game-shell[data-centered-sign-alphabet] .sign-alphabet-target [data-sign-round-answer].flex > div {
+    width: 42px;
+    height: 48px;
+  }
+}
+.word-game-shell[data-centered-sign-alphabet] .sign-flower-row > .word-help-slot:empty { display: none; }
+.word-game-shell[data-centered-sign-alphabet]:not([data-screen-layout="large"]) .sign-flower-row > .flower-canvas-wrap.flower-canvas-wrap {
+  width: calc(192px * var(--sign-flower-scale));
+  height: calc(184px * var(--sign-flower-scale));
+  margin: 0;
+}
+.word-game-shell[data-centered-sign-alphabet]:not([data-screen-layout="large"]) .sign-flower-row .game-flower-scale.game-flower-scale {
+  position: absolute;
+  left: 0;
+  top: calc(-72px * var(--sign-flower-scale));
+  transform-origin: top left !important;
+}
+.word-game-shell[data-centered-sign-alphabet][data-size-mode="auto"] .word-game-play-area {
+  max-width: min(100%, 64rem);
+}
+.word-game-shell[data-centered-sign-alphabet][data-size-mode="auto"] :is([data-game-keyboard], [data-drag-keyboard]) {
+  max-width: min(100%, 64rem);
+}
+.word-game-shell[data-centered-sign-alphabet][data-size-mode="auto"] :is([data-drag-keys], [data-game-keyboard] div:has(> [data-testid="letter-row"])) {
+  width: 100% !important;
+  max-width: min(100%, 60rem) !important;
+}
+.word-game-shell[data-centered-sign-alphabet][data-size-mode="auto"] [data-drag-keys] > div {
+  max-width: 100%;
+  gap: 7px;
+}
+.word-game-shell[data-centered-sign-alphabet][data-size-mode="auto"] [data-drag-keys] > div > div {
+  width: min(9vw, calc((min(80vw, 60rem) + 7px) / var(--row-length) - 7px)) !important;
+}
+.word-game-shell[data-centered-sign-alphabet][data-size-mode="auto"] :is([data-drag-keys] > div > div, [data-game-keyboard] [data-testid="letter-row"] > div > button:first-child) {
+  font-size: clamp(24px, 3.8vh, 36px) !important;
+  min-height: clamp(46px, 7vh, 72px);
+}

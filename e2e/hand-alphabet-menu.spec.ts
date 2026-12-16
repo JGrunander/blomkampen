@@ -108,3 +108,49 @@ for (const viewport of [
     return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight;
   })).toBe(true);
 });
+
+// The two tablet orientations use exactly the same middle answer target.
+test.describe('tablet hand alphabet middle target', () => {
+  test.use({hasTouch: true, isMobile: true});
+  for (const viewport of [{width: 768, height: 1024}, {width: 1024, height: 768}]) {
+    test(`centered answer and drag target at ${viewport.width}×${viewport.height}`, async ({page}) => {
+      await page.setViewportSize(viewport);
+      await page.addInitScript(() => {
+        localStorage.setItem('blomkampen.audioIntroSeen','1');
+        localStorage.setItem('blomkampen.hideSizeText','1');
+      });
+      await page.goto('/dela/teckensprak/alfabet?lang=sv');
+      await expect(page.getByTestId('hand-alphabet-letter')).toBeVisible();
+      await page.getByRole('button',{name:'⌨️ Tangentbord',exact:true}).click();
+      const target = page.locator('[data-sign-alphabet-target]');
+      const card = page.locator('.sign-flower-row > .sign-character');
+      const flower = page.locator('.sign-flower-row > .flower-canvas-wrap');
+      const measure = async (slot: import('@playwright/test').Locator) => {
+        await expect.poll(async () => {
+          const [a,b,c,k] = await Promise.all([card.boundingBox(),slot.boundingBox(),flower.boundingBox(),
+            page.locator('[data-game-keyboard]:visible, [data-drag-keys]:visible').first().boundingBox()]);
+          if (!a || !b || !c || !k) return false;
+          const left = b.x - a.x - a.width, right = c.x - b.x - b.width;
+          return left > 0 && right > 0 && Math.abs(left-right)<=2
+            && Math.max(a.y+a.height,b.y+b.height,c.y+c.height) <= k.y+2
+            && a.x >= 0 && c.x+c.width <= viewport.width+2;
+        }).toBe(true);
+      };
+      await measure(target.locator('.word-letter-well'));
+      await page.getByRole('button',{name:'Byt till dra och släpp'}).click();
+      const slot = target.locator('[data-sign-round-answer] > div').first();
+      await measure(slot);
+      await expect(slot).toHaveCSS('width','42px');
+      await expect(slot).toHaveCSS('height','48px');
+      const letter = (await page.getByTestId('hand-alphabet-letter').getAttribute('data-letter'))!;
+      const key = page.locator('[data-drag-keys] > div > div').filter({hasText:new RegExp('^'+letter+'$')});
+      const from=await key.boundingBox(), to=await slot.boundingBox();
+      if (!from || !to) throw new Error('Missing keyboard key or drop target');
+      await page.mouse.move(from.x+from.width/2,from.y+from.height/2);
+      await page.mouse.down();
+      await page.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:10});
+      await page.mouse.up();
+      await expect(page.getByRole('dialog').getByText(letter,{exact:true})).toBeVisible();
+    });
+  }
+});

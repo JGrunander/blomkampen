@@ -13,6 +13,7 @@ import type { LetterSize, RowCount, KeyboardLayout } from "./Keyboard";
 interface ToddlerDragDropProps {
   newWordControl?: ReactNode;
   alphabetRound?: boolean;
+  alphabetAnswerTarget?: HTMLDivElement | null;
   word: string;
   guessedLetters: Set<string>;
   onGuess: (letter: string) => void;
@@ -59,7 +60,7 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, alphabetAnswerTarget, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
@@ -220,11 +221,10 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
 
   let cumulativeIndex = 0;
 
-  return (
-    <div data-drag-keyboard="" className={`flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
-         style={dragState ? { cursor: 'none' } : undefined}>
-      {/* Word Slots */}
-      <div data-sign-round-answer="" className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
+  // Keep the drop refs and pointer lifecycle in this component even when the
+  // alphabet well is rendered beside the sign picture via a portal.
+  const wordSlots = (
+    <div data-sign-round-answer="" className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
         {word.split("").map((letter, index) => {
           const isFilled = filledSlots.has(index);
           const isHighlighted = !!dragState && !isFilled && (alphabetRound || dragState.letter === letter);
@@ -265,8 +265,11 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
           );
         })}
       </div>
-
-
+  );
+  return (
+    <div data-drag-keyboard="" className={`flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
+         style={dragState ? { cursor: 'none' } : undefined}>
+      {alphabetAnswerTarget ? createPortal(wordSlots, alphabetAnswerTarget) : wordSlots}
 
       {/* Keyboard - identical layout to Keyboard.tsx */}
       {(!allSlotsFilled || newWordControl) && (

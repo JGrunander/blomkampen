@@ -572,6 +572,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   useClueTitleWidth(gameContentRef, `${language}:${soundPlay}:${hasCustomWords}`);
   const canonicalCategory = extractCategoryName(currentWord.category);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
+  const [tabletAlphabetLayout, setTabletAlphabetLayout] = useState(false);
+  const [signAlphabetAnswerTarget, setSignAlphabetAnswerTarget] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const query = window.matchMedia("(pointer: coarse) and (min-width: 700px) and (max-width: 1440px)");
+    const update = () => setTabletAlphabetLayout(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const centeredSignAlphabet = isSignAlphabet && tabletAlphabetLayout && !!toddlerInputMode && !soundPlay;
   const fitLayout = soundPlay ? soundPlayMode : isSignAlphabet
     ? `sign-alphabet:${toddlerInputMode ?? (signAlphabetDragMode ? "drag" : "keyboard")}`
     : "word";
@@ -1403,7 +1413,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     .map(option => option.code);
 
   return (
-    <div data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div data-centered-sign-alphabet={centeredSignAlphabet || undefined} data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && startLanguage && <GameStartChoice
         language={startLanguage}
         onOpenChange={setStartDialogOpen}
@@ -1790,7 +1800,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
-            <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
+            <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={(!gameOver || centeredSignAlphabet) && isCurrentWordSpecial} />
+            {centeredSignAlphabet && (
+              <div ref={setSignAlphabetAnswerTarget} data-sign-alphabet-target="" className="sign-alphabet-target pointer-events-auto">
+                {toddlerInputMode === "keyboard" && <div data-sign-round-answer=""><WordDisplay icelandicWord={icelandicWord} language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} /></div>}
+              </div>
+            )}
             {(buildingImage || characterId) && <div aria-hidden="true" className="w-[5.5rem] shrink-0 sm:w-28 md:w-36 lg:w-44" />}
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
             {isGeographyQuestion && geographyViewMode && (() => {
@@ -2031,6 +2046,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               /* Special category drag mode; Babblarna counts incorrect drops. */
               <ToddlerDragDrop
                 alphabetRound={isSignAlphabet}
+                alphabetAnswerTarget={centeredSignAlphabet ? signAlphabetAnswerTarget : undefined}
                 newWordControl={newWordControl}
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
@@ -2047,9 +2063,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             ) : dragEligible && toddlerInputMode === "keyboard" ? (
               /* Special category keyboard mode with a back button. */
               <>
-                <div data-sign-round-answer="">
+                {!centeredSignAlphabet && <div data-sign-round-answer="">
                   <WordDisplay icelandicWord={icelandicWord} language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
-                </div>
+                </div>}
                 <Keyboard icelandicKeys={icelandicWord} newWordControl={newWordControl} key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                   extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                   guessedLetters={guessedLetters} 
