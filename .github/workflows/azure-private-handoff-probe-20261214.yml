@@ -1,4 +1,4 @@
-name: Azure private handoff synthetic probe 20261214 v2
+name: Azure private handoff synthetic probe 20261216 v3
 on:
   push:
     branches: [ai/azure-sv-rhyme-queue]
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   probe:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'Test Azure private handoff 20261214 v2 with synthetic fixture only'
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Test Azure private handoff 20261216 v3 with synthetic fixture only'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -20,41 +20,41 @@ jobs:
           set -euo pipefail
           cat > /tmp/recipient.cert.pem <<'CERT'
           -----BEGIN CERTIFICATE-----
-          MIIETzCCAregAwIBAgIUDDtaF/ArTv9qKozxFrq90dZln7gwDQYJKoZIhvcNAQEL
-          BQAwNzE1MDMGA1UEAwwsQmxvbWthbXBlbiBBenVyZSBwcml2YXRlIGhhbmRvZmYg
-          MjAyNjEyMTQgdjIwHhcNMjYxMjE0MjAyNzMxWhcNMjcwMzE0MjAyNzMxWjA3MTUw
-          MwYDVQQDDCxCbG9ta2FtcGVuIEF6dXJlIHByaXZhdGUgaGFuZG9mZiAyMDI2MTIx
-          NCB2MjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAJIo4AnBFguP4m34
-          GhrQJ6L3ZxTkzbOy8ev1RGh5xUGTSkKPgCoOW3DZVTbiZhaAV7MW+H/3wyJm4FsZ
-          0VvQBqkDbRYBemY6sO7eNGM3ZEhn57XLbFDXW400e5mBlpvtjUP6wyAulywE/p9L
-          jSxnSfusAFSaMhcFHzMbMAtA0/bjXPZTlcoVxV8qqSzXKVL9Ue/ByW0Y5DggCBT7
-          vxWDfhdIwa2kMeHf0FhgQC1TXcM9PdLsFr6Ua1JzSGRWKDGJoV2S7kAM9ARre+eu
-          kwU4gYnHBTnV58bTmvYyE+3+CE+a4L81idKzgWR6v+HlFhGAd2kxtdsXrHO3bFa1
-          x1nC6OgzFsHE/VIk+bSrn3nzonB5+urHqvxhbHx1qBSzVZvdVcc02Y7O6Aht9f5t
-          c9gVuxj5eCsGqFkdqXUwYcqMT9oB1bTHIguLPg/ZcOjry4hXdiTAjw+nS1Qo8iVo
-          Ot8HETlenVxKs1TSKJ28sHDdrGfwUBA8yz2c59DwZxi8jYe2KwIDAQABo1MwUTAd
-          BgNVHQ4EFgQUkMFxcrbbzwHTSMQ1i3lHS7Nvi6gwHwYDVR0jBBgwFoAUkMFxcrbb
-          zwHTSMQ1i3lHS7Nvi6gwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOC
-          AYEAK5wUlYpcpuRdMZ+Q0a6Xjh0QIapuA8c/d4h+QLui5OaLXY1eB4S6m1oCUHVR
-          nL8d/iOjM+DforBIxeEspxBQrAi02cnIDzdvRcUOSjulYWqBrA2XqW7YtKtW8mL4
-          Sxc1V2sIYJDL6yIA2X5cb0/kO0MMzEjCy0FAm5j4Hd3QZ4KouNX0hzk2lxMqJDTT
-          kmGA1Nrrkuix4HSQWjDcSc74SfwsP4IE0/4G7blyjH0N6OBKIb+KaRCqmnQerTy/
-          6sLqztUO3uSoWt+Khh4lIicfFnmOdvu3vvMxAUonce4TRD/sIn4MjoH14LB3zBlm
-          E7096YOupJgL061B1iASRKIBgXld6SXP3palJelbDmaCU2QuDHY27CqXYlkEGD51
-          WqA+5wsvbsHOHDh0TTjB7CwStJ3Jj2PiXxCh63Xg95SA0k1Zb15Hk4ZjdoDxeUJf
-          cSKt2xnkx4lN0NzDv4i26q6w06eAbaQHT5rYBT/2AaCdj1hzxgDicqCEV9ThlCnD
-          MLKg
+          MIIETTCCArWgAwIBAgIUZxwok6vNs5ZIaLU/dAc8iC368ngwDQYJKoZIhvcNAQEL
+          BQAwNjE0MDIGA1UEAwwrQmxvbWthbXBlbiAyMDI2MTIxNiBzeW50aGV0aWMgcmVj
+          ZWl2ZXIgb25seTAeFw0yNjEyMTYxMDU2NThaFw0yNjEyMTgxMDU2NThaMDYxNDAy
+          BgNVBAMMK0Jsb21rYW1wZW4gMjAyNjEyMTYgc3ludGhldGljIHJlY2VpdmVyIG9u
+          bHkwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQCYfCNML+1XqCdTFfqD
+          lpm3gICb5u0E7EL91ioHd19MiLFqn4jMe3SOdoKKT/f8VNlMmxhtmQvNK/TzqAXw
+          XI9gRAYR+5pY13ETA1a+dc0tnGsg2nBs7NV/7JEG8v/Q3ae5iUbLyrirc66jJEBu
+          AvOzLfA1spMW4OqCtizyPFYfz3VcUyMdkC8KaWkJSCR8Gej0DKuhqOI3+F/jY7Dl
+          ELmqfOsOpZwAcvOKnXaTU+Pm7swyE5mhdDqbIuC91qK3uh9Ywf1cmnVU0VCFwcJi
+          FcopD6NjS8yhvpdeJDRF8uuiA/3VGEWOeCeJaPzZyJoy5kVwQsMExcFSn91AXG3D
+          qlBMCIK+Y4gt96QFurevfcwsxD/wrF3uNkrbfsyk5R5BjkFIIYJB8u4vO3crLeOu
+          AbO8uqJRm5YOCpBK4bLCNcTARNVhyDG1uQQx/aKE3c7lrfEjMFB7IgELfo6MkfVG
+          089n2Rtu/5Ard08Le2X9olX9RaTvo6XsfPEVgab4oYkKSzkCAwEAAaNTMFEwHQYD
+          VR0OBBYEFDGkHZ3IEdkJmvyB6DY97WbrWL1/MB8GA1UdIwQYMBaAFDGkHZ3IEdkJ
+          mvyB6DY97WbrWL1/MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGB
+          AIzD/icfXKhYgsW72pkvtcSt4AwUW3sS2wt9dD+CLxZ/E8mgnEb97KPJ2mY1g63N
+          kN5JRzzHU7H4wFrdOwh5Pc2LEOiUsByMGgdvpfXD0PPQxvALzdCKJ24V0U5ufEHd
+          5kI3WvlstIt+gRvXNzRJ4Y3kHHe6Pz63NlRX2obHztJNRFJHG7jzDzaF9jwlcLjA
+          EhljZ0xCJmwuQk3Hr2onyJ+lfHKbblSxoIeQfLQHqBhIJO4FzfunE3HInape8aIj
+          D7CuxfGV0Q1+LtjIyKRaTRtX6IxNqSO6AwW8wSIQ6xhmCa40NUrZAl2HmYosizYY
+          LXgsijfeJ8vbJ6Xatt1u3a35r28bON7dmEoJkeqlc+tk5nzvav7O56WkDndh5pZc
+          W6SP20N4KiyODzocoBsWg35rQ6bLT9bbyemjXp4gMzKA1ceVNHz9Fsfj7b+zyhAy
+          /Ueq7HDnVX51VMPkFWMWUFmLucu3Pa1X9SVz9QPXZ2mMyg9sd4Pla021FmfaPqVK
+          XQ==
           -----END CERTIFICATE-----
           CERT
-          printf 'Blomkampen Azure private handoff synthetic probe 20261214 v2\n' > /tmp/fixture.txt
-          echo '03d9e5e78db21c3ca2c10a5418080134d754cbb5c503a6ab5dee606ad2741464  /tmp/fixture.txt' | sha256sum -c -
+          printf 'Blomkampen synthetic private delivery 20261216; no audio or API\n' > /tmp/fixture.txt
+          echo '511512b4a9aab4636e3e8f44b342d3a791c927681bd5483a4351e6a956a0ab59  /tmp/fixture.txt' | sha256sum -c -
           openssl x509 -in /tmp/recipient.cert.pem -noout -fingerprint -sha256
           mkdir sealed-delivery
           openssl cms -encrypt -binary -aes-256-gcm -in /tmp/fixture.txt -outform DER -out sealed-delivery/fixture.cms /tmp/recipient.cert.pem
           sha256sum sealed-delivery/fixture.cms
       - uses: actions/upload-artifact@v4
         with:
-          name: azure-handoff-probe-20261214-v2
+          name: azure-handoff-probe-20261216-v3
           path: sealed-delivery/fixture.cms
           if-no-files-found: error
           retention-days: 7
