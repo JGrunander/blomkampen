@@ -49,7 +49,11 @@ for (const [url, imageId] of [
   await expect(image).toBeVisible();
   if (alphabetReference) await expect(image).toHaveAttribute('src', '/sign-language/alphabet/oe.svg');
   const source=await image.getAttribute('src');
-  await image.click();
+  if (imageId === 'word-sign-image') {
+   await page.getByRole('button',{name:'Förstora tecknet',exact:true}).click();
+  } else {
+   await image.click();
+  }
   const dialog=page.getByTestId('sign-image-zoom');
   await expect(dialog).toBeVisible();
   const large=dialog.getByRole('img',{name:/ i förstoring$/});
@@ -98,7 +102,7 @@ for (const viewport of [
   }).toBe(true);
   await page.getByRole('button', { name: 'Förstora teckenbild' }).click();
   const dialog = page.getByTestId('sign-image-zoom');
-  await expect(dialog.getByRole('img')).toHaveAttribute('src', '/sign-language/words/sjohast.webp');
+  await expect(dialog.getByRole('img', { name: 'Svenskt ordtecken i förstoring', exact: true })).toHaveAttribute('src', '/sign-language/words/sjohast.webp');
   await expect.poll(() => dialog.evaluate(element => {
     const bounds = element.getBoundingClientRect();
     return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight;

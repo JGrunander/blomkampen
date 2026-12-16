@@ -11,6 +11,8 @@ on:
       - 'docs/content-review/overview-runs.json'
       - 'docs/content-review/current-workstream.json'
       - 'e2e/**'
+      - 'qa/**'
+      - 'qa-impact.playwright.config.ts'
       - 'package.json'
       - 'package-lock.json'
       - 'playwright.config.ts'
@@ -22,6 +24,8 @@ on:
       - 'src/**'
       - 'content/**'
       - 'e2e/**'
+      - 'qa/**'
+      - 'qa-impact.playwright.config.ts'
       - 'package-lock.json'
       - 'playwright.config.ts'
       - 'vite.config.ts'
@@ -36,7 +40,93 @@ permissions:
   contents: read
 
 jobs:
+  risk-classification:
+    runs-on: ubuntu-latest
+    outputs:
+      level: ${{ steps.classify.outputs.level }}
+      scope: ${{ steps.impact.outputs.scope }}
+      shards: ${{ steps.impact.outputs.shards }}
+      plan: ${{ steps.impact.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/qa-risk-level.cjs
+      - run: node scripts/qa-browser-priority.cjs
+      - name: Classify exact PR diff
+        id: classify
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node <<'NODE'
+          const {execFileSync}=require('node:child_process');
+          const fs=require('node:fs');
+          const {classify}=require('./scripts/qa-risk-level.cjs');
+          const base=process.env.BASE, head=process.env.HEAD;
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:20*1024*1024});
+          let level=4;
+          if(base && head){
+            const raw=git(['diff','--name-status','--no-renames','-z',base,head]).split('\0').filter(Boolean);
+            const files=[];
+            for(let i=0;i<raw.length;i+=2){
+              const status=raw[i],path=raw[i+1],f={path,status:status==='M'?'modified':status};
+              if(status==='M'&&/^src\/content\/catalog\/entries-\d+\.json$/.test(path)){
+                f.before=git(['show',base+':'+path]);f.after=git(['show',head+':'+path]);
+              }
+              files.push(f);
+            }
+            level=classify(files);
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'level='+level+'\n');
+          console.log('QA risk level:',level);
+          NODE
+
+      - name: Verify impact selection and fail-closed cases
+        run: node --test scripts/qa-impact-plan.test.cjs scripts/qa-effective-impact.test.cjs
+      - name: Propose tests from exact tested candidate
+        id: proposal
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then
+            node scripts/qa-impact-plan.cjs "$BASE" "$(git rev-parse HEAD)"
+          else
+            node scripts/qa-impact-plan.cjs
+          fi
+
+      - name: Install for effective source comparison
+        if: steps.proposal.outputs.scope == 'review-pending'
+        run: npm ci
+
+      - name: Build exact base and candidate content before selecting smaller QA
+        if: steps.proposal.outputs.scope == 'review-pending'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -e
+          git worktree add --detach "$RUNNER_TEMP/qa-impact-base" "$BASE"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/qa-impact-base/node_modules"
+          (cd "$RUNNER_TEMP/qa-impact-base" && npm run content:build)
+          npm run content:build
+
+      - name: Resolve final impact scope from actual effective content
+        id: impact
+        env:
+          QA_IMPACT_PLAN: ${{ steps.proposal.outputs.plan }}
+          PROPOSAL_SCOPE: ${{ steps.proposal.outputs.scope }}
+        run: |
+          if [ "$PROPOSAL_SCOPE" = review-pending ]; then
+            node scripts/qa-effective-impact.cjs "$RUNNER_TEMP/qa-impact-base/src/content/published.json" src/content/published.json
+          else
+            node -e 'require("./scripts/qa-impact-plan.cjs").writeOutputs(JSON.parse(process.env.QA_IMPACT_PLAN))'
+          fi
+
   validate-and-test:
+    needs: risk-classification
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -68,43 +158,54 @@ jobs:
         run: npm run content:build
 
       - name: Verify reviewed Swedish beginner levels
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx vitest run src/test/beginnerWords.test.ts src/test/beginnerThreeLevelQueue.test.ts src/test/beginnerSwedishReviewed.test.ts src/test/beginnerKeyboardPhysical.test.tsx src/test/newWordUndo.test.tsx
 
       - name: Run targeted Swedish sound-play exercise tests
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/swedishRhymeReviewed.test.ts src/test/soundPlayRhymeReplayAllLocales.test.ts src/test/swedishPhonologyReview.test.ts src/test/swedishOralChallenges.test.ts src/test/soundPartRemovalBoundaries.test.ts src/test/soundPlayShortPromptAllLocales.test.ts src/test/swedishMemoryTwoWordDraft.test.ts src/test/swedishMemoryInAllModesDraft.test.ts
 
       - name: Verify existing memory picture and answer integrity after activation
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx vitest run src/test/swedishPictureReview.test.ts src/test/swedishPictureReviewThirdBlock.test.ts src/test/swedishPictureReviewFourthBlock.test.ts src/test/swedishListeningIntegrity.test.tsx src/test/swedishSymbolReview.test.tsx src/test/swedishPictureReviewSecondBlock.test.ts -t 'never co-locates|ties300 final|binds100 new|validates explicit positions|does not put ambiguous|verifies actual memory answer'
 
       - name: Verify Swedish base rounds and unchanged variant count
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx vitest run src/test/playableSoundRounds.test.ts -t 'preserves every base round and adds 1000 distinct variants per category in sv'
 
       - name: Verify approved sound-play count bank registry and category flow
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx vitest run src/test/approvedSoundPlayBanks.test.tsx
 
       - name: Verify Finnish reviewed count IDs, exact facit and queue
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx vitest run src/test/finnishOralChallenges.test.ts src/test/finnishReviewedCounts.test.ts src/test/finnishListeningPath.test.ts src/test/finnishListeningExpansion20261112.test.ts src/test/finnishListeningFollowup20261112.test.ts src/test/finnishListeningNext20261112.test.ts src/test/finnishListeningMore20261112.test.ts src/test/finnishListeningExtra20261112.test.ts src/test/finnishListeningReview20261112.test.ts src/test/finnishListeningAudit20261112.test.ts src/test/finnishWholeBankSoundQA.test.ts
 
       - name: Verify object-sound variation and existing sound feedback
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx vitest run src/test/objectSoundVariation.test.ts src/test/objectSoundPlayRuntime.test.tsx src/test/soundPlayLayoutFeedback.test.tsx
 
       - name: Build production app
         run: npm run build
 
       - name: Install Chromium for end-to-end tests
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx playwright install --with-deps chromium
 
       - name: Verify beginner game on both routes
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx playwright test e2e/svBeginnerActivation.spec.ts
         env:
           E2E_PRODUCTION: '1'
 
       - name: Run targeted Swedish sound-play browser tests on both routes
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRemovePartActivation.spec.ts e2e/objectSoundVariation.spec.ts
         env:
           E2E_PRODUCTION: '1'
 
       - name: Verify Finnish count tasks on both routes
+        if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx playwright test e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts
         env:
           E2E_PRODUCTION: '1'
@@ -150,8 +251,11 @@ jobs:
 
 
   full-regression:
+    needs: risk-classification
+    env:
+      QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -165,8 +269,72 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit tests
-        run: npm test -- --reporter=json --outputFile=vitest-report.json
+      - name: Validate candidate content (P1)
+        run: npm run content:build
+
+      - name: Run unit tests and retain complete report
+        id: candidate-unit
+        run: |
+          set +e
+          args=()
+          if [ "$QA_SCOPE" = native-clues ]; then
+            args=(src/test/contentCatalog.test.ts src/test/sharedGame.test.ts src/test/ordinaryCrossLanguageRuntimeHints.test.ts)
+          fi
+          npm test -- "${args[@]}" --reporter=json --outputFile=vitest-report.json
+          status=$?
+          set -e
+          test "$status" -le 1
+          test -s vitest-report.json
+
+      - name: Resolve comparison base
+        id: baseline
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-${PUSH_BEFORE:-}}"
+          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
+            git fetch --depth=2 origin "$GITHUB_SHA"
+            base=$(git rev-parse HEAD^)
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+          echo "Base $base; candidate $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check out exact PR base for regression comparison
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.baseline.outputs.sha }}
+          path: regression-base
+          persist-credentials: false
+
+      - name: Run identical unit tests on base
+        run: |
+          mv regression-base "$RUNNER_TEMP/regression-base"
+          cd "$RUNNER_TEMP/regression-base"
+          npm ci
+          npm run content:build
+          set +e
+          args=()
+          if [ "$QA_SCOPE" = native-clues ]; then
+            args=(src/test/contentCatalog.test.ts src/test/sharedGame.test.ts src/test/ordinaryCrossLanguageRuntimeHints.test.ts)
+          fi
+          npm test -- "${args[@]}" --reporter=json --outputFile=vitest-report.json
+          status=$?
+          set -e
+          test "$status" -le 1
+          test -s vitest-report.json
+          node -e 'const r=require("./vitest-report.json"); console.log("Base tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
+
+      - name: Compare complete regression reports and classify P1–P4
+        id: regression-comparison
+        run: |
+          node -e 'const r=require("./vitest-report.json"); console.log("Candidate tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
+          node scripts/qa-risk-level.cjs --compare "$RUNNER_TEMP/regression-base/vitest-report.json" vitest-report.json "$RUNNER_TEMP/regression-base" . qa-follow-up.json
+
+
+      - name: Enforce complete regression comparison
+        if: always() && steps.regression-comparison.outcome != 'success'
+        run: exit 1
 
       - name: Upload complete Vitest JSON report
         if: always()
@@ -176,22 +344,164 @@ jobs:
           path: vitest-report.json
           if-no-files-found: error
 
+      - name: Upload prioritized follow-up queue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-qa-follow-up
+          path: qa-follow-up.json
+          if-no-files-found: warn
+
+      - name: Upload base Vitest JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-base-vitest-report
+          path: ${{ runner.temp }}/regression-base/vitest-report.json
+          if-no-files-found: warn
+
+  full-browser-shard:
+    name: full-browser-shard (${{ matrix.shard }}/${{ needs.risk-classification.outputs.scope == 'native-clues' && '1' || '4' }})
+    needs: [risk-classification, full-regression]
+    env:
+      E2E_PRODUCTION: '1'
+      QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}
+      QA_IMPACT_PLAN: ${{ needs.risk-classification.outputs.plan }}
+      QA_SHARD_COUNT: ${{ needs.risk-classification.outputs.scope == 'native-clues' && '1' || '4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: ${{ fromJSON(needs.risk-classification.outputs.shards) }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Build production app
         run: npm run build
 
       - name: Install Chromium for end-to-end tests
         run: npx playwright install --with-deps chromium
 
-      - name: Run browser end-to-end tests
-        run: npm run test:e2e
+      - name: List browser tests assigned to this shard
+        env:
+          QA_IMPACT_SIDE: after
+        run: |
+          args=()
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); fi
+          npm run test:e2e -- "${args[@]}" --list --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
 
-      - name: Upload browser failure reports
-        if: failure()
+      - name: Run complete browser end-to-end shard
+        id: candidate-browser
+        env:
+          QA_IMPACT_SIDE: after
+        run: |
+          set +e
+          args=()
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); fi
+          PLAYWRIGHT_JSON_OUTPUT_NAME="candidate-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          test "$status" -le 1
+          if [ "$QA_SCOPE" = native-clues ]; then test "$status" -eq 0; fi
+          test -s "candidate-playwright-${{ matrix.shard }}.json"
+          if [ -d test-results ]; then mv test-results "candidate-test-results-${{ matrix.shard }}"; fi
+
+      - name: Resolve exact browser comparison base
+        id: browser-base
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-${PUSH_BEFORE:-}}"
+          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
+            base=$(git rev-parse HEAD^)
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+          echo "Browser base $base; candidate $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check out exact PR base app
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.browser-base.outputs.sha }}
+          path: browser-base
+
+      - name: Install exact base dependencies
+        working-directory: browser-base
+        run: npm ci
+
+      - name: Build exact PR base app
+        working-directory: browser-base
+        run: npm run build
+
+      - name: Run identical browser shard against exact PR base app
+        id: base-browser
+        env:
+          BASE_PORT: 8082
+          QA_IMPACT_SIDE: before
+        run: |
+          cd browser-base
+          npm run preview -- --host 127.0.0.1 --port "$BASE_PORT" > "$RUNNER_TEMP/base-preview-${{ matrix.shard }}.log" 2>&1 &
+          server_pid=$!
+          cd "$GITHUB_WORKSPACE"
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            curl --fail --silent "http://127.0.0.1:$BASE_PORT" >/dev/null && break
+            test "$attempt" -lt 30
+            sleep 1
+          done
+          set +e
+          args=()
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); fi
+          HTTPS_PROXY= HTTP_PROXY= ALL_PROXY= NO_PROXY=127.0.0.1,localhost E2E_DEPLOYED_URL="http://127.0.0.1:$BASE_PORT" PLAYWRIGHT_JSON_OUTPUT_NAME="base-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          test "$status" -le 1
+          if [ "$QA_SCOPE" = native-clues ]; then test "$status" -eq 0; fi
+          test -s "base-playwright-${{ matrix.shard }}.json"
+          if [ -d test-results ]; then mv test-results "base-test-results-${{ matrix.shard }}"; fi
+
+      - name: Compare exact base and candidate browser results as P1–P4
+        run: |
+          node scripts/qa-browser-priority.cjs "base-playwright-${{ matrix.shard }}.json" "candidate-playwright-${{ matrix.shard }}.json" "browser-qa-follow-up-${{ matrix.shard }}.json"
+
+      - name: Upload complete browser comparison evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: blomkampen-full-playwright-report
+          name: blomkampen-full-playwright-report-${{ matrix.shard }}
           path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
+            candidate-playwright-${{ matrix.shard }}.json
+            base-playwright-${{ matrix.shard }}.json
+            browser-qa-follow-up-${{ matrix.shard }}.json
+            candidate-test-results-${{ matrix.shard }}/
+            base-test-results-${{ matrix.shard }}/
+            ${{ runner.temp }}/base-preview-${{ matrix.shard }}.log
+          if-no-files-found: warn
 
+  full-browser:
+    needs: [full-regression, full-browser-shard]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require selected browser shards and unit regression to succeed
+        env:
+          UNIT_RESULT: ${{ needs.full-regression.result }}
+          BROWSER_RESULT: ${{ needs.full-browser-shard.result }}
+        run: |
+          test "$UNIT_RESULT" = success
+          test "$BROWSER_RESULT" = success

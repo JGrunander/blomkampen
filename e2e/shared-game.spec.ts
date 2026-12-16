@@ -11,7 +11,12 @@ const languages=[
  {lang:'ja',name:'日本語',title:'お花チャレンジ',entry:'core.cat.ja',answer:'ねこ',next:'次の言葉',word:'答えの言語：',hint:'ヒントの言語：'},
  {lang:'ko',name:'한국어',title:'꽃 도전',entry:'core.cat.ko',answer:'고양이',next:'새 단어',word:'단어 언어:',hint:'힌트 언어:'},
 ];
-test.beforeEach(async({page})=>{await page.addInitScript(()=>{localStorage.setItem('blomkampen.audioIntroSeen','1');});});
+test.beforeEach(async({page})=>{await page.addInitScript(()=>{
+ localStorage.setItem('blomkampen.audioIntroSeen','1');
+ // These checks exercise the existing word game, not the independent first-visit chooser.
+ // Keep that modal deterministic so repeated language navigations cannot obscure the UI.
+ sessionStorage.setItem('blomkampen.startChoice.v1','word');
+});});
 async function guess(page:Page,c:string){
  const keyboard=page.getByTestId('character-input');
  if(await keyboard.count()){
