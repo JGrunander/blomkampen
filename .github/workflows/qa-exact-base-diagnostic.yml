@@ -33,7 +33,35 @@ jobs:
           assert step.startswith('        id: exact-base\n')
           script=textwrap.dedent(step.split('        run: |\n',1)[1].split('      - run:',1)[0])
           assert workflow.count('github.event.pull_request.base.sha')==1
-          assert workflow.count('BASE: ${{ needs.risk-classification.outputs.base }}')==2
+          assert workflow.count('BASE: 
+          with tempfile.TemporaryDirectory() as t:
+            def git(*args):
+              return subprocess.check_output(['git',*args],cwd=t,stderr=subprocess.STDOUT,text=True).strip()
+            git('init','-b','main');git('config','user.name','QA');git('config','user.email','qa@example.invalid')
+            git('commit','--allow-empty','-m','old');old=git('rev-parse','HEAD')
+            git('checkout','-b','feature');git('commit','--allow-empty','-m','feature');head=git('rev-parse','HEAD')
+            git('checkout','main');git('commit','--allow-empty','-m','new main');base=git('rev-parse','HEAD')
+            git('merge','--no-ff','feature','-m','merge');candidate=git('rev-parse','HEAD')
+            def check(label,event,prbase,prhead,before,expected_base,mode,success=True,sha=candidate):
+              out=pathlib.Path(t,'out');summary=pathlib.Path(t,'summary')
+              out.write_text('');summary.write_text('')
+              env=dict(os.environ,EVENT=event,PR_BASE=prbase,PR_HEAD=prhead,PUSH_BEFORE=before,GITHUB_SHA=sha,GITHUB_OUTPUT=str(out),GITHUB_STEP_SUMMARY=str(summary))
+              p=subprocess.run(['bash','-c',script],env=env,cwd=t,capture_output=True,text=True)
+              assert (p.returncode==0)==success,(p.returncode,p.stdout,p.stderr)
+              if success:
+                data=dict(x.split('=',1) for x in out.read_text().splitlines())
+                assert data==dict(base=expected_base,candidate=candidate,mode=mode),data
+              print('PASS:',label)
+            check('exact PR','pull_request',base,head,'',base,'pr')
+            check('stale PR event uses exact parent and full scope','pull_request',old,head,'',base,'full')
+            check('wrong PR head rejected','pull_request',base,old,'',None,None,False)
+            check('wrong candidate rejected','pull_request',base,head,'',None,None,False,sha=old)
+            check('multi-commit push','push','','',old,old,'push')
+            check('zero before falls back','push','','','0'*40,base,'full')
+            check('dispatch falls back','workflow_dispatch','','','',base,'full')
+          print('7/7 exact-baseline contracts passed')
+          PY
+ + '{{ needs.risk-classification.outputs.base }}')==2
           with tempfile.TemporaryDirectory() as t:
             def git(*args):
               return subprocess.check_output(['git',*args],cwd=t,stderr=subprocess.STDOUT,text=True).strip()
