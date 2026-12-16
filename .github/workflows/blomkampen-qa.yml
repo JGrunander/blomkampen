@@ -362,7 +362,7 @@ jobs:
 
   full-browser-shard:
     name: full-browser-shard (${{ matrix.shard }}/${{ needs.risk-classification.outputs.scope == 'native-clues' && '1' || '4' }})
-    needs: [risk-classification, full-regression]
+    needs: [risk-classification]
     env:
       E2E_PRODUCTION: '1'
       QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}
