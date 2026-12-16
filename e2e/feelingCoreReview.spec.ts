@@ -18,7 +18,7 @@ for(const [language,key] of pairs)test('reviewed feeling is solvable with a Swed
  await page.goto('/?lang='+language+'&entry='+encodeURIComponent(entry.entryId)+'&support=sv');
  await expect(page.locator('html')).toHaveAttribute('lang',language);
  await expect(page.getByText(support.hint,{exact:true})).toBeVisible();
- await page.locator('button:has(svg.lucide-sparkles)').first().click();
+ await page.locator('button:visible:has(svg.lucide-sparkles)').first().click();
  await page.locator('[role=dialog] button:has(svg.lucide-brain)').click();
  await page.keyboard.press('Escape');
  await expect(page.getByText(support.vagueHint,{exact:true})).toBeVisible();

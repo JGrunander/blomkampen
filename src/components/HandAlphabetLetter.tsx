@@ -33,7 +33,7 @@ export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', 
           <img src={imageProps.src} alt={zoomAlt} style={zoomImageStyle} className={`block h-auto ${compactZoom ? "max-w-[calc(50vw-1.5rem)] max-h-[calc(50dvh-1.5rem)]" : "max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-3rem)]"} object-contain rounded-lg ${zoomImageClassName}`}/>
           <Dialog.Close asChild>
             <button type="button" aria-label="Stäng förstoring" className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-slate-900 text-white shadow focus-visible:ring-2 focus-visible:ring-blue-400">
-              <X className="h-6 w-6"/>
+              <X className="h-6 w-6" aria-hidden="true" focusable="false"/>
             </button>
           </Dialog.Close>
         </Dialog.Content>
