@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'material-inbox/images/**'
+      - 'docs/content-review/material-intake-approvals.json'
       - 'public/**'
       - 'src/**'
       - 'content/**'
@@ -18,22 +20,8 @@ on:
       - 'playwright.config.ts'
       - 'vite.config.ts'
       - '.github/workflows/blomkampen-qa.yml'
+  # Required checks must run for every PR, even source-only uploads.
   pull_request:
-    paths:
-      - 'public/**'
-      - 'src/**'
-      - 'content/**'
-      - 'e2e/**'
-      - 'qa/**'
-      - 'qa-impact.playwright.config.ts'
-      - 'package-lock.json'
-      - 'playwright.config.ts'
-      - 'vite.config.ts'
-      - 'scripts/**'
-      - 'docs/content-review/overview-runs.json'
-      - 'docs/content-review/current-workstream.json'
-      - 'package.json'
-      - '.github/workflows/blomkampen-qa.yml'
   workflow_dispatch:
 
 permissions:
@@ -362,7 +350,7 @@ jobs:
 
   full-browser-shard:
     name: full-browser-shard (${{ matrix.shard }}/${{ needs.risk-classification.outputs.scope == 'native-clues' && '1' || '4' }})
-    needs: [risk-classification, full-regression]
+    needs: [risk-classification]
     env:
       E2E_PRODUCTION: '1'
       QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}

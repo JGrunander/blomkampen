@@ -44,3 +44,42 @@ const launch={entryId:raw.entryId,conceptId:raw.conceptId,displayWord:raw.displa
 const launchFile={status:'M',path:'content/source/launch-sv-clue-revisions.json',before:'[]',after:JSON.stringify([launch])};
 test('append-only approved launch source waits for effective comparison',()=>assert.equal(launchImpact([launchFile],[raw]).scope,'review-pending'));
 test('changing historic launch record does not narrow',()=>assert.equal(launchImpact([{...launchFile,before:JSON.stringify([launch]),after:JSON.stringify([{...launch,reviewed:{...launch.reviewed,hint:'changed'}}])}],[raw]).scope,'full'));
+
+const {withReviewSuccessors,fromGit}=require('./qa-impact-plan.cjs');
+const successorPath='content/source/sync-review-successors.json';
+const digest='a'.repeat(64),nextDigest='b'.repeat(64);
+const signed={entryId:raw.entryId,previous:{reviewedEntrySignatures:digest,secondReviewSignatures:digest},current:nextDigest,historicalComparisonSignature:digest,decision:'Reviewed exact clue'};
+const ledger={historicalComparison:'original',entries:[]};
+const companion=(after={...ledger,entries:[signed]},before=ledger)=>({status:'M',path:successorPath,before:JSON.stringify(before),after:JSON.stringify(after)});
+const launchPlan=launchImpact([launchFile],[raw]);
+test('matching append-only successor remains review-pending, never bypasses effective comparison',()=>{
+ const p=withReviewSuccessors(launchPlan,[launchFile,companion()]);
+ assert.equal(p.scope,'review-pending');assert.deepEqual(p.successors,[raw.entryId]);
+});
+for(const [name,change] of [
+ ['unrelated ID',companion({...ledger,entries:[{...signed,entryId:'other'}]})],
+ ['history rewrite',companion({...ledger,historicalComparison:'changed',entries:[signed]})],
+ ['old signature rewrite',companion({...ledger,entries:[{...signed,entryId:'old',current:'c'.repeat(64)},signed]},{...ledger,entries:[{...signed,entryId:'old'}]})],
+ ['duplicate ID',companion({...ledger,entries:[signed,signed]})],
+ ['invalid hash',companion({...ledger,entries:[{...signed,current:'bad'}]})],
+ ['unknown metadata',companion({...ledger,entries:[{...signed,override:true}]})],
+ ['deleted ledger',{...companion(),status:'D'}]
+])test('successor '+name+' escalates',()=>assert.equal(withReviewSuccessors(launchPlan,[launchFile,change]).scope,'full'));
+test('real git diff of launch revision and matching signature ledger selects review-pending',()=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{execFileSync}=require('node:child_process');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-successor-'));
+ const git=(...args)=>execFileSync('git',args,{cwd:dir,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+ const write=(p,v)=>{const f=path.join(dir,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,v);};
+ const cwd=process.cwd();
+ try{
+  git('init');git('config','user.email','qa@example.invalid');git('config','user.name','QA fixture');
+  write('src/content/catalog/entries-00.json',JSON.stringify([raw]));
+  write(launchFile.path,launchFile.before);write(successorPath,companion().before);
+  git('add','.');git('commit','-m','base');const base=git('rev-parse','HEAD');
+  write(launchFile.path,launchFile.after);write(successorPath,companion().after);
+  git('add','.');git('commit','-m','candidate');const candidate=git('rev-parse','HEAD');
+  process.chdir(dir);assert.equal(fromGit(base,candidate).scope,'review-pending');
+  write('src/unrelated.ts','export const unknown = true;');git('add','.');git('commit','-m','unrelated');
+  assert.equal(fromGit(base,git('rev-parse','HEAD')).scope,'full');
+ }finally{process.chdir(cwd);fs.rmSync(dir,{recursive:true,force:true});}
+});
