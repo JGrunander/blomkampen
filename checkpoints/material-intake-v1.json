@@ -1,8 +1,424 @@
 {
   "version": 1,
   "checkpoints": {
-    "images": "91ea619918b523869ead5d001222a01ae82f97ab"
+    "images": "84eaaaf64cfba24f2418140b91202bf772f2e573"
   },
-  "records": {},
-  "rejected": {}
+  "records": {
+    "images:shared:airplane": {
+      "key": "images:shared:airplane",
+      "kind": "images",
+      "id": "airplane",
+      "scope": "shared",
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-airplane.webp",
+      "blob": "e4eda7d1af6a8091c2b150fdbb4e446c3a02d649",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "target": "src/assets/bornholmslek/bildbank/spraklekar-airplane.webp",
+      "sha256": "56878435e9462f0b1063446320871cb69f0776eae99ec88b7447f3f7039f4386",
+      "status": "pending",
+      "attempts": 0,
+      "readyAt": 1797449065288
+    }
+  },
+  "rejected": {
+    "images:material-inbox/images/spraklekar-basket.webp:57ac4f03b1688ae48ed9ce7c762892afd694ceb5": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-basket.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "57ac4f03b1688ae48ed9ce7c762892afd694ceb5",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-bed.webp:d70f929046151cee4ffae711f0d49d5ed35b0803": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-bed.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "d70f929046151cee4ffae711f0d49d5ed35b0803",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-bicycle.webp:f91f53a0b5b22eedf7b40ad181eab05744278f83": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-bicycle.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "f91f53a0b5b22eedf7b40ad181eab05744278f83",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-boat.webp:eece70f86d0558a79a5a713e2c6f3dc078984673": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-boat.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "eece70f86d0558a79a5a713e2c6f3dc078984673",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-book.webp:60784d7eb37cfdcb3f6ee02e10c63cc8f5ae2650": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-book.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "60784d7eb37cfdcb3f6ee02e10c63cc8f5ae2650",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-bowl.webp:6f86e7717562083f299697716558c5332b17ebe4": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-bowl.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "6f86e7717562083f299697716558c5332b17ebe4",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-bridge.webp:bf8e6fabdc3c9717c933e46d63e30ab399f94cde": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-bridge.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "bf8e6fabdc3c9717c933e46d63e30ab399f94cde",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-bucket.webp:2f00080bb4229346fea7bac89e948f00a196994f": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-bucket.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "2f00080bb4229346fea7bac89e948f00a196994f",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-bus.webp:dba8fb700ab361777afc3d1e4523b19605c9f9c4": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-bus.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "dba8fb700ab361777afc3d1e4523b19605c9f9c4",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-candy.webp:ff21ff61b7f8cc4b73fff539ca3cc65a6a778dd7": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-candy.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "ff21ff61b7f8cc4b73fff539ca3cc65a6a778dd7",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-castle.webp:6a247b2deba3eddceb5ab11035955278fc326a80": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-castle.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "6a247b2deba3eddceb5ab11035955278fc326a80",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-door.webp:fdba945136d294b7b7167df2054af340f2dc67cd": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-door.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "fdba945136d294b7b7167df2054af340f2dc67cd",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-dress.webp:2df37e0761cc1a21ab9a4de89a045867ff383eec": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-dress.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "2df37e0761cc1a21ab9a4de89a045867ff383eec",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-ear.webp:fa885297fa4b4ba65bb36784a6268ccc912d2fbb": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-ear.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "fa885297fa4b4ba65bb36784a6268ccc912d2fbb",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-foot.webp:3a0292e0683c6c4f18e70d23057235d0c2533fda": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-foot.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "3a0292e0683c6c4f18e70d23057235d0c2533fda",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-glove.webp:41b715a17f6f84992ec6f4c4f7ec6e6801fa6d1c": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-glove.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "41b715a17f6f84992ec6f4c4f7ec6e6801fa6d1c",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-hamburger.webp:3ab4473a0d2be4d919192fce5d05cc5a19ec50a6": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-hamburger.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "3ab4473a0d2be4d919192fce5d05cc5a19ec50a6",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-handbag.webp:9b27515896989fdb5227a9ca767df383defe930f": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-handbag.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "9b27515896989fdb5227a9ca767df383defe930f",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-helicopter.webp:eae35717ca891443efb4c8a2b65f25e2ce2705ed": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-helicopter.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "eae35717ca891443efb4c8a2b65f25e2ce2705ed",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-ice-cube.webp:4a36756a484e969b6811b88773424b0c1a2f73e7": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-ice-cube.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "4a36756a484e969b6811b88773424b0c1a2f73e7",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-mirror.webp:ae66595feecee19026fe7e07f0537d16fcb3ee26": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-mirror.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "ae66595feecee19026fe7e07f0537d16fcb3ee26",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-moon.webp:3517c2edda5a9c559d25e9bcd47b4da62648fba7": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-moon.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "3517c2edda5a9c559d25e9bcd47b4da62648fba7",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-mouth.webp:6ea05dd0e9ec7182161b4459c3872fe4830a972a": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-mouth.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "6ea05dd0e9ec7182161b4459c3872fe4830a972a",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-nose.webp:d45167463f000f4db3498c9f33e3f599c0475c1f": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-nose.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "d45167463f000f4db3498c9f33e3f599c0475c1f",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-pencil.webp:1dfa1f6b94cd3c23cd18e22125bc3b73a6996c91": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-pencil.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "1dfa1f6b94cd3c23cd18e22125bc3b73a6996c91",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-pizza.webp:6f687287d822cbc4033731f3c956e780e4c741a8": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-pizza.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "6f687287d822cbc4033731f3c956e780e4c741a8",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-plate.webp:4387dfd73166235bcb4b959d082e17693e932308": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-plate.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "4387dfd73166235bcb4b959d082e17693e932308",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-police-car.webp:551988fda6039709202dec09a4e6e8d141744516": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-police-car.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "551988fda6039709202dec09a4e6e8d141744516",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-rainbow.webp:febf504ed16a06242bfc9bfebae56dc95775c711": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-rainbow.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "febf504ed16a06242bfc9bfebae56dc95775c711",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-rice.webp:27b53695ee141c4c10233f708f83a39c8cc86b93": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-rice.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "27b53695ee141c4c10233f708f83a39c8cc86b93",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-ring.webp:db5552f915eb8e253cd0914aa811e0a867ffd0e9": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-ring.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "db5552f915eb8e253cd0914aa811e0a867ffd0e9",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-ruler.webp:6413bfbf293e53d0fe77f34d7107c6f0e08b6139": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-ruler.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "6413bfbf293e53d0fe77f34d7107c6f0e08b6139",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-sausage.webp:e8e6f306a2c7bd548a86cc7b914d4a456c289dbc": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-sausage.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "e8e6f306a2c7bd548a86cc7b914d4a456c289dbc",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-scarf.webp:f07984f4b4867e490b512616cf00c90942fe1f82": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-scarf.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "f07984f4b4867e490b512616cf00c90942fe1f82",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-school.webp:e3494d6748166ecd0de0e115590866bd077e1ab4": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-school.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "e3494d6748166ecd0de0e115590866bd077e1ab4",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-shower.webp:cece0102bbc65635766da92e695f4bb21926f66f": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-shower.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "cece0102bbc65635766da92e695f4bb21926f66f",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-sled.webp:c2d4ffa61491146898bbd36b30943e310f17eaae": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-sled.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "c2d4ffa61491146898bbd36b30943e310f17eaae",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-soap.webp:f60c2573cba93671a6801567d573d658289c0fd1": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-soap.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "f60c2573cba93671a6801567d573d658289c0fd1",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-sock.webp:22aff01998679cff92880c07a699ac4c3d808062": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-sock.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "22aff01998679cff92880c07a699ac4c3d808062",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-sofa.webp:08c547a77c2acc38446f9d908cd35c9daae2b141": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-sofa.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "08c547a77c2acc38446f9d908cd35c9daae2b141",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-soup.webp:39e023eb6911816a4e93f603e03c0f240f25800c": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-soup.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "39e023eb6911816a4e93f603e03c0f240f25800c",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-spaghetti.webp:a655eebb451f26a25fe52c37843cefb357dd70a3": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-spaghetti.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "a655eebb451f26a25fe52c37843cefb357dd70a3",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-spoon.webp:7c9eff9bd9fae84bb90d05293126a981980ff4f5": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-spoon.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "7c9eff9bd9fae84bb90d05293126a981980ff4f5",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-spruce.webp:7f69e3ff955d6409a543540a72ba758e76448378": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-spruce.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "7f69e3ff955d6409a543540a72ba758e76448378",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-stone.webp:f0096fd494fe4baefd226740df6a94fe0b80f54f": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-stone.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "f0096fd494fe4baefd226740df6a94fe0b80f54f",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-sunflower.webp:988d741e2e49d1966fe7892e41b3973354bae789": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-sunflower.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "988d741e2e49d1966fe7892e41b3973354bae789",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-swimming-trunks.webp:e886b024e12b9234178c0cd8a5cf7a984c7566c2": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-swimming-trunks.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "e886b024e12b9234178c0cd8a5cf7a984c7566c2",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-teacup.webp:ff8f8d53ec33c0ea796790b115e6ec5b7d3a85f8": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-teacup.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "ff8f8d53ec33c0ea796790b115e6ec5b7d3a85f8",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-tent.webp:5bfd64d7f0629236cb9dd5e0e0ac5995424931a2": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-tent.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "5bfd64d7f0629236cb9dd5e0e0ac5995424931a2",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-toilet.webp:eb32e739fa070a14064d258fae46f9e1483f7740": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-toilet.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "eb32e739fa070a14064d258fae46f9e1483f7740",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-toothbrush.webp:03ef5464038cdee6c06c04638f902a1a45c9ed2f": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-toothbrush.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "03ef5464038cdee6c06c04638f902a1a45c9ed2f",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-train.webp:ddafe89629c272a4c55a57fd8947d6baa5ad71b1": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-train.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "ddafe89629c272a4c55a57fd8947d6baa5ad71b1",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-tree.webp:4d0cc0b21efa0c63e6c1fb0b39f6f7b3b694032b": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-tree.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "4d0cc0b21efa0c63e6c1fb0b39f6f7b3b694032b",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-trophy.webp:47d11311516a99a08899c4b89c04b7b831c55b98": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-trophy.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "47d11311516a99a08899c4b89c04b7b831c55b98",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-violin.webp:0ce261807dba2993012c6946c38a654f1a048f71": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-violin.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "0ce261807dba2993012c6946c38a654f1a048f71",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-water.webp:f732e02c71e801375ac4d6702799f7efa643fd8e": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-water.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "f732e02c71e801375ac4d6702799f7efa643fd8e",
+      "reason": "missing-approved-mapping"
+    },
+    "images:material-inbox/images/spraklekar-window.webp:5eaf20973cd84cfec122b94ebf926c282cdaa149": {
+      "source": "images",
+      "path": "material-inbox/images/spraklekar-window.webp",
+      "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
+      "blob": "5eaf20973cd84cfec122b94ebf926c282cdaa149",
+      "reason": "missing-approved-mapping"
+    }
+  }
 }
