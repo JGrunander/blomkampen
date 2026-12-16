@@ -35,6 +35,8 @@ jobs:
       scope: ${{ steps.impact.outputs.scope }}
       shards: ${{ steps.impact.outputs.shards }}
       plan: ${{ steps.impact.outputs.plan }}
+      base: ${{ steps.exact-base.outputs.base }}
+      candidate: ${{ steps.exact-base.outputs.candidate }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,13 +44,46 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Resolve and verify exact candidate parents
+        id: exact-base
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          candidate=$(git rev-parse HEAD)
+          test "$candidate" = "$GITHUB_SHA"
+          mode=full
+          if [ "$EVENT" = pull_request ]; then
+            read -r -a parents <<< "$(git show -s --format=%P "$candidate")"
+            test "${#parents[@]}" -eq 2
+            test -n "$PR_HEAD"
+            test "${parents[1]}" = "$PR_HEAD"
+            base="${parents[0]}"
+            if [ "$base" = "$PR_BASE" ]; then
+              mode=pr
+            else
+              echo "::warning::PR event base was stale; comparing to actual merge parent with full QA"
+            fi
+          elif [ "$EVENT" = push ] && [ -n "$PUSH_BEFORE" ] && [[ ! "$PUSH_BEFORE" =~ ^0+$ ]] && git merge-base --is-ancestor "$PUSH_BEFORE" "$candidate"; then
+            base="$PUSH_BEFORE"
+            mode=push
+          else
+            base=$(git rev-parse "$candidate^")
+          fi
+          git cat-file -e "$base^{commit}"
+          test "$base" != "$candidate"
+          printf 'base=%s\ncandidate=%s\nmode=%s\n' "$base" "$candidate" "$mode" >> "$GITHUB_OUTPUT"
+          printf 'Exact base %s; candidate %s; selection mode %s\n' "$base" "$candidate" "$mode" >> "$GITHUB_STEP_SUMMARY"
       - run: node scripts/qa-risk-level.cjs
       - run: node scripts/qa-browser-priority.cjs
       - name: Classify exact PR diff
         id: classify
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ steps.exact-base.outputs.base }}
+          HEAD: ${{ steps.exact-base.outputs.candidate }}
         run: |
           node <<'NODE'
           const {execFileSync}=require('node:child_process');
@@ -78,14 +113,15 @@ jobs:
       - name: Propose tests from exact tested candidate
         id: proposal
         env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
+          BASE: ${{ steps.exact-base.outputs.base }}
+          CANDIDATE: ${{ steps.exact-base.outputs.candidate }}
+          MODE: ${{ steps.exact-base.outputs.mode }}
         run: |
-          if [ -n "$PR_BASE" ]; then
-            node scripts/qa-impact-plan.cjs "$PR_BASE" "$(git rev-parse HEAD)"
-          elif [ -n "$PUSH_BEFORE" ] && [[ ! "$PUSH_BEFORE" =~ ^0+$ ]] && git merge-base --is-ancestor "$PUSH_BEFORE" HEAD; then
+          if [ "$MODE" = pr ]; then
+            node scripts/qa-impact-plan.cjs "$BASE" "$CANDIDATE"
+          elif [ "$MODE" = push ]; then
             # Only the new source-intake optimization is eligible on push.
-            node -e 'const q=require("./scripts/qa-impact-plan.cjs");const p=q.fromGit(process.argv[1],process.argv[2]);q.writeOutputs(p.scope==="source-intake-pending"?p:{...p,scope:"full",reason:"ordinary push requires complete QA",entries:[],shards:[1,2,3,4],coverage:["unit:all","browser:all"]})' "$PUSH_BEFORE" "$(git rev-parse HEAD)"
+            node -e 'const q=require("./scripts/qa-impact-plan.cjs");const p=q.fromGit(process.argv[1],process.argv[2]);q.writeOutputs(p.scope==="source-intake-pending"?p:{...p,scope:"full",reason:"ordinary push requires complete QA",entries:[],shards:[1,2,3,4],coverage:["unit:all","browser:all"]})' "$BASE" "$CANDIDATE"
           else
             node scripts/qa-impact-plan.cjs
           fi
@@ -97,7 +133,7 @@ jobs:
       - name: Build exact base and candidate content before selecting smaller QA
         if: steps.proposal.outputs.scope == 'review-pending'
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ steps.exact-base.outputs.base }}
         run: |
           set -e
           git worktree add --detach "$RUNNER_TEMP/qa-impact-base" "$BASE"
@@ -108,7 +144,7 @@ jobs:
       - name: Build and verify image source-intake runtime identity
         if: steps.proposal.outputs.scope == 'source-intake-pending'
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE: ${{ steps.exact-base.outputs.base }}
         run: |
           set -e
           npm ci
@@ -296,16 +332,14 @@ jobs:
       - name: Resolve comparison base
         id: baseline
         env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
+          BASE: ${{ needs.risk-classification.outputs.base }}
+          CANDIDATE: ${{ needs.risk-classification.outputs.candidate }}
         run: |
-          base="${PR_BASE:-${PUSH_BEFORE:-}}"
-          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
-            git fetch --depth=2 origin "$GITHUB_SHA"
-            base=$(git rev-parse HEAD^)
-          fi
-          echo "sha=$base" >> "$GITHUB_OUTPUT"
-          echo "Base $base; candidate $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          test -n "$BASE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          echo "sha=$BASE" >> "$GITHUB_OUTPUT"
+          echo "Base $BASE; candidate $CANDIDATE" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check out exact PR base for regression comparison
         uses: actions/checkout@v4
@@ -429,15 +463,14 @@ jobs:
       - name: Resolve exact browser comparison base
         id: browser-base
         env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
+          BASE: ${{ needs.risk-classification.outputs.base }}
+          CANDIDATE: ${{ needs.risk-classification.outputs.candidate }}
         run: |
-          base="${PR_BASE:-${PUSH_BEFORE:-}}"
-          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
-            base=$(git rev-parse HEAD^)
-          fi
-          echo "sha=$base" >> "$GITHUB_OUTPUT"
-          echo "Browser base $base; candidate $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          test -n "$BASE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          echo "sha=$BASE" >> "$GITHUB_OUTPUT"
+          echo "Base $BASE; candidate $CANDIDATE" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check out exact PR base app
         uses: actions/checkout@v4
