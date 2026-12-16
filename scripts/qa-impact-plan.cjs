@@ -187,6 +187,9 @@ function fromGit(base, candidate) {
     }
     files.push(f);
   }
+  if(require('./qa-source-intake.cjs').classify(base,candidate,files)) {
+    return {scope:'source-intake-pending',reason:'exact source-only image addition; complete build identity required',entries:[],shards:[1,2,3,4],coverage:FULL,base,candidate,files:files.map(({status,path})=>({status,path}))};
+  }
   if(files.some(f=>f.status==='M'&&CATALOG.test(f.path))){
     const {corrections,launch}=readOverlays(path=>git(['show',candidate+':'+path]));
     const conflicts=sourceConflicts(files,corrections,launch);

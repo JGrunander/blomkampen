@@ -35,6 +35,8 @@ jobs:
       scope: ${{ steps.impact.outputs.scope }}
       shards: ${{ steps.impact.outputs.shards }}
       plan: ${{ steps.impact.outputs.plan }}
+      base: ${{ steps.exact-base.outputs.base }}
+      candidate: ${{ steps.exact-base.outputs.candidate }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,13 +44,46 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Resolve and verify exact candidate parents
+        id: exact-base
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          candidate=$(git rev-parse HEAD)
+          test "$candidate" = "$GITHUB_SHA"
+          mode=full
+          if [ "$EVENT" = pull_request ]; then
+            read -r -a parents <<< "$(git show -s --format=%P "$candidate")"
+            test "${#parents[@]}" -eq 2
+            test -n "$PR_HEAD"
+            test "${parents[1]}" = "$PR_HEAD"
+            base="${parents[0]}"
+            if [ "$base" = "$PR_BASE" ]; then
+              mode=pr
+            else
+              echo "::warning::PR event base was stale; comparing to actual merge parent with full QA"
+            fi
+          elif [ "$EVENT" = push ] && [ -n "$PUSH_BEFORE" ] && [[ ! "$PUSH_BEFORE" =~ ^0+$ ]] && git merge-base --is-ancestor "$PUSH_BEFORE" "$candidate"; then
+            base="$PUSH_BEFORE"
+            mode=push
+          else
+            base=$(git rev-parse "$candidate^")
+          fi
+          git cat-file -e "$base^{commit}"
+          test "$base" != "$candidate"
+          printf 'base=%s\ncandidate=%s\nmode=%s\n' "$base" "$candidate" "$mode" >> "$GITHUB_OUTPUT"
+          printf 'Exact base %s; candidate %s; selection mode %s\n' "$base" "$candidate" "$mode" >> "$GITHUB_STEP_SUMMARY"
       - run: node scripts/qa-risk-level.cjs
       - run: node scripts/qa-browser-priority.cjs
       - name: Classify exact PR diff
         id: classify
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ steps.exact-base.outputs.base }}
+          HEAD: ${{ steps.exact-base.outputs.candidate }}
         run: |
           node <<'NODE'
           const {execFileSync}=require('node:child_process');
@@ -74,14 +109,19 @@ jobs:
           NODE
 
       - name: Verify impact selection and fail-closed cases
-        run: node --test scripts/qa-impact-plan.test.cjs scripts/qa-effective-impact.test.cjs
+        run: node --test scripts/qa-impact-plan.test.cjs scripts/qa-effective-impact.test.cjs scripts/qa-source-intake.test.cjs
       - name: Propose tests from exact tested candidate
         id: proposal
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ steps.exact-base.outputs.base }}
+          CANDIDATE: ${{ steps.exact-base.outputs.candidate }}
+          MODE: ${{ steps.exact-base.outputs.mode }}
         run: |
-          if [ -n "$BASE" ]; then
-            node scripts/qa-impact-plan.cjs "$BASE" "$(git rev-parse HEAD)"
+          if [ "$MODE" = pr ]; then
+            node scripts/qa-impact-plan.cjs "$BASE" "$CANDIDATE"
+          elif [ "$MODE" = push ]; then
+            # Only the new source-intake optimization is eligible on push.
+            node -e 'const q=require("./scripts/qa-impact-plan.cjs");const p=q.fromGit(process.argv[1],process.argv[2]);q.writeOutputs(p.scope==="source-intake-pending"?p:{...p,scope:"full",reason:"ordinary push requires complete QA",entries:[],shards:[1,2,3,4],coverage:["unit:all","browser:all"]})' "$BASE" "$CANDIDATE"
           else
             node scripts/qa-impact-plan.cjs
           fi
@@ -93,13 +133,26 @@ jobs:
       - name: Build exact base and candidate content before selecting smaller QA
         if: steps.proposal.outputs.scope == 'review-pending'
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ steps.exact-base.outputs.base }}
         run: |
           set -e
           git worktree add --detach "$RUNNER_TEMP/qa-impact-base" "$BASE"
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/qa-impact-base/node_modules"
           (cd "$RUNNER_TEMP/qa-impact-base" && npm run content:build)
           npm run content:build
+
+      - name: Build and verify image source-intake runtime identity
+        if: steps.proposal.outputs.scope == 'source-intake-pending'
+        env:
+          BASE: ${{ steps.exact-base.outputs.base }}
+        run: |
+          set -e
+          npm ci
+          git worktree add --detach "$RUNNER_TEMP/qa-intake-base" "$BASE"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/qa-intake-base/node_modules"
+          (cd "$RUNNER_TEMP/qa-intake-base" && npm run build)
+          npm run build
+          node --test scripts/material-intake.test.mjs scripts/material-intake-live.test.mjs scripts/material-image-handoff.test.mjs scripts/stage-approved-assets.test.mjs
 
       - name: Resolve final impact scope from actual effective content
         id: impact
@@ -109,6 +162,8 @@ jobs:
         run: |
           if [ "$PROPOSAL_SCOPE" = review-pending ]; then
             node scripts/qa-effective-impact.cjs "$RUNNER_TEMP/qa-impact-base/src/content/published.json" src/content/published.json
+          elif [ "$PROPOSAL_SCOPE" = source-intake-pending ]; then
+            node scripts/qa-source-intake.cjs "$RUNNER_TEMP/qa-intake-base/dist" dist
           else
             node -e 'require("./scripts/qa-impact-plan.cjs").writeOutputs(JSON.parse(process.env.QA_IMPACT_PLAN))'
           fi
@@ -277,16 +332,14 @@ jobs:
       - name: Resolve comparison base
         id: baseline
         env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
+          BASE: ${{ needs.risk-classification.outputs.base }}
+          CANDIDATE: ${{ needs.risk-classification.outputs.candidate }}
         run: |
-          base="${PR_BASE:-${PUSH_BEFORE:-}}"
-          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
-            git fetch --depth=2 origin "$GITHUB_SHA"
-            base=$(git rev-parse HEAD^)
-          fi
-          echo "sha=$base" >> "$GITHUB_OUTPUT"
-          echo "Base $base; candidate $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          test -n "$BASE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          echo "sha=$BASE" >> "$GITHUB_OUTPUT"
+          echo "Base $BASE; candidate $CANDIDATE" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check out exact PR base for regression comparison
         uses: actions/checkout@v4
@@ -349,13 +402,13 @@ jobs:
           if-no-files-found: warn
 
   full-browser-shard:
-    name: full-browser-shard (${{ matrix.shard }}/${{ needs.risk-classification.outputs.scope == 'native-clues' && '1' || '4' }})
+    name: full-browser-shard (${{ matrix.shard }}/${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'source-intake') && '1' || '4' }})
     needs: [risk-classification]
     env:
       E2E_PRODUCTION: '1'
       QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}
       QA_IMPACT_PLAN: ${{ needs.risk-classification.outputs.plan }}
-      QA_SHARD_COUNT: ${{ needs.risk-classification.outputs.scope == 'native-clues' && '1' || '4' }}
+      QA_SHARD_COUNT: ${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'source-intake') && '1' || '4' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -387,7 +440,7 @@ jobs:
           QA_IMPACT_SIDE: after
         run: |
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); fi
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); fi
           npm run test:e2e -- "${args[@]}" --list --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
 
       - name: Run complete browser end-to-end shard
@@ -397,7 +450,7 @@ jobs:
         run: |
           set +e
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); fi
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); fi
           PLAYWRIGHT_JSON_OUTPUT_NAME="candidate-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
           status=$?
           set -e
@@ -410,15 +463,14 @@ jobs:
       - name: Resolve exact browser comparison base
         id: browser-base
         env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
+          BASE: ${{ needs.risk-classification.outputs.base }}
+          CANDIDATE: ${{ needs.risk-classification.outputs.candidate }}
         run: |
-          base="${PR_BASE:-${PUSH_BEFORE:-}}"
-          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
-            base=$(git rev-parse HEAD^)
-          fi
-          echo "sha=$base" >> "$GITHUB_OUTPUT"
-          echo "Browser base $base; candidate $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          test -n "$BASE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          echo "sha=$BASE" >> "$GITHUB_OUTPUT"
+          echo "Base $BASE; candidate $CANDIDATE" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check out exact PR base app
         uses: actions/checkout@v4
@@ -452,7 +504,7 @@ jobs:
           done
           set +e
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); fi
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); fi
           HTTPS_PROXY= HTTP_PROXY= ALL_PROXY= NO_PROXY=127.0.0.1,localhost E2E_DEPLOYED_URL="http://127.0.0.1:$BASE_PORT" PLAYWRIGHT_JSON_OUTPUT_NAME="base-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
           status=$?
           set -e
