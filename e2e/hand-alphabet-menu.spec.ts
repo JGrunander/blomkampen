@@ -49,7 +49,11 @@ for (const [url, imageId] of [
   await expect(image).toBeVisible();
   if (alphabetReference) await expect(image).toHaveAttribute('src', '/sign-language/alphabet/oe.svg');
   const source=await image.getAttribute('src');
-  await image.click();
+  if (imageId === 'word-sign-image') {
+   await page.getByRole('button',{name:'Förstora tecknet',exact:true}).click();
+  } else {
+   await image.click();
+  }
   const dialog=page.getByTestId('sign-image-zoom');
   await expect(dialog).toBeVisible();
   const large=dialog.getByRole('img',{name:/ i förstoring$/});
