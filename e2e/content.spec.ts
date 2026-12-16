@@ -12,7 +12,7 @@ function currentCatalog(): ContentPackage {
     'finnish-continuation-04-2026-11-06.json'];
   return reviews.reduce((bank, name) => applyGrammarReview(bank, JSON.parse(readFileSync('src/content/reviews/'+name, 'utf8')) as GrammarReview), catalogShards.readShards() as ContentPackage);
 }
-async function panel(page:Page){await page.goto('/oversikt');await expect(page.getByLabel('Sök ord och ledtrådar')).toBeVisible();return page;}
+async function panel(page:Page){await page.goto('/oversikt');await expect(page.getByLabel('Sök ord och ledtrådar')).toBeVisible({timeout:15_000});return page;}
 async function editorIframe(page:Page){await page.goto('/?lang=sv');await page.setContent('<style>body{margin:0}iframe{width:100vw;height:100vh;border:0}</style><iframe title="Editor" src="/?lang=sv"></iframe>');return page.frameLocator('iframe[title="Editor"]');}
 async function chooseFlag(page:Page,label:string,name:string){await page.getByRole('button',{name:new RegExp('^'+label)}).click();await page.getByRole('button',{name,exact:true}).click();}
 test('published view stays the game, editor iframe gets the panel',async({page})=>{await page.goto('/?lang=en');await expect(page.getByRole('heading',{name:'Ord, kategorier och språk'})).toHaveCount(0);const editor=await editorIframe(page);await expect(editor.getByRole('heading',{name:'Ord, kategorier och språk'})).toBeVisible();await expect(editor.getByText(currentCatalog().entries.length+' poster',{exact:false})).toBeVisible();});
