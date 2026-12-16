@@ -1,0 +1,1691 @@
+{
+  "schemaVersion": 1,
+  "scope": "Editorial candidate overlay for generic English Medium, not a runtime bank. Source en-AU and original review are unchanged.",
+  "sourcePR": 168,
+  "sourceHead": "f3051025549205d1079f3a86c938d3b1e5732c3a",
+  "sourceBankBlob": "0b77aa0aa194108032be16f18e76d7550622eb01",
+  "sourceReviewBlob": "4875a3b906793e56be38baa1bee32273988e340d",
+  "reviewedAgainstMain": "cf0d9cbdcb387a447b1bc622d06acba674b7e7ac",
+  "keyboardBlob": "7e2eebcdc83042c4b71706a5a4e566b87cf52fcb",
+  "reviewDate": "2026-12-08",
+  "reviewNotes": [
+    "Broad AI phonemic transcriptions for each word, not independent dictionary retrieval of every word or measured pupil errors. /r/ denotes rhotic approximant; US LOT vowel variation where noted. UK non-rhotic FUR, US rhotic FUR, AU HCE notation. Contrast judgements are editorial proposals, not automatic activation.",
+    "Actual TTS chooses en-US/en-GB/en-AU/en; test lowercase spoken answer independently from displayed spelling, especially MAD/RAM/EMU. Font similarity and actual UI remain to be verified. No changes to existing English Easy bank.",
+    "Keep fixed reviewed keys per round and separate shuffled word queues. Do not silently fall back to unreviewed keys."
+  ],
+  "references": [
+    "https://dictionary.cambridge.org/help/phonetics.html",
+    "https://www.mq.edu.au/faculty-of-medicine-health-and-human-sciences/departments-and-schools/department-of-linguistics/our-research/phonetics-and-phonology/speech/phonetics-and-phonology/transcription/phonemic-broad-transcription-of-australian-english",
+    "https://dictionary.cambridge.org/dictionary/english/cookie-tin"
+  ],
+  "counts": {
+    "reviewedExistingRows": 50,
+    "proposedPairChanges": 14,
+    "clueChanges": 6,
+    "pronunciationFields": 150,
+    "structuralAssertions": 559,
+    "keyboardCombinations": 250,
+    "activated": 0,
+    "newTargets": 0
+  },
+  "rows": [
+    {
+      "id": "beginner.en.medium.web",
+      "sourceId": "en-au-beginner-medium-001",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "WEB",
+      "clue": "A spider makes this from silk to catch insects.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "wɛb",
+        "en-GB": "wɛb",
+        "en-AU": "web"
+      },
+      "contrastReview": "Velar /k,ks/ versus /w,b/; avoid E/F and B/P.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "web",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.net",
+      "sourceId": "en-au-beginner-medium-002",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "NET",
+      "clue": "You use this to catch a ball or a fish.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "B",
+        "W"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "nɛt",
+        "en-GB": "nɛt",
+        "en-AU": "net"
+      },
+      "contrastReview": "Labial /b,w/ versus alveolar /n,t/; avoid H/N and E/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "net",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.bin",
+      "sourceId": "en-au-beginner-medium-003",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "BIN",
+      "clue": "A large container where you can keep toys.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "S",
+        "H"
+      ],
+      "previousProposedIncorrectKeys": [
+        "S",
+        "H"
+      ],
+      "pronunciation": {
+        "en-US": "bɪn",
+        "en-GB": "bɪn",
+        "en-AU": "bɪn"
+      },
+      "contrastReview": "Fricatives /s,h/ versus stop/nasal; curved S and barred H versus B/I/N.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "bin",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.tin",
+      "sourceId": "en-au-beginner-medium-004",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "TIN",
+      "clue": "A metal box with a lid, often used for cookies.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "V",
+        "O"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "O"
+      ],
+      "pronunciation": {
+        "en-US": "tɪn",
+        "en-GB": "tɪn",
+        "en-AU": "tɪn"
+      },
+      "contrastReview": "Labiodental /v/ and short O vowel unlike /t,ɪ,n/; V/O differ from T/I/N.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "https://dictionary.cambridge.org/us/dictionary/essential-american-english/tin",
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "tin",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.pin",
+      "sourceId": "en-au-beginner-medium-005",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "PIN",
+      "clue": "A tiny sharp piece of metal used to hold fabric together.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "pɪn",
+        "en-GB": "pɪn",
+        "en-AU": "pɪn"
+      },
+      "contrastReview": "Glottal/velar versus /p,n/; avoid P/B and I/J.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "pin",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.peg",
+      "sourceId": "en-au-beginner-medium-006",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "PEG",
+      "clue": "A short wooden pin on the wall for your coat.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "J",
+        "M"
+      ],
+      "pronunciation": {
+        "en-US": "pɛɡ",
+        "en-GB": "pɛɡ",
+        "en-AU": "peɡ"
+      },
+      "contrastReview": "Fricatives /h,z/ versus stops; avoid P/B and E/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "https://dictionary.cambridge.org/us/dictionary/english/peg",
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "peg",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.tap",
+      "sourceId": "en-au-beginner-medium-007",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "TAP",
+      "clue": "Touch the screen lightly with one finger.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "Y"
+      ],
+      "previousProposedIncorrectKeys": [
+        "J",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "tæp",
+        "en-GB": "tæp",
+        "en-AU": "tæp"
+      },
+      "contrastReview": "Glottal /h/ and palatal /j/ versus stops; avoid P/B and T/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "https://dictionary.cambridge.org/dictionary/english/tap",
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "tap",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.log",
+      "sourceId": "en-au-beginner-medium-008",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "LOG",
+      "clue": "A thick piece of wood cut from a tree.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "H"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "H"
+      ],
+      "pronunciation": {
+        "en-US": "lɑɡ~lɔɡ",
+        "en-GB": "lɒɡ",
+        "en-AU": "lɔɡ"
+      },
+      "contrastReview": "Nasal/glottal versus lateral/velar stop; avoid O/G/Q.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "log",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.mud",
+      "sourceId": "en-au-beginner-medium-009",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "MUD",
+      "clue": "Wet soil that gets your shoes dirty.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "F"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "F"
+      ],
+      "pronunciation": {
+        "en-US": "mʌd",
+        "en-GB": "mʌd",
+        "en-AU": "mɐd"
+      },
+      "contrastReview": "Velar stop and fricative versus nasal and alveolar voiced stop; avoid D/B and U/V.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "mud",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.fog",
+      "sourceId": "en-au-beginner-medium-010",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "FOG",
+      "clue": "A low cloud that makes it hard to see the road.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "N"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "T"
+      ],
+      "pronunciation": {
+        "en-US": "fɑɡ~fɔɡ",
+        "en-GB": "fɒɡ",
+        "en-AU": "fɔɡ"
+      },
+      "contrastReview": "Glottal /h/ and nasal /n/ versus /f,ɡ/; avoid F/T and O/G/Q.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "fog",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.jet",
+      "sourceId": "en-au-beginner-medium-011",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "JET",
+      "clue": "A very fast plane with powerful engines.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "B",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "B",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "dʒɛt",
+        "en-GB": "dʒɛt",
+        "en-AU": "dʒet"
+      },
+      "contrastReview": "Labial/velar stops versus /dʒ,t/; avoid J/I and E/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "jet",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.rod",
+      "sourceId": "en-au-beginner-medium-012",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "ROD",
+      "clue": "A long thin pole used for fishing.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "F",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "F",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "rɑd",
+        "en-GB": "rɒd",
+        "en-AU": "ɹɔd"
+      },
+      "contrastReview": "Fricative/nasal versus rhotic and /d/; avoid rounded O/D/Q and K/R.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "rod",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.tag",
+      "sourceId": "en-au-beginner-medium-013",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "TAG",
+      "clue": "A small label attached to something to show whose it is.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "M"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "J"
+      ],
+      "pronunciation": {
+        "en-US": "tæɡ",
+        "en-GB": "tæɡ",
+        "en-AU": "tæɡ"
+      },
+      "contrastReview": "Glottal/nasal versus stops; avoid T/F and G/C/Q.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "tag",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.dig",
+      "sourceId": "en-au-beginner-medium-014",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "DIG",
+      "clue": "Make a hole in the ground with a spade.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "H"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "H"
+      ],
+      "pronunciation": {
+        "en-US": "dɪɡ",
+        "en-GB": "dɪɡ",
+        "en-AU": "dɪɡ"
+      },
+      "contrastReview": "Nasal/glottal versus voiced stops; avoid I/J and D/G/Q.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "dig",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.sip",
+      "sourceId": "en-au-beginner-medium-015",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "SIP",
+      "clue": "Take a tiny drink from a glass.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "G"
+      ],
+      "previousProposedIncorrectKeys": [
+        "G",
+        "M"
+      ],
+      "pronunciation": {
+        "en-US": "sɪp",
+        "en-GB": "sɪp",
+        "en-AU": "sɪp"
+      },
+      "contrastReview": "Glottal/velar versus /s,p/; avoid I/J and P/B.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "sip",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.nap",
+      "sourceId": "en-au-beginner-medium-016",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "NAP",
+      "clue": "A short sleep during the day.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "G",
+        "J"
+      ],
+      "previousProposedIncorrectKeys": [
+        "G",
+        "J"
+      ],
+      "pronunciation": {
+        "en-US": "næp",
+        "en-GB": "næp",
+        "en-AU": "næp"
+      },
+      "contrastReview": "Velar stop/affricate versus nasal and labial stop; avoid P/B and A/V.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "nap",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.pet",
+      "sourceId": "en-au-beginner-medium-017",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "PET",
+      "clue": "An animal you keep at home and look after.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "pɛt",
+        "en-GB": "pɛt",
+        "en-AU": "pet"
+      },
+      "contrastReview": "Fricatives versus stops; avoid P/B and E/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "pet",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.vet",
+      "sourceId": "en-au-beginner-medium-018",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "VET",
+      "clue": "A person who helps sick animals get better.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "Q"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "vɛt",
+        "en-GB": "vɛt",
+        "en-AU": "vet"
+      },
+      "contrastReview": "Glottal/velar cluster versus /v,t/; avoid V/U and E/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "vet",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.sit",
+      "sourceId": "en-au-beginner-medium-019",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "SIT",
+      "clue": "Rest on a chair instead of standing up.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "sɪt",
+        "en-GB": "sɪt",
+        "en-AU": "sɪt"
+      },
+      "contrastReview": "Labial nasal/velar stop versus alveolars; avoid I/J and T/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "sit",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.fit",
+      "sourceId": "en-au-beginner-medium-020",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "FIT",
+      "clue": "When a shoe is the right size, it will do this.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "fɪt",
+        "en-GB": "fɪt",
+        "en-AU": "fɪt"
+      },
+      "contrastReview": "Nasal/velar stop versus labiodental fricative and alveolar stop; avoid F/P and T/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "fit",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.hit",
+      "sourceId": "en-au-beginner-medium-021",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "HIT",
+      "clue": "Strike a ball with a bat.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "G",
+        "Q"
+      ],
+      "previousProposedIncorrectKeys": [
+        "G",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "hɪt",
+        "en-GB": "hɪt",
+        "en-AU": "hɪt"
+      },
+      "contrastReview": "Velar /ɡ,kw/ versus glottal/alveolar; avoid I/J and H/N.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "hit",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.hug",
+      "sourceId": "en-au-beginner-medium-022",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "HUG",
+      "clue": "Put your arms around someone to show you care.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "J",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "J",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "hʌɡ",
+        "en-GB": "hʌɡ",
+        "en-AU": "hɐɡ"
+      },
+      "contrastReview": "Coronal affricate/fricative versus glottal/velar; avoid G/Q, U/V and X=/ks/.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "hug",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.nod",
+      "sourceId": "en-au-beginner-medium-023",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "NOD",
+      "clue": "Move your head up and down to say yes.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "F",
+        "V"
+      ],
+      "previousProposedIncorrectKeys": [
+        "F",
+        "V"
+      ],
+      "pronunciation": {
+        "en-US": "nɑd",
+        "en-GB": "nɒd",
+        "en-AU": "nɔd"
+      },
+      "contrastReview": "Labiodental fricatives versus alveolar nasal/stop; avoid O/D/Q and H/N.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "nod",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.yes",
+      "sourceId": "en-au-beginner-medium-024",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "YES",
+      "clue": "The opposite of no.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "B",
+        "Q"
+      ],
+      "previousProposedIncorrectKeys": [
+        "B",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "jɛs",
+        "en-GB": "jɛs",
+        "en-AU": "jes"
+      },
+      "contrastReview": "Labial stop/velar cluster versus glide/fricative; avoid Y/V and E/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "yes",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.bad",
+      "sourceId": "en-au-beginner-medium-025",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "BAD",
+      "clue": "The opposite of good.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "bæd",
+        "en-GB": "bæd",
+        "en-AU": "bæd"
+      },
+      "contrastReview": "Velar /k,ks/ versus voiced labial/alveolar stops; avoid B/P and D/O.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "bad",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.sad",
+      "sourceId": "en-au-beginner-medium-026",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "SAD",
+      "clue": "How you may feel when you want to cry.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "sæd",
+        "en-GB": "sæd",
+        "en-AU": "sæd"
+      },
+      "contrastReview": "Nasal and velar stop versus alveolars; avoid D/B and A/V.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "sad",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.mad",
+      "sourceId": "en-au-beginner-medium-027",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "MAD",
+      "clue": "Very angry, for example when something feels unfair.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "mæd",
+        "en-GB": "mæd",
+        "en-AU": "mæd"
+      },
+      "contrastReview": "Glottal/complex velar versus nasal and voiced alveolar; avoid M/W and D/B.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "https://dictionary.cambridge.org/dictionary/english/mad?topic=angry-and-displeased",
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "mad",
+      "openChecks": [
+        "Uppercase MAD has an acronym reading; verify the adjective.",
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.hot",
+      "sourceId": "en-au-beginner-medium-028",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "HOT",
+      "clue": "The opposite of cold.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "hɑt",
+        "en-GB": "hɒt",
+        "en-AU": "hɔt"
+      },
+      "contrastReview": "Nasal/velar versus glottal/alveolar; avoid O/Q and T/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "hot",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.fun",
+      "sourceId": "en-au-beginner-medium-029",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "FUN",
+      "clue": "The enjoyment you have when playing a game you like.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "fʌn",
+        "en-GB": "fʌn",
+        "en-AU": "fɐn"
+      },
+      "contrastReview": "Velar stop and voiced alveolar fricative versus /f,n/; avoid F/T and U/V.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "fun",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.old",
+      "sourceId": "en-au-beginner-medium-030",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "OLD",
+      "clue": "The opposite of young.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "H"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "H"
+      ],
+      "pronunciation": {
+        "en-US": "oʊld",
+        "en-GB": "əʊld",
+        "en-AU": "əʉld"
+      },
+      "contrastReview": "Nasal/glottal versus lateral and alveolar stop; avoid O/Q/D and L/I.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "old",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.top",
+      "sourceId": "en-au-beginner-medium-031",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "TOP",
+      "clue": "The highest part of something.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "tɑp",
+        "en-GB": "tɒp",
+        "en-AU": "tɔp"
+      },
+      "contrastReview": "Fricatives versus stops; avoid O/Q and P/B.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "top",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.end",
+      "sourceId": "en-au-beginner-medium-032",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "END",
+      "clue": "The part of a story that comes after everything else.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "ɛnd",
+        "en-GB": "ɛnd",
+        "en-AU": "end"
+      },
+      "contrastReview": "Glottal/complex velar versus nasal and alveolar stop; avoid E/F and D/O; check H/N in font.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "end",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.tip",
+      "sourceId": "en-au-beginner-medium-033",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "TIP",
+      "clue": "The pointed part of a pencil.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "tɪp",
+        "en-GB": "tɪp",
+        "en-AU": "tɪp"
+      },
+      "contrastReview": "Fricatives versus stops; avoid I/J and P/B.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "tip",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.dip",
+      "sourceId": "en-au-beginner-medium-034",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "DIP",
+      "clue": "Lower part of a cookie into milk for a moment.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "dɪp",
+        "en-GB": "dɪp",
+        "en-AU": "dɪp"
+      },
+      "contrastReview": "Fricatives versus stops; avoid D/O and P/B.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "dip",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.rip",
+      "sourceId": "en-au-beginner-medium-035",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "RIP",
+      "clue": "Tear paper into pieces.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "G",
+        "Q"
+      ],
+      "previousProposedIncorrectKeys": [
+        "G",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "rɪp",
+        "en-GB": "rɪp",
+        "en-AU": "ɹɪp"
+      },
+      "contrastReview": "Velar stop/cluster versus rhotic and labial stop; avoid R/P and I/J.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "rip",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.rib",
+      "sourceId": "en-au-beginner-medium-036",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "RIB",
+      "clue": "One of the curved bones around your chest.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "rɪb",
+        "en-GB": "rɪb",
+        "en-AU": "ɹɪb"
+      },
+      "contrastReview": "Glottal/complex velar versus rhotic and labial stop; avoid B/P and I/J.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "rib",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.lip",
+      "sourceId": "en-au-beginner-medium-037",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "LIP",
+      "clue": "One of the soft edges of your mouth.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Q"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "lɪp",
+        "en-GB": "lɪp",
+        "en-AU": "lɪp"
+      },
+      "contrastReview": "Velar stop/cluster versus lateral and bilabial stop; avoid L/I and P/B.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "lip",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.hip",
+      "sourceId": "en-au-beginner-medium-038",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "HIP",
+      "clue": "The part of your body where your leg meets your side.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "hɪp",
+        "en-GB": "hɪp",
+        "en-AU": "hɪp"
+      },
+      "contrastReview": "Velar stop/alveolar fricative versus glottal and bilabial; avoid I/J and P/B.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "hip",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.gum",
+      "sourceId": "en-au-beginner-medium-039",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "GUM",
+      "clue": "The pink part of your mouth around your teeth.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "F",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "F",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "ɡʌm",
+        "en-GB": "ɡʌm",
+        "en-AU": "ɡɐm"
+      },
+      "contrastReview": "Fricatives versus velar stop/nasal; avoid G/Q, U/V and X=/ks/.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "gum",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.bud",
+      "sourceId": "en-au-beginner-medium-040",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "BUD",
+      "clue": "A tiny flower that has not opened yet.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "X"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "bʌd",
+        "en-GB": "bʌd",
+        "en-AU": "bɐd"
+      },
+      "contrastReview": "Glottal/complex velar versus voiced stops; avoid B/P and D/O.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "bud",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.bug",
+      "sourceId": "en-au-beginner-medium-041",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "BUG",
+      "clue": "An informal word for a little insect.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "T"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "X"
+      ],
+      "pronunciation": {
+        "en-US": "bʌɡ",
+        "en-GB": "bʌɡ",
+        "en-AU": "bɐɡ"
+      },
+      "contrastReview": "Glottal and voiceless alveolar versus voiced labial/velar; avoid B/P, G/Q and X=/ks/.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "bug",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.fin",
+      "sourceId": "en-au-beginner-medium-042",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "FIN",
+      "clue": "The flat part a fish uses to swim and steer.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "K"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "K"
+      ],
+      "pronunciation": {
+        "en-US": "fɪn",
+        "en-GB": "fɪn",
+        "en-AU": "fɪn"
+      },
+      "contrastReview": "Glottal/velar versus labiodental and nasal; avoid F/T and I/J; check H/N in font.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "fin",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.fur",
+      "sourceId": "en-au-beginner-medium-043",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "FUR",
+      "clue": "The soft hair that covers an animal.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "G"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "T"
+      ],
+      "pronunciation": {
+        "en-US": "fɝ",
+        "en-GB": "fɜː",
+        "en-AU": "fɜː"
+      },
+      "contrastReview": "Nasal/velar versus /f/ and rhotic/vocalic ending; avoid F/T and K/R.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "fur",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.hay",
+      "sourceId": "en-au-beginner-medium-044",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "HAY",
+      "clue": "Dried grass that farm animals can eat.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "G",
+        "Q"
+      ],
+      "previousProposedIncorrectKeys": [
+        "G",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "heɪ",
+        "en-GB": "heɪ",
+        "en-AU": "hæɪ"
+      },
+      "contrastReview": "Velar stop/cluster versus glottal and diphthong; avoid A/V and Y/V.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "hay",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.ram",
+      "sourceId": "en-au-beginner-medium-045",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "RAM",
+      "clue": "A male sheep.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "F",
+        "J"
+      ],
+      "previousProposedIncorrectKeys": [
+        "F",
+        "J"
+      ],
+      "pronunciation": {
+        "en-US": "ræm",
+        "en-GB": "ræm",
+        "en-AU": "ɹæm"
+      },
+      "contrastReview": "Fricative/affricate versus rhotic and nasal; avoid R/P and M/W.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "ram",
+      "openChecks": [
+        "RAM has a technology sense; verify the animal reading and meaning.",
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.emu",
+      "sourceId": "en-au-beginner-medium-046",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "EMU",
+      "clue": "A tall Australian bird that runs fast and cannot fly.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "K",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "ˈiːmjuː",
+        "en-GB": "ˈiːmjuː",
+        "en-AU": "ˈiːmjʉː"
+      },
+      "contrastReview": "Velar stop/alveolar fricative versus nasal/glide/vowels; avoid E/F and U/V.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "https://dictionary.cambridge.org/pronunciation/english/emu",
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "emu",
+      "openChecks": [
+        "Uppercase EMU has a separately documented initialism pronunciation; test lowercase spoken answer.",
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.fig",
+      "sourceId": "en-au-beginner-medium-047",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "FIG",
+      "clue": "A soft fruit with many tiny seeds inside.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "fɪɡ",
+        "en-GB": "fɪɡ",
+        "en-AU": "fɪɡ"
+      },
+      "contrastReview": "Nasal/voiced fricative versus /f,ɡ/; avoid F/T, G/Q and X=/ks/.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "fig",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.hut",
+      "sourceId": "en-au-beginner-medium-048",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "HUT",
+      "clue": "A small simple shelter or house.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "B",
+        "Q"
+      ],
+      "previousProposedIncorrectKeys": [
+        "B",
+        "Q"
+      ],
+      "pronunciation": {
+        "en-US": "hʌt",
+        "en-GB": "hʌt",
+        "en-AU": "hɐt"
+      },
+      "contrastReview": "Labial/velar cluster versus glottal and alveolar; avoid U/V and T/F.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "hut",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.oat",
+      "sourceId": "en-au-beginner-medium-049",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "OAT",
+      "clue": "One grain used to make porridge.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "M",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "M",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "oʊt",
+        "en-GB": "əʊt",
+        "en-AU": "əʉt"
+      },
+      "contrastReview": "OA is a vowel digraph; nasal/fricative versus vowel and stop; avoid O/Q and A/V.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "oat",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    },
+    {
+      "id": "beginner.en.medium.pod",
+      "sourceId": "en-au-beginner-medium-050",
+      "sourceLocale": "en-AU",
+      "targetLanguage": "en",
+      "level": "medium",
+      "word": "POD",
+      "clue": "The long case that holds peas as they grow.",
+      "prefilledFirst": false,
+      "incorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "previousProposedIncorrectKeys": [
+        "H",
+        "Z"
+      ],
+      "pronunciation": {
+        "en-US": "pɑd",
+        "en-GB": "pɒd",
+        "en-AU": "pɔd"
+      },
+      "contrastReview": "Fricatives versus stops; avoid P/B and O/D/Q.",
+      "reviewStatus": "ai-reviewed-proposal-not-activated",
+      "evidence": [
+        "AI word-specific broad phonology review"
+      ],
+      "spokenAnswerProposal": "pod",
+      "openChecks": [
+        "Rendered glyphs and actual voice verification"
+      ],
+      "activationApproved": false
+    }
+  ]
+}
