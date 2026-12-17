@@ -1,0 +1,51 @@
+name: Central publication (read-only trial)
+on:
+  push:
+    branches:
+      - test/central-publication-20261213
+    paths:
+      - .github/workflows/central-publication.yml
+      - scripts/central-publication.cjs
+      - scripts/central-publication.test.cjs
+      - scripts/central-publication-live.cjs
+      - scripts/central-publication-live.test.cjs
+      - scripts/central-image-adoption.cjs
+      - scripts/central-image-adoption.test.cjs
+      - scripts/central-image-promotion.cjs
+      - scripts/central-image-promotion.test.cjs
+      - scripts/central-image-rebase.cjs
+      - scripts/central-image-rebase.test.cjs
+      - scripts/central-historical-dela.cjs
+      - scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs
+      - scripts/central-image-production.cjs
+      - scripts/central-image-production.test.cjs
+      - scripts/central-airplane-browser.cjs
+      - .github/workflows/central-publication-live.yml
+
+concurrency:
+  group: blomkampen-central-publication
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+  actions: read
+  issues: read
+
+jobs:
+  dry-run:
+    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/test/central-publication-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs
+      - run: node scripts/central-publication.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
