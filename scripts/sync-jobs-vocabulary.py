@@ -21,10 +21,10 @@ VAGUE={
  'repair':['Får teknisk utrustning att fungera.','Makes technical equipment work.','Омогућава да техничка опрема ради.','Sorgt dafür, dass technische Geräte funktionieren.','Hace que funcionen los equipos técnicos.','让技术设备正常运转。','機械や設備が動くようにします。','기술 장비가 제대로 작동하도록 해요.'],
 }
 FIXED={
- 'POLICE OFFICER':['Utreder brott och hjälper till att skydda människor.','Investigates crimes and helps keep people safe.','Истражује злочине и помаже да људи буду безбедни.'],
+ 'POLICE OFFICER':['Utreder brott och hjälper till att skydda människor.','A person trained to help keep people safe, enforce laws and investigate crimes.','Истражује злочине и помаже да људи буду безбедни.'],
  'HAIRDRESSER':['Klipper och ordnar människors hår.','Cuts and styles people’s hair.','Шиша људе и обликује им косу.'],
  'BUS DRIVER':['Kör ett stort fordon som tar upp passagerare vid hållplatser.','Drives a large vehicle that picks up passengers at stops.','Управља великим возилом које прима путнике на стајалиштима.'],
- 'HOUSE PAINTER':['Målar väggar och andra ytor i byggnader som yrke.','Applies paint to walls and other building surfaces as a job.','Професионално боји зидове и друге површине зграда.'],
+ 'HOUSE PAINTER':['Målar väggar och andra ytor i byggnader som yrke.','A person whose job is to paint walls and other surfaces in buildings.','Професионално боји зидове и друге површине зграда.'],
  'FARMER':['Odlar grödor på åkrar som yrke.','Grows crops on fields as a job.','Професионално гаји усеве на њивама.'],
 }
 bank=json.loads(PATH.read_text());before=json.dumps(bank,ensure_ascii=False,sort_keys=True)
