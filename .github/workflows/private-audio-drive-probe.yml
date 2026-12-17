@@ -1,19 +1,19 @@
-name: ElevenLabs manual - cost-free bus delivery gate
+name: ElevenLabs manual - one reserved bus effect
 on:
   push:
     branches: [test/private-audio-drive-probe-20261217]
 permissions:
   contents: read
 jobs:
-  probe:
-    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL ELEVEN FREE BUS GATE 20261217'
+  eleven:
+    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL ELEVEN BUS ONCE 20261217'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     env:
       ELEVEN_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
     steps:
-      - name: Zero synthesis - private synthetic WAV checkpoint
+      - name: One previously reserved effect, private detached checkpoint
         shell: bash
         run: |
           set -eu
@@ -35,13 +35,6 @@ jobs:
               except Exception:
                   print(label,'request failed',flush=True)
               return None
-          el=os.environ.get('ELEVEN_KEY','')
-          if not el: raise SystemExit('ELEVEN_KEY_MISSING')
-          sub=request('https://api.elevenlabs.io/v1/user/subscription',{'xi-api-key':el,'Accept':'application/json'},'ELEVEN_SUBSCRIPTION')
-          if not isinstance(sub,dict): raise SystemExit('SUBSCRIPTION_CHECK_FAILED')
-          used=sub.get('character_count'); limit=sub.get('character_limit'); ext=sub.get('max_credit_limit_extension',sub.get('max_character_limit_extension')); over=str((sub.get('current_overage') or {}).get('amount','unknown'))
-          print('ELEVEN_GATE',json.dumps({'starter':sub.get('tier')=='starter','active':sub.get('status')=='active','used':used,'limit':limit,'extension_zero':ext==0,'overage_zero':over in ('0','0.0','0.00')}),flush=True)
-          if not (sub.get('tier')=='starter' and sub.get('status')=='active' and isinstance(used,int) and isinstance(limit,int) and limit-used>=1000 and ext==0 and over in ('0','0.0','0.00')): raise SystemExit('COST_GATE_CLOSED')
           token=os.environ.get('CHECKPOINT_TOKEN','')
           if not token: raise SystemExit('CHECKPOINT_TOKEN_MISSING')
           root='https://api.github.com/repos/JGrunander/blomkampen-audio'
@@ -50,20 +43,55 @@ jobs:
           if not repo or repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
           ref=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')
           if not ref: raise SystemExit('NO_PRIVATE_PARENT')
-          import io
-          buf=io.BytesIO()
-          with wave.open(buf,'wb') as w:
-              w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
-              w.writeframes(b''.join(struct.pack('<h', int(500*math.sin(2*math.pi*389*i/16000))) for i in range(16000)))
-          raw=buf.getvalue()
-          blob=request(root+'/git/blobs',h,'PRIVATE_TEST_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})
-          if not blob: raise SystemExit('PRIVATE_WRITE_FAILED')
-          path='test-only/eleven-manual-bus-gate-20261217.wav'
-          tree=request(root+'/git/trees',h,'PRIVATE_TEST_TREE',{'tree':[{'path':path,'mode':'100644','type':'blob','sha':blob['sha']}]})
-          if not tree: raise SystemExit('PRIVATE_TREE_FAILED')
-          commit=request(root+'/git/commits',h,'PRIVATE_TEST_COMMIT',{'message':'Cost-free synthetic transport test; detached no ref','tree':tree['sha'],'parents':[ref['object']['sha']]})
-          if not commit: raise SystemExit('PRIVATE_COMMIT_FAILED')
-          read=request(root+'/git/blobs/'+blob['sha'],h,'PRIVATE_TEST_READBACK')
-          if not read or base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
-          print('SYNTHETIC_PROBE',json.dumps({'commit':commit['sha'],'path':path,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'synthesis_calls':0,'ref_created':False}),flush=True)
+          parent=ref['object']['sha']
+          path='elevenlabs/sv/bus.mp3'
+          try:
+              with opener.open(urllib.request.Request(root+'/contents/'+path+'?ref=main',headers=h),timeout=15): raise SystemExit('DUPLICATE_EXISTS')
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise SystemExit('DEDUP_CHECK_FAILED')
+          el=os.environ.get('ELEVEN_KEY','')
+          if not el: raise SystemExit('ELEVEN_KEY_MISSING')
+          eh={'xi-api-key':el,'Content-Type':'application/json','Accept':'application/json'}
+          s=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_SUBSCRIPTION')
+          if not isinstance(s,dict): raise SystemExit('SUBSCRIPTION_CHECK_FAILED')
+          o=s.get('current_overage') or {}
+          used=s.get('character_count')
+          limit=s.get('character_limit')
+          if not (s.get('tier')=='starter' and s.get('status')=='active' and isinstance(used,int) and isinstance(limit,int) and limit-used>=1000 and s.get('max_credit_limit_extension',s.get('max_character_limit_extension'))==0 and str(o.get('amount','unknown')) in ('0','0.0','0.00')):
+              raise SystemExit('COST_GATE_CLOSED')
+          print('STARTER_PRE_GENERATION',json.dumps({'used':used,'limit':limit,'remaining':limit-used,'extension_zero':True,'overage_zero':True}),flush=True)
+          prompt="A gently idling city bus with a brief soft pneumatic door sound, no horn. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds."
+          assert len(prompt)<=450
+          data=json.dumps({'text':prompt,'duration_seconds':3,'prompt_influence':0.3,'model_id':'eleven_text_to_sound_v3'}).encode()
+          req=urllib.request.Request('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128',data=data,headers={'xi-api-key':el,'Content-Type':'application/json','Accept':'audio/mpeg'},method='POST')
+          print('GENERATION_ATTEMPT_1_NO_RETRY',flush=True)
+          try:
+              with opener.open(req,timeout=60) as res:
+                  raw=res.read(1000001)
+                  content_type=res.headers.get('Content-Type','')
+                  print('GENERATION_HTTP',res.status,flush=True)
+          except urllib.error.HTTPError as e:
+              print('GENERATION_HTTP',e.code,flush=True)
+              raise SystemExit('STOP_NO_RETRY')
+          except Exception: raise SystemExit('GENERATION_OUTCOME_UNKNOWN_NO_RETRY')
+          if not (1000<len(raw)<1000000 and ('audio/' in content_type or 'octet-stream' in content_type) and (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224))):
+              raise SystemExit('AUDIO_SHAPE_INVALID_NO_RETRY')
+          sha=hashlib.sha256(raw).hexdigest()
+          manifest={'schemaVersion':1,'batchId':'sfx-object-listen-expand-31-005','mediaId':'bus','conceptId':'bus','language':'sv','mode':'object-sound-listen','producer':'ElevenLabs','filename':'bus.mp3','mimeType':'audio/mpeg','bytes':len(raw),'sha256':sha,'targetRepo':'JGrunander/blomkampen','targetPath':'src/assets/bornholmslek/ljud/bus.mp3','intakePath':'elevenlabs/sv/bus.mp3','source':'ElevenLabs Starter API, existing approved prompt 7703710369/7766909762','license':'Starter commercial use; individual provenance retained; no standalone distribution','QA':'runner format check; audio QA pending','status':'candidate-not-integrated','version':1,'model':'eleven_text_to_sound_v3','durationRequestedSeconds':3}
+          def saveblob(data,label):
+              b=request(root+'/git/blobs',h,label,{'content':base64.b64encode(data).decode('ascii'),'encoding':'base64'})
+              if not b: raise SystemExit('PRIVATE_SAVE_FAILED_NO_RETRY')
+              return b['sha']
+          a=saveblob(raw,'PRIVATE_AUDIO_BLOB')
+          m=saveblob(json.dumps(manifest,ensure_ascii=False,indent=2).encode(),'PRIVATE_MANIFEST_BLOB')
+          tree=request(root+'/git/trees',h,'PRIVATE_CHECKPOINT_TREE',{'tree':[{'path':path,'mode':'100644','type':'blob','sha':a},{'path':'elevenlabs/sv/bus.manifest.json','mode':'100644','type':'blob','sha':m}]})
+          if not tree: raise SystemExit('PRIVATE_TREE_FAILED_NO_RETRY')
+          commit=request(root+'/git/commits',h,'PRIVATE_CHECKPOINT_COMMIT',{'message':'Private pilot staging, no ref, not publication','tree':tree['sha'],'parents':[parent]})
+          if not commit: raise SystemExit('PRIVATE_COMMIT_FAILED_NO_RETRY')
+          read=request(root+'/git/blobs/'+a,h,'PRIVATE_AUDIO_READBACK')
+          if not read or base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH_NO_RETRY')
+          print('PRIVATE_CANDIDATE_COMMIT',commit['sha'],flush=True)
+          print('BUS_CANDIDATE',json.dumps({'commit':commit['sha'],'path':path,'bytes':len(raw),'sha256':sha,'private_readback':True,'generation_calls':1,'ref_created':False}),flush=True)
+          after=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_AFTER')
+          if isinstance(after,dict): print('CREDITS_BEFORE_AFTER',used,after.get('character_count'),flush=True)
           PY
