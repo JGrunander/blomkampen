@@ -1,4 +1,4 @@
-name: Azure private handoff synthetic probe 20261216 v4
+name: Azure private handoff synthetic probe 20261217 0325
 on:
   push:
     branches: [ai/azure-sv-rhyme-queue]
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   probe:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'Test Azure private handoff 20261216 v4 with synthetic fixture only'
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Test Azure private handoff 20261217 0325 synthetic ZIP only'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -20,35 +20,35 @@ jobs:
           set -euo pipefail
           cat > /tmp/recipient.cert.pem <<'CERT'
           -----BEGIN CERTIFICATE-----
-          MIIDOzCCAiOgAwIBAgIUakZrDdHpZasS+tbKDVR9+OZ0YS0wDQYJKoZIhvcNAQEL
-          BQAwLTErMCkGA1UEAwwiQXp1cmUgdGVtcG9yYXJ5IHJlY2VpdmVyIHByZWZsaWdo
-          dDAeFw0yNjEyMTYxMzMwMDRaFw0yNjEyMTcxMzMwMDRaMC0xKzApBgNVBAMMIkF6
-          dXJlIHRlbXBvcmFyeSByZWNlaXZlciBwcmVmbGlnaHQwggEiMA0GCSqGSIb3DQEB
-          AQUAA4IBDwAwggEKAoIBAQC7rhmpj4GYbRxkaoGhy2X2Gs5BlZh7Wn/OTWHsq6lM
-          Hgbqtp6BPWKzYIlakdmUiurWTIXs79qiCiI67P/5aR3GBX0SrpNbAGwGCCnkCJEL
-          5LlKfylhVx80w2uJavtqpM0mjiQ9otiJyoSjrbg3u+/PPOuEPgychDuYEkgM6t0c
-          Khom3DNE/NS/ZO94I6cdqA5mmNrFnBEZFkjuUuuvjxllLynOL2Xm0qxTjffLuxO5
-          Wv+4uUtafyGxJHcsZ5Ejy2k0drhIWnVxEbX6hjVxMtKZl9zHhEpOJySPUoBy/VnK
-          27RhK8/Yufk8aGbpAozJDZ+jRayabTgJkeHrTvC25XiHAgMBAAGjUzBRMB0GA1Ud
-          DgQWBBRPwTPNWHuUwItPxIRfO+5qt4TvvDAfBgNVHSMEGDAWgBRPwTPNWHuUwItP
-          xIRfO+5qt4TvvDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQCP
-          JtWppAmhBdhwuhB4zblNvIKFef+kW7rwmk446bwTQEssPjEDnojs5+CVZlpCTs7H
-          bpwjAB71TFP+QZK/WBpUk+L0UHM9XFfqn6P5jdkgUxvlu0gJ1REek7zVtSPsQqB8
-          +dpCusrpw16nuDQ36bdTzGwptDz0wepVoXnkrnf25G3UNGlbXbcakme8mjvmH8Uq
-          5W3UEhz/sD6R6RRcLms26ZKa4G+lbnAK6r2imkMacUNaUx2uprhdtFE0pybHRMzR
-          WkSi1hj/gyPfIKhlKWLiYa7+LLdm+exKEUT6nZKSffmD8+ixPXOBOyP9+WTaiFmz
-          hYBVoAqtageIUZZu8UuA
+          MIIDOTCCAiGgAwIBAgIUNY+DsHy8akQZwnVX9Zsykym0YFUwDQYJKoZIhvcNAQEL
+          BQAwLDEqMCgGA1UEAwwhQXp1cmUgc3ludGhldGljIHJlY2VpdmVyIDIwMjYxMjE3
+          MB4XDTI2MTIxNzAyMjI0N1oXDTI2MTIxODAyMjI0N1owLDEqMCgGA1UEAwwhQXp1
+          cmUgc3ludGhldGljIHJlY2VpdmVyIDIwMjYxMjE3MIIBIjANBgkqhkiG9w0BAQEF
+          AAOCAQ8AMIIBCgKCAQEAoYlc3UqHpBxKtss0EJqu451qas2gJguz0oJJPdnWJN75
+          /13HD+KpMWTAO28Ofw51NNowC2ruvX+s/t94qIKSLz7aB9dbmTliWw8Ev5DbVEVQ
+          3VzRsQSaXSNmgBftE/MK7UQREUuXrM6+Sewj+pp9L2bqBpWmly+C4wnKH3OLpawl
+          C2rIoHfiRUjCgfF1XVAGALJkYYvCST52hdMAwjVI38IyQPLW9JE5wVWKxxnc/eXN
+          h4kw0IhvHqVLF0/UDW/PG8xc6n0k6krsQYH5YoAjqdCA2fautABOfMNrGVYc9eyb
+          11nvVrru2dIF60Ti4tcv6YX4t33pVSD2ZOP4MHjPIQIDAQABo1MwUTAdBgNVHQ4E
+          FgQU6L7KKnmtm5zL3mYxZZG+0bNR/i0wHwYDVR0jBBgwFoAU6L7KKnmtm5zL3mYx
+          ZZG+0bNR/i0wDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAUU3r
+          Vz/VSYVYjd+lgK8X0QEJPDNl93JRStsrfh4E+WeRktbFG5wlC7WntVdZk5JDha/j
+          vzXGXqx6t1iyUxJ2dyoiJYVQv+hsID9O6gLWc/kiSC+MpoXBX0PG+IaVsU+MxLJ1
+          tea1EDSrmeADzJeCvTxaJ4gOgXphvt8bAouGlmtlqRbobMl/m0s4UcOJR4/4X61f
+          kkkIoKNhdOaYgl53FttPskALkXZU09I0QzrIHCLQqb9bD3RoDnNaB5rLLWKLBrXs
+          x+GghM5UyI1PNYB0EjcXn7KZLX9tpfDowgIXFwQ7vPJhk1C7IWDono9nE4xzHb3v
+          0kc2MzKnTRXcIYv8mw==
           -----END CERTIFICATE-----
           CERT
-          printf 'Blomkampen synthetic private delivery 20261216; no audio or API\n' > /tmp/fixture.txt
-          echo '511512b4a9aab4636e3e8f44b342d3a791c927681bd5483a4351e6a956a0ab59  /tmp/fixture.txt' | sha256sum -c -
+          python3 -c 'import os,zipfile; z=zipfile.ZipFile("/tmp/fixture.zip","w"); z.writestr("SYNTHETIC-NOT-AUDIO.bin",os.urandom(2097152)); z.close()'
+          sha256sum /tmp/fixture.zip
           openssl x509 -in /tmp/recipient.cert.pem -noout -fingerprint -sha256
           mkdir sealed-delivery
-          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/fixture.txt -outform DER -out sealed-delivery/fixture.cms /tmp/recipient.cert.pem
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/fixture.zip -outform DER -out sealed-delivery/fixture.cms /tmp/recipient.cert.pem
           sha256sum sealed-delivery/fixture.cms
       - uses: actions/upload-artifact@v4
         with:
-          name: azure-handoff-probe-20261216-v4
+          name: azure-handoff-probe-20261217-0325
           path: sealed-delivery/fixture.cms
           if-no-files-found: error
           retention-days: 7
