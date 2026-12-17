@@ -90,12 +90,24 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 390, height: 844 
       await trigger.click();
       await expect(dialog).toBeVisible();
       await expect(enlarged).toHaveAttribute('src', source);
-      await expect.poll(() => enlarged.evaluate((el: HTMLImageElement) => {
-        if (!el.complete || !el.naturalWidth || !el.naturalHeight) return false;
-        const r = el.getBoundingClientRect();
-        return r.height > 0 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight
-          && Math.abs(r.width / r.height - el.naturalWidth / el.naturalHeight) < 0.03;
-      })).toBe(true);
+      // Keep the exact acceptance bounds; retain geometry and CSS diagnostics on failure.
+      try {
+        await expect.poll(() => enlarged.evaluate((el: HTMLImageElement) => {
+          if (!el.complete || !el.naturalWidth || !el.naturalHeight) return false;
+          const r = el.getBoundingClientRect();
+          return r.height > 0 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight
+            && Math.abs(r.width / r.height - el.naturalWidth / el.naturalHeight) < 0.03;
+        })).toBe(true);
+      } catch (error) {
+        console.error('Word-sign zoom geometry', await enlarged.evaluate((el: HTMLImageElement) => {
+          const r = el.getBoundingClientRect(), css = getComputedStyle(el);
+          return JSON.stringify({ rect: r.toJSON(), viewport: [innerWidth, innerHeight],
+            natural: [el.naturalWidth, el.naturalHeight], complete: el.complete,
+            css: { width: css.width, height: css.height, maxWidth: css.maxWidth,
+              maxHeight: css.maxHeight, aspectRatio: css.aspectRatio, objectFit: css.objectFit } });
+        }));
+        throw error;
+      }
       await dialog.getByRole('button', { name: 'Stäng förstoring', exact: true }).click();
       await expect(dialog).toBeHidden();
       await expect(original).toHaveAttribute('src', source);
