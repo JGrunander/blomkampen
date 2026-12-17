@@ -52,6 +52,37 @@ jobs:
               sys.exit("Subscription gate blocked; no generation")
           PY
 
+      - name: Synthetic receiver transport probe (no production)
+        if: github.event_name == 'push' && github.event.head_commit.message == 'QA: one-off synthetic ElevenLabs receiver probe 20261217-0308 (zero synthesis)'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/sfx-probe"
+          cd "$RUNNER_TEMP/sfx-probe"
+          printf '%s' 'LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURSekNDQWkrZ0F3SUJBZ0lVQnU2TVNXekd5Y3Q0S3BlYml1RHg2T2k0SDdVd0RRWUpLb1pJaHZjTkFRRUwKQlFBd016RXhNQzhHQTFVRUF3d29RbXh2Yld0aGJYQmxiaUJ6ZVc1MGFHVjBhV01nY21WalpXbDJaWElnTWpBeQpOaTB4TWkweE56QWVGdzB5TmpFeU1UY3dNakV3TkRoYUZ3MHlOakV5TVRnd01qRXdORGhhTURNeE1UQXZCZ05WCkJBTU1LRUpzYjIxcllXMXdaVzRnYzNsdWRHaGxkR2xqSUhKbFkyVnBkbVZ5SURJd01qWXRNVEl0TVRjd2dnRWkKTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFDb05NakYwcnZLK2grTzhyNmZyNG41d1UzdAp5OGxOUHExWTRrdENqeXFjaFpxV1F0ODEyeXgxMjIrTFhINXE2Q2FnTzN5R2tLR0swN3VIVzFTUlROZkVCdDJwClBIUmpYSm90bFJSZkt0T2dRTjg0QTkvK0VlYUJ5SE5Hb25BWWxyT2ZkWnJNV0dJZG5nU0hwTGRYR2ZTeXl4NWsKUStWRVRRT0oveHdLK2FXTG9iSjAzTkMyQ0h6VG5LZWk3MGJyOS9VN0wrL01nVXp0c2dWNWlGSzVWY1lZSktkTwptN2FqR2pvcXdFeUZ3VHNQZnF3V0M2V3ZSY0JuaTBPdjVEbi9OZ2RiZm4rZUxVQmE3ajUxZlhUZlh0Q3pRTjY4CjYrODhMK3NiNjdKc3VCdUVJQzlYWXhIWEpYcnZVZHZUVHlSc1N3VmNpSEZYWjZSMXlLMTUwSTNGaU1naEFnTUIKQUFHalV6QlJNQjBHQTFVZERnUVdCQlNLSzBaN3RHNmNtbkdnczNDVlV0Z1NLcWF1eFRBZkJnTlZIU01FR0RBVwpnQlNLSzBaN3RHNmNtbkdnczNDVlV0Z1NLcWF1eFRBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUEwR0NTcUdTSWIzCkRRRUJDd1VBQTRJQkFRQVc3ZGdGQ3pYUDNMYmJQWUp6SjdkS2NGM2huMzVwc0ZSWlBLVitaVUpUUVdYbzAzNjkKZWlZS1lLUXFFeFNLSElXcDc2NU5hYnhjOHRtdXVJV1I3bFdkQlBGK3B0SWpySjk5MlVXeWpUNGZrdkRVMXpIaApmYzBNZUVpYkYwOVBKajJobmdFRFN5cXVrQ2xET3VZMEd5OCsrRmsvcVM2SnpuRkZzdGJtc3dRWUNkQW0zRHBxCm5sQjdmTzB5MGJ5emdCdkswOGZBU29RTERFQkRneEJNK2F4QkF5L09LRmhGMTlnTEpzY25YbkhGNVdyaHNxNkMKbXAvaVovaU5OTTNDZ0cxclNrN3VCeHFzQlkzb2J3TDd6ZGtDTm84M0tTTkgreExwdkRQQkFYb0JwZXFWRzE5SgpIVUl1Wmx0bU1KY2RCZWlFdXJhLzZRenJjaVR2ejRCaTd5RlAKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=' | base64 -d > receiver.crt
+          python - <<'PY'
+          import hashlib, zipfile
+          with zipfile.ZipFile("fixture.zip","w",compression=zipfile.ZIP_STORED) as z:
+              z.writestr("SYNTHETIC-NOT-AUDIO.bin",hashlib.shake_256(b"Blomkampen synthetic delivery probe 20261217-0308").digest(600000))
+          PY
+          sha256sum fixture.zip > fixture.sha256
+          openssl cms -encrypt -binary -aes256 -in fixture.zip -outform DER -out fixture.cms receiver.crt
+          sha256sum fixture.cms > fixture.cms.sha256
+          cat fixture.sha256 fixture.cms.sha256
+          rm fixture.zip receiver.crt
+      - name: Upload encrypted synthetic probe only
+        if: github.event_name == 'push' && github.event.head_commit.message == 'QA: one-off synthetic ElevenLabs receiver probe 20261217-0308 (zero synthesis)'
+        uses: actions/upload-artifact@v4
+        with:
+          name: elevenlabs-synthetic-receiver-20261217-0308
+          path: |
+            ${{ runner.temp }}/sfx-probe/fixture.cms
+            ${{ runner.temp }}/sfx-probe/fixture.sha256
+            ${{ runner.temp }}/sfx-probe/fixture.cms.sha256
+          if-no-files-found: error
+          retention-days: 1
+
 # Read-only subscription recheck 2026-12-16 04:06 CET; no generation.
 
 # Read-only recheck 2026-12-16 11:57 CET; zero synthesis.
