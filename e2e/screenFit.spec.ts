@@ -87,6 +87,54 @@ for (const viewport of [{ width: 1024, height: 650 }, { width: 1366, height: 680
   });
 }
 
+// A01b: verify actual rendered answer text (not just the outer label).
+async function expectSoundLabel161(page: import('@playwright/test').Page) {
+  const labels = page.locator('[data-sound-play] .sound-picture-label');
+  await expect(labels.first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => labels.evaluateAll(nodes => nodes.map(label => {
+    const text = label.querySelector<HTMLElement>('.sound-picture-label-text')!;
+    const card = label.closest('.sound-play-picture-card')!;
+    const art = card.querySelector('.sound-play-picture-art')!;
+    const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const style = getComputedStyle(label);
+    const base = parseFloat(style.fontSize);
+    const compact = label.getAttribute('data-compact') === 'true';
+    const expected = base - (compact ? 1.61 : 0);
+    const bounds = text.getBoundingClientRect();
+    const cardBounds = card.getBoundingClientRect();
+    const artBounds = art.getBoundingClientRect();
+    return {
+      sizeOK: [1.61, 1.81125].some(rem => Math.abs(base - rem * root) < 0.02) &&
+        Math.abs(parseFloat(getComputedStyle(text).fontSize) - expected) < 0.02,
+      textFits: text.scrollWidth <= text.clientWidth + 2 &&
+        bounds.left >= cardBounds.left - 2 && bounds.right <= cardBounds.right + 2 &&
+        bounds.top >= artBounds.bottom - 2 && bounds.bottom <= cardBounds.bottom + 2,
+    };
+  })).then(results => results.length > 0 && results.every(r => r.sizeOK && r.textFits))).toBe(true);
+}
+
+for (const language of ['sv', 'en']) {
+  for (const route of ['/', '/dela/spraklekar']) {
+    test(`A01b actual answer text fits ${language} ${route} across phone/tablet/desktop`, async ({ page }) => {
+      await page.addInitScript(() => {
+        localStorage.setItem('blomkampen.audioIntroSeen', '1');
+        localStorage.setItem('blomkampen.hideSizeText', '1');
+      });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`${route}?lang=${language}`);
+      if (route === '/') await page.locator('[data-start-game="sound"]').click();
+      await expect(page.locator('[data-sound-play]')).toBeVisible();
+      for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 },
+        { width: 1024, height: 768 }, { width: 1366, height: 936 }]) {
+        await page.setViewportSize(viewport);
+        await expectSoundLabel161(page);
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
+      }
+    });
+  }
+}
+
 for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'zh-Hans', 'ja', 'ko']) {
   test(`layout remains reachable in ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 1180, height: 720 });
@@ -100,6 +148,7 @@ for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'z
     await page.locator('[data-start-game="sound"]').click();
     await expect(page.locator('[data-sound-play]')).toBeVisible();
     await expect(page.locator('.word-game-shell')).toHaveAttribute('data-game-mode', 'sound');
+    await expectSoundLabel161(page);
     const content = page.locator('.game-content');
     await expect.poll(() => content.evaluate(element => {
       const style = getComputedStyle(element);
