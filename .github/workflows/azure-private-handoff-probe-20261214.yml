@@ -1,4 +1,4 @@
-name: Azure private handoff synthetic probe 20261217 0425
+name: Azure private handoff synthetic probe 20261217 0525
 on:
   push:
     branches: [ai/azure-sv-rhyme-queue]
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   probe:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'Test Azure private handoff 20261217 0425 synthetic ZIP only'
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Test Azure private handoff 20261217 0525 synthetic ZIP only'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -20,27 +20,27 @@ jobs:
           set -euo pipefail
           cat > /tmp/recipient.cert.pem <<'CERT'
           -----BEGIN CERTIFICATE-----
-          MIIDQzCCAiugAwIBAgIUfNFSnu56tv/dN9oT65m7W2yv8bIwDQYJKoZIhvcNAQEL
+          MIIDQzCCAiugAwIBAgIUf5MsehrKsVWs99sgwcr9BRpgxeQwDQYJKoZIhvcNAQEL
           BQAwMTEvMC0GA1UEAwwmQXp1cmUgc3ludGhldGljIHJlY2VpdmVyIDIwMjYxMjE3
-          IDA0MjUwHhcNMjYxMjE3MDMyNDAxWhcNMjYxMjE4MDMyNDAxWjAxMS8wLQYDVQQD
-          DCZBenVyZSBzeW50aGV0aWMgcmVjZWl2ZXIgMjAyNjEyMTcgMDQyNTCCASIwDQYJ
-          KoZIhvcNAQEBBQADggEPADCCAQoCggEBAKCfLCkcJcoOyq8S2O1wzCfZLZPSPxun
-          yBwrU0F8TUcH02lBKFCzNLkGqJe5T2z6vnN3CsmLwI5l4balxBowPZ4jK3TqfQ7/
-          QCg+y+KDu8NuLfJ4BKxtzULGm915WTcP9r0g7lqtFLSrjnNKhdu3ZoO6/p/R5XZ4
-          S5XdYqS3h+olDv8g7K3DXB/F48BJS19vrmsNB1djppHlaPwE3t+FPZqs9RJmhDzO
-          VPmKCzJhddr3YoRZUXgD9yNlizBRvBgiV/Gz4bfTDRndHKU8pJXhy8cd3rvYR9qu
-          mTC7MRP1vDKT+gAzmJdL5wq8DJqYpuhHWIW9vQNy4TMiTFe/DEUN4CkCAwEAAaNT
-          MFEwHQYDVR0OBBYEFJzIiSBo7uyGi382IS5qjE+fz+C5MB8GA1UdIwQYMBaAFJzI
-          iSBo7uyGi382IS5qjE+fz+C5MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQEL
-          BQADggEBAJpdg590WqK6zAbrh7yEKbs4+ydh1jW6MLv04gNThxvvG217P+8IOH6J
-          iTIrZih/UohJEYjRJo/CYSBaBCulOw92/RX8islNwBfKNTDf2/J4+imLKyIVDJeA
-          reFSLpUU+BeAt9uv3aYreT6j7WrC5xTWHvvdEUEZztkLpj4qBO1Joo0aOEw3TWiy
-          VfX6ZLf2D9Asx//GCD3TEn/z7VJsI8fGjw0vzxut30Eb7QQbdZa9cPEcOo1h+fyj
-          yErrEP+ciDhhZSBmyn7pMCrXDQgqOjPHJNWtz6eNPzC7EVunNu5rPB4stydY06Ll
-          5KS5oFoUHXZVBIfbivOX5j8WeVOMkZ4=
+          IDA1MjUwHhcNMjYxMjE3MDQzMDAxWhcNMjYxMjE4MDQzMDAxWjAxMS8wLQYDVQQD
+          DCZBenVyZSBzeW50aGV0aWMgcmVjZWl2ZXIgMjAyNjEyMTcgMDUyNTCCASIwDQYJ
+          KoZIhvcNAQEBBQADggEPADCCAQoCggEBAMWFqHLZJ00I0cxE7tkgGEQWJ0MKnddM
+          Q5TRKWxxmiiGj4gf+ZZ1rh33qlBVXjPsLe3yCDNQlY8QgCWPtH5FCrr3KjXyMS3/
+          RbGw7WpYWf9x+a1yGnpbUdkDLPIK7HsT28Jf5XQKdKMJHBNbI7vmYgg2l8HTZgp5
+          /8ae/kwLTj6h4CBUPfJJ7eItsd/2Jt4mDWV2n/YtykjP0vqeYQN9NbRA/Zo06JzQ
+          LHHaNY3ghjs1DndoHw6Y9hijkiijc5Y/DRobWlEypGtdAHPd402wHpNuPm5SPa9k
+          i+253HAubuauKzDc+B+21rlwKaBxyx3zP1bGOiuoN9ukkriJillp72sCAwEAAaNT
+          MFEwHQYDVR0OBBYEFKZQU91PehH97Usan4W6XczB9HrpMB8GA1UdIwQYMBaAFKZQ
+          U91PehH97Usan4W6XczB9HrpMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQEL
+          BQADggEBAB0UNOs9yDKYbI0lJQ5QiZGPm/3IH/qm1rMlr3q5+e2JcPxXwgEip/Ya
+          iN9Gb2bKNLdpFOKXMhupfdWu/v/XTPQMA563/1HKH4OKczetB6wcrrlAWVaAAgsr
+          jkwmr0eZbLs1dpu0EhipFR0gw9UeLxxEezPSfkdiqCXPtQTouzFE9URzrCITnyCS
+          6T0mC0XO0w9BF0pcX5Z+xLVVZRsfP6AnKI6o7JQ2bvmDym2zR/EiA/czdPGyRA9t
+          x93dSzAlXcMmvisz/TY9ut/63saSWJOyY0set16e1KfMhZOp7jm00eRQ8nXXlsBR
+          pnfoWgvLCDG615yycBQ89KcGRb6m+4w=
           -----END CERTIFICATE-----
           CERT
-          python3 -c 'import os,zipfile; z=zipfile.ZipFile("/tmp/fixture.zip","w"); z.writestr("SYNTHETIC-NOT-AUDIO.bin",os.urandom(768)+bytes(2097152-768)); z.close()'
+          python3 -c 'import os,zipfile; z=zipfile.ZipFile("/tmp/fixture.zip","w"); z.writestr("SYNTHETIC-NOT-AUDIO.bin",os.urandom(5*1024*1024)); z.close()'
           sha256sum /tmp/fixture.zip
           openssl x509 -in /tmp/recipient.cert.pem -noout -fingerprint -sha256
           mkdir sealed-delivery
@@ -48,7 +48,7 @@ jobs:
           sha256sum sealed-delivery/fixture.cms
       - uses: actions/upload-artifact@v4
         with:
-          name: azure-handoff-probe-20261217-0425
+          name: azure-handoff-probe-20261217-0525
           path: sealed-delivery/fixture.cms
           if-no-files-found: error
           retention-days: 7
