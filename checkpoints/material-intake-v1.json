@@ -15,9 +15,10 @@
       "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
       "target": "src/assets/bornholmslek/bildbank/spraklekar-airplane.webp",
       "sha256": "56878435e9462f0b1063446320871cb69f0776eae99ec88b7447f3f7039f4386",
-      "status": "handoff-deferred",
+      "status": "queued",
       "attempts": 0,
-      "readyAt": 1797449065288
+      "readyAt": 1797449065288,
+      "packageId": "asset-intake-16541f1588015eb781f4e7b48b7d8bba"
     }
   },
   "rejected": {
@@ -421,21 +422,5 @@
       "reason": "missing-approved-mapping"
     }
   },
-  "deferredHandoffs": {
-    "asset-intake-16541f1588015eb781f4e7b48b7d8bba": {
-      "batch": {
-        "id": "asset-intake-16541f1588015eb781f4e7b48b7d8bba",
-        "materials": [
-          {
-            "id": "airplane",
-            "kind": "images",
-            "scope": "shared",
-            "sha256": "56878435e9462f0b1063446320871cb69f0776eae99ec88b7447f3f7039f4386",
-            "target": "src/assets/bornholmslek/bildbank/spraklekar-airplane.webp"
-          }
-        ]
-      },
-      "nextCheckAt": 1797555346352
-    }
-  }
+  "deferredHandoffs": {}
 }
