@@ -16,6 +16,12 @@ import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import HintOffer from "@/components/HintOffer";
 import { soundPlayIllustration } from "@/content/soundPlayPictureBank";
+import { soundPlayWordPictureIds } from "@/content/soundPlayWordPictureIds";
+
+function wordIllustration(language: "sv" | "en", word: string): string | undefined {
+  const conceptId = soundPlayWordPictureIds[language][word];
+  return conceptId ? soundPlayIllustration(conceptId) : undefined;
+}
 import { SoundPictureLabel } from "@/components/SoundPictureLabel";
 import { Button } from "@/components/ui/button";
 
@@ -87,6 +93,8 @@ function SoundPictureGlyph({ picture }: { picture?: string }) {
 }
 
 export function Picture({ word }: { word: string }) {
+  const illustration = wordIllustration("sv", word);
+  if (illustration) return <img src={illustration} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" />;
   const reviewed = swedishPictureOverrides[word];
   if (reviewed) return <img src={reviewed} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" />;
   const index = pictureIndices.get(word);
@@ -708,7 +716,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       </div>
         {audioIssue && (
-          <p role="status" className="text-red-700 font-bold text-center">
+          <p role="status" className="sr-only">
             ({language === "sv" && audioIssue === objectSoundCopy.sv.error ? (
               <>
                 Ljudet kunde inte spelas – tryck på{" "}
@@ -752,7 +760,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             } : undefined}>
             {solved && word === round[1] && <Check aria-hidden="true" className="absolute right-1 top-1 z-10 h-6 w-6 rounded-full bg-green-700 p-1 text-white" />}
             <span className="sound-play-picture-art pointer-events-none grid aspect-square w-[85%] max-w-36 shrink-0 grid-cols-1 grid-rows-1 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>img]:object-center [&>span]:min-w-0 [&>span]:min-h-0 [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
-            {environmental ? <ObjectSoundPicture language={language} word={word} /> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <SoundPictureGlyph picture={pictureFor(word)} />) : <Picture word={word} />}
+            {environmental ? <ObjectSoundPicture language={language} word={word} /> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language === "en" && wordIllustration("en", word) ? <img src={wordIllustration("en", word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <SoundPictureGlyph picture={pictureFor(word)} />) : <Picture word={word} />}
             </span>
             {(!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>

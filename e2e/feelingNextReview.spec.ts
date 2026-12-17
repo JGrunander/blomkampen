@@ -17,7 +17,7 @@ for(const [language,key] of pairs)test('feeling has both Swedish clue levels and
  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
  await page.goto('/?lang='+language+'&entry='+encodeURIComponent(entry.entryId)+'&support=sv');
  await expect(page.getByText(support.hint,{exact:true})).toBeVisible();
- await page.locator('button:has(svg.lucide-sparkles)').first().click();
+ await page.locator('button:visible:has(svg.lucide-sparkles)').first().click();
  await page.locator('[role=dialog] button:has(svg.lucide-brain)').click();
  await page.keyboard.press('Escape');
  await expect(page.getByText(support.vagueHint,{exact:true})).toBeVisible();
