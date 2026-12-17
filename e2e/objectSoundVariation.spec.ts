@@ -40,6 +40,18 @@ for (const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]) {
     const labels=()=>cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label")??""));
     const hear=sound.getByRole("button",{name:"Hör ljudet",exact:true});
     const next=sound.getByRole("button",{name:"Nästa",exact:true});
+    // The neutral card edge must use the exact same theme token as its Play button.
+    await page.mouse.move(0,0);
+    await expect.poll(()=>sound.locator(".sound-play-picture-option").evaluateAll(options=>
+      options.length===3&&options.every(option=>{
+        const card=option.querySelector(".sound-play-picture-card")!;
+        const replay=option.querySelector(".sound-play-picture-replay")!;
+        return getComputedStyle(card).borderTopColor===getComputedStyle(replay).borderTopColor;
+      })
+    )).toBe(true);
+    await page.keyboard.press("Tab");
+    await cards.first().focus();
+    await expect(cards.first()).toHaveCSS("outline-style","solid");
     const seen=new Set<string>();
     let last="";
     for(let i=0;i<20;i++){
@@ -70,6 +82,7 @@ for (const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]) {
       expect(await labels()).toEqual(options);
       await sound.getByRole("button",{name:answer,exact:true}).click();
       await expect(sound.getByText("Rätt!",{exact:true})).toBeVisible();
+      await expect(cards.nth(options.indexOf(answer))).toHaveCSS("border-top-color","rgb(104, 184, 118)");
       last=answer;
       if(i<19) await next.click();
     }
