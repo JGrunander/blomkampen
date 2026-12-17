@@ -102,9 +102,3 @@ export function advanceBeginnerEasyDeck(deck:BeginnerEasyDeck,random:()=>number=
  if(order.length>1 && order[0]===prior)[order[0],order[1]]=[order[1],order[0]];
  return {order,next:0};
 }
-
-/** Saved sessions can be restored by the existing three-second new-word undo. */
-export function beginnerPreFilled(session:BeginnerSession,banks:BeginnerBanks):ReadonlySet<string> {
- const round=beginnerCurrent(session,banks);
- return session.level==="easy"?new Set([Array.from(norm(round.word))[0]]):new Set();
-}

@@ -20,6 +20,8 @@ interface KeyboardProps {
   newWordControl?: React.ReactNode;
   /** Beginner mode: preserve alphabetic key positions, but show only these five keys. */
   visibleLetters?: ReadonlySet<string>;
+  /** Remaining copies for beginner rounds with repeated letters. */
+  repeatedLetters?: ReadonlyMap<string, number>;
   extraScriptLetters?: string[];
   guessedLetters: Set<string>;
   correctLetters: Set<string>;
@@ -39,7 +41,7 @@ interface KeyboardProps {
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, icelandicKeys = false, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+const Keyboard = ({ newWordControl, visibleLetters, repeatedLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, icelandicKeys = false, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
@@ -310,8 +312,9 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
 
   const currentSize = sizeClasses[letterSize];
 
-  const renderButton = (letter: string, index: number) =>
-  visibleLetters && !visibleLetters.has(letter)
+  const renderButton = (letter: string, index: number) => {
+    const count = repeatedLetters?.get(letter) ?? 0;
+    return visibleLetters && !visibleLetters.has(letter)
     ? <div key={letter} aria-hidden="true" className={!isQwerty || language !== 'sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
         <span className={`${isQwerty && hasLongRows ? currentSize.buttonQwerty : currentSize.button} ${!isQwerty || language !== 'sv' ? "!w-full min-w-0" : ""} block rounded-lg sm:rounded-xl md:rounded-2xl border border-primary/10 bg-white/25`} />
       </div>
@@ -319,7 +322,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
   <motion.button
     ref={button => { if (button) letterButtons.current.set(letter, button); else letterButtons.current.delete(letter); }}
     type="button"
-    aria-label={letter}
+    aria-label={count > 1 ? `${letter} ×${count}` : letter}
     aria-describedby={feedback.descriptionFor(letter)}
     aria-expanded={alternatives(letter) ? variants===letter : undefined}
     aria-controls={alternatives(letter) ? variantPanelId : undefined}
@@ -368,10 +371,11 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
     whileHover={reduceMotion ? undefined : !disabled && !guessedLetters.has(letter) ? { y: -4, rotate: 2 } : {}}>
 
       {letter}
+      {count > 1 && <span aria-hidden="true" className="ml-0.5 align-top text-[0.55em]">×{count}</span>}
     </motion.button>
     {alternatives(letter) && <button type="button" aria-label={letter+' · '+alternatives(letter)} aria-expanded={variants===letter} aria-controls={variantPanelId} disabled={disabled} onClick={()=>{clearHold();held.current=false;setVariants(variants===letter?null:letter);}} className="absolute -bottom-1 -right-1 rounded-full bg-white border border-primary/30 w-5 h-5 text-xs leading-none shadow">▾</button>}
     </div>;
-
+  };
 
   const toggleLayout = () => {
     setLayout((prev) => prev === "alphabetical" ? "qwerty" : "alphabetical");
