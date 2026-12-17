@@ -1,4 +1,4 @@
-import { useId, type ImgHTMLAttributes } from 'react';
+import { useId, useState, type ImgHTMLAttributes } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Search, X } from 'lucide-react';
 import { handAlphabetCell } from '@/content/handAlphabet';
@@ -10,10 +10,20 @@ type ZoomableSignImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   zoomImageClassName?: string;
   compactZoom?: boolean;
   zoomImageStyle?: ImgHTMLAttributes<HTMLImageElement>['style'];
+  fitWordZoom?: boolean;
 };
 
 // Keep the game mounted. The portal avoids clipping by the scaled game frame.
-export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', zoomImageClassName = '', compactZoom = false, zoomImageStyle, ...imageProps}: ZoomableSignImageProps) {
+export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', zoomImageClassName = '', compactZoom = false, zoomImageStyle, fitWordZoom = false, ...imageProps}: ZoomableSignImageProps) {
+  const [zoomRatio, setZoomRatio] = useState<number | null>(null);
+  // Fit the actual media box, not merely its object-fit content. An explicit
+  // viewport-clamped width prevents independent max-width/max-height sizing
+  // from stretching the image box inside the shrink-wrapped dialog.
+  const fittedStyle = fitWordZoom && zoomRatio !== null ? {
+    ...zoomImageStyle,
+    width: `min(48rem, calc(100vw - 3rem), calc((100dvh - 3rem) * ${zoomRatio}))`,
+    height: 'auto', maxWidth: 'none', maxHeight: 'none', aspectRatio: String(zoomRatio),
+  } : zoomImageStyle;
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -30,7 +40,10 @@ export function ZoomableSignImage({title, zoomAlt, triggerClassName = 'w-full', 
         <Dialog.Content data-testid="sign-image-zoom" aria-describedby={undefined}
           className="fixed left-1/2 top-1/2 z-[11001] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-2 shadow-xl outline-none">
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
-          <img src={imageProps.src} alt={zoomAlt} style={zoomImageStyle} className={`block h-auto ${compactZoom ? "max-w-[calc(50vw-1.5rem)] max-h-[calc(50dvh-1.5rem)]" : "max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-3rem)]"} object-contain rounded-lg ${zoomImageClassName}`}/>
+          <img src={imageProps.src} alt={zoomAlt} style={fittedStyle} onLoad={fitWordZoom ? event => {
+            const { naturalWidth, naturalHeight } = event.currentTarget;
+            if (naturalWidth > 0 && naturalHeight > 0) setZoomRatio(naturalWidth / naturalHeight);
+          } : undefined} className={`block h-auto ${compactZoom ? "max-w-[calc(50vw-1.5rem)] max-h-[calc(50dvh-1.5rem)]" : "max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-3rem)]"} object-contain rounded-lg ${zoomImageClassName}`}/>
           <Dialog.Close asChild>
             <button type="button" aria-label="Stäng förstoring" className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-slate-900 text-white shadow focus-visible:ring-2 focus-visible:ring-blue-400">
               <X className="h-6 w-6" aria-hidden="true" focusable="false"/>
