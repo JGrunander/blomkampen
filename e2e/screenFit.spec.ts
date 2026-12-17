@@ -125,6 +125,20 @@ for (const language of ['sv', 'en']) {
       await page.goto(`${route}?lang=${language}`);
       if (route === '/') await page.locator('[data-start-game="sound"]').click();
       await expect(page.locator('[data-sound-play]')).toBeVisible();
+      // Verify both CSS states even if this real random round has only short words.
+      // Temporarily switch only the test DOM attribute, then restore it.
+      const ratios = await page.locator('.sound-picture-label').first().evaluate(label => {
+        const previous = label.getAttribute('data-compact');
+        const text = label.querySelector('.sound-picture-label-text')!;
+        label.setAttribute('data-compact', 'false');
+        const normal = parseFloat(getComputedStyle(text).fontSize);
+        label.setAttribute('data-compact', 'true');
+        const compact = parseFloat(getComputedStyle(text).fontSize);
+        if (previous === null) label.removeAttribute('data-compact');
+        else label.setAttribute('data-compact', previous);
+        return {normal, compact};
+      });
+      expect(ratios.normal - ratios.compact).toBeCloseTo(1.61, 2);
       for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 },
         { width: 1024, height: 768 }, { width: 1366, height: 936 }]) {
         await page.setViewportSize(viewport);
