@@ -84,6 +84,42 @@ const reviewedCoatRackSource = {
   rows: require('../content/source/icelandic-302.json').rows,
 };
 
+const reviewedHallStorageSources = ['305', '307'].map(block => ({
+  sourcePath: `content/source/icelandic-${block}.json`,
+  rows: adaptIcelandicOrdinarySourceRows(require(`../content/source/icelandic-${block}.json`).rows),
+}));
+
+const reviewedHallStorageGrammarSources = ['306', '308'].map(block => {
+  const source = require(`../content/source/icelandic-${block}.json`);
+  const rows = source.rows.map(row => {
+    const evidence = row.formEvidence;
+    if (row.grammaticalCase !== 'nominative' || row.grammaticalNumber !== 'plural' ||
+        row.definiteness !== 'indefinite' || evidence?.grammaticalCase !== row.grammaticalCase ||
+        evidence.grammaticalNumber !== row.grammaticalNumber || evidence.definiteness !== row.definiteness ||
+        evidence.kind !== 'attested-nominative-plural-form' ||
+        evidence.observedForm?.toLocaleUpperCase('is') !== row.displayWord ||
+        !evidence.lemma || !evidence.attestedPhrase || !evidence.sources?.[0]?.url) {
+      throw new Error(`Invalid nominative plural attestation for ${row.entryId}`);
+    }
+    const baseForm = evidence.lemma.toLocaleUpperCase('is');
+    const authoredPairs = {is: {hint: row.hint, vagueHint: row.vagueHint}, ...row.hintTranslations};
+    const pairs = Object.fromEntries(Object.entries(authoredPairs).map(([locale, pair]) => {
+      if (!pair.hint.includes(evidence.lemma)) {
+        throw new Error(`Missing base form in ${row.entryId}/${locale}`);
+      }
+      return [locale, {...pair, hint: pair.hint.replace(evidence.lemma, baseForm)}];
+    }));
+    const {is: native, ...hintTranslations} = pairs;
+    return {
+      ...row,
+      ...native,
+      hintTranslations,
+      usageEvidence: {sources: evidence.sources, attestedPhrase: evidence.attestedPhrase},
+    };
+  });
+  return {...source, stage: 'ordinary-source-candidate-not-runtime', rows};
+});
+
 const reviewedHomeEntrySource = {
   sourcePath: 'content/source/icelandic-294.json',
   rows: require('../content/source/icelandic-294.json').rows,
@@ -158,7 +194,7 @@ function adaptLegacyNounPluralSource(source, stagedEntries, clueLocales) {
       const pair = sourcePairs[locale];
       const base = `${baseFormLabels[locale]}: ${parent.displayWord}.`;
       return [locale, {
-        hint: `${pair.hint} ${base}`,
+        hint: pair.hint.includes(parent.displayWord) ? pair.hint : `${pair.hint} ${base}`,
         vagueHint: `${pair.vagueHint} ${reusedSemanticFragments[locale]}`,
       }];
     }));
@@ -351,6 +387,8 @@ module.exports = {
   reviewedShoeRackSource,
   reviewedCoatRackGrammarSources,
   reviewedCoatRackSource,
+  reviewedHallStorageSources,
+  reviewedHallStorageGrammarSources,
   adaptIcelandicOrdinarySourceRows,
   adaptLegacyNounPluralSource,
   nounNominativeSingularInstructions,
