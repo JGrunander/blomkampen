@@ -1,7 +1,7 @@
 'use strict';
 
 const { createHash } = require('node:crypto');
-const { compareFileTrees, nextPackage } = require('./central-publication.cjs');
+const { compareFileTrees, nextPackage, imagePullIdentity } = require('./central-publication.cjs');
 
 const approvalPath = 'docs/content-review/material-intake-approvals.json';
 const imageBranch = /^material-intake\/(asset-intake-[a-f0-9]{32})$/;
@@ -48,10 +48,9 @@ async function imagePackage({ read, repository, pull, main, packages, allowReady
   const manifest = parseManifest(pull.body);
   const { base, head, materialEvidence, integrationManifest, contentIds, dependsOn } = manifest ?? {};
   check(id && manifest.id === id && manifest.owner === ':46' && manifest.state === 'awaiting_qa' &&
-    pull.state === 'open' && (pull.draft === true || (allowReady && pull.draft === false)) && pull.head.repo?.full_name === repository &&
-    pull.base?.repo?.full_name === repository && pull.base.ref === 'main' && commitSha.test(base) &&
-    pull.base.sha === main && base === main && pull.head.sha === head && commitSha.test(head) && head !== base &&
-    Number.isSafeInteger(pull.number) && pull.number > 0, 'pull-request-revision-mismatch');
+    (pull.draft === true || (allowReady && pull.draft === false)) &&
+    imagePullIdentity(pull,{id,pr:pull.number,head},repository) && commitSha.test(base) &&
+    base === main && head !== base, 'pull-request-revision-mismatch');
   check(Array.isArray(materialEvidence) && materialEvidence.length >= 1 && materialEvidence.length <= 75 &&
     id === 'asset-intake-' + createHash('sha256').update(JSON.stringify(materialEvidence)).digest('hex').slice(0, 32) &&
     integrationManifest?.kind === 'file-delta' && Array.isArray(integrationManifest.files) &&
@@ -133,8 +132,8 @@ async function adoptImagePackage({ read, readQueue, readMain, writeQueue, reposi
           readQueue(), readMain(), read('/pulls/' + item.pr),
         ]);
         if (latestMain !== main || latestNote.body !== note.body || latestNote.updated_at !== note.updated_at ||
-          latestPull.state !== 'open' || latestPull.draft !== true || latestPull.head?.sha !== item.head ||
-          latestPull.base?.sha !== item.base || latestPull.body !== pull.body) {
+          !imagePullIdentity(latestPull,item,repository) || latestPull.draft !== true ||
+          latestPull.body !== pull.body) {
           return { state: 'image-adoption-stale', rejected };
         }
         await writeQueue(body);

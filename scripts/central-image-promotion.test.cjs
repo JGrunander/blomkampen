@@ -11,7 +11,7 @@ const block=v=>'\x60\x60\x60json\n'+JSON.stringify(v)+'\n\x60\x60\x60';
 const decode=note=>JSON.parse(note.body.match(/\x60\x60\x60json\n([\s\S]*?)\n\x60\x60\x60/)[1]);
 const blob=value=>{const bytes=Buffer.from(value);return{encoding:'base64',content:bytes.toString('base64'),
   sha:sha('sha1',Buffer.concat([Buffer.from('blob '+bytes.length+'\0'),bytes]))};};
-function fixture({draft=true,older=true,mutate=()=>{}}={}) {
+function fixture({draft=true,older=true,staleMetadata=false,mutate=()=>{}}={}) {
   const target='src/assets/bornholmslek/bildbank/spraklekar-airplane.webp',source='material-inbox/images/spraklekar-airplane.webp';
   const picture=blob('fixture picture (not actual production asset)');
   const material={id:'airplane',kind:'images',scope:'shared',target,sha256:sha('sha256',Buffer.from(picture.content,'base64'))};
@@ -22,15 +22,15 @@ function fixture({draft=true,older=true,mutate=()=>{}}={}) {
   const item={...manifest,pr:769};
   const previous={id:'older-waiting',pr:739,owner:':30',head:'7'.repeat(40),base:'8'.repeat(40),state:'awaiting_qa',contentIds:['design:teacher'],dependsOn:[]};
   const pull={number:769,node_id:'fixture-node',state:'open',merged:false,draft,mergeable:true,body:block(manifest),
-    head:{ref:'material-intake/'+id,sha:head,repo:{full_name:repo}},base:{ref:'main',sha:base,repo:{full_name:repo}}};
+    head:{ref:'material-intake/'+id,sha:head,repo:{full_name:repo}},base:{ref:'main',sha:staleMetadata?'a'.repeat(40):base,repo:{full_name:repo}}};
   const otherPull={number:739,state:'open',merged:false,draft:false};
   const obj=(path,sha)=>({path,sha,type:'blob',mode:'100644'});
   const before=[obj(source,picture.sha),obj('docs/content-review/material-intake-approvals.json',registry.sha)];
   const after=[...before,obj(target,picture.sha)];
   const run={id:100,head_sha:head,event:'pull_request',status:'completed',conclusion:'success',path:'.github/workflows/blomkampen-qa.yml',
-    repository:{full_name:repo},head_repository:{full_name:repo},pull_requests:[{number:769,head:{sha:head},base:{ref:'main',sha:base}}]};
+    repository:{full_name:repo},head_repository:{full_name:repo},pull_requests:[{number:769,head:{sha:head},base:{ref:'main',sha:staleMetadata?'a'.repeat(40):base}}]};
   const job=(name,steps=[])=>({name,run_id:100,conclusion:'success',steps:steps.map(name=>({name,conclusion:'success'}))});
-  const jobs=[job('risk-classification'),job('validate-and-test'),job('word-bank-qa'),job('full-regression',[
+  const jobs=[job('risk-classification',['Image QA '+base+' '+head]),job('validate-and-test'),job('word-bank-qa'),job('full-regression',[
     'Validate candidate content (P1)','Check out exact PR base for regression comparison','Run identical unit tests on base',
     'Compare complete regression reports and classify P1–P4','Upload prioritized follow-up queue']),
     ...[1,2,3,4].map(n=>job('full-browser-shard ('+n+'/4)',[
@@ -68,7 +68,7 @@ function fixture({draft=true,older=true,mutate=()=>{}}={}) {
     setMain:value=>{main=value;},setMerge:()=>{mergeCalls++;pull.merged=true;pull.state='closed';pull.merge_commit_sha='9'.repeat(40);main=pull.merge_commit_sha;},mergeCalls:()=>mergeCalls};
 }
 test('exact four-shard QA automatically marks draft ready then promotes independently of older unready package, with no merge during promotion',async()=>{
-  const f=fixture();
+  const f=fixture({staleMetadata:true});
   assert.equal((await promoteApprovedImage(f.ctx)).state,'image-marked-ready');
   assert.equal(f.ready(),1);assert.equal(f.writes(),0);
   assert.equal((await promoteApprovedImage(f.ctx)).state,'image-promoted');
@@ -91,7 +91,11 @@ test('exact four-shard QA automatically marks draft ready then promotes independ
 for(const [name,mutate] of [
   ['failed QA',x=>{x.run.conclusion='failure';}],
   ['newer unfinished exact QA',x=>{x.runs.push({...x.run,id:101,status:'in_progress',conclusion:null});}],
-  ['wrong base',x=>{x.run.pull_requests[0].base.sha='a'.repeat(40);}],
+  ['wrong actual base despite apparently current PR metadata',x=>{x.jobs[0].steps[0].name='Image QA '+'a'.repeat(40)+' '+head;}],
+  ['missing actual base proof',x=>{x.jobs[0].steps=[];}],
+  ['failed actual base proof',x=>{x.jobs[0].steps[0].conclusion='failure';}],
+  ['wrong base ref',x=>{x.run.pull_requests[0].base.ref='other';}],
+  ['wrong base repository',x=>{x.pull.base.repo.full_name='foreign/blomkampen';}],
   ['missing shard',x=>{x.jobs.splice(x.jobs.findIndex(j=>j.name==='full-browser-shard (2/4)'),1);}],
   ['failed final gate',x=>{x.jobs.find(j=>j.name==='full-browser').conclusion='failure';}],
   ['expired browser artifact',x=>{x.artifacts[3].expired=true;}],
@@ -125,4 +129,10 @@ test('ambiguous interrupted mark-ready recovers idempotently on next run',async(
   await assert.rejects(promoteApprovedImage({...f.ctx,markReady:async id=>{await f.ctx.markReady(id);throw Error('transport interrupted');}}),/interrupted/);
   assert.equal((await promoteApprovedImage(f.ctx)).state,'image-promoted');
   assert.equal(f.ready(),1);assert.equal(f.writes(),1);
+});
+
+test('stale run metadata without exact actual comparison proof never promotes',async()=>{
+  const f=fixture({staleMetadata:true,mutate:x=>{x.jobs[0].steps=[];}});
+  assert.equal((await promoteApprovedImage(f.ctx)).state,'promotion-no-ready-image');
+  assert.equal(f.ready(),0);assert.equal(f.writes(),0);
 });
