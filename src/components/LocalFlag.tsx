@@ -1,4 +1,0 @@
-import type {CSSProperties} from 'react';
-interface Props{countryCode:string;svg?:boolean;style?:CSSProperties;className?:string;title?:string;}
-export const availableFlagCodes=new Set(["ad","al","ar","at","au","ba","be","bf","bg","bj","br","by","ca","ch","ci","cl","cn","cu","cv","cy","cz","de","dk","ee","eg","es","fi","fr","gb","gb-eng","gh","gm","gn","gr","gw","hr","hu","ie","in","is","it","jp","ke","kr","li","lr","lt","lu","lv","ma","mc","md","me","mk","ml","mt","mx","ne","ng","nl","no","nz","pe","pl","pt","ro","rs","ru","se","si","sk","sl","sm","sn","tg","th","tr","ua","us","va","za"]);
-export default function LocalFlag({countryCode,style,className,title}:Props){const code=countryCode.toLowerCase();if(!availableFlagCodes.has(code))return <span>{countryCode}</span>;return <img src={`/flags/${code}.svg`} alt={title??`Flagga ${countryCode}`} title={title} style={{objectFit:'contain',display:'inline-block',...style}} className={className}/>;}

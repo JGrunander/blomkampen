@@ -1,5 +1,0 @@
-const assert=require('node:assert/strict'),s=require('../content/source/danish-grammar-expansion-05.json'),ids=new Set(s.rows.map(r=>r.entry.entryId)),keys=Object.keys(s.instructions).map(a=>'da.grammar.expansion.05.'+a);
-function applyDanishPlural99(bank){for(const r of s.rows){assert.ok(!bank.entries.some(e=>e.entryId===r.entry.entryId));assert.ok(!bank.entries.some(e=>e.language==='da'&&e.exercisePrompt===r.entry.exercisePrompt));}const clueSets={...bank.clueSets};for(const [a,pairs]of Object.entries(s.instructions)){const key='da.grammar.expansion.05.'+a;assert.ok(!clueSets[key]);clueSets[key]=pairs;}return {...bank,clueSets,entries:[...bank.entries,...s.rows.map(r=>r.entry)]};}
-function removeDanishPlural99(bank){bank.entries=bank.entries.filter(e=>!ids.has(e.entryId));for(const key of keys)delete bank.clueSets[key];return bank;}
-function removeDanishLevels99(lv){for(const id of ids)delete lv.da[id];return lv;}
-module.exports={applyDanishPlural99,removeDanishPlural99,removeDanishLevels99};

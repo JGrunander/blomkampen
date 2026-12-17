@@ -1,5 +1,0 @@
-const assert=require('node:assert/strict'),source=require('../content/source/danish-grammar-expansion-04.json'),ids=new Set(source.rows.map(r=>r.entry.entryId)),keys=Object.keys(source.instructions).map(a=>'da.grammar.expansion.04.'+a);
-function applyDanishGrammarExpansion04(bank){for(const r of source.rows){assert.ok(!bank.entries.some(e=>e.entryId===r.entry.entryId));assert.ok(!bank.entries.some(e=>e.language==='da'&&e.exercisePrompt===r.entry.exercisePrompt));}const clues={...bank.clueSets};for(const a of Object.keys(source.instructions)){const key='da.grammar.expansion.04.'+a;assert.ok(!clues[key]);clues[key]=source.instructions[a];}return{...bank,clueSets:clues,entries:[...bank.entries,...source.rows.map(r=>r.entry)]};}
-function removeDanishGrammarExpansion04(bank){bank.entries=bank.entries.filter(e=>!ids.has(e.entryId));for(const key of keys)delete bank.clueSets[key];return bank;}
-function removeDanishGrammarLevels04(levels){if(levels.da){for(const id of ids)delete levels.da[id];if(Object.keys(levels.da).length===0)delete levels.da;}return levels;}
-module.exports={applyDanishGrammarExpansion04,removeDanishGrammarExpansion04,removeDanishGrammarLevels04};
