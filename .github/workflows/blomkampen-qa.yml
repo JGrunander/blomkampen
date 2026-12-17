@@ -77,6 +77,19 @@ jobs:
           test "$base" != "$candidate"
           printf 'base=%s\ncandidate=%s\nmode=%s\n' "$base" "$candidate" "$mode" >> "$GITHUB_OUTPUT"
           printf 'Exact base %s; candidate %s; selection mode %s\n' "$base" "$candidate" "$mode" >> "$GITHUB_STEP_SUMMARY"
+      - name: Image QA ${{ steps.exact-base.outputs.base }} ${{ github.event.pull_request.head.sha }}
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'material-intake/asset-intake-')
+        env:
+          BASE: ${{ steps.exact-base.outputs.base }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          CANDIDATE: ${{ steps.exact-base.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^1")" = "$BASE"
+          test "$(git rev-parse "$CANDIDATE^2")" = "$HEAD"
+          test "$(git rev-parse "$HEAD^1")" = "$BASE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$(git rev-parse "$HEAD^{tree}")"
       - run: node scripts/qa-risk-level.cjs
       - run: node scripts/qa-browser-priority.cjs
       - name: Classify exact PR diff
@@ -212,6 +225,9 @@ jobs:
 
       - name: Test Git commit activity and provenance
         run: node --test scripts/commit-activity.test.cjs
+
+      - name: Test central publication contracts (read-only fixtures)
+        run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs
 
       - name: Install dependencies
         run: npm ci

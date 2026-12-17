@@ -2,7 +2,7 @@
 // Approved source-only image candidates may be promoted by exact GitHub
 // Actions evidence, never by a free-text receipt, an old base or a draft guess.
 const { isDeepStrictEqual } = require('node:util');
-const { nextPackage, verifyPriorityEvidence } = require('./central-publication.cjs');
+const { nextPackage, verifyPriorityEvidence, imagePullIdentity } = require('./central-publication.cjs');
 const { imagePackage } = require('./central-image-adoption.cjs');
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const jsonBlock = /\x60\x60\x60json\n([\s\S]*?)\n\x60\x60\x60/;
@@ -21,7 +21,7 @@ function exactRun(run,item,repository) {
     run.path==='.github/workflows/blomkampen-qa.yml' &&
     run.repository?.full_name===repository && run.head_repository?.full_name===repository &&
     run.pull_requests?.some(p=>p.number===item.pr && p.head?.sha===item.head &&
-      p.base?.ref==='main' && p.base.sha===item.base);
+      p.base?.ref==='main' && sha(p.base.sha));
 }
 async function discoverImageQa({read,item,pull,main,packages,repository,requireWorker=true}) {
   demand(isImage(item) && sha(main) && item.base===main,'Image is not on exact main');
@@ -73,7 +73,7 @@ async function verifiedQueuedImage({read,item,main,pull,packages,repository}) {
   const evidence=await discoverImageQa({read,item,main,pull,packages,repository,requireWorker:true});
   demand(isDeepStrictEqual(evidence,item.evidence),'Image QA proof changed; requalification required');
   return {pr:item.pr,head:item.head,base:item.base,fileCount:item.integrationManifest.files.length,
-    state:'waiting-package-qa-confirmed',queueState:item.state,priorityVerified:true};
+    state:'waiting-package-qa-confirmed',queueState:item.state,priorityVerified:true,exactImageBase:true};
 }
 async function promoteApprovedImage({read,readQueue,readMain,writeQueue,markReady,repository,eligible=()=>true}) {
   const [note,main]=await Promise.all([readQueue(),readMain()]);
@@ -97,14 +97,14 @@ async function promoteApprovedImage({read,readQueue,readMain,writeQueue,markRead
     }
     const [freshNote,freshMain,freshPull]=await Promise.all([readQueue(),readMain(),read('/pulls/'+item.pr)]);
     if(freshNote.body!==note.body || freshNote.updated_at!==note.updated_at || freshMain!==main ||
-      freshPull.head?.sha!==item.head || freshPull.base?.sha!==main || freshPull.state!=='open' ||
-      freshPull.draft!==pull.draft || freshPull.body!==pull.body || freshPull.merged===true)
+      !imagePullIdentity(freshPull,item,repository) ||
+      freshPull.draft!==pull.draft || freshPull.body!==pull.body)
       return {state:'promotion-stale',rejected};
     if(pull.draft) {
       demand(typeof pull.node_id==='string' && pull.node_id.length>0,'Draft node ID unavailable');
       await markReady(pull.node_id);
       const ready=await read('/pulls/'+item.pr);
-      demand(ready.draft===false && ready.head?.sha===item.head && ready.base?.sha===main && ready.state==='open',
+      demand(ready.draft===false && imagePullIdentity(ready,item,repository) && ready.body===pull.body,
         'Draft transition interrupted; reconcile before retry');
       // The next run will require fresh exact QA plus Workers Build.
       return {state:'image-marked-ready',pr:item.pr,id:item.id,rejected};

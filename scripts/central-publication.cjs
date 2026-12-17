@@ -19,6 +19,18 @@ function demand(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+// PR base.sha may be stale. For approved image packages only, bind the
+// actual repository/ref; the pinned commit parents, tree delta and actual QA
+// comparison independently prove the exact base.
+function imagePullIdentity(pull, item, repo = repository) {
+  return /^asset-intake-[a-f0-9]{32}$/.test(item?.id || '') &&
+    Number.isSafeInteger(item.pr) && item.pr > 0 && pull?.number === item.pr &&
+    pull.state === 'open' && pull.merged !== true &&
+    pull.head?.ref === 'material-intake/' + item.id &&
+    pull.head.repo?.full_name === repo && pull.head.sha === item.head && sha(item.head) &&
+    pull.base?.repo?.full_name === repo && pull.base.ref === 'main' && sha(pull.base.sha);
+}
+
 function validProductionReceipt(item) {
   const receipt = item.production;
   if (receipt?.kind === 'image-browser-production') return require('./central-image-production.cjs').validImageReceipt(item);
@@ -227,12 +239,19 @@ function verifyPriorityEvidence(item, { run, jobs, followUp, baseReport, candida
     run.event === 'pull_request' && run.path === '.github/workflows/blomkampen-qa.yml' &&
     run.status === 'completed' && run.conclusion === 'success' &&
     run.pull_requests?.some(pr => pr.number === item.pr && pr.head?.sha === item.head &&
-      pr.base?.ref === 'main' && pr.base?.sha === item.base), 'Central QA run not exact or not successful');
+      pr.base?.ref === 'main' && (e.autoImageQa === true ? sha(pr.base?.sha) : pr.base?.sha === item.base)),
+    'Central QA run not exact or not successful');
   demand(jobs.total_count === jobs.jobs?.length, 'Central QA job inventory incomplete');
   for (const name of ['risk-classification','validate-and-test','word-bank-qa','full-regression']) {
     const exact = jobs.jobs.filter(j => j.name === name);
     demand(exact.length === 1 && exact[0].run_id === run.id &&
       exact[0].conclusion === 'success', 'Missing successful central QA job: '+name);
+  }
+  if (e.autoImageQa === true) {
+    const risk = jobs.jobs.find(j => j.name === 'risk-classification');
+    const exact = risk.steps?.filter(step => step.name === 'Image QA '+item.base+' '+item.head);
+    demand(exact?.length === 1 && exact[0].conclusion === 'success',
+      'Actual image QA comparison base/head not proven');
   }
   const full = jobs.jobs.find(j => j.name === 'full-regression');
   const requireStep = (job,name) => demand(job.steps?.some(step => step.name === name && step.conclusion === 'success'),
@@ -438,8 +457,10 @@ function rehearseSuccessor(queue, active, main, get) {
 
 function planFileMerge(queue, { main, live, pr, verified }) {
   const item = nextPackage(queue);
+  const autoImage = item?.evidence?.autoImageQa === true;
   demand(item?.integrationManifest?.kind === 'file-delta' &&
-    item.base === main && pr.base?.ref === 'main' && pr.base.sha === main &&
+    item.base === main && (autoImage ? imagePullIdentity(pr,item) :
+      pr.base?.ref === 'main' && pr.base.sha === main) &&
     pr.state === 'open' && pr.number === item.pr && pr.head?.sha === item.head,
     'Cannot plan merge for a different queue item, base, or head');
   const blockers = ['central-writer-migration-unverified'];
@@ -452,7 +473,8 @@ function planFileMerge(queue, { main, live, pr, verified }) {
     blockers.push('dependency-not-production-verified');
   }
   const qaConfirmed = verified?.state === 'waiting-package-qa-confirmed' &&
-    verified.pr === item.pr && verified.head === item.head && verified.base === item.base;
+    verified.pr === item.pr && verified.head === item.head && verified.base === item.base &&
+    (!autoImage || verified.exactImageBase === true && verified.priorityVerified === true);
   if (!qaConfirmed) blockers.push('exact-qa-unconfirmed');
   return {
     state:'merge-plan-read-only', canWriteMain:false, blockers,
@@ -586,4 +608,4 @@ if (require.main === module) {
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
 module.exports = { run, nextPackage, observeMergedPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
-  compareFileTrees, planFileRebase, verifyTargetedBrowser, verifyPriorityEvidence };
+  compareFileTrees, planFileRebase, verifyTargetedBrowser, verifyPriorityEvidence, imagePullIdentity };
