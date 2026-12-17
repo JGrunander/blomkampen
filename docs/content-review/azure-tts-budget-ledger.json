@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-17",
   "currency": "SEK",
   "totalBudgetSEK": 2047.01,
   "scope": "Swedish then English Språklekar only. Use protected trial credits only. No own money, no upgrade, no external charges. Prior internal ceiling fields are historical, not current authorization.",
@@ -2194,9 +2194,9 @@
       "revisionIds": [],
       "reservedCodepoints": 23052,
       "reservedSEK": 23.052,
-      "state": "reserved-not-started",
+      "state": "partially-produced-1-private-verified-95-reserved-not-started",
       "actualBilledSEK": null,
-      "notes": "Independent new Sofie odd-onset prompts, full prior-manifest dedup and source validation before any synthesis. Existing CMS v2 recipient; auditory QA pending. No retry.",
+      "notes": "Independent new Sofie odd-onset prompts, full prior-manifest dedup and source validation before any synthesis. Existing CMS v2 recipient; auditory QA pending. No retry. 17/12: one existing reserved cue produced once via public Actions/private detached checkpoint/owner-only Drive, actual billing unknown; no extra reserve, 95 remaining unchanged. Do not retry batch or this clip. Auditory QA and final runtime mapping pending. #731 comment 7803517092.",
       "reservedIds": [
         "sv-odd-onset-016-perm-01-cue",
         "sv-odd-onset-016-perm-01-full",
@@ -2294,6 +2294,22 @@
         "sv-odd-20261123-008-perm-05-full",
         "sv-odd-20261123-008-perm-06-cue",
         "sv-odd-20261123-008-perm-06-full"
+      ],
+      "attempted": 1,
+      "attemptedRawCodepoints": 220,
+      "generated": 1,
+      "technicalPass": 1,
+      "producedIds": [
+        {
+          "id": "sv-odd-onset-016-perm-01-cue",
+          "status": "private-verified-candidate-do-not-regenerate",
+          "runId": 50035679446,
+          "checkpoint": "328e95e690576c25cf984637555c638db4def14c",
+          "sha256": "c65b9a2a7df2bbba0ec5cdfe621c31435d7ce6aa42a35a0aaa618864f462d3c9",
+          "driveFileId": "1Bv9SiTfunJVU2l1aolklx72H9AgoVb3J",
+          "manifestDriveId": "18uuVfpf-CwDwxJvz1R_3kDtmh_jD1q5e",
+          "reservedSEK": 0.22
+        }
       ]
     }
   ],
@@ -2308,7 +2324,7 @@
     "liveBillingVerified": false,
     "actualBilledSEK": null,
     "estimatedUnreservedSEK": 1279.701,
-    "status": "reserved-not-started",
+    "status": "partially-produced-003",
     "noOwnMoney": true
   }
 }
