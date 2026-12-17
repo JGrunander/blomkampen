@@ -104,6 +104,26 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
         await expect(matches).toHaveCount(occurrences);
         for (let i=0; i<occurrences; i++) await expect(matches.nth(i)).toBeVisible();
       }
+      if (mode === 'sentence' && (group.label === 'first five' || group.label === 'remaining sentences late')) {
+        const tiles = reveal.locator('.sound-play-word-tile');
+        await expect(tiles).toHaveCount(task.answerUnits.length);
+        for (const viewport of [{width:320,height:568},{width:390,height:844},{width:768,height:1024},{width:1024,height:768},{width:1280,height:720}]) {
+          await page.setViewportSize(viewport);
+          await expect.poll(() => tiles.evaluateAll(nodes => nodes.every(node => {
+            const style = getComputedStyle(node);
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return style.whiteSpace === 'nowrap' && range.getClientRects().length === 1;
+          }))).toBe(true);
+          await expect.poll(() => reveal.locator('.sound-play-word-tiles').evaluate(group => {
+            const bounds = group.getBoundingClientRect();
+            return Array.from(group.children).every(child => {
+              const rect = child.getBoundingClientRect();
+              return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+            });
+          })).toBe(true);
+        }
+      }
       const beforeNext = (await spokenCalls(page)).length;
       await sound.getByRole('button',{name:'Nästa',exact:true}).click();
       await expect(reveal).toHaveCount(0);
