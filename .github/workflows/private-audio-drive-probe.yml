@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   probe:
-    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'Azure single reserved 003 cue 20261217 final'
+    if: false # One-shot finished; no reruns, no further synthesis
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
