@@ -1,6 +1,7 @@
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import SwedishSoundPlay,{Picture} from '../pages/SwedishSoundPlay';
+import {soundPlayText} from '../content/swedishSoundPlayWords';
 import {speakText,cancelSpeech} from '../utils/speechHelper';
 import {isAudioMuted} from '../utils/audioMute';
 import {playableSoundRounds} from '../content/playableSoundRounds';
@@ -31,9 +32,18 @@ for(const language of languages)for(const mode of (['rhyme','sentence','syllable
  expect(vi.mocked(speakText).mock.calls[1]).toEqual([changedQuestion&&question!==brief?question+' … '+brief:brief,language]);
 });
 for(const language of languages)it(language+': automatically introduces recorded sounds only once',async()=>{
- render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
+ const rounds=playableSoundRounds(language,'listen');
+ const {container}=render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
  await waitFor(()=>expect(clips).toHaveLength(1));expect(speakText).toHaveBeenCalledTimes(1);
- next(language);await waitFor(()=>expect(clips).toHaveLength(2));expect(speakText).toHaveBeenCalledTimes(1);
+ const hear=()=>fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound(language,rounds[0],'listen')}));
+ hear();await waitFor(()=>expect(clips).toHaveLength(2));
+ expect(clips[1]).toBe(clips[0]);expect(speakText).toHaveBeenCalledTimes(1);
+ const wrong=Array.from(container.querySelectorAll<HTMLButtonElement>('.sound-play-picture-card')).find(card=>card.getAttribute('aria-label')!==soundPlayText(rounds[0][1]));
+ expect(wrong).toBeDefined();fireEvent.click(wrong!);
+ hear();await waitFor(()=>expect(clips).toHaveLength(3));
+ expect(clips[2]).toBe(clips[0]);expect(speakText).toHaveBeenCalledTimes(1);
+ next(language);await waitFor(()=>expect(clips).toHaveLength(4));expect(speakText).toHaveBeenCalledTimes(1);
+ expect(clips[3]).not.toBe(clips[0]);
 });
 it('reintroduces a completed category when returning to it',async()=>{
  const view=render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
@@ -116,14 +126,14 @@ it('ignores a late failure of an introduction after the child has advanced',asyn
  expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([shortSoundPrompt(rounds[1],'sv'),'sv']);
 });
 
-for(const language of languages)it(language+': manual Hör replays the full instruction, while Next remains short',async()=>{
+for(const language of languages)it(language+': manual Hör and Next both replay only the cue after introduction',async()=>{
  const rounds=playableSoundRounds(language,'rhyme');
  render(<SwedishSoundPlay language={language} trainingMode="rhyme"/>);
  await act(async()=>{});next(language);await act(async()=>{});
  const cue=shortSoundPrompt(rounds[1],language);
  expect(cue).toBeTruthy();expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([cue,language]);
  fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound(language,rounds[1],'rhyme')}));await act(async()=>{});
- expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([questionForSoundRound(language,rounds[1],'rhyme')+' … '+cue,language]);
+ expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([cue,language]);
 });
 it('uses only selected category decks and keeps consecutive tasks short',async()=>{
  const selection=[{mode:'rhyme' as const},{mode:'onset' as const}];

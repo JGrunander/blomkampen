@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { speakText, cancelSpeech } from "../utils/speechHelper";
 import { soundChallengeVoiceCopy } from "../content/soundChallengeVoiceCopy";
@@ -159,8 +159,9 @@ it("announces a new rhyme while keeping its target word out of the heading", asy
   expect(initial.startsWith(intro)).toBe(true);
   const target = initial.slice(intro.length);
   expect(target).toMatch(/\S/u);
+  await act(async () => {}); // Complete the initial speech promise before replay.
   hear("sv","rhyme");
-  await waitFor(() => expect(vi.mocked(speakText).mock.lastCall?.[0]).toBe(initial));
+  await waitFor(() => expect(vi.mocked(speakText).mock.lastCall?.[0]).toBe(target));
   const calls = vi.mocked(speakText).mock.calls.length;
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
   await waitFor(() => expect(vi.mocked(speakText).mock.calls.length).toBeGreaterThan(calls));

@@ -308,7 +308,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     }
     return key;
   }
-  function playRound(item: SoundPlayRound, fullReplay = false) {
+  function playRound(item: SoundPlayRound) {
     const oralChallenge = item[3]?.stage === "oddOnset" || item[3]?.stage === "removePart";
     stopPlayback();
     setAudioIssue("");
@@ -318,7 +318,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     }
     const activity = item[3];
     const categoryKey=enterIntroductionCategory(item);
-    const firstInstruction=fullReplay || !introducedCategories.current.has(categoryKey);
+    // Manual Hör and automatic playback share the same category introduction gate.
+    const firstInstruction=!introducedCategories.current.has(categoryKey);
     const question = oral ? questionForSoundRound(language, item, trainingMode) : item[0];
     if (activity?.clip) {
       const generation = playbackGeneration.current;
@@ -700,7 +701,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </>}
           </p>
         </div>
-        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}
+        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
           className="flex min-h-[var(--hear-height)] self-stretch items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
