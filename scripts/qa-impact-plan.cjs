@@ -9,6 +9,8 @@ const CATALOG = /^src\/content\/catalog\/entries-\d+\.json$/;
 function impact(files) {
   function fallback(reason) { return {scope:'full',reason,entries:[],shards:[1,2,3,4],coverage:FULL}; }
   if (!Array.isArray(files) || !files.length) return fallback('empty or unknown diff');
+  const labelPlan=require('./qa-picture-label-css.cjs').select(files);
+  if(labelPlan)return labelPlan;
   const entries = [];
   for (const f of files) {
     if (f.status !== 'M' || !CATALOG.test(f.path)) {
@@ -182,9 +184,10 @@ function fromGit(base, candidate) {
   const files=[];
   for(let i=0;i<raw.length;i+=2){
     const status=raw[i],path=raw[i+1],f={status,path};
-    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path)||path===LAUNCH||path===SUCCESSORS)){
+    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path)||path===LAUNCH||path===SUCCESSORS||path==='src/index.css')){
       f.before=git(['show',base+':'+path]);f.after=git(['show',candidate+':'+path]);
     }
+    if(path==='src/index.css' && status==='M' && [base,candidate].some(sha=>!git(['ls-tree',sha,'--',path]).startsWith('100644 blob '))) f.status='unverified-mode';
     files.push(f);
   }
   if(require('./qa-source-intake.cjs').classify(base,candidate,files)) {
