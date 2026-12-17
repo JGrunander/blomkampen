@@ -1,0 +1,4565 @@
+{
+  "date": "2026-12-15",
+  "batchId": "sv-oral-picture-odd-onset-batch-001",
+  "scope": "Swedish Språklekar / five missing remove-part picture replays and seven legacy odd-onset tasks, six shuffled orders, cue/full (84)",
+  "owner": "Azure #713",
+  "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+  "sourcePrivateMainSha": "603de36fdf4e24859a822dd1cb2a5ab18a9812ea",
+  "expectedPlanningHead": "fe204f50fe6dd166b17e8e2316df1b541ee114d1",
+  "recipientCertSHA256": "0b727193e8e5257f93541f267d4f2ab1d8c090331215bf992cb7433731ce03f1",
+  "recipientProbeRun": 49385130344,
+  "voice": "sv-SE-SofieNeural",
+  "revisionVoice": null,
+  "rate": "-10%",
+  "format": "audio-24khz-96kbitrate-mono-mp3",
+  "fullReplayPauseMs": 450,
+  "sourceBlobs": {
+    "src/content/swedishOralChallenges.ts": "212eea0985d0956421625899bd493f102eb5f017",
+    "src/content/soundPlay/sv-remove-part-reviewed-selection.json": "13ca160daa0bcfc940f5c016f07e009f43ae0ce3",
+    "src/content/swedishSoundPlayWords.ts": "015d126ed4cb04888f382e2377e314333d293ad5",
+    "src/content/soundPlayAdaptive.ts": "f3632cd52b957366c0f861009a364b4af9b41495",
+    "src/content/soundPlayQuestionCopy.ts": "f8aae39e20456974406d6ca7182394b2cab00548",
+    "src/pages/SwedishSoundPlay.tsx": "09e9876941249e771ac3fb6b7a9a617624c9c78d",
+    "src/content/soundRoundQueue.ts": "33fd297e551bf7ba9549c168311287f38d3b6f2f"
+  },
+  "inventory": {
+    "priorQueueEntries": 3528,
+    "normalizedTextCollisions": 0,
+    "removePartPictureReplays": 5,
+    "oddOnsetLegacyTasks": 7,
+    "permutationsPerTask": 6,
+    "oddOnsetPrompts": 84,
+    "adaptiveCompoundsHeld": 36
+  },
+  "costGate": {
+    "documentedTrialCreditSEK": 2047.01,
+    "priorReservedSEK": 700.814,
+    "plannedRawSsmlCodepoints": 20643,
+    "plannedConservativeReserveSEK": 20.643,
+    "cumulativeReservedSEK": 721.457,
+    "estimatedUnreservedSEK": 1325.553,
+    "actualBilledSEK": null,
+    "liveBalanceVerified": false,
+    "protectionEvidenceDate": "2026-12-11",
+    "noOwnMoney": true
+  },
+  "entries": [
+    {
+      "id": "sv-remove-part-picture-regn",
+      "text": "Regn",
+      "aliases": [
+        "Regn",
+        "regn"
+      ],
+      "roles": [
+        "remove-part-picture-replay"
+      ],
+      "file": "sv-remove-part-picture-regn.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Regn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "role": "remove-part-picture-replay",
+        "word": "regn",
+        "sourceIds": [
+          "sv-remove-part-014"
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "09e9876941249e771ac3fb6b7a9a617624c9c78d"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-picture-regn.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-picture-stjarna",
+      "text": "Stjärna",
+      "aliases": [
+        "Stjärna",
+        "stjärna"
+      ],
+      "roles": [
+        "remove-part-picture-replay"
+      ],
+      "file": "sv-remove-part-picture-stjarna.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Stjärna</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 168,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "role": "remove-part-picture-replay",
+        "word": "stjärna",
+        "sourceIds": [
+          "sv-remove-part-049",
+          "sv-remove-part-next50c-20261122-034",
+          "sv-remove-part-next50c-20261122-035",
+          "sv-remove-part-next51d-20261122-029",
+          "sv-remove-part-next51d-20261122-043"
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "09e9876941249e771ac3fb6b7a9a617624c9c78d"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-picture-stjarna.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-picture-byxor",
+      "text": "Byxor",
+      "aliases": [
+        "Byxor",
+        "byxor"
+      ],
+      "roles": [
+        "remove-part-picture-replay"
+      ],
+      "file": "sv-remove-part-picture-byxor.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Byxor</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 166,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "role": "remove-part-picture-replay",
+        "word": "byxor",
+        "sourceIds": [
+          "sv-remove-part-next50c-20261122-004",
+          "sv-remove-part-next50c-20261122-005",
+          "sv-remove-part-next50c-20261122-006"
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "09e9876941249e771ac3fb6b7a9a617624c9c78d"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-picture-byxor.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-picture-stovel",
+      "text": "Stövel",
+      "aliases": [
+        "Stövel",
+        "stövel"
+      ],
+      "roles": [
+        "remove-part-picture-replay"
+      ],
+      "file": "sv-remove-part-picture-stovel.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Stövel</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 167,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "role": "remove-part-picture-replay",
+        "word": "stövel",
+        "sourceIds": [
+          "sv-remove-part-next50c-20261122-010",
+          "sv-remove-part-next50c-20261122-011",
+          "sv-remove-part-next50c-20261122-012"
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "09e9876941249e771ac3fb6b7a9a617624c9c78d"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-picture-stovel.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-picture-sang",
+      "text": "Säng",
+      "aliases": [
+        "Säng",
+        "säng"
+      ],
+      "roles": [
+        "remove-part-picture-replay"
+      ],
+      "file": "sv-remove-part-picture-sang.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Säng</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 165,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "role": "remove-part-picture-replay",
+        "word": "säng",
+        "sourceIds": [
+          "sv-remove-part-next50c-20261122-038",
+          "sv-remove-part-next50c-20261122-046",
+          "sv-remove-part-next50c-20261122-047",
+          "sv-remove-part-next50c-20261122-048",
+          "sv-remove-part-next50c-20261122-049",
+          "sv-remove-part-next50c-20261122-050"
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "09e9876941249e771ac3fb6b7a9a617624c9c78d"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-picture-sang.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-01-cue",
+      "text": "katt … ko … bil",
+      "aliases": [
+        "katt … ko … bil"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-001-perm-01-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">katt<break time=\"450ms\"/>ko<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "katt",
+          "ko",
+          "bil"
+        ],
+        "answer": "bil",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-01-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-01-full",
+      "text": "Vilket börjar annorlunda? … katt … ko … bil",
+      "aliases": [
+        "Vilket börjar annorlunda? … katt … ko … bil"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-001-perm-01-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>katt<break time=\"450ms\"/>ko<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "katt",
+          "ko",
+          "bil"
+        ],
+        "answer": "bil",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-01-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-02-cue",
+      "text": "katt … bil … ko",
+      "aliases": [
+        "katt … bil … ko"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-001-perm-02-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">katt<break time=\"450ms\"/>bil<break time=\"450ms\"/>ko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "katt",
+          "bil",
+          "ko"
+        ],
+        "answer": "bil",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-02-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-02-full",
+      "text": "Vilket börjar annorlunda? … katt … bil … ko",
+      "aliases": [
+        "Vilket börjar annorlunda? … katt … bil … ko"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-001-perm-02-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>katt<break time=\"450ms\"/>bil<break time=\"450ms\"/>ko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "katt",
+          "bil",
+          "ko"
+        ],
+        "answer": "bil",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-02-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-03-cue",
+      "text": "ko … katt … bil",
+      "aliases": [
+        "ko … katt … bil"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-001-perm-03-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">ko<break time=\"450ms\"/>katt<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "ko",
+          "katt",
+          "bil"
+        ],
+        "answer": "bil",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-03-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-03-full",
+      "text": "Vilket börjar annorlunda? … ko … katt … bil",
+      "aliases": [
+        "Vilket börjar annorlunda? … ko … katt … bil"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-001-perm-03-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>ko<break time=\"450ms\"/>katt<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "ko",
+          "katt",
+          "bil"
+        ],
+        "answer": "bil",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-03-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-04-cue",
+      "text": "ko … bil … katt",
+      "aliases": [
+        "ko … bil … katt"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-001-perm-04-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">ko<break time=\"450ms\"/>bil<break time=\"450ms\"/>katt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "ko",
+          "bil",
+          "katt"
+        ],
+        "answer": "bil",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-04-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-04-full",
+      "text": "Vilket börjar annorlunda? … ko … bil … katt",
+      "aliases": [
+        "Vilket börjar annorlunda? … ko … bil … katt"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-001-perm-04-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>ko<break time=\"450ms\"/>bil<break time=\"450ms\"/>katt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "ko",
+          "bil",
+          "katt"
+        ],
+        "answer": "bil",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-04-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-05-cue",
+      "text": "bil … katt … ko",
+      "aliases": [
+        "bil … katt … ko"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-001-perm-05-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bil<break time=\"450ms\"/>katt<break time=\"450ms\"/>ko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "bil",
+          "katt",
+          "ko"
+        ],
+        "answer": "bil",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-05-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-05-full",
+      "text": "Vilket börjar annorlunda? … bil … katt … ko",
+      "aliases": [
+        "Vilket börjar annorlunda? … bil … katt … ko"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-001-perm-05-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>bil<break time=\"450ms\"/>katt<break time=\"450ms\"/>ko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "bil",
+          "katt",
+          "ko"
+        ],
+        "answer": "bil",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-05-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-06-cue",
+      "text": "bil … ko … katt",
+      "aliases": [
+        "bil … ko … katt"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-001-perm-06-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bil<break time=\"450ms\"/>ko<break time=\"450ms\"/>katt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "bil",
+          "ko",
+          "katt"
+        ],
+        "answer": "bil",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-06-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-001-perm-06-full",
+      "text": "Vilket börjar annorlunda? … bil … ko … katt",
+      "aliases": [
+        "Vilket börjar annorlunda? … bil … ko … katt"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-001-perm-06-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>bil<break time=\"450ms\"/>ko<break time=\"450ms\"/>katt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-001",
+        "orderedChoices": [
+          "bil",
+          "ko",
+          "katt"
+        ],
+        "answer": "bil",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-001-perm-06-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-01-cue",
+      "text": "sol … sko … mus",
+      "aliases": [
+        "sol … sko … mus"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-002-perm-01-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sol<break time=\"450ms\"/>sko<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "sol",
+          "sko",
+          "mus"
+        ],
+        "answer": "mus",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-01-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-01-full",
+      "text": "Vilket börjar annorlunda? … sol … sko … mus",
+      "aliases": [
+        "Vilket börjar annorlunda? … sol … sko … mus"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-002-perm-01-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>sol<break time=\"450ms\"/>sko<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "sol",
+          "sko",
+          "mus"
+        ],
+        "answer": "mus",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-01-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-02-cue",
+      "text": "sol … mus … sko",
+      "aliases": [
+        "sol … mus … sko"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-002-perm-02-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sol<break time=\"450ms\"/>mus<break time=\"450ms\"/>sko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "sol",
+          "mus",
+          "sko"
+        ],
+        "answer": "mus",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-02-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-02-full",
+      "text": "Vilket börjar annorlunda? … sol … mus … sko",
+      "aliases": [
+        "Vilket börjar annorlunda? … sol … mus … sko"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-002-perm-02-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>sol<break time=\"450ms\"/>mus<break time=\"450ms\"/>sko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "sol",
+          "mus",
+          "sko"
+        ],
+        "answer": "mus",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-02-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-03-cue",
+      "text": "sko … sol … mus",
+      "aliases": [
+        "sko … sol … mus"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-002-perm-03-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sko<break time=\"450ms\"/>sol<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "sko",
+          "sol",
+          "mus"
+        ],
+        "answer": "mus",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-03-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-03-full",
+      "text": "Vilket börjar annorlunda? … sko … sol … mus",
+      "aliases": [
+        "Vilket börjar annorlunda? … sko … sol … mus"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-002-perm-03-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>sko<break time=\"450ms\"/>sol<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "sko",
+          "sol",
+          "mus"
+        ],
+        "answer": "mus",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-03-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-04-cue",
+      "text": "sko … mus … sol",
+      "aliases": [
+        "sko … mus … sol"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-002-perm-04-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sko<break time=\"450ms\"/>mus<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "sko",
+          "mus",
+          "sol"
+        ],
+        "answer": "mus",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-04-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-04-full",
+      "text": "Vilket börjar annorlunda? … sko … mus … sol",
+      "aliases": [
+        "Vilket börjar annorlunda? … sko … mus … sol"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-002-perm-04-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>sko<break time=\"450ms\"/>mus<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "sko",
+          "mus",
+          "sol"
+        ],
+        "answer": "mus",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-04-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-05-cue",
+      "text": "mus … sol … sko",
+      "aliases": [
+        "mus … sol … sko"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-002-perm-05-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">mus<break time=\"450ms\"/>sol<break time=\"450ms\"/>sko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "mus",
+          "sol",
+          "sko"
+        ],
+        "answer": "mus",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-05-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-05-full",
+      "text": "Vilket börjar annorlunda? … mus … sol … sko",
+      "aliases": [
+        "Vilket börjar annorlunda? … mus … sol … sko"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-002-perm-05-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>mus<break time=\"450ms\"/>sol<break time=\"450ms\"/>sko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "mus",
+          "sol",
+          "sko"
+        ],
+        "answer": "mus",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-05-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-06-cue",
+      "text": "mus … sko … sol",
+      "aliases": [
+        "mus … sko … sol"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-002-perm-06-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">mus<break time=\"450ms\"/>sko<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "mus",
+          "sko",
+          "sol"
+        ],
+        "answer": "mus",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-06-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-002-perm-06-full",
+      "text": "Vilket börjar annorlunda? … mus … sko … sol",
+      "aliases": [
+        "Vilket börjar annorlunda? … mus … sko … sol"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-002-perm-06-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>mus<break time=\"450ms\"/>sko<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-002",
+        "orderedChoices": [
+          "mus",
+          "sko",
+          "sol"
+        ],
+        "answer": "mus",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-002-perm-06-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-01-cue",
+      "text": "fisk … får … hatt",
+      "aliases": [
+        "fisk … får … hatt"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-003-perm-01-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">fisk<break time=\"450ms\"/>får<break time=\"450ms\"/>hatt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "fisk",
+          "får",
+          "hatt"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-01-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-01-full",
+      "text": "Vilket börjar annorlunda? … fisk … får … hatt",
+      "aliases": [
+        "Vilket börjar annorlunda? … fisk … får … hatt"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-003-perm-01-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>fisk<break time=\"450ms\"/>får<break time=\"450ms\"/>hatt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "fisk",
+          "får",
+          "hatt"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-01-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-02-cue",
+      "text": "fisk … hatt … får",
+      "aliases": [
+        "fisk … hatt … får"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-003-perm-02-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">fisk<break time=\"450ms\"/>hatt<break time=\"450ms\"/>får</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "fisk",
+          "hatt",
+          "får"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-02-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-02-full",
+      "text": "Vilket börjar annorlunda? … fisk … hatt … får",
+      "aliases": [
+        "Vilket börjar annorlunda? … fisk … hatt … får"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-003-perm-02-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>fisk<break time=\"450ms\"/>hatt<break time=\"450ms\"/>får</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "fisk",
+          "hatt",
+          "får"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-02-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-03-cue",
+      "text": "får … fisk … hatt",
+      "aliases": [
+        "får … fisk … hatt"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-003-perm-03-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">får<break time=\"450ms\"/>fisk<break time=\"450ms\"/>hatt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "får",
+          "fisk",
+          "hatt"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-03-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-03-full",
+      "text": "Vilket börjar annorlunda? … får … fisk … hatt",
+      "aliases": [
+        "Vilket börjar annorlunda? … får … fisk … hatt"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-003-perm-03-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>får<break time=\"450ms\"/>fisk<break time=\"450ms\"/>hatt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "får",
+          "fisk",
+          "hatt"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-03-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-04-cue",
+      "text": "får … hatt … fisk",
+      "aliases": [
+        "får … hatt … fisk"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-003-perm-04-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">får<break time=\"450ms\"/>hatt<break time=\"450ms\"/>fisk</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "får",
+          "hatt",
+          "fisk"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-04-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-04-full",
+      "text": "Vilket börjar annorlunda? … får … hatt … fisk",
+      "aliases": [
+        "Vilket börjar annorlunda? … får … hatt … fisk"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-003-perm-04-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>får<break time=\"450ms\"/>hatt<break time=\"450ms\"/>fisk</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "får",
+          "hatt",
+          "fisk"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-04-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-05-cue",
+      "text": "hatt … fisk … får",
+      "aliases": [
+        "hatt … fisk … får"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-003-perm-05-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">hatt<break time=\"450ms\"/>fisk<break time=\"450ms\"/>får</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "hatt",
+          "fisk",
+          "får"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-05-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-05-full",
+      "text": "Vilket börjar annorlunda? … hatt … fisk … får",
+      "aliases": [
+        "Vilket börjar annorlunda? … hatt … fisk … får"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-003-perm-05-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>hatt<break time=\"450ms\"/>fisk<break time=\"450ms\"/>får</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "hatt",
+          "fisk",
+          "får"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-05-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-06-cue",
+      "text": "hatt … får … fisk",
+      "aliases": [
+        "hatt … får … fisk"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-003-perm-06-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">hatt<break time=\"450ms\"/>får<break time=\"450ms\"/>fisk</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "hatt",
+          "får",
+          "fisk"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-06-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-003-perm-06-full",
+      "text": "Vilket börjar annorlunda? … hatt … får … fisk",
+      "aliases": [
+        "Vilket börjar annorlunda? … hatt … får … fisk"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-003-perm-06-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>hatt<break time=\"450ms\"/>får<break time=\"450ms\"/>fisk</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-003",
+        "orderedChoices": [
+          "hatt",
+          "får",
+          "fisk"
+        ],
+        "answer": "hatt",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-003-perm-06-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-01-cue",
+      "text": "bil … boll … ros",
+      "aliases": [
+        "bil … boll … ros"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-004-perm-01-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bil<break time=\"450ms\"/>boll<break time=\"450ms\"/>ros</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "bil",
+          "boll",
+          "ros"
+        ],
+        "answer": "ros",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-01-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-01-full",
+      "text": "Vilket börjar annorlunda? … bil … boll … ros",
+      "aliases": [
+        "Vilket börjar annorlunda? … bil … boll … ros"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-004-perm-01-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>bil<break time=\"450ms\"/>boll<break time=\"450ms\"/>ros</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "bil",
+          "boll",
+          "ros"
+        ],
+        "answer": "ros",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-01-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-02-cue",
+      "text": "bil … ros … boll",
+      "aliases": [
+        "bil … ros … boll"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-004-perm-02-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bil<break time=\"450ms\"/>ros<break time=\"450ms\"/>boll</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "bil",
+          "ros",
+          "boll"
+        ],
+        "answer": "ros",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-02-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-02-full",
+      "text": "Vilket börjar annorlunda? … bil … ros … boll",
+      "aliases": [
+        "Vilket börjar annorlunda? … bil … ros … boll"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-004-perm-02-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>bil<break time=\"450ms\"/>ros<break time=\"450ms\"/>boll</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "bil",
+          "ros",
+          "boll"
+        ],
+        "answer": "ros",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-02-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-03-cue",
+      "text": "boll … bil … ros",
+      "aliases": [
+        "boll … bil … ros"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-004-perm-03-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">boll<break time=\"450ms\"/>bil<break time=\"450ms\"/>ros</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "boll",
+          "bil",
+          "ros"
+        ],
+        "answer": "ros",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-03-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-03-full",
+      "text": "Vilket börjar annorlunda? … boll … bil … ros",
+      "aliases": [
+        "Vilket börjar annorlunda? … boll … bil … ros"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-004-perm-03-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>boll<break time=\"450ms\"/>bil<break time=\"450ms\"/>ros</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "boll",
+          "bil",
+          "ros"
+        ],
+        "answer": "ros",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-03-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-04-cue",
+      "text": "boll … ros … bil",
+      "aliases": [
+        "boll … ros … bil"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-004-perm-04-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">boll<break time=\"450ms\"/>ros<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "boll",
+          "ros",
+          "bil"
+        ],
+        "answer": "ros",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-04-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-04-full",
+      "text": "Vilket börjar annorlunda? … boll … ros … bil",
+      "aliases": [
+        "Vilket börjar annorlunda? … boll … ros … bil"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-004-perm-04-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>boll<break time=\"450ms\"/>ros<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "boll",
+          "ros",
+          "bil"
+        ],
+        "answer": "ros",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-04-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-05-cue",
+      "text": "ros … bil … boll",
+      "aliases": [
+        "ros … bil … boll"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-004-perm-05-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">ros<break time=\"450ms\"/>bil<break time=\"450ms\"/>boll</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "ros",
+          "bil",
+          "boll"
+        ],
+        "answer": "ros",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-05-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-05-full",
+      "text": "Vilket börjar annorlunda? … ros … bil … boll",
+      "aliases": [
+        "Vilket börjar annorlunda? … ros … bil … boll"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-004-perm-05-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>ros<break time=\"450ms\"/>bil<break time=\"450ms\"/>boll</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "ros",
+          "bil",
+          "boll"
+        ],
+        "answer": "ros",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-05-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-06-cue",
+      "text": "ros … boll … bil",
+      "aliases": [
+        "ros … boll … bil"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-004-perm-06-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">ros<break time=\"450ms\"/>boll<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "ros",
+          "boll",
+          "bil"
+        ],
+        "answer": "ros",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-06-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-004-perm-06-full",
+      "text": "Vilket börjar annorlunda? … ros … boll … bil",
+      "aliases": [
+        "Vilket börjar annorlunda? … ros … boll … bil"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-004-perm-06-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>ros<break time=\"450ms\"/>boll<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-004",
+        "orderedChoices": [
+          "ros",
+          "boll",
+          "bil"
+        ],
+        "answer": "ros",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-004-perm-06-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-01-cue",
+      "text": "mus … måne … ko",
+      "aliases": [
+        "mus … måne … ko"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-005-perm-01-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">mus<break time=\"450ms\"/>måne<break time=\"450ms\"/>ko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "mus",
+          "måne",
+          "ko"
+        ],
+        "answer": "ko",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-01-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-01-full",
+      "text": "Vilket börjar annorlunda? … mus … måne … ko",
+      "aliases": [
+        "Vilket börjar annorlunda? … mus … måne … ko"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-005-perm-01-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>mus<break time=\"450ms\"/>måne<break time=\"450ms\"/>ko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "mus",
+          "måne",
+          "ko"
+        ],
+        "answer": "ko",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-01-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-02-cue",
+      "text": "mus … ko … måne",
+      "aliases": [
+        "mus … ko … måne"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-005-perm-02-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">mus<break time=\"450ms\"/>ko<break time=\"450ms\"/>måne</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "mus",
+          "ko",
+          "måne"
+        ],
+        "answer": "ko",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-02-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-02-full",
+      "text": "Vilket börjar annorlunda? … mus … ko … måne",
+      "aliases": [
+        "Vilket börjar annorlunda? … mus … ko … måne"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-005-perm-02-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>mus<break time=\"450ms\"/>ko<break time=\"450ms\"/>måne</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "mus",
+          "ko",
+          "måne"
+        ],
+        "answer": "ko",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-02-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-03-cue",
+      "text": "måne … mus … ko",
+      "aliases": [
+        "måne … mus … ko"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-005-perm-03-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">måne<break time=\"450ms\"/>mus<break time=\"450ms\"/>ko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "måne",
+          "mus",
+          "ko"
+        ],
+        "answer": "ko",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-03-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-03-full",
+      "text": "Vilket börjar annorlunda? … måne … mus … ko",
+      "aliases": [
+        "Vilket börjar annorlunda? … måne … mus … ko"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-005-perm-03-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>måne<break time=\"450ms\"/>mus<break time=\"450ms\"/>ko</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "måne",
+          "mus",
+          "ko"
+        ],
+        "answer": "ko",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-03-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-04-cue",
+      "text": "måne … ko … mus",
+      "aliases": [
+        "måne … ko … mus"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-005-perm-04-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">måne<break time=\"450ms\"/>ko<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "måne",
+          "ko",
+          "mus"
+        ],
+        "answer": "ko",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-04-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-04-full",
+      "text": "Vilket börjar annorlunda? … måne … ko … mus",
+      "aliases": [
+        "Vilket börjar annorlunda? … måne … ko … mus"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-005-perm-04-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>måne<break time=\"450ms\"/>ko<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "måne",
+          "ko",
+          "mus"
+        ],
+        "answer": "ko",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-04-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-05-cue",
+      "text": "ko … mus … måne",
+      "aliases": [
+        "ko … mus … måne"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-005-perm-05-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">ko<break time=\"450ms\"/>mus<break time=\"450ms\"/>måne</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "ko",
+          "mus",
+          "måne"
+        ],
+        "answer": "ko",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-05-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-05-full",
+      "text": "Vilket börjar annorlunda? … ko … mus … måne",
+      "aliases": [
+        "Vilket börjar annorlunda? … ko … mus … måne"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-005-perm-05-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>ko<break time=\"450ms\"/>mus<break time=\"450ms\"/>måne</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "ko",
+          "mus",
+          "måne"
+        ],
+        "answer": "ko",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-05-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-06-cue",
+      "text": "ko … måne … mus",
+      "aliases": [
+        "ko … måne … mus"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-005-perm-06-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">ko<break time=\"450ms\"/>måne<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 212,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "ko",
+          "måne",
+          "mus"
+        ],
+        "answer": "ko",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-06-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-005-perm-06-full",
+      "text": "Vilket börjar annorlunda? … ko … måne … mus",
+      "aliases": [
+        "Vilket börjar annorlunda? … ko … måne … mus"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-005-perm-06-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>ko<break time=\"450ms\"/>måne<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-005",
+        "orderedChoices": [
+          "ko",
+          "måne",
+          "mus"
+        ],
+        "answer": "ko",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-005-perm-06-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-01-cue",
+      "text": "hus … hund … sol",
+      "aliases": [
+        "hus … hund … sol"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-006-perm-01-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">hus<break time=\"450ms\"/>hund<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "hus",
+          "hund",
+          "sol"
+        ],
+        "answer": "sol",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-01-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-01-full",
+      "text": "Vilket börjar annorlunda? … hus … hund … sol",
+      "aliases": [
+        "Vilket börjar annorlunda? … hus … hund … sol"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-006-perm-01-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>hus<break time=\"450ms\"/>hund<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "hus",
+          "hund",
+          "sol"
+        ],
+        "answer": "sol",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-01-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-02-cue",
+      "text": "hus … sol … hund",
+      "aliases": [
+        "hus … sol … hund"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-006-perm-02-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">hus<break time=\"450ms\"/>sol<break time=\"450ms\"/>hund</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "hus",
+          "sol",
+          "hund"
+        ],
+        "answer": "sol",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-02-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-02-full",
+      "text": "Vilket börjar annorlunda? … hus … sol … hund",
+      "aliases": [
+        "Vilket börjar annorlunda? … hus … sol … hund"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-006-perm-02-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>hus<break time=\"450ms\"/>sol<break time=\"450ms\"/>hund</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "hus",
+          "sol",
+          "hund"
+        ],
+        "answer": "sol",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-02-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-03-cue",
+      "text": "hund … hus … sol",
+      "aliases": [
+        "hund … hus … sol"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-006-perm-03-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">hund<break time=\"450ms\"/>hus<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "hund",
+          "hus",
+          "sol"
+        ],
+        "answer": "sol",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-03-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-03-full",
+      "text": "Vilket börjar annorlunda? … hund … hus … sol",
+      "aliases": [
+        "Vilket börjar annorlunda? … hund … hus … sol"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-006-perm-03-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>hund<break time=\"450ms\"/>hus<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "hund",
+          "hus",
+          "sol"
+        ],
+        "answer": "sol",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-03-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-04-cue",
+      "text": "hund … sol … hus",
+      "aliases": [
+        "hund … sol … hus"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-006-perm-04-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">hund<break time=\"450ms\"/>sol<break time=\"450ms\"/>hus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "hund",
+          "sol",
+          "hus"
+        ],
+        "answer": "sol",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-04-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-04-full",
+      "text": "Vilket börjar annorlunda? … hund … sol … hus",
+      "aliases": [
+        "Vilket börjar annorlunda? … hund … sol … hus"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-006-perm-04-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>hund<break time=\"450ms\"/>sol<break time=\"450ms\"/>hus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "hund",
+          "sol",
+          "hus"
+        ],
+        "answer": "sol",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-04-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-05-cue",
+      "text": "sol … hus … hund",
+      "aliases": [
+        "sol … hus … hund"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-006-perm-05-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sol<break time=\"450ms\"/>hus<break time=\"450ms\"/>hund</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "sol",
+          "hus",
+          "hund"
+        ],
+        "answer": "sol",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-05-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-05-full",
+      "text": "Vilket börjar annorlunda? … sol … hus … hund",
+      "aliases": [
+        "Vilket börjar annorlunda? … sol … hus … hund"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-006-perm-05-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>sol<break time=\"450ms\"/>hus<break time=\"450ms\"/>hund</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "sol",
+          "hus",
+          "hund"
+        ],
+        "answer": "sol",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-05-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-06-cue",
+      "text": "sol … hund … hus",
+      "aliases": [
+        "sol … hund … hus"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-006-perm-06-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sol<break time=\"450ms\"/>hund<break time=\"450ms\"/>hus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 213,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "sol",
+          "hund",
+          "hus"
+        ],
+        "answer": "sol",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-06-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-006-perm-06-full",
+      "text": "Vilket börjar annorlunda? … sol … hund … hus",
+      "aliases": [
+        "Vilket börjar annorlunda? … sol … hund … hus"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-006-perm-06-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>sol<break time=\"450ms\"/>hund<break time=\"450ms\"/>hus</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-006",
+        "orderedChoices": [
+          "sol",
+          "hund",
+          "hus"
+        ],
+        "answer": "sol",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-006-perm-06-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-01-cue",
+      "text": "tåg … tiger … val",
+      "aliases": [
+        "tåg … tiger … val"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-007-perm-01-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tåg<break time=\"450ms\"/>tiger<break time=\"450ms\"/>val</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "tåg",
+          "tiger",
+          "val"
+        ],
+        "answer": "val",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-01-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-01-full",
+      "text": "Vilket börjar annorlunda? … tåg … tiger … val",
+      "aliases": [
+        "Vilket börjar annorlunda? … tåg … tiger … val"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-007-perm-01-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>tåg<break time=\"450ms\"/>tiger<break time=\"450ms\"/>val</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "tåg",
+          "tiger",
+          "val"
+        ],
+        "answer": "val",
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-01-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-02-cue",
+      "text": "tåg … val … tiger",
+      "aliases": [
+        "tåg … val … tiger"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-007-perm-02-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tåg<break time=\"450ms\"/>val<break time=\"450ms\"/>tiger</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "tåg",
+          "val",
+          "tiger"
+        ],
+        "answer": "val",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-02-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-02-full",
+      "text": "Vilket börjar annorlunda? … tåg … val … tiger",
+      "aliases": [
+        "Vilket börjar annorlunda? … tåg … val … tiger"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-007-perm-02-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>tåg<break time=\"450ms\"/>val<break time=\"450ms\"/>tiger</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "tåg",
+          "val",
+          "tiger"
+        ],
+        "answer": "val",
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-02-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-03-cue",
+      "text": "tiger … tåg … val",
+      "aliases": [
+        "tiger … tåg … val"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-007-perm-03-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tiger<break time=\"450ms\"/>tåg<break time=\"450ms\"/>val</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "tiger",
+          "tåg",
+          "val"
+        ],
+        "answer": "val",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-03-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-03-full",
+      "text": "Vilket börjar annorlunda? … tiger … tåg … val",
+      "aliases": [
+        "Vilket börjar annorlunda? … tiger … tåg … val"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-007-perm-03-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>tiger<break time=\"450ms\"/>tåg<break time=\"450ms\"/>val</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "tiger",
+          "tåg",
+          "val"
+        ],
+        "answer": "val",
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-03-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-04-cue",
+      "text": "tiger … val … tåg",
+      "aliases": [
+        "tiger … val … tåg"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-007-perm-04-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tiger<break time=\"450ms\"/>val<break time=\"450ms\"/>tåg</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "tiger",
+          "val",
+          "tåg"
+        ],
+        "answer": "val",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-04-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-04-full",
+      "text": "Vilket börjar annorlunda? … tiger … val … tåg",
+      "aliases": [
+        "Vilket börjar annorlunda? … tiger … val … tåg"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-007-perm-04-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>tiger<break time=\"450ms\"/>val<break time=\"450ms\"/>tåg</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "tiger",
+          "val",
+          "tåg"
+        ],
+        "answer": "val",
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-04-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-05-cue",
+      "text": "val … tåg … tiger",
+      "aliases": [
+        "val … tåg … tiger"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-007-perm-05-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">val<break time=\"450ms\"/>tåg<break time=\"450ms\"/>tiger</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "val",
+          "tåg",
+          "tiger"
+        ],
+        "answer": "val",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-05-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-05-full",
+      "text": "Vilket börjar annorlunda? … val … tåg … tiger",
+      "aliases": [
+        "Vilket börjar annorlunda? … val … tåg … tiger"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-007-perm-05-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>val<break time=\"450ms\"/>tåg<break time=\"450ms\"/>tiger</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "val",
+          "tåg",
+          "tiger"
+        ],
+        "answer": "val",
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-05-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-06-cue",
+      "text": "val … tiger … tåg",
+      "aliases": [
+        "val … tiger … tåg"
+      ],
+      "roles": [
+        "odd-onset-cue"
+      ],
+      "file": "sv-odd-onset-007-perm-06-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">val<break time=\"450ms\"/>tiger<break time=\"450ms\"/>tåg</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 214,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-cue",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "val",
+          "tiger",
+          "tåg"
+        ],
+        "answer": "val",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-06-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-odd-onset-007-perm-06-full",
+      "text": "Vilket börjar annorlunda? … val … tiger … tåg",
+      "aliases": [
+        "Vilket börjar annorlunda? … val … tiger … tåg"
+      ],
+      "roles": [
+        "odd-onset-full"
+      ],
+      "file": "sv-odd-onset-007-perm-06-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>val<break time=\"450ms\"/>tiger<break time=\"450ms\"/>tåg</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "oddOnset",
+        "role": "odd-onset-full",
+        "sourceId": "sv-odd-onset-007",
+        "orderedChoices": [
+          "val",
+          "tiger",
+          "tåg"
+        ],
+        "answer": "val",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "sourceMainSha": "421a2bbdab9e82fb8dc60338535e489a5c832308",
+        "originalSource": "src/content/swedishOralChallenges.ts",
+        "originalBlob": "212eea0985d0956421625899bd493f102eb5f017"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/odd-onset/sv-odd-onset-007-perm-06-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    }
+  ]
+}

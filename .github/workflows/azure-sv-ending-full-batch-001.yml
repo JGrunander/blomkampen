@@ -1,0 +1,181 @@
+name: Azure Swedish ending full question batch 001 (one authorized run)
+on:
+  push:
+    branches: [ai/azure-sv-rhyme-queue]
+    paths: [.github/workflows/azure-sv-ending-full-batch-001.yml]
+permissions:
+  contents: read
+concurrency:
+  group: azure-sv-rhyme-production
+  cancel-in-progress: false
+jobs:
+  synthesize:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run exact 100 Swedish ending full questions once with verified private handoff'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preflight and synthesize 100 unique IDs without retry
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          command -v ffmpeg
+          command -v ffprobe
+          command -v openssl
+          cat >/tmp/azure-delivery-cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIETzCCAregAwIBAgIUDDtaF/ArTv9qKozxFrq90dZln7gwDQYJKoZIhvcNAQEL
+          BQAwNzE1MDMGA1UEAwwsQmxvbWthbXBlbiBBenVyZSBwcml2YXRlIGhhbmRvZmYg
+          MjAyNjEyMTQgdjIwHhcNMjYxMjE0MjAyNzMxWhcNMjcwMzE0MjAyNzMxWjA3MTUw
+          MwYDVQQDDCxCbG9ta2FtcGVuIEF6dXJlIHByaXZhdGUgaGFuZG9mZiAyMDI2MTIx
+          NCB2MjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAJIo4AnBFguP4m34
+          GhrQJ6L3ZxTkzbOy8ev1RGh5xUGTSkKPgCoOW3DZVTbiZhaAV7MW+H/3wyJm4FsZ
+          0VvQBqkDbRYBemY6sO7eNGM3ZEhn57XLbFDXW400e5mBlpvtjUP6wyAulywE/p9L
+          jSxnSfusAFSaMhcFHzMbMAtA0/bjXPZTlcoVxV8qqSzXKVL9Ue/ByW0Y5DggCBT7
+          vxWDfhdIwa2kMeHf0FhgQC1TXcM9PdLsFr6Ua1JzSGRWKDGJoV2S7kAM9ARre+eu
+          kwU4gYnHBTnV58bTmvYyE+3+CE+a4L81idKzgWR6v+HlFhGAd2kxtdsXrHO3bFa1
+          x1nC6OgzFsHE/VIk+bSrn3nzonB5+urHqvxhbHx1qBSzVZvdVcc02Y7O6Aht9f5t
+          c9gVuxj5eCsGqFkdqXUwYcqMT9oB1bTHIguLPg/ZcOjry4hXdiTAjw+nS1Qo8iVo
+          Ot8HETlenVxKs1TSKJ28sHDdrGfwUBA8yz2c59DwZxi8jYe2KwIDAQABo1MwUTAd
+          BgNVHQ4EFgQUkMFxcrbbzwHTSMQ1i3lHS7Nvi6gwHwYDVR0jBBgwFoAUkMFxcrbb
+          zwHTSMQ1i3lHS7Nvi6gwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOC
+          AYEAK5wUlYpcpuRdMZ+Q0a6Xjh0QIapuA8c/d4h+QLui5OaLXY1eB4S6m1oCUHVR
+          nL8d/iOjM+DforBIxeEspxBQrAi02cnIDzdvRcUOSjulYWqBrA2XqW7YtKtW8mL4
+          Sxc1V2sIYJDL6yIA2X5cb0/kO0MMzEjCy0FAm5j4Hd3QZ4KouNX0hzk2lxMqJDTT
+          kmGA1Nrrkuix4HSQWjDcSc74SfwsP4IE0/4G7blyjH0N6OBKIb+KaRCqmnQerTy/
+          6sLqztUO3uSoWt+Khh4lIicfFnmOdvu3vvMxAUonce4TRD/sIn4MjoH14LB3zBlm
+          E7096YOupJgL061B1iASRKIBgXld6SXP3palJelbDmaCU2QuDHY27CqXYlkEGD51
+          WqA+5wsvbsHOHDh0TTjB7CwStJ3Jj2PiXxCh63Xg95SA0k1Zb15Hk4ZjdoDxeUJf
+          cSKt2xnkx4lN0NzDv4i26q6w06eAbaQHT5rYBT/2AaCdj1hzxgDicqCEV9ThlCnD
+          MLKg
+          -----END CERTIFICATE-----
+          CERT
+          openssl x509 -in /tmp/azure-delivery-cert.pem -noout -fingerprint -sha256 | grep -i '0B:72:71:93:E8:E5:25:7F:93:54:1F:26:7D:4F:2A:B1:D8:C0:90:33:12:15:BF:99:2C:B7:43:37:31:CE:03:F1'
+          printf test >/tmp/preflight.txt
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/preflight.txt -outform DER -out /tmp/preflight.cms /tmp/azure-delivery-cert.pem
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib, re, subprocess, time, urllib.request, urllib.error, sys
+          from xml.etree import ElementTree as ET
+          now=datetime.datetime.now(datetime.timezone.utc)
+          assert now.date().isoformat()=='2026-12-15' and (now.hour*60+now.minute)>=85 and (now.hour*60+now.minute)<105
+          region=os.environ.get('AZURE_SPEECH_REGION','')
+          key=os.environ.get('AZURE_SPEECH_KEY','')
+          assert region=='swedencentral' and key
+          p=pathlib.Path('docs/content-review/azure-sv-ending-full-batch-001.json')
+          raw=p.read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='9e9b40109bf787cd8bbcb118b8d702be6f1c45a7'
+          data=json.loads(raw)
+          entries=data['entries']
+          words=["pil","vas","vit","sol","hus","hatt","tak","ram","natt","slut","buss","ljus","smal","hjul","skal","lek","sak","fin","ben","vän","kniv","brev","jacka","mössa","robot","komet","tält","palett","mat","salt","glass","is","dans","kalas","ananas","blus","boll","pall","val","mål","kål","fågel","sten","gran","vatten","månen","vanten","katten","rum","hem","kök","mjölk","säck","lock","park","hök","morfar","syster","papper","socker","vinter","hummer","karta","tavla","gunga","häxa","soppa","pizza","hav","halv","oliv","stav","båt","klass","tvål","lim","spik","dörr","skruv","soffa","filt","kompass","nål","kam","kork","bur","vev","plog","kanna","gröt","sås","ål","apan","damm","bläck","tur","lov","steg","krona","nöt"]
+          ids=["sv-ending-full-pil","sv-ending-full-vas","sv-ending-full-vit","sv-ending-full-sol","sv-ending-full-hus","sv-ending-full-hatt","sv-ending-full-tak","sv-ending-full-ram","sv-ending-full-natt","sv-ending-full-slut","sv-ending-full-buss","sv-ending-full-ljus","sv-ending-full-smal","sv-ending-full-hjul","sv-ending-full-skal","sv-ending-full-lek","sv-ending-full-sak","sv-ending-full-fin","sv-ending-full-ben","sv-ending-full-vaen","sv-ending-full-kniv","sv-ending-full-brev","sv-ending-full-jacka","sv-ending-full-moessa","sv-ending-full-robot","sv-ending-full-komet","sv-ending-full-taelt","sv-ending-full-palett","sv-ending-full-mat","sv-ending-full-salt","sv-ending-full-glass","sv-ending-full-is","sv-ending-full-dans","sv-ending-full-kalas","sv-ending-full-ananas","sv-ending-full-blus","sv-ending-full-boll","sv-ending-full-pall","sv-ending-full-val","sv-ending-full-maal","sv-ending-full-kaal","sv-ending-full-faagel","sv-ending-full-sten","sv-ending-full-gran","sv-ending-full-vatten","sv-ending-full-maanen","sv-ending-full-vanten","sv-ending-full-katten","sv-ending-full-rum","sv-ending-full-hem","sv-ending-full-koek","sv-ending-full-mjoelk","sv-ending-full-saeck","sv-ending-full-lock","sv-ending-full-park","sv-ending-full-hoek","sv-ending-full-morfar","sv-ending-full-syster","sv-ending-full-papper","sv-ending-full-socker","sv-ending-full-vinter","sv-ending-full-hummer","sv-ending-full-karta","sv-ending-full-tavla","sv-ending-full-gunga","sv-ending-full-haexa","sv-ending-full-soppa","sv-ending-full-pizza","sv-ending-full-hav","sv-ending-full-halv","sv-ending-full-oliv","sv-ending-full-stav","sv-ending-full-baat","sv-ending-full-klass","sv-ending-full-tvaal","sv-ending-full-lim","sv-ending-full-spik","sv-ending-full-doerr","sv-ending-full-skruv","sv-ending-full-soffa","sv-ending-full-filt","sv-ending-full-kompass","sv-ending-full-naal","sv-ending-full-kam","sv-ending-full-kork","sv-ending-full-bur","sv-ending-full-vev","sv-ending-full-plog","sv-ending-full-kanna","sv-ending-full-groet","sv-ending-full-saas","sv-ending-full-aal","sv-ending-full-apan","sv-ending-full-damm","sv-ending-full-blaeck","sv-ending-full-tur","sv-ending-full-lov","sv-ending-full-steg","sv-ending-full-krona","sv-ending-full-noet"]
+          assert [e['id'] for e in entries]==ids
+          assert len(entries)==len({e['file'] for e in entries})==len({e['delivery']['privateStagingPath'] for e in entries})==100
+          ns='{http://www.w3.org/2001/10/synthesis}'
+          for e,w in zip(entries,words):
+              assert e['text']=='Vilket slutar med samma ljud? … '+w and e['aliases']==[e['text']]
+              assert e['status']=='planned-not-generated' and e['file']==e['id']+'.mp3'
+              assert e['delivery']['kind']=='new-file-no-existing-game-mp3' and e['delivery']['existingGameFile'] is None and e['delivery']['automaticPublication'] is False
+              root=ET.fromstring(e['ssml'])
+              voice=root.find(ns+'voice')
+              prosody=voice.find(ns+'prosody')
+              assert root.tag==ns+'speak' and voice.get('name')=='sv-SE-SofieNeural' and prosody.get('rate')=='-10%'
+              assert all(x.tag in {ns+'speak',ns+'voice',ns+'prosody'} for x in root.iter()) and prosody.text==e['text']
+              assert len(e['ssml'])==e['conservativeRawSsmlCodepoints']
+          chars=sum(len(e['ssml']) for e in entries)
+          assert chars==19710
+          ledgerraw=pathlib.Path('docs/content-review/azure-tts-budget-ledger.json').read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(ledgerraw)).encode()+b'\0'+ledgerraw).hexdigest()=='2cae9bc6120b788d60225b6df3f4663a4e2b28c0'
+          ledger=json.loads(ledgerraw)
+          assert ledger['creditEvidence']['date']=='2026-12-11' and ledger['creditEvidence']['automaticSuspension'] is True
+          assert ledger['creditEvidence']['availableSEK']==2047.01 and ledger['creditEvidence']['daysRemaining']==28
+          assert ledger['cumulativeReservedSEK']==605.504 and ledger['remainingInternalSEK']==1441.506
+          assert ledger['entries'][-1]['id']==data['batchId'] and ledger['entries'][-1]['manifestBlob']=='9e9b40109bf787cd8bbcb118b8d702be6f1c45a7' and ledger['entries'][-1]['state']=='reserved-not-started'
+          assert len(ledger['entries'])==42 and all(e['state'].startswith('completed') for e in ledger['entries'][1:-1])
+          assert round(sum(e['reservedSEK'] for e in ledger['entries']),3)==605.504 < 2047.01
+          out=pathlib.Path('ending-delivery')
+          out.mkdir()
+          (out/'mp3').mkdir()
+          state={'batchId':data['batchId'],'voice':data['voice'],'rate':data['rate'],'actualBilledSEK':None,'priorReservedSEK':585.794,'batchReservedSEK':19.710,'cumulativeReservedSEK':605.504,'remainingEstimatedSEK':1441.506,'rawSsmlCodepoints':chars,'attempted':0,'attemptedRawCodepoints':0,'sttRequests':0,'entries':[],'note':'Documented trial protection 11 Dec; no live billing read. Technical QA only. No retries; no automatic integration.'}
+          def save():
+              (out/'manifest.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')
+          save()
+          url='https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1'
+          errors=0
+          for e in entries:
+              row={k:e[k] for k in ('id','file','text','aliases','roles','delivery','voice','original')}
+              row['status']='attempt-reserved-no-retry'
+              state['entries'].append(row)
+              state['attempted']+=1
+              state['attemptedRawCodepoints']+=len(e['ssml'])
+              save()
+              started=time.monotonic()
+              try:
+                  request=urllib.request.Request(url,data=e['ssml'].encode('utf-8'),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':data['format'],'User-Agent':'blomkampen-ending-pilot'},method='POST')
+                  with urllib.request.urlopen(request,timeout=25) as response:
+                      audio=response.read(2_000_001)
+                  if not 0<len(audio)<=2_000_000: raise ValueError('invalid audio size')
+                  f=out/'mp3'/e['file']
+                  f.write_bytes(audio)
+              except urllib.error.HTTPError as ex:
+                  row.update(status='http-error-stop',httpStatus=ex.code)
+                  errors+=1
+                  save()
+                  break
+              except Exception as ex:
+                  row.update(status='request-error-stop',errorType=type(ex).__name__)
+                  errors+=1
+                  save()
+                  break
+              try:
+                  probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(f)]))
+                  stream=probe['streams'][0]
+                  dur=float(probe['format']['duration'])
+                  qa=subprocess.run(['ffmpeg','-hide_banner','-nostats','-xerror','-i',str(f),'-af','volumedetect,silencedetect=n=-40dB:d=0.15','-f','null','-'],capture_output=True,text=True,check=True)
+                  peak=re.search(r'max_volume: (-?[0-9.]+) dB',qa.stderr)
+                  mean=re.search(r'mean_volume: (-?[0-9.]+) dB',qa.stderr)
+                  pk=float(peak.group(1)) if peak else None
+                  mn=float(mean.group(1)) if mean else None
+                  row.update(durationSeconds=dur,peakDbfs=pk,meanDbfs=mn,sha256=hashlib.sha256(audio).hexdigest(),codec=stream.get('codec_name'),sampleRate=stream.get('sample_rate'),channels=stream.get('channels'))
+                  ok=stream.get('codec_name')=='mp3' and stream.get('channels')==1 and stream.get('sample_rate')=='24000' and 0.15<=dur<=10 and pk is not None and -25<pk<0 and mn is not None and mn>-40
+                  row['status']='technical-pass-listening-pending' if ok else 'technical-review'
+                  row['silenceEvents']=[l.strip() for l in qa.stderr.splitlines() if 'silence_start:' in l or 'silence_end:' in l]
+              except Exception as ex:
+                  row.update(status='technical-review',errorType=type(ex).__name__)
+              save()
+              print(e['id'],row['status'],flush=True)
+              time.sleep(max(0,3.3-(time.monotonic()-started)))
+          state['generated']=sum(1 for _ in (out/'mp3').glob('*.mp3'))
+          state['technicalPass']=sum(e['status']=='technical-pass-listening-pending' for e in state['entries'])
+          state['notAttempted']=[e['id'] for e in entries if e['id'] not in {r['id'] for r in state['entries']}]
+          save()
+          print(json.dumps({k:state[k] for k in ['attempted','attemptedRawCodepoints','generated','technicalPass','cumulativeReservedSEK']},ensure_ascii=False))
+          if errors: sys.exit(1)
+          PY
+      - name: Seal private audio delivery before upload
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -d ending-delivery ]; then exit 0; fi
+          python3 - <<'PY'
+          import shutil
+          shutil.make_archive('/tmp/azure-sv-ending-full-batch-001','zip','ending-delivery')
+          PY
+          mkdir -p sealed-delivery
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/azure-sv-ending-full-batch-001.zip -outform DER -out sealed-delivery/azure-sv-ending-full-batch-001.cms /tmp/azure-delivery-cert.pem
+          rm -f /tmp/azure-sv-ending-full-batch-001.zip
+      - name: Preserve encrypted private delivery only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: azure-sv-ending-full-batch-001-encrypted-delivery
+          path: sealed-delivery/
+          if-no-files-found: warn
+          retention-days: 14

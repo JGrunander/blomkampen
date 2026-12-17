@@ -1,0 +1,798 @@
+{
+  "date": "2026-12-11",
+  "batchId": "sv-rhyme-batch-001",
+  "sourceQueueBlob": "58e069e0fd5d419c61076c93669bc84fa0614733",
+  "sourceRuntimeReviewedAt": "c4862aabcb9da7e2628f06e64d1390d245a75a15",
+  "selection": "25 paired cue and full introduction entries, prioritized by source reuse, no new IDs. Comparison of queue source to main showed only beginner/CI changes.",
+  "voice": "sv-SE-SofieNeural",
+  "rate": "-10%",
+  "format": "audio-24khz-96kbitrate-mono-mp3",
+  "fullReplayPauseMs": 450,
+  "delivery": "Individual MP3 plus ZIP and manifest; user uploads to private audio repository; verify then integrate",
+  "costGate": {
+    "status": "blocked-unverified-quota",
+    "sku": null,
+    "remainingTtsCharacters": null,
+    "remainingSttSeconds": null,
+    "ttsRequests": 0,
+    "sttRequests": 0,
+    "rawSsmlCodepoints": 9111,
+    "note": "Raw SSML codepoints are a conservative planning count, not actual billed usage. Before any batch verify current SKU and both free quotas, and compute actual chargeable text per official billing rules. No retries."
+  },
+  "entries": [
+    {
+      "id": "sv-rhyme-083",
+      "text": "katt",
+      "aliases": [
+        "Katt",
+        "katt"
+      ],
+      "roles": [
+        "picture-replay",
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">katt</prosody></voice></speak>",
+      "file": "sv-rhyme-083.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 267,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-239",
+      "text": "Vad rimmar på? … katt",
+      "aliases": [
+        "Vad rimmar på? … katt"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>katt</prosody></voice></speak>",
+      "file": "sv-rhyme-239.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 253,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-008",
+      "text": "bil",
+      "aliases": [
+        "Bil",
+        "bil"
+      ],
+      "roles": [
+        "picture-replay",
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bil</prosody></voice></speak>",
+      "file": "sv-rhyme-008.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 265,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-211",
+      "text": "Vad rimmar på? … bil",
+      "aliases": [
+        "Vad rimmar på? … bil"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>bil</prosody></voice></speak>",
+      "file": "sv-rhyme-211.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-070",
+      "text": "hus",
+      "aliases": [
+        "Hus",
+        "hus"
+      ],
+      "roles": [
+        "cue-replay",
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">hus</prosody></voice></speak>",
+      "file": "sv-rhyme-070.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 265,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-233",
+      "text": "Vad rimmar på? … hus",
+      "aliases": [
+        "Vad rimmar på? … hus"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>hus</prosody></voice></speak>",
+      "file": "sv-rhyme-233.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 253,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-174",
+      "text": "sol",
+      "aliases": [
+        "Sol",
+        "sol"
+      ],
+      "roles": [
+        "cue-replay",
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sol</prosody></voice></speak>",
+      "file": "sv-rhyme-174.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 262,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-273",
+      "text": "Vad rimmar på? … sol",
+      "aliases": [
+        "Vad rimmar på? … sol"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>sol</prosody></voice></speak>",
+      "file": "sv-rhyme-273.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 253,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-180",
+      "text": "stol",
+      "aliases": [
+        "Stol",
+        "stol"
+      ],
+      "roles": [
+        "picture-replay",
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">stol</prosody></voice></speak>",
+      "file": "sv-rhyme-180.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 259,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-276",
+      "text": "Vad rimmar på? … stol",
+      "aliases": [
+        "Vad rimmar på? … stol"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>stol</prosody></voice></speak>",
+      "file": "sv-rhyme-276.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-118",
+      "text": "mus",
+      "aliases": [
+        "Mus",
+        "mus"
+      ],
+      "roles": [
+        "picture-replay",
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">mus</prosody></voice></speak>",
+      "file": "sv-rhyme-118.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 258,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-251",
+      "text": "Vad rimmar på? … mus",
+      "aliases": [
+        "Vad rimmar på? … mus"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>mus</prosody></voice></speak>",
+      "file": "sv-rhyme-251.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-064",
+      "text": "hatt",
+      "aliases": [
+        "Hatt",
+        "hatt"
+      ],
+      "roles": [
+        "picture-replay",
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">hatt</prosody></voice></speak>",
+      "file": "sv-rhyme-064.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 254,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-231",
+      "text": "Vad rimmar på? … hatt",
+      "aliases": [
+        "Vad rimmar på? … hatt"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>hatt</prosody></voice></speak>",
+      "file": "sv-rhyme-231.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-135",
+      "text": "pil",
+      "aliases": [
+        "pil"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">pil</prosody></voice></speak>",
+      "file": "sv-rhyme-135.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 248,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-257",
+      "text": "Vad rimmar på? … pil",
+      "aliases": [
+        "Vad rimmar på? … pil"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>pil</prosody></voice></speak>",
+      "file": "sv-rhyme-257.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 248,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-052",
+      "text": "gris",
+      "aliases": [
+        "Gris",
+        "gris"
+      ],
+      "roles": [
+        "cue-replay",
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">gris</prosody></voice></speak>",
+      "file": "sv-rhyme-052.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 53,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-226",
+      "text": "Vad rimmar på? … gris",
+      "aliases": [
+        "Vad rimmar på? … gris"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>gris</prosody></voice></speak>",
+      "file": "sv-rhyme-226.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-163",
+      "text": "sko",
+      "aliases": [
+        "Sko",
+        "sko"
+      ],
+      "roles": [
+        "picture-replay",
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sko</prosody></voice></speak>",
+      "file": "sv-rhyme-163.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 7,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-269",
+      "text": "Vad rimmar på? … sko",
+      "aliases": [
+        "Vad rimmar på? … sko"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>sko</prosody></voice></speak>",
+      "file": "sv-rhyme-269.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-014",
+      "text": "bro",
+      "aliases": [
+        "Bro",
+        "bro"
+      ],
+      "roles": [
+        "cue-replay",
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bro</prosody></voice></speak>",
+      "file": "sv-rhyme-014.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 2,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-214",
+      "text": "Vad rimmar på? … bro",
+      "aliases": [
+        "Vad rimmar på? … bro"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>bro</prosody></voice></speak>",
+      "file": "sv-rhyme-214.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-173",
+      "text": "snö",
+      "aliases": [
+        "Snö",
+        "snö"
+      ],
+      "roles": [
+        "cue-replay",
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">snö</prosody></voice></speak>",
+      "file": "sv-rhyme-173.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 2,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-272",
+      "text": "Vad rimmar på? … snö",
+      "aliases": [
+        "Vad rimmar på? … snö"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>snö</prosody></voice></speak>",
+      "file": "sv-rhyme-272.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-185",
+      "text": "svan",
+      "aliases": [
+        "Svan",
+        "svan"
+      ],
+      "roles": [
+        "cue-replay",
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">svan</prosody></voice></speak>",
+      "file": "sv-rhyme-185.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 2,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-279",
+      "text": "Vad rimmar på? … svan",
+      "aliases": [
+        "Vad rimmar på? … svan"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>svan</prosody></voice></speak>",
+      "file": "sv-rhyme-279.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-004",
+      "text": "ask",
+      "aliases": [
+        "ask"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">ask</prosody></voice></speak>",
+      "file": "sv-rhyme-004.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-209",
+      "text": "Vad rimmar på? … ask",
+      "aliases": [
+        "Vad rimmar på? … ask"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>ask</prosody></voice></speak>",
+      "file": "sv-rhyme-209.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-005",
+      "text": "aska",
+      "aliases": [
+        "aska"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">aska</prosody></voice></speak>",
+      "file": "sv-rhyme-005.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-210",
+      "text": "Vad rimmar på? … aska",
+      "aliases": [
+        "Vad rimmar på? … aska"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>aska</prosody></voice></speak>",
+      "file": "sv-rhyme-210.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-010",
+      "text": "blått",
+      "aliases": [
+        "blått"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">blått</prosody></voice></speak>",
+      "file": "sv-rhyme-010.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-212",
+      "text": "Vad rimmar på? … blått",
+      "aliases": [
+        "Vad rimmar på? … blått"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>blått</prosody></voice></speak>",
+      "file": "sv-rhyme-212.mp3",
+      "conservativeRawSsmlCodepoints": 201,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-011",
+      "text": "bo",
+      "aliases": [
+        "bo"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bo</prosody></voice></speak>",
+      "file": "sv-rhyme-011.mp3",
+      "conservativeRawSsmlCodepoints": 163,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-213",
+      "text": "Vad rimmar på? … bo",
+      "aliases": [
+        "Vad rimmar på? … bo"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>bo</prosody></voice></speak>",
+      "file": "sv-rhyme-213.mp3",
+      "conservativeRawSsmlCodepoints": 198,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-015",
+      "text": "brygga",
+      "aliases": [
+        "brygga"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">brygga</prosody></voice></speak>",
+      "file": "sv-rhyme-015.mp3",
+      "conservativeRawSsmlCodepoints": 167,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-215",
+      "text": "Vad rimmar på? … brygga",
+      "aliases": [
+        "Vad rimmar på? … brygga"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>brygga</prosody></voice></speak>",
+      "file": "sv-rhyme-215.mp3",
+      "conservativeRawSsmlCodepoints": 202,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-016",
+      "text": "bräka",
+      "aliases": [
+        "bräka"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bräka</prosody></voice></speak>",
+      "file": "sv-rhyme-016.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-216",
+      "text": "Vad rimmar på? … bräka",
+      "aliases": [
+        "Vad rimmar på? … bräka"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>bräka</prosody></voice></speak>",
+      "file": "sv-rhyme-216.mp3",
+      "conservativeRawSsmlCodepoints": 201,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-019",
+      "text": "bygga",
+      "aliases": [
+        "bygga"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bygga</prosody></voice></speak>",
+      "file": "sv-rhyme-019.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-217",
+      "text": "Vad rimmar på? … bygga",
+      "aliases": [
+        "Vad rimmar på? … bygga"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>bygga</prosody></voice></speak>",
+      "file": "sv-rhyme-217.mp3",
+      "conservativeRawSsmlCodepoints": 201,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-021",
+      "text": "bäst",
+      "aliases": [
+        "bäst"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bäst</prosody></voice></speak>",
+      "file": "sv-rhyme-021.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-218",
+      "text": "Vad rimmar på? … bäst",
+      "aliases": [
+        "Vad rimmar på? … bäst"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>bäst</prosody></voice></speak>",
+      "file": "sv-rhyme-218.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-026",
+      "text": "damm",
+      "aliases": [
+        "damm"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">damm</prosody></voice></speak>",
+      "file": "sv-rhyme-026.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-219",
+      "text": "Vad rimmar på? … damm",
+      "aliases": [
+        "Vad rimmar på? … damm"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>damm</prosody></voice></speak>",
+      "file": "sv-rhyme-219.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-028",
+      "text": "doppa",
+      "aliases": [
+        "doppa"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">doppa</prosody></voice></speak>",
+      "file": "sv-rhyme-028.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-220",
+      "text": "Vad rimmar på? … doppa",
+      "aliases": [
+        "Vad rimmar på? … doppa"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>doppa</prosody></voice></speak>",
+      "file": "sv-rhyme-220.mp3",
+      "conservativeRawSsmlCodepoints": 201,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-032",
+      "text": "fin",
+      "aliases": [
+        "fin"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">fin</prosody></voice></speak>",
+      "file": "sv-rhyme-032.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-221",
+      "text": "Vad rimmar på? … fin",
+      "aliases": [
+        "Vad rimmar på? … fin"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>fin</prosody></voice></speak>",
+      "file": "sv-rhyme-221.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-041",
+      "text": "fri",
+      "aliases": [
+        "fri"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">fri</prosody></voice></speak>",
+      "file": "sv-rhyme-041.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-222",
+      "text": "Vad rimmar på? … fri",
+      "aliases": [
+        "Vad rimmar på? … fri"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>fri</prosody></voice></speak>",
+      "file": "sv-rhyme-222.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    }
+  ]
+}

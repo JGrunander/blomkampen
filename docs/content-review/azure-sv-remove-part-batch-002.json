@@ -1,0 +1,4265 @@
+{
+  "date": "2026-12-15",
+  "batchId": "sv-remove-part-batch-002",
+  "scope": "Swedish Språklekar / 50 independent Ta bort en del tasks (100 cue/full)",
+  "owner": "Azure #713",
+  "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+  "sourcePrivateMainSha": "5afa4be8627f5933065bdc73b9503520bc07528d",
+  "expectedPlanningHead": "865d5917e5578ee7448ffc3ca94de65d2c9eefbd",
+  "recipientCertSHA256": "0b727193e8e5257f93541f267d4f2ab1d8c090331215bf992cb7433731ce03f1",
+  "recipientProbeRun": 49385130344,
+  "voice": "sv-SE-SofieNeural",
+  "revisionVoice": null,
+  "rate": "-10%",
+  "format": "audio-24khz-96kbitrate-mono-mp3",
+  "fullReplayPauseMs": 450,
+  "sourceBlobs": {
+    "oral": "212eea0985d0956421625899bd493f102eb5f017",
+    "reviewed": "13ca160daa0bcfc940f5c016f07e009f43ae0ce3",
+    "copy": "f8aae39e20456974406d6ca7182394b2cab00548",
+    "page": "ad2f8a16af839273b8fb4d79211021b3929645bb",
+    "adaptive": "f3632cd52b957366c0f861009a364b4af9b41495"
+  },
+  "priorQueueBlobs": {
+    "rhyme": "14ac1eb9cc1e20401a10dc75cab3eafc2ec4b87a",
+    "sentence": "21a59c5990b3ac00fb04b77cbe802c5d5f4b706b",
+    "syllable": "88c3bc6c9857dafb24417e8b9553a96988188402",
+    "compound": "f0bb67b0437c7b0b8cde5ae5241a79d5d053d946",
+    "endingCue": "189de091147820b47c6588f7ea747eb3e1eb2cda",
+    "endingPicture": "4a121ca4daa5083cda2d2adda33b054e0c34a423",
+    "endingFull001": "9e9b40109bf787cd8bbcb118b8d702be6f1c45a7",
+    "endingFull002": "78c274e88e4fa65b6d080557831344ae8e99e965",
+    "removePart001": "156492fd967f35ebdd7f34ba9e8c7f589b20c1aa"
+  },
+  "inventory": {
+    "legacy": 18,
+    "reviewed": 163,
+    "uniqueTasks": 181,
+    "uniqueCueFull": 362,
+    "priorQueueEntries": 3298,
+    "duplicateCueFull": 0,
+    "selectedTasks": 50,
+    "remainingCueFull": 164,
+    "additionalPictureWordsNeedingExactAudioCheck": [
+      "regn",
+      "stjärna",
+      "byxor",
+      "stövel",
+      "säng"
+    ],
+    "adaptiveCompoundsHeld": 36
+  },
+  "costGate": {
+    "documentedTrialCreditSEK": 2047.01,
+    "priorReservedSEK": 638.064,
+    "plannedRawSsmlCodepoints": 23808,
+    "plannedConservativeReserveSEK": 23.808,
+    "reservationState": "reserved-not-started",
+    "actualBilledSEK": null,
+    "liveBalanceVerified": false,
+    "protectionEvidenceDate": "2026-12-11",
+    "noOwnMoney": true
+  },
+  "entries": [
+    {
+      "id": "sv-remove-part-060-cue",
+      "text": "kattmat … utan … mat",
+      "aliases": [
+        "kattmat … utan … mat"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-060-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">kattmat<break time=\"450ms\"/>utan<break time=\"450ms\"/>mat</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 217,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-060",
+        "compoundWord": "kattmat",
+        "removedPart": "mat",
+        "answer": "katt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-060-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-060-full",
+      "text": "Vad blir kvar? … kattmat … utan … mat",
+      "aliases": [
+        "Vad blir kvar? … kattmat … utan … mat"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-060-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>kattmat<break time=\"450ms\"/>utan<break time=\"450ms\"/>mat</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 252,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-060",
+        "compoundWord": "kattmat",
+        "removedPart": "mat",
+        "answer": "katt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-060-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-066-cue",
+      "text": "cykelbana … utan … bana",
+      "aliases": [
+        "cykelbana … utan … bana"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-066-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">cykelbana<break time=\"450ms\"/>utan<break time=\"450ms\"/>bana</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-066",
+        "compoundWord": "cykelbana",
+        "removedPart": "bana",
+        "answer": "cykel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-066-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-066-full",
+      "text": "Vad blir kvar? … cykelbana … utan … bana",
+      "aliases": [
+        "Vad blir kvar? … cykelbana … utan … bana"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-066-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>cykelbana<break time=\"450ms\"/>utan<break time=\"450ms\"/>bana</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-066",
+        "compoundWord": "cykelbana",
+        "removedPart": "bana",
+        "answer": "cykel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-066-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-067-cue",
+      "text": "cykelhjul … utan … hjul",
+      "aliases": [
+        "cykelhjul … utan … hjul"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-067-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">cykelhjul<break time=\"450ms\"/>utan<break time=\"450ms\"/>hjul</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-067",
+        "compoundWord": "cykelhjul",
+        "removedPart": "hjul",
+        "answer": "cykel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-067-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-067-full",
+      "text": "Vad blir kvar? … cykelhjul … utan … hjul",
+      "aliases": [
+        "Vad blir kvar? … cykelhjul … utan … hjul"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-067-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>cykelhjul<break time=\"450ms\"/>utan<break time=\"450ms\"/>hjul</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-067",
+        "compoundWord": "cykelhjul",
+        "removedPart": "hjul",
+        "answer": "cykel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-067-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-068-cue",
+      "text": "cykelsadel … utan … sadel",
+      "aliases": [
+        "cykelsadel … utan … sadel"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-068-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">cykelsadel<break time=\"450ms\"/>utan<break time=\"450ms\"/>sadel</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 222,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-068",
+        "compoundWord": "cykelsadel",
+        "removedPart": "sadel",
+        "answer": "cykel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-068-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-068-full",
+      "text": "Vad blir kvar? … cykelsadel … utan … sadel",
+      "aliases": [
+        "Vad blir kvar? … cykelsadel … utan … sadel"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-068-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>cykelsadel<break time=\"450ms\"/>utan<break time=\"450ms\"/>sadel</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 257,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-068",
+        "compoundWord": "cykelsadel",
+        "removedPart": "sadel",
+        "answer": "cykel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-068-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-069-cue",
+      "text": "busskur … utan … kur",
+      "aliases": [
+        "busskur … utan … kur"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-069-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">busskur<break time=\"450ms\"/>utan<break time=\"450ms\"/>kur</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 217,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-069",
+        "compoundWord": "busskur",
+        "removedPart": "kur",
+        "answer": "buss",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-069-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-069-full",
+      "text": "Vad blir kvar? … busskur … utan … kur",
+      "aliases": [
+        "Vad blir kvar? … busskur … utan … kur"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-069-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>busskur<break time=\"450ms\"/>utan<break time=\"450ms\"/>kur</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 252,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-069",
+        "compoundWord": "busskur",
+        "removedPart": "kur",
+        "answer": "buss",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-069-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-070-cue",
+      "text": "bussbiljett … utan … biljett",
+      "aliases": [
+        "bussbiljett … utan … biljett"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-070-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">bussbiljett<break time=\"450ms\"/>utan<break time=\"450ms\"/>biljett</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 225,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-070",
+        "compoundWord": "bussbiljett",
+        "removedPart": "biljett",
+        "answer": "buss",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-070-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-070-full",
+      "text": "Vad blir kvar? … bussbiljett … utan … biljett",
+      "aliases": [
+        "Vad blir kvar? … bussbiljett … utan … biljett"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-070-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>bussbiljett<break time=\"450ms\"/>utan<break time=\"450ms\"/>biljett</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-070",
+        "compoundWord": "bussbiljett",
+        "removedPart": "biljett",
+        "answer": "buss",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-070-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-071-cue",
+      "text": "tågbiljett … utan … biljett",
+      "aliases": [
+        "tågbiljett … utan … biljett"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-071-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tågbiljett<break time=\"450ms\"/>utan<break time=\"450ms\"/>biljett</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 224,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-071",
+        "compoundWord": "tågbiljett",
+        "removedPart": "biljett",
+        "answer": "tåg",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-071-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-071-full",
+      "text": "Vad blir kvar? … tågbiljett … utan … biljett",
+      "aliases": [
+        "Vad blir kvar? … tågbiljett … utan … biljett"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-071-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>tågbiljett<break time=\"450ms\"/>utan<break time=\"450ms\"/>biljett</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-071",
+        "compoundWord": "tågbiljett",
+        "removedPart": "biljett",
+        "answer": "tåg",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-071-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-072-cue",
+      "text": "tågstation … utan … station",
+      "aliases": [
+        "tågstation … utan … station"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-072-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tågstation<break time=\"450ms\"/>utan<break time=\"450ms\"/>station</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 224,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-072",
+        "compoundWord": "tågstation",
+        "removedPart": "station",
+        "answer": "tåg",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-072-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-072-full",
+      "text": "Vad blir kvar? … tågstation … utan … station",
+      "aliases": [
+        "Vad blir kvar? … tågstation … utan … station"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-072-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>tågstation<break time=\"450ms\"/>utan<break time=\"450ms\"/>station</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-072",
+        "compoundWord": "tågstation",
+        "removedPart": "station",
+        "answer": "tåg",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-072-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-073-cue",
+      "text": "segelbåt … utan … segel",
+      "aliases": [
+        "segelbåt … utan … segel"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-073-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">segelbåt<break time=\"450ms\"/>utan<break time=\"450ms\"/>segel</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-073",
+        "compoundWord": "segelbåt",
+        "removedPart": "segel",
+        "answer": "båt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-073-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-073-full",
+      "text": "Vad blir kvar? … segelbåt … utan … segel",
+      "aliases": [
+        "Vad blir kvar? … segelbåt … utan … segel"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-073-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>segelbåt<break time=\"450ms\"/>utan<break time=\"450ms\"/>segel</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-073",
+        "compoundWord": "segelbåt",
+        "removedPart": "segel",
+        "answer": "båt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-073-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-074-cue",
+      "text": "motorbåt … utan … motor",
+      "aliases": [
+        "motorbåt … utan … motor"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-074-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">motorbåt<break time=\"450ms\"/>utan<break time=\"450ms\"/>motor</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-074",
+        "compoundWord": "motorbåt",
+        "removedPart": "motor",
+        "answer": "båt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-074-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-074-full",
+      "text": "Vad blir kvar? … motorbåt … utan … motor",
+      "aliases": [
+        "Vad blir kvar? … motorbåt … utan … motor"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-074-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>motorbåt<break time=\"450ms\"/>utan<break time=\"450ms\"/>motor</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-074",
+        "compoundWord": "motorbåt",
+        "removedPart": "motor",
+        "answer": "båt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-074-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-075-cue",
+      "text": "roddbåt … utan … rodd",
+      "aliases": [
+        "roddbåt … utan … rodd"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-075-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">roddbåt<break time=\"450ms\"/>utan<break time=\"450ms\"/>rodd</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 218,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-075",
+        "compoundWord": "roddbåt",
+        "removedPart": "rodd",
+        "answer": "båt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-075-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-075-full",
+      "text": "Vad blir kvar? … roddbåt … utan … rodd",
+      "aliases": [
+        "Vad blir kvar? … roddbåt … utan … rodd"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-075-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>roddbåt<break time=\"450ms\"/>utan<break time=\"450ms\"/>rodd</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 253,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-075",
+        "compoundWord": "roddbåt",
+        "removedPart": "rodd",
+        "answer": "båt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-075-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-076-cue",
+      "text": "gummibåt … utan … gummi",
+      "aliases": [
+        "gummibåt … utan … gummi"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-076-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">gummibåt<break time=\"450ms\"/>utan<break time=\"450ms\"/>gummi</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-076",
+        "compoundWord": "gummibåt",
+        "removedPart": "gummi",
+        "answer": "båt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-076-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-076-full",
+      "text": "Vad blir kvar? … gummibåt … utan … gummi",
+      "aliases": [
+        "Vad blir kvar? … gummibåt … utan … gummi"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-076-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>gummibåt<break time=\"450ms\"/>utan<break time=\"450ms\"/>gummi</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-076",
+        "compoundWord": "gummibåt",
+        "removedPart": "gummi",
+        "answer": "båt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-076-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-077-cue",
+      "text": "fiskgryta … utan … gryta",
+      "aliases": [
+        "fiskgryta … utan … gryta"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-077-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">fiskgryta<break time=\"450ms\"/>utan<break time=\"450ms\"/>gryta</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 221,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-077",
+        "compoundWord": "fiskgryta",
+        "removedPart": "gryta",
+        "answer": "fisk",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-077-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-077-full",
+      "text": "Vad blir kvar? … fiskgryta … utan … gryta",
+      "aliases": [
+        "Vad blir kvar? … fiskgryta … utan … gryta"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-077-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>fiskgryta<break time=\"450ms\"/>utan<break time=\"450ms\"/>gryta</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 256,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-077",
+        "compoundWord": "fiskgryta",
+        "removedPart": "gryta",
+        "answer": "fisk",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-077-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-078-cue",
+      "text": "blåval … utan … blå",
+      "aliases": [
+        "blåval … utan … blå"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-078-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">blåval<break time=\"450ms\"/>utan<break time=\"450ms\"/>blå</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 216,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-078",
+        "compoundWord": "blåval",
+        "removedPart": "blå",
+        "answer": "val",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-078-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-078-full",
+      "text": "Vad blir kvar? … blåval … utan … blå",
+      "aliases": [
+        "Vad blir kvar? … blåval … utan … blå"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-078-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>blåval<break time=\"450ms\"/>utan<break time=\"450ms\"/>blå</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 251,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-078",
+        "compoundWord": "blåval",
+        "removedPart": "blå",
+        "answer": "val",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-078-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-079-cue",
+      "text": "isbjörn … utan … is",
+      "aliases": [
+        "isbjörn … utan … is"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-079-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">isbjörn<break time=\"450ms\"/>utan<break time=\"450ms\"/>is</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 216,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-079",
+        "compoundWord": "isbjörn",
+        "removedPart": "is",
+        "answer": "björn",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-079-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-079-full",
+      "text": "Vad blir kvar? … isbjörn … utan … is",
+      "aliases": [
+        "Vad blir kvar? … isbjörn … utan … is"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-079-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>isbjörn<break time=\"450ms\"/>utan<break time=\"450ms\"/>is</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 251,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-079",
+        "compoundWord": "isbjörn",
+        "removedPart": "is",
+        "answer": "björn",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-079-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-080-cue",
+      "text": "brunbjörn … utan … brun",
+      "aliases": [
+        "brunbjörn … utan … brun"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-080-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">brunbjörn<break time=\"450ms\"/>utan<break time=\"450ms\"/>brun</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-080",
+        "compoundWord": "brunbjörn",
+        "removedPart": "brun",
+        "answer": "björn",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-080-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-080-full",
+      "text": "Vad blir kvar? … brunbjörn … utan … brun",
+      "aliases": [
+        "Vad blir kvar? … brunbjörn … utan … brun"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-080-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>brunbjörn<break time=\"450ms\"/>utan<break time=\"450ms\"/>brun</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-080",
+        "compoundWord": "brunbjörn",
+        "removedPart": "brun",
+        "answer": "björn",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-080-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-081-cue",
+      "text": "björnunge … utan … unge",
+      "aliases": [
+        "björnunge … utan … unge"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-081-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">björnunge<break time=\"450ms\"/>utan<break time=\"450ms\"/>unge</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-081",
+        "compoundWord": "björnunge",
+        "removedPart": "unge",
+        "answer": "björn",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-081-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-081-full",
+      "text": "Vad blir kvar? … björnunge … utan … unge",
+      "aliases": [
+        "Vad blir kvar? … björnunge … utan … unge"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-081-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>björnunge<break time=\"450ms\"/>utan<break time=\"450ms\"/>unge</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-081",
+        "compoundWord": "björnunge",
+        "removedPart": "unge",
+        "answer": "björn",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-081-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-082-cue",
+      "text": "kattunge … utan … unge",
+      "aliases": [
+        "kattunge … utan … unge"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-082-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">kattunge<break time=\"450ms\"/>utan<break time=\"450ms\"/>unge</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 219,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-082",
+        "compoundWord": "kattunge",
+        "removedPart": "unge",
+        "answer": "katt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-082-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-082-full",
+      "text": "Vad blir kvar? … kattunge … utan … unge",
+      "aliases": [
+        "Vad blir kvar? … kattunge … utan … unge"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-082-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>kattunge<break time=\"450ms\"/>utan<break time=\"450ms\"/>unge</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 254,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-082",
+        "compoundWord": "kattunge",
+        "removedPart": "unge",
+        "answer": "katt",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-082-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-083-cue",
+      "text": "getost … utan … ost",
+      "aliases": [
+        "getost … utan … ost"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-083-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">getost<break time=\"450ms\"/>utan<break time=\"450ms\"/>ost</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 216,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-083",
+        "compoundWord": "getost",
+        "removedPart": "ost",
+        "answer": "get",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-083-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-083-full",
+      "text": "Vad blir kvar? … getost … utan … ost",
+      "aliases": [
+        "Vad blir kvar? … getost … utan … ost"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-083-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>getost<break time=\"450ms\"/>utan<break time=\"450ms\"/>ost</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 251,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-083",
+        "compoundWord": "getost",
+        "removedPart": "ost",
+        "answer": "get",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-083-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-084-cue",
+      "text": "rosbuske … utan … buske",
+      "aliases": [
+        "rosbuske … utan … buske"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-084-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">rosbuske<break time=\"450ms\"/>utan<break time=\"450ms\"/>buske</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-084",
+        "compoundWord": "rosbuske",
+        "removedPart": "buske",
+        "answer": "ros",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-084-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-084-full",
+      "text": "Vad blir kvar? … rosbuske … utan … buske",
+      "aliases": [
+        "Vad blir kvar? … rosbuske … utan … buske"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-084-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>rosbuske<break time=\"450ms\"/>utan<break time=\"450ms\"/>buske</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-084",
+        "compoundWord": "rosbuske",
+        "removedPart": "buske",
+        "answer": "ros",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-084-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-085-cue",
+      "text": "rosbukett … utan … bukett",
+      "aliases": [
+        "rosbukett … utan … bukett"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-085-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">rosbukett<break time=\"450ms\"/>utan<break time=\"450ms\"/>bukett</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 222,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-085",
+        "compoundWord": "rosbukett",
+        "removedPart": "bukett",
+        "answer": "ros",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-085-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-085-full",
+      "text": "Vad blir kvar? … rosbukett … utan … bukett",
+      "aliases": [
+        "Vad blir kvar? … rosbukett … utan … bukett"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-085-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>rosbukett<break time=\"450ms\"/>utan<break time=\"450ms\"/>bukett</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 257,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-085",
+        "compoundWord": "rosbukett",
+        "removedPart": "bukett",
+        "answer": "ros",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-085-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-086-cue",
+      "text": "regnmoln … utan … regn",
+      "aliases": [
+        "regnmoln … utan … regn"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-086-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">regnmoln<break time=\"450ms\"/>utan<break time=\"450ms\"/>regn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 219,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-086",
+        "compoundWord": "regnmoln",
+        "removedPart": "regn",
+        "answer": "moln",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-086-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-086-full",
+      "text": "Vad blir kvar? … regnmoln … utan … regn",
+      "aliases": [
+        "Vad blir kvar? … regnmoln … utan … regn"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-086-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>regnmoln<break time=\"450ms\"/>utan<break time=\"450ms\"/>regn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 254,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-086",
+        "compoundWord": "regnmoln",
+        "removedPart": "regn",
+        "answer": "moln",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-086-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-087-cue",
+      "text": "snömoln … utan … snö",
+      "aliases": [
+        "snömoln … utan … snö"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-087-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">snömoln<break time=\"450ms\"/>utan<break time=\"450ms\"/>snö</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 217,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-087",
+        "compoundWord": "snömoln",
+        "removedPart": "snö",
+        "answer": "moln",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-087-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-087-full",
+      "text": "Vad blir kvar? … snömoln … utan … snö",
+      "aliases": [
+        "Vad blir kvar? … snömoln … utan … snö"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-087-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>snömoln<break time=\"450ms\"/>utan<break time=\"450ms\"/>snö</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 252,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-087",
+        "compoundWord": "snömoln",
+        "removedPart": "snö",
+        "answer": "moln",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-087-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-091-cue",
+      "text": "grankotte … utan … kotte",
+      "aliases": [
+        "grankotte … utan … kotte"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-091-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">grankotte<break time=\"450ms\"/>utan<break time=\"450ms\"/>kotte</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 221,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-091",
+        "compoundWord": "grankotte",
+        "removedPart": "kotte",
+        "answer": "gran",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-091-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-091-full",
+      "text": "Vad blir kvar? … grankotte … utan … kotte",
+      "aliases": [
+        "Vad blir kvar? … grankotte … utan … kotte"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-091-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>grankotte<break time=\"450ms\"/>utan<break time=\"450ms\"/>kotte</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 256,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-091",
+        "compoundWord": "grankotte",
+        "removedPart": "kotte",
+        "answer": "gran",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-091-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-092-cue",
+      "text": "fruktskål … utan … frukt",
+      "aliases": [
+        "fruktskål … utan … frukt"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-092-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">fruktskål<break time=\"450ms\"/>utan<break time=\"450ms\"/>frukt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 221,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-092",
+        "compoundWord": "fruktskål",
+        "removedPart": "frukt",
+        "answer": "skål",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-092-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-092-full",
+      "text": "Vad blir kvar? … fruktskål … utan … frukt",
+      "aliases": [
+        "Vad blir kvar? … fruktskål … utan … frukt"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-092-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>fruktskål<break time=\"450ms\"/>utan<break time=\"450ms\"/>frukt</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 256,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-092",
+        "compoundWord": "fruktskål",
+        "removedPart": "frukt",
+        "answer": "skål",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-092-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-093-cue",
+      "text": "potatissoppa … utan … potatis",
+      "aliases": [
+        "potatissoppa … utan … potatis"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-093-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">potatissoppa<break time=\"450ms\"/>utan<break time=\"450ms\"/>potatis</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 226,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-093",
+        "compoundWord": "potatissoppa",
+        "removedPart": "potatis",
+        "answer": "soppa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-093-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-093-full",
+      "text": "Vad blir kvar? … potatissoppa … utan … potatis",
+      "aliases": [
+        "Vad blir kvar? … potatissoppa … utan … potatis"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-093-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>potatissoppa<break time=\"450ms\"/>utan<break time=\"450ms\"/>potatis</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 261,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-093",
+        "compoundWord": "potatissoppa",
+        "removedPart": "potatis",
+        "answer": "soppa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-093-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-094-cue",
+      "text": "tomatsoppa … utan … tomat",
+      "aliases": [
+        "tomatsoppa … utan … tomat"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-094-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tomatsoppa<break time=\"450ms\"/>utan<break time=\"450ms\"/>tomat</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 222,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-094",
+        "compoundWord": "tomatsoppa",
+        "removedPart": "tomat",
+        "answer": "soppa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-094-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-094-full",
+      "text": "Vad blir kvar? … tomatsoppa … utan … tomat",
+      "aliases": [
+        "Vad blir kvar? … tomatsoppa … utan … tomat"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-094-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>tomatsoppa<break time=\"450ms\"/>utan<break time=\"450ms\"/>tomat</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 257,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-094",
+        "compoundWord": "tomatsoppa",
+        "removedPart": "tomat",
+        "answer": "soppa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-094-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-095-cue",
+      "text": "fisksoppa … utan … fisk",
+      "aliases": [
+        "fisksoppa … utan … fisk"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-095-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">fisksoppa<break time=\"450ms\"/>utan<break time=\"450ms\"/>fisk</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-095",
+        "compoundWord": "fisksoppa",
+        "removedPart": "fisk",
+        "answer": "soppa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-095-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-095-full",
+      "text": "Vad blir kvar? … fisksoppa … utan … fisk",
+      "aliases": [
+        "Vad blir kvar? … fisksoppa … utan … fisk"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-095-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>fisksoppa<break time=\"450ms\"/>utan<break time=\"450ms\"/>fisk</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-095",
+        "compoundWord": "fisksoppa",
+        "removedPart": "fisk",
+        "answer": "soppa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-095-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-096-cue",
+      "text": "svampsoppa … utan … svamp",
+      "aliases": [
+        "svampsoppa … utan … svamp"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-096-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">svampsoppa<break time=\"450ms\"/>utan<break time=\"450ms\"/>svamp</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 222,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-096",
+        "compoundWord": "svampsoppa",
+        "removedPart": "svamp",
+        "answer": "soppa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-096-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-096-full",
+      "text": "Vad blir kvar? … svampsoppa … utan … svamp",
+      "aliases": [
+        "Vad blir kvar? … svampsoppa … utan … svamp"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-096-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>svampsoppa<break time=\"450ms\"/>utan<break time=\"450ms\"/>svamp</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 257,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-096",
+        "compoundWord": "svampsoppa",
+        "removedPart": "svamp",
+        "answer": "soppa",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-096-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-099-cue",
+      "text": "rågbröd … utan … råg",
+      "aliases": [
+        "rågbröd … utan … råg"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-099-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">rågbröd<break time=\"450ms\"/>utan<break time=\"450ms\"/>råg</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 217,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-099",
+        "compoundWord": "rågbröd",
+        "removedPart": "råg",
+        "answer": "bröd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-099-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-099-full",
+      "text": "Vad blir kvar? … rågbröd … utan … råg",
+      "aliases": [
+        "Vad blir kvar? … rågbröd … utan … råg"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-099-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>rågbröd<break time=\"450ms\"/>utan<break time=\"450ms\"/>råg</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 252,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-099",
+        "compoundWord": "rågbröd",
+        "removedPart": "råg",
+        "answer": "bröd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-099-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-100-cue",
+      "text": "vetebröd … utan … vete",
+      "aliases": [
+        "vetebröd … utan … vete"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-100-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vetebröd<break time=\"450ms\"/>utan<break time=\"450ms\"/>vete</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 219,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-100",
+        "compoundWord": "vetebröd",
+        "removedPart": "vete",
+        "answer": "bröd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-100-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-100-full",
+      "text": "Vad blir kvar? … vetebröd … utan … vete",
+      "aliases": [
+        "Vad blir kvar? … vetebröd … utan … vete"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-100-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>vetebröd<break time=\"450ms\"/>utan<break time=\"450ms\"/>vete</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 254,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-100",
+        "compoundWord": "vetebröd",
+        "removedPart": "vete",
+        "answer": "bröd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-100-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-101-cue",
+      "text": "korvbröd … utan … korv",
+      "aliases": [
+        "korvbröd … utan … korv"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-101-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">korvbröd<break time=\"450ms\"/>utan<break time=\"450ms\"/>korv</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 219,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-101",
+        "compoundWord": "korvbröd",
+        "removedPart": "korv",
+        "answer": "bröd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-101-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-101-full",
+      "text": "Vad blir kvar? … korvbröd … utan … korv",
+      "aliases": [
+        "Vad blir kvar? … korvbröd … utan … korv"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-101-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>korvbröd<break time=\"450ms\"/>utan<break time=\"450ms\"/>korv</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 254,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-101",
+        "compoundWord": "korvbröd",
+        "removedPart": "korv",
+        "answer": "bröd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-101-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-102-cue",
+      "text": "fågelhus … utan … fågel",
+      "aliases": [
+        "fågelhus … utan … fågel"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-102-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">fågelhus<break time=\"450ms\"/>utan<break time=\"450ms\"/>fågel</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-102",
+        "compoundWord": "fågelhus",
+        "removedPart": "fågel",
+        "answer": "hus",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-102-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-102-full",
+      "text": "Vad blir kvar? … fågelhus … utan … fågel",
+      "aliases": [
+        "Vad blir kvar? … fågelhus … utan … fågel"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-102-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>fågelhus<break time=\"450ms\"/>utan<break time=\"450ms\"/>fågel</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-102",
+        "compoundWord": "fågelhus",
+        "removedPart": "fågel",
+        "answer": "hus",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-102-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-103-cue",
+      "text": "lekhus … utan … lek",
+      "aliases": [
+        "lekhus … utan … lek"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-103-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">lekhus<break time=\"450ms\"/>utan<break time=\"450ms\"/>lek</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 216,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-103",
+        "compoundWord": "lekhus",
+        "removedPart": "lek",
+        "answer": "hus",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-103-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-103-full",
+      "text": "Vad blir kvar? … lekhus … utan … lek",
+      "aliases": [
+        "Vad blir kvar? … lekhus … utan … lek"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-103-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>lekhus<break time=\"450ms\"/>utan<break time=\"450ms\"/>lek</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 251,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-103",
+        "compoundWord": "lekhus",
+        "removedPart": "lek",
+        "answer": "hus",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-103-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-104-cue",
+      "text": "trädkoja … utan … koja",
+      "aliases": [
+        "trädkoja … utan … koja"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-104-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">trädkoja<break time=\"450ms\"/>utan<break time=\"450ms\"/>koja</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 219,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-104",
+        "compoundWord": "trädkoja",
+        "removedPart": "koja",
+        "answer": "träd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-104-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-104-full",
+      "text": "Vad blir kvar? … trädkoja … utan … koja",
+      "aliases": [
+        "Vad blir kvar? … trädkoja … utan … koja"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-104-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>trädkoja<break time=\"450ms\"/>utan<break time=\"450ms\"/>koja</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 254,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-104",
+        "compoundWord": "trädkoja",
+        "removedPart": "koja",
+        "answer": "träd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-104-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-105-cue",
+      "text": "palmträd … utan … palm",
+      "aliases": [
+        "palmträd … utan … palm"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-105-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">palmträd<break time=\"450ms\"/>utan<break time=\"450ms\"/>palm</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 219,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-105",
+        "compoundWord": "palmträd",
+        "removedPart": "palm",
+        "answer": "träd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-105-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-105-full",
+      "text": "Vad blir kvar? … palmträd … utan … palm",
+      "aliases": [
+        "Vad blir kvar? … palmträd … utan … palm"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-105-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>palmträd<break time=\"450ms\"/>utan<break time=\"450ms\"/>palm</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 254,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-105",
+        "compoundWord": "palmträd",
+        "removedPart": "palm",
+        "answer": "träd",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-105-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-001-cue",
+      "text": "vinterjacka … utan … vinter",
+      "aliases": [
+        "vinterjacka … utan … vinter"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-001-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vinterjacka<break time=\"450ms\"/>utan<break time=\"450ms\"/>vinter</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 224,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-001",
+        "compoundWord": "vinterjacka",
+        "removedPart": "vinter",
+        "answer": "jacka",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-001-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-001-full",
+      "text": "Vad blir kvar? … vinterjacka … utan … vinter",
+      "aliases": [
+        "Vad blir kvar? … vinterjacka … utan … vinter"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-001-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>vinterjacka<break time=\"450ms\"/>utan<break time=\"450ms\"/>vinter</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-001",
+        "compoundWord": "vinterjacka",
+        "removedPart": "vinter",
+        "answer": "jacka",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-001-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-002-cue",
+      "text": "sommarjacka … utan … sommar",
+      "aliases": [
+        "sommarjacka … utan … sommar"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-002-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sommarjacka<break time=\"450ms\"/>utan<break time=\"450ms\"/>sommar</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 224,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-002",
+        "compoundWord": "sommarjacka",
+        "removedPart": "sommar",
+        "answer": "jacka",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-002-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-002-full",
+      "text": "Vad blir kvar? … sommarjacka … utan … sommar",
+      "aliases": [
+        "Vad blir kvar? … sommarjacka … utan … sommar"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-002-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>sommarjacka<break time=\"450ms\"/>utan<break time=\"450ms\"/>sommar</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-002",
+        "compoundWord": "sommarjacka",
+        "removedPart": "sommar",
+        "answer": "jacka",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-002-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-003-cue",
+      "text": "vindjacka … utan … vind",
+      "aliases": [
+        "vindjacka … utan … vind"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-003-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vindjacka<break time=\"450ms\"/>utan<break time=\"450ms\"/>vind</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-003",
+        "compoundWord": "vindjacka",
+        "removedPart": "vind",
+        "answer": "jacka",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-003-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-003-full",
+      "text": "Vad blir kvar? … vindjacka … utan … vind",
+      "aliases": [
+        "Vad blir kvar? … vindjacka … utan … vind"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-003-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>vindjacka<break time=\"450ms\"/>utan<break time=\"450ms\"/>vind</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-003",
+        "compoundWord": "vindjacka",
+        "removedPart": "vind",
+        "answer": "jacka",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-003-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-004-cue",
+      "text": "regnbyxor … utan … regn",
+      "aliases": [
+        "regnbyxor … utan … regn"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-004-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">regnbyxor<break time=\"450ms\"/>utan<break time=\"450ms\"/>regn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-004",
+        "compoundWord": "regnbyxor",
+        "removedPart": "regn",
+        "answer": "byxor",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-004-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-004-full",
+      "text": "Vad blir kvar? … regnbyxor … utan … regn",
+      "aliases": [
+        "Vad blir kvar? … regnbyxor … utan … regn"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-004-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>regnbyxor<break time=\"450ms\"/>utan<break time=\"450ms\"/>regn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-004",
+        "compoundWord": "regnbyxor",
+        "removedPart": "regn",
+        "answer": "byxor",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-004-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-005-cue",
+      "text": "snöbyxor … utan … snö",
+      "aliases": [
+        "snöbyxor … utan … snö"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-005-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">snöbyxor<break time=\"450ms\"/>utan<break time=\"450ms\"/>snö</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 218,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-005",
+        "compoundWord": "snöbyxor",
+        "removedPart": "snö",
+        "answer": "byxor",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-005-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-005-full",
+      "text": "Vad blir kvar? … snöbyxor … utan … snö",
+      "aliases": [
+        "Vad blir kvar? … snöbyxor … utan … snö"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-005-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>snöbyxor<break time=\"450ms\"/>utan<break time=\"450ms\"/>snö</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 253,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-005",
+        "compoundWord": "snöbyxor",
+        "removedPart": "snö",
+        "answer": "byxor",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-005-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-006-cue",
+      "text": "vinterbyxor … utan … vinter",
+      "aliases": [
+        "vinterbyxor … utan … vinter"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-006-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vinterbyxor<break time=\"450ms\"/>utan<break time=\"450ms\"/>vinter</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 224,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-006",
+        "compoundWord": "vinterbyxor",
+        "removedPart": "vinter",
+        "answer": "byxor",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-006-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-006-full",
+      "text": "Vad blir kvar? … vinterbyxor … utan … vinter",
+      "aliases": [
+        "Vad blir kvar? … vinterbyxor … utan … vinter"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-006-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>vinterbyxor<break time=\"450ms\"/>utan<break time=\"450ms\"/>vinter</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-006",
+        "compoundWord": "vinterbyxor",
+        "removedPart": "vinter",
+        "answer": "byxor",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-006-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-007-cue",
+      "text": "barntröja … utan … barn",
+      "aliases": [
+        "barntröja … utan … barn"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-007-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">barntröja<break time=\"450ms\"/>utan<break time=\"450ms\"/>barn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 220,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-007",
+        "compoundWord": "barntröja",
+        "removedPart": "barn",
+        "answer": "tröja",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-007-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-007-full",
+      "text": "Vad blir kvar? … barntröja … utan … barn",
+      "aliases": [
+        "Vad blir kvar? … barntröja … utan … barn"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-007-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>barntröja<break time=\"450ms\"/>utan<break time=\"450ms\"/>barn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 255,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-007",
+        "compoundWord": "barntröja",
+        "removedPart": "barn",
+        "answer": "tröja",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-007-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-008-cue",
+      "text": "vintertröja … utan … vinter",
+      "aliases": [
+        "vintertröja … utan … vinter"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-008-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vintertröja<break time=\"450ms\"/>utan<break time=\"450ms\"/>vinter</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 224,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-008",
+        "compoundWord": "vintertröja",
+        "removedPart": "vinter",
+        "answer": "tröja",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-008-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-008-full",
+      "text": "Vad blir kvar? … vintertröja … utan … vinter",
+      "aliases": [
+        "Vad blir kvar? … vintertröja … utan … vinter"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-008-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>vintertröja<break time=\"450ms\"/>utan<break time=\"450ms\"/>vinter</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-008",
+        "compoundWord": "vintertröja",
+        "removedPart": "vinter",
+        "answer": "tröja",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-008-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-009-cue",
+      "text": "sommartröja … utan … sommar",
+      "aliases": [
+        "sommartröja … utan … sommar"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-009-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">sommartröja<break time=\"450ms\"/>utan<break time=\"450ms\"/>sommar</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 224,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-009",
+        "compoundWord": "sommartröja",
+        "removedPart": "sommar",
+        "answer": "tröja",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-009-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-009-full",
+      "text": "Vad blir kvar? … sommartröja … utan … sommar",
+      "aliases": [
+        "Vad blir kvar? … sommartröja … utan … sommar"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-009-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>sommartröja<break time=\"450ms\"/>utan<break time=\"450ms\"/>sommar</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 259,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-009",
+        "compoundWord": "sommartröja",
+        "removedPart": "sommar",
+        "answer": "tröja",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-009-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-010-cue",
+      "text": "regnstövel … utan … regn",
+      "aliases": [
+        "regnstövel … utan … regn"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-010-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">regnstövel<break time=\"450ms\"/>utan<break time=\"450ms\"/>regn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 221,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-010",
+        "compoundWord": "regnstövel",
+        "removedPart": "regn",
+        "answer": "stövel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-010-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-010-full",
+      "text": "Vad blir kvar? … regnstövel … utan … regn",
+      "aliases": [
+        "Vad blir kvar? … regnstövel … utan … regn"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-010-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>regnstövel<break time=\"450ms\"/>utan<break time=\"450ms\"/>regn</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 256,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-010",
+        "compoundWord": "regnstövel",
+        "removedPart": "regn",
+        "answer": "stövel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-010-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-011-cue",
+      "text": "gummistövel … utan … gummi",
+      "aliases": [
+        "gummistövel … utan … gummi"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-011-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">gummistövel<break time=\"450ms\"/>utan<break time=\"450ms\"/>gummi</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 223,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-011",
+        "compoundWord": "gummistövel",
+        "removedPart": "gummi",
+        "answer": "stövel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-011-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-011-full",
+      "text": "Vad blir kvar? … gummistövel … utan … gummi",
+      "aliases": [
+        "Vad blir kvar? … gummistövel … utan … gummi"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-011-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>gummistövel<break time=\"450ms\"/>utan<break time=\"450ms\"/>gummi</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 258,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-011",
+        "compoundWord": "gummistövel",
+        "removedPart": "gummi",
+        "answer": "stövel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-011-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-012-cue",
+      "text": "vinterstövel … utan … vinter",
+      "aliases": [
+        "vinterstövel … utan … vinter"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-012-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vinterstövel<break time=\"450ms\"/>utan<break time=\"450ms\"/>vinter</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 225,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-012",
+        "compoundWord": "vinterstövel",
+        "removedPart": "vinter",
+        "answer": "stövel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-012-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-012-full",
+      "text": "Vad blir kvar? … vinterstövel … utan … vinter",
+      "aliases": [
+        "Vad blir kvar? … vinterstövel … utan … vinter"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-012-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>vinterstövel<break time=\"450ms\"/>utan<break time=\"450ms\"/>vinter</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 260,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-012",
+        "compoundWord": "vinterstövel",
+        "removedPart": "vinter",
+        "answer": "stövel",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-012-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-018-cue",
+      "text": "chokladtårta … utan … choklad",
+      "aliases": [
+        "chokladtårta … utan … choklad"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-018-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">chokladtårta<break time=\"450ms\"/>utan<break time=\"450ms\"/>choklad</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 226,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-018",
+        "compoundWord": "chokladtårta",
+        "removedPart": "choklad",
+        "answer": "tårta",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-018-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-018-full",
+      "text": "Vad blir kvar? … chokladtårta … utan … choklad",
+      "aliases": [
+        "Vad blir kvar? … chokladtårta … utan … choklad"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-018-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>chokladtårta<break time=\"450ms\"/>utan<break time=\"450ms\"/>choklad</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 261,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-018",
+        "compoundWord": "chokladtårta",
+        "removedPart": "choklad",
+        "answer": "tårta",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-018-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-019-cue",
+      "text": "banantårta … utan … banan",
+      "aliases": [
+        "banantårta … utan … banan"
+      ],
+      "roles": [
+        "remove-part-cue"
+      ],
+      "file": "sv-remove-part-next50c-20261122-019-cue.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">banantårta<break time=\"450ms\"/>utan<break time=\"450ms\"/>banan</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 222,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-019",
+        "compoundWord": "banantårta",
+        "removedPart": "banan",
+        "answer": "tårta",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-019-cue.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    },
+    {
+      "id": "sv-remove-part-next50c-20261122-019-full",
+      "text": "Vad blir kvar? … banantårta … utan … banan",
+      "aliases": [
+        "Vad blir kvar? … banantårta … utan … banan"
+      ],
+      "roles": [
+        "remove-part-full"
+      ],
+      "file": "sv-remove-part-next50c-20261122-019-full.mp3",
+      "voice": "sv-SE-SofieNeural",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad blir kvar?<break time=\"450ms\"/>banantårta<break time=\"450ms\"/>utan<break time=\"450ms\"/>banan</prosody></voice></speak>",
+      "conservativeRawSsmlCodepoints": 257,
+      "status": "planned-not-generated",
+      "source": {
+        "language": "sv",
+        "mode": "removePart",
+        "sourceId": "sv-remove-part-next50c-20261122-019",
+        "compoundWord": "banantårta",
+        "removedPart": "banan",
+        "answer": "tårta",
+        "sourceMainSha": "6a64048a9219f18223b31d521441c2bb32e279c7",
+        "originalSource": "src/pages/SwedishSoundPlay.tsx",
+        "originalBlob": "ad2f8a16af839273b8fb4d79211021b3929645bb"
+      },
+      "original": {
+        "type": "browser-tts",
+        "voice": "device-selected Swedish voice",
+        "defaultRate": 0.85
+      },
+      "delivery": {
+        "operation": "add",
+        "kind": "new-file-no-existing-game-mp3",
+        "privateStagingPath": "azure/sv/remove-part/sv-remove-part-next50c-20261122-019-full.mp3",
+        "existingGameFile": null,
+        "gameReplacementPath": null,
+        "expectedPriorValue": "browser TTS; no direct replacement file",
+        "candidateSHA256": null,
+        "automaticPublication": false,
+        "rollback": "Do not stage candidate; retain original browser TTS."
+      }
+    }
+  ]
+}
