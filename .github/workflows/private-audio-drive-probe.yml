@@ -20,7 +20,7 @@ jobs:
         run: |
           set -eu
           python3 - <<'PY'
-          import os, json, urllib.request, urllib.error, re, hashlib, base64, subprocess, tempfile
+          import os, json, urllib.request, urllib.error, re, hashlib, base64, subprocess, tempfile, wave, struct, math
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs): return None
           opener=urllib.request.build_opener(NoRedirect())
@@ -60,13 +60,15 @@ jobs:
           if not ref: raise SystemExit('NO_PRIVATE_PARENT')
           parent=ref['object']['sha']
           with tempfile.TemporaryDirectory() as d:
-              p=d+'/fixture.mp3'
-              subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','sine=frequency=440:duration=1','-ac','1','-ar','44100','-b:a','64k',p],check=True)
+              p=d+'/fixture.wav'
+              with wave.open(p,'wb') as w:
+                  w.setparams((1,2,16000,0,'NONE','not compressed'))
+                  w.writeframes(b''.join(struct.pack('<h', int(1800*math.sin(2*math.pi*440*i/16000))) for i in range(16000)))
               raw=open(p,'rb').read()
           sha=hashlib.sha256(raw).hexdigest()
           blob=request(root+'/git/blobs',h,'PRIVATE_CHECKPOINT_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})
           if not blob: raise SystemExit('PRIVATE_WRITE_NOT_VERIFIED')
-          filename='TEST_ONLY-public-runner-private-checkpoint-20261217.mp3'
+          filename='TEST_ONLY-public-runner-private-checkpoint-20261217.wav'
           tree=request(root+'/git/trees',h,'PRIVATE_CHECKPOINT_TREE',{'tree':[{'path':filename,'mode':'100644','type':'blob','sha':blob['sha']}]})
           if not tree: raise SystemExit('PRIVATE_TREE_FAILED')
           commit=request(root+'/git/commits',h,'PRIVATE_CHECKPOINT_COMMIT',{'message':'TEST ONLY synthetic audio fixture, detached; no ref or private Actions trigger','tree':tree['sha'],'parents':[parent]})
