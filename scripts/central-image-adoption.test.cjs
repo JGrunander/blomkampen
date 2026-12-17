@@ -36,7 +36,7 @@ function fixture({ badHash = false, foreign = false, extraFile = false, wrongBef
       files: [{ path: target, before: previous, after: picture.sha }] }, materialEvidence: evidence };
   const pull = { state:'open', draft:true, number: 800, body:fence(manifest),
     head:{ref:'material-intake/'+id, sha:head, repo:{full_name:foreign ? 'someone/blomkampen' : repository}},
-    base:{ref:'main', sha:base, repo:{full_name:repository}} };
+    base:{ref:'main', sha:'9'.repeat(40), repo:{full_name:repository}} };
   const file = (path, sha) => ({ path, sha, type:'blob', mode:'100644' });
   const current = [file(source,picture.sha),file('docs/content-review/material-intake-approvals.json',approvals.sha)];
   const candidate = [...current,file(target,picture.sha)];

@@ -3,7 +3,7 @@
 // This small adapter grants an explicitly enabled, serialised workflow a single
 // normal PR merge; it never pushes main, bypasses branch protection or counts a deployment.
 const { createHash } = require('node:crypto');
-const { run, nextPackage } = require('./central-publication.cjs');
+const { run, nextPackage, imagePullIdentity } = require('./central-publication.cjs');
 const { adoptImagePackage } = require('./central-image-adoption.cjs');
 const { promoteApprovedImage } = require('./central-image-promotion.cjs');
 const { reconcileImageProduction,runBrowserProbe,hasImageProbe } = require('./central-image-production.cjs');
@@ -50,19 +50,30 @@ async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive
   const active = nextPackage(queue);
   requireProof(active?.id === plan.id && active.pr === pr && active.head === head &&
     active.base === base && active.state === 'queued', 'Active queue position changed');
-  if (active.materialEvidence?.some(row=>row.kind==='images')) requireProof(hasImageProbe(active),'No exact live browser probe for this image package');
+  const autoImage = active.evidence?.autoImageQa === true;
+  if (active.materialEvidence?.some(row=>row.kind==='images')) {
+    requireProof(hasImageProbe(active),'No exact live browser probe for this image package');
+    requireProof(autoImage && plan.qa?.exactImageBase === true && plan.qa?.priorityVerified === true,
+      'Actual image QA base/head proof required');
+  }
   const published = new Set(queue.packages.filter(row=>row.state==='published').map(row=>row.id));
   requireProof(Array.isArray(active.dependsOn) && active.dependsOn.every(id=>published.has(id)),
     'Dependencies are not production verified');
   if (pull.merged) return {state:'already-merged-reconcile',wroteMain:false,pr};
   requireProof(main === base && served === base && pull.number === pr && pull.state === 'open' &&
-    !pull.draft && pull.mergeable === true && pull.base?.ref === 'main' && pull.base.sha === base &&
+    !pull.draft && pull.mergeable === true && (autoImage ?
+      imagePullIdentity(pull,active,repository) && candidate.parents?.[0]?.sha === base :
+      pull.base?.ref === 'main' && pull.base.sha === base) &&
     pull.head?.sha === head && candidate.sha === head && sha(candidate.tree?.sha),
     'Main, live deployment, PR identity or mergeability changed');
   // Recheck the journal and main immediately before the only write. GitHub's
   // normal expected-head merge and existing branch rules remain authoritative.
-  const [finalMain,finalNote] = await Promise.all([readMain(),readQueue()]);
-  requireProof(finalMain === base && revision(finalNote.body) === plan.queueRevision,
+  const [finalMain,finalNote,finalPull] = await Promise.all([readMain(),readQueue(),readPr(pr)]);
+  requireProof(finalMain === base && revision(finalNote.body) === plan.queueRevision &&
+    finalPull.head?.sha === head && finalPull.state === 'open' && !finalPull.draft &&
+    finalPull.merged !== true && finalPull.mergeable === true && (autoImage ?
+      imagePullIdentity(finalPull,active,repository) && finalPull.body === pull.body :
+      finalPull.base?.ref === 'main' && finalPull.base.sha === base),
     'Concurrent change: stop before writing main');
   const merged = await merge(pr,{sha:head,merge_method:'squash'});
   requireProof(merged.merged === true && sha(merged.sha), 'GitHub did not accept the normal merge');

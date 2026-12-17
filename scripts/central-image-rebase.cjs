@@ -3,7 +3,7 @@
 // force push, no write to main, no preservation of stale QA. The two-parent
 // commit keeps the prior candidate as an ancestor so the ref is fast-forward.
 const { isDeepStrictEqual } = require('node:util');
-const { nextPackage, planFileRebase } = require('./central-publication.cjs');
+const { nextPackage, planFileRebase, imagePullIdentity } = require('./central-publication.cjs');
 const { imagePackage, parseManifest, snapshot, InvalidImagePackage } = require('./central-image-adoption.cjs');
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const fence = /```json\n([\s\S]*?)\n```/;
@@ -13,13 +13,11 @@ const jsonBody = (body, value) => body.replace(fence, () => '```json\n'+JSON.str
 const stable = ['id','owner','pr','contentIds','dependsOn','integrationManifest','materialEvidence'];
 const sameItem = (left,right) => stable.every(key=>isDeepStrictEqual(left[key],right[key]));
 function candidatePull(pull, manifest) {
-  return {...pull, body:jsonBody(pull.body,manifest), head:{...pull.head,sha:manifest.head},
-    base:{...pull.base,sha:manifest.base}};
+  return {...pull, body:jsonBody(pull.body,manifest), head:{...pull.head,sha:manifest.head}};
 }
 async function rebaseOne({read,readQueue,readMain,write,repository,pull,note,queue,main}) {
   const id=pull.head?.ref?.match(branchPattern)?.[1];
-  need(id && pull.state==='open' && !pull.merged && pull.base?.sha===main && pull.base?.ref==='main' &&
-    pull.head?.repo?.full_name===repository && pull.base?.repo?.full_name===repository,
+  need(id && sha(main) && imagePullIdentity(pull,{id,pr:pull.number,head:pull.head?.sha},repository),
     'unsafe-image-rebase-identity');
   const old=parseManifest(pull.body);
   need(old.id===id && sha(old.base) && sha(old.head),'invalid-stale-image-manifest');
@@ -44,7 +42,8 @@ async function rebaseOne({read,readQueue,readMain,write,repository,pull,note,que
     need(sameItem(existing,checked),'prior-image-mismatch');
     const [mainNow,noteNow,prNow]=await Promise.all([readMain(),readQueue(),read('/pulls/'+pull.number)]);
     need(mainNow===main && noteNow.body===note.body && noteNow.updated_at===note.updated_at &&
-      prNow.head?.sha===old.head && prNow.body===pull.body && prNow.state==='open','image-rebase-race');
+      imagePullIdentity(prNow,{id,pr:pull.number,head:old.head},repository) &&
+      prNow.body===pull.body,'image-rebase-race');
     const updated={...queue,packages:queue.packages.map(row=>row===existing?original:row)};
     nextPackage(updated);
     const body=jsonBody(note.body,updated);
@@ -96,18 +95,21 @@ async function rebaseOne({read,readQueue,readMain,write,repository,pull,note,que
   need(sameItem(original,verified),'rebased-image-delta-changed');
   const [freshMain,freshNote,freshPull]=await Promise.all([readMain(),readQueue(),read('/pulls/'+pull.number)]);
   need(freshMain===main && freshNote.body===note.body && freshNote.updated_at===note.updated_at &&
-    freshPull.state==='open' && !freshPull.merged && freshPull.head?.sha===pull.head.sha && freshPull.body===pull.body,
+    imagePullIdentity(freshPull,{id,pr:pull.number,head:pull.head.sha},repository) &&
+    freshPull.body===pull.body,
     'image-rebase-race');
   if(!recovering) {
     const ref=await write('/git/refs/heads/'+pull.head.ref,'PATCH',{sha:head,force:false});
     need(ref.object?.sha===head,'image-ref-write-recovery-required');
   }
   const current=await read('/pulls/'+pull.number);
-  need(current.head?.sha===head && current.body===pull.body && current.state==='open','image-ref-changed');
+  need(imagePullIdentity(current,{id,pr:pull.number,head},repository) &&
+    current.body===pull.body,'image-ref-changed');
   const body=jsonBody(pull.body,rebased);
   await write('/pulls/'+pull.number,'PATCH',{body});
   const saved=await read('/pulls/'+pull.number);
-  need(saved.head?.sha===head && saved.body===body,'image-manifest-write-recovery-required');
+  need(imagePullIdentity(saved,{id,pr:pull.number,head},repository) &&
+    saved.body===body,'image-manifest-write-recovery-required');
   // If previously adopted, the next run sees the updated PR body and updates
   // the existing queue row, resetting QA without a second package.
   return {state:'image-rebased-awaiting-qa',pr:pull.number,id,base,head,wroteMain:false};

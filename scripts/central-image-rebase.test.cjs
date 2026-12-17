@@ -19,7 +19,7 @@ function fixture({conflict=false,withdrawn=false,extra=false,adopted=false,inter
   const revoked=blob(JSON.stringify({version:1,approvals:[]}));
   const id='asset-intake-'+hash('sha256',JSON.stringify([material])).slice(0,32);
   const manifest={id,owner:':46',base,head:oldHead,state:'awaiting_qa',contentIds:['images:shared:airplane'],dependsOn:[],integrationManifest:{kind:'file-delta',files:[{path:target,before:old.sha,after:pic.sha}]},materialEvidence:[material]};
-  const pull={number:769,state:'open',draft:true,merged:false,body:'Description\n'+fence(manifest),head:{sha:oldHead,ref:'material-intake/'+id,repo:{full_name:repository}},base:{sha:main,ref:'main',repo:{full_name:repository}}};
+  const pull={number:769,state:'open',draft:true,merged:false,body:'Description\n'+fence(manifest),head:{sha:oldHead,ref:'material-intake/'+id,repo:{full_name:repository}},base:{sha:base,ref:'main',repo:{full_name:repository}}};
   const prior=[file(source,pic.sha),file(target,old.sha),file(approval,reg.sha)];
   const candidate=prior.map(row=>row.path===target?file(target,pic.sha):row);
   const current=[...prior.filter(row=>row.path!==target&&row.path!==approval),file(target,conflict?H('c'):old.sha),file(approval,withdrawn?revoked.sha:reg.sha),file('src/index.css',H('9'))];
@@ -66,4 +66,12 @@ for(const option of ['conflict','withdrawn','extra','full','wrongParent'])test('
 });
 test('fails closed if a newer main appeared between planning and ref update',async()=>{
   const f=fixture();let n=0;f.input.readMain=async()=>++n===1?f.main:H('a');await assert.rejects(rebaseApprovedImage(f.input),/race/);assert.equal(f.pull.head.sha,f.oldHead);
+});
+
+test('stale base metadata does not permit a foreign base repository or retargeted PR',async()=>{
+  for(const change of [{repo:{full_name:'foreign/blomkampen'}},{ref:'other'}]){
+    const f=fixture();Object.assign(f.pull.base,change);
+    const r=await rebaseApprovedImage(f.input);assert.equal(r.state,'no-image-rebase');
+    assert.equal(f.calls.length,0);assert.equal(f.pull.head.sha,f.oldHead);
+  }
 });
