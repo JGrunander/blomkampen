@@ -1660,13 +1660,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           {!smallScreen && sizePanel}
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-[100] pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} justify-center items-center gap-1.5 sm:gap-3`} initial={{
-          opacity: 0
-        }} animate={{
-          opacity: 1
-        }} transition={{
-          delay: 0.2
-        }}>
+        <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-[100] pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} justify-center items-center gap-1.5 sm:gap-3`} initial={false} animate={{ opacity: 1 }}>
               {!hasCustomWords && !signFilter && !soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} disabled={!allowLanguageChange} available={assignmentLanguages} icelandic={pilotWordChoice} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value, value === 'sv' && icelandicClue ? 'sv-is' : null); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
               {(!isPupilAssignment || isSharedSound) && soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} disabled={!allowLanguageChange} available={assignmentLanguages} onLanguageChange={value => {
                 setMobileGameSettingsOpen(false);
