@@ -53,7 +53,8 @@ jobs:
           PY
 
       - name: Synthetic receiver transport probe (no production)
-        if: github.event_name == 'push' && github.event.head_commit.message == 'QA: one-off synthetic ElevenLabs receiver probe 20261217-0308 (zero synthesis)'
+        if: >-
+          github.event_name == 'push' && github.event.head_commit.message == 'QA: one-off synthetic ElevenLabs receiver probe 20261217-0308 (zero synthesis)'
         shell: bash
         run: |
           set -euo pipefail
@@ -72,7 +73,8 @@ jobs:
           cat fixture.sha256 fixture.cms.sha256
           rm fixture.zip receiver.crt
       - name: Upload encrypted synthetic probe only
-        if: github.event_name == 'push' && github.event.head_commit.message == 'QA: one-off synthetic ElevenLabs receiver probe 20261217-0308 (zero synthesis)'
+        if: >-
+          github.event_name == 'push' && github.event.head_commit.message == 'QA: one-off synthetic ElevenLabs receiver probe 20261217-0308 (zero synthesis)'
         uses: actions/upload-artifact@v4
         with:
           name: elevenlabs-synthetic-receiver-20261217-0308
