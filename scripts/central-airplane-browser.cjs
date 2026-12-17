@@ -29,13 +29,17 @@ async function prove({merge,expected}){
       if(await settings.getAttribute('aria-expanded')!=='true')await settings.click();
       await page.locator('[data-game-settings-overlay]').getByRole('button',{name:'Välj träning',exact:true}).click();
       await page.getByRole('dialog').locator('[data-practice-mode="compounds"]').click();
-      const card=sound.getByRole('button',{name:/^flygplan$/i});
+      // Guided compounds intentionally conceal answer names before solving. Locate the rendered asset, not the hidden answer name.
+      const card=sound.locator('.sound-play-picture-card').filter({has:page.locator('.sound-play-picture-art img[src*="/spraklekar-airplane"]')});
       const next=sound.getByRole('button',{name:'Nästa',exact:true});
       // This target is in the reviewed guided compounds bank, not a fake test fixture.
       // Bound the search and fail rather than claiming success for a downloaded file.
       let found=false;
-      for(let i=0;i<80;i++){
+      const count=Number(await sound.getAttribute('data-round-count'));
+      if(!Number.isSafeInteger(count)||count<=0||count>80)throw Error('Unexpected compounds deck size');
+      for(let i=0;i<count;i++){
         await expect(sound).toHaveAttribute('data-round-index',String(i));
+        if(await card.count()>1)throw Error('Ambiguous airplane card');
         if(await card.isVisible()){
           const img=card.locator('.sound-play-picture-art img');
           await expect(img).toBeVisible();
@@ -48,10 +52,11 @@ async function prove({merge,expected}){
           if(actual!==expected)throw Error('Live image differs from approved source');
           await card.click();
           await expect(sound.getByText('Rätt!',{exact:true})).toBeVisible();
+          await expect(card).toHaveAccessibleName(/^flygplan, rätt svar$/i);
           probes.push({route,commit:merge,id:'airplane',sha256:actual,src,visible:true,answeredCorrectly:true});
           found=true;break;
         }
-        await next.click();
+        if(i+1<count)await next.click();
       }
       if(!found)throw Error('Flygplan not reached in normal practice on '+route);
       await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});

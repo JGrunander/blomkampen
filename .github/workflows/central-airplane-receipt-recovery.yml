@@ -1,0 +1,26 @@
+name: Central airplane pilot - read-only receipt recovery
+on:
+  push:
+    branches: [test/central-airplane-receipt-20261218]
+    paths:
+      - '.github/workflows/central-airplane-receipt-recovery.yml'
+      - 'scripts/central-airplane-browser.cjs'
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: npm ci --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Prove exact already deployed image on both real routes
+        run: |
+          set -euo pipefail
+          node scripts/central-airplane-browser.cjs '{"merge":"06376e9397229d4f6ed9d0c23382ba3c6b696ecc","expected":"56878435e9462f0b1063446320871cb69f0776eae99ec88b7447f3f7039f4386"}' | tee airplane-receipt.json
+          node -e 'const p=require("./airplane-receipt.json"); const {validImageReceipt}=require("./scripts/central-image-production.cjs"); const item={pr:769,head:"137d165b5a70dcc39e28f4610a5f45125628d222",contentIds:["images:shared:airplane"],materialEvidence:[{id:"airplane",kind:"images",scope:"shared",target:"src/assets/bornholmslek/bildbank/spraklekar-airplane.webp",sha256:"56878435e9462f0b1063446320871cb69f0776eae99ec88b7447f3f7039f4386"}],production:{...p,kind:"image-browser-production",pr:769,head:"137d165b5a70dcc39e28f4610a5f45125628d222",merge:"06376e9397229d4f6ed9d0c23382ba3c6b696ecc",runId:Number(process.env.GITHUB_RUN_ID),contentIds:["images:shared:airplane"]}}; if(!validImageReceipt(item)) throw Error("Receipt invalid");console.log(JSON.stringify(item.production))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: central-airplane-read-only-receipt
+          path: airplane-receipt.json
