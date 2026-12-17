@@ -1,5 +1,6 @@
-name: ElevenLabs synthetic CMS receiver bridge (zero synthesis)
+name: ElevenLabs subscription preflight (read only)
 on:
+  workflow_dispatch:
   push:
     branches: [audio/elevenlabs-commercial-preview]
     paths: ['.github/workflows/elevenlabs-commercial-preview.yml']
@@ -9,62 +10,48 @@ concurrency:
   group: elevenlabs-commercial-preview
   cancel-in-progress: false
 jobs:
-  synthetic:
-    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/audio/elevenlabs-commercial-preview' && github.event.head_commit.message == 'QA synthetic CMS receiver bridge 20261217'
+  quota:
+    if: github.ref == 'refs/heads/audio/elevenlabs-commercial-preview'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Synthetic random ZIP only, no keys or audio or external API calls
+      - name: Read current subscription without generating any sound
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         shell: bash
         run: |
           set -euo pipefail
+          test -n "$ELEVENLABS_API_KEY" || { echo "::error::API key unavailable"; exit 1; }
           umask 077
-          mkdir -p "$RUNNER_TEMP/sfx-qa"
-          cd "$RUNNER_TEMP/sfx-qa"
-          cat > cert.pem <<'PEM'
-          -----BEGIN CERTIFICATE-----
-          MIIDQTCCAimgAwIBAgIUIx2St5egom8Folc9mhi4NjYdXkowDQYJKoZIhvcNAQEL
-          BQAwMDEuMCwGA1UEAwwlQmxvbWthbXBlbiBzeW50aGV0aWMgcmVjZWl2ZXIgUUEg
-          b25seTAeFw0yNjEyMTcwNDEyMTVaFw0yNjEyMTgwNDEyMTVaMDAxLjAsBgNVBAMM
-          JUJsb21rYW1wZW4gc3ludGhldGljIHJlY2VpdmVyIFFBIG9ubHkwggEiMA0GCSqG
-          SIb3DQEBAQUAA4IBDwAwggEKAoIBAQC+Zb+ICak1rI49YoGR622c5Wt2yur5Kgm5
-          NuHuAoUGbQIugCyeauOQrs0rUadLm8giIs5ZcMfJGFkVYIxvvOigkSkZIdxcmg0m
-          G4MJEPRDr1pAKU2/qa7eJG1a/tuN8CYDgpb1ujVQjohGRWQ024FXqx7agLViy/ku
-          86UavNZnQpQvEP8cktFKo4vpvpAEZm1BCjkdO4WuXpEvBNgGKMF5Cw/Txjn/vc3j
-          dFzynjRb9rZJeIyyvnR3JRbmHi7eOkKnc0N0rz2Zgi/kgGqc9CxlhnK8AKW/KRaW
-          0ZI4LpdU6UV5bmzoL0dl0rFkClSYDZ4+2pHoOH0Ti0R36wqURBElAgMBAAGjUzBR
-          MB0GA1UdDgQWBBSF4jFdtR+37cU6lK0adg0j72t/VTAfBgNVHSMEGDAWgBSF4jFd
-          tR+37cU6lK0adg0j72t/VTAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUA
-          A4IBAQAvSXmRofJcp7+fmiTTl5JZYIh8L+vKT9N66xL6QlN+8pBahSKUc4bge2qo
-          7oL/Vd0aaaTDymSQbuSxwptGJgyTH1CwxnR2sKg04yHWjjh/mKGVaWwQmOkvrJD1
-          8TGC9QEGevpadrXTGdGuh5R+QIw+UyBo7wzSsDnh8Co6ff3o5HG52GO8a38JFi5D
-          s159Z7tHMC+IZBpKQmTgX8XmIDogqd8D+Tum1/XUPnK0ViQw06bi2V2WHo2pxrET
-          78Piaot2BXvOtyiuisnroF5yqnsaoOIef+DsU9Ie0U2j/Sn47KDlvURXQbVLnmak
-          SjQa8q0muDK6wbz3AV5ds59TEauA
-          -----END CERTIFICATE-----
-          PEM
-          python - <<'PY'
-          import zipfile,os
-          with zipfile.ZipFile("fixture.zip","w",compression=zipfile.ZIP_STORED) as z:
-              z.writestr("synthetic-no-audio.bin",os.urandom(600000))
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          status=$(curl --silent --show-error --max-time 25 --output "$tmp" --write-out '%{http_code}' -H "xi-api-key: $ELEVENLABS_API_KEY" https://api.elevenlabs.io/v1/user/subscription)
+          if [ "$status" != 200 ]; then
+            echo "::error::Subscription read returned HTTP $status; no generation"
+            exit 1
+          fi
+          python - "$tmp" <<'PY'
+          import json, sys, datetime, decimal
+          s=json.load(open(sys.argv[1]))
+          used=s.get("character_count")
+          limit=s.get("character_limit")
+          extension=s.get("max_credit_limit_extension")
+          tier=s.get("tier")
+          status=s.get("status")
+          try:
+              overage=decimal.Decimal(str(s["current_overage"]["amount"]))
+              zero_overage=overage.is_finite() and overage==0
+          except (KeyError, TypeError, decimal.InvalidOperation):
+              zero_overage=False
+          valid_counts=type(used) is int and type(limit) is int and 0<=used<=limit
+          remaining=limit-used if valid_counts else None
+          approved=tier=="starter" and status=="active" and type(extension) is int and extension==0 and zero_overage and valid_counts
+          safe={"checked_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"tier":tier,"status":status,"used":used,"limit":limit,"remaining":remaining,"max_credit_limit_extension":extension,"current_overage_zero":zero_overage,"next_reset_unix":s.get("next_character_count_reset_unix"),"subscription_gate_pass":approved,"generation_calls":0,"note":"Read-only. Recheck before any generation; no authorization to distribute standalone audio."}
+          print(json.dumps(safe,ensure_ascii=True))
+          if not approved:
+              sys.exit("Subscription gate blocked; no generation")
           PY
-          openssl cms -encrypt -binary -aes256 -in fixture.zip -outform DER -out fixture.cms cert.pem
-          sha256sum fixture.zip > fixture.sha256
-          sha256sum fixture.cms > fixture.cms.sha256
-          cat fixture.sha256 fixture.cms.sha256
-          python - <<'PY'
-          import base64
-          b=base64.b64encode(open("fixture.cms","rb").read()).decode()
-          print("CMS_LENGTH="+str(len(b)))
-          for i in range(0,len(b),4096):
-              print("CMS_CHUNK="+str(i//4096)+":"+b[i:i+4096])
-          PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: elevenlabs-synthetic-bridge-20261217
-          path: |
-            ${{ runner.temp }}/sfx-qa/fixture.cms
-            ${{ runner.temp }}/sfx-qa/fixture.sha256
-            ${{ runner.temp }}/sfx-qa/fixture.cms.sha256
-          retention-days: 1
-          if-no-files-found: error
+
+# Read-only subscription recheck 2026-12-16 04:06 CET; no generation.
+
+# Read-only recheck 2026-12-16 11:57 CET; zero synthesis.
