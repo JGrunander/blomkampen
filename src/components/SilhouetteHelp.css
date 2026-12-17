@@ -64,3 +64,7 @@
   .silhouette-help__icon { width: 2rem; height: 2rem; }
   .silhouette-help__icon svg { width: 1.4rem; height: 1.4rem; }
 }
+
+.silhouette-help { position: relative; }
+.silhouette-help__dismiss { position: absolute; top: -.35rem; right: -.35rem; z-index: 1; width: 1.65rem; height: 1.65rem; display: grid; place-items: center; border: 1px solid #a855f7; border-radius: 50%; background: #fff; color: #581c87; cursor: pointer; }
+.silhouette-help__dismiss:focus-visible { outline: 3px solid #7c3aed; outline-offset: 2px; }
