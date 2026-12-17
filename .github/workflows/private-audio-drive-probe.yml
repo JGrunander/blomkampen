@@ -1,75 +1,168 @@
-name: Manual maximum audio block - fresh cost-free gate
+name: Manual max audio block 1
 on:
   push:
     branches: [test/private-audio-drive-probe-20261217]
 permissions:
   contents: read
 jobs:
-  probe:
-    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL MAX AUDIO GATE 20261217'
+  azure:
+    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL MAX AUDIO BLOCK 1 20261217'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     env:
       AZURE_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-      ELEVEN_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
     steps:
-      - name: Zero synthesis - private synthetic WAV checkpoint
+      - name: Reserved azure items, one private checkpoint per attempt
         shell: bash
         run: |
           set -eu
           python3 - <<'PY'
-          import os, json, urllib.request, urllib.error, re, hashlib, base64, subprocess, tempfile, wave, struct, math
+          import os, json, urllib.request, urllib.error, re, hashlib, base64
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs): return None
           opener=urllib.request.build_opener(NoRedirect())
-          def request(url, headers, label, obj=None):
+          def request(url,headers,label,obj=None):
               data=None if obj is None else json.dumps(obj).encode()
-              req=urllib.request.Request(url, data=data, headers=headers, method='GET' if obj is None else 'POST')
+              req=urllib.request.Request(url,data=data,headers=headers,method='GET' if obj is None else 'POST')
               try:
-                  with opener.open(req,timeout=18) as res:
+                  with opener.open(req,timeout=25) as res:
                       result=json.load(res)
-                      print(label, 'HTTP', res.status, flush=True)
+                      print(label,'HTTP',res.status,flush=True)
                       return result
               except urllib.error.HTTPError as e:
                   print(label,'HTTP',e.code,flush=True)
               except Exception:
                   print(label,'request failed',flush=True)
-              return None
-          region=os.environ.get('AZURE_REGION','').strip()
-          az=os.environ.get('AZURE_KEY','')
-          if not az or not re.fullmatch(r'[a-z0-9]{2,30}',region): raise SystemExit('AZURE_CONFIG_MISSING')
-          voices=request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/voices/list',{'Ocp-Apim-Subscription-Key':az},'AZURE_VOICES')
-          print('SOFIE_AVAILABLE',bool(isinstance(voices,list) and any(x.get('ShortName')=='sv-SE-SofieNeural' for x in voices)),flush=True)
-          el=os.environ.get('ELEVEN_KEY','')
-          if not el: raise SystemExit('ELEVEN_KEY_MISSING')
-          sub=request('https://api.elevenlabs.io/v1/user/subscription',{'xi-api-key':el,'Accept':'application/json'},'ELEVEN_SUBSCRIPTION')
-          if not isinstance(sub,dict): raise SystemExit('SUBSCRIPTION_CHECK_FAILED')
-          used=sub.get('character_count'); limit=sub.get('character_limit'); ext=sub.get('max_credit_limit_extension',sub.get('max_character_limit_extension')); over=str((sub.get('current_overage') or {}).get('amount','unknown'))
-          print('ELEVEN_GATE',json.dumps({'starter':sub.get('tier')=='starter','active':sub.get('status')=='active','used':used,'limit':limit,'extension_zero':ext==0,'overage_zero':over in ('0','0.0','0.00')}),flush=True)
+              raise SystemExit(label+'_FAILED_NO_RETRY')
           token=os.environ.get('CHECKPOINT_TOKEN','')
           if not token: raise SystemExit('CHECKPOINT_TOKEN_MISSING')
           root='https://api.github.com/repos/JGrunander/blomkampen-audio'
           h={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}
           repo=request(root,h,'PRIVATE_REPO')
-          if not repo or repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
-          ref=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')
-          if not ref: raise SystemExit('NO_PRIVATE_PARENT')
-          import io
-          buf=io.BytesIO()
-          with wave.open(buf,'wb') as w:
-              w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
-              w.writeframes(b''.join(struct.pack('<h', int(500*math.sin(2*math.pi*463*i/16000))) for i in range(16000)))
-          raw=buf.getvalue()
-          blob=request(root+'/git/blobs',h,'PRIVATE_TEST_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})
-          if not blob: raise SystemExit('PRIVATE_WRITE_FAILED')
-          path='test-only/manual-max-audio-gate-20261217.wav'
-          tree=request(root+'/git/trees',h,'PRIVATE_TEST_TREE',{'tree':[{'path':path,'mode':'100644','type':'blob','sha':blob['sha']}]})
-          if not tree: raise SystemExit('PRIVATE_TREE_FAILED')
-          commit=request(root+'/git/commits',h,'PRIVATE_TEST_COMMIT',{'message':'Cost-free synthetic transport test; detached no ref','tree':tree['sha'],'parents':[ref['object']['sha']]})
-          if not commit: raise SystemExit('PRIVATE_COMMIT_FAILED')
-          read=request(root+'/git/blobs/'+blob['sha'],h,'PRIVATE_TEST_READBACK')
-          if not read or base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
-          print('SYNTHETIC_PROBE',json.dumps({'commit':commit['sha'],'path':path,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'synthesis_calls':0,'ref_created':False}),flush=True)
+          if repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
+          parent=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')['object']['sha']
+          def ensure_absent(path):
+              try:
+                  with opener.open(urllib.request.Request(root+'/contents/'+path+'?ref=main',headers=h),timeout=18): raise SystemExit('DUPLICATE_EXISTS')
+              except urllib.error.HTTPError as e:
+                  if e.code!=404: raise SystemExit('DEDUP_CHECK_FAILED')
+          def checkpoint(row,raw,producer):
+              if not (1000<len(raw)<1000000 and (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224))): raise SystemExit('INVALID_MP3_NO_RETRY')
+              sha=hashlib.sha256(raw).hexdigest()
+              a=request(root+'/git/blobs',h,'PRIVATE_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})['sha']
+              tree=request(root+'/git/trees',h,'PRIVATE_TREE',{'tree':[{'path':row['path'],'mode':'100644','type':'blob','sha':a}]})['sha']
+              commit=request(root+'/git/commits',h,'PRIVATE_COMMIT',{'message':'Manual reserved '+producer+' candidate '+row['id']+'; detached no ref','tree':tree,'parents':[parent]})['sha']
+              read=request(root+'/git/blobs/'+a,h,'PRIVATE_READBACK')
+              if base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
+              print('CANDIDATE_RECEIPT',json.dumps({'id':row['id'],'producer':producer,'path':row['path'],'commit':commit,'bytes':len(raw),'sha256':sha,'generation_calls':1,'private_readback':True}),flush=True)
+          def synth(req,id):
+              print('ATTEMPT_ID',id,flush=True)
+              try:
+                  with opener.open(req,timeout=60) as res:
+                      raw=res.read(1000001)
+                      print('SYNTHESIS_HTTP',id,res.status,flush=True)
+                      if res.status!=200: raise SystemExit('SYNTHESIS_NOT_200_NO_RETRY')
+                      return raw
+              except urllib.error.HTTPError as e:
+                  print('SYNTHESIS_HTTP',id,e.code,flush=True)
+                  raise SystemExit('SYNTHESIS_FAILED_NO_RETRY')
+              except Exception: raise SystemExit('SYNTHESIS_UNCERTAIN_NO_RETRY')
+          rows=json.loads("[{\"id\":\"sv-odd-onset-016-perm-02-full\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-02-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>val<break time=\\\"450ms\\\"/>räv<break time=\\\"450ms\\\"/>vattenmelon</prosody></voice></speak>\",\"chars\":266},{\"id\":\"sv-odd-onset-016-perm-03-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-03-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">vattenmelon<break time=\\\"450ms\\\"/>val<break time=\\\"450ms\\\"/>räv</prosody></voice></speak>\",\"chars\":220},{\"id\":\"sv-odd-onset-016-perm-03-full\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-03-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>vattenmelon<break time=\\\"450ms\\\"/>val<break time=\\\"450ms\\\"/>räv</prosody></voice></speak>\",\"chars\":266},{\"id\":\"sv-odd-onset-016-perm-04-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-04-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">vattenmelon<break time=\\\"450ms\\\"/>räv<break time=\\\"450ms\\\"/>val</prosody></voice></speak>\",\"chars\":220},{\"id\":\"sv-odd-onset-016-perm-04-full\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-04-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>vattenmelon<break time=\\\"450ms\\\"/>räv<break time=\\\"450ms\\\"/>val</prosody></voice></speak>\",\"chars\":266},{\"id\":\"sv-odd-onset-016-perm-05-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-05-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">räv<break time=\\\"450ms\\\"/>val<break time=\\\"450ms\\\"/>vattenmelon</prosody></voice></speak>\",\"chars\":220},{\"id\":\"sv-odd-onset-016-perm-05-full\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-05-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>räv<break time=\\\"450ms\\\"/>val<break time=\\\"450ms\\\"/>vattenmelon</prosody></voice></speak>\",\"chars\":266},{\"id\":\"sv-odd-onset-016-perm-06-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-06-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">räv<break time=\\\"450ms\\\"/>vattenmelon<break time=\\\"450ms\\\"/>val</prosody></voice></speak>\",\"chars\":220},{\"id\":\"sv-odd-onset-016-perm-06-full\",\"path\":\"azure/sv/odd-onset/sv-odd-onset-016-perm-06-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>räv<break time=\\\"450ms\\\"/>vattenmelon<break time=\\\"450ms\\\"/>val</prosody></voice></speak>\",\"chars\":266},{\"id\":\"sv-odd-20261123-001-perm-01-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-01-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">sol<break time=\\\"450ms\\\"/>katt<break time=\\\"450ms\\\"/>korg</prosody></voice></speak>\",\"chars\":214},{\"id\":\"sv-odd-20261123-001-perm-01-full\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-01-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>sol<break time=\\\"450ms\\\"/>katt<break time=\\\"450ms\\\"/>korg</prosody></voice></speak>\",\"chars\":260},{\"id\":\"sv-odd-20261123-001-perm-02-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-02-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">sol<break time=\\\"450ms\\\"/>korg<break time=\\\"450ms\\\"/>katt</prosody></voice></speak>\",\"chars\":214},{\"id\":\"sv-odd-20261123-001-perm-02-full\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-02-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>sol<break time=\\\"450ms\\\"/>korg<break time=\\\"450ms\\\"/>katt</prosody></voice></speak>\",\"chars\":260},{\"id\":\"sv-odd-20261123-001-perm-03-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-03-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">katt<break time=\\\"450ms\\\"/>sol<break time=\\\"450ms\\\"/>korg</prosody></voice></speak>\",\"chars\":214},{\"id\":\"sv-odd-20261123-001-perm-03-full\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-03-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>katt<break time=\\\"450ms\\\"/>sol<break time=\\\"450ms\\\"/>korg</prosody></voice></speak>\",\"chars\":260},{\"id\":\"sv-odd-20261123-001-perm-04-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-04-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">katt<break time=\\\"450ms\\\"/>korg<break time=\\\"450ms\\\"/>sol</prosody></voice></speak>\",\"chars\":214},{\"id\":\"sv-odd-20261123-001-perm-04-full\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-04-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>katt<break time=\\\"450ms\\\"/>korg<break time=\\\"450ms\\\"/>sol</prosody></voice></speak>\",\"chars\":260},{\"id\":\"sv-odd-20261123-001-perm-05-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-05-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">korg<break time=\\\"450ms\\\"/>sol<break time=\\\"450ms\\\"/>katt</prosody></voice></speak>\",\"chars\":214},{\"id\":\"sv-odd-20261123-001-perm-05-full\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-05-full.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">Vilket börjar annorlunda?<break time=\\\"450ms\\\"/>korg<break time=\\\"450ms\\\"/>sol<break time=\\\"450ms\\\"/>katt</prosody></voice></speak>\",\"chars\":260},{\"id\":\"sv-odd-20261123-001-perm-06-cue\",\"path\":\"azure/sv/odd-onset/sv-odd-20261123-001-perm-06-cue.mp3\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"sv-SE\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"sv-SE-SofieNeural\\\"><prosody rate=\\\"-10%\\\">korg<break time=\\\"450ms\\\"/>katt<break time=\\\"450ms\\\"/>sol</prosody></voice></speak>\",\"chars\":214}]")
+          assert len(rows)==20 and len(set(x['id'] for x in rows))==len(rows)
+          assert sum(x['chars'] for x in rows)==4794 and all(len(x['ssml'])==x['chars'] for x in rows)
+          region=os.environ.get('AZURE_REGION','').strip()
+          key=os.environ.get('AZURE_KEY','')
+          if not key or not re.fullmatch(r'[a-z0-9]{2,30}',region): raise SystemExit('AZURE_CONFIG_MISSING')
+          voices=request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/voices/list',{'Ocp-Apim-Subscription-Key':key},'AZURE_VOICES')
+          if not isinstance(voices,list) or not any(x.get('ShortName')=='sv-SE-SofieNeural' for x in voices): raise SystemExit('SOFIE_UNAVAILABLE')
+          for row in rows:
+              ensure_absent(row['path'])
+              req=urllib.request.Request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1',data=row['ssml'].encode(),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-96kbitrate-mono-mp3','User-Agent':'Blomkampen'},method='POST')
+              raw=synth(req,row['id'])
+              checkpoint(row,raw,'Azure')
+          
+          PY
+  eleven:
+    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL MAX AUDIO BLOCK 1 20261217'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ELEVEN_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
+    steps:
+      - name: Reserved eleven items, one private checkpoint per attempt
+        shell: bash
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, re, hashlib, base64
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def request(url,headers,label,obj=None):
+              data=None if obj is None else json.dumps(obj).encode()
+              req=urllib.request.Request(url,data=data,headers=headers,method='GET' if obj is None else 'POST')
+              try:
+                  with opener.open(req,timeout=25) as res:
+                      result=json.load(res)
+                      print(label,'HTTP',res.status,flush=True)
+                      return result
+              except urllib.error.HTTPError as e:
+                  print(label,'HTTP',e.code,flush=True)
+              except Exception:
+                  print(label,'request failed',flush=True)
+              raise SystemExit(label+'_FAILED_NO_RETRY')
+          token=os.environ.get('CHECKPOINT_TOKEN','')
+          if not token: raise SystemExit('CHECKPOINT_TOKEN_MISSING')
+          root='https://api.github.com/repos/JGrunander/blomkampen-audio'
+          h={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}
+          repo=request(root,h,'PRIVATE_REPO')
+          if repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
+          parent=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')['object']['sha']
+          def ensure_absent(path):
+              try:
+                  with opener.open(urllib.request.Request(root+'/contents/'+path+'?ref=main',headers=h),timeout=18): raise SystemExit('DUPLICATE_EXISTS')
+              except urllib.error.HTTPError as e:
+                  if e.code!=404: raise SystemExit('DEDUP_CHECK_FAILED')
+          def checkpoint(row,raw,producer):
+              if not (1000<len(raw)<1000000 and (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224))): raise SystemExit('INVALID_MP3_NO_RETRY')
+              sha=hashlib.sha256(raw).hexdigest()
+              a=request(root+'/git/blobs',h,'PRIVATE_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})['sha']
+              tree=request(root+'/git/trees',h,'PRIVATE_TREE',{'tree':[{'path':row['path'],'mode':'100644','type':'blob','sha':a}]})['sha']
+              commit=request(root+'/git/commits',h,'PRIVATE_COMMIT',{'message':'Manual reserved '+producer+' candidate '+row['id']+'; detached no ref','tree':tree,'parents':[parent]})['sha']
+              read=request(root+'/git/blobs/'+a,h,'PRIVATE_READBACK')
+              if base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
+              print('CANDIDATE_RECEIPT',json.dumps({'id':row['id'],'producer':producer,'path':row['path'],'commit':commit,'bytes':len(raw),'sha256':sha,'generation_calls':1,'private_readback':True}),flush=True)
+          def synth(req,id):
+              print('ATTEMPT_ID',id,flush=True)
+              try:
+                  with opener.open(req,timeout=60) as res:
+                      raw=res.read(1000001)
+                      print('SYNTHESIS_HTTP',id,res.status,flush=True)
+                      if res.status!=200: raise SystemExit('SYNTHESIS_NOT_200_NO_RETRY')
+                      return raw
+              except urllib.error.HTTPError as e:
+                  print('SYNTHESIS_HTTP',id,e.code,flush=True)
+                  raise SystemExit('SYNTHESIS_FAILED_NO_RETRY')
+              except Exception: raise SystemExit('SYNTHESIS_UNCERTAIN_NO_RETRY')
+          rows=json.loads("[{\"id\":\"truck\",\"path\":\"elevenlabs/sv/truck.mp3\",\"prompt\":\"A rounded heavy truck engine moving slowly, no horn or revving. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"boat\",\"path\":\"elevenlabs/sv/boat.mp3\",\"prompt\":\"A small motorboat's steady gentle engine on water, no strong waves. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"snow_footsteps\",\"path\":\"elevenlabs/sv/snow_footsteps.mp3\",\"prompt\":\"Several recognizable soft crunching footsteps in fresh snow. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"fire\",\"path\":\"elevenlabs/sv/fire.mp3\",\"prompt\":\"A few natural gentle wood fire crackles, no explosive pops. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"water_drops\",\"path\":\"elevenlabs/sv/water_drops.mp3\",\"prompt\":\"Three or four distinct soft water drops into a sink or small pool, no flowing stream. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"harmonica\",\"path\":\"elevenlabs/sv/harmonica.mp3\",\"prompt\":\"Two or three warm recognizable acoustic harmonica notes without accompaniment. Original notes only, no tune. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"xylophone\",\"path\":\"elevenlabs/sv/xylophone.mp3\",\"prompt\":\"Three mellow wooden xylophone notes, rounded mallet attacks, no piercing metal. Original notes only, no tune. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"tambourine\",\"path\":\"elevenlabs/sv/tambourine.mp3\",\"prompt\":\"Several gentle natural tambourine shakes and taps, soft jingles. Original notes only, no tune. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"ukulele\",\"path\":\"elevenlabs/sv/ukulele.mp3\",\"prompt\":\"Two or three soft bright warm ukulele strums, no accompaniment. Original notes only, no tune. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"children_laughing\",\"path\":\"elevenlabs/sv/children_laughing.mp3\",\"prompt\":\"A brief natural cheerful childlike giggle, no words or shouting. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"blocks\",\"path\":\"elevenlabs/sv/blocks.mp3\",\"prompt\":\"Several gentle wooden building blocks being placed and stacked, distinct soft wooden taps. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"book_pages\",\"path\":\"elevenlabs/sv/book_pages.mp3\",\"prompt\":\"Two or three gentle clearly recognizable book pages being turned. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"pencil_writing\",\"path\":\"elevenlabs/sv/pencil_writing.mp3\",\"prompt\":\"Soft but audible pencil strokes writing on paper, no speech. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"chalkboard\",\"path\":\"elevenlabs/sv/chalkboard.mp3\",\"prompt\":\"Several natural soft chalk strokes on a board, absolutely no squeaking. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"},{\"id\":\"football_kick\",\"path\":\"elevenlabs/sv/football_kick.mp3\",\"prompt\":\"One or two soft natural kicks against a football on grass, no cheering. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds.\"}]")
+          assert len(rows)==15 and len(set(x['id'] for x in rows))==len(rows) and all(len(x['prompt'])<=450 for x in rows)
+          key=os.environ.get('ELEVEN_KEY','')
+          if not key: raise SystemExit('ELEVEN_KEY_MISSING')
+          eh={'xi-api-key':key,'Accept':'application/json'}
+          for row in rows:
+              ensure_absent(row['path'])
+              s=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_SUBSCRIPTION')
+              used=s.get('character_count'); limit=s.get('character_limit'); ext=s.get('max_credit_limit_extension',s.get('max_character_limit_extension')); over=str((s.get('current_overage') or {}).get('amount','unknown'))
+              if not (s.get('tier')=='starter' and s.get('status')=='active' and isinstance(used,int) and isinstance(limit,int) and limit-used>=1000 and ext==0 and over in ('0','0.0','0.00')): raise SystemExit('COST_GATE_CLOSED')
+              print('STARTER_GATE',row['id'],used,limit,flush=True)
+              data=json.dumps({'text':row['prompt'],'duration_seconds':3,'prompt_influence':0.3,'model_id':'eleven_text_to_sound_v3'}).encode()
+              req=urllib.request.Request('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128',data=data,headers={'xi-api-key':key,'Content-Type':'application/json','Accept':'audio/mpeg'},method='POST')
+              raw=synth(req,row['id'])
+              checkpoint(row,raw,'ElevenLabs')
+          s=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_AFTER')
+          print('ELEVEN_FINAL_COUNT',s.get('character_count'),s.get('character_limit'),flush=True)
+          
           PY
