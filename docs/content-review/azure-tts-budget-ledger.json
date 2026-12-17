@@ -2194,9 +2194,9 @@
       "revisionIds": [],
       "reservedCodepoints": 23052,
       "reservedSEK": 23.052,
-      "state": "partially-produced-1-private-verified-95-reserved-not-started",
+      "state": "partially-produced-2-private-verified-94-reserved-not-started",
       "actualBilledSEK": null,
-      "notes": "Independent new Sofie odd-onset prompts, full prior-manifest dedup and source validation before any synthesis. Existing CMS v2 recipient; auditory QA pending. No retry. 17/12: one existing reserved cue produced once via public Actions/private detached checkpoint/owner-only Drive, actual billing unknown; no extra reserve, 95 remaining unchanged. Do not retry batch or this clip. Auditory QA and final runtime mapping pending. #731 comment 7803517092.",
+      "notes": "Independent new Sofie odd-onset prompts, full prior-manifest dedup and source validation before any synthesis. Existing CMS v2 recipient; auditory QA pending. No retry. 17/12: one existing reserved cue produced once via public Actions/private detached checkpoint/owner-only Drive, actual billing unknown; no extra reserve, 95 remaining unchanged. Do not retry batch or this clip. Auditory QA and final runtime mapping pending. #731 comment 7803517092. 17/12 reconciliation: second existing reserved full replay recovered from owner-private Drive and exact detached private checkpoint; byte equality, SHA256, full decode, original manifest text/voice/target and successful runner independently confirmed. No additional reservation; 94 remaining. Listening and final game/intake mapping pending. Do not retry either produced clip.",
       "reservedIds": [
         "sv-odd-onset-016-perm-01-cue",
         "sv-odd-onset-016-perm-01-full",
@@ -2295,10 +2295,10 @@
         "sv-odd-20261123-008-perm-06-cue",
         "sv-odd-20261123-008-perm-06-full"
       ],
-      "attempted": 1,
-      "attemptedRawCodepoints": 220,
-      "generated": 1,
-      "technicalPass": 1,
+      "attempted": 2,
+      "attemptedRawCodepoints": 486,
+      "generated": 2,
+      "technicalPass": 2,
       "producedIds": [
         {
           "id": "sv-odd-onset-016-perm-01-cue",
@@ -2309,6 +2309,16 @@
           "driveFileId": "1Bv9SiTfunJVU2l1aolklx72H9AgoVb3J",
           "manifestDriveId": "18uuVfpf-CwDwxJvz1R_3kDtmh_jD1q5e",
           "reservedSEK": 0.22
+        },
+        {
+          "id": "sv-odd-onset-016-perm-01-full",
+          "status": "private-verified-candidate-do-not-regenerate",
+          "runId": 50055598241,
+          "checkpoint": "cbcaf7634e8caf06ceadb31f2b9281ec0b22cccb",
+          "sha256": "a3c075a42c48dc82b5c6fd62f09195c4c9a3ef20e170eaf10a77ff4aecd3a43f",
+          "driveFileId": "15y9o_i_GC-GO5ptpYEGTlQVWJ2CQAYH5",
+          "manifestDriveId": "1TkEf7wpGueO9upkz1cjQk3aXCFLuXc2F",
+          "reservedSEK": 0.266
         }
       ]
     }
