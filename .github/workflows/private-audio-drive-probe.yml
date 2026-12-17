@@ -1,4 +1,4 @@
-name: Private audio delivery - two independently reserved candidates
+name: Manual Sonia minus 20 no-cost gate
 on:
   push:
     branches: [test/private-audio-drive-probe-20261217]
@@ -6,170 +6,82 @@ permissions:
   contents: read
 jobs:
   azure:
-    if: false # One-shot finished; no reruns, no further synthesis
+    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL SONIA MINUS 20 GATE 20261218'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     env:
       AZURE_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
       CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
     steps:
-      - name: Single reserved Sofie clip and private detached checkpoint
+      - name: Cost-free voice list and synthetic private checkpoint
         shell: bash
         run: |
           set -eu
           python3 - <<'PY'
-          import os, json, urllib.request, urllib.error, re, hashlib, base64, subprocess, tempfile, wave, struct, math
+          import os, json, urllib.request, urllib.error, re, hashlib, base64
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs): return None
           opener=urllib.request.build_opener(NoRedirect())
-          def request(url, headers, label, obj=None):
+          def request(url,headers,label,obj=None):
               data=None if obj is None else json.dumps(obj).encode()
-              req=urllib.request.Request(url, data=data, headers=headers, method='GET' if obj is None else 'POST')
+              req=urllib.request.Request(url,data=data,headers=headers,method='GET' if obj is None else 'POST')
               try:
-                  with opener.open(req,timeout=18) as res:
+                  with opener.open(req,timeout=25) as res:
                       result=json.load(res)
-                      print(label, 'HTTP', res.status, flush=True)
+                      print(label,'HTTP',res.status,flush=True)
                       return result
               except urllib.error.HTTPError as e:
                   print(label,'HTTP',e.code,flush=True)
               except Exception:
                   print(label,'request failed',flush=True)
-              return None
+              raise SystemExit(label+'_FAILED_NO_RETRY')
+          token=os.environ.get('CHECKPOINT_TOKEN','')
+          if not token: raise SystemExit('CHECKPOINT_TOKEN_MISSING')
+          root='https://api.github.com/repos/JGrunander/blomkampen-audio'
+          h={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}
+          repo=request(root,h,'PRIVATE_REPO')
+          if repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
+          parent=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')['object']['sha']
+          def ensure_absent(path):
+              try:
+                  with opener.open(urllib.request.Request(root+'/contents/'+path+'?ref=main',headers=h),timeout=18): raise SystemExit('DUPLICATE_EXISTS')
+              except urllib.error.HTTPError as e:
+                  if e.code!=404: raise SystemExit('DEDUP_CHECK_FAILED')
+          def checkpoint(row,raw,producer):
+              if not (len(raw)==32044 and raw[:4]==b'RIFF' and raw[8:12]==b'WAVE'): raise SystemExit('INVALID_SYNTHETIC_WAV')
+              sha=hashlib.sha256(raw).hexdigest()
+              a=request(root+'/git/blobs',h,'PRIVATE_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})['sha']
+              tree=request(root+'/git/trees',h,'PRIVATE_TREE',{'tree':[{'path':row['path'],'mode':'100644','type':'blob','sha':a}]})['sha']
+              commit=request(root+'/git/commits',h,'PRIVATE_COMMIT',{'message':'Manual reserved '+producer+' candidate '+row['id']+'; detached no ref','tree':tree,'parents':[parent]})['sha']
+              read=request(root+'/git/blobs/'+a,h,'PRIVATE_READBACK')
+              if base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
+              print('CANDIDATE_RECEIPT',json.dumps({'id':row['id'],'producer':producer,'path':row['path'],'commit':commit,'bytes':len(raw),'sha256':sha,'generation_calls':0,'private_readback':True}),flush=True)
+          def synth(req,id):
+              print('ATTEMPT_ID',id,flush=True)
+              try:
+                  with opener.open(req,timeout=60) as res:
+                      raw=res.read(1000001)
+                      print('SYNTHESIS_HTTP',id,res.status,flush=True)
+                      if res.status!=200: raise SystemExit('SYNTHESIS_NOT_200_NO_RETRY')
+                      return raw
+              except urllib.error.HTTPError as e:
+                  print('SYNTHESIS_HTTP',id,e.code,flush=True)
+                  raise SystemExit('SYNTHESIS_FAILED_NO_RETRY')
+              except Exception: raise SystemExit('SYNTHESIS_UNCERTAIN_NO_RETRY')
+          import io,wave,struct,math
           region=os.environ.get('AZURE_REGION','').strip()
-          az=os.environ.get('AZURE_KEY','')
-          if az and re.fullmatch(r'[a-z0-9]{2,30}',region):
-              v=request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/voices/list',{'Ocp-Apim-Subscription-Key':az},'AZURE_VOICES')
-              print('AZURE_SWEDISH_VOICE_AVAILABLE',bool(isinstance(v,list) and any(x.get('ShortName')=='sv-SE-SofieNeural' for x in v)),flush=True)
-              if not isinstance(v,list) or not any(x.get('ShortName')=='sv-SE-SofieNeural' for x in v): raise SystemExit('SOFIE_UNAVAILABLE')
-          else: raise SystemExit('AZURE_KEY_OR_REGION_MISSING_OR_INVALID')
-          token=os.environ.get('CHECKPOINT_TOKEN','')
-          if not token: raise SystemExit('CHECKPOINT_TOKEN_MISSING')
-          root='https://api.github.com/repos/JGrunander/blomkampen-audio'
-          h={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}
-          repo=request(root,h,'PRIVATE_REPO')
-          if not repo or repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
-          ref=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')
-          if not ref: raise SystemExit('NO_PRIVATE_PARENT')
-          parent=ref['object']['sha']
-          filename="sv-odd-onset-016-perm-01-full.mp3"
-          checkpoint_path="azure/sv/odd-onset/sv-odd-onset-016-perm-01-full.mp3"
-          try:
-              with opener.open(urllib.request.Request(root+'/contents/'+checkpoint_path+'?ref=main', headers=h),timeout=18) as res:
-                  raise SystemExit('DESTINATION_EXISTS_NO_GENERATION')
-          except urllib.error.HTTPError as ex:
-              if ex.code!=404: raise SystemExit('CANNOT_VERIFY_TARGET')
-          ssml="<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vilket börjar annorlunda?<break time=\"450ms\"/>val<break time=\"450ms\"/>vattenmelon<break time=\"450ms\"/>räv</prosody></voice></speak>"
-          assert len(ssml)==266
-          req=urllib.request.Request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1',data=ssml.encode('utf-8'),headers={'Ocp-Apim-Subscription-Key':az,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-96kbitrate-mono-mp3','User-Agent':'Blomkampen'},method='POST')
-          print('AZURE_SINGLE_ATTEMPT_RESERVED_003',flush=True)
-          try:
-              with opener.open(req,timeout=30) as res:
-                  raw=res.read()
-                  print('AZURE_SYNTHESIS HTTP',res.status,flush=True)
-                  if res.status!=200: raise SystemExit('SYNTHESIS_NOT_200')
-          except urllib.error.HTTPError as ex:
-              print('AZURE_SYNTHESIS HTTP',ex.code,flush=True)
-              raise SystemExit('SYNTHESIS_FAILED_NO_RETRY')
-          except Exception: raise SystemExit('SYNTHESIS_UNCERTAIN_NO_RETRY')
-          if len(raw)<1000 or not (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224)): raise SystemExit('MP3_INVALID_NO_RETRY')
-          sha=hashlib.sha256(raw).hexdigest()
-          blob=request(root+'/git/blobs',h,'PRIVATE_CHECKPOINT_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})
-          if not blob: raise SystemExit('PRIVATE_WRITE_NOT_VERIFIED')
-          tree=request(root+'/git/trees',h,'PRIVATE_CHECKPOINT_TREE',{'tree':[{'path':checkpoint_path,'mode':'100644','type':'blob','sha':blob['sha']}]})
-          if not tree: raise SystemExit('PRIVATE_TREE_FAILED')
-          commit=request(root+'/git/commits',h,'PRIVATE_CHECKPOINT_COMMIT',{'message':'Azure 003 single reserved full, detached; no ref or private Actions trigger','tree':tree['sha'],'parents':[parent]})
-          if not commit: raise SystemExit('PRIVATE_COMMIT_FAILED')
-          read=request(root+'/git/blobs/'+blob['sha'],h,'PRIVATE_CHECKPOINT_READBACK')
-          if not read or base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
-          print('AZURE_CANDIDATE',json.dumps({'commit':commit['sha'],'filename':filename,'checkpoint_path':checkpoint_path,'bytes':len(raw),'sha256':sha,'private_readback':True,'ref_created':False,'generation_calls':1}),flush=True)
-          PY
-
-  eleven:
-    if: false # One-shot finished; no reruns, no further synthesis
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    env:
-      ELEVEN_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
-    steps:
-      - name: One previously reserved effect, private detached checkpoint
-        shell: bash
-        run: |
-          set -eu
-          python3 - <<'PY'
-          import os, json, urllib.request, urllib.error, re, hashlib, base64, subprocess, tempfile, wave, struct, math
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,*args,**kwargs): return None
-          opener=urllib.request.build_opener(NoRedirect())
-          def request(url, headers, label, obj=None):
-              data=None if obj is None else json.dumps(obj).encode()
-              req=urllib.request.Request(url, data=data, headers=headers, method='GET' if obj is None else 'POST')
-              try:
-                  with opener.open(req,timeout=18) as res:
-                      result=json.load(res)
-                      print(label, 'HTTP', res.status, flush=True)
-                      return result
-              except urllib.error.HTTPError as e:
-                  print(label,'HTTP',e.code,flush=True)
-              except Exception:
-                  print(label,'request failed',flush=True)
-              return None
-          token=os.environ.get('CHECKPOINT_TOKEN','')
-          if not token: raise SystemExit('CHECKPOINT_TOKEN_MISSING')
-          root='https://api.github.com/repos/JGrunander/blomkampen-audio'
-          h={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}
-          repo=request(root,h,'PRIVATE_REPO')
-          if not repo or repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
-          ref=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')
-          if not ref: raise SystemExit('NO_PRIVATE_PARENT')
-          parent=ref['object']['sha']
-          path='elevenlabs/sv/car_pass.mp3'
-          try:
-              with opener.open(urllib.request.Request(root+'/contents/'+path+'?ref=main',headers=h),timeout=15): raise SystemExit('DUPLICATE_EXISTS')
-          except urllib.error.HTTPError as e:
-              if e.code!=404: raise SystemExit('DEDUP_CHECK_FAILED')
-          el=os.environ.get('ELEVEN_KEY','')
-          if not el: raise SystemExit('ELEVEN_KEY_MISSING')
-          eh={'xi-api-key':el,'Content-Type':'application/json','Accept':'application/json'}
-          s=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_SUBSCRIPTION')
-          if not isinstance(s,dict): raise SystemExit('SUBSCRIPTION_CHECK_FAILED')
-          o=s.get('current_overage') or {}
-          used=s.get('character_count')
-          limit=s.get('character_limit')
-          if not (s.get('tier')=='starter' and s.get('status')=='active' and isinstance(used,int) and isinstance(limit,int) and limit-used>=1000 and s.get('max_credit_limit_extension',s.get('max_character_limit_extension'))==0 and str(o.get('amount','unknown')) in ('0','0.0','0.00')):
-              raise SystemExit('COST_GATE_CLOSED')
-          prompt="A recognizable ordinary car engine passing gently, no horn or tire squeal. Natural, child-friendly, authentic, clear to young children. Warm rounded timbre, steady comfortable audible level on small iPad speakers, balanced with Sofie's voice, not muffled. Preserve natural pauses/transients. No startling peaks, harsh treble, distracting background, music or voices (except requested sound). About 3 seconds."
-          assert len(prompt)<=450
-          data=json.dumps({'text':prompt,'duration_seconds':3,'prompt_influence':0.3,'model_id':'eleven_text_to_sound_v2'}).encode()
-          req=urllib.request.Request('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128',data=data,headers={'xi-api-key':el,'Content-Type':'application/json','Accept':'audio/mpeg'},method='POST')
-          print('GENERATION_ATTEMPT_1_NO_RETRY',flush=True)
-          try:
-              with opener.open(req,timeout=60) as res:
-                  raw=res.read(1000001)
-                  content_type=res.headers.get('Content-Type','')
-                  print('GENERATION_HTTP',res.status,flush=True)
-          except urllib.error.HTTPError as e:
-              print('GENERATION_HTTP',e.code,flush=True)
-              raise SystemExit('STOP_NO_RETRY')
-          except Exception: raise SystemExit('GENERATION_OUTCOME_UNKNOWN_NO_RETRY')
-          if not (1000<len(raw)<1000000 and ('audio/' in content_type or 'octet-stream' in content_type) and (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224))):
-              raise SystemExit('AUDIO_SHAPE_INVALID_NO_RETRY')
-          sha=hashlib.sha256(raw).hexdigest()
-          manifest={'schemaVersion':1,'batchId':'sfx-object-listen-expand-31-005','mediaId':'car_pass','conceptId':'car_pass','language':'sv','mode':'object-sound-listen','producer':'ElevenLabs','filename':'car_pass.mp3','mimeType':'audio/mpeg','bytes':len(raw),'sha256':sha,'targetRepo':'JGrunander/blomkampen','targetPath':'src/assets/bornholmslek/ljud/car_pass.mp3','intakePath':'elevenlabs/sv/car_pass.mp3','source':'ElevenLabs Starter API, existing approved prompt 7703710369/7766909762','license':'Starter commercial use; individual provenance retained; no standalone distribution','QA':'runner format check; audio QA pending','status':'candidate-not-integrated','version':1,'model':'eleven_text_to_sound_v2','durationRequestedSeconds':3}
-          def saveblob(data,label):
-              b=request(root+'/git/blobs',h,label,{'content':base64.b64encode(data).decode('ascii'),'encoding':'base64'})
-              if not b: raise SystemExit('PRIVATE_SAVE_FAILED_NO_RETRY')
-              return b['sha']
-          a=saveblob(raw,'PRIVATE_AUDIO_BLOB')
-          m=saveblob(json.dumps(manifest,ensure_ascii=False,indent=2).encode(),'PRIVATE_MANIFEST_BLOB')
-          tree=request(root+'/git/trees',h,'PRIVATE_CHECKPOINT_TREE',{'tree':[{'path':path,'mode':'100644','type':'blob','sha':a},{'path':'elevenlabs/sv/car_pass.manifest.json','mode':'100644','type':'blob','sha':m}]})
-          if not tree: raise SystemExit('PRIVATE_TREE_FAILED_NO_RETRY')
-          commit=request(root+'/git/commits',h,'PRIVATE_CHECKPOINT_COMMIT',{'message':'Private pilot staging, no ref, not publication','tree':tree['sha'],'parents':[parent]})
-          if not commit: raise SystemExit('PRIVATE_COMMIT_FAILED_NO_RETRY')
-          read=request(root+'/git/blobs/'+a,h,'PRIVATE_AUDIO_READBACK')
-          if not read or base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH_NO_RETRY')
-          print('PRIVATE_CANDIDATE_COMMIT',commit['sha'],flush=True)
-          after=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_AFTER')
-          if isinstance(after,dict): print('CREDITS_BEFORE_AFTER',used,after.get('character_count'),flush=True)
+          key=os.environ.get('AZURE_KEY','')
+          if not key or not re.fullmatch(r'[a-z0-9]{2,30}',region): raise SystemExit('AZURE_CONFIG_MISSING')
+          voices=request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/voices/list',{'Ocp-Apim-Subscription-Key':key},'AZURE_VOICES')
+          wanted={'en-GB-SoniaNeural','en-GB-LibbyNeural','en-GB-HollieNeural','sv-SE-SofieNeural'}
+          if not isinstance(voices,list) or not wanted.issubset({x.get('ShortName') for x in voices}): raise SystemExit('REQUIRED_VOICE_UNAVAILABLE')
+          print('ALL_FOUR_VOICES_AVAILABLE True; ZERO SYNTHESIS CALLS',flush=True)
+          row={'id':'TEST_ONLY-sonia20-gate-20261218','path':'test-only/TEST_ONLY-sonia20-gate-20261218.wav'}
+          ensure_absent(row['path'])
+          b=io.BytesIO()
+          with wave.open(b,'wb') as w:
+              w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
+              w.writeframes(b''.join(struct.pack('<h',int(1500*math.sin(2*math.pi*550*i/16000))) for i in range(16000)))
+          checkpoint(row,b.getvalue(),'Azure')
           PY
