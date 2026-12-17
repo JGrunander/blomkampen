@@ -5,8 +5,8 @@ import { Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { reviewedSwedishBeginnerBanks, reviewedSwedishBeginnerIds, beginnerTaskId } from "@/content/beginnerSwedishReviewed";
 import { reviewedEnglishBeginnerBanks, beginnerEnglishTaskId } from "@/content/beginnerEnglishReviewed";
-import { beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
-import { activeBeginnerLevels, newBeginnerSession, beginnerCurrent, beginnerAdvance, beginnerPreFilled, type BeginnerSession } from "@/content/beginnerSession";
+import { beginnerPrefilledIndex, beginnerRevealedPositions, beginnerRoundLetters, beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
+import { activeBeginnerLevels, newBeginnerSession, beginnerCurrent, beginnerAdvance, type BeginnerSession } from "@/content/beginnerSession";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
@@ -20,6 +20,8 @@ import Keyboard, { type RowCount } from "@/components/Keyboard";
  * round. It differs ONLY by its editorial three-letter bank and by exposing
  * 3 answer keys + 2 distractors at their existing alphabetical key positions.
  */
+const emptyDisplayGuesses = new Set<string>();
+
 type BeginnerSoundPlayProps = {
   language: ContentLanguage;
   flowerType?: FlowerType;
@@ -43,33 +45,41 @@ function BeginnerSoundPlaySession({
   const availableLevels = banks ? activeBeginnerLevels(banks) : [];
   const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
   const level = session?.level ?? "easy";
-  const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
   const [guessHistory, setGuessHistory] = useState<string[]>([]);
   const playbackToken = useRef(0);
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const newWordUndo = useNewWordUndo<{
-    session: BeginnerSession | null; guessedLetters: Set<string>;
+    session: BeginnerSession | null; roundLetters: readonly string[];
     guessHistory: string[]; audioIssue: string;
   }>(language);
   const current = banks && session ? beginnerCurrent(session,banks) : undefined;
   const english = language === "en";
   const title = english ? "Blomkampen beginner" : "Blomkampen nybörjare";
-  const displayGuesses = useMemo(() => new Set([...guessedLetters,
-    ...(banks && session ? beginnerPreFilled(session,banks) : [])]), [guessedLetters,banks,session]);
+  const roundChoices = (word: string, round = current): readonly string[] =>
+    language === "sv" ? beginnerRoundLetters(word, "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ")
+      : round ? [...beginnerVisibleKeys(round)] : [];
   const answer = current?.word ?? "";
-  const correctLetters = useMemo(
-    () => new Set([...displayGuesses].filter(letter => answer.includes(letter))),
-    [displayGuesses, answer],
+  const [roundLetters, setRoundLetters] = useState<readonly string[]>(() => answer ? roundChoices(answer) : []);
+  const revealedPositions = useMemo(
+    () => beginnerRevealedPositions(answer, guessHistory, beginnerPrefilledIndex(level)),
+    [answer, guessHistory, level],
   );
-  const won = Boolean(answer) && [...answer].every(letter => displayGuesses.has(letter));
-  const choices = useMemo(
-    () => banks && session ? beginnerVisibleKeys(beginnerCurrent(session,banks)) : new Set<string>(),
-    [banks, session],
-  );
+  const answerLetters = useMemo(() => Array.from(answer), [answer]);
+  const won = answerLetters.length > 0 && answerLetters.length === revealedPositions.size;
+  const choices = useMemo(() => new Set(roundLetters), [roundLetters]);
+  const correctLetters = useMemo(() => new Set(answerLetters), [answerLetters]);
+  const remaining = useMemo(() => {
+    const counts = new Map<string, number>();
+    answerLetters.forEach((letter, position) => {
+      if (!revealedPositions.has(position)) counts.set(letter, (counts.get(letter) ?? 0) + 1);
+    });
+    return counts;
+  }, [answerLetters, revealedPositions]);
+  const usedKeys = useMemo(() => new Set([...correctLetters, ...guessHistory].filter(letter => !remaining.has(letter))),
+    [correctLetters, guessHistory, remaining]);
 
   useEffect(() => {
-    setGuessedLetters(new Set());
     setGuessHistory([]);
     setAudioIssue("");
     playbackToken.current++;
@@ -84,9 +94,11 @@ function BeginnerSoundPlaySession({
     stopBornholmslekSuccessTone();
     setAudioIssue("");
     if (banks && session) {
-      setSession(beginnerAdvance(session,banks,nextLevel));
+      const upcoming = beginnerAdvance(session, banks, nextLevel);
+      const round = beginnerCurrent(upcoming, banks);
+      setSession(upcoming);
+      setRoundLetters(roundChoices(round.word, round));
     }
-    setGuessedLetters(new Set());
     setGuessHistory([]);
   };
 
@@ -97,7 +109,7 @@ function BeginnerSoundPlaySession({
       cancelSpeech();
       stopBornholmslekSuccessTone();
       setSession(previous.session);
-      setGuessedLetters(previous.guessedLetters);
+      setRoundLetters(previous.roundLetters);
       setGuessHistory(previous.guessHistory);
       setAudioIssue(previous.audioIssue);
       return;
@@ -105,30 +117,27 @@ function BeginnerSoundPlaySession({
   };
 
   const handleNewWord = () => {
-    newWordUndo.remember({ session, guessedLetters: new Set(guessedLetters),
+    newWordUndo.remember({ session, roundLetters,
       guessHistory: [...guessHistory], audioIssue });
     next();
   };
 
   const guess = useCallback((letter: string) => {
-    if (!answer || won || displayGuesses.has(letter) || !choices.has(letter)) return;
+    if (!answer || won || usedKeys.has(letter) || !choices.has(letter)) return;
     // Play the shared gentle Bornholmslek success chime only for the final
     // correct letter, directly inside the child’s key/click gesture.
-    if (answer.includes(letter) && [...answer].every(key => key === letter || displayGuesses.has(key))) {
+    if (remaining.has(letter) && revealedPositions.size + 1 === answerLetters.length) {
       playbackToken.current++;
       cancelSpeech();
       setAudioIssue("");
       playBornholmslekSuccessTone({ correct: true, alreadySolved: won, muted: Boolean(muted) });
     }
-    setGuessedLetters(old => new Set(old).add(letter));
     setGuessHistory(old => [...old, letter]);
-  }, [answer, won, displayGuesses, choices, muted]);
+  }, [answer, won, usedKeys, choices, muted, remaining, revealedPositions, answerLetters]);
 
   const undo = useCallback(() => {
     if (won || guessHistory.length === 0) return;
-    const last = guessHistory[guessHistory.length - 1];
     setGuessHistory(old => old.slice(0, -1));
-    setGuessedLetters(old => { const updated = new Set(old); updated.delete(last); return updated; });
   }, [won, guessHistory]);
 
   // The ordinary HangmanGame hardware listener intentionally ignores Bornholmslek.
@@ -147,13 +156,13 @@ function BeginnerSoundPlaySession({
         return;
       }
       const letter = event.key.normalize("NFC").toUpperCase();
-      if (letter.length !== 1 || !choices.has(letter) || displayGuesses.has(letter) || won) return;
+      if (letter.length !== 1 || !choices.has(letter) || usedKeys.has(letter) || won) return;
       event.preventDefault();
       guess(letter);
     };
     window.addEventListener("keydown", onPhysicalKey);
     return () => window.removeEventListener("keydown", onPhysicalKey);
-  }, [choices, displayGuesses, guessHistory, won, guess, undo]);
+  }, [choices, usedKeys, guessHistory, won, guess, undo]);
 
   const playText = useCallback((text: string, failure: string) => {
     if (!current) return;
@@ -247,14 +256,14 @@ function BeginnerSoundPlaySession({
     <div className="flex w-full flex-col items-center">
       <div className="beginner-answer answer-and-mistakes grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-x-2 sm:gap-x-4">
         <div className="col-start-2">
-          <WordDisplay language={language} word={answer} guessedLetters={displayGuesses} gameOver={won} />
+          <WordDisplay language={language} word={answer} guessedLetters={emptyDisplayGuesses} revealedPositions={revealedPositions} gameOver={won} />
         </div>
       </div>
 
       <Keyboard newWordControl={
         <RoundWordActions label={english ? "New word" : "Nytt ord"} undoLabel={english ? "Undo" : "Ångra"} onNewWord={handleNewWord}
           canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
-      } language={language} guessedLetters={displayGuesses} correctLetters={correctLetters}
+      } language={language} guessedLetters={usedKeys} correctLetters={correctLetters} repeatedLetters={remaining}
         onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
         userSetRowCount={true} visibleLetters={choices} />
     </div>

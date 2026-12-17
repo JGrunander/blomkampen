@@ -25,9 +25,9 @@ vi.mock("@/components/FlowerDisplay", () => ({
     <div data-testid="beginner-flower" data-wrong-guesses={wrongGuesses} data-sad={String(sad)} />,
 }));
 vi.mock("@/components/WordDisplay", () => ({
-  default: ({ word, guessedLetters }: { word: string; guessedLetters: Set<string> }) =>
+  default: ({ word, guessedLetters, revealedPositions }: { word: string; guessedLetters: Set<string>; revealedPositions?: ReadonlySet<number> }) =>
     <div data-testid="beginner-slots">
-      {Array.from(word).map(letter => guessedLetters.has(letter) ? letter : "_").join("")}
+      {Array.from(word).map((letter, index) => guessedLetters.has(letter) || revealedPositions?.has(index) ? letter : "_").join("")}
     </div>,
 }));
 vi.mock("@/components/Keyboard", () => ({
@@ -70,7 +70,7 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
 
   it("ignores invisible physical keys and modifiers, then reveals a correct letter and undoes", () => {
     render(<BeginnerSoundPlay language="sv" />);
-    fireEvent.keyDown(window, { key: "Z" });
+    fireEvent.keyDown(window, { key: "É" });
     fireEvent.keyDown(window, { key: "S", ctrlKey: true });
     expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
     fireEvent.keyDown(window, { key: "O" });
@@ -92,7 +92,7 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
 
   it("undoes the most recent physical distractor without changing the word", () => {
     render(<BeginnerSoundPlay language="sv" />);
-    const wrong = reviewedSwedishBeginnerBanks.easy[0].incorrectKeys[0];
+    const wrong = Array.from(screen.getByTestId("beginner-keys").textContent ?? "").find(letter => !"SOL".includes(letter));
     expect(wrong).toBeDefined();
     fireEvent.keyDown(window, { key: wrong! });
     expect(screen.getByTestId("beginner-keys").getAttribute("data-guessed")).toContain(wrong!);
@@ -145,16 +145,40 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(speakText).toHaveBeenCalledTimes(3);
   });
 
+  it("solves a repeated Swedish letter even when the last copy is prefilled", () => {
+    const medium = reviewedSwedishBeginnerBanks.medium;
+    reviewedSwedishBeginnerBanks.medium = [
+      { ...medium[0], word: "SÅS", incorrectKeys: ["K", "X"] },
+      ...medium.slice(1),
+    ];
+    try {
+      render(<BeginnerSoundPlay language="sv" />);
+      fireEvent.click(screen.getByRole("button", { name: "Medel" }));
+      expect(screen.getByTestId("beginner-slots").textContent).toBe("__S");
+      fireEvent.keyDown(window, { key: "S" });
+      expect(screen.getByTestId("beginner-slots").textContent).toBe("S_S");
+      fireEvent.keyDown(window, { key: "Backspace" });
+      expect(screen.getByTestId("beginner-slots").textContent).toBe("__S");
+      fireEvent.keyDown(window, { key: "S" });
+      fireEvent.keyDown(window, { key: "Å" });
+      expect(within(screen.getByRole("dialog", { name: /BRA JOBBAT!/ })).getByText("SÅS")).toBeTruthy();
+    } finally {
+      reviewedSwedishBeginnerBanks.medium = medium;
+    }
+  });
+
   it("switches levels and restores the current round on undo", () => {
     render(<BeginnerSoundPlay language="sv" />);
     const section=document.querySelector("[data-beginner-play]")!;
     fireEvent.click(screen.getByRole("button",{name:"Medel"}));
     expect(section.getAttribute("data-beginner-level")).toBe("medium");
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("__" + reviewedSwedishBeginnerBanks.medium[0].word[2]);
+    const keys = screen.getByTestId("beginner-keys").textContent;
     const id=section.getAttribute("data-beginner-current-id");
     fireEvent.click(screen.getByRole("button",{name:"Nytt ord"}));
     fireEvent.click(screen.getByRole("button",{name:"Ångra"}));
     expect(section.getAttribute("data-beginner-current-id")).toBe(id);
+    expect(screen.getByTestId("beginner-keys").textContent).toBe(keys);
     fireEvent.click(screen.getByRole("button",{name:"Svår"}));
     expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
     fireEvent.click(screen.getByRole("button",{name:"Lätt"}));

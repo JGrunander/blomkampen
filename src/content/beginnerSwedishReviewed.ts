@@ -6,7 +6,7 @@ export const reviewedSwedishBeginnerIds = manifest.rows.map(row => row.id);
 const alphabet = /^[A-ZÅÄÖ]$/u;
 function candidates(level: BeginnerLevel): Candidate[] {
  return manifest.rows.filter(row => row.level === level).map(row => {
-  if(row.id!==beginnerTaskId(level,row.word)||row.incorrectKeys.length!==2||[...row.word,...row.incorrectKeys].some(letter=>!alphabet.test(letter))||(level==="hard"&&(!row.nearSoundKey||!row.incorrectKeys.includes(row.nearSoundKey)))) throw new Error("Invalid reviewed beginner row: "+row.id);
+  if(row.id!==beginnerTaskId(level,row.word)||row.incorrectKeys.length!==2||[...row.word,...row.incorrectKeys].some(letter=>!alphabet.test(letter))) throw new Error("Invalid reviewed beginner row: "+row.id);
   return {word:row.word,clue:row.clue,incorrectKeys:[row.incorrectKeys[0],row.incorrectKeys[1]]};
  });
 }

@@ -13,8 +13,8 @@ const norm = (word: string) => word.normalize("NFC").toLocaleUpperCase();
 export function assertCandidate(candidate: Candidate): void {
   const letters = Array.from(norm(candidate.word));
   const wrong = candidate.incorrectKeys.map(norm);
-  if (letters.length !== 3 || new Set(letters).size !== 3)
-    throw new Error("A beginner target must have three distinct units: " + candidate.word);
+  if (letters.length !== 3)
+    throw new Error("A beginner target must have three units: " + candidate.word);
   if (!candidate.clue?.trim())
     throw new Error("Missing child-facing clue: " + candidate.word);
   if (wrong.length !== 2 || wrong.some(w => Array.from(w).length !== 1 || letters.includes(w)) || new Set(wrong).size !== 2)
@@ -44,4 +44,27 @@ export function beginnerVisibleKeys(round:BeginnerRound):ReadonlySet<string> {
 }
 export function firstLetterRevealed(round:BeginnerRound):ReadonlySet<string> {
   return round.prefilledFirst ? new Set([Array.from(norm(round.word))[0]]) : new Set();
+}
+
+/** Runtime support for the reviewed Swedish and English three-letter banks. */
+export function beginnerPrefilledIndex(level: BeginnerLevel): number | undefined {
+  return level === "easy" ? 0 : level === "medium" ? 2 : undefined;
+}
+
+export function beginnerRoundLetters(word: string, alphabet: string, random = Math.random): string[] {
+  const answer = Array.from(norm(word));
+  const options = Array.from(new Set(alphabet)).filter(letter => !answer.includes(letter));
+  const distractors = Array.from({ length: 2 }, () => options.splice(Math.floor(random() * options.length), 1)[0]);
+  return [...answer, ...distractors];
+}
+
+export function beginnerRevealedPositions(word: string, guesses: readonly string[], prefilled?: number): Set<number> {
+  const letters = Array.from(norm(word));
+  const positions = new Set<number>();
+  if (prefilled !== undefined) positions.add(prefilled);
+  for (const guess of guesses) {
+    const index = letters.findIndex((letter, position) => letter === guess && !positions.has(position));
+    if (index >= 0) positions.add(index);
+  }
+  return positions;
 }
