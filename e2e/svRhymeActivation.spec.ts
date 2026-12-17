@@ -159,3 +159,31 @@ test('unlocked sound language preserves the shared exercise and original URL',as
  await expect(page.locator('[data-game-mode="sound"]')).toHaveAttribute('data-sound-mode','rhyme');
  expect(new URL(page.url()).searchParams.get('lang')).toBe('sv');
 });
+
+for(const level of ['medium','hard'] as const) {
+ test('locked beginner '+level+' never downgrades on a language change',async({page})=>{
+  const route='/dela/svenska/engelska';
+  const easyEnglish=shareHref(route,[['beginner',null]],'en',{beginnerLevel:'easy'});
+  await page.goto(easyEnglish);
+  const activeIds=await page.locator('[data-beginner-play]').getAttribute('data-beginner-task-ids');
+  const englishHasLevel=!!activeIds?.split(' ').some(id=>id.startsWith('beginner.en.'+level+'.'));
+  const original=shareHref(route,[['beginner',null]],'sv',{beginnerLevel:level,changeLanguage:'1'});
+  await page.goto(original);
+  await expect(page.locator('[data-beginner-play]')).toHaveAttribute('data-beginner-level',level);
+  await expect(page.getByRole('group',{name:'Välj nivå'})).toHaveCount(0);
+  await page.getByRole('button',{name:/Ord på.*Svenska/i}).click();
+  const english=page.getByRole('button',{name:'English',exact:true});
+  if(englishHasLevel) {
+   await expect(english).toBeEnabled();
+   await english.click();
+   await expect(page.locator('[data-beginner-play]')).toHaveAttribute('lang','en');
+   await expect(page.locator('[data-beginner-play]')).toHaveAttribute('data-beginner-level',level);
+   expect(new URL(page.url()).searchParams.get('lang')).toBe('sv');
+  } else {
+   await expect(english).toBeDisabled();
+   await page.goto(shareHref(route,[['beginner',null]],'en',{beginnerLevel:level}));
+   await expect(page.getByRole('alert')).toContainText('This shared category is unavailable');
+   await expect(page.locator('[data-beginner-play]')).toHaveCount(0);
+  }
+ });
+}

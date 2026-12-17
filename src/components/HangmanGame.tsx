@@ -4,12 +4,13 @@ import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { cancelSpeech } from "@/utils/speechHelper";
 import GameStartChoice from './GameStartChoice';
 import {useClueTitleWidth} from '@/hooks/useClueTitleWidth';
+import {useCompactSignClue} from '@/hooks/useCompactSignClue';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia, commonSignTheme, commonSignThemes } from '@/content/media';
 import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, wordLevelLabels, type WordLevel, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
-import {readSharedSignSettings, sharedSelection, sharedSoundSelection, readSharedExerciseSettings, selectionIds} from '@/utils/categorySharing';
+import {readSharedSignSettings, sharedSelection, sharedSoundSelectionForLevels, readSharedExerciseSettings, selectionIds} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
 import GameTools from './GameTools';
 import { GameAbout } from './GameAbout';
@@ -24,12 +25,12 @@ const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useMemo, useRef, useId } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
-import { ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, Volume2, VolumeOff, ChevronDown } from "lucide-react";
+import { ArrowLeft, LayoutGrid, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, Volume2, VolumeOff, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
-import SignLanguageCharacter from "./SignLanguageCharacter";
+import SignLanguageCharacter, { usesThreeStepSign } from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
@@ -44,7 +45,7 @@ import HintCard from "./HintCard";
 import HintLanguageSelector from "./HintLanguageSelector";
 import CharacterPortrait, { portraitIdForEntry, portraitIdForMedia } from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useCompactThreeStepSign } from "./ThreeStepSign";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
@@ -52,6 +53,9 @@ import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerWords, beginnerCourseDestination } from "@/content/beginnerWords";
 import ShareCategories from "./ShareCategories";
 import type { BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
+import { activeBeginnerLevels } from "@/content/beginnerSession";
+import { reviewedSwedishBeginnerBanks } from "@/content/beginnerSwedishReviewed";
+import { reviewedEnglishBeginnerBanks } from "@/content/beginnerEnglishReviewed";
 import SoundPlayModePicker, {soundShareOptions, type SoundCategorySelection} from "./SoundPlayModePicker";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import WholeGameSearch from "./WholeGameSearch";
@@ -87,6 +91,11 @@ const fullscreenActive = () => !!(document.fullscreenElement || (document as Ven
 const usesCategoryWordLevels = (filter?: WordFilter): boolean => !!filter && usesSeparateWordLevels(filter);
 
 const getValidLetters = alphabetFor;
+
+function sharedSoundSelectionForLanguage(search: string, language: Language) {
+  const banks = language === 'sv' ? reviewedSwedishBeginnerBanks : language === 'en' ? reviewedEnglishBeginnerBanks : null;
+  return sharedSoundSelectionForLevels(search, soundShareOptions(language), banks ? activeBeginnerLevels(banks) : []);
+}
 
 interface HangmanGameProps {
   /** Teacher-created word list (from a QR code) – overrides the built-in lists */
@@ -312,7 +321,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       if (signFilter) throw new Error('Invalid assignment route');
       const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
       if (requestedLanguage !== language) throw new Error('Unavailable language');
-      return {selections:sharedSoundSelection(window.location.search,soundShareOptions(language)),invalid:false};
+      return {selections:sharedSoundSelectionForLanguage(window.location.search,language),invalid:false};
     } catch { return {selections:null,invalid:true}; }
   });
   const firstSoundShare = initialSoundShare.selections?.length === 1 ? initialSoundShare.selections[0] : undefined;
@@ -599,6 +608,18 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   useClueTitleWidth(gameContentRef, `${language}:${soundPlay}:${hasCustomWords}`);
   const canonicalCategory = extractCategoryName(currentWord.category);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
+  const compactSignQuery = "(max-width: 599px), (max-height: 499px) and (max-width: 960px) and (pointer: coarse)";
+  const [compactSignViewport, setCompactSignViewport] = useState(() => window.matchMedia?.(compactSignQuery).matches ?? false);
+  useEffect(() => {
+    const query = window.matchMedia?.(compactSignQuery);
+    if (!query) return;
+    const update = () => setCompactSignViewport(query.matches);
+    update();
+    query.addEventListener?.("change", update);
+    return () => query.removeEventListener?.("change", update);
+  }, [compactSignQuery]);
+  const compactCommonSign = compactSignViewport && canonicalCategory === "Teckenspråk Vanliga" && !soundPlay;
+  useCompactSignClue(gameContentRef, compactCommonSign, currentWord.word);
   const tabletQuery = '(pointer: coarse) and (min-width: 700px) and (min-height: 650px) and (max-width: 1440px)';
   const [tabletViewport,setTabletViewport] = useState(()=>window.matchMedia?.(tabletQuery).matches ?? false);
   useEffect(()=>{
@@ -760,7 +781,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const inputLanguage = exerciseInputLanguage(currentWord, language);
   const answerLanguage = icelandicWord ? 'is' : inputLanguage;
   const isEmptyWord = currentWord.word.length === 0;
-  const keepAnswerTogether = currentWord.categoryIds?.includes("hogskoleprovet-sv") ||
+  const keepAnswerTogether = compactCommonSign || currentWord.categoryIds?.includes("hogskoleprovet-sv") ||
     Array.from(currentWord.word.normalize("NFC")).length > 24;
   const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,answerLanguage).some(candidate=>currentWord.word.includes(candidate))));
   const hasWordsAtLevel = (level: typeof WORD_LEVELS[number]) => customWords?.length
@@ -908,8 +929,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const canOfferCurrentHelp = hintOfferType !== "revealLetter" || emptyLetterFields > 2;
   const shouldShowOffer = shouldOfferHelp && canOfferCurrentHelp;
   const letterHintVisible = showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette;
-  const isNarrowScreen = useIsMobile();
-  const centeredLetterHint = isNarrowScreen && !toddlerMode && !soundPlay
+  const compactThreeStep = useCompactThreeStepSign();
+  const centeredLetterHint = compactThreeStep && usesThreeStepSign(currentWord.word, currentWord.category)
+    && !toddlerMode && !soundPlay
     && hintOfferType === "revealLetter" && letterHintVisible;
 
   const dismissHintOffer = () => {
@@ -1051,7 +1073,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     if (launchEdition && next !== 'sv' && next !== 'en') return false;
     if (next === language) return true;
     if (isSharedSound) {
-      try { return !!sharedSoundSelection(window.location.search, soundShareOptions(next)); } catch { return false; }
+      try { return !!sharedSoundSelectionForLanguage(window.location.search, next); } catch { return false; }
     }
     if (isSharedCategory) {
       try {
@@ -1075,7 +1097,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     if (!allowLanguageChange || !assignmentLanguageAvailable(newLanguage)) return;
     manualLanguageChoice.current = true;
     if (isSharedSound) {
-      const selections = sharedSoundSelection(window.location.search, soundShareOptions(newLanguage));
+      const selections = sharedSoundSelectionForLanguage(window.location.search, newLanguage);
       if (!selections?.length) return;
       const single = selections.length === 1 ? selections[0] : undefined;
       cancelSpeech();
@@ -1486,7 +1508,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     .map(option => option.code);
 
   return (
-    <div data-sign-tablet-layout={tabletSignLayout || undefined} data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-pupil-assignment={isPupilAssignment || undefined} data-sound-mode={soundPlay ? soundPlayMode : undefined} data-sound-selections={soundPlay && initialSoundShare.selections ? JSON.stringify(initialSoundShare.selections) : undefined} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div data-compact-common-sign={compactCommonSign || undefined} data-sign-tablet-layout={tabletSignLayout || undefined} data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-pupil-assignment={isPupilAssignment || undefined} data-sound-mode={soundPlay ? soundPlayMode : undefined} data-sound-selections={soundPlay && initialSoundShare.selections ? JSON.stringify(initialSoundShare.selections) : undefined} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!signFilter && sharedEdition !== 'sound' && !isPupilAssignment && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && startLanguage && <GameStartChoice
         language={startLanguage}
         onOpenChange={setStartDialogOpen}
@@ -1584,6 +1606,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         {/* Header + menu grouped so global spacing never inflates this gap */}
         <div className={`title-menu-group relative flex flex-col items-center w-full ${mobileGameSettingsOpen ? "z-[100]" : ""}`}>
         <style>{`
+          @keyframes game-settings-soft-gold {
+            0%, 100% { box-shadow: 0 0 5px 1px #eeb82b26, 0 5px 9px #0002; }
+            50% { box-shadow: 0 0 11px 3px #ffc52c4d, 0 5px 9px #0002; }
+          }
+          .game-settings-gold-glow[aria-expanded="false"] { animation: game-settings-soft-gold 6s ease-in-out infinite; }
+          @media (prefers-reduced-motion: reduce) {
+            .game-settings-gold-glow[aria-expanded="false"] { animation: none; box-shadow: 0 0 5px 1px #eeb82b26, 0 5px 9px #0002; }
+          }
           .header-size-control { display: inline-flex; position: relative; align-items: center; flex-shrink: 0; gap: 8px; }
           @media (max-width: 767px) {
             .header-size-control { width: 100%; justify-content: center; }
@@ -1656,7 +1686,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 onClose={closeWordLevelNotice}
                 suspended={!!wordClassInfo}
               />}
-              {<button type="button" className="inline-flex items-center justify-center gap-1 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#ffa06c] to-[#a63b16] h-12 px-3 sm:h-14 sm:px-4 shrink-0 text-white shadow-[0_4px_8px_#0003]" ref={leftTriggerRef} aria-label={gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} aria-expanded={mobileGameSettingsOpen} onClick={() => { if (sizeMenuOpen) dismissSizeSettings(); else setMobileGameSettingsOpen(v => !v); }}><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" className="h-7 w-7 drop-shadow-[0_1px_1px_#63250e] sm:h-8 sm:w-8" fill="none" stroke="currentColor" strokeWidth="4.25" strokeLinecap="round"><path d="M7 8h18M7 16h18M7 24h18"/></svg><ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 drop-shadow-[0_1px_1px_#63250e] transition-transform sm:h-5 sm:w-5 ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3.5} /></button>}
+              {<button type="button" className="inline-flex items-center justify-center gap-1 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#ffa06c] to-[#a63b16] h-12 px-3 sm:h-14 sm:px-4 shrink-0 text-white shadow-[0_4px_8px_#0003] game-settings-gold-glow" ref={leftTriggerRef} aria-label={gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} aria-expanded={mobileGameSettingsOpen} onClick={() => { if (sizeMenuOpen) dismissSizeSettings(); else setMobileGameSettingsOpen(v => !v); }}><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" className="h-7 w-7 drop-shadow-[0_1px_1px_#63250e] sm:h-8 sm:w-8" fill="none" stroke="currentColor" strokeWidth="4.25" strokeLinecap="round"><path d="M7 8h18M7 16h18M7 24h18"/></svg><ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 drop-shadow-[0_1px_1px_#63250e] transition-transform sm:h-5 sm:w-5 ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3.5} /></button>}
 </div>
               <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] max-h-[65dvh] overflow-y-auto -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
 {mobileGameSettingsOpen && <GameTools language={language} canTeach={!isPupilAssignment} onActiveChange={setToolActive} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}
@@ -1677,6 +1707,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 }
               }} />}
 {!sharedExercise && <GameCategorySelector
+                allWordsTriggerLabel={gameText(language, "Välj träning", "Choose practice", "Изабери вежбу")}
                 reduced={!!sharedEdition}
                 sharePath={launchEdition ? "/dela/svenska/engelska" : undefined}
                 signShareDefaults={{ withoutFailure: withoutFailure, maxWrong: maxWrongGuesses }}
@@ -1727,10 +1758,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 </span>
               )}
               {availableSignThemes && availableSignThemes.size > 1 && wordFilter.type === 'category' && !isPupilAssignment && (
-                <label className="relative z-50 mb-1 flex items-center gap-2 text-sm font-bold text-purple-950">
-                  {gameText(language, "Tema", "Theme", "Тема")}
+                <label className="bornholm-picker-pill bornholm-mode-trigger relative ring-2 ring-purple-700 focus-within:ring-offset-2">
+                  <LayoutGrid size={18} aria-hidden="true" className="shrink-0" />
+                  <span className="flex min-w-0 flex-col items-start leading-tight" aria-hidden="true">
+                    <span className="text-[10px] font-normal">{gameText(language, "Välj tema", "Choose theme", "Изабери тему")}</span>
+                    <span>{wordFilter.signTheme ?? gameText(language, "Alla teman", "All themes", "Све теме")}</span>
+                  </span>
+                  <ChevronDown aria-hidden="true" className="bornholm-picker-chevron" />
                   <select
-                    className="min-h-11 rounded-full border border-purple-200 bg-white px-3 text-purple-950"
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    aria-label={gameText(language, "Välj tema", "Choose theme", "Изабери тему")}
                     value={wordFilter.signTheme ?? ''}
                     onChange={event => {
                       const value = event.currentTarget.value;
@@ -1740,7 +1777,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                       handleWordFilterChange({ ...wordFilter, signTheme }, true);
                     }}
                   >
-                    <option value="">Alla tecken</option>
+                    <option value="">{gameText(language, "Alla teman", "All themes", "Све теме")}</option>
                     {commonSignThemes.filter(theme => availableSignThemes.has(theme)).map(theme => (
                       <option key={theme} value={theme}>{theme}</option>
                     ))}
@@ -2165,7 +2202,7 @@ onHintLanguageChange={handleHintLanguageChange}
               <>
                 {/* Word Display + Wrong guesses counter - hidden when sign alphabet drag mode is active */}
                 {!(currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode) && (
-                <div className={`answer-and-mistakes flex items-center gap-2 sm:gap-4 ${keepAnswerTogether ? "answer-fit-row" : ""}`}>
+                <div className={`answer-and-mistakes ${compactCommonSign ? "compact-sign-answer" : ""} flex items-center gap-2 sm:gap-4 ${keepAnswerTogether ? "answer-fit-row" : ""}`}>
                   <WordDisplay icelandicWord={icelandicWord} language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
                   {/* Wrong guesses counter - hidden for special categories */}

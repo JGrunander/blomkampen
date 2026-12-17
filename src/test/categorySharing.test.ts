@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {categoryShareUrl,selectionIds,sharedSelection,soundShareUrl,sharedSoundSelection,readSharedExerciseSettings,readSharedSignSettings} from '../utils/categorySharing';
+import {categoryShareUrl,selectionIds,sharedSelection,soundShareUrl,sharedSoundSelection,sharedSoundSelectionForLevels,readSharedExerciseSettings,readSharedSignSettings} from '../utils/categorySharing';
 import type {MenuOption} from '../content/categoryMenu';
 const options: MenuOption[] = [
  {id:'animals',label:'Djur',filter:{type:'category',categoryKey:'Djur'}},
@@ -68,5 +68,36 @@ describe('explicit permission to change shared languages',()=>{
    expect(readSharedExerciseSettings(url.search).allowLanguageChange===true).toBe(allow);
   }
   expect(readSharedExerciseSettings('?changeLanguage=0').allowLanguageChange).toBeUndefined();
+ });
+});
+
+describe('locked beginner assignment availability',()=>{
+ const allowed = [{mode:'beginner' as const},{mode:'rhyme' as const}];
+ const levels = ['easy','medium','hard'] as const;
+ const query = (level:string, allow=false) => {
+  const url = new URL(soundShareUrl('https://example.com','sv','sv',[{mode:'beginner'}],'/dela',allow,{allowLanguageChange:true}));
+  url.searchParams.set('beginnerLevel',level);
+  return url.search;
+ };
+ it.each(levels)('preserves locked %s and rejects an unavailable bank',level=>{
+  expect(sharedSoundSelectionForLevels(query(level),allowed,levels)).toEqual([{mode:'beginner'}]);
+  if(level==='easy') expect(sharedSoundSelectionForLevels(query(level),allowed,['easy'])).toEqual([{mode:'beginner'}]);
+  else expect(()=>sharedSoundSelectionForLevels(query(level),allowed,['easy'])).toThrow('Unavailable beginner level');
+  expect(()=>sharedSoundSelectionForLevels(query(level),allowed,[])).toThrow('Unavailable beginner level');
+ });
+ it('allows a different available level only when explicitly permitted',()=>{
+  expect(sharedSoundSelectionForLevels(query('hard',true),allowed,['easy'])).toEqual([{mode:'beginner'}]);
+  expect(()=>sharedSoundSelectionForLevels(query('hard',true),allowed,[])).toThrow();
+ });
+ it('keeps legacy Easy and rejects a malformed specified level',()=>{
+  const legacy=new URL(soundShareUrl('https://example.com','sv','sv',[{mode:'beginner'}])).search;
+  expect(sharedSoundSelectionForLevels(legacy,allowed,['easy'])).toEqual([{mode:'beginner'}]);
+  expect(()=>sharedSoundSelectionForLevels(legacy,allowed,['medium'])).toThrow();
+  expect(()=>sharedSoundSelectionForLevels(query('bad'),allowed,levels)).toThrow('Invalid beginner level');
+ });
+ it('does not impose a beginner level on unrelated exercises',()=>{
+  const q=new URL(soundShareUrl('https://example.com','sv','sv',[{mode:'rhyme'}])).search;
+  expect(sharedSoundSelectionForLevels(q,allowed,[])).toEqual([{mode:'rhyme'}]);
+  expect(sharedSoundSelectionForLevels('?lang=sv',allowed,[])).toBeNull();
  });
 });

@@ -89,6 +89,22 @@ export function readSharedExerciseSettings(search: string): SharedExerciseSettin
     ...(params.get('changeLanguage') === '1' ? {allowLanguageChange:true} : {}),
   };
 }
+
+/** A locked beginner assignment may never silently downgrade to Easy.
+ * Use the same reviewed-bank gate at initial load and every language switch.
+ */
+export function sharedSoundSelectionForLevels(search: string, allowed: readonly SoundCategorySelection[], beginnerLevels: readonly BeginnerLevel[]): SoundCategorySelection[] | null {
+  const selections = sharedSoundSelection(search, allowed);
+  if (!selections?.some(option => option.mode === 'beginner')) return selections;
+  const settings = readSharedExerciseSettings(search);
+  const params = new URLSearchParams(search);
+  if (params.has('beginnerLevel') && !settings.beginnerLevel) throw new Error('Invalid beginner level');
+  if (!beginnerLevels.length || (params.get('changeDifficulty') !== '1' && !beginnerLevels.includes(settings.beginnerLevel ?? 'easy'))) {
+    throw new Error('Unavailable beginner level');
+  }
+  return selections;
+}
+
 function addExerciseSettings(url: URL, settings?: SharedExerciseSettings) {
   if (!settings) return;
   for (const level of settings.wordLevels ?? []) url.searchParams.append('wordLevel', level);
