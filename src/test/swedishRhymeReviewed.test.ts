@@ -14,12 +14,12 @@ describe("Reviewed Swedish rhyme source integration",()=>{
     const bank=playableSoundRounds("sv","rhyme");
     const legacy=bank.filter(r=>!r[3]?.oralTaskId);
     const oldSeeds=soundPlayRounds.filter(r=>r[0].startsWith("Vad rimmar på "));
-    expect(added).toHaveLength(48);
+    expect(added).toHaveLength(50);
     expect(newerIds.every(id=>selected.has(id))).toBe(true);
     expect(legacy).toHaveLength(oldSeeds.length+1000);
     expect(new Set(legacy.map(soundRoundIdentity)).size).toBe(38);
-    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(86);
-    expect(new Set(bank.map(r=>JSON.stringify([r[0],r[1]]))).size).toBe(86);
+    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(88);
+    expect(new Set(bank.map(r=>JSON.stringify([r[0],r[1]]))).size).toBe(88);
     expect(bank.slice(legacy.length)).toEqual(added);
     expect(new Set(added.map(r=>r[3]?.oralTaskId))).toEqual(selected);
     expect(source.tasks.filter(r=>!selected.has(r.id))).toHaveLength(10);
@@ -40,7 +40,7 @@ describe("Reviewed Swedish rhyme source integration",()=>{
     for(const mode of ["rhyme","all","course"] as const){
       const deck=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.5);
       const active=deck.filter(r=>selected.has(r[3]?.oralTaskId??""));
-      expect(active).toHaveLength(48);
+      expect(active).toHaveLength(50);
       expect(new Set(active.map(r=>r[3]?.oralTaskId))).toEqual(selected);
       expect(active.every(r=>soundRoundStage(r)==="rhyme")).toBe(true);
     }
@@ -61,8 +61,8 @@ it("activates exactly four source replacements from #386 and never their held or
 
 it("activates four further independently reviewed #386 replacements without reactivating held originals",()=>{
   const expected=[["sv-rhyme-20261127-replacement-011","sv-rhyme-20261123-011","grått","slott"],["sv-rhyme-20261127-replacement-043","sv-rhyme-20261123-043","doppa","soppa"],["sv-rhyme-20261127-replacement-046","sv-rhyme-20261123-046","sken","sten"],["sv-rhyme-20261127-replacement-048","sv-rhyme-20261123-048","vrål","skål"]];
-  expect(replacements.tasks).toHaveLength(8);
-  expect(replacements.tasks.slice(4).map(r=>[r.id,r.oldId,r.cue,r.answer])).toEqual(expected);
+  expect(replacements.tasks).toHaveLength(10);
+  expect(replacements.tasks.slice(4,8).map(r=>[r.id,r.oldId,r.cue,r.answer])).toEqual(expected);
   const rounds=reviewedSwedishRhymeRounds();
   for(const [id,oldId,cue,answer] of expected){
     expect(reviewedSwedishRhymeIds).not.toContain(oldId);
@@ -77,5 +77,16 @@ it("selects only the independently reviewed konfetti/spagetti source ID",()=>{
   expect(reviewedSwedishRhymeKeys.konfetti).toBe("ɛt:ɪ");
   expect(reviewedSwedishRhymeKeys.spagetti).toBe("ɛt:ɪ");
   expect(reviewedSwedishRhymeIds).not.toContain("sv-rhyme-20261123-016");
-  expect(reviewedSwedishRhymeIds).not.toContain("sv-rhyme-20261127-replacement-041");
+  expect(reviewedSwedishRhymeIds).not.toContain("sv-rhyme-20261123-041");
+});
+
+
+it("activates the final two held rhyme slots via independently reviewed replacements",()=>{
+  const expected=[["sv-rhyme-20261127-replacement-016","sv-rhyme-20261123-016","grus","hus"],["sv-rhyme-20261127-replacement-041","sv-rhyme-20261123-041","krok","bok"]];
+  expect(replacements.tasks.slice(8).map(r=>[r.id,r.oldId,r.cue,r.answer])).toEqual(expected);
+  const rounds=reviewedSwedishRhymeRounds();
+  for(const [id,oldId,cue,answer] of expected){
+    expect(reviewedSwedishRhymeIds).not.toContain(oldId);
+    expect(rounds.filter(r=>r[3]?.oralTaskId===id).map(r=>[r[0],r[1]])).toEqual([["Vad rimmar på "+cue+"?",answer]]);
+  }
 });
