@@ -43,12 +43,12 @@ async function bytesAt(read, blob) {
   return bytes;
 }
 
-async function imagePackage({ read, repository, pull, main, packages }) {
+async function imagePackage({ read, repository, pull, main, packages, allowReady = false }) {
   const id = pull.head?.ref?.match(imageBranch)?.[1];
   const manifest = parseManifest(pull.body);
   const { base, head, materialEvidence, integrationManifest, contentIds, dependsOn } = manifest ?? {};
   check(id && manifest.id === id && manifest.owner === ':46' && manifest.state === 'awaiting_qa' &&
-    pull.state === 'open' && pull.draft === true && pull.head.repo?.full_name === repository &&
+    pull.state === 'open' && (pull.draft === true || (allowReady && pull.draft === false)) && pull.head.repo?.full_name === repository &&
     pull.base?.repo?.full_name === repository && pull.base.ref === 'main' && commitSha.test(base) &&
     pull.base.sha === main && base === main && pull.head.sha === head && commitSha.test(head) && head !== base &&
     Number.isSafeInteger(pull.number) && pull.number > 0, 'pull-request-revision-mismatch');
@@ -145,4 +145,4 @@ async function adoptImagePackage({ read, readQueue, readMain, writeQueue, reposi
   }
 }
 
-module.exports = { adoptImagePackage };
+module.exports = { adoptImagePackage, imagePackage };

@@ -137,6 +137,41 @@ function launchImpact(files,catalog){
   return {scope:'review-pending',reason:'append-only reviewed Swedish launch clues; effective dependency comparison required',entries,shards:[1,2,3,4],coverage:FULL};
 }
 
+// A companion signature ledger is not an independent gameplay change.
+// Only append-only records for the exact clue IDs already selected may narrow.
+// The mandatory word-bank-qa still verifies the actual reviewed signatures.
+const SUCCESSORS='content/source/sync-review-successors.json';
+function withReviewSuccessors(plan,files){
+  const companion=files.filter(f=>f.path===SUCCESSORS);
+  if(!companion.length)return plan;
+  const full=reason=>({scope:'full',reason,entries:[],shards:[1,2,3,4],coverage:FULL});
+  if(plan.scope!=='review-pending'||companion.length!==1||companion[0].status!=='M')
+    return full('unverified review successor change');
+  let a,b;
+  try{a=JSON.parse(companion[0].before);b=JSON.parse(companion[0].after);}
+  catch{return full('invalid review successor JSON');}
+  if(!a||!b||!Array.isArray(a.entries)||!Array.isArray(b.entries))return full('invalid review successor ledger');
+  const {entries:old,...oldMeta}=a,{entries:next,...newMeta}=b;
+  if(!isDeepStrictEqual(oldMeta,newMeta)||next.length<=old.length||
+      !isDeepStrictEqual(old,next.slice(0,old.length)))return full('historic review successor data changed');
+  const ids=new Set(next.map(e=>e?.entryId));
+  if(ids.size!==next.length)return full('duplicate review successor ID');
+  const selected=new Set(plan.entries.map(e=>e.id));
+  const sha=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+  const added=next.slice(old.length);
+  for(const row of added){
+    if(!row||!selected.has(row.entryId)||
+       !isDeepStrictEqual(Object.keys(row).sort(),['current','decision','entryId','historicalComparisonSignature','previous'])||
+       !sha(row.current)||!sha(row.historicalComparisonSignature)||
+       typeof row.decision!=='string'||!row.decision.trim()||
+       !row.previous||typeof row.previous!=='object'||Array.isArray(row.previous)||
+       !Object.keys(row.previous).length||
+       !Object.entries(row.previous).every(([k,v])=>['reviewedEntrySignatures','secondReviewSignatures','entrySignatures','grammarReviewSignatures'].includes(k)&&sha(v)))
+      return full('unverified review successor entry '+row?.entryId);
+  }
+  return {...plan,reason:plan.reason+'; exact append-only review signature companion',successors:added.map(e=>e.entryId)};
+}
+
 function fromGit(base, candidate) {
   const git=(args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:30*1024*1024});
   assert(/^[a-f0-9]{40}$/.test(base)&&/^[a-f0-9]{40}$/.test(candidate),'exact commit SHA required');
@@ -147,10 +182,13 @@ function fromGit(base, candidate) {
   const files=[];
   for(let i=0;i<raw.length;i+=2){
     const status=raw[i],path=raw[i+1],f={status,path};
-    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path)||path===LAUNCH)){
+    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path)||path===LAUNCH||path===SUCCESSORS)){
       f.before=git(['show',base+':'+path]);f.after=git(['show',candidate+':'+path]);
     }
     files.push(f);
+  }
+  if(require('./qa-source-intake.cjs').classify(base,candidate,files)) {
+    return {scope:'source-intake-pending',reason:'exact source-only image addition; complete build identity required',entries:[],shards:[1,2,3,4],coverage:FULL,base,candidate,files:files.map(({status,path})=>({status,path}))};
   }
   if(files.some(f=>f.status==='M'&&CATALOG.test(f.path))){
     const {corrections,launch}=readOverlays(path=>git(['show',candidate+':'+path]));
@@ -158,11 +196,13 @@ function fromGit(base, candidate) {
     assert(!conflicts.length,'P1: shadowed catalog edit; update the authoritative review source or align both sources: '+JSON.stringify(conflicts));
   }
   let plan=impact(files);
-  if(files.length&&files.every(f=>f.status==='M'&&(REVIEW.test(f.path)||f.path===LAUNCH))){
+  const sourceFiles=files.filter(f=>f.path!==SUCCESSORS);
+  if(sourceFiles.length&&sourceFiles.every(f=>f.status==='M'&&(REVIEW.test(f.path)||f.path===LAUNCH))){
     const read=path=>git(['show',candidate+':'+path]);
     const paths=git(['ls-tree','-r','--name-only',candidate,'src/content/catalog']).trim().split('\n').filter(p=>CATALOG.test(p));
     const catalog=paths.flatMap(p=>JSON.parse(read(p)));
-    plan=files.length===1&&files[0].path===LAUNCH?launchImpact(files,catalog):editorialImpact(files,catalog,readOverlays(read));
+    plan=sourceFiles.length===1&&sourceFiles[0].path===LAUNCH?launchImpact(sourceFiles,catalog):editorialImpact(sourceFiles,catalog,readOverlays(read));
+    plan=withReviewSuccessors(plan,files);
   }
   if(plan.scope==='native-clues')plan={...plan,scope:'review-pending',reason:'raw clue-only change; effective dependencies must be verified before reduced QA',shards:[1,2,3,4],coverage:FULL};
   return {...plan,base,candidate,files:files.map(({status,path})=>({status,path}))};
@@ -181,4 +221,4 @@ if(require.main===module){
   if(!base||!candidate)writeOutputs({scope:'full',reason:'non-PR or unspecified comparison',entries:[],shards:[1,2,3,4],coverage:FULL});
   else writeOutputs(fromGit(base,candidate));
 }
-module.exports={impact,fromGit,sourceConflicts,readOverlays,editorialImpact,launchImpact,writeOutputs};
+module.exports={impact,fromGit,sourceConflicts,readOverlays,editorialImpact,launchImpact,withReviewSuccessors,writeOutputs};

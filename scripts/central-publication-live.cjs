@@ -5,6 +5,7 @@
 const { createHash } = require('node:crypto');
 const { run, nextPackage } = require('./central-publication.cjs');
 const { adoptImagePackage } = require('./central-image-adoption.cjs');
+const { promoteApprovedImage } = require('./central-image-promotion.cjs');
 const repository = 'JGrunander/blomkampen';
 const journal = 731;
 const queueComment = 7679677087;
@@ -99,6 +100,20 @@ async function main(env=process.env) {
     writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body})});
   console.log(JSON.stringify(adoption));
   if (['image-adopted-awaiting-qa','image-adoption-stale'].includes(adoption.state)) return;
+  const promotion = await promoteApprovedImage({read:get, readQueue, readMain, repository,
+    writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body}),
+    markReady:async id=>{
+      const response=await fetch('https://api.github.com/graphql',{method:'POST',
+        headers:{authorization:'Bearer '+env.BLOMKAMPEN_PUBLICATION_TOKEN,'content-type':'application/json'},
+        body:JSON.stringify({query:'mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){pullRequest{isDraft}}}',variables:{id}}),
+        signal:AbortSignal.timeout(20000)});
+      requireProof(response.ok,'GitHub draft transition rejected');
+      const result=await response.json();
+      requireProof(!result.errors?.length && result.data?.markPullRequestReadyForReview?.pullRequest?.isDraft===false,
+        'GitHub draft transition not confirmed; reconcile before retry');
+    }});
+  console.log(JSON.stringify(promotion));
+  if(['image-marked-ready','image-promoted','promotion-stale','promotion-reconcile-existing-pr'].includes(promotion.state)) return;
   const plan = await run({eventPath:env.GITHUB_EVENT_PATH,repo:repository,token:env.GH_TOKEN});
   const result = await publishOnce({plan,enabled:true,
     readQueue,

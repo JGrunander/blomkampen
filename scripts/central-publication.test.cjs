@@ -312,3 +312,62 @@ test('central P1–P4 evidence requires successful exact complete run and matchi
   for(const change of [{run:{...run,head_sha:main}},{run:{...run,conclusion:'failure'}},{followUp:{...proof.followUp,expired:true}},{baseReport:art(1,'wrong')}]) assert.throws(()=>verifyPriorityEvidence(item,{...proof,...change}));
   assert.throws(()=>verifyPriorityEvidence({...item,evidence:{...item.evidence,regressionFindings:1}},proof));
 });
+
+test('current four-shard image QA requires all exact browser comparisons and the final gate',()=>{
+  const {verifyPriorityEvidence}=require('./central-publication.cjs');
+  // Record the actual job/step and artifact metadata shape from the green AIRPLANE candidate.
+  const imageHead='56e494fc3063817d8e6fa1b5eef5897990b2111c', runId=49884044805;
+  const successful=(name,steps=[])=>({name,run_id:runId,conclusion:'success',steps:steps.map(name=>({name,conclusion:'success'}))});
+  const snapshot={jobs:[
+    successful('risk-classification'),successful('word-bank-qa'),successful('validate-and-test'),
+    successful('full-regression',['Validate candidate content (P1)','Check out exact PR base for regression comparison',
+      'Run identical unit tests on base','Compare complete regression reports and classify P1–P4',
+      'Upload prioritized follow-up queue']),
+    ...[1,2,3,4].map(i=>successful(`full-browser-shard (${i}/4)`,['Build production app',
+      'List browser tests assigned to this shard','Run complete browser end-to-end shard','Resolve exact browser comparison base',
+      'Check out exact PR base app','Build exact PR base app','Run identical browser shard against exact PR base app',
+      'Compare exact base and candidate browser results as P1–P4','Upload complete browser comparison evidence'])),
+    successful('full-browser',['Require selected browser shards and unit regression to succeed'])
+  ],artifacts:[
+    [17046736513,'blomkampen-full-playwright-report-1'],[17040571533,'blomkampen-full-playwright-report-2'],
+    [17040413303,'blomkampen-full-playwright-report-3'],[17041466468,'blomkampen-full-playwright-report-4'],
+    [17044005131,'blomkampen-base-vitest-report'],[17040379836,'blomkampen-full-vitest-report'],
+    [17041742540,'blomkampen-qa-follow-up']
+  ].map(([id,name])=>({id,name,expired:false,workflow_run:{id:runId,head_sha:imageHead}}))};
+  const item={...first,pr:769,head:imageHead,materialEvidence:[{kind:'images'}],
+    evidence:{...first.evidence,regressionPriorityRun:runId,regressionPriorityArtifact:17041742540,
+      regressionBaseArtifact:17044005131,regressionCandidateArtifact:17040379836}};
+  const repo={full_name:'JGrunander/blomkampen'};
+  const run={id:runId,head_sha:imageHead,repository:repo,head_repository:repo,event:'pull_request',path:'.github/workflows/blomkampen-qa.yml',status:'completed',conclusion:'success',pull_requests:[{number:769,head:{sha:imageHead},base:{ref:'main',sha:main}}]};
+  const proof={run,jobs:{total_count:snapshot.jobs.length,jobs:snapshot.jobs},
+    artifacts:{total_count:snapshot.artifacts.length,artifacts:snapshot.artifacts},
+    baseReport:snapshot.artifacts.find(a=>a.id===17044005131),
+    candidateReport:snapshot.artifacts.find(a=>a.id===17040379836),
+    followUp:snapshot.artifacts.find(a=>a.id===17041742540)};
+  assert.equal(verifyPriorityEvidence(item,proof),true);
+  for(const name of ['full-browser','full-browser-shard (1/4)','full-browser-shard (2/4)','full-browser-shard (3/4)','full-browser-shard (4/4)']){
+    const bad=structuredClone(proof);
+    bad.jobs.jobs.find(j=>j.name===name).conclusion='failure';
+    assert.throws(()=>verifyPriorityEvidence(item,bad),/not successful|Missing successful/);
+  }
+  for(const name of ['full-browser','full-browser-shard (2/4)']){
+    const bad=structuredClone(proof);
+    bad.jobs.jobs=bad.jobs.jobs.filter(j=>j.name!==name);bad.jobs.total_count=bad.jobs.jobs.length;
+    assert.throws(()=>verifyPriorityEvidence(item,bad));
+  }
+  for(const f of ['expired','head','missing','duplicate']){
+    const bad=structuredClone(proof); const a=bad.artifacts.artifacts.find(a=>a.name==='blomkampen-full-playwright-report-1');
+    if(f==='expired')a.expired=true;
+    if(f==='head')a.workflow_run.head_sha=main;
+    if(f==='missing')bad.artifacts.artifacts=bad.artifacts.artifacts.filter(a=>a.name!=='blomkampen-full-playwright-report-1');
+    if(f==='duplicate')bad.artifacts.artifacts.push({...a,id:99});
+    bad.artifacts.total_count=bad.artifacts.artifacts.length;
+    assert.throws(()=>verifyPriorityEvidence(item,bad),/browser comparison artifact/);
+  }
+  const short=structuredClone(proof);
+  short.jobs.jobs=short.jobs.jobs.filter(j=>!j.name.startsWith('full-browser-shard')||j.name==='full-browser-shard (1/4)');
+  short.jobs.jobs.find(j=>j.name==='full-browser-shard (1/4)').name='full-browser-shard (1/1)';
+  short.jobs.total_count=short.jobs.jobs.length;
+  assert.throws(()=>verifyPriorityEvidence(item,short),/under-scoped/);
+  assert.throws(()=>verifyPriorityEvidence({...item,evidence:{...item.evidence,regressionFindings:2}},proof),/Blocking/);
+});
