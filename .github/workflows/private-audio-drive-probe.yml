@@ -1,4 +1,4 @@
-name: Private audio delivery - free probe
+name: Azure private delivery - single reserved clip
 on:
   push:
     branches: [test/private-audio-drive-probe-20261217]
@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   probe:
-    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'Azure zero-cost checkpoint 20261217 final'
+    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'Azure single reserved 003 cue 20261217 final'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
@@ -14,7 +14,7 @@ jobs:
       AZURE_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
       CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
     steps:
-      - name: Zero synthesis and private detached checkpoint
+      - name: Single reserved Sofie clip and private detached checkpoint
         shell: bash
         run: |
           set -eu
@@ -52,21 +52,35 @@ jobs:
           ref=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')
           if not ref: raise SystemExit('NO_PRIVATE_PARENT')
           parent=ref['object']['sha']
-          with tempfile.TemporaryDirectory() as d:
-              p=d+'/fixture.wav'
-              with wave.open(p,'wb') as w:
-                  w.setparams((1,2,16000,0,'NONE','not compressed'))
-                  w.writeframes(b''.join(struct.pack('<h', int(1800*math.sin(2*math.pi*440*i/16000))) for i in range(16000)))
-              raw=open(p,'rb').read()
+          filename="sv-odd-onset-016-perm-01-cue.mp3"
+          checkpoint_path="azure/sv/odd-onset/sv-odd-onset-016-perm-01-cue.mp3"
+          try:
+              with opener.open(urllib.request.Request(root+'/contents/'+checkpoint_path+'?ref=main', headers=h),timeout=18) as res:
+                  raise SystemExit('DESTINATION_EXISTS_NO_GENERATION')
+          except urllib.error.HTTPError as ex:
+              if ex.code!=404: raise SystemExit('CANNOT_VERIFY_TARGET')
+          ssml="<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">val<break time=\"450ms\"/>vattenmelon<break time=\"450ms\"/>räv</prosody></voice></speak>"
+          assert len(ssml)==220
+          req=urllib.request.Request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1',data=ssml.encode('utf-8'),headers={'Ocp-Apim-Subscription-Key':az,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-96kbitrate-mono-mp3','User-Agent':'Blomkampen'},method='POST')
+          print('AZURE_SINGLE_ATTEMPT_RESERVED_003',flush=True)
+          try:
+              with opener.open(req,timeout=30) as res:
+                  raw=res.read()
+                  print('AZURE_SYNTHESIS HTTP',res.status,flush=True)
+                  if res.status!=200: raise SystemExit('SYNTHESIS_NOT_200')
+          except urllib.error.HTTPError as ex:
+              print('AZURE_SYNTHESIS HTTP',ex.code,flush=True)
+              raise SystemExit('SYNTHESIS_FAILED_NO_RETRY')
+          except Exception: raise SystemExit('SYNTHESIS_UNCERTAIN_NO_RETRY')
+          if len(raw)<1000 or not (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224)): raise SystemExit('MP3_INVALID_NO_RETRY')
           sha=hashlib.sha256(raw).hexdigest()
           blob=request(root+'/git/blobs',h,'PRIVATE_CHECKPOINT_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})
           if not blob: raise SystemExit('PRIVATE_WRITE_NOT_VERIFIED')
-          filename='TEST_ONLY-azure-public-runner-20261217-final.wav'
-          tree=request(root+'/git/trees',h,'PRIVATE_CHECKPOINT_TREE',{'tree':[{'path':filename,'mode':'100644','type':'blob','sha':blob['sha']}]})
+          tree=request(root+'/git/trees',h,'PRIVATE_CHECKPOINT_TREE',{'tree':[{'path':checkpoint_path,'mode':'100644','type':'blob','sha':blob['sha']}]})
           if not tree: raise SystemExit('PRIVATE_TREE_FAILED')
-          commit=request(root+'/git/commits',h,'PRIVATE_CHECKPOINT_COMMIT',{'message':'TEST ONLY synthetic audio fixture, detached; no ref or private Actions trigger','tree':tree['sha'],'parents':[parent]})
+          commit=request(root+'/git/commits',h,'PRIVATE_CHECKPOINT_COMMIT',{'message':'Azure 003 single reserved cue, detached; no ref or private Actions trigger','tree':tree['sha'],'parents':[parent]})
           if not commit: raise SystemExit('PRIVATE_COMMIT_FAILED')
           read=request(root+'/git/blobs/'+blob['sha'],h,'PRIVATE_CHECKPOINT_READBACK')
           if not read or base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
-          print('FIXTURE_ONLY',json.dumps({'commit':commit['sha'],'filename':filename,'bytes':len(raw),'sha256':sha,'private_readback':True,'ref_created':False,'generation_calls':0}),flush=True)
+          print('AZURE_CANDIDATE',json.dumps({'commit':commit['sha'],'filename':filename,'checkpoint_path':checkpoint_path,'bytes':len(raw),'sha256':sha,'private_readback':True,'ref_created':False,'generation_calls':1}),flush=True)
           PY
