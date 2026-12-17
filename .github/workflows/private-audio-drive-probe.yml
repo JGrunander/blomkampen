@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   azure:
-    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL ONE SHOT AUDIO 7806294220'
+    if: false # One-shot finished; no reruns, no further synthesis
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
@@ -86,7 +86,7 @@ jobs:
           PY
 
   eleven:
-    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL ONE SHOT AUDIO 7806294220'
+    if: false # One-shot finished; no reruns, no further synthesis
     runs-on: ubuntu-latest
     timeout-minutes: 4
     env:
