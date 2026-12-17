@@ -1,4 +1,4 @@
-name: Manual Sonia minus 20 no-cost gate
+name: Manual Sonia minus 20 single comparison clip
 on:
   push:
     branches: [test/private-audio-drive-probe-20261217]
@@ -6,15 +6,15 @@ permissions:
   contents: read
 jobs:
   azure:
-    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL SONIA MINUS 20 GATE 20261218'
+    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL SONIA MINUS 20 SINGLE CLIP 20261218'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 12
     env:
       AZURE_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
       CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
     steps:
-      - name: Cost-free voice list and synthetic private checkpoint
+      - name: Reserved azure items, one private checkpoint per attempt
         shell: bash
         run: |
           set -eu
@@ -49,14 +49,14 @@ jobs:
               except urllib.error.HTTPError as e:
                   if e.code!=404: raise SystemExit('DEDUP_CHECK_FAILED')
           def checkpoint(row,raw,producer):
-              if not (len(raw)==32044 and raw[:4]==b'RIFF' and raw[8:12]==b'WAVE'): raise SystemExit('INVALID_SYNTHETIC_WAV')
+              if not (1000<len(raw)<1000000 and (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224))): raise SystemExit('INVALID_MP3_NO_RETRY')
               sha=hashlib.sha256(raw).hexdigest()
               a=request(root+'/git/blobs',h,'PRIVATE_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})['sha']
               tree=request(root+'/git/trees',h,'PRIVATE_TREE',{'tree':[{'path':row['path'],'mode':'100644','type':'blob','sha':a}]})['sha']
               commit=request(root+'/git/commits',h,'PRIVATE_COMMIT',{'message':'Manual reserved '+producer+' candidate '+row['id']+'; detached no ref','tree':tree,'parents':[parent]})['sha']
               read=request(root+'/git/blobs/'+a,h,'PRIVATE_READBACK')
               if base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
-              print('CANDIDATE_RECEIPT',json.dumps({'id':row['id'],'producer':producer,'path':row['path'],'commit':commit,'bytes':len(raw),'sha256':sha,'generation_calls':0,'private_readback':True}),flush=True)
+              print('CANDIDATE_RECEIPT',json.dumps({'id':row['id'],'producer':producer,'path':row['path'],'commit':commit,'bytes':len(raw),'sha256':sha,'generation_calls':1,'private_readback':True}),flush=True)
           def synth(req,id):
               print('ATTEMPT_ID',id,flush=True)
               try:
@@ -69,19 +69,20 @@ jobs:
                   print('SYNTHESIS_HTTP',id,e.code,flush=True)
                   raise SystemExit('SYNTHESIS_FAILED_NO_RETRY')
               except Exception: raise SystemExit('SYNTHESIS_UNCERTAIN_NO_RETRY')
-          import io,wave,struct,math
+          rows=json.loads("[{\"id\":\"en-gb-sonia-20-the-little-dog-runs-20261218\",\"voice\":\"en-GB-SoniaNeural\",\"text\":\"The little dog runs.\",\"ssml\":\"<speak version=\\\"1.0\\\" xml:lang=\\\"en-GB\\\" xmlns=\\\"http://www.w3.org/2001/10/synthesis\\\"><voice name=\\\"en-GB-SoniaNeural\\\"><prosody rate=\\\"-20%\\\">The little dog runs.</prosody></voice></speak>\",\"filename\":\"en-gb-sonia-20-the-little-dog-runs-20261218.mp3\",\"path\":\"azure/en-GB/voice-comparison/en-gb-sonia-20-the-little-dog-runs-20261218.mp3\",\"chars\":181}]")
+          assert len(rows)==1 and len(set(x['id'] for x in rows))==len(rows)
+          assert sum(x['chars'] for x in rows)==181 and all(len(x['ssml'])==x['chars'] for x in rows)
           region=os.environ.get('AZURE_REGION','').strip()
           key=os.environ.get('AZURE_KEY','')
           if not key or not re.fullmatch(r'[a-z0-9]{2,30}',region): raise SystemExit('AZURE_CONFIG_MISSING')
           voices=request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/voices/list',{'Ocp-Apim-Subscription-Key':key},'AZURE_VOICES')
-          wanted={'en-GB-SoniaNeural','en-GB-LibbyNeural','en-GB-HollieNeural','sv-SE-SofieNeural'}
+          wanted={x['voice'] for x in rows}
           if not isinstance(voices,list) or not wanted.issubset({x.get('ShortName') for x in voices}): raise SystemExit('REQUIRED_VOICE_UNAVAILABLE')
-          print('ALL_FOUR_VOICES_AVAILABLE True; ZERO SYNTHESIS CALLS',flush=True)
-          row={'id':'TEST_ONLY-sonia20-gate-20261218','path':'test-only/TEST_ONLY-sonia20-gate-20261218.wav'}
-          ensure_absent(row['path'])
-          b=io.BytesIO()
-          with wave.open(b,'wb') as w:
-              w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
-              w.writeframes(b''.join(struct.pack('<h',int(1500*math.sin(2*math.pi*550*i/16000))) for i in range(16000)))
-          checkpoint(row,b.getvalue(),'Azure')
+          for row in rows:
+              ensure_absent(row['path'])
+          for row in rows:
+              req=urllib.request.Request('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1',data=row['ssml'].encode(),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-96kbitrate-mono-mp3','User-Agent':'Blomkampen'},method='POST')
+              raw=synth(req,row['id'])
+              checkpoint(row,raw,'Azure')
+          
           PY
