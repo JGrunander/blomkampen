@@ -1,0 +1,39 @@
+name: Pollinations - Bildtest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Generate test image
+        env:
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+        run: |
+          mkdir -p test-images
+
+          curl --fail --silent --show-error \
+            --max-time 180 \
+            --get \
+            --header "Authorization: Bearer $POLLINATIONS_API_KEY" \
+            --data-urlencode "model=flux" \
+            --data-urlencode "width=1024" \
+            --data-urlencode "height=1024" \
+            "https://gen.pollinations.ai/image/Cute%20educational%20cartoon%20airplane%2C%20soft%20rounded%20shapes%2C%20friendly%20childrens%20illustration%2C%20clean%20colors%2C%20isolated%20on%20white%20background%2C%20no%20text" \
+            --output test-images/flygplan.jpg
+
+          file test-images/flygplan.jpg
+          file --mime-type test-images/flygplan.jpg | grep 'image/'
+
+      - name: Save test image
+        uses: actions/upload-artifact@v4
+        with:
+          name: pollinations-bildtest
+          path: test-images/
+          retention-days: 7
