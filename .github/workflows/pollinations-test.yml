@@ -2,6 +2,11 @@ name: Pollinations - Bildtest
 
 on:
   workflow_dispatch:
+    inputs:
+      prompt:
+        description: Bildinstruktion
+        required: true
+        default: "Beautiful red and sky-blue airplane, premium children's educational illustration, soft rounded shapes, clean smooth outlines, accurate proportions, vibrant gentle colors, subtle shading, centered isolated object, pure white background, no text, no border, no ground shadow"
 
 permissions:
   contents: read
@@ -15,8 +20,11 @@ jobs:
       - name: Generate test image
         env:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          IMAGE_PROMPT: ${{ inputs.prompt }}
         run: |
           mkdir -p test-images
+
+          ENCODED_PROMPT=$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["IMAGE_PROMPT"], safe=""))')
 
           curl --fail --silent --show-error \
             --max-time 180 \
@@ -25,7 +33,7 @@ jobs:
             --data-urlencode "model=flux" \
             --data-urlencode "width=1024" \
             --data-urlencode "height=1024" \
-            "https://gen.pollinations.ai/image/Cute%20educational%20cartoon%20airplane%2C%20soft%20rounded%20shapes%2C%20friendly%20childrens%20illustration%2C%20clean%20colors%2C%20isolated%20on%20white%20background%2C%20no%20text" \
+            "https://gen.pollinations.ai/image/$ENCODED_PROMPT" \
             --output test-images/flygplan.jpg
 
           file test-images/flygplan.jpg
