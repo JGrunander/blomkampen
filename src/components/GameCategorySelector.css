@@ -102,3 +102,32 @@
 @media(max-width:900px),(max-height:650px){.category-picker-panel .category-choice.category-mode-compact{min-height:44px;padding:7px!important}}
 
 .category-picker-panel .category-choice.category-beginner-option{min-height:62px}
+
+/* Training picker typography only. Keep the existing control geometry. */
+.category-picker-panel :is(.category-picker-head h2, .category-picker-all, .category-picker-group summary, .category-picker-selection, .category-picker-chip),
+.category-picker-panel .category-choice:not(:disabled) {
+  color: #391943;
+  font-weight: 800;
+}
+.category-picker-panel .category-choice {
+  font-size: 1.175rem;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.category-picker-panel .category-choice :is(strong, b) { font-weight: 800; }
+.category-picker-panel .category-choice small {
+  font-size: .98rem;
+  line-height: 1.32;
+  font-weight: 700;
+  color: inherit;
+  opacity: 1;
+}
+.category-picker-panel .category-picker-apply {
+  font-size: 1.12rem;
+  line-height: 1.32;
+  font-weight: 800;
+}
+@media (max-width: 900px), (max-height: 650px) {
+  .category-picker-panel .category-choice { font-size: 1.06rem; }
+  .category-picker-panel .category-choice small { font-size: .875rem; }
+}
