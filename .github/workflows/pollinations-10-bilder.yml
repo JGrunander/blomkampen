@@ -1,0 +1,61 @@
+name: Pollinations - 10 bilder
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Generate 10 images
+        env:
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+        run: |
+          mkdir -p test-images
+
+          STYLE="premium children's educational illustration, soft rounded shapes, clean smooth outlines, accurate proportions, vibrant gentle colors, subtle shading, centered isolated object, pure white background, no text, no border, no ground shadow"
+
+          while IFS='|' read -r NAME MOTIF; do
+            export IMAGE_PROMPT="$MOTIF, $STYLE"
+
+            ENCODED_PROMPT=$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["IMAGE_PROMPT"], safe=""))')
+
+            curl --fail --silent --show-error \
+              --retry 2 \
+              --max-time 180 \
+              --get \
+              --header "Authorization: Bearer $POLLINATIONS_API_KEY" \
+              --data-urlencode "model=flux" \
+              --data-urlencode "width=1024" \
+              --data-urlencode "height=1024" \
+              "https://gen.pollinations.ai/image/$ENCODED_PROMPT" \
+              --output "test-images/$NAME.jpg"
+
+            file --mime-type "test-images/$NAME.jpg" | grep 'image/'
+            sleep 5
+
+          done <<'EOF'
+          hund|Friendly brown dog
+          elefant|Friendly grey elephant
+          apple|Beautiful red apple
+          cykel|Blue bicycle
+          badkar|Beige bathtub
+          gitarr|Acoustic wooden guitar
+          ambulans|White and yellow ambulance
+          fjaril|Colorful butterfly
+          flicka|Girl with brown hair in two buns, yellow hairbands, purple hoodie and yellow backpack
+          hus|Small red Swedish house
+          EOF
+
+      - name: Save all images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pollinations-10-bilder
+          path: test-images/
+          retention-days: 7
