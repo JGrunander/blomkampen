@@ -1,0 +1,81 @@
+name: Material - Mapping review
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Prepare image mappings
+        run: |
+          python3 <<'PY'
+          import json
+          import hashlib
+          import subprocess
+          from pathlib import Path
+
+          source = Path("material-inbox/images")
+          target = Path("src/assets/bornholmslek/bildbank")
+
+          existing = json.loads(Path(
+              "docs/content-review/material-intake-approvals.json"
+          ).read_text())
+
+          known = {x["path"] for x in existing["approvals"]}
+          candidates = []
+          unmatched = []
+
+          def blob(path):
+              return subprocess.check_output(
+                  ["git", "rev-parse", f"HEAD:{path}"],
+                  text=True
+              ).strip()
+
+          for src in sorted(source.glob("spraklekar-*.webp")):
+              if str(src) in known:
+                  continue
+
+              dst = target / src.name
+
+              if not dst.is_file():
+                  unmatched.append(str(src))
+                  continue
+
+              candidates.append({
+                  "id": src.stem.removeprefix("spraklekar-"),
+                  "kind": "images",
+                  "scope": "shared",
+                  "path": str(src),
+                  "target": str(dst),
+                  "sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+                  "blob": blob(src),
+                  "before": blob(dst),
+                  "approved": False
+              })
+
+          report = {
+              "version": 1,
+              "candidates": candidates,
+              "unmatched": unmatched
+          }
+
+          Path("mapping-review.json").write_text(
+              json.dumps(report, indent=2)
+          )
+
+          print("Matched:", len(candidates))
+          print("Unmatched:", len(unmatched))
+          PY
+
+      - name: Save mapping report
+        uses: actions/upload-artifact@v4
+        with:
+          name: material-mapping-review
+          path: mapping-review.json
