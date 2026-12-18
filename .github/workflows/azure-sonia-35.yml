@@ -40,6 +40,7 @@ jobs:
           import base64
           import urllib.request
           import urllib.error
+          import urllib.parse
           import re
           from datetime import datetime, timezone
 
@@ -67,11 +68,18 @@ jobs:
 
           def api(path, payload=None):
               data = None if payload is None else json.dumps(payload).encode()
+
+              method = "GET"
+              if payload is not None:
+                  method = "PUT" if path.startswith("/contents/") else "POST"
+
               req = urllib.request.Request(
                   root + path,
                   data=data,
-                  headers=headers
+                  headers=headers,
+                  method=method
               )
+
               with opener.open(req, timeout=30) as response:
                   return json.load(response)
 
@@ -140,8 +148,10 @@ jobs:
               "Reserve Sonia -35 batch"
           )
 
+          branch_query = urllib.parse.urlencode({"ref": branch})
+
           check = api(
-              "/contents/" + reservation_path + "?ref=" + branch
+              "/contents/" + reservation_path + "?" + branch_query
           )
 
           if base64.b64decode(check["content"]) != reservation:
@@ -229,7 +239,9 @@ jobs:
                       "Add manifest for " + filename
                   )
 
-                  check = api("/contents/" + path + "?ref=" + branch)
+                  check = api(
+                      "/contents/" + path + "?" + branch_query
+                  )
 
                   if hashlib.sha256(
                       base64.b64decode(check["content"])
