@@ -1948,7 +1948,7 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "englishLaunchMixedClues02_20261218",
+    "latestCheckpoint": "englishLaunchMixedClues03_20261218",
     "latestVerifiedRun": {
       "id": "icelandicDoorPartInflectionsProduction20261209",
       "label": "Stora arbetslistan – xx:16",
@@ -1966,6 +1966,20 @@
     },
     "next": "Slutför GitHub-kontrollerna på exakt kandidat och verifiera huvud- och delningssidorna efter publicering. Fysisk iPad och akustisk uppläsning följs i slutproven.",
     "checkpoints": {
+      "englishLaunchMixedClues03_20261218": {
+        "id": "englishLaunchMixedClues03_20261218",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-18T03:21:23.000Z",
+        "complete": false,
+        "baseCommit": "3352887f7c53feb9d82d86498223621c05d5ac51",
+        "source": "content/source/existing-review/en.json samt spårade engelska föregångarvärden i content/source/danish-70.json och content/source/norwegian-bokmal-51.json",
+        "newEntries": 0,
+        "reviewedPairs": 20,
+        "publishedEnglishEntries": 1770,
+        "stage": "branch-candidate-handoff",
+        "scope": "Tjugo ännu ej efterföljarregistrerade engelska huvudspelsposter granskades individuellt: legacy.en.0623–0642. X-RAY fick en mindre teknisk och mer barnvänlig direktledtråd; SELF-ESTEEM fick en kortare och grammatiskt tydligare direktledtråd. Arton redan tydliga direkta ledtrådar och samtliga tjugo separata vaga ledtrådar behölls. Inga nya ord, nivåer, svenska uttryck, teckenspråksposter eller Språkleksbanker.",
+        "next": "Central :00/Actions avgör integration och livekvitto. :16 fortsätter nästa deduplicerade engelska huvudspelsblock från legacy.en.0643 utan att ta över svenska uttryck eller teckenspråksposter från legacy.en.0646 och framåt."
+      },
       "englishLaunchMixedClues02_20261218": {
         "id": "englishLaunchMixedClues02_20261218",
         "label": "Stora arbetslistan – xx:16",
@@ -15715,7 +15729,7 @@
   },
   "ordinaryWorkstream20261112": {
     "priority": "Full ordinary backlog: ordinary vocabulary/grammar/levels/direct-vague clues and GUI/rules/accessibility. Ordinary work and Bornholmslek continue independently during and after either stream completes, with separate ownership and checkpoints. Ordinary languages precede Babblarna visual clues and the final full-game review; sound/fullscreen implementation was manually completed by the user and is removed from remaining implementation. Urgent authorized fixes may proceed.",
-    "latestCheckpoint": "englishLaunchMixedClues02_20261218",
+    "latestCheckpoint": "englishLaunchMixedClues03_20261218",
     "latestRun": {
       "id": "nbLegacyClues02",
       "date": "2026-11-13T11:25:00.343490Z",
@@ -15893,6 +15907,27 @@
       "open": "Exakt SHA i publik metadata och verklig visuell/iPad-acceptans saknas."
     },
     "checkpoints": [
+      {
+        "id": "englishLaunchMixedClues03_20261218",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-18T03:21:23.000Z",
+        "baseCommit": "3352887f7c53feb9d82d86498223621c05d5ac51",
+        "complete": false,
+        "newEntries": 0,
+        "reviewedPairs": 20,
+        "publishedEnglishEntries": 1770,
+        "source": "content/source/existing-review/en.json samt spårade engelska föregångarvärden i content/source/danish-70.json och content/source/norwegian-bokmal-51.json",
+        "scope": "Tjugo engelska huvudspelsposter, legacy.en.0623–0642, granskades individuellt. Två direkta ledtrådar ändrades, arton redan tydliga direkta ledtrådar behölls och samtliga tjugo vaga ledtrådar behölls. Inga nya ord, nivåer eller poster utanför huvudspelet.",
+        "verification": {
+          "contentBuild": true,
+          "actualBrowser": false,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "main": false,
+          "cloudflare": false
+        },
+        "next": "Överlämna exakt gren/head/manifest till central :00/Actions och fortsätt därefter nästa deduplicerade engelska huvudspelsblock från legacy.en.0643."
+      },
       {
         "id": "englishLaunchMixedClues02_20261218",
         "label": "Stora arbetslistan – xx:16",
