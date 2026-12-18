@@ -1,0 +1,42 @@
+name: Approved private audio integration (build verification)
+on:
+  push:
+    branches: [test/private-audio-build-integration-20261215]
+    paths:
+      - '.github/workflows/approved-private-audio-build.yml'
+      - 'scripts/build-private-audio.py'
+      - 'scripts/test-build-private-audio.py'
+      - 'scripts/build-with-private-audio.mjs'
+      - 'package.json'
+permissions:
+  contents: read
+concurrency:
+  group: approved-private-audio-build-proof
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/test/private-audio-build-integration-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/test-build-private-audio.py
+      - run: npm ci
+      - name: Require existing private-source credential
+        env:
+          BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
+        run: test -n "$BLOMKAMPEN_AUDIO_TOKEN"
+      - name: Build with approved private audio and verify output bytes
+        env:
+          BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
+        run: npm run build
+      - name: Confirm original checked-in audio was restored
+        run: git diff --exit-code -- src/assets/bornholmslek/ljud
+      - name: Discard private build output (no public artifact or deployment)
+        if: always()
+        run: rm -rf -- dist
