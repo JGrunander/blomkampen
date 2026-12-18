@@ -122,7 +122,7 @@ jobs:
           NODE
 
       - name: Verify impact selection and fail-closed cases
-        run: node --test scripts/qa-impact-plan.test.cjs scripts/qa-effective-impact.test.cjs scripts/qa-source-intake.test.cjs
+        run: node --test scripts/qa-impact-plan.test.cjs scripts/qa-effective-impact.test.cjs scripts/qa-source-intake.test.cjs scripts/qa-picture-label-css.test.cjs
       - name: Propose tests from exact tested candidate
         id: proposal
         env:
@@ -133,8 +133,8 @@ jobs:
           if [ "$MODE" = pr ]; then
             node scripts/qa-impact-plan.cjs "$BASE" "$CANDIDATE"
           elif [ "$MODE" = push ]; then
-            # Only the new source-intake optimization is eligible on push.
-            node -e 'const q=require("./scripts/qa-impact-plan.cjs");const p=q.fromGit(process.argv[1],process.argv[2]);q.writeOutputs(p.scope==="source-intake-pending"?p:{...p,scope:"full",reason:"ordinary push requires complete QA",entries:[],shards:[1,2,3,4],coverage:["unit:all","browser:all"]})' "$BASE" "$CANDIDATE"
+            # Only independently verified, exact source-intake and label typography scopes are eligible on push.
+            node -e 'const q=require("./scripts/qa-impact-plan.cjs");const p=q.fromGit(process.argv[1],process.argv[2]);q.writeOutputs(["source-intake-pending","picture-label-css"].includes(p.scope)?p:{...p,scope:"full",reason:"ordinary push requires complete QA",entries:[],shards:[1,2,3,4],coverage:["unit:all","browser:all"]})' "$BASE" "$CANDIDATE"
           else
             node scripts/qa-impact-plan.cjs
           fi
@@ -236,32 +236,36 @@ jobs:
         run: npm run content:build
 
       - name: Verify reviewed Swedish beginner levels
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx vitest run src/test/beginnerWords.test.ts src/test/beginnerThreeLevelQueue.test.ts src/test/beginnerSwedishReviewed.test.ts src/test/beginnerKeyboardPhysical.test.tsx src/test/newWordUndo.test.tsx
 
       - name: Run targeted Swedish sound-play exercise tests
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx vitest run src/test/swedishListeningExpansion20261112.test.ts src/test/swedishEndingReviewed.test.ts src/test/soundPlayEndingShortReplay.test.ts src/test/swedishRhymeReviewed.test.ts src/test/soundPlayRhymeReplayAllLocales.test.ts src/test/swedishPhonologyReview.test.ts src/test/swedishOralChallenges.test.ts src/test/soundPartRemovalBoundaries.test.ts src/test/soundPlayShortPromptAllLocales.test.ts src/test/swedishMemoryTwoWordDraft.test.ts src/test/swedishMemoryInAllModesDraft.test.ts
 
       - name: Verify existing memory picture and answer integrity after activation
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx vitest run src/test/swedishPictureReview.test.ts src/test/swedishPictureReviewThirdBlock.test.ts src/test/swedishPictureReviewFourthBlock.test.ts src/test/swedishListeningIntegrity.test.tsx src/test/swedishSymbolReview.test.tsx src/test/swedishPictureReviewSecondBlock.test.ts -t 'never co-locates|ties300 final|binds100 new|validates explicit positions|does not put ambiguous|verifies actual memory answer'
 
       - name: Verify Swedish base rounds and unchanged variant count
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx vitest run src/test/playableSoundRounds.test.ts -t 'preserves every base round and adds 1000 distinct variants per category in sv'
 
       - name: Verify approved sound-play count bank registry and category flow
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx vitest run src/test/approvedSoundPlayBanks.test.tsx
 
       - name: Verify Finnish reviewed count IDs, exact facit and queue
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx vitest run src/test/finnishOralChallenges.test.ts src/test/finnishReviewedCounts.test.ts src/test/finnishListeningPath.test.ts src/test/finnishListeningExpansion20261112.test.ts src/test/finnishListeningFollowup20261112.test.ts src/test/finnishListeningNext20261112.test.ts src/test/finnishListeningMore20261112.test.ts src/test/finnishListeningExtra20261112.test.ts src/test/finnishListeningReview20261112.test.ts src/test/finnishListeningAudit20261112.test.ts src/test/finnishWholeBankSoundQA.test.ts
 
       - name: Verify object-sound variation and existing sound feedback
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx vitest run src/test/objectSoundVariation.test.ts src/test/objectSoundPlayRuntime.test.tsx src/test/soundPlayLayoutFeedback.test.tsx
+
+      - name: Verify picture label spelling, answer privacy and screen fit
+        if: needs.risk-classification.outputs.scope == 'picture-label-css'
+        run: npx vitest run src/test/soundPictureSyllables.test.tsx src/test/soundChallengeAnswerPrivacy.test.tsx src/test/gameScreenFit.test.tsx src/test/soundPlayLayoutFeedback.test.tsx
 
       - name: Build production app
         run: npm run build
@@ -270,20 +274,28 @@ jobs:
         if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx playwright install --with-deps chromium
 
+      - name: Verify picture label typography on production routes
+        if: needs.risk-classification.outputs.scope == 'picture-label-css'
+        run: npx playwright test e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
+          QA_IMPACT_PLAN: ${{ needs.risk-classification.outputs.plan }}
+          QA_IMPACT_SIDE: after
+
       - name: Verify beginner game on both routes
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx playwright test e2e/svBeginnerActivation.spec.ts
         env:
           E2E_PRODUCTION: '1'
 
       - name: Run targeted Swedish sound-play browser tests on both routes
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRemovePartActivation.spec.ts e2e/objectSoundVariation.spec.ts
         env:
           E2E_PRODUCTION: '1'
 
       - name: Verify Finnish count tasks on both routes
-        if: needs.risk-classification.outputs.scope != 'native-clues'
+        if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
         run: npx playwright test e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts
         env:
           E2E_PRODUCTION: '1'
@@ -357,11 +369,14 @@ jobs:
           args=()
           if [ "$QA_SCOPE" = native-clues ]; then
             args=(src/test/contentCatalog.test.ts src/test/sharedGame.test.ts src/test/ordinaryCrossLanguageRuntimeHints.test.ts)
+          elif [ "$QA_SCOPE" = picture-label-css ]; then
+            args=(src/test/soundPictureSyllables.test.tsx src/test/soundChallengeAnswerPrivacy.test.tsx src/test/gameScreenFit.test.tsx src/test/soundPlayLayoutFeedback.test.tsx)
           fi
           npm test -- "${args[@]}" --reporter=json --outputFile=vitest-report.json
           status=$?
           set -e
           test "$status" -le 1
+          if [ "$QA_SCOPE" = picture-label-css ]; then test "$status" -eq 0; fi
           test -s vitest-report.json
 
       - name: Resolve comparison base
@@ -393,6 +408,8 @@ jobs:
           args=()
           if [ "$QA_SCOPE" = native-clues ]; then
             args=(src/test/contentCatalog.test.ts src/test/sharedGame.test.ts src/test/ordinaryCrossLanguageRuntimeHints.test.ts)
+          elif [ "$QA_SCOPE" = picture-label-css ]; then
+            args=(src/test/soundPictureSyllables.test.tsx src/test/soundChallengeAnswerPrivacy.test.tsx src/test/gameScreenFit.test.tsx src/test/soundPlayLayoutFeedback.test.tsx)
           fi
           npm test -- "${args[@]}" --reporter=json --outputFile=vitest-report.json
           status=$?
@@ -437,13 +454,13 @@ jobs:
           if-no-files-found: warn
 
   full-browser-shard:
-    name: full-browser-shard (${{ matrix.shard }}/${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'source-intake') && '1' || '4' }})
+    name: full-browser-shard (${{ matrix.shard }}/${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'source-intake' || needs.risk-classification.outputs.scope == 'picture-label-css') && '1' || '4' }})
     needs: [risk-classification]
     env:
       E2E_PRODUCTION: '1'
       QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}
       QA_IMPACT_PLAN: ${{ needs.risk-classification.outputs.plan }}
-      QA_SHARD_COUNT: ${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'source-intake') && '1' || '4' }}
+      QA_SHARD_COUNT: ${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'source-intake' || needs.risk-classification.outputs.scope == 'picture-label-css') && '1' || '4' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -475,7 +492,7 @@ jobs:
           QA_IMPACT_SIDE: after
         run: |
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); fi
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); fi
           npm run test:e2e -- "${args[@]}" --list --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
 
       - name: Run complete browser end-to-end shard
@@ -485,13 +502,13 @@ jobs:
         run: |
           set +e
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); fi
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); fi
           PLAYWRIGHT_JSON_OUTPUT_NAME="candidate-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
           test "$status" -le 1
-          if [ "$QA_SCOPE" = native-clues ]; then test "$status" -eq 0; fi
+          if [ "$QA_SCOPE" = native-clues ] || [ "$QA_SCOPE" = picture-label-css ]; then test "$status" -eq 0; fi
           test -s "candidate-playwright-${{ matrix.shard }}.json"
           if [ -d test-results ]; then mv test-results "candidate-test-results-${{ matrix.shard }}"; fi
 
@@ -539,7 +556,7 @@ jobs:
           done
           set +e
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); fi
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); fi
           HTTPS_PROXY= HTTP_PROXY= ALL_PROXY= NO_PROXY=127.0.0.1,localhost E2E_DEPLOYED_URL="http://127.0.0.1:$BASE_PORT" PLAYWRIGHT_JSON_OUTPUT_NAME="base-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
           status=$?
           set -e
