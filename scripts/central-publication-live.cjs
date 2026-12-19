@@ -3,11 +3,14 @@
 // This small adapter grants an explicitly enabled, serialised workflow a single
 // normal PR merge; it never pushes main, bypasses branch protection or counts a deployment.
 const { createHash } = require('node:crypto');
-const { run, imagePullIdentity } = require('./central-publication.cjs');
+const { run, imagePullIdentity, audioPullIdentity } = require('./central-publication.cjs');
 const { adoptImagePackage } = require('./central-image-adoption.cjs');
 const { promoteApprovedImage } = require('./central-image-promotion.cjs');
+const { adoptAudioPackage } = require('./central-audio-adoption.cjs');
+const { promoteApprovedAudio, hasAudioProbe } = require('./central-audio-promotion.cjs');
 const { reconcileImageProduction,runBrowserProbe,hasImageProbe } = require('./central-image-production.cjs');
 const { reconcileGeneralProduction,runBrowserProbe:runGeneralBrowserProbe } = require('./central-general-production.cjs');
+const { reconcileAudioProduction, runAudioBrowserProbe } = require('./central-audio-production.cjs');
 const { reconcileHistoricalDela } = require('./central-historical-dela.cjs');
 const { rebaseApprovedImage } = require('./central-image-rebase.cjs');
 const repository = 'JGrunander/blomkampen';
@@ -60,10 +63,16 @@ async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive
   requireProof(active?.id === plan.id && active.pr === pr && active.head === head &&
     active.base === base && active.state === 'queued', 'Active queue position changed');
   const autoImage = active.evidence?.autoImageQa === true;
+  const autoAudio = active.evidence?.autoAudioQa === true;
   if (active.materialEvidence?.some(row=>row.kind==='images')) {
     requireProof(hasImageProbe(active),'No exact live browser probe for this image package');
     requireProof(autoImage && plan.qa?.exactImageBase === true && plan.qa?.priorityVerified === true,
       'Actual image QA base/head proof required');
+  }
+  if (active.materialEvidence?.some(row=>row.kind==='speech'||row.kind==='effects')) {
+    requireProof(hasAudioProbe(active) && autoAudio && plan.qa?.exactAudioBase === true &&
+      plan.qa?.priorityVerified === true && plan.qa?.audioPlaybackVerified === true,
+    'Actual audio QA and playback proof required');
   }
   const published = new Set(queue.packages.filter(row=>row.state==='published').map(row=>row.id));
   requireProof(Array.isArray(active.dependsOn) && active.dependsOn.every(id=>published.has(id)),
@@ -73,7 +82,8 @@ async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive
     !pull.draft && pull.mergeable === true && (autoImage ?
       imagePullIdentity(pull,active,repository) && candidate.parents?.[0]?.sha === base :
       pull.base?.ref === 'main' && pull.base.sha === base) &&
-    pull.head?.sha === head && candidate.sha === head && sha(candidate.tree?.sha),
+    pull.head?.sha === head && candidate.sha === head && sha(candidate.tree?.sha) &&
+    (autoAudio ? audioPullIdentity(pull,active,repository) && candidate.parents?.[0]?.sha===base : true),
     'Main, live deployment, PR identity or mergeability changed');
   // Recheck the journal and main immediately before the only write. GitHub's
   // normal expected-head merge and existing branch rules remain authoritative.
@@ -82,6 +92,7 @@ async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive
     finalPull.head?.sha === head && finalPull.state === 'open' && !finalPull.draft &&
     finalPull.merged !== true && finalPull.mergeable === true && (autoImage ?
       imagePullIdentity(finalPull,active,repository) && finalPull.body === pull.body :
+      autoAudio ? audioPullIdentity(finalPull,active,repository) && finalPull.body === pull.body :
       finalPull.base?.ref === 'main' && finalPull.base.sha === base),
     'Concurrent change: stop before writing main');
   const merged = await merge(pr,{sha:head,merge_method:'squash'});
@@ -120,6 +131,16 @@ async function main(env=process.env) {
     requireProof(response.ok, 'GitHub request failed ('+response.status+'); check state before retrying');
     return response.json();
   }
+  async function getPrivate(path) {
+    requireProof(env.BLOMKAMPEN_AUDIO_TOKEN,
+      'Private audio source identity unavailable; audio publication is blocked');
+    const response=await fetch('https://api.github.com/repos/JGrunander/blomkampen-audio'+path,{
+      headers:{authorization:'Bearer '+env.BLOMKAMPEN_AUDIO_TOKEN,accept:'application/vnd.github+json'},
+      signal:AbortSignal.timeout(20000)
+    });
+    requireProof(response.ok,'Private audio source read failed ('+response.status+'); audio publication is blocked');
+    return response.json();
+  }
   const readQueue = () => get('/issues/comments/'+queueComment).then(note=>{
     requireProof(note.issue_url.endsWith('/issues/'+journal),'Unexpected release journal'); return note;
   });
@@ -142,6 +163,11 @@ async function main(env=process.env) {
     probe:runGeneralBrowserProbe,runId:Number(env.GITHUB_RUN_ID)});
   console.log(JSON.stringify(generalProduction));
   if(!['general-production-no-pending-merge','general-production-not-merged'].includes(generalProduction.state))return;
+  const audioProduction=await reconcileAudioProduction({read:get,readQueue,readMain,readLive,
+    writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body}),
+    probe:runAudioBrowserProbe,runId:Number(env.GITHUB_RUN_ID)});
+  console.log(JSON.stringify(audioProduction));
+  if(!['audio-production-no-pending-merge','audio-production-not-merged'].includes(audioProduction.state))return;
   if (verifyOnly) {
     console.log(JSON.stringify({state:'production-no-pending-merged-package',commit:env.BLOMKAMPEN_QA_SHA,wroteMain:false}));
     return;
@@ -159,6 +185,14 @@ async function main(env=process.env) {
     writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body})});
   console.log(JSON.stringify(adoption));
   if (['image-adopted-awaiting-qa','image-adoption-stale'].includes(adoption.state)) return;
+  if (env.BLOMKAMPEN_AUDIO_TOKEN) {
+    const audioAdoption = await adoptAudioPackage({
+      read:get, readPrivate:getPrivate, readQueue, readMain, repositoryName:repository,
+      writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body}),
+    });
+    console.log(JSON.stringify(audioAdoption));
+    if (['audio-adopted-awaiting-qa','audio-adoption-stale'].includes(audioAdoption.state)) return;
+  }
   const promotion = await promoteApprovedImage({read:get, readQueue, readMain, repository,
     writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body}),
     eligible:hasImageProbe,
@@ -174,7 +208,27 @@ async function main(env=process.env) {
     }});
   console.log(JSON.stringify(promotion));
   if(['image-marked-ready','image-promoted','promotion-stale','promotion-reconcile-existing-pr'].includes(promotion.state)) return;
-  const plan = await run({eventPath:env.GITHUB_EVENT_PATH,repo:repository,token:env.GH_TOKEN});
+  if (env.BLOMKAMPEN_AUDIO_TOKEN) {
+    const audioPromotion = await promoteApprovedAudio({
+      read:get, readPrivate:getPrivate, readQueue, readMain, repository,
+      writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body}),
+      markReady:async id=>{
+        const response=await fetch('https://api.github.com/graphql',{method:'POST',
+          headers:{authorization:'Bearer '+env.BLOMKAMPEN_PUBLICATION_TOKEN,'content-type':'application/json'},
+          body:JSON.stringify({query:'mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){pullRequest{isDraft}}}',variables:{id}}),
+          signal:AbortSignal.timeout(20000)});
+        requireProof(response.ok,'GitHub audio draft transition rejected');
+        const result=await response.json();
+        requireProof(!result.errors?.length && result.data?.markPullRequestReadyForReview?.pullRequest?.isDraft===false,
+          'GitHub audio draft transition not confirmed; reconcile before retry');
+      },
+    });
+    console.log(JSON.stringify(audioPromotion));
+    if(['audio-marked-ready','audio-promoted','audio-promotion-stale',
+      'audio-promotion-reconcile-existing-pr'].includes(audioPromotion.state)) return;
+  }
+  const plan = await run({eventPath:env.GITHUB_EVENT_PATH,repo:repository,
+    token:env.GH_TOKEN,audioToken:env.BLOMKAMPEN_AUDIO_TOKEN});
   const result = await publishOnce({plan,enabled:true,
     readQueue,
     readMain,

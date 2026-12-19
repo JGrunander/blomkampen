@@ -54,6 +54,8 @@ function BeginnerSoundPlaySession({
   }>(language);
   const current = banks && session ? beginnerCurrent(session,banks) : undefined;
   const english = language === "en";
+  const taskId = (rowLevel: BeginnerLevel, word: string) => english ? beginnerEnglishTaskId(word,rowLevel) : beginnerTaskId(rowLevel,word);
+  const currentTaskId = current ? taskId(level, current.word) : undefined;
   const title = english ? "Blomkampen beginner" : "Blomkampen nybörjare";
   const displayGuesses = useMemo(() => new Set([...guessedLetters,
     ...(banks && session ? beginnerPreFilled(session,banks) : [])]), [guessedLetters,banks,session]);
@@ -155,8 +157,8 @@ function BeginnerSoundPlaySession({
     return () => window.removeEventListener("keydown", onPhysicalKey);
   }, [choices, displayGuesses, guessHistory, won, guess, undo]);
 
-  const playText = useCallback((text: string, failure: string) => {
-    if (!current) return;
+  const playText = useCallback((text: string, failure: string, variant: "clue" | "answer") => {
+    if (!current || !currentTaskId) return;
     const token = ++playbackToken.current;
     if (muted || isAudioMuted()) {
       cancelSpeech();
@@ -166,7 +168,9 @@ function BeginnerSoundPlaySession({
     setAudioIssue("");
     stopBornholmslekSuccessTone();
     cancelSpeech();
-    void Promise.resolve(speakText(text, language)).then(result => {
+    void Promise.resolve(speakText(text, language, {
+      exerciseId: `beginner:${language}:${currentTaskId}:${variant}`,
+    })).then(result => {
       if (token !== playbackToken.current || isAudioMuted()) return;
       if (result === "unavailable" || result === "error") {
         setAudioIssue(failure);
@@ -176,11 +180,11 @@ function BeginnerSoundPlaySession({
         setAudioIssue(failure);
       }
     });
-  }, [current, language, muted, english]);
+  }, [current, currentTaskId, language, muted, english]);
 
-  const hear = useCallback(() => playText(current?.clue ?? "", english ? "The clue could not be read aloud. Read the text and try again." : "Ledtråden kunde inte läsas upp. Läs texten och försök igen."), [current, playText, english]);
+  const hear = useCallback(() => playText(current?.clue ?? "", english ? "The clue could not be read aloud. Read the text and try again." : "Ledtråden kunde inte läsas upp. Läs texten och försök igen.", "clue"), [current, playText, english]);
   const hearAnswer = () => {
-    if (won) playText(answer, english ? "The word could not be read aloud. Try again." : "Ordet kunde inte läsas upp. Försök igen.");
+    if (won) playText(answer, english ? "The word could not be read aloud. Try again." : "Ordet kunde inte läsas upp. Försök igen.", "answer");
   };
 
   // A new word should speak automatically. Changing mute preferences must
@@ -210,7 +214,6 @@ function BeginnerSoundPlaySession({
     </div>;
   }
 
-  const taskId = (rowLevel: BeginnerLevel, word: string) => english ? beginnerEnglishTaskId(word,rowLevel) : beginnerTaskId(rowLevel,word);
   const taskIds = english && banks ? availableLevels.flatMap(rowLevel=>banks[rowLevel].map(row=>taskId(rowLevel,row.word))) : reviewedSwedishBeginnerIds;
   const levelLabels: Record<BeginnerLevel,string> = english ? { easy:"Easy", medium:"Medium", hard:"Hard" } : { easy:"Lätt", medium:"Medel", hard:"Svår" };
   return <section data-beginner-play="" data-beginner-level={level}
@@ -231,7 +234,8 @@ function BeginnerSoundPlaySession({
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
         <p className="flex-1 text-lg sm:text-xl text-foreground">{current.clue}</p>
-        <button type="button" aria-label={english ? "Hear the clue" : "Hör ledtråden"} onClick={hear}
+        <button type="button" aria-label={english ? "Hear the clue" : "Hör ledtråden"}
+          data-audio-exercise-id={`beginner:${language}:${taskId(level,current.word)}:clue`} onClick={hear}
           className="flex min-h-12 items-center gap-2 rounded-full bg-sky-500 px-4 font-extrabold text-white shadow-md hover:bg-sky-600">
           <Volume2 size={20} aria-hidden="true" /> {english ? "Listen" : "Hör"}
         </button>

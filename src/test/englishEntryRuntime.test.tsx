@@ -16,7 +16,9 @@ it('enters the English course from the normal game category menu and switches to
   fireEvent.click(screen.getByRole('button',{name:'Play Sound Games'}));
   expect(screen.getByRole('heading',{name:'What can you hear?'})).toBeTruthy();
   expect(screen.getByRole('button',{name:'Choose your practice'}).textContent).toContain('Step by step');
-  expect(speakText).toHaveBeenCalledWith('What can you hear? Listen and choose a picture.','en');
+  expect(speakText).toHaveBeenCalledWith('What can you hear? Listen and choose a picture.','en', {
+    exerciseId: expect.stringMatching(/^sound-play:en:.*:instruction$/),
+  });
   fireEvent.click(screen.getByRole('button',{name:'Choose your practice'}));
   fireEvent.click(await screen.findByRole('button',{name:/Count words How many/}));
   expect(screen.getByRole('heading',{name:'Tap once per word'})).toBeTruthy();

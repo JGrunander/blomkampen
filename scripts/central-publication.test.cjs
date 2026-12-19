@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, independentlyQueuedPackages, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser } =
+const { nextPackage, independentlyQueuedPackages, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser, audioPullIdentity } =
   require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
@@ -248,6 +248,34 @@ test('a live merge plan is pinned and remains read-only even when its QA is conf
   assert.equal(planFileMerge(q,{...inputs,live:head}).proposedRequest,undefined);
   assert.equal(planFileMerge(q,{...inputs,verified:{...verified,head:main}}).proposedRequest,undefined);
   assert.throws(()=>planFileMerge(q,{...inputs,pr:{...pr,head:{sha:main}}}),/different queue item/);
+});
+
+test('audio merge plans require the exact intake PR identity and real playback QA', () => {
+  const id = 'asset-intake-' + '1'.repeat(32);
+  const item = {
+    id, pr:740, head, base:main, state:'queued', dependsOn:[], contentIds:['effects:sv:bicycle-bell'],
+    integrationManifest:{kind:'file-delta',files:[]},
+    evidence:{autoAudioQa:true},
+    materialEvidence:[{kind:'effects'}],
+  };
+  const q = {schemaVersion:1,packages:[item]};
+  const pull = {
+    number:item.pr,state:'open',merged:false,draft:false,mergeable:true,
+    head:{ref:'material-intake/'+id,repo:{full_name:'JGrunander/blomkampen'},sha:head},
+    base:{ref:'main',repo:{full_name:'JGrunander/blomkampen'},sha:main},
+  };
+  const verified = {
+    state:'waiting-package-qa-confirmed',pr:item.pr,head,base:main,
+    exactAudioBase:true,priorityVerified:true,audioPlaybackVerified:true,
+  };
+  const plan = planFileMerge(q,{main,live:main,pr:pull,verified,selectedItem:item});
+  assert.equal(audioPullIdentity(pull,item),true);
+  assert.equal(plan.proposedRequest.body.sha,head);
+  assert.deepEqual(plan.blockers,['central-writer-migration-unverified']);
+  assert.equal(planFileMerge(q,{main,live:main,pr:pull,
+    verified:{...verified,audioPlaybackVerified:false},selectedItem:item}).proposedRequest,undefined);
+  assert.throws(()=>planFileMerge(q,{main,live:main,pr:{...pull,
+    head:{...pull.head,ref:'material-intake/other'}},verified,selectedItem:item}),/different queue item/);
 });
 
 test('independent queued packages can proceed around QA-blocked rows, but not unmet dependencies', () => {

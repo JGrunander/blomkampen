@@ -38,6 +38,7 @@ interface HintCardProps {
   categoryId?: string;
   language?: import('@/content/validation').ContentLanguage;
   hintLanguage?: HintLanguage;
+  audioExerciseId?: string;
   icelandic?: IcelandicLanguageChoice;
   availableHintLanguages?: HintLanguage[];
   onHintLanguageChange?: (lang: HintLanguage) => void;
@@ -53,6 +54,7 @@ const HintCard = ({
   category, categoryId,
   language = "sv", 
   hintLanguage, availableHintLanguages, icelandic,
+  audioExerciseId,
   onHintLanguageChange,
   onNewGame, canUndoNewWord = false, 
   showHint = true,
@@ -109,7 +111,9 @@ const HintCard = ({
       .replace(/^[^\p{L}\p{N}]+/u, "")
       .trim();
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
-    speakText(textToRead, speechLanguage);
+    speakText(textToRead, speechLanguage, {
+      exerciseId: audioExerciseId ?? `hint:${speechLanguage}:shared`,
+    });
   };
   const getNewWordLabel = () => {
     if (canUndoNewWord) return "↶ " + gameText(language, "Ångra", "Undo", "Поништи");
@@ -142,6 +146,7 @@ const HintCard = ({
               whileHover={reduceMotion ? undefined : { scale: 1.05 }}
               whileTap={reduceMotion ? undefined : { scale: 0.95 }}
               onClick={handleSpeak}
+              data-audio-exercise-id={audioExerciseId ?? `hint:${hintLanguage ?? language}:shared`}
               lang={language}
               style={{ width: "auto", flexBasis: "auto", paddingInline: ".55rem", gap: ".25rem" }}
               className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"

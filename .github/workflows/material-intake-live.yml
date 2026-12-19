@@ -69,9 +69,11 @@ jobs:
         env:
           BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
           BLOMKAMPEN_CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
         run: |
           test -n "$BLOMKAMPEN_AUDIO_TOKEN" || { echo '::error::Private source read token missing'; exit 1; }
           test -n "$BLOMKAMPEN_CHECKPOINT_TOKEN" || { echo '::error::Separate private checkpoint write token missing'; exit 1; }
+          test -n "$BLOMKAMPEN_PUBLICATION_TOKEN" || { echo '::error::Scoped central publication access missing'; exit 1; }
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: game
@@ -98,3 +100,4 @@ jobs:
         env:
           MATERIAL_INTAKE_LANE: private-audio
           BLOMKAMPEN_CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}

@@ -228,7 +228,7 @@ jobs:
         run: node --test scripts/commit-activity.test.cjs
 
       - name: Test central publication contracts (read-only fixtures)
-        run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs
+        run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs scripts/central-audio-adoption.test.cjs scripts/central-audio-production.test.cjs scripts/audio-publication-manifest.test.cjs
 
       - name: Install dependencies
         run: npm ci
@@ -274,6 +274,20 @@ jobs:
       - name: Install Chromium for end-to-end tests
         if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx playwright install --with-deps chromium
+
+      - name: Verify actual approved audio playback in the game
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'material-intake/asset-intake-')
+        run: npx playwright test e2e/materialAudioPlayback.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
+
+      - name: Preserve exact game audio playback report
+        if: always() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'material-intake/asset-intake-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-audio-game-playback-${{ github.event.pull_request.head.sha }}
+          path: test-results/audio-game-playback.json
+          if-no-files-found: error
 
       - name: Verify picture label typography on production routes
         if: needs.risk-classification.outputs.scope == 'picture-label-css'

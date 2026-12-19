@@ -10,6 +10,27 @@ import type {ContentLanguage} from '@/content/validation';
 import {ICELANDIC_ORDINARY_ACTIVATION} from '@/content/icelandicOrdinaryActivation';
 type GameLanguage = ContentLanguage | typeof ICELANDIC_ORDINARY_ACTIVATION.code;
 
+type ApprovedSpeechManifest = {
+  schemaVersion: number;
+  id: string;
+  kind: string;
+  scope: string;
+  locale: string;
+  voice: string;
+  rate: string;
+  text: string;
+  exerciseId: string;
+  sha256: string;
+  sourceManifestSha256: string;
+};
+const approvedSpeechFiles = import.meta.glob<string>('/src/assets/bornholmslek/ljud/speech/**/*.mp3', {
+  eager: true, import: 'default', query: '?url',
+});
+const approvedSpeechManifests = import.meta.glob<ApprovedSpeechManifest>(
+  '/src/assets/bornholmslek/ljud/speech/**/*.mp3.manifest.json',
+  { eager: true, import: 'default' },
+);
+
 const LANG_TAGS: Record<GameLanguage, readonly string[]> = {
   is: ICELANDIC_ORDINARY_ACTIVATION.voiceTags,
   sv: ["sv-SE", "sv"],
@@ -55,6 +76,7 @@ function scoreVoice(voice: SpeechSynthesisVoice, langTags: readonly string[]): n
 let speechRequestId = 0;
 export type SpeechResult = "spoken" | "cancelled" | "unavailable" | "error";
 let finishActiveSpeech: ((result: SpeechResult) => void) | undefined;
+let activeAudio: HTMLAudioElement | undefined;
 
 const MISSING_VOICE: Record<GameLanguage, string> = {
   is: "Engin íslensk rödd er tiltæk í tækinu. Prófaðu annan vafra eða settu upp íslenska talgervilsrödd.",
@@ -75,9 +97,52 @@ const MISSING_VOICE: Record<GameLanguage, string> = {
 export function cancelSpeech(): void {
   speechRequestId++;
   finishActiveSpeech?.("cancelled");
+  activeAudio?.pause();
+  activeAudio = undefined;
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
+}
+
+function approvedSpeechClip(text: string, language: GameLanguage, exerciseId?: string) {
+  if (!exerciseId) return undefined;
+  for (const [manifestPath, manifest] of Object.entries(approvedSpeechManifests)) {
+    if (manifest.schemaVersion !== 1 || manifest.kind !== 'speech' || manifest.scope !== language ||
+        manifest.exerciseId !== exerciseId || manifest.text.normalize('NFC').trim() !== text ||
+        !/^[a-f0-9]{64}$/.test(manifest.sha256) ||
+        !/^[a-f0-9]{64}$/.test(manifest.sourceManifestSha256) ||
+        manifest.voice.length === 0 || !/^-?\d+(?:\.\d+)?%$/.test(manifest.rate)) continue;
+    if (language === 'en' &&
+        (manifest.locale !== 'en-GB' || manifest.voice !== 'en-GB-SoniaNeural' || manifest.rate !== '-35%')) continue;
+    const audioPath = manifestPath.slice(0, -'.manifest.json'.length);
+    const url = approvedSpeechFiles[audioPath];
+    if (url) return { manifest, url };
+  }
+}
+
+function playApprovedSpeech(url: string, manifest: ApprovedSpeechManifest): Promise<SpeechResult> {
+  const clip = new Audio(url);
+  clip.dataset.audioAssetId = manifest.id;
+  clip.dataset.audioExerciseId = manifest.exerciseId;
+  clip.dataset.audioSha256 = manifest.sha256;
+  activeAudio = clip;
+  return new Promise(resolve => {
+    const finish = (result: SpeechResult) => {
+      if (activeAudio === clip) activeAudio = undefined;
+      if (finishActiveSpeech === finish) finishActiveSpeech = undefined;
+      resolve(result);
+    };
+    finishActiveSpeech = finish;
+    clip.onended = () => finish('spoken');
+    clip.onerror = () => finish('error');
+    clip.onplaying = () => window.dispatchEvent(new CustomEvent('blomkampen:approved-audio-playing', {
+      detail: { assetId: manifest.id, exerciseId: manifest.exerciseId, sha256: manifest.sha256, src: clip.currentSrc },
+    }));
+    clip.addEventListener('ended', () => window.dispatchEvent(new CustomEvent('blomkampen:approved-audio-played', {
+      detail: { assetId: manifest.id, exerciseId: manifest.exerciseId, sha256: manifest.sha256, src: clip.currentSrc },
+    })), { once: true });
+    void clip.play().catch(() => finish('error'));
+  });
 }
 
 function loadVoices(language: GameLanguage, text: string): Promise<void> {
@@ -137,9 +202,9 @@ export function getLangTag(language: GameLanguage): string {
 export async function speakText(
   text: string,
   language: GameLanguage,
-  options?: { rate?: number; pitch?: number; volume?: number }
+  options?: { rate?: number; pitch?: number; volume?: number; exerciseId?: string }
 ): Promise<SpeechResult> {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return "unavailable";
+  if (typeof window === "undefined") return "unavailable";
   text = text.normalize("NFC").trim();
   if (!text) return "cancelled";
 
@@ -147,6 +212,12 @@ export async function speakText(
   const requestId = speechRequestId;
 
   if (isAudioMuted()) return "cancelled";
+  const approved = approvedSpeechClip(text, language, options?.exerciseId);
+  if (approved) {
+    const result = await playApprovedSpeech(approved.url, approved.manifest);
+    return requestId === speechRequestId ? result : 'cancelled';
+  }
+  if (!("speechSynthesis" in window)) return "unavailable";
 
   // Ensure voices are loaded
   await loadVoices(language, text);

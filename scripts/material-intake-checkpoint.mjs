@@ -52,8 +52,8 @@ function prepareHandoff(state, now, availableSources) {
   const keys = nextBatch(state, now, availableSources);
   if (!keys.length) return null;
   const materials = keys.map(key => {
-    const { id, kind, scope, sha256, target } = state.records[key];
-    return { id, kind, scope, sha256, target };
+    const { id, kind, scope, sha256, target, audioMetadata } = state.records[key];
+    return { id, kind, scope, sha256, target, ...(audioMetadata && { audioMetadata }) };
   });
   return { id: materialBatchId(materials), materials };
 }

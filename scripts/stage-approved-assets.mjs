@@ -13,6 +13,8 @@ const validationSampleRate = 8_000;
 const stageableStates = new Set(['ready', 'integrated', 'production-verified']);
 const heldSwedishSpeech = new Set(['sv-rhyme-015', 'sv-rhyme-215']);
 const validId = id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(id);
+const languageTag = value => typeof value === 'string' &&
+  /^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$/.test(value);
 
 function audioRejection(bytes, format) {
   const maxOutputBytes = maxAudioSeconds * validationSampleRate * 2;
@@ -61,7 +63,7 @@ function inspectAsset(bank, asset, idCount) {
   if (idCount !== 1 || !validId(asset.id)) return 'invalid-or-duplicate-id';
   if (asset.qa?.passed !== true || asset.qa?.rejected === true || !asset.fallback) return 'qa-or-fallback-missing';
   const speech = asset.kind === 'speech';
-  if (speech ? !['sv', 'en'].includes(asset.scope) : asset.scope !== 'language-independent') return 'invalid-asset-scope';
+  if (speech ? !languageTag(asset.scope) : asset.scope !== 'language-independent') return 'invalid-asset-scope';
   if (speech && asset.scope === 'sv' && heldSwedishSpeech.has(asset.id)) return 'speech-held-for-review';
   if (asset.kind !== 'images' && asset.deliveryAllowed !== true) return 'private-delivery-unapproved';
   if (typeof asset.bankFile !== 'string' || path.isAbsolute(asset.bankFile)) return 'invalid-bank-path';

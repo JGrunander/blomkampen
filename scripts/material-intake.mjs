@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readApprovedArchive } from './material-intake-archive.mjs';
+import audioPublication from './audio-publication-manifest.cjs';
 
 const sha = /^[a-f0-9]{40}$/;
 const hash = /^[a-f0-9]{64}$/;
@@ -11,8 +12,19 @@ const maxArchiveBytes = 32 * 1024 * 1024;
 const archivesPerScan = 2;
 const recordKey = ({ kind, id, scope }) => [kind, scope, id].join(':');
 const fileHash = bytes => createHash('sha256').update(bytes).digest('hex');
+const languageTag = /^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$/;
 const safePath = path => typeof path === 'string' &&
   /^[a-zA-Z0-9_./-]+$/.test(path) && !path.split('/').some(part => ['', '.', '..'].includes(part));
+
+function audioMetadata(entry) {
+  try {
+    return audioPublication.validateAudioAsset({
+      ...entry, sourceManifestSha256: fileHash(Buffer.from(JSON.stringify(entry))),
+    });
+  } catch {
+    return null;
+  }
+}
 
 function matchesRevision(record, approval, scope) {
   return approval && approval.id === record.id && approval.kind === record.kind &&
@@ -22,9 +34,11 @@ function matchesRevision(record, approval, scope) {
 function stillApproved(state, record, mappings, zipMappings) {
   if (!record.member) {
     const approval = mappings.get(record.path);
+    const audio = ['speech', 'effects'].includes(record.kind);
     return matchesRevision(record, approval, approval?.scope) && approval.approved === true &&
       (!approval.blob || approval.blob === record.blob) &&
-      (record.source !== 'private-audio' || approval.deliveryAllowed === true);
+      (record.source !== 'private-audio' || approval.deliveryAllowed === true) &&
+      (!audio || JSON.stringify(record.audioMetadata) === JSON.stringify(audioMetadata(approval)));
   }
   const key = record.path + ':' + record.blob;
   const zip = zipMappings.get(key);
@@ -33,6 +47,7 @@ function stillApproved(state, record, mappings, zipMappings) {
   const approval = zip.archive.members.find(member => member?.id === record.id && member.bankFile === record.member);
   const scope = approval?.kind === 'effects' ? 'shared' : approval?.scope;
   return matchesRevision(record, approval, scope) && approval.deliveryAllowed === true &&
+    JSON.stringify(record.audioMetadata) === JSON.stringify(audioMetadata(approval)) &&
     !examined.report.rejected.some(rejection => rejection.id === record.id) &&
     !examined.mappingRejections.some(rejection => rejection.id === record.id);
 }
@@ -87,7 +102,7 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
     }
     zipMappings.set(key, { archive, plan: fileHash(JSON.stringify(archive)) });
   }
-  const addRecord = (entry, origin, reject) => {
+  const addRecord = (entry, origin, reject, production = entry) => {
     const key = recordKey(entry);
     const record = next.records[key];
     if (record && (record.sha256 !== entry.sha256 || record.target !== entry.target)) {
@@ -105,9 +120,14 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
     if (!record && Object.values(next.records).some(candidate => candidate.target === entry.target)) {
       return reject('target-conflict');
     }
+    const metadata = ['speech', 'effects'].includes(entry.kind) ? audioMetadata(production) : null;
+    if (['speech', 'effects'].includes(entry.kind) && !metadata) {
+      return reject('audio-production-metadata-invalid');
+    }
     next.records[key] ??= {
       key, kind: entry.kind, id: entry.id, scope: entry.scope, source,
       ...origin, target: entry.target, sha256: entry.sha256,
+      ...(metadata && { audioMetadata: metadata }),
       status: 'pending', attempts: 0, readyAt: now + settleMs,
     };
   };
@@ -132,10 +152,13 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
         return reject('unsupported-source-object');
       }
       if (!entry || !entry.approved || !safePath(entry.target) || !hash.test(entry.sha256) ||
-          !/^[a-z0-9][a-z0-9-]*$/.test(entry.id) || !/^(shared|sv|en)$/.test(entry.scope) ||
+          !/^[a-z0-9][a-z0-9-]*$/.test(entry.id) ||
+          !(entry.scope === 'shared' || languageTag.test(entry.scope)) ||
           !Object.hasOwn(kindLimits, entry.kind) || (source === 'images') !== (entry.kind === 'images')) {
         return reject('missing-approved-mapping');
       }
+      if (entry.kind === 'speech' && !languageTag.test(entry.scope)) return reject('invalid-audio-language');
+      if (entry.kind === 'effects' && entry.scope !== 'shared') return reject('invalid-audio-language');
       if (source === 'private-audio' && !entry.deliveryAllowed) {
         return reject('private-delivery-unapproved');
       }
@@ -205,14 +228,19 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
     for (const item of members) {
       const { id, kind, bankFile: member, sha256, target } = item;
       const scope = kind === 'effects' ? 'shared' : item.scope;
+      const sourceApproval = approval.members.find(row => row?.id === id && row.bankFile === member);
       const reject = reason => archive.mappingRejections.push({ id, reason });
       if (!safePath(target) || !/^(?:public\/|src\/assets\/)/.test(target) ||
           target.split('/').includes('.git') || target.slice(-4).toLowerCase() !== member.slice(-4).toLowerCase()) {
         reject('invalid-approved-target');
         continue;
       }
-      addRecord({ kind, scope, id, sha256, target },
-        { path: archive.path, blob: archive.blob, commit: archive.commit, member }, reject);
+      if (!sourceApproval) {
+        reject('missing-source-manifest-member');
+        continue;
+      }
+      addRecord({ ...item, kind, scope, id, sha256, target },
+        { path: archive.path, blob: archive.blob, commit: archive.commit, member }, reject, sourceApproval);
     }
   }
   for (const record of Object.values(next.records)) {

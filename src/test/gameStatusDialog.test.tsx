@@ -87,6 +87,8 @@ describe('round result dialog', () => {
     expect(screen.getByRole('dialog')).toHaveAttribute('lang', 'sv');
     expect(screen.getByText('SUN')).toHaveAttribute('lang', 'en');
     fireEvent.click(screen.getByRole('button', { name: 'Läs upp igen' }));
-    expect(speakText).toHaveBeenCalledExactlyOnceWith('SUN', 'en', { rate: 0.8, pitch: 1, volume: 1 });
+    expect(speakText).toHaveBeenCalledExactlyOnceWith('SUN', 'en', {
+      rate: 0.8, pitch: 1, volume: 1, exerciseId: 'word:en:sun',
+    });
   });
 });
