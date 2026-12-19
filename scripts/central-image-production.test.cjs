@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const test=require('node:test');
+const {spawnSync}=require('node:child_process');
 const {hasImageProbe,imageEvidence,matchesImageSource,validImageReceipt,reconcileImageProduction,origin,routes}=require('./central-image-production.cjs');
 const {validateImages}=require('./central-image-browser.cjs');
 const {nextPackage}=require('./central-publication.cjs');
@@ -82,4 +83,24 @@ test('browser probe accepts manifest-based images and rejects malformed or dupli
     {id:'basket',target:'src/assets/bornholmslek/bildbank/spraklekar-basket.webp',sha256:'4'.repeat(64)}]),/manifest/);
   assert.throws(()=>validateImages([{id:'../basket',target:'src/assets/bornholmslek/bildbank/spraklekar-../basket.webp',
     sha256:'4'.repeat(64)}]),/manifest/);
+});
+test('manifest validation loads without Playwright, while browser execution requires it',()=>{
+  const script=`
+    const Module=require('node:module');
+    const load=Module._load;
+    Module._load=function(id,...args){
+      if(id==='@playwright/test')throw Error('Playwright unavailable');
+      return load.call(this,id,...args);
+    };
+    const assert=require('node:assert/strict');
+    const {validateImages,prove}=require('./central-image-browser.cjs');
+    const images=[{id:'basket',target:'src/assets/bornholmslek/bildbank/spraklekar-basket.webp',sha256:'a'.repeat(64)}];
+    assert.equal(validateImages(images),images);
+    prove({merge:'b'.repeat(40),images}).then(
+      ()=>{throw Error('Browser probe unexpectedly succeeded');},
+      error=>{assert.match(error.message,/Playwright unavailable/);}
+    ).catch(error=>{console.error(error);process.exitCode=1;});
+  `;
+  const result=spawnSync(process.execPath,['-e',script],{cwd:__dirname,encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
 });

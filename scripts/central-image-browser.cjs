@@ -1,5 +1,4 @@
 'use strict';
-const {chromium,expect}=require('@playwright/test');
 const {createHash}=require('node:crypto');
 const {origin,routes,matchesImageSource}=require('./central-image-production.cjs');
 function validateImages(images){
@@ -15,6 +14,7 @@ function validateImages(images){
 }
 async function prove({merge,images}){
   validateImages(images);
+  const {chromium,expect}=require('@playwright/test');
   const browser=await chromium.launch();
   try{
     const context=await browser.newContext({locale:'sv-SE',viewport:{width:1024,height:768},serviceWorkers:'block'});
