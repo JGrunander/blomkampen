@@ -34,6 +34,7 @@ function imagePullIdentity(pull, item, repo = repository) {
 function validProductionReceipt(item) {
   const receipt = item.production;
   if (receipt?.kind === 'image-browser-production') return require('./central-image-production.cjs').validImageReceipt(item);
+  if (receipt?.kind === 'general-browser-production') return require('./central-general-production.cjs').validGeneralReceipt(item);
   if (receipt?.kind === 'historical-dela-production') return require('./central-historical-dela.cjs').validHistoricalDela(item);
   if (receipt?.pr !== item.pr || receipt.head !== item.head || !sha(receipt.merge) ||
     receipt.servedBefore !== receipt.merge || receipt.servedAfter !== receipt.merge ||
@@ -71,6 +72,11 @@ function nextPackage(queue) {
     demand(typeof item.id === 'string' && item.id && !packages.has(item.id), 'Duplicate or invalid package ID');
     demand(Number.isSafeInteger(item.pr) && item.pr > 0 && sha(item.head) && sha(item.base) &&
       typeof item.owner === 'string' && item.owner, 'Invalid package identity');
+    if (item.publicationTrack !== undefined) {
+      demand(['fast','ordinary'].includes(item.publicationTrack), 'Invalid publication track');
+    }
+    demand(!item.integrationManifest || ['launch-clue-revisions','file-delta','general-package'].includes(item.integrationManifest.kind),
+      'Unsupported package integration manifest');
     demand(['awaiting_qa','queued','awaiting_live','published'].includes(item.state), 'Invalid release state');
     demand(Array.isArray(item.contentIds) && item.contentIds.length, 'Package needs stable content IDs');
     for (const id of item.contentIds) {
@@ -339,6 +345,8 @@ function regressionEvidence(item, baseReport, candidateReport, priorityProof) {
 
 function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, baseReport, candidateReport, receipt, browser, browserRun, priorityProof }) {
   const { evidence, integrationManifest } = item;
+  demand(['file-delta','general-package'].includes(integrationManifest?.kind),
+    'Unsupported waiting package manifest');
   demand(main === item.base && pr.number === item.pr && pr.base?.ref === 'main' &&
     pr.base.sha === main && pr.head?.sha === item.head && pr.state === 'open',
     'Waiting candidate or base changed');
@@ -383,7 +391,7 @@ function compareFileTrees(base, candidate) {
 }
 
 function planFileRebase(item, { main, pr, oldBaseTree, candidateTree, currentMainTree, ancestry }) {
-  demand(item.integrationManifest?.kind === 'file-delta' && sha(main) && main !== item.base &&
+  demand(['file-delta','general-package'].includes(item.integrationManifest?.kind) && sha(main) && main !== item.base &&
     pr.number === item.pr && pr.head?.sha === item.head && pr.base?.ref === 'main' && pr.state === 'open',
     'Cannot plan rebase for a different queue item or head');
   demand(ancestry?.status === 'ahead' && ancestry.behind_by === 0 &&
@@ -458,12 +466,12 @@ function rehearseSuccessor(queue, active, main, get) {
 function planFileMerge(queue, { main, live, pr, verified }) {
   const item = nextPackage(queue);
   const autoImage = item?.evidence?.autoImageQa === true;
-  demand(item?.integrationManifest?.kind === 'file-delta' &&
+  demand(['file-delta','general-package'].includes(item?.integrationManifest?.kind) &&
     item.base === main && (autoImage ? imagePullIdentity(pr,item) :
       pr.base?.ref === 'main' && pr.base.sha === main) &&
     pr.state === 'open' && pr.number === item.pr && pr.head?.sha === item.head,
     'Cannot plan merge for a different queue item, base, or head');
-  const blockers = ['central-writer-migration-unverified'];
+  const blockers = [];
   if (item.state !== 'queued') blockers.push('queue-item-not-released');
   if (pr.draft) blockers.push('pull-request-is-draft');
   if (pr.mergeable !== true) blockers.push('mergeability-unconfirmed');
@@ -529,7 +537,8 @@ async function run({ eventPath, repo, token }) {
   demand(queueBlock, 'Release journal has no queue block');
   const queue = JSON.parse(queueBlock[1]);
   const item = nextPackage(queue);
-  if (!item || (item.state === 'awaiting_qa' && item.integrationManifest?.kind !== 'file-delta')) return evaluate(queue);
+  if (!item || (item.state === 'awaiting_qa' &&
+    !['file-delta','general-package'].includes(item.integrationManifest?.kind))) return evaluate(queue);
   const readMain = () => get('/git/ref/heads/main').then(ref => ref.object.sha);
   const readPr = () => get('/pulls/'+item.pr);
   const readLive = () => fetch(liveBuild, { signal: AbortSignal.timeout(20000), cache: 'no-store' }).then(response => {
@@ -573,7 +582,7 @@ async function run({ eventPath, repo, token }) {
     }
     return confirmUnchanged({ ...result, followUp:await followUpPromise, productionProof });
   }
-  if (item.integrationManifest?.kind === 'file-delta') {
+  if (['file-delta','general-package'].includes(item.integrationManifest?.kind)) {
     if (item.base !== main) {
       const [oldBaseTree,candidateTree,currentMainTree,ancestry] = await Promise.all([
         treeFor(item.base,get),treeFor(item.head,get),treeFor(main,get),get('/compare/'+item.base+'...'+main),

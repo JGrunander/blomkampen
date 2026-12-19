@@ -19,6 +19,9 @@ on:
       - scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs
       - scripts/central-image-production.cjs
       - scripts/central-image-production.test.cjs
+      - scripts/central-general-production.cjs
+      - scripts/central-general-browser.cjs
+      - scripts/central-general-production.test.cjs
       - scripts/central-airplane-browser.cjs
       - .github/workflows/central-publication-live.yml
 
@@ -45,7 +48,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs
+      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs
       - run: node scripts/central-publication.cjs
         env:
           GH_TOKEN: ${{ github.token }}

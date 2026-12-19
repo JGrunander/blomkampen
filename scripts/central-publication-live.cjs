@@ -7,6 +7,7 @@ const { run, nextPackage, imagePullIdentity } = require('./central-publication.c
 const { adoptImagePackage } = require('./central-image-adoption.cjs');
 const { promoteApprovedImage } = require('./central-image-promotion.cjs');
 const { reconcileImageProduction,runBrowserProbe,hasImageProbe } = require('./central-image-production.cjs');
+const { reconcileGeneralProduction,runBrowserProbe:runGeneralBrowserProbe } = require('./central-general-production.cjs');
 const { reconcileHistoricalDela } = require('./central-historical-dela.cjs');
 const { rebaseApprovedImage } = require('./central-image-rebase.cjs');
 const repository = 'JGrunander/blomkampen';
@@ -23,8 +24,9 @@ function plannedRequest(plan) {
   }
   if (plan.publication?.state === 'merge-plan-read-only' &&
       plan.qa?.state === 'waiting-package-qa-confirmed' &&
-      plan.publication.blockers?.length === 1 &&
-      plan.publication.blockers[0] === 'central-writer-migration-unverified') {
+      (plan.publication.blockers?.length === 0 ||
+       (plan.publication.blockers?.length === 1 &&
+        plan.publication.blockers[0] === 'central-writer-migration-unverified'))) {
     return plan.publication.proposedRequest;
   }
 }
@@ -122,6 +124,11 @@ async function main(env=process.env) {
     probe:runBrowserProbe,runId:Number(env.GITHUB_RUN_ID)});
   console.log(JSON.stringify(imageProduction));
   if(!['image-production-no-pending-merge','image-production-not-merged'].includes(imageProduction.state))return;
+  const generalProduction = await reconcileGeneralProduction({read:get,readQueue,readMain,readLive,
+    writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body}),
+    probe:runGeneralBrowserProbe,runId:Number(env.GITHUB_RUN_ID)});
+  console.log(JSON.stringify(generalProduction));
+  if(!['general-production-no-pending-merge','general-production-not-merged'].includes(generalProduction.state))return;
   const activeQA = await Promise.all(['in_progress','queued'].map(status=>
     get('/actions/workflows/blomkampen-qa.yml/runs?status='+status+'&per_page=100')));
   requireProof(activeQA.every(r=>Array.isArray(r.workflow_runs)&&r.total_count===r.workflow_runs.length),'Incomplete QA WIP inventory');

@@ -239,10 +239,10 @@ test('a live merge plan is pinned and remains read-only even when its QA is conf
   assert.equal(result.expectedBase,main);
   assert.deepEqual(result.proposedRequest,{method:'PUT',path:'/pulls/739/merge',body:{sha:head,merge_method:'squash'}});
   assert.deepEqual(result.blockers,
-    ['central-writer-migration-unverified','queue-item-not-released','pull-request-is-draft']);
+    ['queue-item-not-released','pull-request-is-draft']);
   const queued = {schemaVersion:1,packages:[{...item,state:'queued'}]};
   assert.deepEqual(planFileMerge(queued,{...inputs,pr:{...pr,draft:false}}).blockers,
-    ['central-writer-migration-unverified']);
+    []);
   assert.ok(planFileMerge({schemaVersion:1,packages:[{...item,dependsOn:['incomplete']}]},inputs)
     .blockers.includes('dependency-not-production-verified'));
   assert.equal(planFileMerge(q,{...inputs,live:head}).proposedRequest,undefined);

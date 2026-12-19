@@ -184,7 +184,7 @@ function fromGit(base, candidate) {
   const files=[];
   for(let i=0;i<raw.length;i+=2){
     const status=raw[i],path=raw[i+1],f={status,path};
-    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path)||path===LAUNCH||path===SUCCESSORS||path==='src/index.css')){
+    if(status==='M'&&(CATALOG.test(path)||REVIEW.test(path)||path===LAUNCH||path===SUCCESSORS||path==='src/index.css'||/^src\/components\/.*\.(tsx|jsx)$/.test(path))){
       f.before=git(['show',base+':'+path]);f.after=git(['show',candidate+':'+path]);
     }
     if(path==='src/index.css' && status==='M' && [base,candidate].some(sha=>!git(['ls-tree',sha,'--',path]).startsWith('100644 blob '))) f.status='unverified-mode';
@@ -208,13 +208,14 @@ function fromGit(base, candidate) {
     plan=withReviewSuccessors(plan,files);
   }
   if(plan.scope==='native-clues')plan={...plan,scope:'review-pending',reason:'raw clue-only change; effective dependencies must be verified before reduced QA',shards:[1,2,3,4],coverage:FULL};
-  return {...plan,base,candidate,files:files.map(({status,path})=>({status,path}))};
+  const track=require('./qa-risk-level.cjs').publicationTrack(files);
+  return {...plan,base,candidate,publicationTrack:track.track,publicationReason:track.reason,files:files.map(({status,path})=>({status,path}) )};
 }
 function writeOutputs(plan) {
   // Avoid Actions output-size limits; escalation is safe and explicit.
   if(JSON.stringify(plan).length>300000) plan={...plan,scope:'full',reason:'impact manifest too large to safely transport',entries:[],shards:[1,2,3,4],coverage:FULL};
   if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,
-    'scope='+plan.scope+'\nshards='+JSON.stringify(plan.shards)+'\nplan='+JSON.stringify(plan)+'\n');
+    'scope='+plan.scope+'\nshards='+JSON.stringify(plan.shards)+'\npublication_track='+(plan.publicationTrack||'ordinary')+'\nplan='+JSON.stringify(plan)+'\n');
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
     'QA impact: **'+plan.scope+'** — '+plan.reason+'; '+plan.entries.length+' changed entries; '+plan.coverage.join(', ')+'\n');
   console.log(JSON.stringify(plan,null,2));
