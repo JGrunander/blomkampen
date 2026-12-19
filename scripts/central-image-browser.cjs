@@ -67,6 +67,8 @@ async function prove({merge,images}){
             fetched.set(image.id,{src,sha256:actual});
           }
           await img.locator('xpath=ancestor::button[1]').click();
+          const feedback=sound.locator('p[role="status"][aria-live="polite"]');
+          await expect.poll(()=>feedback.textContent(),{timeout:3000}).toMatch(/Rätt!|Försök igen!/u);
           if(await sound.getByText('Rätt!',{exact:true}).isVisible()){
             const proof={route,commit:merge,id:image.id,target:image.target,sha256:actual,src,visible:true,answeredCorrectly:true};
             probes.push(proof);
