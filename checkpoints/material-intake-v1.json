@@ -31,9 +31,10 @@
       "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
       "target": "src/assets/bornholmslek/bildbank/spraklekar-basket.webp",
       "sha256": "81abf3fbedc5dd0999f8b05fb5e60425c78c46f9d25ecaf3460dd88a035f15cd",
-      "status": "pending",
+      "status": "queued",
       "attempts": 0,
-      "readyAt": 1797695367290
+      "readyAt": 1797695367290,
+      "packageId": "asset-intake-9afd50d130c013dcfef52620eb6ff604"
     },
     "images:shared:bed": {
       "key": "images:shared:bed",
@@ -46,9 +47,10 @@
       "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
       "target": "src/assets/bornholmslek/bildbank/spraklekar-bed.webp",
       "sha256": "f304bc2335d42e4ded1719ab0a5835b0f0ecd2bc5990b456433f1f1ae67cba2c",
-      "status": "pending",
+      "status": "queued",
       "attempts": 0,
-      "readyAt": 1797695367290
+      "readyAt": 1797695367290,
+      "packageId": "asset-intake-9afd50d130c013dcfef52620eb6ff604"
     },
     "images:shared:bicycle": {
       "key": "images:shared:bicycle",
@@ -61,9 +63,10 @@
       "commit": "84eaaaf64cfba24f2418140b91202bf772f2e573",
       "target": "src/assets/bornholmslek/bildbank/spraklekar-bicycle.webp",
       "sha256": "9047e57575784191a81214fa525811f6767bd33e5b32e8ba15582596ccbcb0fe",
-      "status": "pending",
+      "status": "queued",
       "attempts": 0,
-      "readyAt": 1797695367290
+      "readyAt": 1797695367290,
+      "packageId": "asset-intake-9afd50d130c013dcfef52620eb6ff604"
     }
   },
   "rejected": {
@@ -446,35 +449,5 @@
       "reason": "missing-approved-mapping"
     }
   },
-  "deferredHandoffs": {},
-  "handoff": {
-    "id": "asset-intake-9afd50d130c013dcfef52620eb6ff604",
-    "materials": [
-      {
-        "id": "basket",
-        "kind": "images",
-        "scope": "shared",
-        "sha256": "81abf3fbedc5dd0999f8b05fb5e60425c78c46f9d25ecaf3460dd88a035f15cd",
-        "target": "src/assets/bornholmslek/bildbank/spraklekar-basket.webp"
-      },
-      {
-        "id": "bed",
-        "kind": "images",
-        "scope": "shared",
-        "sha256": "f304bc2335d42e4ded1719ab0a5835b0f0ecd2bc5990b456433f1f1ae67cba2c",
-        "target": "src/assets/bornholmslek/bildbank/spraklekar-bed.webp"
-      },
-      {
-        "id": "bicycle",
-        "kind": "images",
-        "scope": "shared",
-        "sha256": "9047e57575784191a81214fa525811f6767bd33e5b32e8ba15582596ccbcb0fe",
-        "target": "src/assets/bornholmslek/bildbank/spraklekar-bicycle.webp"
-      }
-    ]
-  },
-  "handoffAttempts": {
-    "count": 1,
-    "nextAt": 1797695687170
-  }
+  "deferredHandoffs": {}
 }
