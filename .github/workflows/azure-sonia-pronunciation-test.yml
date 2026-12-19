@@ -1,0 +1,208 @@
+
+name: Azure - Sonia - Pronunciation test
+
+on:
+  workflow_dispatch:
+    inputs:
+      approved:
+        description: "Approve 20 pronunciation test clips"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-sonia-35-production
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: inputs.approved && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      AZURE_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
+
+    steps:
+      - name: Generate 20 pronunciation test clips
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import os
+          import json
+          import hashlib
+          import base64
+          import urllib.request
+          import urllib.parse
+          import re
+          from datetime import datetime, timezone
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect())
+
+          key = os.environ["AZURE_KEY"]
+          region = os.environ["AZURE_REGION"].strip()
+          token = os.environ["CHECKPOINT_TOKEN"]
+
+          if not key or not token or not re.fullmatch(r"[a-z0-9]{2,30}", region):
+              raise SystemExit("Missing or invalid configuration")
+
+          root = "https://api.github.com/repos/JGrunander/blomkampen-audio"
+
+          def api(path, payload=None):
+              method = "GET"
+              if payload is not None:
+                  method = "PUT" if path.startswith("/contents/") else "POST"
+
+              req = urllib.request.Request(
+                  root + path,
+                  data=None if payload is None else json.dumps(payload).encode(),
+                  headers={
+                      "Authorization": "Bearer " + token,
+                      "Accept": "application/vnd.github+json",
+                      "Content-Type": "application/json"
+                  },
+                  method=method
+              )
+
+              with opener.open(req, timeout=30) as response:
+                  return json.load(response)
+
+          if api("")["private"] is not True:
+              raise SystemExit("Private repository required")
+
+          parent = api("/git/ref/heads/main")["object"]["sha"]
+
+          branch = "staging/sonia-pronunciation-test-001"
+          folder = "azure/en-GB/sonia-pronunciation/test-001"
+
+          voice = "en-GB-SoniaNeural"
+
+          words = {
+              "duck": "dʌk",
+              "dog": "dɒɡ",
+              "cat": "kæt",
+              "fish": "fɪʃ",
+              "book": "bʊk"
+          }
+
+          profiles = [
+              ("A-standard-35", "-35%", False),
+              ("B-standard-40", "-40%", False),
+              ("C-phonetic-35", "-35%", True),
+              ("D-phonetic-40", "-40%", True)
+          ]
+
+          api("/git/refs", {
+              "ref": "refs/heads/" + branch,
+              "sha": parent
+          })
+
+          branch_query = urllib.parse.urlencode({"ref": branch})
+
+          def save_file(path, raw):
+              api("/contents/" + path, {
+                  "message": "Add pronunciation test " + path.split("/")[-1],
+                  "content": base64.b64encode(raw).decode(),
+                  "branch": branch
+              })
+
+              check = api("/contents/" + path + "?" + branch_query)
+
+              if base64.b64decode(check["content"]) != raw:
+                  raise SystemExit("Private storage verification failed")
+
+          save_file(
+              folder + "/reservation.json",
+              json.dumps({
+                  "plannedClips": 20,
+                  "voice": voice,
+                  "status": "reserved"
+              }).encode()
+          )
+
+          count = 0
+
+          for word, ipa in words.items():
+              for profile, rate, phonetic in profiles:
+
+                  text = word
+
+                  if phonetic:
+                      text = (
+                          f'<phoneme alphabet="ipa" ph="{ipa}">'
+                          f'{word}</phoneme>'
+                      )
+
+                  ssml = (
+                      '<speak version="1.0" xml:lang="en-GB" '
+                      'xmlns="http://www.w3.org/2001/10/synthesis">'
+                      f'<voice name="{voice}">'
+                      f'<prosody rate="{rate}">'
+                      + text +
+                      '</prosody></voice></speak>'
+                  )
+
+                  request = urllib.request.Request(
+                      f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1",
+                      data=ssml.encode(),
+                      headers={
+                          "Ocp-Apim-Subscription-Key": key,
+                          "Content-Type": "application/ssml+xml",
+                          "X-Microsoft-OutputFormat":
+                              "audio-24khz-96kbitrate-mono-mp3",
+                          "User-Agent": "Blomkampen"
+                      },
+                      method="POST"
+                  )
+
+                  with opener.open(request, timeout=60) as response:
+                      raw = response.read(1000001)
+
+                  if not (
+                      1000 < len(raw) < 1000000
+                      and (
+                          raw[:3] == b"ID3"
+                          or (raw[0] == 255 and raw[1] & 224 == 224)
+                      )
+                  ):
+                      raise SystemExit("Invalid MP3")
+
+                  filename = f"{word}-{profile}.mp3"
+
+                  manifest = {
+                      "word": word,
+                      "profile": profile,
+                      "voice": voice,
+                      "rate": rate,
+                      "phonetic": phonetic,
+                      "ssml": ssml,
+                      "sha256": hashlib.sha256(raw).hexdigest(),
+                      "createdAt": datetime.now(timezone.utc).isoformat(),
+                      "status": "test-not-integrated",
+                      "listeningQA": "pending"
+                  }
+
+                  save_file(folder + "/" + filename, raw)
+
+                  save_file(
+                      folder + "/" + filename + ".manifest.json",
+                      json.dumps(manifest, indent=2).encode()
+                  )
+
+                  count += 1
+                  print("Verified:", filename)
+
+          print("Completed clips:", count)
+          print("Private staging branch:", branch)
+          PY
