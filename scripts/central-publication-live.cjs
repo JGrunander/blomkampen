@@ -24,9 +24,8 @@ function plannedRequest(plan) {
   }
   if (plan.publication?.state === 'merge-plan-read-only' &&
       plan.qa?.state === 'waiting-package-qa-confirmed' &&
-      (plan.publication.blockers?.length === 0 ||
-       (plan.publication.blockers?.length === 1 &&
-        plan.publication.blockers[0] === 'central-writer-migration-unverified'))) {
+      plan.publication.blockers?.length === 1 &&
+      plan.publication.blockers[0] === 'central-writer-migration-unverified') {
     return plan.publication.proposedRequest;
   }
 }

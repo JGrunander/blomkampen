@@ -471,7 +471,7 @@ function planFileMerge(queue, { main, live, pr, verified }) {
       pr.base?.ref === 'main' && pr.base.sha === main) &&
     pr.state === 'open' && pr.number === item.pr && pr.head?.sha === item.head,
     'Cannot plan merge for a different queue item, base, or head');
-  const blockers = [];
+  const blockers = ['central-writer-migration-unverified'];
   if (item.state !== 'queued') blockers.push('queue-item-not-released');
   if (pr.draft) blockers.push('pull-request-is-draft');
   if (pr.mergeable !== true) blockers.push('mergeability-unconfirmed');

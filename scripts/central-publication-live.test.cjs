@@ -9,7 +9,7 @@ function fixture(){
   const body='\x60\x60\x60json\n'+JSON.stringify({schemaVersion:1,packages:[item]})+'\n\x60\x60\x60';
   const plan={id:item.id,base,head,pr:item.pr,queueRevision:createHash('sha256').update(body).digest('hex'),
     qa:{state:'waiting-package-qa-confirmed',priorityVerified:true},publication:{state:'merge-plan-read-only',
-    blockers:[],proposedRequest:{method:'PUT',path:'/pulls/100/merge',body:{sha:head,merge_method:'squash'}}}};
+    blockers:['central-writer-migration-unverified'],proposedRequest:{method:'PUT',path:'/pulls/100/merge',body:{sha:head,merge_method:'squash'}}}};
   let writes=0,main=base,merged=false;
   const pull=()=>({number:100,state:merged?'closed':'open',draft:false,mergeable:true,
     base:{ref:'main',sha:base},head:{sha:head},merged,merge_commit_sha:merged?mergeSha:null});
