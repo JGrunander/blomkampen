@@ -50,18 +50,22 @@
 
 @media (max-width: 767px) {
   .teacher-entry-choices.teacher-entry-choices {
-    width: 9.5rem;
+    width: min(17rem, 90vw);
+    max-height: 60dvh;
+    overflow-y: auto;
     padding: 6px;
   }
 
   .teacher-entry-choices.teacher-entry-choices > :is(button, a) {
     gap: .35rem;
     padding: .45rem .4rem;
-    font-size: .8rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
   }
 
   .teacher-entry-choices.teacher-entry-choices svg {
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
   }
 }

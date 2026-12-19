@@ -56,7 +56,7 @@ function take(bag:BeginnerBag,bank:readonly BeginnerRound[],last:string|null,ran
 export function activeBeginnerLevels(banks:BeginnerBanks):readonly BeginnerLevel[] {
  return levels.filter(level=>banks[level].length===50);
 }
-export function newBeginnerSession(banks:BeginnerBanks,random:()=>number=Math.random):BeginnerSession {
+export function newBeginnerSession(banks:BeginnerBanks,random:()=>number=Math.random,initialLevel:BeginnerLevel='easy'):BeginnerSession {
  for(const level of levels) {
   const bank=banks[level];
   if(bank.length!==50 && !(level!=="easy" && bank.length===0))
@@ -72,8 +72,9 @@ export function newBeginnerSession(banks:BeginnerBanks,random:()=>number=Math.ra
   medium:{order:shuffle(banks.medium.length,random),next:0},
   hard:{order:shuffle(banks.hard.length,random),next:0},
  };
- const first=take(bags.easy,banks.easy,null,random);
- return {level:"easy",bags:{...bags,easy:first.bag},current:first.index,priorWord:null,suppressedBoundaryCollisions:0};
+ const level=activeBeginnerLevels(banks).includes(initialLevel)?initialLevel:'easy';
+ const first=take(bags[level],banks[level],null,random);
+ return {level,bags:{...bags,[level]:first.bag},current:first.index,priorWord:null,suppressedBoundaryCollisions:0};
 }
 export function beginnerCurrent(session:BeginnerSession,banks:BeginnerBanks):BeginnerRound {
  return banks[session.level][session.current];

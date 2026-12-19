@@ -1,5 +1,8 @@
 import type {WordFilter} from './wordClassHelper';
 import type {MenuOption} from '@/content/categoryMenu';
+import type {SoundCategorySelection} from '@/components/SoundPlayModePicker';
+import type {WordLevel} from './wordLevels';
+import type {BeginnerLevel} from '@/content/beginnerThreeLevelPolicy';
 
 export function selectionIds(filter: WordFilter, options: MenuOption[]): string[] {
   if (filter.type === 'multi') return [...new Set(filter.selections.flatMap(f => selectionIds(f, options)))];
@@ -40,7 +43,7 @@ export function readSharedSignSettings(search: string): Partial<SharedSignSettin
   return settings;
 }
 
-export function categoryShareUrl(origin: string, language: string, support: string, ids: string[], path = '/', signSettings?: SharedSignSettings): string {
+export function categoryShareUrl(origin: string, language: string, support: string, ids: string[], path = '/', signSettings?: SharedSignSettings, exerciseSettings?: SharedExerciseSettings): string {
   if (!ids.length) throw new Error('Empty selection');
   const url = new URL(path, origin);
   url.searchParams.set('lang', language);
@@ -52,5 +55,71 @@ export function categoryShareUrl(origin: string, language: string, support: stri
     if (signSettings.allowDifficultyChange) url.searchParams.set('changeDifficulty', '1');
     if (signSettings.locked) url.searchParams.set('lockMistakes', '1');
   }
+  addExerciseSettings(url,exerciseSettings);
+  return url.toString();
+}
+
+// A sound assignment is independent of ordinary category filters. Keep old
+// category links intact and validate every mode/category against the active bank.
+export function sharedSoundSelection(search: string, allowed: readonly SoundCategorySelection[]): SoundCategorySelection[] | null {
+  const params = new URLSearchParams(search);
+  if (!params.has('sound')) return null;
+  if (params.has('category')) throw new Error('Mixed assignment types');
+  const keys = [...new Set(params.getAll('sound'))];
+  if (!keys.length || keys.length > 100) throw new Error('Invalid sound selection');
+  const selections = keys.map(key => allowed.find(option => JSON.stringify([option.mode, option.categoryId ?? null]) === key));
+  if (selections.some(selection => !selection)) throw new Error('Unavailable sound exercise');
+  const result = selections.map(selection => ({mode:selection!.mode, ...(selection!.categoryId ? {categoryId:selection!.categoryId} : {})}));
+  if (result.length > 1 && result.some(option => ['all','course','beginner'].includes(option.mode))) throw new Error('Invalid mixed sound selection');
+  return result;
+}
+
+export type SharedExerciseSettings = { wordLevels?: readonly WordLevel[]; hintDifficulty?: 'easy'|'hard'; beginnerLevel?: BeginnerLevel; signTheme?: string; allowLanguageChange?: boolean };
+export function readSharedExerciseSettings(search: string): SharedExerciseSettings {
+  const params = new URLSearchParams(search);
+  const levels = [...new Set(params.getAll('wordLevel'))];
+  const hint = params.get('hintLevel');
+  const beginner = params.get('beginnerLevel');
+  const theme = params.get('signTheme');
+  return {
+    ...(levels.length && levels.every(level=>['easy','medium','hard'].includes(level)) ? {wordLevels:levels as WordLevel[]} : {}),
+    ...(hint==='easy'||hint==='hard' ? {hintDifficulty:hint} : {}),
+    ...(beginner==='easy'||beginner==='medium'||beginner==='hard' ? {beginnerLevel:beginner} : {}),
+    ...(theme ? {signTheme:theme} : {}),
+    ...(params.get('changeLanguage') === '1' ? {allowLanguageChange:true} : {}),
+  };
+}
+
+/** A locked beginner assignment may never silently downgrade to Easy.
+ * Use the same reviewed-bank gate at initial load and every language switch.
+ */
+export function sharedSoundSelectionForLevels(search: string, allowed: readonly SoundCategorySelection[], beginnerLevels: readonly BeginnerLevel[]): SoundCategorySelection[] | null {
+  const selections = sharedSoundSelection(search, allowed);
+  if (!selections?.some(option => option.mode === 'beginner')) return selections;
+  const settings = readSharedExerciseSettings(search);
+  const params = new URLSearchParams(search);
+  if (params.has('beginnerLevel') && !settings.beginnerLevel) throw new Error('Invalid beginner level');
+  if (!beginnerLevels.length || (params.get('changeDifficulty') !== '1' && !beginnerLevels.includes(settings.beginnerLevel ?? 'easy'))) {
+    throw new Error('Unavailable beginner level');
+  }
+  return selections;
+}
+
+function addExerciseSettings(url: URL, settings?: SharedExerciseSettings) {
+  if (!settings) return;
+  for (const level of settings.wordLevels ?? []) url.searchParams.append('wordLevel', level);
+  if (settings.hintDifficulty) url.searchParams.set('hintLevel', settings.hintDifficulty);
+  if (settings.beginnerLevel) url.searchParams.set('beginnerLevel', settings.beginnerLevel);
+  if (settings.signTheme) url.searchParams.set('signTheme', settings.signTheme);
+  if (settings.allowLanguageChange) url.searchParams.set('changeLanguage','1');
+}
+export function soundShareUrl(origin: string, language: string, support: string, selections: readonly SoundCategorySelection[], path = '/', allowDifficultyChange = false, settings?: SharedExerciseSettings): string {
+  if (!selections.length) throw new Error('Empty sound selection');
+  const url = new URL(path, origin);
+  url.searchParams.set('lang', language);
+  url.searchParams.set('support', support);
+  for (const selection of selections) url.searchParams.append('sound',JSON.stringify([selection.mode,selection.categoryId ?? null]));
+  if (allowDifficultyChange) url.searchParams.set('changeDifficulty','1');
+  addExerciseSettings(url,settings);
   return url.toString();
 }

@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { it, expect, vi, afterEach } from 'vitest';
-import Sign from './SignLanguageCharacter';
+import Sign, { usesThreeStepSign } from './SignLanguageCharacter';
+import { useCompactThreeStepSign } from './ThreeStepSign';
 afterEach(()=>vi.unstubAllGlobals());
 for(const [word,id] of [["SJÖSTJÄRNA","sjostjarna"],["BLÄCKFISK","blackfisk"],["DELFIN","delfin"]]) for(const route of ['/','/dela']) for(const small of [true,false]) {
   it(word+route+' tre steg, mobil='+small,()=>{
@@ -37,3 +38,25 @@ it('byter mobilbild och börjar på första steget vid nytt ord',()=>{
   rerender(card("SJÖSTJÄRNA"));
   expect(screen.getByLabelText(/Steg 1 av/).style.backgroundImage).toContain("sjostjarna-mobile");
 });
+
+for (const small of [true, false]) {
+  for (const [word, category, threeStep] of [
+    ['BLÄCKFISK', 'Teckenspråk Vanliga', true],
+    ['SJÖSTJÄRNA', 'Teckenspråk Vanliga', true],
+    ['DELFIN', 'Teckenspråk Vanliga', true],
+    ['HAV', 'Teckenspråk Vanliga', false],
+    ['TACK', 'Teckenspråk Vanliga', false],
+    ['A', 'Teckenspråk Alfabet', false],
+    ['DELFIN', 'Djur', false],
+  ] as const) {
+    it('letter hint placement: '+word+' / '+category+' / compact='+small, () => {
+      vi.stubGlobal('matchMedia', () => ({matches:small,addEventListener:vi.fn(),removeEventListener:vi.fn()}));
+      function Probe() {
+        const compact = useCompactThreeStepSign();
+        return <span>{compact && usesThreeStepSign(word, category) ? 'overlay' : 'beside'}</span>;
+      }
+      render(<Probe />);
+      expect(screen.getByText(small && threeStep ? 'overlay' : 'beside')).toBeTruthy();
+    });
+  }
+}
