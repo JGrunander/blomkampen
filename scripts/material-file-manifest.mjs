@@ -73,7 +73,7 @@ export function prepareMaterialFileManifest({ directory, base, head, pr, batch, 
     files.push({ path: target, before: file.before, after: file.after });
     if (['speech', 'effects'].includes(kind)) {
       const sourceMetadata = audioPublication.validateAudioAsset({
-        ...approval, sourceManifestSha256: material.audioMetadata?.sourceManifestSha256,
+        ...approval, sourceManifestSha256: digest('sha256', JSON.stringify(approval)),
       });
       requireProof(JSON.stringify(sourceMetadata) === JSON.stringify(material.audioMetadata),
         'Audio production manifest differs from its pinned approval');
@@ -91,7 +91,7 @@ export function prepareMaterialFileManifest({ directory, base, head, pr, batch, 
     }
     contentIds.push(stableKey);
     materialEvidence.push({ id, kind, scope, target, sha256,
-      ...(material.audioMetadata && { audio: material.audioMetadata }) });
+      ...(material.audioMetadata && { audioMetadata: material.audioMetadata }) });
   }
   requireProof(!changedPaths.size && new Set(contentIds).size === count, 'Candidate has conflicting material identities');
   return { id: batch.id, owner: ':46', pr, base, head, state: 'awaiting_qa', contentIds,

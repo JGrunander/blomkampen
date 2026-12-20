@@ -85,7 +85,7 @@ function verifyArchiveMembers(archiveBytes, archiveApproval) {
       'private-audio-archive-rejected');
     const manifest = JSON.parse(readFileSync(join(outputPath, 'manifest.json'), 'utf8'));
     return new Map(manifest.assets.map(asset =>
-      [asset.bankFile, readFileSync(join(outputPath, asset.bankFile))]));
+      [asset.bankFile, readFileSync(join(outputPath, 'bank', asset.bankFile))]));
   } finally {
     rmSync(temporary, { recursive: true, force: true });
   }

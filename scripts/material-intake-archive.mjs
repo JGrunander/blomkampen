@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const prepare = fileURLToPath(new URL('./prepare-private-audio-archive.py', import.meta.url));
 
-export function readApprovedArchive(directory, blob, approval) {
+export function readApprovedArchive(directory, blob, approval, selectedMembers) {
   const temp = mkdtempSync(join(tmpdir(), 'private-audio-intake-'));
   try {
     const archive = join(temp, 'archive.zip');
@@ -33,6 +33,14 @@ export function readApprovedArchive(directory, blob, approval) {
       return { members: [], report };
     }
     const { assets: members } = JSON.parse(readFileSync(join(output, 'manifest.json'), 'utf8'));
+    if (selectedMembers !== undefined) {
+      const bytes = new Map();
+      for (const member of selectedMembers) {
+        if (!members.some(asset => asset.bankFile === member)) throw Error('Approved ZIP member was not extracted');
+        bytes.set(member, readFileSync(join(output, 'bank', member)));
+      }
+      return { members, report, bytes };
+    }
     return { members, report };
   } finally {
     rmSync(temp, { recursive: true, force: true });

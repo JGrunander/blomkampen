@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
+const { execFileSync } = require('node:child_process');
 const test = require('node:test');
 const { adoptAudioPackage } = require('./central-audio-adoption.cjs');
 const { speechTarget } = require('./audio-publication-manifest.cjs');
@@ -16,7 +17,7 @@ const blob = value => {
 };
 const fence = value => '```json\n' + JSON.stringify(value) + '\n```';
 
-function fixture({ badSourceHash = false, foreign = false, extraFile = false, draft = true,
+function fixture({ badSourceHash = false, foreign = false, extraFile = false, draft = true, archive = false, rejectedSibling = false,
   priorPackages = [] } = {}) {
   const base = '1'.repeat(40), head = '2'.repeat(40);
   const baseTree = '3'.repeat(40), headTree = '4'.repeat(40);
@@ -34,7 +35,16 @@ function fixture({ badSourceHash = false, foreign = false, extraFile = false, dr
     deliveryMode: 'public-game-asset', approved: true, fallback: 'browser speech',
     state: 'ready', qa: { passed: true },
     before: null, manifestBefore: null, path: approvalPath, blob: audioBlob.sha,
+    ...(archive && { bankFile: 'nested/word.mp3' }),
   };
+  const zip = archive ? execFileSync('python3', ['-c',
+    'import io,sys,zipfile; b=io.BytesIO(); z=zipfile.ZipFile(b,"w"); z.writestr("nested/word.mp3",sys.stdin.buffer.read()); z.close(); sys.stdout.buffer.write(b.getvalue())'],
+  { input: sourceBytes }) : null;
+  const zipBlob = archive ? blob(zip) : null;
+  const archivePath = 'material-inbox/audio/word.zip';
+  const archiveApproval = archive ? { path: archivePath, blob: zipBlob.sha, sha256: hash('sha256', zip),
+    root: '.', members: [approval, ...(rejectedSibling
+      ? [{ ...approval, id: 'denied', bankFile: 'denied.mp3', deliveryAllowed: false }] : [])] } : null;
   const sourceManifestSha256 = hash('sha256', JSON.stringify(approval));
   const audioMetadata = {
     id: approval.id, kind: approval.kind, scope: approval.scope, locale: approval.locale,
@@ -58,8 +68,9 @@ function fixture({ badSourceHash = false, foreign = false, extraFile = false, dr
   ];
   const sourceEvidence = [{
     id: material.id, kind: material.kind, scope: material.scope, sourceCommit: '5'.repeat(40),
-    sourcePath: approvalPath, sourceBlob: audioBlob.sha, member: null,
-    sourceArchiveSha256: null, sourceManifestSha256,
+    sourcePath: archive ? archivePath : approvalPath, sourceBlob: archive ? zipBlob.sha : audioBlob.sha,
+    member: archive ? approval.bankFile : null,
+    sourceArchiveSha256: archive ? archiveApproval.sha256 : null, sourceManifestSha256,
   }];
   const manifest = { id, owner: ':46', state: 'awaiting_qa', base, head,
     contentIds: ['speech:sv:sv-word-one'], dependsOn: [], integrationManifest: { kind: 'file-delta', files },
@@ -80,11 +91,13 @@ function fixture({ badSourceHash = false, foreign = false, extraFile = false, dr
     ['/git/blobs/' + audioBlob.sha, audioBlob],
     ['/git/blobs/' + sidecarBlob.sha, sidecarBlob],
   ]);
-  const registry = blob(JSON.stringify({ version: 1, approvals: [approval], archives: [] }));
+  const registry = blob(JSON.stringify({ version: 1, approvals: archive ? [] : [approval],
+    archives: archive ? [archiveApproval] : [] }));
   const privateData = new Map([
     ['/contents/docs/content-review/material-intake-approvals.json?ref=' + sourceEvidence[0].sourceCommit,
       { type: 'file', sha: registry.sha, encoding: 'base64', content: registry.content }],
     ['/git/blobs/' + audioBlob.sha, audioBlob],
+    ...(archive ? [['/git/blobs/' + zipBlob.sha, zipBlob]] : []),
   ]);
   let note = { body: 'Keep heading.\n' + fence({ schemaVersion: 1, packages: priorPackages }) + '\nKeep footer.',
     updated_at: 'before' };
@@ -103,6 +116,21 @@ function fixture({ badSourceHash = false, foreign = false, extraFile = false, dr
   };
   return { input, id, note: () => note, writes: () => writes };
 }
+
+test('adopts an approved ZIP member', async () => {
+  const f = fixture({ archive: true });
+  const result = await adoptAudioPackage(f.input);
+  assert.equal(result.state, 'audio-adopted-awaiting-qa');
+  assert.equal(f.writes(), 1);
+});
+
+test('does not adopt a ZIP with a rejected sibling', async () => {
+  const f = fixture({ archive: true, rejectedSibling: true });
+  const result = await adoptAudioPackage(f.input);
+  assert.equal(result.state, 'no-audio-adoption');
+  assert.equal(result.rejected[0].reason, 'private-audio-archive-rejected');
+  assert.equal(f.writes(), 0);
+});
 
 test('adopts an approved audio draft only after private-source, sidecar and exact-delta verification', async () => {
   const f = fixture();

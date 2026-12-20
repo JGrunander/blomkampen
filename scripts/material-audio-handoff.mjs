@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { materialBatchId } from './material-file-manifest.mjs';
+import { readApprovedArchive } from './material-intake-archive.mjs';
 import audioPublication from './audio-publication-manifest.cjs';
 
 const repo = 'JGrunander/blomkampen';
@@ -36,6 +37,7 @@ function inspectAudio({ batch, state, source }) {
   try {
     const records = [];
     const assets = [];
+    const extractedArchives = new Map();
     for (const material of batch.materials) {
       const { id, kind, scope, sha256: expected, target, audioMetadata } = material;
       requireProof(idPattern.test(id) && ['speech', 'effects'].includes(kind) &&
@@ -58,8 +60,22 @@ function inspectAudio({ batch, state, source }) {
       });
       requireProof(JSON.stringify(production) === JSON.stringify(audioMetadata),
         'Audio production metadata differs from its pinned source approval');
-      const bytes = git(source.directory, ['cat-file', 'blob', record.blob], 'buffer');
-      requireProof(sha256(bytes) === expected, 'Audio source bytes differ from the approved digest');
+      const archive = record.member && source.archives.find(row =>
+        row.path === record.path && row.blob === record.blob);
+      let bytes;
+      if (record.member) {
+        const key = record.path + ':' + record.blob;
+        if (!extractedArchives.has(key)) {
+          const members = batch.materials.map(row => state.records[[row.kind, row.scope, row.id].join(':')])
+            .filter(row => row?.path === record.path && row.blob === record.blob && row.member)
+            .map(row => row.member);
+          extractedArchives.set(key, readApprovedArchive(source.directory, record.blob, archive, members).bytes);
+        }
+        bytes = extractedArchives.get(key)?.get(record.member);
+      } else {
+        bytes = git(source.directory, ['cat-file', 'blob', record.blob], 'buffer');
+      }
+      requireProof(bytes && sha256(bytes) === expected, 'Audio source bytes differ from the approved digest');
       const extension = target.slice(target.lastIndexOf('.')).toLowerCase();
       const bankFile = id + extension;
       const stagedPath = join(temp, bankFile);
@@ -135,7 +151,7 @@ export function githubAudioQueue({ token, source, storage, request = globalThis.
       const block = existing[0].body?.match(jsonBlock);
       const candidate = block && JSON.parse(block[1]);
       const expectedFiles = records.flatMap(row => [
-      { path: row.audioPath, before: row.before, after: row.record.blob },
+      { path: row.audioPath, before: row.before, after: blobHash(row.bytes) },
       { path: row.manifestPath, before: row.manifestBefore, after: blobHash(row.manifest) },
       ]);
       requireProof(candidate?.id === batch.id && candidate.head === existing[0].head.sha &&

@@ -179,7 +179,8 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
     }
     const entry = mappings.get(priorRejection.path);
     if (entry?.approved && (source !== 'private-audio' || entry.deliveryAllowed) &&
-        ['missing-approved-mapping', 'private-delivery-unapproved', 'file-hash-mismatch', ...(source === 'images' ? ['stable-id-conflict'] : [])].includes(priorRejection.reason)) {
+        ['missing-approved-mapping', 'private-delivery-unapproved', 'file-hash-mismatch',
+          'audio-production-metadata-invalid', ...(source === 'images' ? ['stable-id-conflict'] : [])].includes(priorRejection.reason)) {
       inspect(priorRejection.commit, priorRejection.path);
     }
   }

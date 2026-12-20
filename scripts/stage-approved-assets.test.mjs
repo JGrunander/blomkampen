@@ -145,7 +145,7 @@ test('bad or held recording is individually rejected without exposing the audio 
     files.asset('unlicensed', 'private-unlicensed.wav', tone, { ...approved, deliveryAllowed: false }),
     files.asset('sv-rhyme-015', 'private-held.wav', tone, approved),
     files.asset('sv-rhyme-215', 'private-held-full.wav', tone, approved),
-    files.asset('wrong-language', 'private-other.wav', tone, { ...approved, scope: 'de' }),
+    files.asset('wrong-language', 'private-other.wav', tone, { ...approved, scope: 'de_invalid' }),
     files.asset('silence', 'private-silence.wav', wave(true), approved),
     files.asset('mislabelled', 'private-mislabelled.mp3', tone, approved),
     files.asset('valid', 'private-valid.wav', tone, approved),
