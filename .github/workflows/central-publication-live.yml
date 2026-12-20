@@ -26,10 +26,35 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs
+      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs scripts/central-browser-command.test.cjs
       - name: Verify and merge at most one exact queued candidate
         run: node scripts/central-publication-live.cjs
         env:
           GH_TOKEN: ${{ github.token }}
           BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
+          BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}
+  verify-production:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main' && vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs scripts/central-browser-command.test.cjs
+      - name: Verify production without merge authority
+        run: node scripts/central-publication-live.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOMKAMPEN_VERIFY_ONLY: 'true'
+          BLOMKAMPEN_QA_SHA: ${{ github.event.workflow_run.head_sha }}
           BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}

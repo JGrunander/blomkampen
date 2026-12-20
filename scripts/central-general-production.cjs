@@ -1,5 +1,5 @@
 'use strict';
-const { execFileSync } = require('node:child_process');
+const { browserCommand } = require('./central-browser-command.cjs');
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const demand = (ok, message) => { if (!ok) throw new Error(message); };
 
@@ -80,14 +80,13 @@ async function reconcileGeneralProduction({ read, readQueue, readMain, readLive,
     contentIds: item.contentIds, wroteMain: false };
 }
 
-function runBrowserProbe(args) {
+async function runBrowserProbe(args) {
   const env = Object.fromEntries(['PATH','HOME','CI','RUNNER_TEMP','TMPDIR','PLAYWRIGHT_BROWSERS_PATH','LANG']
     .filter(key => process.env[key] !== undefined).map(key => [key, process.env[key]]));
-  const options = { env, timeout: 240000, stdio: ['ignore','pipe','inherit'], maxBuffer: 4 * 1024 * 1024 };
-  execFileSync('npm',['ci','--no-audit','--no-fund'],options);
-  execFileSync('npx',['--no-install','playwright','install','chromium'],options);
-  return JSON.parse(execFileSync(process.execPath,[require.resolve('./central-general-browser.cjs'),JSON.stringify(args)],
-    {...options,encoding:'utf8'}));
+  const options = { env, timeout: 240000, maxBuffer: 4 * 1024 * 1024, encoding: 'utf8', attempts: 3 };
+  await browserCommand('npm',['ci','--no-audit','--no-fund'],options);
+  await browserCommand('npx',['--no-install','playwright','install','chromium'],options);
+  return JSON.parse(await browserCommand(process.execPath,[require.resolve('./central-general-browser.cjs'),JSON.stringify(args)],options));
 }
 
 module.exports = { hasGeneralProbe, validGeneralReceipt, reconcileGeneralProduction, runBrowserProbe };

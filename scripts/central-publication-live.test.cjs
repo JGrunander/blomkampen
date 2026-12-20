@@ -2,7 +2,8 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const {publishOnce}=require('./central-publication-live.cjs');
+const {readFileSync}=require('node:fs');
+const {publishOnce,verifierContext,fetchWithContext}=require('./central-publication-live.cjs');
 const base='a'.repeat(40),head='b'.repeat(40),mergeSha='c'.repeat(40),tree='d'.repeat(40);
 function fixture(){
   const item={id:'pictures-1',owner:':46',pr:100,base,head,state:'queued',dependsOn:[],contentIds:['one']};
@@ -46,4 +47,31 @@ test('merged but divergent tree stops rather than falsely reporting success',asy
 test('legacy QA receipt cannot authorize a live merge',async()=>{
   const f=fixture();delete f.api.plan.qa.priorityVerified;
   await assert.rejects(publishOnce(f.api),/P1–P4 proof/);assert.equal(f.writes(),0);
+});
+
+test('verification mode is pinned to the successful main QA revision',()=>{
+  const event={BLOMKAMPEN_VERIFY_ONLY:'true',GITHUB_EVENT_NAME:'workflow_run',
+    BLOMKAMPEN_QA_SHA:head,GITHUB_SHA:head};
+  assert.deepEqual(verifierContext(event),{verifyOnly:true});
+  assert.throws(()=>verifierContext({...event,GITHUB_SHA:base}),/exact successful main QA/);
+  assert.deepEqual(verifierContext({}),{verifyOnly:false});
+});
+
+test('network failures retain operation and transport cause',async()=>{
+  const cause=Object.assign(new Error('getaddrinfo ENOTFOUND host'),{code:'ENOTFOUND'});
+  await assert.rejects(fetchWithContext('Production build-info','https://invalid',{},
+    async()=>{throw Object.assign(new Error('fetch failed'),{cause})}),
+    /Production build-info: fetch failed \(ENOTFOUND\)/);
+});
+
+test('main-push QA starts a production-only job without the merge secret',()=>{
+  const workflow=readFileSync(require.resolve('../.github/workflows/central-publication-live.yml'),'utf8');
+  const verification=workflow.split('  verify-production:\n')[1];
+  assert.match(verification,/github\.event_name == 'workflow_run'/);
+  assert.match(verification,/github\.event\.workflow_run\.event == 'push'/);
+  assert.match(verification,/github\.event\.workflow_run\.head_branch == 'main'/);
+  assert.match(verification,/BLOMKAMPEN_VERIFY_ONLY: 'true'/);
+  assert.match(verification,/BLOMKAMPEN_QA_SHA:/);
+  assert.doesNotMatch(verification,/BLOMKAMPEN_PUBLICATION_TOKEN/);
+  assert.match(workflow.split('  verify-production:\n')[0],/BLOMKAMPEN_PUBLICATION_TOKEN/);
 });

@@ -1,6 +1,6 @@
 'use strict';
 const {isDeepStrictEqual}=require('node:util');
-const {execFileSync}=require('node:child_process');
+const {browserCommand}=require('./central-browser-command.cjs');
 const origin='https://blomkampen.joakimgrunander.workers.dev';
 const routes=['/','/dela/spraklekar'];
 const fence=/```json\n([\s\S]*?)\n```/;
@@ -98,12 +98,12 @@ async function reconcileImageProduction({read,readQueue,readMain,readLive,writeQ
   return {state:'image-production-verified',pr:item.pr,merge,runId,contentIds:item.contentIds,
     imageCount:images.length,wroteMain:false};
 }
-function runBrowserProbe(args){
+async function runBrowserProbe(args){
   // No publication credential is inherited by npm, browser or test process.
   const env=Object.fromEntries(['PATH','HOME','CI','RUNNER_TEMP','TMPDIR','PLAYWRIGHT_BROWSERS_PATH','LANG'].filter(k=>process.env[k]!==undefined).map(k=>[k,process.env[k]]));
-  const options={env,timeout:600000,stdio:['ignore','pipe','inherit'],maxBuffer:4*1024*1024};
-  execFileSync('npm',['ci','--no-audit','--no-fund'],options);
-  execFileSync('npx',['--no-install','playwright','install','chromium'],options);
-  return JSON.parse(execFileSync(process.execPath,[require.resolve('./central-image-browser.cjs'),JSON.stringify(args)],{...options,encoding:'utf8'}));
+  const options={env,timeout:600000,maxBuffer:4*1024*1024,encoding:'utf8',attempts:3};
+  await browserCommand('npm',['ci','--no-audit','--no-fund'],options);
+  await browserCommand('npx',['--no-install','playwright','install','chromium'],options);
+  return JSON.parse(await browserCommand(process.execPath,[require.resolve('./central-image-browser.cjs'),JSON.stringify(args)],options));
 }
 module.exports={imageEvidence,hasImageProbe,matchesImageSource,validImageReceipt,reconcileImageProduction,runBrowserProbe,origin,routes};
