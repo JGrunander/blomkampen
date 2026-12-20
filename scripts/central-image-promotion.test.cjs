@@ -12,21 +12,29 @@ const decode=note=>JSON.parse(note.body.match(/\x60\x60\x60json\n([\s\S]*?)\n\x6
 const blob=value=>{const bytes=Buffer.from(value);return{encoding:'base64',content:bytes.toString('base64'),
   sha:sha('sha1',Buffer.concat([Buffer.from('blob '+bytes.length+'\0'),bytes]))};};
 function fixture({draft=true,older=true,staleMetadata=false,mutate=()=>{}}={}) {
-  const target='src/assets/bornholmslek/bildbank/spraklekar-airplane.webp',source='material-inbox/images/spraklekar-airplane.webp';
-  const picture=blob('fixture picture (not actual production asset)');
-  const material={id:'airplane',kind:'images',scope:'shared',target,sha256:sha('sha256',Buffer.from(picture.content,'base64'))};
-  const evidence=[material],id='asset-intake-'+sha('sha256',JSON.stringify(evidence)).slice(0,32);
-  const registry=blob(JSON.stringify({version:1,approvals:[{...material,approved:true,path:source,blob:picture.sha,before:null}]}));
-  const manifest={id,owner:':46',base,head,state:'awaiting_qa',contentIds:['images:shared:airplane'],dependsOn:[],
-    materialEvidence:evidence,integrationManifest:{kind:'file-delta',files:[{path:target,before:null,after:picture.sha}]}};
+  const pictures=['basket','bed','bicycle'].map(name=>({name,...blob('fixture picture: '+name)}));
+  const evidence=pictures.map(({name,...picture})=>({
+    id:name,kind:'images',scope:'shared',target:`src/assets/bornholmslek/bildbank/spraklekar-${name}.webp`,
+    sha256:sha('sha256',Buffer.from(picture.content,'base64')),
+  }));
+  const sources=pictures.map(picture=>`material-inbox/images/spraklekar-${picture.name}.webp`);
+  const id='asset-intake-'+sha('sha256',JSON.stringify(evidence)).slice(0,32);
+  const registry=blob(JSON.stringify({version:1,approvals:evidence.map((material,index)=>({
+    ...material,approved:true,path:sources[index],blob:pictures[index].sha,before:null,
+  }))}));
+  const manifest={id,owner:':46',base,head,state:'awaiting_qa',contentIds:evidence.map(row=>'images:shared:'+row.id),dependsOn:[],
+    materialEvidence:evidence,integrationManifest:{kind:'file-delta',files:evidence.map((row,index)=>({
+      path:row.target,before:null,after:pictures[index].sha,
+    }))}};
   const item={...manifest,pr:769};
   const previous={id:'older-waiting',pr:739,owner:':30',head:'7'.repeat(40),base:'8'.repeat(40),state:'awaiting_qa',contentIds:['design:teacher'],dependsOn:[]};
   const pull={number:769,node_id:'fixture-node',state:'open',merged:false,draft,mergeable:true,body:block(manifest),
     head:{ref:'material-intake/'+id,sha:head,repo:{full_name:repo}},base:{ref:'main',sha:staleMetadata?'a'.repeat(40):base,repo:{full_name:repo}}};
   const otherPull={number:739,state:'open',merged:false,draft:false};
   const obj=(path,sha)=>({path,sha,type:'blob',mode:'100644'});
-  const before=[obj(source,picture.sha),obj('docs/content-review/material-intake-approvals.json',registry.sha)];
-  const after=[...before,obj(target,picture.sha)];
+  const before=[...pictures.map((picture,index)=>obj(sources[index],picture.sha)),
+    obj('docs/content-review/material-intake-approvals.json',registry.sha)];
+  const after=[...before,...pictures.map((picture,index)=>obj(evidence[index].target,picture.sha))];
   const run={id:100,head_sha:head,event:'pull_request',status:'completed',conclusion:'success',path:'.github/workflows/blomkampen-qa.yml',
     repository:{full_name:repo},head_repository:{full_name:repo},pull_requests:[{number:769,head:{sha:head},base:{ref:'main',sha:staleMetadata?'a'.repeat(40):base}}]};
   const job=(name,steps=[])=>({name,run_id:100,conclusion:'success',steps:steps.map(name=>({name,conclusion:'success'}))});
@@ -52,7 +60,8 @@ function fixture({draft=true,older=true,staleMetadata=false,mutate=()=>{}}={}) {
       ['/git/commits/'+head,{sha:head,tree:{sha:headTree},parents:[{sha:base}]}],
       ['/git/trees/'+baseTree+'?recursive=1',{sha:baseTree,truncated:false,tree:before}],
       ['/git/trees/'+headTree+'?recursive=1',{sha:headTree,truncated:false,tree:after}],
-      ['/git/blobs/'+picture.sha,picture],['/git/blobs/'+registry.sha,registry],
+      ...pictures.map(picture=>['/git/blobs/'+picture.sha,picture]),
+      ['/git/blobs/'+registry.sha,registry],
       ['/actions/workflows/blomkampen-qa.yml/runs?event=pull_request&head_sha='+head+'&per_page=100',{total_count:runs.length,workflow_runs:runs}],
       ['/actions/runs/100/jobs?per_page=100',{total_count:jobs.length,jobs}],
       ['/actions/runs/100/artifacts?per_page=100',{total_count:artifacts.length,artifacts}],
@@ -67,7 +76,7 @@ function fixture({draft=true,older=true,staleMetadata=false,mutate=()=>{}}={}) {
   return {ctx,pull,item,previous,note:()=>note,writes:()=>writes,ready:()=>ready,
     setMain:value=>{main=value;},setMerge:()=>{mergeCalls++;pull.merged=true;pull.state='closed';pull.merge_commit_sha='9'.repeat(40);main=pull.merge_commit_sha;},mergeCalls:()=>mergeCalls};
 }
-test('exact four-shard QA automatically marks draft ready then promotes independently of older unready package, with no merge during promotion',async()=>{
+test('exact four-shard QA promotes a three-image package independently of older unready package, with no merge during promotion',async()=>{
   const f=fixture({staleMetadata:true});
   assert.equal((await promoteApprovedImage(f.ctx)).state,'image-marked-ready');
   assert.equal(f.ready(),1);assert.equal(f.writes(),0);

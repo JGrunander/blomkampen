@@ -1,12 +1,21 @@
 'use strict';
 const assert=require('node:assert/strict');
 const test=require('node:test');
-const {hasImageProbe,validImageReceipt,reconcileImageProduction,origin,routes}=require('./central-image-production.cjs');
+const {spawnSync}=require('node:child_process');
+const {hasImageProbe,imageEvidence,matchesImageSource,validImageReceipt,reconcileImageProduction,origin,routes}=require('./central-image-production.cjs');
+const {validateImages}=require('./central-image-browser.cjs');
 const {nextPackage}=require('./central-publication.cjs');
-const fixed=c=>c.repeat(40),main=fixed('a'),base=fixed('b'),head=fixed('c'),tree=fixed('d'),expected='e'.repeat(64);
-function fixture({wrongHash=false,missingRoute=false,wrongTree=false,live=main,race=false,unmerged=false}={}){
+const fixed=c=>c.repeat(40),main=fixed('a'),base=fixed('b'),head=fixed('c'),tree=fixed('d');
+const images=['basket','bed','bicycle'].map((id,index)=>({
+  id,kind:'images',scope:'shared',target:`src/assets/bornholmslek/bildbank/spraklekar-${id}.webp`,
+  sha256:String(index+1).repeat(64),
+}));
+function fixture({wrongHash=false,missingProbe=false,wrongTree=false,live=main,race=false,unmerged=false,
+  wrongAnswer=false,wrongTarget=false,duplicateProbe=false}={}){
+  const contentIds=images.map(image=>'images:shared:'+image.id);
   const item={id:'asset-intake-'+'a'.repeat(32),pr:769,owner:':46',base,head,state:'queued',dependsOn:[],
-    contentIds:['images:shared:airplane'],materialEvidence:[{id:'airplane',kind:'images',scope:'shared',target:'src/assets/bornholmslek/bildbank/spraklekar-airplane.webp',sha256:expected}]};
+    contentIds,materialEvidence:images,
+    integrationManifest:{kind:'file-delta',files:images.map((image,index)=>({path:image.target,before:fixed(String(index+1)),after:fixed(String(index+4))}))}};
   let note={body:'queue\n```json\n'+JSON.stringify({schemaVersion:1,packages:[item]})+'\n```',updated_at:'a'};
   let writes=0,probes=0,mainReads=0;
   const map={
@@ -14,22 +23,33 @@ function fixture({wrongHash=false,missingRoute=false,wrongTree=false,live=main,r
     ['/git/commits/'+main]:{sha:main,tree:{sha:wrongTree?fixed('f'):tree},parents:[{sha:base}]},
     ['/git/commits/'+head]:{sha:head,tree:{sha:tree}},
   };
-  const proof={servedBefore:main,servedAfter:main,probes:routes.slice(0,missingRoute?1:2).map(route=>({route,commit:main,id:'airplane',sha256:wrongHash?'0'.repeat(64):expected,src:origin+'/assets/spraklekar-airplane-abc.webp',visible:true,answeredCorrectly:true}))};
+  const proof={servedBefore:main,servedAfter:main,probes:routes.flatMap(route=>images.map((image,index)=>({
+    route,commit:main,id:image.id,target:wrongTarget&&index===0?'src/wrong.webp':image.target,
+    sha256:wrongHash&&index===1?'0'.repeat(64):image.sha256,
+    src:origin+`/assets/spraklekar-${image.id}-abc.webp`,visible:true,
+    answeredCorrectly:!(wrongAnswer&&index===2),
+  }))).filter((_,index)=>!(missingProbe&&index===routes.length*images.length-1))};
+  if(duplicateProbe)proof.probes.push(proof.probes[0]);
   return {item,read:async path=>{assert.ok(map[path],path);return map[path]},readQueue:async()=>note,
     readMain:async()=>race&&++mainReads>1?fixed('f'):main,readLive:async()=>live,
-    writeQueue:async body=>{writes++;note={...note,body}},probe:async input=>{assert.deepEqual(input,{merge:main,expected});probes++;return proof},
+    writeQueue:async body=>{writes++;note={...note,body}},probe:async input=>{assert.deepEqual(input,{
+      merge:main,images:images.map(({id,target,sha256})=>({id,target,sha256})),
+    });probes++;return proof},
     writes:()=>writes,probes:()=>probes,runId:123};
 }
-test('image receipt records real browser evidence on both routes exactly once',async()=>{
+test('multi-image receipt records each hash, mapping and game answer on both routes exactly once',async()=>{
   const f=fixture();assert.equal((await reconcileImageProduction(f)).state,'image-production-verified');
   assert.equal(f.writes(),1);assert.equal(f.probes(),1);
   const q=JSON.parse((await f.readQueue()).body.match(/```json\n([\s\S]*?)\n```/)[1]);
+  assert.equal(q.packages[0].production.images.length,images.length);
+  assert.equal(q.packages[0].production.probes.length,images.length*routes.length);
   assert.equal(validImageReceipt(q.packages[0]),true);assert.equal(nextPackage(q),undefined);
   assert.equal((await reconcileImageProduction(f)).state,'image-production-no-pending-merge');
   assert.equal(f.writes(),1);
 });
-test('wrong bytes, one route, wrong merge tree or concurrent main prevent image receipt',async()=>{
-  for(const options of [{wrongHash:true},{missingRoute:true},{wrongTree:true},{race:true}]){
+test('wrong bytes, missing image, incorrect answer, wrong target, duplicate probe, wrong tree or concurrent main prevent receipt',async()=>{
+  for(const options of [{wrongHash:true},{missingProbe:true},{wrongAnswer:true},{wrongTarget:true},
+    {duplicateProbe:true},{wrongTree:true},{race:true}]){
     const f=fixture(options);await assert.rejects(reconcileImageProduction(f));assert.equal(f.writes(),0);
   }
 });
@@ -38,8 +58,49 @@ test('no browser run before merge and exact production SHA',async()=>{
     const f=fixture(options);await reconcileImageProduction(f);assert.equal(f.probes(),0);assert.equal(f.writes(),0);
   }
 });
-test('unsupported image or mixed batch needs a real new probe before automatic merge',()=>{
+test('manifest eligibility is dynamic and rejects bad mappings, duplicates and non-image evidence',()=>{
   const {item}=fixture();assert.equal(hasImageProbe(item),true);
-  assert.equal(hasImageProbe({...item,materialEvidence:[{...item.materialEvidence[0],id:'unknown'}]}),false);
-  assert.equal(hasImageProbe({...item,materialEvidence:[...item.materialEvidence,...item.materialEvidence]}),false);
+  assert.deepEqual(imageEvidence(item),images.map(({id,target,sha256})=>({id,target,sha256})));
+  assert.equal(hasImageProbe({...item,materialEvidence:[{...images[0],id:'unknown',
+    target:'src/assets/bornholmslek/bildbank/spraklekar-unknown.webp'}],
+    contentIds:['images:shared:unknown'],integrationManifest:{kind:'file-delta',files:[{path:'src/assets/bornholmslek/bildbank/spraklekar-unknown.webp',before:null,after:fixed('1')} ]}}),true);
+  assert.equal(hasImageProbe({...item,materialEvidence:[{...images[0],id:'bad id'}]}),false);
+  assert.equal(hasImageProbe({...item,materialEvidence:[...images,images[0]]}),false);
+  assert.equal(hasImageProbe({...item,materialEvidence:images.map((image,index)=>index?image:{...image,kind:'audio'})}),false);
+  assert.equal(hasImageProbe({...item,contentIds:['images:shared:other',...item.contentIds.slice(1)]}),false);
+  assert.equal(hasImageProbe({...item,integrationManifest:{kind:'file-delta',files:item.integrationManifest.files.slice(1)}}),false);
+});
+test('live URL matching requires exact image identity and production origin',()=>{
+  assert.equal(matchesImageSource(origin+'/assets/spraklekar-basket-abc.webp',images[0]),true);
+  assert.equal(matchesImageSource(origin+'/assets/spraklekar-basket.webp',images[0]),true);
+  assert.equal(matchesImageSource(origin+'/assets/spraklekar-basketball-abc.webp',images[0]),false);
+  assert.equal(matchesImageSource('https://untrusted.example/assets/spraklekar-basket-abc.webp',images[0]),false);
+});
+test('browser probe accepts manifest-based images and rejects malformed or duplicate identities',()=>{
+  assert.equal(validateImages(images.map(({id,target,sha256})=>({id,target,sha256}))).length,3);
+  assert.throws(()=>validateImages([]),/manifest/);
+  assert.throws(()=>validateImages([...images.map(({id,target,sha256})=>({id,target,sha256})),
+    {id:'basket',target:'src/assets/bornholmslek/bildbank/spraklekar-basket.webp',sha256:'4'.repeat(64)}]),/manifest/);
+  assert.throws(()=>validateImages([{id:'../basket',target:'src/assets/bornholmslek/bildbank/spraklekar-../basket.webp',
+    sha256:'4'.repeat(64)}]),/manifest/);
+});
+test('manifest validation loads without Playwright, while browser execution requires it',()=>{
+  const script=`
+    const Module=require('node:module');
+    const load=Module._load;
+    Module._load=function(id,...args){
+      if(id==='@playwright/test')throw Error('Playwright unavailable');
+      return load.call(this,id,...args);
+    };
+    const assert=require('node:assert/strict');
+    const {validateImages,prove}=require('./central-image-browser.cjs');
+    const images=[{id:'basket',target:'src/assets/bornholmslek/bildbank/spraklekar-basket.webp',sha256:'a'.repeat(64)}];
+    assert.equal(validateImages(images),images);
+    prove({merge:'b'.repeat(40),images}).then(
+      ()=>{throw Error('Browser probe unexpectedly succeeded');},
+      error=>{assert.match(error.message,/Playwright unavailable/);}
+    ).catch(error=>{console.error(error);process.exitCode=1;});
+  `;
+  const result=spawnSync(process.execPath,['-e',script],{cwd:__dirname,encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
 });
