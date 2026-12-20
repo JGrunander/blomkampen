@@ -26,7 +26,48 @@ function classify(files) {
   return 4;
  }));
 }
-module.exports={classify};
+function normalizeTextLiterals(value) {
+ if (typeof value !== 'string') return null;
+ return value
+  .replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1/g,'""')
+  .replace(/>\s+</g,'><')
+  .replace(/\s+/g,' ');
+}
+function publicationTrack(files) {
+ if (!Array.isArray(files) || !files.length) return {track:'ordinary',reason:'empty or unknown diff'};
+ if (files.length>10) return {track:'ordinary',reason:'change package is too broad for a fast track'};
+ if (files.some(f=>!f || f.status!=='M')) return {track:'ordinary',reason:'added, deleted or unverified changes require ordinary QA'};
+ const allowed=[];
+ for (const f of files) {
+  if (/^src\/.*\.css$/.test(f.path)) { allowed.push(true); continue; }
+  if (/^src\/components\/.*\.(tsx|jsx)$/.test(f.path) && typeof f.before==='string' && typeof f.after==='string') {
+   const before=normalizeTextLiterals(f.before),after=normalizeTextLiterals(f.after);
+   if (before!==after) { allowed.push(false); continue; }
+   allowed.push(true); continue;
+  }
+  if (/^src\/content\/catalog\/entries-\d+\.json$/.test(f.path) && typeof f.before==='string' && typeof f.after==='string') {
+   try {
+    const a=JSON.parse(f.before),b=JSON.parse(f.after);
+    if (!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length) return {track:'ordinary',reason:'catalog structure changed'};
+    let changed=false;
+    for(let i=0;i<a.length;i++){
+     const x={...a[i]},y={...b[i]};
+     for(const k of ['hint','vagueHint']) {
+      if(x[k]!==y[k]) changed=true;
+      delete x[k];delete y[k];
+     }
+     if(JSON.stringify(x)!==JSON.stringify(y)) return {track:'ordinary',reason:'catalog identity or gameplay metadata changed'};
+    }
+    allowed.push(changed);continue;
+   } catch { return {track:'ordinary',reason:'invalid catalog JSON'}; }
+  }
+  if (/^public\/.+\.(webp|png|jpg|jpeg)$/.test(f.path)) { allowed.push(true); continue; }
+  allowed.push(false);
+ }
+ if (!allowed.every(Boolean)) return {track:'ordinary',reason:'unknown or mixed gameplay change; ordinary QA required'};
+ return {track:'fast',reason:'bounded text, style or image change with targeted QA'};
+}
+module.exports={classify,publicationTrack};
 if(require.main===module && process.argv[2] !== '--compare'){
  const p='src/content/catalog/entries-00.json', before=JSON.stringify([{entryId:'x',hint:'old',acceptedAnswers:['X']}]);
  const f={path:p,status:'modified',before,after:JSON.stringify([{entryId:'x',hint:'new',acceptedAnswers:['X']}])};
@@ -38,6 +79,9 @@ if(require.main===module && process.argv[2] !== '--compare'){
  assert.equal(classify([]),4);
  assert.equal(classify([{...f,status:'added'}]),4);
  console.log('7 risk classification checks passed');
+ assert.equal(publicationTrack([{status:'M',path:'src/index.css',before:'a',after:'b'}]).track,'fast');
+ assert.equal(publicationTrack([{status:'M',path:'src/components/ShareCategories.tsx',before:'const x=\"gamla\"',after:'const x=\"nya\"'}]).track,'fast');
+ assert.equal(publicationTrack([{status:'M',path:'src/App.tsx',before:'',after:''},{status:'A',path:'src/new.ts'}]).track,'ordinary');
  testPriority();
  if(process.argv[2]) console.log('QA level:',classify(JSON.parse(fs.readFileSync(process.argv[2],'utf8'))));
 }
