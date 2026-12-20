@@ -11,7 +11,9 @@ const images=['basket','bed','bicycle'].map((id,index)=>({
   sha256:String(index+1).repeat(64),
 }));
 function fixture({wrongHash=false,missingProbe=false,wrongTree=false,live=main,race=false,unmerged=false,
-  wrongAnswer=false,wrongTarget=false,duplicateProbe=false}={}){
+  wrongAnswer=false,wrongTarget=false,duplicateProbe=false,successor=false,wrongAncestor=false,wrongBlob=false,noQa=false,badQa=false}={}){
+  const served=successor?fixed('e'):main;
+  if(successor&&live===main)live=served;
   const contentIds=images.map(image=>'images:shared:'+image.id);
   const item={id:'asset-intake-'+'a'.repeat(32),pr:769,owner:':46',base,head,state:'queued',dependsOn:[],
     contentIds,materialEvidence:images,
@@ -23,17 +25,33 @@ function fixture({wrongHash=false,missingProbe=false,wrongTree=false,live=main,r
     ['/git/commits/'+main]:{sha:main,tree:{sha:wrongTree?fixed('f'):tree},parents:[{sha:base}]},
     ['/git/commits/'+head]:{sha:head,tree:{sha:tree}},
   };
-  const proof={servedBefore:main,servedAfter:main,probes:routes.flatMap(route=>images.map((image,index)=>({
-    route,commit:main,id:image.id,target:wrongTarget&&index===0?'src/wrong.webp':image.target,
+  if(successor){
+    const chain=['src','assets','bornholmslek','bildbank'];
+    const trees=['0','1','2','3','4'].map(fixed);
+    map['/compare/'+main+'...'+served]={status:wrongAncestor?'diverged':'ahead',behind_by:0,ahead_by:2,
+      base_commit:{sha:main},merge_base_commit:{sha:main}};
+    map['/git/commits/'+served]={sha:served,tree:{sha:trees[0]}};
+    map['/actions/workflows/blomkampen-qa.yml/runs?head_sha='+served+'&event=push&status=success&per_page=100']={
+      workflow_runs:noQa?[]:[{id:234,status:'completed',conclusion:'success',event:'push',head_sha:badQa?base:served,
+        head_branch:'main',path:'.github/workflows/blomkampen-qa.yml',repository:{full_name:'JGrunander/blomkampen'},
+        head_repository:{full_name:'JGrunander/blomkampen'}}]};
+    chain.forEach((name,index)=>map['/git/trees/'+trees[index]]={sha:trees[index],truncated:false,
+      tree:[{path:name,type:'tree',mode:'040000',sha:trees[index+1]}]});
+    map['/git/trees/'+trees.at(-1)]={sha:trees.at(-1),truncated:false,tree:item.integrationManifest.files.map((file,index)=>({
+      path:file.path.split('/').at(-1),type:'blob',mode:'100644',sha:wrongBlob&&index===0?fixed('f'):file.after
+    }))};
+  }
+  const proof={servedBefore:served,servedAfter:served,probes:routes.flatMap(route=>images.map((image,index)=>({
+    route,commit:served,id:image.id,target:wrongTarget&&index===0?'src/wrong.webp':image.target,
     sha256:wrongHash&&index===1?'0'.repeat(64):image.sha256,
     src:origin+`/assets/spraklekar-${image.id}-abc.webp`,visible:true,
     answeredCorrectly:!(wrongAnswer&&index===2),
   }))).filter((_,index)=>!(missingProbe&&index===routes.length*images.length-1))};
   if(duplicateProbe)proof.probes.push(proof.probes[0]);
   return {item,read:async path=>{assert.ok(map[path],path);return map[path]},readQueue:async()=>note,
-    readMain:async()=>race&&++mainReads>1?fixed('f'):main,readLive:async()=>live,
+    readMain:async()=>race&&++mainReads>1?fixed('f'):served,readLive:async()=>live,
     writeQueue:async body=>{writes++;note={...note,body}},probe:async input=>{assert.deepEqual(input,{
-      merge:main,images:images.map(({id,target,sha256})=>({id,target,sha256})),
+      merge:served,images:images.map(({id,target,sha256})=>({id,target,sha256})),
     });probes++;return proof},
     writes:()=>writes,probes:()=>probes,runId:123};
 }
@@ -103,4 +121,27 @@ test('manifest validation loads without Playwright, while browser execution requ
   `;
   const result=spawnSync(process.execPath,['-e',script],{cwd:__dirname,encoding:'utf8'});
   assert.equal(result.status,0,result.stderr);
+});
+
+test('already merged images can be verified on a fully QA-approved descendant without remerge',async()=>{
+  const f=fixture({successor:true});
+  assert.equal((await reconcileImageProduction(f)).state,'image-production-verified');
+  const q=JSON.parse((await f.readQueue()).body.match(/```json\n([\s\S]*?)\n```/)[1]);
+  const item=q.packages[0];assert.equal(item.production.merge,main);
+  assert.equal(item.production.successor.commit,fixed('e'));
+  assert.equal(item.production.successor.qaRun,234);
+  assert.equal(validImageReceipt(item),true);assert.equal(nextPackage(q),undefined);
+  assert.equal(validImageReceipt({...item,production:{...item.production,successor:undefined}}),false);
+  assert.equal(validImageReceipt({...item,production:{...item.production,successor:{...item.production.successor,files:[]}}}),false);
+  assert.equal((await reconcileImageProduction(f)).state,'image-production-no-pending-merge');
+  assert.equal(f.writes(),1);
+});
+test('successor must have exact ancestry, blobs, live SHA, main QA and stable journal before receipt',async()=>{
+  for(const options of [{wrongAncestor:true},{wrongBlob:true},{wrongHash:true},{wrongTree:true},{race:true}]){
+    const f=fixture({successor:true,...options});await assert.rejects(reconcileImageProduction(f));assert.equal(f.writes(),0);
+  }
+  for(const options of [{noQa:true},{badQa:true},{live:base}]){
+    const f=fixture({successor:true,...options});await reconcileImageProduction(f);
+    assert.equal(f.probes(),0);assert.equal(f.writes(),0);
+  }
 });

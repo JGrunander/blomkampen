@@ -152,7 +152,7 @@ function verifyClueManifest(item, source) {
   return manifest.changes.length;
 }
 
-function observeMergedPackage(item, { main, live, pr, mergeCommit, candidateCommit }) {
+function verifyMergedIdentity(item, { pr, mergeCommit, candidateCommit }) {
   const merge = pr.merge_commit_sha;
   const parents = mergeCommit?.parents;
   const exactTree = candidateCommit?.sha === item.head && sha(candidateCommit.tree?.sha) &&
@@ -162,6 +162,11 @@ function observeMergedPackage(item, { main, live, pr, mergeCommit, candidateComm
   demand(pr.merged === true && pr.number === item.pr && pr.base?.ref === 'main' &&
     pr.head?.sha === item.head && sha(merge) && mergeCommit?.sha === merge &&
     exactParents && exactTree, 'Cannot reconcile merge with the queued head, base and candidate tree');
+  return merge;
+}
+
+function observeMergedPackage(item, { main, live, pr, mergeCommit, candidateCommit }) {
+  const merge = verifyMergedIdentity(item, { pr, mergeCommit, candidateCommit });
   demand(main === merge, 'Main moved past the queued merge; production needs reconciliation');
   return {
     state: live === merge ? 'ready-for-production-probes' : 'awaiting_live',
@@ -616,5 +621,5 @@ if (require.main === module) {
     .then(result => console.log(JSON.stringify({...result,wroteMain:false,changedQueue:false})))
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { run, nextPackage, observeMergedPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
+module.exports = { run, nextPackage, verifyMergedIdentity, observeMergedPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
   compareFileTrees, planFileRebase, verifyTargetedBrowser, verifyPriorityEvidence, imagePullIdentity };

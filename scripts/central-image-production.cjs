@@ -49,24 +49,67 @@ function matchesImageSource(src,image,expectedOrigin=origin){
 function validImageReceipt(item){
   const p=item.production;
   const images=imageEvidence(item);
+  const served=p?.successor?.commit??p?.merge;
   if(!images||p?.kind!=='image-browser-production'||p.pr!==item.pr||p.head!==item.head||
-    !sha(p.merge)||p.servedBefore!==p.merge||p.servedAfter!==p.merge||
+    !sha(p.merge)||!sha(served)||p.servedBefore!==served||p.servedAfter!==served||
     !isDeepStrictEqual(p.contentIds,item.contentIds)||!Number.isSafeInteger(p.runId)||p.runId<=0||
     !isDeepStrictEqual(p.images,images)||!Array.isArray(p.probes)||
     p.probes.length!==images.length*routes.length)return false;
+  if(p.successor!==undefined){
+    const proof=p.successor;
+    if(!proof||served===p.merge||proof.ancestor!==p.merge||
+      !Number.isSafeInteger(proof.qaRun)||proof.qaRun<=0||
+      !isDeepStrictEqual(proof.files,item.integrationManifest.files.map(({path,after})=>({path,sha:after}))))return false;
+  }
   const expected=new Set(images.flatMap(image=>routes.map(route=>route+'\0'+image.id)));
   for(const probe of p.probes){
     const image=images.find(row=>row.id===probe.id);
     const key=probe.route+'\0'+probe.id;
-    if(!image||!expected.has(key)||probe.commit!==p.merge||probe.target!==image.target||
+    if(!image||!expected.has(key)||probe.commit!==served||probe.target!==image.target||
       probe.sha256!==image.sha256||probe.visible!==true||probe.answeredCorrectly!==true||
       !matchesImageSource(probe.src,image))return false;
     expected.delete(key);
   }
   return expected.size===0;
 }
+// The old merge is still verified against its exact candidate tree and parents.
+ // For an already merged image, independently prove ancestry, current immutable
+ // blobs, successful full main QA and the currently served SHA. Never remerge.
+async function verifyImageSuccessor(read,item,merge,main){
+  demand(sha(main)&&main!==merge,'Invalid successor SHA');
+  const [comparison,commit,qa]=await Promise.all([
+    read('/compare/'+merge+'...'+main),
+    read('/git/commits/'+main),
+    read('/actions/workflows/blomkampen-qa.yml/runs?head_sha='+main+'&event=push&status=success&per_page=100'),
+  ]);
+  demand(comparison.status==='ahead'&&comparison.behind_by===0&&comparison.ahead_by>0&&
+    comparison.base_commit?.sha===merge&&comparison.merge_base_commit?.sha===merge,
+    'Image merge is not a verified ancestor of current main');
+  demand(commit.sha===main&&sha(commit.tree?.sha),'Unexpected current main tree');
+  const run=qa.workflow_runs?.find(r=>r.head_sha===main&&r.head_branch==='main'&&r.event==='push'&&
+    r.conclusion==='success'&&r.status==='completed'&&r.repository?.full_name==='JGrunander/blomkampen'&&
+    r.head_repository?.full_name==='JGrunander/blomkampen'&&r.path==='.github/workflows/blomkampen-qa.yml'&&
+    Number.isSafeInteger(r.id)&&r.id>0);
+  if(!run)return null;
+  let treeSha=commit.tree.sha;
+  for(const name of ['src','assets','bornholmslek','bildbank']){
+    const tree=await read('/git/trees/'+treeSha);
+    demand(tree.sha===treeSha&&tree.truncated===false&&Array.isArray(tree.tree),'Incomplete current main tree');
+    const entry=tree.tree.find(row=>row.path===name);
+    demand(entry?.type==='tree'&&entry.mode==='040000'&&sha(entry.sha),'Missing exact image directory');
+    treeSha=entry.sha;
+  }
+  const tree=await read('/git/trees/'+treeSha);
+  demand(tree.sha===treeSha&&tree.truncated===false&&Array.isArray(tree.tree),'Incomplete image tree');
+  const files=item.integrationManifest.files.map(({path,after})=>{
+    const entry=tree.tree.find(row=>row.path===path.split('/').at(-1));
+    demand(entry?.type==='blob'&&entry.mode==='100644'&&entry.sha===after,'Image blob differs on current main: '+path);
+    return {path,sha:after};
+  });
+  return {commit:main,ancestor:merge,qaRun:run.id,files};
+}
 async function reconcileImageProduction({read,readQueue,readMain,readLive,writeQueue,probe,runId}){
-  const {nextPackage,observeMergedPackage}=require('./central-publication.cjs');
+  const {nextPackage,verifyMergedIdentity,observeMergedPackage}=require('./central-publication.cjs');
   const [note,main]=await Promise.all([readQueue(),readMain()]);
   const block=note.body.match(fence);demand(block,'Missing release queue');
   const queue=JSON.parse(block[1]);nextPackage(queue);
@@ -78,12 +121,21 @@ async function reconcileImageProduction({read,readQueue,readMain,readLive,writeQ
   const merge=pull.merge_commit_sha;
   demand(sha(merge),'Unexpected image merge SHA');
   const [mergeCommit,candidateCommit,live]=await Promise.all([read('/git/commits/'+merge),read('/git/commits/'+item.head),readLive()]);
-  const observation=observeMergedPackage(item,{main,live,pr:pull,mergeCommit,candidateCommit});
-  if(observation.state!=='ready-for-production-probes')return observation;
+  let successor;
+  if(main===merge){
+    const observation=observeMergedPackage(item,{main,live,pr:pull,mergeCommit,candidateCommit});
+    if(observation.state!=='ready-for-production-probes')return observation;
+  }else{
+    verifyMergedIdentity(item,{pr:pull,mergeCommit,candidateCommit});
+    if(live!==main)return {state:'awaiting_live',merge,main,live};
+    successor=await verifyImageSuccessor(read,item,merge,main);
+    if(!successor)return {state:'image-successor-awaiting-main-qa',merge,main};
+  }
+  const served=main;
   demand(Number.isSafeInteger(runId)&&runId>0,'Missing actual Actions run ID');
-  const proofs=await probe({merge,images});
+  const proofs=await probe({merge:served,images});
   const published={...item,state:'published',production:{kind:'image-browser-production',pr:item.pr,head:item.head,
-    merge,servedBefore:proofs.servedBefore,servedAfter:proofs.servedAfter,contentIds:item.contentIds,
+    merge,...(successor?{successor}:{}),servedBefore:proofs.servedBefore,servedAfter:proofs.servedAfter,contentIds:item.contentIds,
     images,runId,probes:proofs.probes}};
   demand(validImageReceipt(published),'Incomplete image browser production receipt');
   const updated={...queue,packages:queue.packages.map(row=>row===item?published:row)};
@@ -91,11 +143,11 @@ async function reconcileImageProduction({read,readQueue,readMain,readLive,writeQ
   const body=note.body.replace(fence,()=>'```json\n'+JSON.stringify(updated,null,2)+'\n```');
   demand(Buffer.byteLength(body)<=65536,'Queue size limit reached');
   const [freshNote,freshMain,freshLive]=await Promise.all([readQueue(),readMain(),readLive()]);
-  demand(freshNote.body===note.body&&freshNote.updated_at===note.updated_at&&freshMain===merge&&freshLive===merge,
+  demand(freshNote.body===note.body&&freshNote.updated_at===note.updated_at&&freshMain===served&&freshLive===served,
     'Image production changed during browser verification');
   await writeQueue(body);
   demand((await readQueue()).body===body,'Image production receipt write requires reconciliation');
-  return {state:'image-production-verified',pr:item.pr,merge,runId,contentIds:item.contentIds,
+  return {state:'image-production-verified',pr:item.pr,merge,served,runId,contentIds:item.contentIds,
     imageCount:images.length,wroteMain:false};
 }
 async function runBrowserProbe(args){
