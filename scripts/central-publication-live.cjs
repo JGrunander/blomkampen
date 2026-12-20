@@ -18,6 +18,14 @@ const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const requireProof = (ok, message) => { if (!ok) throw Error(message); };
 const revision = body => createHash('sha256').update(body).digest('hex');
 
+function verifierContext(env) {
+  const verifyOnly = env.BLOMKAMPEN_VERIFY_ONLY === 'true';
+  requireProof(!verifyOnly || (env.GITHUB_EVENT_NAME === 'workflow_run' &&
+    sha(env.BLOMKAMPEN_QA_SHA) && env.GITHUB_SHA === env.BLOMKAMPEN_QA_SHA),
+    'Production verification requires the exact successful main QA revision');
+  return { verifyOnly };
+}
+
 function plannedRequest(plan) {
   if (plan.state === 'qa-ready-dry-run' && plan.manifestCount > 0) {
     return {method:'PUT',path:'/pulls/'+plan.pr+'/merge',body:{sha:plan.head,merge_method:'squash'}};
@@ -96,11 +104,15 @@ async function main(env=process.env) {
       env.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED !== 'true') {
     console.log(JSON.stringify({state:'disabled',wroteMain:false})); return;
   }
-  requireProof(env.GH_TOKEN && env.BLOMKAMPEN_PUBLICATION_TOKEN,
+  const { verifyOnly } = verifierContext(env);
+  requireProof(env.GH_TOKEN && (verifyOnly || env.BLOMKAMPEN_PUBLICATION_TOKEN),
     'Missing BLOMKAMPEN_PUBLICATION_TOKEN; no merge attempted');
   async function get(path, method='GET', body) {
-    const token = method==='GET' ? env.GH_TOKEN : env.BLOMKAMPEN_PUBLICATION_TOKEN;
-    const response = await fetch('https://api.github.com/repos/'+repository+path,{
+    if (verifyOnly) requireProof(method === 'GET' ||
+      (method === 'PATCH' && path === '/issues/comments/'+queueComment),
+      'Production verification cannot perform merge-related writes');
+    const token = method==='GET' || verifyOnly ? env.GH_TOKEN : env.BLOMKAMPEN_PUBLICATION_TOKEN;
+    const response = await fetchWithContext('GitHub '+method+' '+path, 'https://api.github.com/repos/'+repository+path,{
       method,headers:{authorization:'Bearer '+token,accept:'application/vnd.github+json',
         'content-type':'application/json'},...(body && {body:JSON.stringify(body)}),
       signal:AbortSignal.timeout(20000)
@@ -112,8 +124,10 @@ async function main(env=process.env) {
     requireProof(note.issue_url.endsWith('/issues/'+journal),'Unexpected release journal'); return note;
   });
   const readMain = () => get('/git/ref/heads/main').then(ref=>ref.object.sha);
-  const readLive = async()=>{const r=await fetch(liveBuild,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  const readLive = async()=>{const r=await fetchWithContext('Production build-info',liveBuild,{cache:'no-store',signal:AbortSignal.timeout(15000)});
     requireProof(r.ok,'Live build-info unavailable'); return (await r.json()).commit;};
+  if (verifyOnly) requireProof(await readMain() === env.BLOMKAMPEN_QA_SHA,
+    'Main changed since successful QA; production verification stopped');
   const historical = await reconcileHistoricalDela({read:get,readQueue,readMain,readLive,
     writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body})});
   console.log(JSON.stringify(historical));
@@ -128,6 +142,10 @@ async function main(env=process.env) {
     probe:runGeneralBrowserProbe,runId:Number(env.GITHUB_RUN_ID)});
   console.log(JSON.stringify(generalProduction));
   if(!['general-production-no-pending-merge','general-production-not-merged'].includes(generalProduction.state))return;
+  if (verifyOnly) {
+    console.log(JSON.stringify({state:'production-verified-current-main',commit:env.BLOMKAMPEN_QA_SHA,wroteMain:false}));
+    return;
+  }
   const activeQA = await Promise.all(['in_progress','queued'].map(status=>
     get('/actions/workflows/blomkampen-qa.yml/runs?status='+status+'&per_page=100')));
   requireProof(activeQA.every(r=>Array.isArray(r.workflow_runs)&&r.total_count===r.workflow_runs.length),'Incomplete QA WIP inventory');
@@ -145,7 +163,7 @@ async function main(env=process.env) {
     writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body}),
     eligible:hasImageProbe,
     markReady:async id=>{
-      const response=await fetch('https://api.github.com/graphql',{method:'POST',
+      const response=await fetchWithContext('GitHub draft transition','https://api.github.com/graphql',{method:'POST',
         headers:{authorization:'Bearer '+env.BLOMKAMPEN_PUBLICATION_TOKEN,'content-type':'application/json'},
         body:JSON.stringify({query:'mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){pullRequest{isDraft}}}',variables:{id}}),
         signal:AbortSignal.timeout(20000)});
@@ -167,5 +185,12 @@ async function main(env=process.env) {
   });
   console.log(JSON.stringify(result));
 }
+async function fetchWithContext(label,url,options,request=fetch) {
+  try { return await request(url,options); }
+  catch(error) {
+    const code=error.cause?.code ? ' ('+error.cause.code+')' : '';
+    throw new Error(label+': '+error.message+code,{cause:error});
+  }
+}
 if (require.main===module) main().catch(error=>{console.error(error.message);process.exitCode=1;});
-module.exports={plannedRequest,publishOnce};
+module.exports={plannedRequest,publishOnce,verifierContext,fetchWithContext};
