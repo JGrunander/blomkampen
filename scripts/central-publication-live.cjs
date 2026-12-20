@@ -143,7 +143,7 @@ async function main(env=process.env) {
   console.log(JSON.stringify(generalProduction));
   if(!['general-production-no-pending-merge','general-production-not-merged'].includes(generalProduction.state))return;
   if (verifyOnly) {
-    console.log(JSON.stringify({state:'production-verified-current-main',commit:env.BLOMKAMPEN_QA_SHA,wroteMain:false}));
+    console.log(JSON.stringify({state:'production-no-pending-merged-package',commit:env.BLOMKAMPEN_QA_SHA,wroteMain:false}));
     return;
   }
   const activeQA = await Promise.all(['in_progress','queued'].map(status=>
