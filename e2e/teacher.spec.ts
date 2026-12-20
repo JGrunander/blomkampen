@@ -178,3 +178,70 @@ test("teacher game locks word/clue difficulty and moves the return icon above ke
   await expect(page).toHaveURL(/lang=sv$/);
   await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toBeVisible();
 });
+
+// #762: cover the actual teacher workflow, not only the initial screen.
+for (const viewport of [
+  {width:1920,height:1080}, {width:1366,height:768},
+  {width:1024,height:768}, {width:768,height:1024},
+  {width:1180,height:820}, {width:820,height:1180},
+  {width:390,height:844}, {width:844,height:390}, {width:320,height:568},
+]) {
+  test("teacher responsive workspace and QR dialog " + viewport.width + "x" + viewport.height, async ({page}) => {
+    await page.setViewportSize(viewport);
+    const t = (key: Parameters<typeof teacherText>[1]) => teacherText("sv",key);
+    const noOverflow = async () => {
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+    };
+    const name = "En mycket lång ordlista för klassens gemensamma språklektion och lästräning";
+    await page.goto("/larare?lang=sv");
+    const workspace = page.locator("[data-teacher-workspace]");
+    await expect(workspace).toBeVisible();
+    await noOverflow();
+    await page.getByRole("button",{name:t("new"),exact:true}).click();
+    await page.getByLabel(t("name"),{exact:true}).fill(name);
+    await page.getByLabel(t("paste"),{exact:true}).fill("KATT = Ett djur som jamar");
+    await page.getByRole("button",{name:t("import"),exact:true}).click();
+    await noOverflow();
+    await page.getByRole("button",{name:t("save"),exact:true}).click();
+    await page.reload();
+    await expect(page.getByText(name,{exact:true})).toBeVisible();
+    await noOverflow();
+    await page.getByRole("button",{name:t("edit"),exact:true}).click();
+    await expect(page.getByLabel(t("name"),{exact:true})).toHaveValue(name);
+    const revisedName = name + " – redigerad";
+    await page.getByLabel(t("name"),{exact:true}).fill(revisedName);
+    await page.getByRole("button",{name:t("save"),exact:true}).click();
+    await page.reload();
+    await expect(page.getByText(revisedName,{exact:true})).toBeVisible();
+    await noOverflow();
+    await page.getByRole("button",{name:t("share"),exact:true}).click();
+    const qr = page.getByRole("img",{name:t("qr"),exact:true});
+    await expect(qr).toBeVisible();
+    const box = await qr.boundingBox();
+    expect(box).toBeTruthy();
+    expect(box!.width).toBeGreaterThan(150);
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width+1);
+    expect(Math.abs(box!.width-box!.height)).toBeLessThan(2);
+    await noOverflow();
+    const link = await page.getByRole("textbox").inputValue();
+    expect(link).toContain("#lista=");
+    const trigger = page.getByRole("button",{name:t("qr"),exact:true});
+    await trigger.click();
+    const dialog = page.getByRole("dialog",{name:t("qr"),exact:true});
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText(revisedName,{exact:true})).toBeVisible();
+    const close = dialog.getByRole("button",{name:t("cancel"),exact:true});
+    await expect(close).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect.poll(() => dialog.evaluate(e => e.contains(document.activeElement))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await close.click();
+    await expect(trigger).toBeFocused();
+    await expect(page.getByRole("textbox")).toHaveValue(link);
+    await noOverflow();
+  });
+}

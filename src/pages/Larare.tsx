@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import * as Dialog from "@radix-ui/react-dialog";
+import "./Larare.css";
 import QRCode from "qrcode";
 import {
   ArrowLeft,
@@ -85,6 +87,7 @@ export default function Larare() {
     [qrError, setQrError] = useState(false),
     [large, setLarge] = useState(false);
   const file = useRef<HTMLInputElement>(null);
+  const qrExpand = useRef<HTMLButtonElement>(null);
   const t = (key: TeacherText, n?: number) => teacherText(ui, key, n);
   useEffect(() => {
     document.documentElement.lang = ui;
@@ -135,14 +138,6 @@ export default function Larare() {
       active = false;
     };
   }, [qrList]);
-  useEffect(() => {
-    if (!large) return;
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLarge(false);
-    };
-    window.addEventListener("keydown", escape);
-    return () => window.removeEventListener("keydown", escape);
-  }, [large]);
   function open(l?: Wordlist) {
     setId(l?.id ?? null);
     setName(l?.name ?? "");
@@ -332,11 +327,11 @@ export default function Larare() {
       : null;
   };
   return (
-    <main className="min-h-screen bg-muted/30 px-4 py-6">
-      <div className="mx-auto max-w-4xl space-y-6">
+    <main className="teacher-workspace min-h-screen bg-muted/30" data-teacher-workspace>
+      <div className="teacher-workspace-inner">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold">{t("title")}</h1>
+            <h1 className="teacher-title font-extrabold">{t("title")}</h1>
             <p className="mt-2 text-sm text-muted-foreground">{t("intro")}</p>
           </div>
           <Button asChild variant="outline" className="h-auto min-h-12 rounded-2xl border-2 px-5 py-3 text-base font-extrabold shadow-sm">
@@ -353,11 +348,12 @@ export default function Larare() {
             onChange={setUi}
           />
         </div>
-        <p className="rounded-xl border bg-card p-3 text-sm">
-          {t("anonymous")}
-        </p>
+        {view !== "lists" && (
+          <p className="rounded-xl border bg-card p-3 text-sm">{t("anonymous")}</p>
+        )}
         {view === "lists" && (
-          <section className="space-y-4">
+          <section className="teacher-columns teacher-list-view" data-teacher-view="lists">
+            <div className="teacher-stack">
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => open()}>
                 <Plus className="mr-2 h-4 w-4" />
@@ -394,7 +390,7 @@ export default function Larare() {
                       key={l.id}
                     >
                       <button
-                        className="min-w-40 flex-1 text-left"
+                        className="teacher-list-name flex-1 text-left"
                         onClick={() => open(l)}
                       >
                         <strong>{l.name}</strong>
@@ -442,11 +438,17 @@ export default function Larare() {
                 </ul>
               )}
             </div>
-            <p className="text-sm text-muted-foreground">{t("local")}</p>
+            </div>
+            <aside className="teacher-stack">
+              <p className="rounded-xl border bg-card p-3 text-sm">{t("anonymous")}</p>
+              <p className="text-sm text-muted-foreground">{t("local")}</p>
+            </aside>
           </section>
         )}
         {view === "edit" && (
-          <section className="space-y-4">
+          <section className="teacher-stack" data-teacher-view="edit">
+            <div className="teacher-columns teacher-edit-view">
+              <div className="teacher-stack">
             <div className="space-y-4 rounded-xl border bg-card p-4">
               <label className="block space-y-1 font-bold">
                 <span>{t("name")}</span>
@@ -580,7 +582,8 @@ export default function Larare() {
                 {t("import")}
               </Button>
             </div>
-            <div className="rounded-xl border bg-card">
+              </div>
+            <div className="rounded-xl border bg-card teacher-entry-panel">
               <h2 className="border-b p-4 font-bold">
                 {t("words", entries.length)}
               </h2>
@@ -695,6 +698,7 @@ export default function Larare() {
                 })}
               </ol>
             </div>
+            </div>
             <div className="flex flex-wrap gap-2">
               <Button
                 onClick={() => {
@@ -721,16 +725,21 @@ export default function Larare() {
           </section>
         )}
         {view === "qr" && qrList && (
-          <section className="space-y-4">
-            <div className="flex flex-col items-center gap-4 rounded-xl border bg-card p-5">
-              <h2 className="text-center text-2xl font-bold">{qrList.name}</h2>
-              <h3>{t("qr")}</h3>
-              <p>{t("words", qrList.words.length)}</p>
-              {qr ? (
-                <img src={qr} alt={t("qr")} className="h-64 w-64" />
-              ) : (
-                <p role="status">{t(qrError ? "qrError" : "loading")}</p>
-              )}
+          <section className="teacher-stack" data-teacher-view="qr">
+            <div className="teacher-qr-card rounded-xl border bg-card p-5">
+              <div className="teacher-qr-heading">
+                <h2 className="text-center text-2xl font-bold">{qrList.name}</h2>
+                <h3>{t("qr")}</h3>
+                <p>{t("words", qrList.words.length)}</p>
+              </div>
+              <div className="teacher-qr-art">
+                {qr ? (
+                  <img src={qr} alt={t("qr")} className="teacher-qr-image" />
+                ) : (
+                  <p role="status">{t(qrError ? "qrError" : "loading")}</p>
+                )}
+              </div>
+              <div className="teacher-stack teacher-qr-actions">
               <div className="flex flex-wrap justify-center gap-2">
                 <Button
                   disabled={!link}
@@ -747,6 +756,7 @@ export default function Larare() {
                   <>
                     <Button
                       variant="secondary"
+                      ref={qrExpand}
                       onClick={() => setLarge(true)}
                       aria-label={t("qr")}
                     >
@@ -783,6 +793,7 @@ export default function Larare() {
               <p className="max-w-xl text-center text-sm text-muted-foreground">
                 {t("snapshot")}
               </p>
+              </div>
             </div>
             <Button variant="ghost" onClick={() => setView("lists")}>
               {t("lists")}
@@ -790,22 +801,27 @@ export default function Larare() {
           </section>
         )}
       </div>
-      {large && qr && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t("qr")}
-          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center gap-4 bg-background p-6"
-        >
-          <h2 className="text-3xl font-bold">{qrList?.name}</h2>
-          <img src={qr} alt={t("qr")} className="h-[65vmin] w-[65vmin]" />
-          <p>{t("scan")}</p>
-          <Button autoFocus variant="secondary" onClick={() => setLarge(false)}>
-            <X className="mr-2 h-4 w-4" />
-            {t("cancel")}
-          </Button>
-        </div>
-      )}
+      <Dialog.Root open={large && !!qr} onOpenChange={setLarge}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="teacher-qr-overlay" />
+          <Dialog.Content className="teacher-qr-dialog bg-background" aria-label={t("qr")}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              qrExpand.current?.focus();
+            }}>
+            <Dialog.Title className="teacher-title font-bold">{t("qr")}</Dialog.Title>
+            <p className="font-semibold">{qrList?.name}</p>
+            <img src={qr} alt={t("qr")} className="teacher-qr-dialog-image" />
+            <Dialog.Description>{t("scan")}</Dialog.Description>
+            <Dialog.Close asChild>
+              <Button variant="secondary">
+                <X className="mr-2 h-4 w-4" />
+                {t("cancel")}
+              </Button>
+            </Dialog.Close>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </main>
   );
 }

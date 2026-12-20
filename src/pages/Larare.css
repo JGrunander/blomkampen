@@ -1,0 +1,106 @@
+/* #762: the teacher workspace is independent of the game and entry popover. */
+.teacher-workspace {
+  box-sizing: border-box;
+  padding: max(1.25rem, env(safe-area-inset-top)) env(safe-area-inset-right)
+    max(1.25rem, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  font-size: clamp(1rem, 1.5vw, 1.09375rem);
+  line-height: 1.5;
+}
+.teacher-workspace .teacher-workspace-inner {
+  width: 94%;
+  max-width: 1400px;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.teacher-workspace .teacher-title, .teacher-qr-dialog .teacher-title {
+  font-size: clamp(1.875rem, 3.2vw, 2.4375rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.teacher-workspace .teacher-stack { display: grid; align-content: start; gap: 1.2rem; min-width: 0; }
+.teacher-workspace .teacher-columns, .teacher-workspace .teacher-qr-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+.teacher-workspace .teacher-columns > *, .teacher-workspace .teacher-qr-card > *,
+.teacher-workspace .teacher-stack > *, .teacher-workspace header > *,
+.teacher-workspace .teacher-entry-panel li > div, .teacher-workspace .teacher-entry-panel label {
+  min-width: 0;
+  max-width: 100%;
+}
+.teacher-workspace .text-sm { font-size: clamp(.95rem, 1.4vw, 1.09375rem); line-height: 1.5; }
+.teacher-workspace h2 { font-size: clamp(1.125rem, 1.7vw, 1.3rem); }
+.teacher-workspace button, .teacher-workspace a[role="button"], .teacher-workspace a.inline-flex,
+.teacher-qr-dialog button {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 1.6vw, 1.1375rem);
+  line-height: 1.35;
+}
+.teacher-workspace button svg, .teacher-workspace a svg { flex-shrink: 0; }
+.teacher-workspace input:not([type="checkbox"]):not([type="file"]),
+.teacher-workspace textarea, .teacher-workspace select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 1rem;
+}
+.teacher-workspace .teacher-list-name { flex: 1 1 100%; min-width: 0; }
+.teacher-workspace .teacher-list-name strong { font-size: clamp(1.125rem, 1.7vw, 1.3rem); }
+.teacher-workspace .language-flag-selector { max-width: 100%; }
+.teacher-workspace .language-flag-selector button > span:not(.sr-only) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 2.1vw, 1.35rem) !important;
+}
+.teacher-workspace .teacher-qr-heading { text-align: center; grid-column: 1 / -1; }
+.teacher-workspace .teacher-qr-art { display: grid; justify-items: center; }
+.teacher-workspace .teacher-qr-image {
+  display: block; width: min(100%, 22rem); height: auto; aspect-ratio: 1;
+  background: white;
+}
+.teacher-workspace .teacher-qr-actions { align-self: center; }
+.teacher-qr-overlay { position: fixed; inset: 0; z-index: 10000; background: rgb(0 0 0 / .65); }
+.teacher-qr-dialog {
+  box-sizing: border-box;
+  position: fixed; z-index: 10001;
+  inset: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  margin: auto;
+  width: auto; height: fit-content; max-width: 56rem;
+  max-height: calc(100dvh - max(1rem, env(safe-area-inset-top)) - max(1rem, env(safe-area-inset-bottom)));
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(1rem, 3vw, 2rem);
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  border-radius: 1rem; text-align: center; overflow-wrap: anywhere;
+}
+.teacher-qr-dialog > * { flex-shrink: 0; max-width: 100%; }
+.teacher-qr-dialog-image { display: block; width: min(100%, 65vmin, 36rem); height: auto; aspect-ratio: 1; background: white; }
+@media (min-width: 900px) and (orientation: landscape) {
+  .teacher-workspace .teacher-list-view { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .teacher-workspace .teacher-edit-view, .teacher-workspace .teacher-qr-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teacher-workspace .teacher-list-name { flex: 1 1 12rem; }
+}
+@media (min-width: 1280px) {
+  .teacher-workspace .teacher-workspace-inner { width: 90%; }
+}
+@media (min-width: 1600px) {
+  .teacher-workspace .teacher-workspace-inner { width: 85%; }
+}
+@media (max-width: 899px) and (orientation: landscape) {
+  .teacher-workspace .teacher-workspace-inner { width: 96%; gap: 1rem; }
+}
+@media (max-width: 480px) {
+  .teacher-workspace .teacher-workspace-inner { gap: 1.2rem; }
+  .teacher-workspace .teacher-qr-card { padding: .8rem; }
+  .teacher-workspace header > a, .teacher-workspace .teacher-stack > .flex.flex-wrap > button:not([aria-label]) { width: 100%; }
+}
