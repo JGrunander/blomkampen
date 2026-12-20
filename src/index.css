@@ -2327,9 +2327,14 @@ button[data-undo-glow="true"] > svg {
     width: 100%;
     max-width: none;
   }
-  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > button:first-child {
-    min-height: 51px;
-    font-size: 1.25rem;
+  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > :first-child {
+    min-height: clamp(51px, 7.5dvh, 58px);
+    font-size: 1.35rem;
+  }
+  .word-game-shell[data-fullscreen][data-size-mode="auto"]
+    [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > :first-child {
+    min-height: clamp(54px, 8dvh, 62px);
+    font-size: 1.4rem;
   }
 }
 
@@ -2351,7 +2356,7 @@ button.round-graphite:hover { background: #373841; color: white; }
     margin-block-start: 0;
   }
   .word-game-shell[data-size-mode="auto"] .main-keyboard-controls {
-    padding-block: clamp(18px, 3dvh, 26px);
+    padding-block: 6px;
   }
 }
 
@@ -2592,3 +2597,179 @@ button.round-graphite:hover { background: #373841; color: white; }
     width: var(--title-flower-size,44px); height: var(--title-flower-size,44px);
   }
 }
+
+/* iPad fingerspelling: keep the live answer/drop target on the image/flower
+   centerline and dedicate the freed lower area to larger touch keys. The
+   130px max target is about 25% smaller than the approved initial sketch. */
+.word-game-shell[data-sign-tablet-layout] .sign-flower-row.sign-flower-row {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  gap:clamp(10px,2.4vw,25px);
+  margin-block:auto;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-character.sign-character { margin-inline:0; }
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer {
+  --sign-answer-size:clamp(96px,17vw,138px);
+  position:relative;
+  flex:0 0 var(--sign-answer-size);
+  width:var(--sign-answer-size);
+  height:var(--sign-answer-size);
+  pointer-events:auto;
+  touch-action:none;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-label {
+  position:absolute;
+  bottom:calc(100% + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  color:hsl(var(--foreground));
+  border-bottom:2px solid currentColor;
+  font-size:clamp(16px,2.2vw,22px);
+  line-height:1.25;
+  white-space:nowrap;
+  font-weight:650;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host,
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] {
+  width:100%; height:100%; padding:0; display:grid; place-items:center;
+}
+/* Keep WordDisplay's padded flex wrapper from expanding the tablet
+   portal's grid track and shifting the keyboard well off-center. */
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] > .contents > div:has(> .word-letter-well) {
+  width:100%; height:100%; min-width:0; padding:0; gap:0;
+  flex-wrap:nowrap; align-items:center;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well { flex:none; }
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) {
+  width:var(--sign-answer-size); height:var(--sign-answer-size);
+  min-width:0; margin:0;
+  display:grid; place-items:center;
+  border:3px dashed #c49321;
+  border-radius:18px;
+  background:#fffaf0;
+  box-shadow:0 3px 8px #94641412;
+  overflow:visible;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well::before,
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well::after { content:none; }
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) > span {
+  font-size:clamp(42px,8vw,68px); font-weight:750;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well--empty > span,
+.word-game-shell[data-sign-tablet-layout] .sign-drop-placeholder {
+  color:#a16c08; -webkit-text-fill-color:#a16c08; -webkit-text-stroke:0;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well--filled,[data-filled="true"]) {
+  border-style:solid; border-color:#4ca477; background:#eaf8ed;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-highlighted="true"] { border-color:#147d89; background:#dff8f7; }
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-revealed="true"] { border-style:solid; }
+
+.word-game-shell[data-sign-tablet-layout] .game-area.game-area { margin-top:0; gap:4px; }
+.word-game-shell[data-sign-tablet-layout] .word-game-play-area { width:100%; max-width:100%; }
+.word-game-shell[data-sign-tablet-layout] :is([data-drag-keyboard],[data-game-keyboard]) { width:100%; max-width:100%; }
+.word-game-shell[data-sign-tablet-layout] :is([data-drag-keys],[data-game-keyboard] div:has(> [data-testid="letter-row"])) {
+  width:100% !important; max-width:100% !important; gap:8px;
+}
+.word-game-shell[data-sign-tablet-layout] :is([data-testid="letter-row"],[data-drag-keys] > div) { gap:8px !important; }
+.word-game-shell[data-sign-tablet-layout] [data-drag-keys] > div > div {
+  max-width:calc((100vw - 120px) / var(--row-length));
+}
+/* Keep manual keyboard size steps monotonic above the new tablet default. */
+.word-game-shell[data-sign-tablet-layout] :is([data-drag-keyboard],[data-game-keyboard]) { --sign-key-scale:1; }
+.word-game-shell[data-sign-tablet-layout] [data-letter-size="2"] { --sign-key-scale:1.08; }
+.word-game-shell[data-sign-tablet-layout] [data-letter-size="3"] { --sign-key-scale:1.16; }
+.word-game-shell[data-sign-tablet-layout] [data-letter-size="4"] { --sign-key-scale:1.24; }
+.word-game-shell[data-sign-tablet-layout] [data-letter-size="5"] { --sign-key-scale:1.32; }
+.word-game-shell[data-sign-tablet-layout] [data-drag-keyboard] [data-drag-keys] > div > div {
+  width:min(calc(8vw * var(--sign-key-scale)),calc((100vw - 120px) / var(--row-length)),82px) !important;
+}
+.word-game-shell[data-sign-tablet-layout] [data-game-keyboard] [data-testid="letter-row"]:not([style]) > div > button:first-child {
+  width:min(calc(7.6vw * var(--sign-key-scale)),calc((100vw - 120px) / 11),76px) !important;
+}
+.word-game-shell[data-sign-tablet-layout] [data-drag-keyboard] [data-drag-keys] > div > div,
+.word-game-shell[data-sign-tablet-layout] [data-game-keyboard] [data-testid="letter-row"] > div > button:first-child {
+  height:calc(clamp(58px,8dvh,86px) * var(--sign-key-scale)) !important;
+  font-size:calc(clamp(30px,4.4vw,42px) * var(--sign-key-scale)) !important;
+  font-weight:750 !important;
+  border-radius:14px !important;
+}
+@media (orientation:landscape) {
+  .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer { --sign-answer-size:clamp(96px,13vw,138px); }
+  .word-game-shell[data-sign-tablet-layout] [data-drag-keyboard] [data-drag-keys] > div > div,
+  .word-game-shell[data-sign-tablet-layout] [data-game-keyboard] [data-testid="letter-row"] > div > button:first-child { height:calc(clamp(52px,7.7dvh,72px) * var(--sign-key-scale)) !important; }
+}
+
+/* #657: one line for common word signs, reserving room for FEL. Scope this
+   to the approved compact viewport; do not resize the alphabet drop slot. */
+@media (max-width: 599px), (max-height: 499px) and (max-width: 960px) and (pointer: coarse) {
+  .word-game-shell .compact-sign-answer.answer-fit-row {
+    display: flex; flex-wrap: nowrap; min-width: 0; max-width: 100%; gap: 4px;
+  }
+  .compact-sign-answer .answer-fit-container { flex: 1 1 0%; min-width: 0; }
+  .compact-sign-answer .answer-fit-container .answer-fit-letters {
+    --sign-cell: min(28px, calc(100cqw / var(--answer-length) * .94));
+    display: flex; flex-wrap: nowrap; width: 100%; gap: 0; padding-inline: 0;
+  }
+  .compact-sign-answer .answer-fit-letters > div {
+    flex: 0 0 var(--sign-cell); width: var(--sign-cell); min-width: 0;
+    height: calc(var(--sign-cell) * 1.2857); min-height: 0; padding: 0;
+    margin-inline: calc(var(--sign-cell) * .025); box-sizing: border-box;
+    border-bottom-width: min(3px, calc(var(--sign-cell) * .1));
+  }
+  .compact-sign-answer .answer-fit-letters > div > span {
+    font-size: calc(var(--sign-cell) * .64); line-height: 1;
+  }
+  .compact-sign-answer > [role="img"] { flex-shrink: 0; transform: none; }
+}
+
+/* #657: use a shared, responsive image/flower row on compact common signs.
+   Keep the complete source image and existing zoom/step controls; never crop
+   its pixels to gain room. Tablet alphabet and desktop rules are untouched. */
+.word-game-shell[data-compact-common-sign] .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
+  --common-sign-flower-scale: .40;
+  --common-sign-image-height: clamp(72px, 17dvh, 132px);
+  display: grid;
+  width: 100%;
+  margin-inline: 0;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr) calc(192px * var(--common-sign-flower-scale));
+  align-items: center;
+  justify-content: center;
+}
+.word-game-shell[data-compact-common-sign] .sign-flower-row.sign-flower-row:has(> .common-sign-card):has(> .word-help-slot:not(:empty)) {
+  grid-template-columns: minmax(0, 1fr) calc(192px * var(--common-sign-flower-scale)) auto;
+}
+.word-game-shell[data-compact-common-sign] .sign-flower-row > .common-sign-card {
+  min-width: 0;
+  justify-self: start;
+}
+.word-game-shell[data-compact-common-sign] .sign-flower-row .common-sign-card-image {
+  height: var(--common-sign-image-height);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.word-game-shell[data-compact-common-sign] .sign-flower-row:has(> .common-sign-card) > .flower-canvas-wrap.sign-flower-wrap {
+  height: calc(256px * var(--common-sign-flower-scale));
+}
+.word-game-shell[data-compact-common-sign] .sign-flower-row:has(> .common-sign-card) .game-flower-scale.game-flower-scale { top: 0; }
+@media (min-width: 360px) and (min-height: 700px) and (orientation: portrait) {
+  .word-game-shell[data-compact-common-sign] .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
+    --common-sign-flower-scale: .48;
+  }
+}
+@media (min-width: 420px) and (min-height: 820px) and (orientation: portrait) {
+  .word-game-shell[data-compact-common-sign] .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
+    --common-sign-flower-scale: .55;
+  }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  .word-game-shell[data-compact-common-sign] .sign-flower-row.sign-flower-row:has(> .common-sign-card) {
+    --common-sign-flower-scale: .44;
+    --common-sign-image-height: clamp(64px, 20dvh, 99px);
+  }
+}
+.word-game-shell[data-compact-common-sign] .hint-clue-text { overflow-wrap: anywhere; }

@@ -220,3 +220,45 @@ for (const viewport of [
     return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight;
   })).toBe(true);
 });
+
+/** #657: the compact answer, image and flower must retain separate space. */
+for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+  test.describe(`compact common sign ${viewport.width}×${viewport.height}`, () => {
+    test.use({ viewport, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+    for (const route of ['/', '/dela/teckensprak/vanliga-tecken']) {
+      test(`#657 fits the full clue and picture next to the flower on ${route}`, async ({ page }) => {
+        await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen', '1'));
+        await page.goto(route + '?lang=sv&entry=sv.sign.common.sjohast');
+        const shell = page.locator('[data-compact-common-sign]');
+        const picture = shell.getByTestId('word-sign-image');
+        const flower = shell.locator('.sign-flower-row .flower-canvas-wrap');
+        const keyboard = shell.locator('[data-game-keyboard]');
+        const clue = shell.locator('.hint-clue-text');
+        await expect(picture).toHaveAttribute('src', '/sign-language/words/sjohast.webp');
+        await expect(keyboard).toBeVisible();
+        await expect(clue).toBeVisible();
+        await expect.poll(async () => {
+          const [i, f, k] = await Promise.all([picture.boundingBox(), flower.boundingBox(), keyboard.boundingBox()]);
+          if (!i || !f || !k) return {missing:{image:!i,flower:!f,keyboard:!k}};
+          const checks = {
+            imageInViewport: i.x >= -1,
+            imageBeforeFlower: i.x + i.width <= f.x + 2,
+            flowerInViewport: f.x + f.width <= viewport.width + 2,
+            keyboardBelowBoth: Math.max(i.y + i.height, f.y + f.height) <= k.y + 2,
+          };
+          return Object.values(checks).every(Boolean) ? {pass:true} : {pass:false,checks,boxes:{i,f,k}};
+        }).toEqual({pass:true});
+        await expect.poll(() => clue.evaluate(el => {
+          const range = document.createRange(); range.selectNodeContents(el);
+          const tops: number[] = [];
+          for (const rect of Array.from(range.getClientRects())) {
+            if (rect.width > 0 && !tops.some(top => Math.abs(top - rect.top) < 1)) tops.push(rect.top);
+          }
+          return tops.length > 0 && tops.length <= 3 && parseFloat(getComputedStyle(el).fontSize) >= 12;
+        })).toBe(true);
+        await expect.poll(() => picture.evaluate(el => getComputedStyle(el).objectFit)).toBe('contain');
+        await expect.poll(() => flower.evaluate(el => Number(getComputedStyle(el).getPropertyValue('--common-sign-flower-scale')))).toBeGreaterThanOrEqual(.40);
+      });
+    }
+  });
+}

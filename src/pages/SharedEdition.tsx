@@ -3,6 +3,7 @@ import HangmanGame from "@/components/HangmanGame";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { CategoryChoice } from "@/components/GameCategorySelector";
+import ShareCategories from "@/components/ShareCategories";
 import { buildCategoryMenu, categoryMenuText } from "@/content/categoryMenu";
 import Teckensprak from "./Teckensprak";
 
@@ -42,6 +43,10 @@ function SignPractice() {
         onClick={() => navigate(`${sign}/${destination}`)}>
         Starta övningen<ArrowRight size={20} aria-hidden="true" />
       </button>
+      <details className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
+        <summary className="category-share-toggle">Dela övningen</summary>
+        <ShareCategories language="sv" support="sv" destinationPath="/dela" label="Teckenspråk" ids={options.filter(option=>selected.includes(option.path)).map(option=>option.id)} disabled={!destination} signDefaults={{withoutFailure:false,maxWrong:6}} />
+      </details>
       <Link to={`${sign}/referens`} className="mt-4 block underline">Visa handalfabetet A–Ö</Link>
     </main>
   );
