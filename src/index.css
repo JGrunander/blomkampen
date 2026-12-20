@@ -2327,9 +2327,14 @@ button[data-undo-glow="true"] > svg {
     width: 100%;
     max-width: none;
   }
-  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > button:first-child {
-    min-height: 51px;
-    font-size: 1.25rem;
+  .word-game-shell[data-size-mode="auto"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > :first-child {
+    min-height: clamp(51px, 7.5dvh, 58px);
+    font-size: 1.35rem;
+  }
+  .word-game-shell[data-fullscreen][data-size-mode="auto"]
+    [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] > div > :first-child {
+    min-height: clamp(54px, 8dvh, 62px);
+    font-size: 1.4rem;
   }
 }
 
@@ -2351,7 +2356,7 @@ button.round-graphite:hover { background: #373841; color: white; }
     margin-block-start: 0;
   }
   .word-game-shell[data-size-mode="auto"] .main-keyboard-controls {
-    padding-block: clamp(18px, 3dvh, 26px);
+    padding-block: 6px;
   }
 }
 
