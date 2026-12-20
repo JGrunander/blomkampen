@@ -21,6 +21,11 @@ const speech = {
 
 test('accepts a source-approved ElevenLabs effect bound to its runtime exercise', () => {
   assert.equal(validateAudioAsset(effect).exerciseId, 'sound-play:object:bee');
+  assert.equal(validateAudioAsset({
+    ...effect, id: 'bicycle_bell',
+    target: 'src/assets/bornholmslek/ljud/bicycle_bell.mp3',
+    exerciseId: 'sound-play:object:bicycle_bell',
+  }).id, 'bicycle_bell');
 });
 
 test('accepts Swedish Azure metadata and English only at Sonia -35%', () => {

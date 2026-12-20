@@ -16,8 +16,8 @@ function packageFixture() {
       sha256: digest('b'), exerciseId: 'hint:sv:två' },
     { id: 'sv-practice', kind: 'speech', scope: 'sv', target: 'src/assets/d.mp3',
       sha256: digest('d'), exerciseId: 'word-practice:legacy.sv.0001:clue:sv' },
-    { id: 'bird-call', kind: 'effects', scope: 'shared', target: 'src/assets/c.mp3',
-      sha256: digest('c'), exerciseId: 'sound-play:object:bird-call' },
+    { id: 'bird_call', kind: 'effects', scope: 'shared', target: 'src/assets/c.mp3',
+      sha256: digest('c'), exerciseId: 'sound-play:object:bird_call' },
   ];
   const files = [];
   const materialEvidence = assets.map((asset, index) => {

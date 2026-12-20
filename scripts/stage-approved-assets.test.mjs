@@ -122,7 +122,7 @@ test('approved Swedish and English speech stages byte-for-byte in separate langu
     '-f', 'mp3', 'pipe:1'], { input: sample });
   assert.equal(mp3.status, 0, mp3.stderr?.toString());
   const en = files.asset('en-voice', 'en.mp3', mp3.stdout, { kind: 'speech', scope: 'en', deliveryAllowed: true });
-  const effect = files.asset('effect', 'effect.mp3', mp3.stdout,
+  const effect = files.asset('bicycle_bell', 'effect.mp3', mp3.stdout,
     { kind: 'effects', deliveryAllowed: true });
   assert.equal(files.run([sv, en, effect], false).status, 0);
   const index = JSON.parse(fs.readFileSync(path.join(files.output, 'index.json'), 'utf8'));

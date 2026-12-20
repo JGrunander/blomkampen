@@ -4,7 +4,8 @@ import audioPublication from './audio-publication-manifest.cjs';
 
 const gitSha = /^[a-f0-9]{40}$/;
 const fileSha = /^[a-f0-9]{64}$/;
-const stableId = /^[a-z0-9][a-z0-9-]*$/;
+const stableId = /^[a-z0-9][a-z0-9_-]*$/;
+const imageStableId = /^[a-z0-9][a-z0-9-]*$/;
 const languageTag = /^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$/;
 const allowedExtensions = { images: /\.(webp|png)$/i, speech: /\.(mp3|wav)$/i, effects: /\.mp3$/i };
 const key = ({ kind, scope, id }) => [kind, scope, id].join(':');
@@ -57,7 +58,8 @@ export function prepareMaterialFileManifest({ directory, base, head, pr, batch, 
   const contentIds = [], files = [], materialEvidence = [];
   for (const material of batch.materials) {
     const { id, kind, scope, target, sha256 } = material;
-    requireProof(typeof id === 'string' && stableId.test(id) && Object.hasOwn(allowedExtensions, kind) &&
+    const validStableId = kind === 'images' ? imageStableId : stableId;
+    requireProof(typeof id === 'string' && validStableId.test(id) && Object.hasOwn(allowedExtensions, kind) &&
       (kind === 'speech' ? languageTag.test(scope) : scope === 'shared') &&
       validTarget(target) && allowedExtensions[kind].test(target) && fileSha.test(sha256), 'Invalid material identity');
     const stableKey = key(material);

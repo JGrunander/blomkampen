@@ -65,7 +65,7 @@ class ArchiveTest(unittest.TestCase):
             capture_output=True, check=True,
         ).stdout
         sv, en, effect, denied, held, unknown = (f"upload/{name}.mp3" for name in
-                                                 ("sv-voice", "en-voice", "effect", "private-denied",
+                                                 ("sv-voice", "en-voice", "bicycle_bell", "private-denied",
                                                   "sv-rhyme-015", "private-unknown"))
         self.write_zip([(name, mp3) for name in [sv, en, effect, denied, held, unknown]] +
                        [("upload/index.json", b'{"deliveryAllowed":true}')])
@@ -89,21 +89,23 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(proof["rejected"], [
             {"id": "sv-rhyme-015", "kind": "speech", "reason": "speech-held-for-review"},
         ])
-        self.assertEqual({row["id"] for row in proof["accepted"]}, {"sv-voice", "en-voice", "effect"})
+        self.assertEqual({row["id"] for row in proof["accepted"]}, {"sv-voice", "en-voice", "bicycle_bell"})
         candidate = self.output / "manifest.json"
         assets = json.loads(candidate.read_text(encoding="utf-8"))["assets"]
         candidate.write_text(json.dumps({"version": 1, "assets": assets[:-1]}), encoding="utf-8")
         staged = self.directory / "staged"
         subprocess.run([*staging, staged], capture_output=True, check=True)
         index = json.loads((staged / "index.json").read_text(encoding="utf-8"))
-        routed = [index["speech"]["sv"]["sv-voice"], index["speech"]["en"]["en-voice"], index["effects"]["effect"]]
+        routed = [index["speech"]["sv"]["sv-voice"], index["speech"]["en"]["en-voice"],
+                  index["effects"]["bicycle_bell"]]
         for entry in routed:
             self.assertEqual((staged / entry["file"]).read_bytes(), mp3)
             self.assertEqual(entry["fallback"], "original")
 
     def test_458_member_archive_is_prepared_without_skips_or_changes(self):
         random_bytes = random.Random(731)
-        entries = [(f"upload/audio-{i}.mp3", random_bytes.randbytes(30_000)) for i in range(458)]
+        entries = [("upload/bicycle_bell.mp3", random_bytes.randbytes(30_000))] + [
+            (f"upload/audio-{i}.mp3", random_bytes.randbytes(30_000)) for i in range(1, 458)]
         self.write_zip(entries + [("upload/index.json", b"{}")])
         self.assertGreater(self.archive.stat().st_size, 13_101_673)
         report = self.prepare([self.row(path, data) for path, data in entries])

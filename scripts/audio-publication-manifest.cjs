@@ -1,7 +1,7 @@
 'use strict';
 
 const digest = /^[a-f0-9]{64}$/;
-const stableId = /^[a-z0-9][a-z0-9-]{0,99}$/;
+const stableId = /^[a-z0-9][a-z0-9_-]{0,99}$/;
 const languageTag = /^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$/;
 const rate = /^-?(?:\d{1,3})(?:\.\d+)?%$/;
 const audioRoot = 'src/assets/bornholmslek/ljud/';

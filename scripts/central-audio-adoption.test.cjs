@@ -22,13 +22,14 @@ function fixture({ badSourceHash = false, foreign = false, extraFile = false, dr
   const base = '1'.repeat(40), head = '2'.repeat(40);
   const baseTree = '3'.repeat(40), headTree = '4'.repeat(40);
   const repo = 'JGrunander/blomkampen';
-  const approvalPath = 'material-inbox/audio/word.mp3';
+  const assetId = 'sv_bicycle_bell';
+  const approvalPath = 'material-inbox/audio/' + assetId + '.mp3';
   const sourceBytes = Buffer.from('synthetic approved audio bytes');
   const audioBlob = blob(sourceBytes);
   const sha256 = hash('sha256', badSourceHash ? 'different source bytes' : sourceBytes);
-  const target = speechTarget('sv', 'sv-word-one');
+  const target = speechTarget('sv', assetId);
   const approval = {
-    id: 'sv-word-one', kind: 'speech', scope: 'sv', locale: 'sv-SE',
+    id: assetId, kind: 'speech', scope: 'sv', locale: 'sv-SE',
     target, sha256, producer: 'Azure', voice: 'sv-SE-SofieNeural', rate: '-15%',
     text: 'ord', ssml: '<speak><voice name="sv-SE-SofieNeural"><prosody rate="-15%">ord</prosody></voice></speak>',
     exerciseId: 'beginner:sv:sv.easy.word-one:clue', deliveryAllowed: true,
@@ -73,7 +74,7 @@ function fixture({ badSourceHash = false, foreign = false, extraFile = false, dr
     sourceArchiveSha256: archive ? archiveApproval.sha256 : null, sourceManifestSha256,
   }];
   const manifest = { id, owner: ':46', state: 'awaiting_qa', base, head,
-    contentIds: ['speech:sv:sv-word-one'], dependsOn: [], integrationManifest: { kind: 'file-delta', files },
+    contentIds: ['speech:sv:' + assetId], dependsOn: [], integrationManifest: { kind: 'file-delta', files },
     materialEvidence: evidence, sourceEvidence };
   const pull = { state: 'open', merged: false, draft, number: 800, body: fence(manifest),
     head: { ref: 'material-intake/' + id, sha: head, repo: { full_name: foreign ? 'other/blomkampen' : repo } },

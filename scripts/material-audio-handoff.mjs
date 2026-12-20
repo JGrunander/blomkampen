@@ -13,7 +13,7 @@ const owner = repo.split('/')[0];
 const journalComment = 7679677087;
 const sha = /^[a-f0-9]{40}$/;
 const fileHash = /^[a-f0-9]{64}$/;
-const idPattern = /^[a-z0-9][a-z0-9-]*$/;
+const idPattern = /^[a-z0-9][a-z0-9_-]*$/;
 const jsonBlock = /```json\n([\s\S]*?)\n```/;
 const git = (directory, args, encoding = 'utf8') => execFileSync('git', args, {
   cwd: directory, encoding, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 8 * 1024 * 1024,

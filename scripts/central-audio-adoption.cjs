@@ -231,7 +231,7 @@ async function audioPackage({
   for (const [index, material] of materialEvidence.entries()) {
     const { id: stableId, kind, scope, target, sha256: expected, audioMetadata } = material ?? {};
     invalid(material && Object.keys(material).length === 6 &&
-      /^[a-z0-9][a-z0-9-]{0,99}$/.test(stableId) &&
+      /^[a-z0-9][a-z0-9_-]{0,99}$/.test(stableId) &&
       ['speech', 'effects'].includes(kind) && digest(expected) && typeof target === 'string' &&
       !contentIdentities.has(kind + ':' + scope + ':' + stableId) &&
       !stableIds.has(stableId) && !targets.has(target),

@@ -5,6 +5,8 @@ import audioPublication from './audio-publication-manifest.cjs';
 
 const sha = /^[a-f0-9]{40}$/;
 const hash = /^[a-f0-9]{64}$/;
+const imageStableId = /^[a-z0-9][a-z0-9-]*$/;
+const audioStableId = /^[a-z0-9][a-z0-9_-]*$/;
 const kindLimits = { images: 75, speech: 150, effects: 30 };
 const maxAttempts = 4;
 const settleMs = 5 * 60 * 1000;
@@ -152,7 +154,7 @@ export function reconcileSource(state, { source, directory, head, prefixes, appr
         return reject('unsupported-source-object');
       }
       if (!entry || !entry.approved || !safePath(entry.target) || !hash.test(entry.sha256) ||
-          !/^[a-z0-9][a-z0-9-]*$/.test(entry.id) ||
+          !(source === 'private-audio' ? audioStableId : imageStableId).test(entry.id) ||
           !(entry.scope === 'shared' || languageTag.test(entry.scope)) ||
           !Object.hasOwn(kindLimits, entry.kind) || (source === 'images') !== (entry.kind === 'images')) {
         return reject('missing-approved-mapping');

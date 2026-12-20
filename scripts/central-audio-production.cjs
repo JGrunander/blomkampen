@@ -14,7 +14,7 @@ function audioEvidence(item) {
   for (const row of rows) {
     const metadata = row?.audioMetadata;
     if (!row || !['speech', 'effects'].includes(row.kind) ||
-        typeof row.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(row.id) ||
+        typeof row.id !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,99}$/.test(row.id) ||
         !digest(row.sha256) || row.sha256 !== metadata?.sha256 ||
         row.target !== metadata?.target || row.id !== metadata?.id ||
         row.kind !== metadata?.kind || row.scope !== metadata?.scope ||

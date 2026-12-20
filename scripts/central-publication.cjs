@@ -101,7 +101,7 @@ function nextPackage(queue) {
       for (const [index, material] of audio.entries()) {
         const { id, kind, scope, target, sha256, audioMetadata } = material;
         const contentId = [kind, scope, id].join(':');
-        demand(typeof id === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(id) &&
+        demand(typeof id === 'string' && /^[a-z0-9][a-z0-9_-]{0,99}$/.test(id) &&
           /^[a-f0-9]{64}$/.test(sha256) && audioMetadata?.id === id &&
           audioMetadata.kind === kind && audioMetadata.scope === scope &&
           audioMetadata.target === target && audioMetadata.sha256 === sha256 &&
