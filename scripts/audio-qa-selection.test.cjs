@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {mkdtempSync,writeFileSync,rmSync,mkdirSync}=require('node:fs');
+const {mkdtempSync,readFileSync,writeFileSync,rmSync,mkdirSync}=require('node:fs');
 const {tmpdir}=require('node:os');
 const {join}=require('node:path');
 const {execFileSync}=require('node:child_process');
@@ -48,4 +48,32 @@ test('actual merge candidate compares against exact first parent',t=>{
   f.git('add','.');f.git('commit','-m','main');const base=f.git('rev-parse','HEAD');
   f.git('merge','--no-ff','feature','-m','merge');const head=f.git('rev-parse','HEAD');
   assert.deepEqual([...expectedAudioIds({QA_AUDIO_BASE:base,QA_AUDIO_CANDIDATE:head},f.cwd)],['feature']);
+});
+
+test('dedicated playback job passes verified revisions and rejects shallow or mismatched history',t=>{
+  const workflow=readFileSync(join(__dirname,'../.github/workflows/blomkampen-qa.yml'),'utf8');
+  const job=workflow.split('  validate-and-test:\n')[1].split('\n  word-bank-qa:')[0];
+  assert.match(job,/uses: actions\/checkout@v4\n        with:\n          fetch-depth: 0/);
+  const step=job.split('      - name: Verify actual approved audio playback in the game\n')[1]
+    .split('\n      - name:')[0];
+  assert.match(step,/QA_AUDIO_BASE: \$\{\{ needs\.risk-classification\.outputs\.base \}\}/);
+  assert.match(step,/QA_AUDIO_CANDIDATE: \$\{\{ needs\.risk-classification\.outputs\.candidate \}\}/);
+  assert.match(step,/PR_HEAD: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
+  const script=step.split('        run: |\n')[1].split('\n        env:')[0]
+    .replace(/^ {10}/gm,'').replace('npx playwright test e2e/materialAudioPlayback.spec.ts',':');
+  const f=fixture(t);
+  f.git('checkout','-b','feature');
+  const head=f.save('sample');
+  f.git('checkout','main');
+  f.git('merge','--no-ff','feature','-m','merge');
+  const candidate=f.git('rev-parse','HEAD');
+  const env={...process.env,QA_AUDIO_BASE:f.base,QA_AUDIO_CANDIDATE:candidate,PR_HEAD:head};
+  const run=(cwd,vars)=>execFileSync('bash',['-c',script],{cwd,env:vars,stdio:'pipe'});
+  assert.doesNotThrow(()=>run(f.cwd,env));
+  assert.deepEqual([...expectedAudioIds(env,f.cwd)],['sample']);
+  assert.throws(()=>run(f.cwd,{...env,PR_HEAD:f.base}));
+  assert.throws(()=>run(f.cwd,{...env,QA_AUDIO_BASE:head}));
+  const shallow=join(f.cwd,'shallow');
+  execFileSync('git',['clone','--quiet','--depth=1','file://'+f.cwd,shallow],{stdio:'pipe'});
+  assert.throws(()=>run(shallow,env));
 });

@@ -18,6 +18,7 @@ const blob = value => {
 const fence = value => '```json\n' + JSON.stringify(value) + '\n```';
 
 function fixture({ badSourceHash = false, foreign = false, extraFile = false, draft = true, archive = false, rejectedSibling = false,
+  approvalPatch = {},
   priorPackages = [] } = {}) {
   const base = '1'.repeat(40), head = '2'.repeat(40);
   const baseTree = '3'.repeat(40), headTree = '4'.repeat(40);
@@ -37,6 +38,7 @@ function fixture({ badSourceHash = false, foreign = false, extraFile = false, dr
     state: 'ready', qa: { passed: true },
     before: null, manifestBefore: null, path: approvalPath, blob: audioBlob.sha,
     ...(archive && { bankFile: 'nested/word.mp3' }),
+    ...approvalPatch,
   };
   const zip = archive ? execFileSync('python3', ['-c',
     'import io,sys,zipfile; b=io.BytesIO(); z=zipfile.ZipFile(b,"w"); z.writestr("nested/word.mp3",sys.stdin.buffer.read()); z.close(); sys.stdout.buffer.write(b.getvalue())'],
@@ -131,6 +133,17 @@ test('does not adopt a ZIP with a rejected sibling', async () => {
   assert.equal(result.state, 'no-audio-adoption');
   assert.equal(result.rejected[0].reason, 'private-audio-archive-rejected');
   assert.equal(f.writes(), 0);
+});
+
+test('does not adopt a source without explicit public delivery approval', async () => {
+  for (const approvalPatch of [
+    { approved: false }, { deliveryAllowed: false }, { deliveryMode: 'private-build-only' },
+  ]) {
+    const f = fixture({ approvalPatch });
+    const result = await adoptAudioPackage(f.input);
+    assert.equal(result.state, 'no-audio-adoption');
+    assert.equal(f.writes(), 0);
+  }
 });
 
 test('adopts an approved audio draft only after private-source, sidecar and exact-delta verification', async () => {

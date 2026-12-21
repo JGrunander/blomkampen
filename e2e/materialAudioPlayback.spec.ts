@@ -35,6 +35,10 @@ const manifests=files(root).filter(path=>path.endsWith(".mp3.manifest.json")).ma
   /^[a-f0-9]{64}$/.test((row.manifest as AudioManifest & {sourceManifestSha256:string}).sourceManifestSha256) &&
   (!expectedIds || expectedIds.has(row.manifest.id)));
 
+test.beforeAll(()=>{
+  expect(manifests.map(row=>row.manifest.id).sort()).toEqual([...expectedIds].sort());
+});
+
 async function watchAudio(page:Page,startChoice?:"word") {
   await page.addInitScript(choice=>{
     localStorage.setItem("blomkampen.audioIntroSeen","1");
@@ -55,7 +59,7 @@ async function watchAudio(page:Page,startChoice?:"word") {
 }
 
 async function prepareGame(page:Page,route:string,language:string,mode:"listen"|"beginner") {
-  await watchAudio(page,"word");
+  await watchAudio(page);
   await page.goto(route+"?lang="+language);
   if(route==="/") await page.locator('[data-start-game="sound"]').click();
   const settings=page.locator("[data-game-settings-trigger]");
@@ -91,7 +95,7 @@ async function clickUntilPlayed(page:Page,route:string,asset:AudioManifest):Prom
       .map(row=>({language:option.code,row})));
     const target=candidates.find(candidate=>candidate.language===exerciseLanguage);
     if(!target) throw Error("Audio exercise does not map to a published game word: "+asset.exerciseId);
-    await watchAudio(page);
+    await watchAudio(page,"word");
     const query=new URLSearchParams({lang:target.language,entry:target.row.entryId});
     if(kind==="hint") query.set("support",language);
     await page.goto(route+"?"+query.toString());
@@ -171,7 +175,6 @@ for(const route of ["/","/dela/spraklekar","/ovningar"]) {
         : !manifest.exerciseId.startsWith("word:")&&!manifest.exerciseId.startsWith("hint:")&&
           !manifest.exerciseId.startsWith("word-practice:"));
     test.skip(routeManifests.length===0,"No approved audio exercise is available on this route");
-    if(route==="/") expect(manifests.map(row=>row.manifest.id).sort()).toEqual([...expectedIds].sort());
     test.setTimeout(300000);
     if(process.env.E2E_DEPLOYED_URL) {
       const build=await page.request.get("/build-info.json",{cache:"no-store"});
