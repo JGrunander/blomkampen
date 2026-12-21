@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-B13-20261221",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-00.json",
+      "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-08"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7792708165"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-08-20261217",
+      "head": "eaf7d853481a0489e7e6743e4a5e7250ce4fadbb",
+      "base": "d5d92d4661c724ac432b04d0018fab22263462eb",
+      "path": "content/source/existing-review/en.json",
+      "blob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+      "previousBlob": "eaea28afe43306b0b3d085685018893b98647c6d",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7792708165",
+      "originalFileManifest": [
+        {
+          "path": "content/source/existing-review/en.json",
+          "previousBlob": "eaea28afe43306b0b3d085685018893b98647c6d",
+          "blob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+          "verification": "independent readback and exact five-field semantic diff"
+        },
+        {
+          "path": "content/source/danish-06.json",
+          "blob": "a83b565ada647cbc2f1fa9330c0355387786f0be",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/danish-07.json",
+          "blob": "423ac93b4d369fac7e5089d839e6bb498f69eec8",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/danish-11.json",
+          "blob": "4755467846c99f6e1d4f40667556d3b10c9b0aba",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "blob": "29ee8cbe9cd58e9df3e1581e8679e08b07bd500d",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/danish-85.json",
+          "blob": "631e9e7f5855874b012ff567d6a7da82ae4f42ec",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "blob": "ebd9e0fc7a0f3cd53cb9462000ba4fe52d6d1be3",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/icelandic-06.json",
+          "blob": "2f6753685087e74a07b49dca508ddb7f58d42eb9",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/icelandic-14.json",
+          "blob": "4a6821587de1c58d963c7b5e63164ada297105d6",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/icelandic-18.json",
+          "blob": "2f334a3595d05987f34b394a3ea707448ce70f7a",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/icelandic-22.json",
+          "blob": "38eccb5b54d639fe497c57c408a1a5f13300bae5",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "dca6678d1d358f3f560870b62d1d3f1383e14f6e",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        },
+        {
+          "path": "src/content/reviews/finnish-continuation-2026-11-06.json",
+          "blob": "48a6c2dd83cc7e58c715f6b5a6a39be9106c6583",
+          "verification": "historical journal-reported blob; path independently confirmed by compare; actual before/after blob readback and semantic mapping pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0249:direct",
+    "legacy.en.0215:direct",
+    "legacy.en.0287:direct",
+    "legacy.en.0287:vague",
+    "legacy.en.0279:vague"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793",
+    "exact owner approval",
+    "coordinate #761 and sequential B08–B12",
+    "semantic and reservation dedup against all older candidates",
+    "verify 12 companion source files and successor signatures",
+    "full QA and central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "19/19 history, content build, workstream, 7/7 catalog tests; historical evidence only, not current full QA",
+    "exactOriginalChangedFields": 5,
+    "baselineMatches": 5,
+    "liveVerified": false,
+    "dedupScope": "1197 returned #731 and 2500 #118 comments checked for exact entry IDs; only original journal match. Global historical/semantic dedup remains before activation.",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0249:direct",
+      "entryId": "legacy.en.0249",
+      "conceptId": "subject.body.eyebrow",
+      "displayWord": "EYEBROW",
+      "acceptedAnswers": [
+        "EYEBROW"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4b726f7070656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Hair above the eyes",
+      "next": "The strip of hair that grows above an eye.",
+      "counterpartBefore": "Raising it can express surprise.",
+      "counterpartAfter": "Raising it can express surprise.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-08-20261217",
+        "head": "eaf7d853481a0489e7e6743e4a5e7250ce4fadbb",
+        "base": "d5d92d4661c724ac432b04d0018fab22263462eb",
+        "path": "content/source/existing-review/en.json",
+        "blob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+        "previousBlob": "eaea28afe43306b0b3d085685018893b98647c6d",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7792708165"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+    },
+    {
+      "contentId": "legacy.en.0215:direct",
+      "entryId": "legacy.en.0215",
+      "conceptId": "legacy.sv.0215",
+      "displayWord": "COMPASS",
+      "acceptedAnswers": [
+        "COMPASS"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53616b6572"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Shows directions",
+      "next": "An instrument with a magnetic needle that points north and helps show direction.",
+      "counterpartBefore": "A magnetic needle helps a walker orient a map.",
+      "counterpartAfter": "A magnetic needle helps a walker orient a map.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-08-20261217",
+        "head": "eaf7d853481a0489e7e6743e4a5e7250ce4fadbb",
+        "base": "d5d92d4661c724ac432b04d0018fab22263462eb",
+        "path": "content/source/existing-review/en.json",
+        "blob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+        "previousBlob": "eaea28afe43306b0b3d085685018893b98647c6d",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7792708165"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+    },
+    {
+      "contentId": "legacy.en.0287:direct",
+      "entryId": "legacy.en.0287",
+      "conceptId": "legacy.sv.0287",
+      "displayWord": "ATLAS",
+      "acceptedAnswers": [
+        "ATLAS"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Book with geographical maps",
+      "next": "A book containing maps of countries, regions or the whole world.",
+      "counterpartBefore": "Shows the world",
+      "counterpartAfter": "A journey is being planned, and its pages show countries, seas and mountains.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-08-20261217",
+        "head": "eaf7d853481a0489e7e6743e4a5e7250ce4fadbb",
+        "base": "d5d92d4661c724ac432b04d0018fab22263462eb",
+        "path": "content/source/existing-review/en.json",
+        "blob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+        "previousBlob": "eaea28afe43306b0b3d085685018893b98647c6d",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7792708165"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+    },
+    {
+      "contentId": "legacy.en.0287:vague",
+      "entryId": "legacy.en.0287",
+      "conceptId": "legacy.sv.0287",
+      "displayWord": "ATLAS",
+      "acceptedAnswers": [
+        "ATLAS"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Shows the world",
+      "next": "A journey is being planned, and its pages show countries, seas and mountains.",
+      "counterpartBefore": "Book with geographical maps",
+      "counterpartAfter": "A book containing maps of countries, regions or the whole world.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-08-20261217",
+        "head": "eaf7d853481a0489e7e6743e4a5e7250ce4fadbb",
+        "base": "d5d92d4661c724ac432b04d0018fab22263462eb",
+        "path": "content/source/existing-review/en.json",
+        "blob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+        "previousBlob": "eaea28afe43306b0b3d085685018893b98647c6d",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7792708165"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+    },
+    {
+      "contentId": "legacy.en.0279:vague",
+      "entryId": "legacy.en.0279",
+      "conceptId": "legacy.sv.0279",
+      "displayWord": "SONG",
+      "acceptedAnswers": [
+        "SONG"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Melody and lyrics.",
+      "next": "A voice follows a melody while words tell a story or share a feeling.",
+      "counterpartBefore": "A piece of music with words, performed with the voice.",
+      "counterpartAfter": "A piece of music with words, performed with the voice.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-08-20261217",
+        "head": "eaf7d853481a0489e7e6743e4a5e7250ce4fadbb",
+        "base": "d5d92d4661c724ac432b04d0018fab22263462eb",
+        "path": "content/source/existing-review/en.json",
+        "blob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+        "previousBlob": "eaea28afe43306b0b3d085685018893b98647c6d",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7792708165"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+    }
+  ]
+}
