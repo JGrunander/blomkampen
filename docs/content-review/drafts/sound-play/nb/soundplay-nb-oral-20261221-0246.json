@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "SOUNDPLAY-NB-ORAL-20261221-0246",
+  "category": "sound-play",
+  "language": "nb",
+  "locale": "nb-NO",
+  "rotation": "Alla språk",
+  "mode": "spraklekar",
+  "exerciseKind": [
+    "oddOnset",
+    "removePart"
+  ],
+  "owner": ":46",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899086969",
+  "contentIds": [
+    "nb-odd-onset-017",
+    "nb-odd-onset-018",
+    "nb-odd-onset-019",
+    "nb-remove-part-013",
+    "nb-remove-part-014"
+  ],
+  "source": {
+    "commit": "c07d487d99792605ca0c2e4cf17046d1dc5968c4",
+    "path": "src/content/soundPlay/nb-oral-challenge-draft-20261221.json",
+    "blob": "0e05a200083d797e94818553628473c70c3f0e1f"
+  },
+  "candidateTargetPaths": [
+    "src/content/norwegianOralChallenges.ts",
+    "src/content/soundPlay/nb.json"
+  ],
+  "candidateMappings": [
+    {
+      "runtimeId": "nb-odd-onset-017",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "katt",
+        "options": [
+          "dør",
+          "dusj",
+          "katt"
+        ],
+        "pictureKeys": {
+          "dør": "🚪",
+          "dusj": "🚿",
+          "katt": "🐈"
+        },
+        "promptRef": "src/content/soundPlay/nb-oral-challenge-draft-20261221.json#nb-odd-onset-017"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "nb-odd-onset-018",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "mus",
+        "options": [
+          "seng",
+          "saks",
+          "mus"
+        ],
+        "pictureKeys": {
+          "seng": "🛏",
+          "saks": "✂",
+          "mus": "🐭"
+        },
+        "promptRef": "src/content/soundPlay/nb-oral-challenge-draft-20261221.json#nb-odd-onset-018"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "nb-odd-onset-019",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "fisk",
+        "options": [
+          "bever",
+          "bille",
+          "fisk"
+        ],
+        "pictureKeys": {
+          "bever": "🦫",
+          "bille": "🪲",
+          "fisk": "🐟"
+        },
+        "promptRef": "src/content/soundPlay/nb-oral-challenge-draft-20261221.json#nb-odd-onset-019"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "nb-remove-part-013",
+      "mode": "removePart",
+      "before": null,
+      "after": {
+        "answer": "tann",
+        "options": [
+          "tann",
+          "hund",
+          "tre"
+        ],
+        "pictureKeys": {
+          "tann": "🦷",
+          "hund": "🐕",
+          "tre": "🌳"
+        },
+        "promptRef": "src/content/soundPlay/nb-oral-challenge-draft-20261221.json#nb-remove-part-013"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "nb-remove-part-014",
+      "mode": "removePart",
+      "before": null,
+      "after": {
+        "answer": "hånd",
+        "options": [
+          "hånd",
+          "mus",
+          "ku"
+        ],
+        "pictureKeys": {
+          "hånd": "✋",
+          "mus": "🐭",
+          "ku": "🐄"
+        },
+        "promptRef": "src/content/soundPlay/nb-oral-challenge-draft-20261221.json#nb-remove-part-014"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    }
+  ],
+  "evidence": {
+    "original": {
+      "isolatedSourceAssertions": 33,
+      "nativeSpeaker": false,
+      "auditory": false,
+      "visual": false,
+      "projectQA": false,
+      "browser": false,
+      "iPad": false,
+      "mediaProduced": 0,
+      "live": false
+    },
+    "sourceBlobs": {
+      "src/content/norwegianOralChallenges.ts": "7dd6e29efc93c6b772cfd1a6e29e31c9e3b3dac0",
+      "src/content/soundPlay/nb.json": "c941b81c172b2856a0c5c7bc14951c9b04c5e9e3"
+    },
+    "sourceChecksThisRecovery": 37,
+    "currentSourceRowCounts": {
+      "oddOnset": 16,
+      "removePart": 12
+    },
+    "sourceDiff": "one original JSON only",
+    "scope": "source-level; no built runtime, no audio, no visual, no browser or iPad proof"
+  },
+  "requiredChecks": [
+    "exact mapping",
+    "native phonology",
+    "picture and real audio acceptance",
+    "history validation",
+    "project QA",
+    "exact approval",
+    "central registration",
+    "live device playback"
+  ],
+  "counts": {
+    "recoveredSourceDrafts": 5,
+    "newlyAuthored": 0,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "publishedEntries": null
+  },
+  "provenance": "Original source remains intact; categorized pointer does not approve activation or create a release queue. No media order."
+}
