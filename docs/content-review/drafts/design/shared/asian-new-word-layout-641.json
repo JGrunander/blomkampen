@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-21",
+  "activationApproved": false,
+  "approvalNote": "Product order recorded in #731; this evidence is not OWNER approval, release queue or runtime source.",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "sourceOrders": [
+    7764065151,
+    7770964484,
+    7802169232
+  ],
+  "id": "asian-new-word-layout-641",
+  "pr": 641,
+  "mapping": [
+    "A17"
+  ],
+  "sourceRef": "ui/nytt-ord-teckentangentbord",
+  "originalBase": "487862648b9bd030013bd66bc233a4d0f3b41855",
+  "head": "0219bb1d8154b52aa3308d2c50f2349b3fd14d3b",
+  "files": [
+    {
+      "path": "src/components/CharacterInput.tsx",
+      "before": "b34822eca58e349f002e3f72356e909363556507",
+      "after": "f89e20f151ff62da1063eb67814e11a7db8b53ed"
+    },
+    {
+      "path": "src/components/Keyboard.tsx",
+      "before": "7e2eebcdc83042c4b71706a5a4e566b87cf52fcb",
+      "after": "49e54e1db954a177eb952f0e27bdcca22e55cf4d"
+    }
+  ],
+  "acceptance": [
+    "zh-Hans/ja/ko layout chooser left, New word/Undo right in same row; shared existing RoundWordActions, not a second control",
+    "Check real controls and no clipping at 320/390/430 portrait, tablet both orientations, desktop, main/Dela; sv/en unchanged, verify layout toggle and Undo"
+  ],
+  "qa": {
+    "priorRun": 47833982260,
+    "conclusion": "failure",
+    "required": "2 success",
+    "regression": "failure Run unit tests, exit 1",
+    "layoutRun": 47833982283,
+    "layoutFailure": "e2e/mobilePortrait.spec.ts:22:32, 320px and 430px, expected less-than, received above threshold; cause attribution not established",
+    "fullExactCurrentBase": "not run"
+  },
+  "dependsOn": [
+    "coordinate with #652 and #759 layout before materialization; no declared release dependency yet"
+  ],
+  "dedup": "Both before blobs exact on main. #759 does not modify these two paths; check #652's older layout when its turn arrives.",
+  "media": {
+    "workImage": "not-needed",
+    "azure": "not-needed",
+    "elevenLabs": "not-needed"
+  },
+  "targetRoutes": [
+    "/",
+    "/dela/alla-ord"
+  ],
+  "status": "durable-original-candidate-delta-prepared-not-qa-approved",
+  "blockers": [
+    "WIP 3, no new QA or release candidate",
+    "exact current base/head QA and targeted tests required",
+    "central registration/promotion contract and production proof"
+  ],
+  "live": "unverified"
+}
