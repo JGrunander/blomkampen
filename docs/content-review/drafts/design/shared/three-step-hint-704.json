@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "A12/#704",
+  "packageId": "three-step-hint-704",
+  "type": "design",
+  "language": "shared",
+  "languages": [
+    "sv",
+    "en",
+    "all supported"
+  ],
+  "role": ":30",
+  "date": "2026-12-21",
+  "activationApproved": false,
+  "approvalNote": "Tidigare uttrycklig sakbeställning; ej exakt kandidatgodkännande. Alternativ till #759, inte extra releasepost.",
+  "base": "00dfe234889e108ae045ac6ae6a487a8874a63d4",
+  "head": "f047939a1a9c4abcfd1290819898721ccd9dcfb3",
+  "observedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "pr": 704,
+    "ref": "fix/letter-hint-three-step-mobile-only",
+    "originalBase": "5f576f97bcf30d7a19ed7db52f492532aa4d3e91",
+    "originalHead": "dd73f22fa20fba5c31320d79be5edd0a80e12762",
+    "checkpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7891261929",
+    "order": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7770964484"
+  },
+  "files": [
+    {
+      "path": "src/components/HangmanGame.tsx",
+      "before": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+      "after": "77513cefae8a84949da37751d97edd478026f6b9",
+      "additions": 5,
+      "deletions": 4,
+      "sharedCandidateBlob": "101660e3205f3070c2968da160e74e30f15d075b"
+    },
+    {
+      "path": "src/components/ThreeStepSign.tsx",
+      "before": "f64f417dd2fd13db4d127990e745046498ced678",
+      "after": "0c93f0f96497740a19806c340c91203ffd8aafd8",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "path": "src/components/ThreeStepSign.test.tsx",
+      "before": "20185c2809e54553e4de4001d8d4fb4948c34de3",
+      "after": "4fe70402f2f422f57b4de0c53620544d3c5dbc7e",
+      "additions": 24,
+      "deletions": 1
+    }
+  ],
+  "mapping": {
+    "before": "Överliggande bokstavsledtråd för smal skärm oberoende av ordkategori",
+    "after": "Endast kompakt trestegstecken i Vanliga tecken; övriga behåller bredvidplacering. Samma media query som trestegskortet.",
+    "routes": [
+      "/",
+      "/dela",
+      "sv/en fullversion"
+    ],
+    "acceptance": [
+      "BLÄCKFISK/SJÖSTJÄRNA/DELFIN i kompakt stående/liggande",
+      "Enstegsord, alfabet, vanligt spel och bred vy behåller bredvidplacering",
+      "Behåll #771 zoom, stängningskryss, spelinteraktion, bildmått, tangentbord",
+      "Exakt full QA inklusive 14 kombinationsfall och faktisk webbläsar-/livekontroll"
+    ]
+  },
+  "dependencies": {
+    "deduplicateWith": 759,
+    "sharedCandidate": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+    "preserve": [
+      771,
+      748,
+      658
+    ],
+    "note": "Två ThreeStepSign-efterblobbar identiska med samordnad #759; HangmanGame har samma centeredLetterHint-grind i samordnad kod men andra ändringar. Välj endast en releaseväg. 3/3 föreblobbar identiska med observerad main."
+  },
+  "media": {
+    "image": "ej behövs",
+    "azure": "ej behövs",
+    "elevenlabs": "ej behövs",
+    "textFacitLedtrad": "befintligt bevaras"
+  },
+  "qa": {
+    "scope": "Git compare 1 ahead/0 behind; exakt tre filer +34/-6; alla tre före- och efterblobbar återlästa; ingen exekverad ny app-QA",
+    "historical": [
+      {
+        "run": 48416821285,
+        "conclusion": "success",
+        "type": "Responsive layout QA",
+        "head": "dd73f22fa20fba5c31320d79be5edd0a80e12762"
+      },
+      {
+        "run": 48416821568,
+        "conclusion": "failure",
+        "type": "Blomkampen QA",
+        "head": "dd73f22fa20fba5c31320d79be5edd0a80e12762",
+        "jobs": {
+          "wordBank": "success",
+          "validate": "success",
+          "fullRegression": "failure"
+        }
+      }
+    ],
+    "current": "ej körd; WIP 3 befintliga reservationer #739/#757/#748"
+  },
+  "status": {
+    "produced": "tidigare kod återbrukad",
+    "saved": "kategoriserat referensunderlag",
+    "queued": false,
+    "main": false,
+    "cloudflareVerified": false
+  },
+  "handoff": "Central Actions ensam ägare; inget nytt QA-jobb vid fullt WIP. Samordna befintliga kandidat-ID och materialisera endast exakt godkänt delta. Ingen ny kö, runtime eller release."
+}
