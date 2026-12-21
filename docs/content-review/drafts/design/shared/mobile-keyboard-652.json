@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "languages": [
+    "sv",
+    "en",
+    "all supported"
+  ],
+  "role": ":30",
+  "date": "2026-12-21",
+  "activationApproved": false,
+  "approvalNote": "Tidigare uttryckligt beställt sakkrav; ej ägarintyg för exakt kandidat. Endast referensunderlag, inte runtime, kö eller releasebeslut.",
+  "base": "00dfe234889e108ae045ac6ae6a487a8874a63d4",
+  "observedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "targetRoutes": [
+    "/",
+    "/dela",
+    "/dela/teckensprak/vanliga-tecken",
+    "sv/en fullversion"
+  ],
+  "media": {
+    "image": "ej behövs för kodändringen",
+    "azure": "ej behövs",
+    "elevenlabs": "ej behövs",
+    "textFacitLedtrad": "befintligt bevaras"
+  },
+  "live": "ej verifierat",
+  "sourceOrders": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7770964484",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802169232"
+  ],
+  "id": "A10/#652",
+  "pr": 652,
+  "head": "c60f9c6d727396b58065e487e198ab9d28639d79",
+  "sourceRef": "manual/unified-portrait-layout-1207",
+  "originalHead": "ea7b90db98fcae5b0d5a2f318b3fcfbbe1c5b8ce",
+  "files": [
+    {
+      "path": "src/index.css",
+      "before": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+      "observedMain": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+      "after": "06ca0da874118ec4256844b9e22b6f7a8893a1b3",
+      "additions": 9,
+      "deletions": 4,
+      "operation": "replace two exact CSS hunks"
+    }
+  ],
+  "mapping": {
+    "before": "51px / 1.25rem; controls padding clamp(18px,3dvh,26px)",
+    "after": "normal 51–58px / 1.35rem; fullscreen 54–62px / 1.4rem; controls padding 6px",
+    "scope": "portrait phone auto/default only"
+  },
+  "status": "original isolated delta saved; no new runtime QA",
+  "qa": {
+    "historicalEvidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7894107774",
+    "fresh": "exact Git compare and source blobs only",
+    "required": [
+      "320/390/430 portrait normal/fullscreen",
+      "sv/en and other keyboard layouts",
+      "main/Dela/sv-en",
+      "keyboard accessibility and picture/flower/clue layout",
+      "full required QA, P1/P2 and live"
+    ]
+  },
+  "dependsOn": [],
+  "blockers": [
+    "WIP 3 existing reservations; central general promotion not yet verified"
+  ],
+  "dedup": [
+    "Same two CSS hunks in corrected #759 candidate 8c4862b4b426e255cd01ae39ff0fd587581c7a9e; never publish both as duplicate. Do not copy entire historical #652 CSS or ThreeStepSign file; current main has newer zoom/crop."
+  ]
+}
