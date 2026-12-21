@@ -42,3 +42,21 @@ eller ändrat godkännande måste verifieras igen före planering och merge.
 godkännande; de får inte automatiskt läggas in utifrån gissad avsikt.
 Ingen automatisk befordran av dessa nya poster införs här: befintliga krav på
 exakt QA-bevis, P1/P2-spärrar, P3/P4-uppföljning och produktionskvitto kvarstår.
+
+## Typade innehållsadaptrar
+
+Design- och kodpaket kan kompletteras av ett maskinläsbart
+`typed-content-delta-v1`-manifest. Det kräver kategorin
+`clues`, `ordinary-words`, `exercise`, `sound-play` eller `history`,
+ett godkänt språk-ID, `activationApproved: true`, en exakt tillåten
+källsökväg, stabila entry-/exercise-ID:n och operationen `add`, `replace`,
+`remove` eller `append` med explicita före/efter-fält. Ledtrådar fortsätter
+att använda den befintliga `launch-clue-revisions`-kontrollen och dess
+svenska Källa/Alla ord/före/efter-kontrakt.
+
+Utkast under `docs/content-review/drafts/sound-play/` kan inte aktiveras av
+adaptern. Språkleks-källor måste vara godkända beständiga JSON-källor, inte
+utkast. Historikfiler tillåts endast som `overview-runs.json` eller
+`current-workstream.json` genom explicit typerad historikpost. Genererade
+katalog-/runtime-filer får inte vara primära redigeringskällor. Fri text,
+grönt QA eller äldre handoff räknas inte som ägargodkännande.

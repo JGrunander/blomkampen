@@ -69,7 +69,7 @@ async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive
   const published = new Set(queue.packages.filter(row=>row.state==='published').map(row=>row.id));
   requireProof(Array.isArray(active.dependsOn) && active.dependsOn.every(id=>published.has(id)),
     'Dependencies are not production verified');
-  if (active.integrationManifest?.kind === 'general-package') {
+  if (['general-package','launch-clue-revisions','typed-content-delta'].includes(active.integrationManifest?.kind)) {
     requireProof(typeof verifyGeneral === 'function' &&
       await verifyGeneral(active,main,queue.packages) === true, 'Current general approval required');
   }

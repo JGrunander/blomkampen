@@ -2,8 +2,9 @@
 
 const {createHash} = require('node:crypto');
 const {isDeepStrictEqual} = require('node:util');
-const {compareFileTrees,nextPackage} = require('./central-publication.cjs');
+const {compareFileTrees,nextPackage,verifyClueManifest} = require('./central-publication.cjs');
 const {snapshot} = require('./central-image-adoption.cjs');
+const {validateTypedContentManifest,verifyTypedContentSource,InvalidContentAdapter,safeSourcePath} = require('./central-content-adapter.cjs');
 
 const fence = /```json\n([\s\S]*?)\n```/g;
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -55,13 +56,27 @@ function validateIdentity({manifest,comment}, pull, main, repository, packages) 
     Array.isArray(dependsOn) && new Set(dependsOn).size === dependsOn.length &&
     dependsOn.every(id => typeof id === 'string' && id !== manifest.id && packages.some(item => item.id === id)),
     'invalid-identities-or-dependencies');
-  demand(integrationManifest?.kind === 'general-package' && Array.isArray(integrationManifest.files) &&
-    integrationManifest.files.length > 0 && integrationManifest.files.length <= 100 &&
-    integrationManifest.files.every(file => typeof file.path === 'string' && allowedPath.test(file.path) &&
+  demand(['general-package','launch-clue-revisions','typed-content-delta'].includes(integrationManifest?.kind) &&
+    Array.isArray(integrationManifest.files) && integrationManifest.files.length > 0 &&
+    integrationManifest.files.length <= 100 &&
+    integrationManifest.files.every(file => typeof file.path === 'string' &&
+      (allowedPath.test(file.path) ||
+       file.path === 'src/content/published.json' ||
+       file.path === 'content/source/launch-sv-clue-revisions.json' ||
+       safeSourcePath(integrationManifest.contentManifest?.category, integrationManifest.contentManifest?.language, file.path)) &&
       !file.path.split('/').includes('..') && (file.before === null || sha(file.before)) &&
       sha(file.after) && file.before !== file.after) &&
     new Set(integrationManifest.files.map(file => file.path)).size === integrationManifest.files.length,
     'unsupported-or-invalid-file-manifest');
+  if (integrationManifest.kind === 'launch-clue-revisions') {
+    demand(integrationManifest.source?.path === 'content/source/launch-sv-clue-revisions.json' &&
+      sha(integrationManifest.source.blob) && integrationManifest.targetPath === 'src/content/published.json' &&
+      Array.isArray(integrationManifest.changes) && integrationManifest.changes.length > 0,
+      'unsupported-clue-content-manifest');
+  }
+  if (integrationManifest.kind === 'typed-content-delta') {
+    validateTypedContentManifest(integrationManifest.contentManifest);
+  }
   demand(Array.isArray(productionManifest?.routes) && productionManifest.routes.length > 0 &&
     productionManifest.routes.length <= 20 && new Set(productionManifest.routes).size === productionManifest.routes.length &&
     productionManifest.routes.every(route => typeof route === 'string' &&
@@ -96,6 +111,14 @@ async function generalPackage({read,repository,pull,main,packages,comments}) {
     expected.delete(file.filename);
   }
   demand(expected.size === 0, 'file-manifest-mismatch');
+  if (item.integrationManifest.kind === 'typed-content-delta') {
+    const content = item.integrationManifest.contentManifest;
+    const source = await read('/contents/'+content.source.path+'?ref='+item.head);
+    verifyTypedContentSource(content,source);
+  } else if (item.integrationManifest.kind === 'launch-clue-revisions') {
+    const source = await read('/contents/'+item.integrationManifest.source.path+'?ref='+item.head);
+    verifyClueManifest(item,source);
+  }
   return item;
 }
 
@@ -143,7 +166,7 @@ async function adoptGeneralPackage({read,readQueue,readMain,writeQueue,repositor
         if ((await readQueue()).body !== body) throw Error('General adoption write needs reconciliation');
         return {state:'general-adopted-awaiting-qa',pr:item.pr,id:item.id,rejected};
       } catch (error) {
-        if (!(error instanceof InvalidGeneralPackage)) throw error;
+        if (!(error instanceof InvalidGeneralPackage || error instanceof InvalidContentAdapter)) throw error;
         rejected.push({pr:pull.number,reason:error.message});
       }
     }

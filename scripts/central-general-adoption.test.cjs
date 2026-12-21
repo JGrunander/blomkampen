@@ -106,6 +106,36 @@ test('recovers after an interrupted queue write without adding a duplicate',asyn
   assert.equal(f.writes(),1);
 });
 
+test('registers a typed content package only with exact activation, source and entry identity',async()=>{
+  const f=fixture();
+  const sourcePath='content/source/german-beginner-01-2026-11-04.json';
+  const source={path:sourcePath,sha:newBlob,encoding:'base64',
+    content:Buffer.from(JSON.stringify([{entryId:'de-hallo'}])).toString('base64')};
+  f.manifest.integrationManifest={
+    kind:'typed-content-delta',
+    contentManifest:{kind:'typed-content-delta-v1',category:'ordinary-words',language:'de',
+      activationApproved:true,source:{path:sourcePath,blob:newBlob,encoding:'base64'},
+      changes:[{id:'word:de:hallo',entryId:'de-hallo',operation:'replace',
+        category:'ordinary-words',language:'de',fields:['answer','hint','vagueHint'],
+        previous:{answer:'HALLO',hint:'Old',vagueHint:'Old vague'},
+        next:{answer:'HALLO',hint:'New',vagueHint:'New vague'}}]},
+    files:[{path:sourcePath,before:oldBlob,after:newBlob}],
+  };
+  f.manifest.contentIds=['word:de:hallo'];
+  f.pull.head.sha=head;
+  f.comment.body=fence(f.manifest);
+  f.file.path=sourcePath;
+  f.responses.set('/git/trees/'+headTree+'?recursive=1',{sha:headTree,truncated:false,
+    tree:[{path:sourcePath,sha:newBlob,type:'blob',mode:'100644'}]});
+  f.responses.set('/git/trees/'+baseTree+'?recursive=1',{sha:baseTree,truncated:false,
+    tree:[{path:sourcePath,sha:oldBlob,type:'blob',mode:'100644'}]});
+  f.responses.set('/contents/'+sourcePath+'?ref='+head,source);
+  const read=f.api.read;
+  f.api.read=async path=>path.startsWith('/contents/')?source:read(path);
+  assert.deepEqual(await adoptGeneralPackage(f.api),
+    {state:'general-adopted-awaiting-qa',pr:800,id:'general-share-copy',rejected:[]});
+});
+
 test('revalidates owner approval and exact package before future promotion or merge',async()=>{
   const f=fixture();
   await adoptGeneralPackage(f.api);

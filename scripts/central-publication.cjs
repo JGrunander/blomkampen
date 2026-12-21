@@ -75,7 +75,7 @@ function nextPackage(queue) {
     if (item.publicationTrack !== undefined) {
       demand(['fast','ordinary'].includes(item.publicationTrack), 'Invalid publication track');
     }
-    demand(!item.integrationManifest || ['launch-clue-revisions','file-delta','general-package'].includes(item.integrationManifest.kind),
+    demand(!item.integrationManifest || ['launch-clue-revisions','file-delta','general-package','typed-content-delta'].includes(item.integrationManifest.kind),
       'Unsupported package integration manifest');
     demand(['awaiting_qa','queued','awaiting_live','published'].includes(item.state), 'Invalid release state');
     demand(Array.isArray(item.contentIds) && item.contentIds.length, 'Package needs stable content IDs');
@@ -356,7 +356,7 @@ function regressionEvidence(item, baseReport, candidateReport, priorityProof) {
 
 function verifyWaitingFilePackage(item, { main, pr, files, baseFiles, checks, baseReport, candidateReport, receipt, browser, browserRun, priorityProof }) {
   const { evidence, integrationManifest } = item;
-  demand(['file-delta','general-package'].includes(integrationManifest?.kind),
+  demand(['file-delta','general-package','typed-content-delta'].includes(integrationManifest?.kind),
     'Unsupported waiting package manifest');
   demand(main === item.base && pr.number === item.pr && pr.base?.ref === 'main' &&
     pr.base.sha === main && pr.head?.sha === item.head && pr.state === 'open',
@@ -402,7 +402,7 @@ function compareFileTrees(base, candidate) {
 }
 
 function planFileRebase(item, { main, pr, oldBaseTree, candidateTree, currentMainTree, ancestry }) {
-  demand(['file-delta','general-package'].includes(item.integrationManifest?.kind) && sha(main) && main !== item.base &&
+  demand(['file-delta','general-package','typed-content-delta'].includes(item.integrationManifest?.kind) && sha(main) && main !== item.base &&
     pr.number === item.pr && pr.head?.sha === item.head && pr.base?.ref === 'main' && pr.state === 'open',
     'Cannot plan rebase for a different queue item or head');
   demand(ancestry?.status === 'ahead' && ancestry.behind_by === 0 &&
@@ -492,7 +492,7 @@ function planFileMerge(queue, { main, live, pr, verified, selectedItem }) {
   const item = selectedItem ?? nextPackage(queue);
   demand(queue.packages.includes(item), 'Selected package is not in the release queue');
   const autoImage = item?.evidence?.autoImageQa === true;
-  demand(['file-delta','general-package'].includes(item?.integrationManifest?.kind) &&
+  demand(['file-delta','general-package','typed-content-delta'].includes(item?.integrationManifest?.kind) &&
     item.base === main && (autoImage ? imagePullIdentity(pr,item) :
       pr.base?.ref === 'main' && pr.base.sha === main) &&
     pr.state === 'open' && pr.number === item.pr && pr.head?.sha === item.head,
@@ -575,7 +575,7 @@ async function run({ eventPath, repo, token }) {
     pr = await get('/pulls/'+item.pr);
   } else {
     for (const candidate of independentlyQueuedPackages(queue)) {
-      if (!['file-delta','general-package'].includes(candidate.integrationManifest?.kind)) continue;
+      if (!['file-delta','general-package','typed-content-delta'].includes(candidate.integrationManifest?.kind)) continue;
       const pull = await get('/pulls/'+candidate.pr);
       if (pull.merged === true) {
         item = candidate;
@@ -614,7 +614,7 @@ async function run({ eventPath, repo, token }) {
     }
   }
   if (!item || (item.state === 'awaiting_qa' &&
-    !['file-delta','general-package'].includes(item.integrationManifest?.kind))) {
+    !['file-delta','general-package','typed-content-delta'].includes(item.integrationManifest?.kind))) {
     return {...evaluate(queue),...(skippedPackages.length&&{skippedPackages})};
   }
   const readPr = () => get('/pulls/'+item.pr);
@@ -659,7 +659,7 @@ async function run({ eventPath, repo, token }) {
     }
     return confirmUnchanged({ ...result, followUp:await followUpPromise, productionProof });
   }
-  if (['file-delta','general-package'].includes(item.integrationManifest?.kind)) {
+  if (['file-delta','general-package','typed-content-delta'].includes(item.integrationManifest?.kind)) {
     if (item.base !== main) {
       const blocker = rebaseQueueBlocker(item,pr);
       if (blocker) {
@@ -701,4 +701,4 @@ if (require.main === module) {
 }
 module.exports = { run, nextPackage, verifyMergedIdentity, observeMergedPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
   independentlyQueuedPackages, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser,
-  verifyPriorityEvidence, imagePullIdentity };
+  verifyPriorityEvidence, verifyClueManifest, imagePullIdentity };
