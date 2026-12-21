@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "SOUNDPLAY-DA-ORAL-20261221-0446",
+  "category": "sound-play",
+  "language": "da",
+  "locale": "da-DK",
+  "rotation": "Alla språk",
+  "mode": "spraklekar",
+  "exerciseKind": [
+    "oddOnset",
+    "removePart"
+  ],
+  "owner": ":46",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7900996910",
+  "contentIds": [
+    "da-odd-onset-017",
+    "da-odd-onset-018",
+    "da-odd-onset-019",
+    "da-remove-part-013",
+    "da-remove-part-014"
+  ],
+  "source": {
+    "commit": "ac9c8008c2ba97bb8ea3e9562cf080ddf4907904",
+    "path": "src/content/soundPlay/da-oral-challenge-draft-20261221.json",
+    "blob": "4b5f8bf9b180e5fa323c4ea2d34635bfe518700f"
+  },
+  "candidateTargetPaths": [
+    "src/content/danishOralChallenges.ts",
+    "src/content/soundPlay/da.json",
+    "src/content/soundPartRemoval.ts"
+  ],
+  "candidateMappings": [
+    {
+      "runtimeId": "da-odd-onset-017",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "ko",
+        "options": [
+          "saks",
+          "seng",
+          "ko"
+        ],
+        "pictureKeys": {
+          "saks": "✂",
+          "seng": "🛏",
+          "ko": "🐄"
+        },
+        "promptRef": "src/content/soundPlay/da-oral-challenge-draft-20261221.json#da-odd-onset-017"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "da-odd-onset-018",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "kat",
+        "options": [
+          "fugl",
+          "fly",
+          "kat"
+        ],
+        "pictureKeys": {
+          "fugl": "🐦",
+          "fly": "✈️",
+          "kat": "🐈"
+        },
+        "promptRef": "src/content/soundPlay/da-oral-challenge-draft-20261221.json#da-odd-onset-018"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "da-odd-onset-019",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "mus",
+        "options": [
+          "løve",
+          "lås",
+          "mus"
+        ],
+        "pictureKeys": {
+          "løve": "🦁",
+          "lås": "🔒",
+          "mus": "🐭"
+        },
+        "promptRef": "src/content/soundPlay/da-oral-challenge-draft-20261221.json#da-odd-onset-019"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "da-remove-part-013",
+      "mode": "removePart",
+      "before": null,
+      "after": {
+        "answer": "tand",
+        "options": [
+          "tand",
+          "hund",
+          "træ"
+        ],
+        "pictureKeys": {
+          "tand": "🦷",
+          "hund": "🐕",
+          "træ": "🌳"
+        },
+        "promptRef": "src/content/soundPlay/da-oral-challenge-draft-20261221.json#da-remove-part-013"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "da-remove-part-014",
+      "mode": "removePart",
+      "before": null,
+      "after": {
+        "answer": "hånd",
+        "options": [
+          "hånd",
+          "mus",
+          "ko"
+        ],
+        "pictureKeys": {
+          "hånd": "✋",
+          "mus": "🐭",
+          "ko": "🐄"
+        },
+        "promptRef": "src/content/soundPlay/da-oral-challenge-draft-20261221.json#da-remove-part-014"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    }
+  ],
+  "evidence": {
+    "original": {
+      "isolatedSourceAssertions": 45,
+      "nativeSpeaker": false,
+      "auditory": false,
+      "visual": false,
+      "projectQA": false,
+      "browser": false,
+      "iPad": false,
+      "mediaProduced": 0,
+      "live": false
+    },
+    "sourceBlobs": {
+      "src/content/danishOralChallenges.ts": "ca0c50e25e7ee7a94e74ffc5b334b919f765edba",
+      "src/content/soundPlay/da.json": "78ad8fa73b8be8de247a020f90bb868844636d48",
+      "src/content/soundPartRemoval.ts": "028482807bd01f122ab19f34144687acc6fff774"
+    },
+    "sourceChecksThisRecovery": 37,
+    "currentSourceRowCounts": {
+      "oddOnset": 16,
+      "removePart": 12
+    },
+    "scope": "source-level; no built runtime or media acceptance"
+  },
+  "requiredChecks": [
+    "exact mapping",
+    "native phonology",
+    "picture and real audio acceptance",
+    "history validation",
+    "project QA",
+    "exact approval",
+    "central registration",
+    "live device playback"
+  ],
+  "counts": {
+    "recoveredSourceDrafts": 5,
+    "newlyAuthored": 0,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "publishedEntries": null
+  },
+  "provenance": "Original source remains intact; categorized pointer does not approve activation or create a release queue. No media order."
+}
