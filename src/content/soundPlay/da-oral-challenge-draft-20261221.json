@@ -1,0 +1,152 @@
+{
+  "schema": "source-review-draft",
+  "packageId": "SOUNDPLAY-DA-ORAL-20261221-0446",
+  "rotation": "Alla språk",
+  "language": "da",
+  "locale": "da-DK",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "workstream": "sound-play",
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "baseTasks": null,
+  "variants": null,
+  "counterScope": "Runtime not measured. Five authored source drafts; not imported or playable.",
+  "sourceBlobs": {
+    "src/content/danishOralChallenges.ts": "ca0c50e25e7ee7a94e74ffc5b334b919f765edba",
+    "src/content/soundPlay/da.json": "78ad8fa73b8be8de247a020f90bb868844636d48",
+    "src/content/soundPartRemoval.ts": "028482807bd01f122ab19f34144687acc6fff774"
+  },
+  "lexicalReferences": [
+    "https://ordnet.dk/ddo/ordbog?query=saks",
+    "https://ordnet.dk/ddo/ordbog?query=seng",
+    "https://ordnet.dk/ddo/ordbog/11016359",
+    "https://ordnet.dk/ddo/ordbog?query=fly",
+    "https://ordnet.dk/ddo/ordbog?query=l%C3%B8ve",
+    "https://ordnet.dk/ddo/ordbog?query=l%C3%A5s",
+    "https://ordnet.dk/ddo/ordbog/tandpasta",
+    "https://ordnet.dk/ddo/ordbog?query=h%C3%A5ndtaske"
+  ],
+  "acceptance": {
+    "isolatedSourceAssertions": 45,
+    "nativeSpeaker": false,
+    "auditory": false,
+    "visual": false,
+    "projectQA": false,
+    "browser": false,
+    "iPad": false,
+    "mediaProduced": 0,
+    "live": false
+  },
+  "handoff": {
+    "audio": "Existing da-DK clips must be deduplicated and native/audio accepted before any GitHub synthesis no earlier than 2026-12-22. No approved voice or cost authorization is asserted.",
+    "image": "Reuse listed source picture keys; Work verifies existing actual motifs. No new images requested."
+  },
+  "drafts": [
+    {
+      "id": "da-odd-onset-017",
+      "mode": "oddOnset",
+      "options": [
+        "saks",
+        "seng",
+        "ko"
+      ],
+      "answer": "ko",
+      "initialPhonemes": [
+        "/s/",
+        "/s/",
+        "/k/"
+      ],
+      "prompt": "Lyt til ordene: Saks … Seng … Ko. Hvilket ord begynder med en anden lyd?",
+      "explanation": "Saks og seng begynder med s-lyden. Ko begynder med k-lyden.",
+      "existingPictureKeys": {
+        "saks": "✂",
+        "seng": "🛏",
+        "ko": "🐄"
+      }
+    },
+    {
+      "id": "da-odd-onset-018",
+      "mode": "oddOnset",
+      "options": [
+        "fugl",
+        "fly",
+        "kat"
+      ],
+      "answer": "kat",
+      "initialPhonemes": [
+        "/f/",
+        "/f/",
+        "/k/"
+      ],
+      "prompt": "Lyt til ordene: Fugl … Fly … Kat. Hvilket ord begynder med en anden lyd?",
+      "explanation": "Fugl og fly begynder med f-lyden. Kat begynder med k-lyden.",
+      "existingPictureKeys": {
+        "fugl": "🐦",
+        "fly": "✈️",
+        "kat": "🐈"
+      }
+    },
+    {
+      "id": "da-odd-onset-019",
+      "mode": "oddOnset",
+      "options": [
+        "løve",
+        "lås",
+        "mus"
+      ],
+      "answer": "mus",
+      "initialPhonemes": [
+        "/l/",
+        "/l/",
+        "/m/"
+      ],
+      "prompt": "Lyt til ordene: Løve … Lås … Mus. Hvilket ord begynder med en anden lyd?",
+      "explanation": "Løve og lås begynder med l-lyden. Mus begynder med m-lyden.",
+      "existingPictureKeys": {
+        "løve": "🦁",
+        "lås": "🔒",
+        "mus": "🐭"
+      }
+    },
+    {
+      "id": "da-remove-part-013",
+      "mode": "removePart",
+      "compound": "tandpasta",
+      "removed": "pasta",
+      "answer": "tand",
+      "options": [
+        "tand",
+        "hund",
+        "træ"
+      ],
+      "prompt": "Lyt til ordet tandpasta. Fjern pasta. Hvilket ord er tilbage?",
+      "explanation": "Når vi fjerner pasta fra tandpasta, er tand tilbage.",
+      "compoundPictureReference": "/sound-play/nb-toothpaste.svg",
+      "existingPictureKeys": {
+        "tand": "🦷",
+        "hund": "🐕",
+        "træ": "🌳"
+      }
+    },
+    {
+      "id": "da-remove-part-014",
+      "mode": "removePart",
+      "compound": "håndtaske",
+      "removed": "taske",
+      "answer": "hånd",
+      "options": [
+        "hånd",
+        "mus",
+        "ko"
+      ],
+      "prompt": "Lyt til ordet håndtaske. Fjern taske. Hvilket ord er tilbage?",
+      "explanation": "Når vi fjerner taske fra håndtaske, er hånd tilbage.",
+      "compoundPictureReference": "👜",
+      "existingPictureKeys": {
+        "hånd": "✋",
+        "mus": "🐭",
+        "ko": "🐄"
+      }
+    }
+  ]
+}
