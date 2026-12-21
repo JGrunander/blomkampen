@@ -1,0 +1,74 @@
+name: Production 783 read-only trial
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+jobs:
+  verify:
+    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/test/central-production-783-20261220'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the exact merge and browser evidence without journal writes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          const {reconcileImageProduction,runBrowserProbe}=require('./scripts/central-image-production.cjs');
+          const repository='JGrunander/blomkampen';
+          const expected='00dfe234889e108ae045ac6ae6a487a8874a63d4';
+          async function get(path) {
+            const response=await fetch('https://api.github.com/repos/'+repository+path,{
+              headers:{authorization:'Bearer '+process.env.GH_TOKEN,accept:'application/vnd.github+json'},
+              signal:AbortSignal.timeout(20000),
+            });
+            if(!response.ok)throw Error('GitHub read failed: '+path+' '+response.status);
+            return response.json();
+          }
+          async function readQueue() {
+            const note=await get('/issues/comments/7679677087');
+            if(!note.issue_url.endsWith('/issues/731'))throw Error('Unexpected journal');
+            const queue=JSON.parse(note.body.match(/```json\n([\s\S]*?)\n```/)[1]);
+            const item=queue.packages.find(row=>row.pr===783);
+            if(!item||item.state!=='queued')throw Error('Expected queued PR 783');
+            return note;
+          }
+          async function readMain() {
+            const ref=await get('/git/ref/heads/main');
+            if(ref.object.sha!==expected)throw Error('Main changed; stop for reconciliation');
+            return ref.object.sha;
+          }
+          async function readLive() {
+            const response=await fetch('https://blomkampen.joakimgrunander.workers.dev/build-info.json',
+              {cache:'no-store',signal:AbortSignal.timeout(15000)});
+            if(!response.ok)throw Error('Production build-info unavailable: '+response.status);
+            return (await response.json()).commit;
+          }
+          let receipt;
+          reconcileImageProduction({
+            read:get,readQueue,readMain,readLive,
+            probe:runBrowserProbe,runId:Number(process.env.GITHUB_RUN_ID),
+            writeQueue:async body=>{
+              const queue=JSON.parse(body.match(/```json\n([\s\S]*?)\n```/)[1]);
+              const item=queue.packages.find(row=>row.pr===783);
+              if(item?.production?.merge!==expected)throw Error('Unexpected receipt');
+              receipt=item.production;
+              throw Error('Read-only trial: receipt validated but not persisted');
+            },
+          }).then(result=>{throw Error('No receipt produced: '+JSON.stringify(result));})
+            .catch(error=>{
+              if(receipt&&error.message==='Read-only trial: receipt validated but not persisted'){
+                console.log(JSON.stringify({state:'read-only-production-evidence',receipt}));
+                return;
+              }
+              console.error(error.stack||error.message);process.exitCode=1;
+            });
+          NODE
