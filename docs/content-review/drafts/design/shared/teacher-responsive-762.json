@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-21",
+  "id": "TEACHER-RESPONSIVE-20261216",
+  "mapping": [
+    "A22",
+    "#762"
+  ],
+  "activationApproved": false,
+  "approvalNote": "Product design approved in #762; no exact candidate activation approval. Archive only; never promote entire draft branch or this JSON as runtime.",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "originalBase": "1db61b0a0552a01d6f51790af0656a1999e2d038",
+  "sourceRef": "drafts/design/shared/teacher-responsive-762",
+  "head": "d5df4e91df38f6e79fb7400162d56cdc7db104e2",
+  "sourceOrders": [
+    "#762",
+    "https://github.com/JGrunander/blomkampen/issues/762#issuecomment-7786568809",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7885967621",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802169232"
+  ],
+  "files": [
+    {
+      "path": "src/pages/Larare.tsx",
+      "before": "6eaf96e184565c7af7441728c85f9f5265339892",
+      "after": "a87eb963ba1e81efb318e5545e29bd3a4c4cb146",
+      "main": "6eaf96e184565c7af7441728c85f9f5265339892",
+      "pr739": "7225ba071b8d85fc430d9640b62f801e9004051c",
+      "pr759": "6eaf96e184565c7af7441728c85f9f5265339892",
+      "changes": {
+        "additions": 61,
+        "deletions": 45
+      }
+    },
+    {
+      "path": "src/pages/Larare.css",
+      "before": null,
+      "after": "926e7ea9cd8fd9de83fd721311138fff99e171c7",
+      "main": null,
+      "pr739": null,
+      "pr759": null,
+      "changes": {
+        "additions": 106,
+        "deletions": 0
+      }
+    },
+    {
+      "path": "e2e/teacher.spec.ts",
+      "before": "164b3b0c3179de9e39ccaa40e6c2bd61d191b0f6",
+      "after": "eaa1f110a738fbdfa3732b432601108d70db043c",
+      "main": "164b3b0c3179de9e39ccaa40e6c2bd61d191b0f6",
+      "pr739": "20db7a84a2b19476c1f2ef1c27fec30c170ce817",
+      "pr759": "164b3b0c3179de9e39ccaa40e6c2bd61d191b0f6",
+      "changes": {
+        "additions": 67,
+        "deletions": 0
+      }
+    }
+  ],
+  "acceptance": [
+    "85% desktop max 1400px, 90% smaller desktop, 94% iPad and portrait mobile, 96% landscape mobile; one/two columns according to space; safe areas, no horizontal overflow.",
+    "Responsive heading +30%, body +25%, buttons and list names +30%, language selector +20%, spacing +20%; at least 44x44 CSS px targets; verify actual sizes and long translations.",
+    "Create/edit/save/reload/share lists, preserve storage format; QR quiet zone, dialog scroll, accessible name, Escape, close, focus trap and return; touch and keyboard.",
+    "Nine viewport pairs from #762 plus zoom and large text; sv/en and long translations; all full versions show teacher access; specific shared task hides it."
+  ],
+  "targetRoutes": [
+    "/larare",
+    "/",
+    "/dela",
+    "/dela/svenska/engelska"
+  ],
+  "qa": {
+    "sourceCandidate": "not run",
+    "historicalSourceReview": "7885967621: exact three-file diff; no runtime QA",
+    "related739Run": 50711532041,
+    "related739Conclusion": "9 jobs success on its own tested version; not #762 QA",
+    "viewportCases": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1180,
+        820
+      ],
+      [
+        820,
+        1180
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        320,
+        568
+      ]
+    ]
+  },
+  "dependsOn": [],
+  "coordination": [
+    "#739 touches Larare.tsx and e2e/teacher.spec.ts: integrate exact unique deltas on fresh main after central release or coordinate with active candidate; never overwrite #739 full files.",
+    "#759 has identical original blobs on these paths; still preserve share/teacher visibility semantics and test together.",
+    "#771 already merged and live-receipted; no duplicate implementation."
+  ],
+  "media": {
+    "workImage": "not-needed",
+    "azure": "not-needed",
+    "elevenLabs": "not-needed"
+  },
+  "status": "durable-original-candidate-not-qa-approved",
+  "blockers": [
+    "WIP 3 #739/#757/#748, no new QA/PR.",
+    "#739 overlap requires exact merge/delta reconciliation after its release; current original before blobs match main 3/3 including absent CSS.",
+    "#793 remains open; central handoff only after current exact QA/approval and contract; no promotion of archive."
+  ],
+  "live": "unverified"
+}
