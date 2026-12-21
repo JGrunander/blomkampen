@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-21",
+  "id": "tablet-sign-alphabet-a09",
+  "mapping": [
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "#759"
+  ],
+  "activationApproved": false,
+  "status": "reference-only; exact geometry acceptance pending",
+  "sourceOrders": [
+    7764288658,
+    7766689124,
+    7764303626,
+    7770964484,
+    7802169232
+  ],
+  "sourceRef": "draft/sign-alphabet-centered-ipad-20261216",
+  "originalBase": "607446371f7b023125ee811de910e0c1f5b5f796",
+  "head": "f9f1eb3bee8dd75d4f9800d5bd9f028a337f5feb",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "files": [
+    {
+      "path": "e2e/hand-alphabet-menu.spec.ts",
+      "before": "1326635f5d391eb150bf45475c3a628d93f9cece",
+      "after": "6a275e8409ab3fd30e9370b8c3f602b080af82e2",
+      "main": "9b75339c0bd43e7b9d9b4739519e0d7fbf818887",
+      "coordinated": "f9b791af63bae5862a75f847c0d0d067d97a248c"
+    },
+    {
+      "path": "src/components/HangmanGame.tsx",
+      "before": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+      "after": "bfa2d01b9253bede506d385e12bd8d08572187a7",
+      "main": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+      "coordinated": "101660e3205f3070c2968da160e74e30f15d075b"
+    },
+    {
+      "path": "src/components/ToddlerDragDrop.tsx",
+      "before": "5f066f2af5891a936778c2803350f76a04f567ea",
+      "after": "6e32167a8f1b44b27d71e548af49979fcd284667",
+      "main": "5f066f2af5891a936778c2803350f76a04f567ea",
+      "coordinated": "fb98b441c9b6e4cb3b139ee6aa56b019547c663e"
+    },
+    {
+      "path": "src/index.css",
+      "before": "f9301365b1a0bcfec0a30fc506f792ad8181a9f6",
+      "after": "b9aebe2b7f218bed1d3cad3907ce8d27492da319",
+      "main": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+      "coordinated": "053fc815199cde81233de7ee7e817930a9c8cb0f"
+    }
+  ],
+  "originalDiff": {
+    "additions": 145,
+    "deletions": 12,
+    "files": 4
+  },
+  "coordinatedCandidate": {
+    "pr": 759,
+    "head": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+    "base": "00dfe234889e108ae045ac6ae6a487a8874a63d4",
+    "testPath": "e2e/handAlphabetTablet.spec.ts",
+    "testBlob": "0e147d4561ff67ea7a5df5b66c3eae4212617744",
+    "note": "Prefer the existing coordinated portal and shared keyboard/drag host; do not cherry-pick the old competing implementation. Original 42x48 CSS px tablet slot vs coordinated square clamp(96px,17vw,138px), landscape clamp(96px,13vw,138px). Existing test asserts width <80% of image, not 75% of prior slot. Baseline size and exact -25% relative to original approved reference must be reconciled, not guessed."
+  },
+  "acceptance": [
+    "Both iPad orientations, same real central target in keyboard and drag modes; equal gaps; correct drop; 25% reduction from approved original; larger keys and glyphs; preserve 29 letters, fullscreen, no clipping; main/Dela/sv-en; preserve #771 and later corrected #759 geometry."
+  ],
+  "dependencies": [
+    "#759 coordinated package",
+    "retain #652/#657/#704 and #771",
+    "WIP 3, central exact QA and publication"
+  ],
+  "media": {
+    "work": "not needed",
+    "azure": "not needed",
+    "elevenLabs": "not needed"
+  },
+  "qa": {
+    "original": "No validated app QA in source journal",
+    "coordinated": "Test source inspected; no new run, exact 25% baseline acceptance unresolved",
+    "live": "not verified"
+  },
+  "handoff": "Existing #759 coordinated stream only; central owner must resolve measured baseline and run exact targeted/full QA when WIP allows. Reference archive, not release queue or runtime source."
+}
