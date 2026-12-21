@@ -1,0 +1,2798 @@
+{
+  "kind": "recovered-content-evidence-not-release-manifest",
+  "packageId": "sfx-object-listen-expand-31",
+  "ownerRole": ":46",
+  "rotation": "Svenska/Engelska",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "sourceBlobs": {
+    "objectSoundPlay": "4614f8df262a7d7c74e1c203962977d099a93646",
+    "playableSoundRounds": "0e9bc726055ed372ccd884d88304465b395f0d2a8",
+    "materialApprovals": "2f02e70da45b9b1c834a25c98806a3a228b8f13c"
+  },
+  "originalJournals": [
+    7813688633,
+    7815420122
+  ],
+  "activeCurrentSourceIds": [
+    "phone",
+    "piano",
+    "drum",
+    "clock",
+    "flute",
+    "siren",
+    "engine",
+    "guitar",
+    "dog",
+    "cat",
+    "cow",
+    "sheep",
+    "horse",
+    "duck",
+    "bird",
+    "waves",
+    "keys",
+    "clap",
+    "bee"
+  ],
+  "excludedCurrentSourceIds": [
+    "rain",
+    "snowstorm",
+    "ticking",
+    "knock"
+  ],
+  "counts": {
+    "recovered": 44,
+    "prepared": 40,
+    "held": 4,
+    "privateMatches": 44,
+    "privateMissing": 0,
+    "privateChanged": 0,
+    "mainImages": 18,
+    "inboxImages": 6,
+    "openPrImages": 7,
+    "mainEffectsExactPath": 0,
+    "sourceChecks": 441
+  },
+  "records": [
+    {
+      "contentId": "frog",
+      "originalOrder": 20,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Groda",
+        "en": "Frog"
+      },
+      "distractorIds": [
+        "piano",
+        "clock"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Väckarklocka"
+        ],
+        "en": [
+          "Piano",
+          "Alarm clock"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-frog.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-frog.webp",
+        "historicalEvidence": "388d807612eec8df35566b9cf21d0aa2e9717ed7",
+        "mainBlob": "388d807612eec8df35566b9cf21d0aa2e9717ed7",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/frog.mp3",
+        "historicalGitBlob": "6a67ed4e51e289e024acb6e0665baa35935d450a",
+        "observedPrivateGitBlob": "6a67ed4e51e289e024acb6e0665baa35935d450a",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/frog.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "pig",
+      "originalOrder": 21,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Gris",
+        "en": "Pig"
+      },
+      "distractorIds": [
+        "flute",
+        "keys"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Flöjt",
+          "Nycklar"
+        ],
+        "en": [
+          "Flute",
+          "Keys"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-pig.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-pig.webp",
+        "historicalEvidence": "8e0d8e1255c998e8dfcca6309cffc4598c8302e4",
+        "mainBlob": "8e0d8e1255c998e8dfcca6309cffc4598c8302e4",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/pig.mp3",
+        "historicalGitBlob": "fe1880644d82aa40bca24437e3b3b71853b91276",
+        "observedPrivateGitBlob": "fe1880644d82aa40bca24437e3b3b71853b91276",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/pig.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "rooster",
+      "originalOrder": 22,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Tupp",
+        "en": "Rooster"
+      },
+      "distractorIds": [
+        "piano",
+        "engine"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Motorcykel"
+        ],
+        "en": [
+          "Piano",
+          "Motorcycle"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-rooster.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-rooster.webp",
+        "historicalEvidence": "98d554c09f18903e008e27e8f2324d0c888d87fd",
+        "mainBlob": "98d554c09f18903e008e27e8f2324d0c888d87fd",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/rooster.mp3",
+        "historicalGitBlob": "787e1892cb1f947bca45bff1a19e6d63b0e94b07",
+        "observedPrivateGitBlob": "787e1892cb1f947bca45bff1a19e6d63b0e94b07",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/rooster.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "owl",
+      "originalOrder": 23,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Uggla",
+        "en": "Owl"
+      },
+      "distractorIds": [
+        "drum",
+        "keys"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Trumma",
+          "Nycklar"
+        ],
+        "en": [
+          "Drum",
+          "Keys"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-owl.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-owl.webp",
+        "historicalEvidence": "67c56de38bcde76c9baf3fffaa03bbbe41fb8a13",
+        "mainBlob": "67c56de38bcde76c9baf3fffaa03bbbe41fb8a13",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/owl.mp3",
+        "historicalGitBlob": "715beedbd9bd5030327f9b473706c9415de6b733",
+        "observedPrivateGitBlob": "715beedbd9bd5030327f9b473706c9415de6b733",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/owl.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "elephant",
+      "originalOrder": 24,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Elefant",
+        "en": "Elephant"
+      },
+      "distractorIds": [
+        "guitar",
+        "clock"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Gitarr",
+          "Väckarklocka"
+        ],
+        "en": [
+          "Guitar",
+          "Alarm clock"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-elephant.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-elephant.webp",
+        "historicalEvidence": "0610973065a6c17721759305e8a8b41acf77ec21",
+        "mainBlob": "0610973065a6c17721759305e8a8b41acf77ec21",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/elephant.mp3",
+        "historicalGitBlob": "ef2ddeffcac455b1dccd7b4e9cf4f4999ce47f14",
+        "observedPrivateGitBlob": "ef2ddeffcac455b1dccd7b4e9cf4f4999ce47f14",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/elephant.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "lion",
+      "originalOrder": 25,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Lejon",
+        "en": "Lion"
+      },
+      "distractorIds": [
+        "piano",
+        "phone"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Telefon"
+        ],
+        "en": [
+          "Piano",
+          "Telephone"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-lion.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-lion.webp",
+        "historicalEvidence": "bc8db33be2c9ca4740bab85cddd9b3f8a199f4a5",
+        "mainBlob": "bc8db33be2c9ca4740bab85cddd9b3f8a199f4a5",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/lion.mp3",
+        "historicalGitBlob": "b749adb076d34f2ca688573463df321f3483317d",
+        "observedPrivateGitBlob": "b749adb076d34f2ca688573463df321f3483317d",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/lion.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "train",
+      "originalOrder": 32,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Tåg",
+        "en": "Train"
+      },
+      "distractorIds": [
+        "cat",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Piano"
+        ],
+        "en": [
+          "Cat",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-train.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-train.webp",
+        "historicalEvidence": "404dfd79b5bb8a6d06411a85d0d7e1f8aa3b994c",
+        "mainBlob": "404dfd79b5bb8a6d06411a85d0d7e1f8aa3b994c",
+        "inboxBlob": "ddafe89629c272a4c55a57fd8947d6baa5ad71b1",
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/train.mp3",
+        "historicalGitBlob": "a3b107546755e5f3df66d3c43fb806e2b549bc08",
+        "observedPrivateGitBlob": "a3b107546755e5f3df66d3c43fb806e2b549bc08",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/train.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "airplane",
+      "originalOrder": 33,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Flygplan",
+        "en": "Airplane"
+      },
+      "distractorIds": [
+        "dog",
+        "drum"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Hund",
+          "Trumma"
+        ],
+        "en": [
+          "Dog",
+          "Drum"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-airplane.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-airplane.webp",
+        "historicalEvidence": "a2e22ee676ee12469f2c95a6b97a6741e6051503",
+        "mainBlob": "e4eda7d1af6a8091c2b150fdbb4e446c3a02d649",
+        "inboxBlob": "e4eda7d1af6a8091c2b150fdbb4e446c3a02d649",
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/airplane.mp3",
+        "historicalGitBlob": "aa5a165b311398b695eb3c08327c8659c35357fe",
+        "observedPrivateGitBlob": "aa5a165b311398b695eb3c08327c8659c35357fe",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/airplane.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "helicopter",
+      "originalOrder": 34,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Helikopter",
+        "en": "Helicopter"
+      },
+      "distractorIds": [
+        "cat",
+        "guitar"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Gitarr"
+        ],
+        "en": [
+          "Cat",
+          "Guitar"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-helicopter.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-helicopter.webp",
+        "historicalEvidence": "154caa365af1c77247fb25b927b6d0ecde705de7",
+        "mainBlob": "154caa365af1c77247fb25b927b6d0ecde705de7",
+        "inboxBlob": "eae35717ca891443efb4c8a2b65f25e2ce2705ed",
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/helicopter.mp3",
+        "historicalGitBlob": "bb463af3fa6feac4c18b483a318595b38c98e918",
+        "observedPrivateGitBlob": "bb463af3fa6feac4c18b483a318595b38c98e918",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/helicopter.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "toilet",
+      "originalOrder": 42,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Spolande toalett",
+        "en": "Flushing toilet"
+      },
+      "distractorIds": [
+        "dog",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Hund",
+          "Piano"
+        ],
+        "en": [
+          "Dog",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-toilet.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-toilet.webp",
+        "historicalEvidence": "b02a513b2d0df815379d5dff99553fa99b717c12",
+        "mainBlob": "b02a513b2d0df815379d5dff99553fa99b717c12",
+        "inboxBlob": "eb32e739fa070a14064d258fae46f9e1483f7740",
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/toilet.mp3",
+        "historicalGitBlob": "247ae30dda1a996c81a14046ec93a4b178affa37",
+        "observedPrivateGitBlob": "247ae30dda1a996c81a14046ec93a4b178affa37",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/toilet.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "violin",
+      "originalOrder": 45,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Fiol",
+        "en": "Violin"
+      },
+      "distractorIds": [
+        "cow",
+        "clap"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Handklappning"
+        ],
+        "en": [
+          "Cow",
+          "Clapping"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp",
+        "historicalEvidence": "dfbecf456c1f824aafecfa22c6758344ae48e2d6",
+        "mainBlob": "dfbecf456c1f824aafecfa22c6758344ae48e2d6",
+        "inboxBlob": "0ce261807dba2993012c6946c38a654f1a048f71",
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/violin.mp3",
+        "historicalGitBlob": "4e0ff7cc65fa13e23cbc9babb1feef471563ea46",
+        "observedPrivateGitBlob": "4e0ff7cc65fa13e23cbc9babb1feef471563ea46",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/violin.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "goat",
+      "originalOrder": 51,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Get",
+        "en": "Goat"
+      },
+      "distractorIds": [
+        "piano",
+        "keys"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Nycklar"
+        ],
+        "en": [
+          "Piano",
+          "Keys"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp",
+        "historicalEvidence": "40f6573c284778aa03add745f0e8fa3ddfc06f40",
+        "mainBlob": "40f6573c284778aa03add745f0e8fa3ddfc06f40",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/goat.mp3",
+        "historicalGitBlob": "a2c058a0625e4b2fbb9951873a15e5df57915ece",
+        "observedPrivateGitBlob": "a2c058a0625e4b2fbb9951873a15e5df57915ece",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/goat.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "hen",
+      "originalOrder": 52,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Höna",
+        "en": "Hen"
+      },
+      "distractorIds": [
+        "guitar",
+        "engine"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Gitarr",
+          "Motorcykel"
+        ],
+        "en": [
+          "Guitar",
+          "Motorcycle"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-hen.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-hen.webp",
+        "historicalEvidence": "67d4b62ae76335a26c4358d2b28a16cef7b66f11",
+        "mainBlob": "67d4b62ae76335a26c4358d2b28a16cef7b66f11",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/hen.mp3",
+        "historicalGitBlob": "ca602632f17f65b745abd4d2127d39a7d90bbb23",
+        "observedPrivateGitBlob": "ca602632f17f65b745abd4d2127d39a7d90bbb23",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/hen.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "goose",
+      "originalOrder": 53,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Gås",
+        "en": "Goose"
+      },
+      "distractorIds": [
+        "piano",
+        "keys"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Nycklar"
+        ],
+        "en": [
+          "Piano",
+          "Keys"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-goose.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-goose.webp",
+        "historicalEvidence": "f326e2446fc943394247f34ef71a20141ed199de",
+        "mainBlob": "f326e2446fc943394247f34ef71a20141ed199de",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/goose.mp3",
+        "historicalGitBlob": "54ff6e3cfdfc14c51daecd92cc154b04911819a9",
+        "observedPrivateGitBlob": "54ff6e3cfdfc14c51daecd92cc154b04911819a9",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/goose.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "pigeon",
+      "originalOrder": 57,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Duva",
+        "en": "Pigeon"
+      },
+      "distractorIds": [
+        "guitar",
+        "clock"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Gitarr",
+          "Väckarklocka"
+        ],
+        "en": [
+          "Guitar",
+          "Alarm clock"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-pigeon.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-pigeon.webp",
+        "historicalEvidence": "97ea4a1f19c2a28b13751e8c1becbd6e1cfcb5fd",
+        "mainBlob": "97ea4a1f19c2a28b13751e8c1becbd6e1cfcb5fd",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/pigeon.mp3",
+        "historicalGitBlob": "cb9550bbbf9547444ed7c1057043bfe17af93cde",
+        "observedPrivateGitBlob": "cb9550bbbf9547444ed7c1057043bfe17af93cde",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/pigeon.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "cricket",
+      "originalOrder": 59,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Syrsa",
+        "en": "Cricket"
+      },
+      "distractorIds": [
+        "cow",
+        "drum"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Trumma"
+        ],
+        "en": [
+          "Cow",
+          "Drum"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-cricket.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-cricket.webp",
+        "historicalEvidence": "e24348156d04619cce715362da3963877e1fc285",
+        "mainBlob": "e24348156d04619cce715362da3963877e1fc285",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/cricket.mp3",
+        "historicalGitBlob": "204cd361609508cf4dced9b5d074d0939568e5df",
+        "observedPrivateGitBlob": "204cd361609508cf4dced9b5d074d0939568e5df",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/cricket.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "toothbrush",
+      "originalOrder": 64,
+      "sourceJournal": 7813688633,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Borsta tänder",
+        "en": "Brushing teeth"
+      },
+      "distractorIds": [
+        "piano",
+        "dog"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Hund"
+        ],
+        "en": [
+          "Piano",
+          "Dog"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-toothbrush.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-toothbrush.webp",
+        "historicalEvidence": "f52320f95dc8d1f10bef4d306ef02537607db8b6",
+        "mainBlob": "f52320f95dc8d1f10bef4d306ef02537607db8b6",
+        "inboxBlob": "03ef5464038cdee6c06c04638f902a1a45c9ed2f",
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7813688633,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/toothbrush.mp3",
+        "historicalGitBlob": "6dd201b1c0e19c857dea0401067089528432c391",
+        "observedPrivateGitBlob": "6dd201b1c0e19c857dea0401067089528432c391",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/toothbrush.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "mouse",
+      "originalOrder": 26,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Mus",
+        "en": "Mouse"
+      },
+      "distractorIds": [
+        "piano",
+        "engine"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Motorcykel"
+        ],
+        "en": [
+          "Piano",
+          "Motorcycle"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-mouse-animal.webp",
+        "canonicalNewTarget": null,
+        "historicalEvidence": "Villkorat återbruk src/assets/bornholmslek/bildbank/spraklekar-mouse-animal.webp blob 28e2d7577e9f9d4d974b7f6af66db8dd872cfdcc; clip-alias måste explicit provas",
+        "mainBlob": "28e2d7577e9f9d4d974b7f6af66db8dd872cfdcc",
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": true,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/mouse.mp3",
+        "historicalGitBlob": "53da08f2fd19c370c8c17bc79d89c8f006e9bbe9",
+        "observedPrivateGitBlob": "53da08f2fd19c370c8c17bc79d89c8f006e9bbe9",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/mouse.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "thunder",
+      "originalOrder": 28,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Åska",
+        "en": "Thunder"
+      },
+      "distractorIds": [
+        "cat",
+        "flute"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Flöjt"
+        ],
+        "en": [
+          "Cat",
+          "Flute"
+        ]
+      },
+      "status": "held-natural-sound-policy",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-thunder.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-thunder.webp",
+        "historicalEvidence": "Privat bildkvitto 7813953400; ej main · HÅLL naturregel",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/thunder.mp3",
+        "historicalGitBlob": "62f27261cfad3c8319a0d74551c5a7dba67b2505",
+        "observedPrivateGitBlob": "62f27261cfad3c8319a0d74551c5a7dba67b2505",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/thunder.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "wind",
+      "originalOrder": 29,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Vind",
+        "en": "Wind"
+      },
+      "distractorIds": [
+        "dog",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Hund",
+          "Piano"
+        ],
+        "en": [
+          "Dog",
+          "Piano"
+        ]
+      },
+      "status": "held-natural-sound-policy",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-wind.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-wind.webp",
+        "historicalEvidence": "Privat bildkvitto 7813953400; ej main · HÅLL naturregel",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/wind.mp3",
+        "historicalGitBlob": "a3c3392113c143b47e3560e7819d5fe5eeaa86aa",
+        "observedPrivateGitBlob": "a3c3392113c143b47e3560e7819d5fe5eeaa86aa",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/wind.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "stream",
+      "originalOrder": 30,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Bäck",
+        "en": "Stream"
+      },
+      "distractorIds": [
+        "guitar",
+        "dog"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Gitarr",
+          "Hund"
+        ],
+        "en": [
+          "Guitar",
+          "Dog"
+        ]
+      },
+      "status": "held-natural-sound-policy",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-stream.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-stream.webp",
+        "historicalEvidence": "Privat bildkvitto 7813953400; ej main · HÅLL naturregel",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/stream.mp3",
+        "historicalGitBlob": "a3060f5ec7b85184a30b17777716d9723a2403d9",
+        "observedPrivateGitBlob": "a3060f5ec7b85184a30b17777716d9723a2403d9",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/stream.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "leaves",
+      "originalOrder": 31,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Prasslande löv",
+        "en": "Rustling leaves"
+      },
+      "distractorIds": [
+        "cow",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Piano"
+        ],
+        "en": [
+          "Cow",
+          "Piano"
+        ]
+      },
+      "status": "held-natural-sound-policy",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-leaves.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-leaves.webp",
+        "historicalEvidence": "Privat bildkvitto 7814762923; ej main · HÅLL naturregel",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/leaves.mp3",
+        "historicalGitBlob": "54192b81e4a1ba73ee8cff6236b5cc132ea2e4de",
+        "observedPrivateGitBlob": "54192b81e4a1ba73ee8cff6236b5cc132ea2e4de",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/leaves.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "tractor",
+      "originalOrder": 35,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Traktor",
+        "en": "Tractor"
+      },
+      "distractorIds": [
+        "cat",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Piano"
+        ],
+        "en": [
+          "Cat",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-tractor.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-tractor.webp",
+        "historicalEvidence": "Privat bildkvitto 7814980520; ej main",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/tractor.mp3",
+        "historicalGitBlob": "b83770b537aec19096882ef474790052a1336c53",
+        "observedPrivateGitBlob": "b83770b537aec19096882ef474790052a1336c53",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/tractor.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "bicycle_bell",
+      "originalOrder": 36,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Cykelringklocka",
+        "en": "Bicycle bell"
+      },
+      "distractorIds": [
+        "cat",
+        "guitar"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Gitarr"
+        ],
+        "en": [
+          "Cat",
+          "Guitar"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-bicycle_bell.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-bicycle_bell.webp",
+        "historicalEvidence": "Privat bildkvitto 7815119341; ej main",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/bicycle_bell.mp3",
+        "historicalGitBlob": "48370834fdb38c2d69333aeb5563705c84e66572",
+        "observedPrivateGitBlob": "48370834fdb38c2d69333aeb5563705c84e66572",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/bicycle_bell.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "vacuum",
+      "originalOrder": 37,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Dammsugare",
+        "en": "Vacuum cleaner"
+      },
+      "distractorIds": [
+        "cow",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Piano"
+        ],
+        "en": [
+          "Cow",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-vacuum.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-vacuum.webp",
+        "historicalEvidence": "#765 intag material-inbox/images/spraklekar-vacuum.webp; tidigare bytekvitto 7768054838",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [
+          {
+            "pr": 765,
+            "head": "dd1c858b0f80f0873e0abd6f6f75b54dc0c9edd9",
+            "path": "material-inbox/images/spraklekar-vacuum.webp",
+            "blob": "5de87a4434990fea99e32fde21bb153a48a2ff28"
+          }
+        ],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/vacuum.mp3",
+        "historicalGitBlob": "f57f5ae38bd740619d56a34e25077b316b5d0368",
+        "observedPrivateGitBlob": "f57f5ae38bd740619d56a34e25077b316b5d0368",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/vacuum.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "water_tap",
+      "originalOrder": 38,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Rinnande kran",
+        "en": "Running tap"
+      },
+      "distractorIds": [
+        "cat",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Piano"
+        ],
+        "en": [
+          "Cat",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-water_tap.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-water_tap.webp",
+        "historicalEvidence": "Privat bildkvitto 7815119341; ej main",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/water_tap.mp3",
+        "historicalGitBlob": "b0a60143466faaf32821235a8a8385fd8313c47e",
+        "observedPrivateGitBlob": "b0a60143466faaf32821235a8a8385fd8313c47e",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/water_tap.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "scissors",
+      "originalOrder": 40,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Sax",
+        "en": "Scissors"
+      },
+      "distractorIds": [
+        "cow",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Piano"
+        ],
+        "en": [
+          "Cow",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-scissors.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-scissors.webp",
+        "historicalEvidence": "Privat bildkvitto 7813953400; ej main",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/scissors.mp3",
+        "historicalGitBlob": "120e629f213489c3f71284128b6ffba77c02a831",
+        "observedPrivateGitBlob": "120e629f213489c3f71284128b6ffba77c02a831",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/scissors.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "hairdryer",
+      "originalOrder": 41,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Hårtork",
+        "en": "Hair dryer"
+      },
+      "distractorIds": [
+        "duck",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Anka",
+          "Piano"
+        ],
+        "en": [
+          "Duck",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-hairdryer.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-hairdryer.webp",
+        "historicalEvidence": "#765 intag material-inbox/images/spraklekar-hairdryer.webp; tidigare bytekvitto 7768054838",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [
+          {
+            "pr": 765,
+            "head": "dd1c858b0f80f0873e0abd6f6f75b54dc0c9edd9",
+            "path": "material-inbox/images/spraklekar-hairdryer.webp",
+            "blob": "2e54c6e103e89e4de66cb76c7b16a5e2fda61698"
+          }
+        ],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/hairdryer.mp3",
+        "historicalGitBlob": "eb8c1325aa98474a97f6e461d97cd9bbebcab6d6",
+        "observedPrivateGitBlob": "eb8c1325aa98474a97f6e461d97cd9bbebcab6d6",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/hairdryer.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "microwave",
+      "originalOrder": 43,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Mikrovågsugn",
+        "en": "Microwave"
+      },
+      "distractorIds": [
+        "dog",
+        "guitar"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Hund",
+          "Gitarr"
+        ],
+        "en": [
+          "Dog",
+          "Guitar"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-microwave.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-microwave.webp",
+        "historicalEvidence": "Privat bildkvitto 7815119341; ej main",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/microwave.mp3",
+        "historicalGitBlob": "0c1e8e64e17d152129e0b8ec1d0a3ead44fa3a69",
+        "observedPrivateGitBlob": "0c1e8e64e17d152129e0b8ec1d0a3ead44fa3a69",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/microwave.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "trumpet",
+      "originalOrder": 44,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Trumpet",
+        "en": "Trumpet"
+      },
+      "distractorIds": [
+        "dog",
+        "keys"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Hund",
+          "Nycklar"
+        ],
+        "en": [
+          "Dog",
+          "Keys"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-trumpet.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-trumpet.webp",
+        "historicalEvidence": "#765 intag material-inbox/images/spraklekar-trumpet.webp; tidigare bytekvitto 7768054838",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [
+          {
+            "pr": 765,
+            "head": "dd1c858b0f80f0873e0abd6f6f75b54dc0c9edd9",
+            "path": "material-inbox/images/spraklekar-trumpet.webp",
+            "blob": "a4ae36a9fb92ad94c88fa704c3df27b832e468a0"
+          }
+        ],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/trumpet.mp3",
+        "historicalGitBlob": "4851fec556048941f6b3b018f493c94f56a75f12",
+        "observedPrivateGitBlob": "4851fec556048941f6b3b018f493c94f56a75f12",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/trumpet.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "maracas",
+      "originalOrder": 46,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Maracas",
+        "en": "Maracas"
+      },
+      "distractorIds": [
+        "cow",
+        "flute"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Flöjt"
+        ],
+        "en": [
+          "Cow",
+          "Flute"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-maracas.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-maracas.webp",
+        "historicalEvidence": "#765 intag material-inbox/images/spraklekar-maracas.webp; tidigare bytekvitto 7768054838",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [
+          {
+            "pr": 765,
+            "head": "dd1c858b0f80f0873e0abd6f6f75b54dc0c9edd9",
+            "path": "material-inbox/images/spraklekar-maracas.webp",
+            "blob": "ae9ddc1fca1c273f37083c9128e28064b248b0f5"
+          }
+        ],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/maracas.mp3",
+        "historicalGitBlob": "cc171ad36103b04e56493df7b66fb5986894680b",
+        "observedPrivateGitBlob": "cc171ad36103b04e56493df7b66fb5986894680b",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/maracas.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "accordion",
+      "originalOrder": 47,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Dragspel",
+        "en": "Accordion"
+      },
+      "distractorIds": [
+        "cow",
+        "keys"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Nycklar"
+        ],
+        "en": [
+          "Cow",
+          "Keys"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-accordion.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-accordion.webp",
+        "historicalEvidence": "#764 intag material-inbox/images/spraklekar-accordion.webp; tidigare bytekvitto 7768054838",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [
+          {
+            "pr": 764,
+            "head": "7b419f0a2c8c3cd2a49a3f88811d5dc068e02f6d",
+            "path": "material-inbox/images/spraklekar-accordion.webp",
+            "blob": "021bd8f9342aa876c04c43de178081bfa22b8c27"
+          }
+        ],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/accordion.mp3",
+        "historicalGitBlob": "e17ae4d4942fae6583a7fadaf9596a6e3b22ebde",
+        "observedPrivateGitBlob": "e17ae4d4942fae6583a7fadaf9596a6e3b22ebde",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/accordion.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "footsteps",
+      "originalOrder": 48,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Fotsteg",
+        "en": "Footsteps"
+      },
+      "distractorIds": [
+        "cow",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Piano"
+        ],
+        "en": [
+          "Cow",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-footsteps.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-footsteps.webp",
+        "historicalEvidence": "Work reserverat 7815129673; invänta kvitto",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/footsteps.mp3",
+        "historicalGitBlob": "2c1fc6cb1382c15e2f90e20f483bbf4371d2c134",
+        "observedPrivateGitBlob": "2c1fc6cb1382c15e2f90e20f483bbf4371d2c134",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/footsteps.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "bouncing_ball",
+      "originalOrder": 49,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Studsande boll",
+        "en": "Bouncing ball"
+      },
+      "distractorIds": [
+        "cow",
+        "flute"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Flöjt"
+        ],
+        "en": [
+          "Cow",
+          "Flute"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-bouncing_ball.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-bouncing_ball.webp",
+        "historicalEvidence": "Work reserverat 7815129673; invänta kvitto",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/bouncing_ball.mp3",
+        "historicalGitBlob": "3b2a833125348b2ea0c2809d031b2224750c6568",
+        "observedPrivateGitBlob": "3b2a833125348b2ea0c2809d031b2224750c6568",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/bouncing_ball.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "paper",
+      "originalOrder": 50,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Prasslande papper",
+        "en": "Rustling paper"
+      },
+      "distractorIds": [
+        "cow",
+        "flute"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Flöjt"
+        ],
+        "en": [
+          "Cow",
+          "Flute"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-paper.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-paper.webp",
+        "historicalEvidence": "Work reserverat 7815129673; invänta kvitto",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/paper.mp3",
+        "historicalGitBlob": "ed49856c687d2e68f766b9c292b9c464a5919640",
+        "observedPrivateGitBlob": "ed49856c687d2e68f766b9c292b9c464a5919640",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/paper.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "donkey",
+      "originalOrder": 54,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Åsna",
+        "en": "Donkey"
+      },
+      "distractorIds": [
+        "phone",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Telefon",
+          "Piano"
+        ],
+        "en": [
+          "Telephone",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-donkey.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-donkey.webp",
+        "historicalEvidence": "#764 intag material-inbox/images/spraklekar-donkey.webp; tidigare bytekvitto 7768054838",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [
+          {
+            "pr": 764,
+            "head": "7b419f0a2c8c3cd2a49a3f88811d5dc068e02f6d",
+            "path": "material-inbox/images/spraklekar-donkey.webp",
+            "blob": "c6538da06a64a3119faaa41ae9554516142602eb"
+          }
+        ],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/donkey.mp3",
+        "historicalGitBlob": "68622f48eb14ca2968504e8900ba5f2b41d2cd7e",
+        "observedPrivateGitBlob": "68622f48eb14ca2968504e8900ba5f2b41d2cd7e",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/donkey.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "crow",
+      "originalOrder": 55,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Kråka",
+        "en": "Crow"
+      },
+      "distractorIds": [
+        "piano",
+        "keys"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Nycklar"
+        ],
+        "en": [
+          "Piano",
+          "Keys"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-crow.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-crow.webp",
+        "historicalEvidence": "#764 intag material-inbox/images/spraklekar-crow.webp; tidigare bytekvitto 7768054838",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [
+          {
+            "pr": 764,
+            "head": "7b419f0a2c8c3cd2a49a3f88811d5dc068e02f6d",
+            "path": "material-inbox/images/spraklekar-crow.webp",
+            "blob": "895c5e46cca422a07e30d87bc53e0ac11b4d1c8b"
+          }
+        ],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/crow.mp3",
+        "historicalGitBlob": "c5cc3964ad2ea082fc58224736f6501ef73dcc46",
+        "observedPrivateGitBlob": "c5cc3964ad2ea082fc58224736f6501ef73dcc46",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/crow.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "seagull",
+      "originalOrder": 56,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Mås",
+        "en": "Seagull"
+      },
+      "distractorIds": [
+        "cat",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Piano"
+        ],
+        "en": [
+          "Cat",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-seagull.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-seagull.webp",
+        "historicalEvidence": "Work reserverat 7815129673; invänta kvitto",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/seagull.mp3",
+        "historicalGitBlob": "dc153f05f191cc2cda0fed6aaf5e6551c91842d4",
+        "observedPrivateGitBlob": "dc153f05f191cc2cda0fed6aaf5e6551c91842d4",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/seagull.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "woodpecker",
+      "originalOrder": 58,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Hackspett",
+        "en": "Woodpecker"
+      },
+      "distractorIds": [
+        "cow",
+        "guitar"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Gitarr"
+        ],
+        "en": [
+          "Cow",
+          "Guitar"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-woodpecker.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-woodpecker.webp",
+        "historicalEvidence": "Work reserverat 7815129673; invänta kvitto",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/woodpecker.mp3",
+        "historicalGitBlob": "c06db0a7329f7e393986eeae0cc6585fb90e894a",
+        "observedPrivateGitBlob": "c06db0a7329f7e393986eeae0cc6585fb90e894a",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/woodpecker.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "cuckoo",
+      "originalOrder": 60,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Gök",
+        "en": "Cuckoo"
+      },
+      "distractorIds": [
+        "dog",
+        "drum"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Hund",
+          "Trumma"
+        ],
+        "en": [
+          "Dog",
+          "Drum"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-cuckoo.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-cuckoo.webp",
+        "historicalEvidence": "Work reserverat 7815129673; invänta kvitto",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/cuckoo.mp3",
+        "historicalGitBlob": "9fb274eec65392bc12ebc291ba85d07d10db830c",
+        "observedPrivateGitBlob": "9fb274eec65392bc12ebc291ba85d07d10db830c",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/cuckoo.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "doorbell",
+      "originalOrder": 61,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Dörrklocka",
+        "en": "Doorbell"
+      },
+      "distractorIds": [
+        "cat",
+        "drum"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Trumma"
+        ],
+        "en": [
+          "Cat",
+          "Drum"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-doorbell.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-doorbell.webp",
+        "historicalEvidence": "Exakt bildbehov till Work; dedup före eventuell beställning",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/doorbell.mp3",
+        "historicalGitBlob": "b705af30dd6cf1cac712d07ff4b644f7f593bff5",
+        "observedPrivateGitBlob": "b705af30dd6cf1cac712d07ff4b644f7f593bff5",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/doorbell.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "zipper",
+      "originalOrder": 62,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Dragkedja",
+        "en": "Zipper"
+      },
+      "distractorIds": [
+        "cow",
+        "flute"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Ko",
+          "Flöjt"
+        ],
+        "en": [
+          "Cow",
+          "Flute"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-zipper.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-zipper.webp",
+        "historicalEvidence": "Exakt bildbehov till Work; dedup före eventuell beställning",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/zipper.mp3",
+        "historicalGitBlob": "8f39f57b87c5e9cd069c4cb6f10909ecc113d3b8",
+        "observedPrivateGitBlob": "8f39f57b87c5e9cd069c4cb6f10909ecc113d3b8",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/zipper.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "tearing_paper",
+      "originalOrder": 63,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Rivande papper",
+        "en": "Tearing paper"
+      },
+      "distractorIds": [
+        "cat",
+        "piano"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Katt",
+          "Piano"
+        ],
+        "en": [
+          "Cat",
+          "Piano"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-tearing_paper.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-tearing_paper.webp",
+        "historicalEvidence": "Exakt bildbehov till Work; dedup före eventuell beställning",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/tearing_paper.mp3",
+        "historicalGitBlob": "08551890324aac464f3555d40b83ea2eec93e032",
+        "observedPrivateGitBlob": "08551890324aac464f3555d40b83ea2eec93e032",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/tearing_paper.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    },
+    {
+      "contentId": "pouring_water",
+      "originalOrder": 65,
+      "sourceJournal": 7815420122,
+      "locale": [
+        "sv",
+        "en"
+      ],
+      "category": "listen",
+      "answer": {
+        "sv": "Hälla vatten",
+        "en": "Pouring water"
+      },
+      "distractorIds": [
+        "piano",
+        "dog"
+      ],
+      "distractorLabels": {
+        "sv": [
+          "Piano",
+          "Hund"
+        ],
+        "en": [
+          "Piano",
+          "Dog"
+        ]
+      },
+      "status": "content-prepared-not-approved",
+      "activeInCurrentSource": false,
+      "image": {
+        "target": "src/assets/bornholmslek/bildbank/spraklekar-pouring_water.webp",
+        "canonicalNewTarget": "src/assets/bornholmslek/bildbank/spraklekar-pouring_water.webp",
+        "historicalEvidence": "Exakt bildbehov till Work; dedup före eventuell beställning",
+        "mainBlob": null,
+        "inboxBlob": null,
+        "openPrCandidates": [],
+        "needsResolverProof": false,
+        "visualAcceptance": "not verified in this run"
+      },
+      "effect": {
+        "sourceJournal": 7815420122,
+        "privateSourceRef": "2570707390a05b1e0be610dab683bb2cebddbcef",
+        "privatePath": "elevenlabs/sv/pouring_water.mp3",
+        "historicalGitBlob": "40a84f447d5a23b14b64d03b4939704d9b284ac2",
+        "observedPrivateGitBlob": "40a84f447d5a23b14b64d03b4939704d9b284ac2",
+        "sourceIdentity": "matches historical blob",
+        "privateManifestBlob": null,
+        "target": "src/assets/bornholmslek/ljud/pouring_water.mp3",
+        "mainBlob": null,
+        "privateBytesOrSHA256VerifiedThisRun": false,
+        "approval": "not established; do not activate"
+      },
+      "azure": "not needed for isolated effect playback; any shared instruction/label audio must be checked separately if required by actual runtime",
+      "design": "reuse shared existing components; no design change",
+      "routes": [
+        "/",
+        "/dela/spraklekar"
+      ],
+      "live": "not verified for this exercise",
+      "activationApproved": false
+    }
+  ],
+  "notes": [
+    "Existing content recovered without rewriting labels, answers or distractors; no new production or activation.",
+    "Private file metadata only; no raw private bytes copied, no new media requests. Directory checks are not acoustic or visual QA. Existing noncanonical public filenames are not proof of mapping.",
+    "Neither this evidence document nor its ref is an owner approval or an active QA/release queue item. #793 currently not merged. Actual code diff, exact media approval, runtime mapping, relevant QA and central adoption needed.",
+    "Natural holds preserved. Do not expand global randomized pool without approved locale-specific mapping. No whole exercise is live-accepted from these source rows.",
+    "Drive and full historical branch inventory not rechecked in this pass; prior source journal and exact current GitHub directory metadata are separated."
+  ]
+}
