@@ -1,0 +1,1477 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-B22-20261221",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152"
+  ],
+  "contentIds": [
+    "legacy.sv.0470:direct",
+    "legacy.sv.0471:direct",
+    "legacy.sv.0473:direct",
+    "legacy.sv.0474:vague",
+    "legacy.sv.0476:vague",
+    "legacy.sv.0477:direct",
+    "legacy.sv.0479:direct",
+    "legacy.sv.0479:vague",
+    "legacy.sv.0480:direct",
+    "legacy.sv.0481:vague",
+    "legacy.sv.0482:direct",
+    "legacy.sv.0482:vague",
+    "legacy.sv.0483:direct",
+    "legacy.sv.0483:vague",
+    "legacy.sv.0484:direct",
+    "legacy.sv.0484:vague",
+    "legacy.sv.0485:direct",
+    "legacy.sv.0485:vague",
+    "legacy.sv.0486:direct",
+    "legacy.sv.0487:direct",
+    "legacy.sv.0489:direct",
+    "legacy.sv.0489:vague",
+    "legacy.sv.0490:direct",
+    "legacy.sv.0491:direct",
+    "legacy.sv.0492:direct",
+    "legacy.sv.0493:direct",
+    "legacy.sv.0495:direct",
+    "legacy.sv.0496:direct",
+    "legacy.sv.0497:direct",
+    "legacy.sv.0499:direct",
+    "legacy.sv.0500:direct",
+    "legacy.sv.0501:direct",
+    "legacy.sv.0503:direct",
+    "legacy.sv.0504:direct",
+    "legacy.sv.0508:direct",
+    "legacy.sv.0509:direct",
+    "legacy.sv.0510:direct",
+    "legacy.sv.0511:direct",
+    "legacy.sv.0512:vague",
+    "legacy.sv.0514:direct",
+    "legacy.sv.0516:direct",
+    "legacy.sv.0520:direct",
+    "legacy.sv.0521:direct",
+    "legacy.sv.0522:direct",
+    "legacy.sv.0525:direct"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "existingAdapter": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+  },
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-sv-34-20261219",
+      "head": "c2f12cd18a31a2aa56d127d920db8d7d82790b19",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "30c32f0ffb1291215049e9f46b36433ab8f5fd81"
+    },
+    {
+      "ref": "work/qa-auto-clues-sv-35-20261219",
+      "head": "1ad624966b356f8e9bc59b2d5db6b353c9981c53",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "6fab21fb536d424a2866c3e6b91aad517633731b"
+    },
+    {
+      "ref": "draft/launch-sv-ordinary-clues-20261212",
+      "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d"
+    },
+    {
+      "ref": "draft/launch-sv-animal-clues-20261213",
+      "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f"
+    },
+    {
+      "ref": "qa/delivery-snow-20261216",
+      "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "7e2f2514d64defd1106506adab6c3682d2f87437"
+    }
+  ],
+  "counts": {
+    "reviewedPairs": 60,
+    "changedFields": 45,
+    "changedDirect": 35,
+    "changedVague": 10,
+    "changedPairs": 39,
+    "heldForReconciliation": 31,
+    "withoutOverlapInExaminedSources": 14,
+    "newEntries": 0
+  },
+  "intendedIntegration": {
+    "existingAdapter": "launch-clue-revisions",
+    "sourcePath": "content/source/launch-sv-clue-revisions.json",
+    "requires": [
+      "reconcile prior candidates per contentId, not duplicate",
+      "exact-current-before-values",
+      "existing-source-build-adapter-review and authoritative clothes/job synchronization",
+      "history-validation",
+      "exact-owner-approval",
+      "project-QA",
+      "central-registration",
+      "actual-clue-browser-proof"
+    ],
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ]
+  },
+  "provenance": "Recovered exact text from the three existing journal entries, not new editorial work or approval. All 45 pre-values verified against current source and catalog. Alternatives explicitly held, not promoted or chosen. Historical matches conservatively held even where another field is involved. No new active WIP, runtime change or release queue.",
+  "verificationLimitations": {
+    "journal731Read": 1150,
+    "journal118Returned": 2500,
+    "historyCompleteness": "Not guaranteed beyond returned comments",
+    "actualCloudflare": "Direct build-info lookup unavailable this pass; prior central receipts do not cover these IDs. Not live verified.",
+    "fullQA": "Not run; archival record only; no runtime or history files changed",
+    "approval": "No exact owner approval located; all activationApproved false"
+  },
+  "changes": [
+    {
+      "contentId": "legacy.sv.0470:direct",
+      "entryId": "legacy.sv.0470",
+      "conceptId": "legacy.sv.0470",
+      "displayWord": "KARATE",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Kampsport med sparkar och slag",
+      "next": "En kampsport där man tränar kontrollerade slag, sparkar och försvar.",
+      "reviewNote": "Fullständig, naturlig mening och tydligare barnvänlig innebörd.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0471:direct",
+      "entryId": "legacy.sv.0471",
+      "conceptId": "legacy.sv.0471",
+      "displayWord": "HANDBOLL",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Kasta bollen i mål med handen",
+      "next": "En lagsport där spelarna passar med händerna och försöker kasta bollen i mål.",
+      "reviewNote": "Förklarar både lagspel och mål utan telegramstil.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "Lagsport där spelarna passar med händerna och försöker kasta bollen i motståndarnas mål."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "Lagsport där spelarna passar med händerna och försöker kasta bollen i motståndarnas mål."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0473:direct",
+      "entryId": "legacy.sv.0473",
+      "conceptId": "legacy.sv.0473",
+      "displayWord": "RIDNING",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Sitta på en häst och styra",
+      "next": "Att sitta på en häst och styra den med tyglar, kropp och ben.",
+      "reviewNote": "Naturligare språk och konkret men korrekt styrning.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0474:vague",
+      "entryId": "legacy.sv.0474",
+      "conceptId": "legacy.sv.0474",
+      "displayWord": "INNEBANDY",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Den lätta håliga plastbollen spelas med klubbor i en idrottshall.",
+      "next": "Den håliga plastbollen far snabbt mellan klubborna längs golvet i en idrottshall.",
+      "reviewNote": "Mer scenbaserad och mindre kopia av den direkta ledtråden.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "På planen kan bollen rulla fort. Tittar du nära ser du flera små hål genom plasten."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "På planen kan bollen rulla fort. Tittar du nära ser du flera små hål genom plasten."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0476:vague",
+      "entryId": "legacy.sv.0476",
+      "conceptId": "legacy.sv.0476",
+      "displayWord": "BADMINTON",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Det man slår över nätet har en lätt kjol av fjädrar eller plast.",
+      "next": "Den fjäderklädda bollen bromsar i luften och kan flyga högt över nätet.",
+      "reviewNote": "Beskriver ett kännetecknande förlopp utan att upprepa direktdefinitionen.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "Det du slår iväg kan se ut som en liten vit kjol som snabbt bromsar i luften."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "Det du slår iväg kan se ut som en liten vit kjol som snabbt bromsar i luften."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0477:direct",
+      "entryId": "legacy.sv.0477",
+      "conceptId": "legacy.sv.0477",
+      "displayWord": "FÄKTNING",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Kamp med tunna svärd",
+      "next": "En idrott där två personer försöker träffa varandra med särskilda, smala svärd.",
+      "reviewNote": "Fullständig mening och tydligare spelmål.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0479:direct",
+      "entryId": "legacy.sv.0479",
+      "conceptId": "legacy.sv.0479",
+      "displayWord": "BROTTNING",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Kamp kropp mot kropp på matta",
+      "next": "En kampsport där man använder grepp och balans för att få kontroll över en motståndare på en matta.",
+      "reviewNote": "Förklarar sporten utan att antyda slag.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0479:vague",
+      "entryId": "legacy.sv.0479",
+      "conceptId": "legacy.sv.0479",
+      "displayWord": "BROTTNING",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Grepp och balans används för att kontrollera motståndaren på mattan.",
+      "next": "På mattan försöker en deltagare få den andres båda skuldror mot underlaget.",
+      "reviewNote": "Konkret scen som skiljer sig från direktdefinitionen.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "På mattan försöker den ena komma runt den andra och hålla balansen."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "På mattan försöker den ena komma runt den andra och hålla balansen."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0480:direct",
+      "entryId": "legacy.sv.0480",
+      "conceptId": "legacy.sv.0480",
+      "displayWord": "SEGLING",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Sport på vatten med segel",
+      "next": "Att styra en båt som drivs framåt av vinden i seglen.",
+      "reviewNote": "Förklarar orsak och handling i naturligt språk.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0481:vague",
+      "entryId": "legacy.sv.0481",
+      "conceptId": "legacy.sv.0481",
+      "displayWord": "BORDTENNIS",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Små racketar slår en lätt boll över nätet mitt på en bordsskiva.",
+      "next": "Den lilla bollen studsar snabbt på bordet på varsin sida om det låga nätet.",
+      "reviewNote": "Mer indirekt rörelsescen; mindre upprepning av direktledtråden.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "Bollen är så liten att den ryms i handen. Spelarna står på var sin sida av ett bord."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "Bollen är så liten att den ryms i handen. Spelarna står på var sin sida av ett bord."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0482:direct",
+      "entryId": "legacy.sv.0482",
+      "conceptId": "legacy.sv.0482",
+      "displayWord": "FRIIDROTT",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Löpning, hopp och kast på arena",
+      "next": "En grupp idrotter med grenar som löpning, hopp och kast.",
+      "reviewNote": "Tydliggör att ordet omfattar flera grenar.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0482:vague",
+      "entryId": "legacy.sv.0482",
+      "conceptId": "legacy.sv.0482",
+      "displayWord": "FRIIDROTT",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Sprint, längdhopp och kulstötning hör till samma grupp av idrotter.",
+      "next": "På samma tävling kan någon sprinta hundra meter medan en annan hoppar över en ribba eller kastar en kula.",
+      "reviewNote": "Barnvänlig tävlingsscen i stället för en andra definition.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0483:direct",
+      "entryId": "legacy.sv.0483",
+      "conceptId": "legacy.sv.0483",
+      "displayWord": "BOXNING",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Kamp med handskar i en ring",
+      "next": "En kampsport där två personer använder vadderade handskar och tävlar i en ring.",
+      "reviewNote": "Fullständig mening och tydligare, neutral beskrivning.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0483:vague",
+      "entryId": "legacy.sv.0483",
+      "conceptId": "legacy.sv.0483",
+      "displayWord": "BOXNING",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Vadderade handskar och en ring med rep kännetecknar sporten.",
+      "next": "En rond börjar när klockan ringer och mellan ronderna vilar deltagarna i varsitt hörn.",
+      "reviewNote": "Meningsfull indirekt scen utan facitläckage.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0484:direct",
+      "entryId": "legacy.sv.0484",
+      "conceptId": "legacy.sv.0484",
+      "displayWord": "SURFING",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Stå på bräda och rida på vågor",
+      "next": "Att stå på en bräda och hålla balansen medan man glider på en våg.",
+      "reviewNote": "Ersätter bildligt uttryck med tydligt barnspråk.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0484:vague",
+      "entryId": "legacy.sv.0484",
+      "conceptId": "legacy.sv.0484",
+      "displayWord": "SURFING",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Man balanserar på en bräda medan en våg bär den framåt.",
+      "next": "En våg lyfter brädan medan personen försöker hålla sig upprätt hela vägen mot stranden.",
+      "reviewNote": "Mer scenbaserad och tydligt skild från direktledtråden.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0485:direct",
+      "entryId": "legacy.sv.0485",
+      "conceptId": "legacy.sv.0485",
+      "displayWord": "TRIATLON",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Simma, cykla och springa i en tävling",
+      "next": "En tävling där deltagarna först simmar, sedan cyklar och till sist springer.",
+      "reviewNote": "Fullständig mening och korrekt ordningsföljd.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0485:vague",
+      "entryId": "legacy.sv.0485",
+      "conceptId": "legacy.sv.0485",
+      "displayWord": "TRIATLON",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Efter simningen kommer cykeln, och sista delen görs till fots.",
+      "next": "Efter målgången har deltagaren hunnit bli både blöt, cykla långt och springa.",
+      "reviewNote": "Bevarar en lösbar indirekt ledtråd utan att återge samma sekvens som direkttexten.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0486:direct",
+      "entryId": "legacy.sv.0486",
+      "conceptId": "legacy.sv.0486",
+      "displayWord": "CURLING",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Skjuta stenar på is mot mål",
+      "next": "En lagsport på is där spelarna låter tunga stenar glida mot ett markerat mål.",
+      "reviewNote": "Fullständig mening och tydligare sportförlopp.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0487:direct",
+      "entryId": "legacy.sv.0487",
+      "conceptId": "legacy.sv.0487",
+      "displayWord": "VATTENPOLO",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Bollspel i vatten med mål",
+      "next": "Ett bollspel där två lag simmar och försöker kasta bollen i motståndarnas mål.",
+      "reviewNote": "Förklarar både lag, vatten och handling i barnspråk.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0489:direct",
+      "entryId": "legacy.sv.0489",
+      "conceptId": "legacy.sv.0489",
+      "displayWord": "SKYTTE",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Skjuta mot en måltavla",
+      "next": "En sport där man försöker träffa en måltavla så noggrant som möjligt.",
+      "reviewNote": "Tydliggör precision utan telegramstil.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0489:vague",
+      "entryId": "legacy.sv.0489",
+      "conceptId": "legacy.sv.0489",
+      "displayWord": "SKYTTE",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Precision mot en måltavla avgör resultatet i denna sport med tävlingsvapen.",
+      "next": "Ett lugnt andetag och en stadig hand kan avgöra om träffen hamnar nära mitten.",
+      "reviewNote": "Scenbaserad och mindre lik direktdefinitionen.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0490:direct",
+      "entryId": "legacy.sv.0490",
+      "conceptId": "legacy.sv.0490",
+      "displayWord": "LANDHOCKEY",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Hockey på gräs med klubba och boll",
+      "next": "En lagsport på gräs eller konstgräs där spelarna använder klubbor och en liten boll.",
+      "reviewNote": "Korrekt yta och utrustning i fullständig mening.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "En lagsport där spelarna för en boll längs marken med klubbor."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "En lagsport där spelarna för en boll längs marken med klubbor."
+        }
+      ],
+      "historicalAlternatives": [],
+      "otherJournalReferences": []
+    },
+    {
+      "contentId": "legacy.sv.0491:direct",
+      "entryId": "legacy.sv.0491",
+      "conceptId": "subject.clothing.trousers",
+      "displayWord": "BYXOR",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Klädesplagg för benen",
+      "next": "Ett plagg som täcker benen och har två separata byxben.",
+      "reviewNote": "Särskiljer plaggets form tydligt.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Ett plagg som sitter runt midjan och har en egen del av tyg för varje ben."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0492:direct",
+      "entryId": "legacy.sv.0492",
+      "conceptId": "subject.clothing.sweater",
+      "displayWord": "TRÖJA",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Varm överdel av tyg",
+      "next": "Ett plagg för överkroppen som ofta har ärmar och kan hålla dig varm.",
+      "reviewNote": "Naturligare och mer informativt barnspråk.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Ett plagg som täcker armarna och överkroppen och som man ofta drar över huvudet."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0493:direct",
+      "entryId": "legacy.sv.0493",
+      "conceptId": "subject.clothing.jacket",
+      "displayWord": "JACKA",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ytterplagg mot kyla och regn",
+      "next": "Ett ytterplagg som skyddar överkroppen mot kyla, vind eller regn.",
+      "reviewNote": "Fullständig mening och korrekt funktion.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Ett plagg man har utanpå tröjan när man går ut. Det har oftast ärmar och kan öppnas framtill."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0495:direct",
+      "entryId": "legacy.sv.0495",
+      "conceptId": "subject.clothing.gloves",
+      "displayWord": "VANTAR",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Värmer händerna i kylan",
+      "next": "Mjuka plagg som håller händer och fingrar varma i kyla.",
+      "reviewNote": "Anger att svaret är ett plagg, inte en handling.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Mjuka plagg som värmer händerna. En vanlig sort har plats för fyra fingrar tillsammans och tummen för sig."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7458130181",
+        "https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7475145708"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0496:direct",
+      "entryId": "legacy.sv.0496",
+      "conceptId": "subject.clothing.socks",
+      "displayWord": "STRUMPOR",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Mjuka plagg för fötterna",
+      "next": "Mjuka plagg som bärs närmast fötterna, ofta inuti skor.",
+      "reviewNote": "Tydligare placering och användning.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Mjuka plagg som täcker fötterna och oftast tas på innan skorna."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0497:direct",
+      "entryId": "legacy.sv.0497",
+      "conceptId": "subject.clothing.shoes",
+      "displayWord": "SKOR",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Skyddar fötterna när man går",
+      "next": "Plagg som skyddar fötterna när man går eller springer.",
+      "reviewNote": "Fullständig och barnvänlig definition.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Något man har utanpå fötterna när man går. Många par knyts med snören."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0499:direct",
+      "entryId": "legacy.sv.0499",
+      "conceptId": "subject.clothing.shorts",
+      "displayWord": "SHORTS",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Korta byxor för sommar",
+      "next": "Korta byxor som lämnar knäna och underbenen fria.",
+      "reviewNote": "Beskriver formen utan att begränsa plagget till en årstid.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Korta byxor som ofta slutar ovanför knäna."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0500:direct",
+      "entryId": "legacy.sv.0500",
+      "conceptId": "subject.clothing.scarf",
+      "displayWord": "HALSDUK",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Lindas runt halsen för värme",
+      "next": "En lång tygremsa som lindas runt halsen för att hålla värmen.",
+      "reviewNote": "Anger vad föremålet är och hur det används.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Ett långt, ofta mjukt plagg som man virar runt halsen för att hålla värmen."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0501:direct",
+      "entryId": "legacy.sv.0501",
+      "conceptId": "subject.clothing.cap",
+      "displayWord": "KEPS",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Skydd mot solen på huvudet",
+      "next": "En huvudbonad med skärm framtill som kan skydda ögonen mot solen.",
+      "reviewNote": "Förklarar det särskiljande kännetecknet.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Ett plagg för huvudet med en skärm framtill som skuggar ögonen."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0503:direct",
+      "entryId": "legacy.sv.0503",
+      "conceptId": "subject.clothing.pajamas",
+      "displayWord": "PYJAMAS",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Kläder man sover i",
+      "next": "Mjuka kläder som man brukar sova i.",
+      "reviewNote": "Fullständig, naturlig mening med bibehållen enkelhet.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0504:direct",
+      "entryId": "legacy.sv.0504",
+      "conceptId": "subject.clothing.swimwear",
+      "displayWord": "BADKLÄDER",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Plagg för simning",
+      "next": "Plagg som används när man badar eller simmar.",
+      "reviewNote": "Täcker både bad och simning utan telegramstil.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Kläder som man tar på sig när man ska bada eller simma."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0508:direct",
+      "entryId": "legacy.sv.0508",
+      "conceptId": "subject.clothing.belt",
+      "displayWord": "BÄLTE",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Håller byxorna uppe",
+      "next": "Sitter runt midjan och hjälper till att hålla byxorna uppe.",
+      "reviewNote": "Gör ledtråden till en naturlig mening och ger barn ett tydligt placeringsstöd.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Ett band som man fäster runt midjan, ofta med ett spänne, så att byxorna hålls uppe."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0509:direct",
+      "entryId": "legacy.sv.0509",
+      "conceptId": "subject.clothing.blazer",
+      "displayWord": "KAVAJ",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Finare jacka till skjorta",
+      "next": "En finare jacka som ofta bärs över en skjorta.",
+      "reviewNote": "Naturligare grammatik utan att skriva facit.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "En fin jacka med vikt krage som man kan ha utanpå en skjorta."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0510:direct",
+      "entryId": "legacy.sv.0510",
+      "conceptId": "subject.clothing.waistcoat",
+      "displayWord": "VÄST",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ärmlöst plagg över skjortan",
+      "next": "Ett ärmlöst plagg som kan bäras över en skjorta.",
+      "reviewNote": "Fullständig, barnvänlig mening; betydelsen bevaras.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Ett plagg utan ärmar som täcker bröstet och ryggen, ofta ovanpå en skjorta."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0511:direct",
+      "entryId": "legacy.sv.0511",
+      "conceptId": "subject.clothing.sandals",
+      "displayWord": "SANDALER",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Öppna skor för sommaren",
+      "next": "Öppna skor med remmar som ofta används på sommaren.",
+      "reviewNote": "Lägger till en konkret egenskap som skiljer svaret från andra sommarskor.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "Öppna skor som ofta hålls på plats med remmar."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0512:vague",
+      "entryId": "legacy.sv.0512",
+      "conceptId": "subject.clothing.poncho",
+      "displayWord": "PONCHO",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ett stort tygstycke faller fritt från axlarna när huvudet har hittat sin öppning.",
+      "next": "Ett stort tygstycke dras över huvudet och hänger löst runt kroppen.",
+      "reviewNote": "Tar bort den onaturliga formuleringen ”huvudet har hittat sin öppning” men behåller en indirekt bild.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+          "value": "I blåsten fladdrar tyget längs sidorna, och armarna kan sticka fram under det."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0514:direct",
+      "entryId": "legacy.sv.0514",
+      "conceptId": "subject.clothing.rain-jacket",
+      "displayWord": "REGNJACKA",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Kort ytterplagg som skyddar överkroppen mot regn.",
+      "next": "En jacka som håller överkroppen torr när det regnar.",
+      "reviewNote": "Ersätter det vuxna ordet ”ytterplagg” med tydligt barnspråk.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0516:direct",
+      "entryId": "legacy.sv.0516",
+      "conceptId": "subject.job.doctor",
+      "displayWord": "LÄKARE",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Hjälper sjuka människor att bli friska",
+      "next": "Undersöker och behandlar människor som är sjuka eller skadade.",
+      "reviewNote": "Skiljer yrket bättre från andra vårdyrken utan att röja facit.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "value": "Undersöker människor som är sjuka och hjälper dem att få rätt behandling."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0520:direct",
+      "entryId": "legacy.sv.0520",
+      "conceptId": "subject.job.farmer",
+      "displayWord": "BONDE",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Odlar grödor på åkrar som yrke.",
+      "next": "Arbetar på en gård och kan odla mat eller ta hand om djur.",
+      "reviewNote": "Rättar den för snäva betydelsen; en bonde behöver inte enbart odla grödor.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "value": "Odlar till exempel potatis eller spannmål på en gård."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+        "https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7379091296"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0521:direct",
+      "entryId": "legacy.sv.0521",
+      "conceptId": "subject.job.pilot",
+      "displayWord": "PILOT",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Flyger flygplan",
+      "next": "Styr ett flygplan och ser till att det kommer fram säkert.",
+      "reviewNote": "Ger ett tydligare yrkesinnehåll i en hel mening.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0522:direct",
+      "entryId": "legacy.sv.0522",
+      "conceptId": "subject.job.chef",
+      "displayWord": "KOCK",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Lagar mat i restaurang",
+      "next": "Lagar mat, ofta i köket på en restaurang.",
+      "reviewNote": "Rättar den onaturliga grammatiken och behåller den direkta nivån.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "value": "Lagar mat åt gästerna på en restaurang."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
+      ]
+    },
+    {
+      "contentId": "legacy.sv.0525:direct",
+      "entryId": "legacy.sv.0525",
+      "conceptId": "subject.job.nurse",
+      "displayWord": "SJUKSKÖTERSKA",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En person som ger omvårdnad och följer hur patienter mår.",
+      "next": "Tar hand om patienter, ger behandling och kontrollerar hur de mår.",
+      "reviewNote": "Ersätter det svåra ordet ”omvårdnad” med konkret barnspråk.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "status": "held-reconcile-existing-candidates",
+      "activationApproved": false,
+      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "candidateAlternatives": [],
+      "historicalAlternatives": [
+        {
+          "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "value": "Tar hand om patienter, ger medicin och följer hur de mår."
+        }
+      ],
+      "otherJournalReferences": [
+        "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
+      ]
+    }
+  ]
+}
