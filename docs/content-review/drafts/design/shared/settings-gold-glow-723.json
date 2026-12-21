@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "A15/#723",
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "status": "prepared-inactive",
+  "activationApproved": false,
+  "order": {
+    "issue": 723,
+    "journal": [
+      7764065151,
+      7770964484,
+      7881978699,
+      7892199004
+    ]
+  },
+  "source": {
+    "originalRef": "ui/subtle-golden-settings-glow",
+    "originalHead": "2ea71ab182f41bc5f6941f70bbe5f76eaf143432",
+    "candidate": "f0f51834aeabbddaa9197c2cffda73e2cc08810d",
+    "originalBase": "00dfe234889e108ae045ac6ae6a487a8874a63d4"
+  },
+  "verifiedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "changes": [
+    {
+      "path": "src/components/HangmanGame.tsx",
+      "previousBlob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+      "nextBlob": "6354b8d9d34a8627f576f396c90ded82ec142e96",
+      "additions": 9,
+      "deletions": 1,
+      "hunks": [
+        {
+          "before": "        {/* Header + menu grouped so global spacing never inflates this gap */}\n        <div className={`title-menu-group relative flex flex-col items-center w-full ${mobileGameSettingsOpen ? \"z-[100]\" : \"\"}`}>\n        <style>{`\n          .header-size-control { display: inline-flex; position: relative; align-items: center; flex-shrink: 0; gap: 8px; }\n          @media (max-width: 767px) {\n            .header-size-control { width: 100%; justify-content: center; }",
+          "after": "        {/* Header + menu grouped so global spacing never inflates this gap */}\n        <div className={`title-menu-group relative flex flex-col items-center w-full ${mobileGameSettingsOpen ? \"z-[100]\" : \"\"}`}>\n        <style>{`\n          @keyframes game-settings-soft-gold {\n            0%, 100% { box-shadow: 0 0 5px 1px #eeb82b26, 0 5px 9px #0002; }\n            50% { box-shadow: 0 0 11px 3px #ffc52c4d, 0 5px 9px #0002; }\n          }\n          .game-settings-gold-glow[aria-expanded=\"false\"] { animation: game-settings-soft-gold 6s ease-in-out infinite; }\n          @media (prefers-reduced-motion: reduce) {\n            .game-settings-gold-glow[aria-expanded=\"false\"] { animation: none; box-shadow: 0 0 5px 1px #eeb82b26, 0 5px 9px #0002; }\n          }\n          .header-size-control { display: inline-flex; position: relative; align-items: center; flex-shrink: 0; gap: 8px; }\n          @media (max-width: 767px) {\n            .header-size-control { width: 100%; justify-content: center; }"
+        },
+        {
+          "before": "                onClose={closeWordLevelNotice}\n                suspended={!!wordClassInfo}\n              />}\n              {<button type=\"button\" className=\"inline-flex items-center justify-center gap-1 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#ffa06c] to-[#a63b16] h-12 px-3 sm:h-14 sm:px-4 shrink-0 text-white shadow-[0_4px_8px_#0003]\" ref={leftTriggerRef} aria-label={gameText(language, \"Spelinställningar\", \"Game settings\", \"Подешавања игре\")} aria-expanded={mobileGameSettingsOpen} onClick={() => { if (sizeMenuOpen) dismissSizeSettings(); else setMobileGameSettingsOpen(v => !v); }}><svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 32 32\" className=\"h-7 w-7 drop-shadow-[0_1px_1px_#63250e] sm:h-8 sm:w-8\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"4.25\" strokeLinecap=\"round\"><path d=\"M7 8h18M7 16h18M7 24h18\"/></svg><ChevronDown aria-hidden=\"true\" className={`h-4 w-4 shrink-0 drop-shadow-[0_1px_1px_#63250e] transition-transform sm:h-5 sm:w-5 ${mobileGameSettingsOpen ? \"rotate-180\" : \"\"}`} strokeWidth={3.5} /></button>}\n</div>\n              <div data-game-settings-overlay className={mobileGameSettingsOpen ? \"absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] max-h-[65dvh] overflow-y-auto -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl\" : \"hidden\"}>\n{mobileGameSettingsOpen && <GameTools language={language} canTeach={!isPupilAssignment} onActiveChange={setToolActive} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}",
+          "after": "                onClose={closeWordLevelNotice}\n                suspended={!!wordClassInfo}\n              />}\n              {<button type=\"button\" className=\"inline-flex items-center justify-center gap-1 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#ffa06c] to-[#a63b16] h-12 px-3 sm:h-14 sm:px-4 shrink-0 text-white shadow-[0_4px_8px_#0003] game-settings-gold-glow\" ref={leftTriggerRef} aria-label={gameText(language, \"Spelinställningar\", \"Game settings\", \"Подешавања игре\")} aria-expanded={mobileGameSettingsOpen} onClick={() => { if (sizeMenuOpen) dismissSizeSettings(); else setMobileGameSettingsOpen(v => !v); }}><svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 32 32\" className=\"h-7 w-7 drop-shadow-[0_1px_1px_#63250e] sm:h-8 sm:w-8\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"4.25\" strokeLinecap=\"round\"><path d=\"M7 8h18M7 16h18M7 24h18\"/></svg><ChevronDown aria-hidden=\"true\" className={`h-4 w-4 shrink-0 drop-shadow-[0_1px_1px_#63250e] transition-transform sm:h-5 sm:w-5 ${mobileGameSettingsOpen ? \"rotate-180\" : \"\"}`} strokeWidth={3.5} /></button>}\n</div>\n              <div data-game-settings-overlay className={mobileGameSettingsOpen ? \"absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] max-h-[65dvh] overflow-y-auto -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl\" : \"hidden\"}>\n{mobileGameSettingsOpen && <GameTools language={language} canTeach={!isPupilAssignment} onActiveChange={setToolActive} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}"
+        }
+      ],
+      "mapping": "Shared HangmanGame settings button; closed menu only, six-second subtle gold pulse, static glow under prefers-reduced-motion, preserve teacher guard and menu interactions."
+    }
+  ],
+  "dedup": {
+    "pr": 759,
+    "head": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+    "combinedBlob": "101660e3205f3070c2968da160e74e30f15d075b",
+    "allAddedLinesPresent": true,
+    "policy": "Choose isolated delta OR combined candidate, never both. If #788 merged first, re-check exact hunks on new main.",
+    "audioCandidate": "01fa371ef3cf072b4887fae099be21489dae5361",
+    "audioExactContextMatches": [
+      true,
+      false
+    ]
+  },
+  "media": {
+    "image": "not required",
+    "azure": "not required",
+    "elevenLabs": "not required"
+  },
+  "evidence": {
+    "exactHunksReconstructed": 2,
+    "byteIdentical": true,
+    "historicalIsolatedCss": {
+      "passed": 24,
+      "total": 24,
+      "journal": 7881978699,
+      "scope": "isolated HTML CSS, not full app"
+    },
+    "originalQA": {
+      "run": 48804325931,
+      "conclusion": "failure",
+      "layout": 48804325281,
+      "layoutConclusion": "success"
+    },
+    "currentAppQA": "not run"
+  },
+  "acceptance": [
+    "Exact fresh base/head and full relevant QA with mandatory checks and P1/P2 gates",
+    "Actual shared game and Dela/sv-en settings controls, mobile/iPad/desktop, reduced motion and open/closed behavior; no layout shift",
+    "Central Actions only; verify served production SHA and actual interaction before clearing A15"
+  ],
+  "handoff": "Existing #723/#759 only; no new PR, queue entry, merge, or QA dispatch."
+}
