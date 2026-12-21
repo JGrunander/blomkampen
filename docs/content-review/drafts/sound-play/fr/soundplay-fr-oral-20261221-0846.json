@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "SOUNDPLAY-FR-ORAL-20261221-0846",
+  "category": "sound-play",
+  "language": "fr",
+  "locale": "fr-FR",
+  "rotation": "Alla språk",
+  "mode": "spraklekar",
+  "exerciseKind": "oddOnset",
+  "owner": ":46",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7905373562",
+  "contentIds": [
+    "fr-odd-onset-023",
+    "fr-odd-onset-024",
+    "fr-odd-onset-025",
+    "fr-odd-onset-026",
+    "fr-odd-onset-027"
+  ],
+  "source": {
+    "commit": "704ce63e7a70f97e15a27b3670a019ae5cfcde13",
+    "path": "src/content/soundPlay/fr-oral-challenge-draft-20261221.json",
+    "blob": "be5708a620af0ad3d59e202cbb7e5a213a8d23d8"
+  },
+  "candidateTargetPaths": [
+    "src/content/frenchOralChallenges.ts",
+    "src/content/soundPlay/fr.json"
+  ],
+  "candidateMappings": [
+    {
+      "runtimeId": "fr-odd-onset-023",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "vélo",
+        "options": [
+          "tomate",
+          "tortue",
+          "vélo"
+        ],
+        "pictureKeys": {
+          "tomate": "🍅",
+          "tortue": "🐢",
+          "vélo": "🚲"
+        },
+        "promptRef": "src/content/soundPlay/fr-oral-challenge-draft-20261221.json#fr-odd-onset-023"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "fr-odd-onset-024",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "lune",
+        "options": [
+          "renard",
+          "robot",
+          "lune"
+        ],
+        "pictureKeys": {
+          "renard": "🦊",
+          "robot": "🤖",
+          "lune": "🌙"
+        },
+        "promptRef": "src/content/soundPlay/fr-oral-challenge-draft-20261221.json#fr-odd-onset-024"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "fr-odd-onset-025",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "tasse",
+        "options": [
+          "girafe",
+          "journal",
+          "tasse"
+        ],
+        "pictureKeys": {
+          "girafe": "🦒",
+          "journal": "📰",
+          "tasse": "🍵"
+        },
+        "promptRef": "src/content/soundPlay/fr-oral-challenge-draft-20261221.json#fr-odd-onset-025"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "fr-odd-onset-026",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "piano",
+        "options": [
+          "château",
+          "chameau",
+          "piano"
+        ],
+        "pictureKeys": {
+          "château": "🏰",
+          "chameau": "🐫",
+          "piano": "🎹"
+        },
+        "promptRef": "src/content/soundPlay/fr-oral-challenge-draft-20261221.json#fr-odd-onset-026"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "fr-odd-onset-027",
+      "mode": "oddOnset",
+      "before": null,
+      "after": {
+        "answer": "moto",
+        "options": [
+          "citron",
+          "ciseaux",
+          "moto"
+        ],
+        "pictureKeys": {
+          "citron": "🍋",
+          "ciseaux": "✂",
+          "moto": "🏍"
+        },
+        "promptRef": "src/content/soundPlay/fr-oral-challenge-draft-20261221.json#fr-odd-onset-027"
+      },
+      "imageNeed": "verify existing source keys; no new order",
+      "audioNeed": "verify/deduplicate existing whole prompt and words; no new order",
+      "activationApproved": false
+    }
+  ],
+  "evidence": {
+    "original": {
+      "isolatedSourceAssertions": 56,
+      "nativeSpeaker": false,
+      "auditory": false,
+      "visual": false,
+      "projectQA": false,
+      "browser": false,
+      "iPad": false,
+      "mediaProduced": 0,
+      "live": false
+    },
+    "sourceBlobs": {
+      "src/content/frenchOralChallenges.ts": "db13ab70684bc7858495ee68710c6f1df3f8637e",
+      "src/content/soundPlay/fr.json": "e8ef65f47319a688a36358720ab1f1144d6c12f9"
+    },
+    "sourceChecksThisRecovery": 32,
+    "currentSourceRowCounts": {
+      "oddOnset": 22
+    },
+    "scope": "source-level; no built runtime or media acceptance"
+  },
+  "requiredChecks": [
+    "exact mapping",
+    "native phonology",
+    "picture and real audio acceptance",
+    "history validation",
+    "project QA",
+    "exact approval",
+    "central registration",
+    "live device playback"
+  ],
+  "counts": {
+    "recoveredSourceDrafts": 5,
+    "newlyAuthored": 0,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "publishedEntries": null
+  },
+  "provenance": "Original source remains intact; categorized pointer does not approve activation or create a release queue. No media order."
+}
