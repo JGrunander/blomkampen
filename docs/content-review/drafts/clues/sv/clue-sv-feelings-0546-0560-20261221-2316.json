@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-FEELINGS-0546-0560-20261221-2316",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": {
+    "ref": "main",
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+  },
+  "checkpointRange": {
+    "first": "legacy.sv.0546",
+    "last": "legacy.sv.0560"
+  },
+  "contentIds": [
+    "legacy.sv.0548:vague",
+    "legacy.sv.0549:direct",
+    "legacy.sv.0551:direct",
+    "legacy.sv.0553:direct",
+    "legacy.sv.0554:vague",
+    "legacy.sv.0555:vague",
+    "legacy.sv.0556:direct",
+    "legacy.sv.0557:direct",
+    "legacy.sv.0557:vague",
+    "legacy.sv.0558:direct",
+    "legacy.sv.0560:direct"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "builtCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "existingAdapter": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+    "targetRangeEntries": 0
+  },
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-sv-34-20261219",
+      "head": "c2f12cd18a31a2aa56d127d920db8d7d82790b19",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "30c32f0ffb1291215049e9f46b36433ab8f5fd81",
+      "result": "15/15 target pairs identical to main",
+      "matched": 15
+    },
+    {
+      "ref": "work/qa-auto-clues-sv-35-20261219",
+      "head": "1ad624966b356f8e9bc59b2d5db6b353c9981c53",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+      "result": "15/15 target pairs identical to main",
+      "matched": 15
+    },
+    {
+      "ref": "draft/launch-sv-ordinary-clues-20261212",
+      "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+      "result": "No entries in target range",
+      "matched": 0
+    },
+    {
+      "ref": "draft/launch-sv-animal-clues-20261213",
+      "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+      "result": "No entries in target range",
+      "matched": 0
+    },
+    {
+      "ref": "qa/delivery-snow-20261216",
+      "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+      "result": "No entries in target range",
+      "matched": 0
+    },
+    {
+      "ref": "work/qa-auto-clues-sv-02-20261216",
+      "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "result": "Same blob as main"
+    }
+  ],
+  "dedup": {
+    "checkedJournalComments": 1208,
+    "historySearch": "legacy.sv.0548 in:comments; #731 result, not exhaustive #118",
+    "existingSwedishDraftRefs": [
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-b06-b07-20261221",
+        "head": "fb15dd26ed7f4c3088b48091c2ca3d4f53774bb4",
+        "blob": "92ee1cee88ff3441c3cd9038a5aadde7caa08755",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-b22-20261221",
+        "head": "10b65cf8951ffcacf7add5e696de468e6d678672",
+        "blob": "69c51b10e9f713641aa5f30abf55d629aa66e1ce",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+        "head": "72df634b3209f16d753c6d01ac7e7ec8b451a60f",
+        "blob": "85373051db5496550bad555613f11c663513a37f",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516",
+        "head": "10f18dd78596961e8cc05f10fdcba959078276a9",
+        "blob": "cb8ff19cf7ca5f290427e16bcc0a81f74ca79aa8",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+        "head": "2bc5598e6133ec3123f2bfb597336c346d04f9f4",
+        "blob": "4864613df451a90bb2adbca9afc73ddd88a35828",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116",
+        "head": "f4658cb52bdd21b4641d160918e7faa78773d8b4",
+        "blob": "729a782316c640eaa2ea710b80060552c14b81e3",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-pre-38-20261221-1116",
+        "head": "630ce92f85f4f11a64b74c589d7510bc70138d8c",
+        "blob": "0c0bf47b04535f71ee2d110022f17c431d2e845f",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+        "head": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+        "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+        "overlapFields": 0
+      }
+    ],
+    "targetRangeExistingDraftFieldsFound": 0,
+    "reservedWIP": "#739/#757/#748, no new QA/PR",
+    "englishBlock": {
+      "packageId": "MAIN-CLUES-EN-20261217-23",
+      "ref": "work/qa-auto-clues-en-23-20261217",
+      "head": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+      "result": "Four direct texts already on stable candidate, not on main source; reuse without rewriting."
+    }
+  },
+  "historicalEvidence": {
+    "sourceComments": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7908846881"
+    ],
+    "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+    "originalManifestSha256": "98af3df15807f5e61bc182ecc2fc9e93a7a8c3edc476a53e6b7a538bb13b6013",
+    "pairDigests": [
+      {
+        "entryId": "legacy.sv.0546",
+        "before": "261bc6cc10c5",
+        "proposedAfter": "261bc6cc10c5",
+        "beforeSha256": null
+      },
+      {
+        "entryId": "legacy.sv.0547",
+        "before": "bb4f6cb6cf33",
+        "proposedAfter": "bb4f6cb6cf33",
+        "beforeSha256": null
+      },
+      {
+        "entryId": "legacy.sv.0548",
+        "before": "ebc873bb0586",
+        "proposedAfter": "31688435dc45",
+        "beforeSha256": "ebc873bb058686479ea50a8d389884dba07c4fea0f4c4be7bd3f20747be922da"
+      },
+      {
+        "entryId": "legacy.sv.0549",
+        "before": "0ded11101152",
+        "proposedAfter": "ec61cdfc9b94",
+        "beforeSha256": "0ded11101152379fb726c1611b5070d17095a7340c1a3afd0880651b33987c99"
+      },
+      {
+        "entryId": "legacy.sv.0550",
+        "before": "5bfe132ccbb2",
+        "proposedAfter": "5bfe132ccbb2",
+        "beforeSha256": null
+      },
+      {
+        "entryId": "legacy.sv.0551",
+        "before": "2272b7129a41",
+        "proposedAfter": "83fcd872986e",
+        "beforeSha256": "2272b7129a41cc958c21eef921f356c3d346daca4c46ab46c80a9db0a714c4ac"
+      },
+      {
+        "entryId": "legacy.sv.0552",
+        "before": "a07650174e5b",
+        "proposedAfter": "a07650174e5b",
+        "beforeSha256": null
+      },
+      {
+        "entryId": "legacy.sv.0553",
+        "before": "066db7b27150",
+        "proposedAfter": "960a98451bdc",
+        "beforeSha256": "066db7b27150f03f0712d883c356c3d9cd04743d877658d364e4128bef635e99"
+      },
+      {
+        "entryId": "legacy.sv.0554",
+        "before": "0540ac3707cd",
+        "proposedAfter": "616dc626b33d",
+        "beforeSha256": "0540ac3707cdc88d4885954c28ecc412e19dee8b1faeb56fff1de63d603732c4"
+      },
+      {
+        "entryId": "legacy.sv.0555",
+        "before": "f36473ee3fad",
+        "proposedAfter": "5cf007011fbe",
+        "beforeSha256": "f36473ee3fadd54ed34650e66f562f6bfb987809981938893a0bfb1749bf288d"
+      },
+      {
+        "entryId": "legacy.sv.0556",
+        "before": "4ce746f77672",
+        "proposedAfter": "ff67dafb0cf7",
+        "beforeSha256": "4ce746f77672a240ca0d22f5219c5cbc7accd99dd0eecb78e187ca8e9822ca81"
+      },
+      {
+        "entryId": "legacy.sv.0557",
+        "before": "f5df7b2f115b",
+        "proposedAfter": "135ea68c17bf",
+        "beforeSha256": "f5df7b2f115b66526c01af95d91312ea018ef5c120fb92d02243dab3dbb54624"
+      },
+      {
+        "entryId": "legacy.sv.0558",
+        "before": "7009e04e295f",
+        "proposedAfter": "e8f0d0feaf9d",
+        "beforeSha256": "7009e04e295fc0620d6a969fa80b8832de248d6664e8fb4725a65e8705d4b1ef"
+      },
+      {
+        "entryId": "legacy.sv.0559",
+        "before": "dad85729f9c9",
+        "proposedAfter": "dad85729f9c9",
+        "beforeSha256": null
+      },
+      {
+        "entryId": "legacy.sv.0560",
+        "before": "9e85f60413c5",
+        "proposedAfter": "7d628fed7da1",
+        "beforeSha256": "9e85f60413c5b3b852a3f035d52dce1cf85c65d633e0ea22800e3d472883c774"
+      }
+    ],
+    "note": "13/12 original exact texts and hashes independently reproduced. 21/12 PRE38 later assessed all 15 pairs as retain; preserve both checkpoints. No owner approval or automatic replacement inferred. Reconcile all 11 fields explicitly before activation."
+  },
+  "counts": {
+    "verifiedSourceCatalogPairs": 15,
+    "changedPairs": 10,
+    "uniqueChangedFields": 11,
+    "recoveredHistoricalAlternatives": 11,
+    "heldForReconciliation": 11,
+    "retainedPairsInOriginal": 5,
+    "laterRetainedPairs": 15,
+    "newAuthoredFields": 0,
+    "newEntries": 0,
+    "activationApprovedFields": 0
+  },
+  "retainedEntryIds": [
+    "legacy.sv.0546",
+    "legacy.sv.0547",
+    "legacy.sv.0550",
+    "legacy.sv.0552",
+    "legacy.sv.0559"
+  ],
+  "parts": {
+    "text": "Existing answer and levels unchanged; recovered clue alternatives only.",
+    "workImage": "Not required for clue-only change; no new image order.",
+    "azureSpeech": "No new voice production/asset order; verify existing in-game playback of changed clue on approval.",
+    "elevenLabsEffect": "Not required.",
+    "design": "Not required."
+  },
+  "intendedIntegration": {
+    "source": "Existing typed launch-sv-clue-revisions path or validated existing source mapping; no direct catalog edit.",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "conditions": [
+      "Reconcile 13/12 proposals with later PRE38 retention; exact owner-approved field-level delta only",
+      "Fresh base/head, source/build checks, historical checkpoint in overview-runs and current-workstream at materialization",
+      "Obligatory validate-and-test and word-bank-qa; relevant playback and actual Cloudflare version",
+      "Central Actions only; no direct main and no new intake route",
+      "Verifiera berörda svenska/engelska lanseringsytor via befintlig gemensam bank; identifiera exakt route vid integration."
+    ],
+    "intake": "#793 does not promote source JSON/history yet; use existing verified clue path after exact approval and coordinated WIP slot."
+  },
+  "validation": {
+    "sourceCatalog": "15/15 unique ID, concept, answer, difficulty, hint and vagueHint match exactly at base.",
+    "previous": "11/11 table previous values match current source and catalog; exact proposal values match original machine manifest; 15/15 pair digests and complete original manifest hash independently recomputed.",
+    "actualQa": "No build, validation or runtime/live test executed for storage-only draft.",
+    "history": "No runtime progress checkpoint incremented; this storage file preserves the actual earlier editorial checkpoints."
+  },
+  "entries": [
+    {
+      "contentId": "legacy.sv.0548:vague",
+      "entryId": "legacy.sv.0548",
+      "conceptId": "shared.feeling.brave",
+      "displayWord": "MODIG",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Att tala inför klassen trots nervositet kan kräva detta.",
+      "next": "Hjärtat slår fort när det blir din tur framför klassen. Ändå går du fram och börjar prata.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Hjärtat slår fort när det blir din tur framför klassen. Ändå går du fram och börjar prata.",
+          "reviewNote": "Visar att personen gör något trots att det känns svårt. Då skiljer sig exemplet från att bara vara nervös.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0549:direct",
+      "entryId": "legacy.sv.0549",
+      "conceptId": "shared.feeling.calm",
+      "displayWord": "LUGN",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Känner ro och är inte uppjagad.",
+      "next": "Känner sig stilla inuti och behöver inte skynda sig eller oroa sig just då.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Känner sig stilla inuti och behöver inte skynda sig eller oroa sig just då.",
+          "reviewNote": "Ersätter ro och uppjagad med en kort, konkret beskrivning.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0551:direct",
+      "entryId": "legacy.sv.0551",
+      "conceptId": "shared.feeling.jealous",
+      "displayWord": "AVUNDSJUK",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Känner missnöje över att någon annan har något man själv skulle vilja ha.",
+      "next": "Önskar att man själv hade något som någon annan har, och känner sig missnöjd för att man saknar det.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Önskar att man själv hade något som någon annan har, och känner sig missnöjd för att man saknar det.",
+          "reviewNote": "Byter det abstrakta inledningsordet missnöje mot personens önskan och behåller känslans innebörd.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0553:direct",
+      "entryId": "legacy.sv.0553",
+      "conceptId": "shared.feeling.nervous",
+      "displayWord": "NERVÖS",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Känner oro eller anspänning, till exempel inför något viktigt.",
+      "next": "Känner sig orolig i kroppen inför något som ska hända, som att visa vad man kan inför andra.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Känner sig orolig i kroppen inför något som ska hända, som att visa vad man kan inför andra.",
+          "reviewNote": "Ersätter anspänning och skiljer känslan från mod genom att beskriva tiden före handlingen.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0554:vague",
+      "entryId": "legacy.sv.0554",
+      "conceptId": "shared.feeling.embarrassed",
+      "displayWord": "GENERAD",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Efter att ha sagt fel inför andra kan man önska att ingen märkte det.",
+      "next": "Du råkar säga fel namn högt inför klassen och märker att kinderna blir varma.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Du råkar säga fel namn högt inför klassen och märker att kinderna blir varma.",
+          "reviewNote": "Lägger till en kroppslig reaktion som gör känslan tydligare.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0555:vague",
+      "entryId": "legacy.sv.0555",
+      "conceptId": "shared.feeling.surprised",
+      "displayWord": "FÖRVÅNAD",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ett paket som kommer en dag man inte väntat sig kan väcka den här känslan.",
+      "next": "En helt vanlig morgon står plötsligt din kusin utanför dörren, fast du trodde att hen var långt borta.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "En helt vanlig morgon står plötsligt din kusin utanför dörren, fast du trodde att hen var långt borta.",
+          "reviewNote": "Låter den oväntade händelsen märkas utan att upprepa förklaringen i den direkta texten.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0556:direct",
+      "entryId": "legacy.sv.0556",
+      "conceptId": "shared.feeling.lonely",
+      "displayWord": "ENSAM",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Känner sig ledsen över att sakna gemenskap eller sällskap.",
+      "next": "Känner att man saknar någon att vara med.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Känner att man saknar någon att vara med.",
+          "reviewNote": "Säger samma sak med vardagsord utan att påstå att man måste vara ledsen hela tiden.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0557:direct",
+      "entryId": "legacy.sv.0557",
+      "conceptId": "shared.feeling.grateful",
+      "displayWord": "TACKSAM",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Uppskattar något gott man fått eller upplevt.",
+      "next": "Känner glädje över något man har fått eller över att någon har hjälpt en.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Känner glädje över något man har fått eller över att någon har hjälpt en.",
+          "reviewNote": "Gör uppskattar och stöd konkreta med hjälp som många barn kan känna igen.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0557:vague",
+      "entryId": "legacy.sv.0557",
+      "conceptId": "shared.feeling.grateful",
+      "displayWord": "TACKSAM",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "När någon ger dig stöd kan du vilja visa hur mycket det betydde.",
+      "next": "En kompis hjälper dig att hitta en borttappad mössa. Du vill visa hur mycket hjälpen betydde.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "En kompis hjälper dig att hitta en borttappad mössa. Du vill visa hur mycket hjälpen betydde.",
+          "reviewNote": "Gör uppskattar och stöd konkreta med hjälp som många barn kan känna igen.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0558:direct",
+      "entryId": "legacy.sv.0558",
+      "conceptId": "shared.feeling.frustrated",
+      "displayWord": "FRUSTRERAD",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Känner irritation eller besvikelse när något hindrar det man vill göra.",
+      "next": "Blir irriterad eller besviken när något inte fungerar trots att man försöker.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Blir irriterad eller besviken när något inte fungerar trots att man försöker.",
+          "reviewNote": "Kortare mening där den upprepade ansträngningen gör skillnaden mot allmän ilska tydligare.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    },
+    {
+      "contentId": "legacy.sv.0560:direct",
+      "entryId": "legacy.sv.0560",
+      "conceptId": "shared.feeling.inspired",
+      "displayWord": "INSPIRERAD",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Har fått idéer eller lust att skapa eller göra något genom något man upplevt.",
+      "next": "Får en idé eller lust att göra något efter att ha sett, hört eller upplevt något.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Får en idé eller lust att göra något efter att ha sett, hört eller upplevt något.",
+          "reviewNote": "Tar bort upprepade något i mitten och ger flera sätt att få en idé.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Later PRE38 review retained current pair; older proposed delta remains for explicit reconciliation, not activation."
+    }
+  ],
+  "provenance": {
+    "createdFor": "2026-12-21 23:16 CET",
+    "journal": "#731",
+    "scope": "storage only"
+  }
+}
