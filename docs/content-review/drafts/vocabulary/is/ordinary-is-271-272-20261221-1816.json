@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "VOCABULARY-IS-ORDINARY-271-272-20261221-1816",
+  "category": "vocabulary",
+  "contentKinds": [
+    "vocabulary",
+    "grammar-completion"
+  ],
+  "language": "is",
+  "clueLocales": [
+    "sv",
+    "en",
+    "sr",
+    "de",
+    "es",
+    "zh-Hans",
+    "ja",
+    "ko",
+    "fr",
+    "fi",
+    "nb",
+    "da",
+    "is"
+  ],
+  "mode": "alla-ord",
+  "owner": ":16",
+  "rotation": "Alla språk",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "originalCandidate": {
+    "pullRequest": 181,
+    "branch": "draft/ordinary-is-public-transport-info-271-272-20261124-1416",
+    "commit": "9f303a867cdd43289c1bd273a43a412c60c0ef29",
+    "parent": "a9904eb2516c3faa32cf4e08387fc0f7a09588d2",
+    "tree": "166f6e57759431ece0bca4c79d9f8cdf63e3ec40"
+  },
+  "originalJournal": "https://github.com/JGrunander/blomkampen/pull/181",
+  "previousCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7916899294",
+  "workstream": {
+    "path": "docs/content-review/current-workstream.json",
+    "blob": "733299b1c51721fcf7a239947bbd24a0606ddd9b"
+  },
+  "contentIds": [
+    "is.ordinary.271.01",
+    "is.ordinary.271.02",
+    "is.ordinary.271.03",
+    "is.ordinary.271.04",
+    "is.ordinary.272.01",
+    "is.ordinary.272.02",
+    "is.ordinary.272.03",
+    "is.ordinary.272.04"
+  ],
+  "eligibleContentIds": [
+    "is.ordinary.271.01",
+    "is.ordinary.271.02",
+    "is.ordinary.271.03",
+    "is.ordinary.272.01",
+    "is.ordinary.272.02",
+    "is.ordinary.272.03"
+  ],
+  "duplicateBlockedContentIds": [
+    "is.ordinary.271.04",
+    "is.ordinary.272.04"
+  ],
+  "sources": [
+    {
+      "path": "content/source/icelandic-271.json",
+      "blob": "3696014feb5d9cf96fced97b3126ea3f26036c32",
+      "bytes": 16202
+    },
+    {
+      "path": "content/source/icelandic-272.json",
+      "blob": "7cd9f64d1e4fd15f72431cf474c817b9c7c41187",
+      "bytes": 13937
+    },
+    {
+      "path": "docs/content-review/icelandic-271.md",
+      "blob": "01fd647714a6a8cb38d252c23d8be68e7eb5c2c8",
+      "bytes": 1975
+    },
+    {
+      "path": "docs/content-review/icelandic-272.md",
+      "blob": "4fb72f3e83ebf966fd97bb721f3e6055894e6949",
+      "bytes": 1271
+    },
+    {
+      "path": "scripts/icelandic-271.test.cjs",
+      "blob": "c784bcd1995dc9cf885bc9f86023857191d4fe71",
+      "bytes": 4826
+    },
+    {
+      "path": "scripts/icelandic-272.test.cjs",
+      "blob": "7b7da525340d495baa8e1b1182c0459579e402d5",
+      "bytes": 4519
+    }
+  ],
+  "counts": {
+    "originalVocabularyEntries": 4,
+    "originalGrammarEntries": 4,
+    "originalReviewedDirectVaguePairs": 104,
+    "deduplicatedEligibleVocabularyEntries": 3,
+    "deduplicatedEligibleGrammarEntries": 3,
+    "deduplicatedEligiblePairs": 78,
+    "duplicateBlockedVocabularyEntries": 1,
+    "duplicateBlockedGrammarEntries": 1,
+    "duplicateBlockedPairs": 26,
+    "newlyAuthoredThisPass": 0,
+    "publishedEntries": 0
+  },
+  "currentMainEvidence": {
+    "checkedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "source271Present": false,
+    "source272Present": false,
+    "matchingEntryIds": 0,
+    "matchingDisplayAnswers": 0,
+    "builtRuntimeIds": 0,
+    "method": "Exact default-branch code search for both ID prefixes and all six distinct singular/plural display answers, plus direct source-path reads."
+  },
+  "candidateCollision": {
+    "status": "single-concrete-identity-blocker",
+    "collidingAnswers": [
+      "ÁFANGASTAÐUR",
+      "ÁFANGASTAÐIR"
+    ],
+    "laterIds": [
+      "is.ordinary.271.04",
+      "is.ordinary.272.04"
+    ],
+    "earlierIds": [
+      "is.ordinary.263.03",
+      "is.ordinary.264.02"
+    ],
+    "earlierConceptIds": [
+      "ordinary.common.travel-destination-or-stop",
+      "ordinary.grammar.plural.travel-destination-or-stop"
+    ],
+    "laterConceptIds": [
+      "ordinary.common.public-transport-destination",
+      "ordinary.grammar.plural.public-transport-destination"
+    ],
+    "earlierCandidate": {
+      "pullRequest": 167,
+      "commit": "8951370d1705d095614c3cb56b4ae162881a6076",
+      "sourceBlobs": [
+        "baaafc79c9366fc8f8eff3f92c07548016483032",
+        "9305f6feb96740f6a1c9eac3cf56d180478cfbbc"
+      ],
+      "checkpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7907479141"
+    },
+    "resolutionRequired": "Choose one stable identity/mapping for the destination vocabulary and plural task before any typed promotion. Do not activate, count or request media for both pairs.",
+    "decisionMade": false
+  },
+  "dependencies": {
+    "declaredBy271": [
+      "icelandic255",
+      "icelandic256",
+      "icelandic257",
+      "icelandic258",
+      "icelandic259",
+      "icelandic260",
+      "icelandic261",
+      "icelandic262",
+      "icelandic263",
+      "icelandic264",
+      "icelandic265",
+      "icelandic266",
+      "icelandic267",
+      "icelandic268",
+      "icelandic269",
+      "icelandic270"
+    ],
+    "packageInternal": [
+      "icelandic271 -> icelandic272"
+    ],
+    "currentMainSourcePresent": [
+      "icelandic255",
+      "icelandic256",
+      "icelandic257",
+      "icelandic258",
+      "icelandic259",
+      "icelandic260"
+    ],
+    "reconstructedJournalOnly": [
+      {
+        "ids": [
+          "icelandic261",
+          "icelandic262"
+        ],
+        "checkpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7905019399"
+      },
+      {
+        "ids": [
+          "icelandic263",
+          "icelandic264"
+        ],
+        "checkpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7907479141"
+      }
+    ],
+    "durableDraftOnly": [
+      {
+        "ids": [
+          "icelandic265",
+          "icelandic266"
+        ],
+        "ref": "drafts/vocabulary/is/ordinary-is-265-266-20261221-1216",
+        "head": "d52d0641efac3d5f14d99afd4ac31e20c50926ec"
+      },
+      {
+        "ids": [
+          "icelandic267",
+          "icelandic268"
+        ],
+        "ref": "drafts/vocabulary/is/ordinary-is-267-268-20261221-1416",
+        "head": "f99c22fd9601e212f65fff4414b2eaee750eeefd"
+      },
+      {
+        "ids": [
+          "icelandic269",
+          "icelandic270"
+        ],
+        "ref": "drafts/vocabulary/is/ordinary-is-269-270-20261221-1616",
+        "head": "c5a2db842efa5586173a6af14bc31324a795dc92"
+      }
+    ],
+    "absentFromCurrentMainSource": [
+      "icelandic261",
+      "icelandic262",
+      "icelandic263",
+      "icelandic264",
+      "icelandic265",
+      "icelandic266",
+      "icelandic267",
+      "icelandic268",
+      "icelandic269",
+      "icelandic270",
+      "icelandic271",
+      "icelandic272"
+    ],
+    "note": "No activation until predecessor mapping, the 263/264 versus 271/272 identity collision, owner approval and typed integration are resolved."
+  },
+  "parts": {
+    "textAnswerAndClues": "produced-in-exact-original-source-blobs",
+    "workImage": "not-provided-by-original-candidate; determine need only after stable identity resolution",
+    "azureSpeech": "not-produced; ChatGPT synthesis pass paused and no request may be dispatched before 2026-12-22",
+    "elevenLabsEffect": "not-required-unless-current-game-mapping-proves-a-separate-effect-need",
+    "design": "not-required-for-source-only-vocabulary-draft"
+  },
+  "intendedIntegration": {
+    "adapterStatus": "typed-vocabulary-adapter-not-yet-available-in-793",
+    "candidateSourcePaths": [
+      "content/source/icelandic-271.json",
+      "content/source/icelandic-272.json"
+    ],
+    "generatedRuntimePath": "src/content/published.json",
+    "generatedRuntimeIsNotPrimarySource": true,
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "requires": [
+      "resolve-destination-identity-collision-263-264-versus-271-272",
+      "exact-owner-approval",
+      "fresh-deduplication-and-current-source-mapping",
+      "dependency-resolution-261-270",
+      "independent-native-icelandic-language-acceptance",
+      "typed-vocabulary-and-grammar-validation",
+      "history-validation",
+      "controlled-content-build",
+      "project-QA",
+      "central-registration",
+      "actual-entry-answer-and-clue-browser-proof"
+    ]
+  },
+  "verification": {
+    "originalCandidateSourceTests": "26/26 reported pass in PR #181; not rerun in this storage pass",
+    "originalPreview": "Cloudflare preview build/deployment reported success for original commit 2026-11-24, but sources are explicitly inactive and this is not runtime proof",
+    "independentNativeAcceptance": false,
+    "fullDictionarySenseAcceptance": false,
+    "currentMainDedup": "0/8 entry IDs and 0/6 distinct display answers in main; 2/8 IDs collide semantically and by exact answer with active older candidate #167",
+    "projectQaRun": false,
+    "qaReason": "WIP 3/3; storage-only manifest created without a competing PR or QA run.",
+    "checkedAt": "2026-12-21T18:16:00+01:00"
+  },
+  "entries": [
+    {
+      "contentId": "is.ordinary.271.01",
+      "conceptId": "ordinary.common.public-transport-route-map",
+      "sourceEntryId": null,
+      "displayWord": "LEIÐAKORT",
+      "operation": "recover-pointer",
+      "exerciseType": "vocabulary",
+      "grammaticalNumber": "singular",
+      "grammaticalGender": "neuter",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-271.json",
+      "identityStatus": "unique-against-current-main-and-active-candidates"
+    },
+    {
+      "contentId": "is.ordinary.271.02",
+      "conceptId": "ordinary.common.public-transport-route-number",
+      "sourceEntryId": null,
+      "displayWord": "LEIÐARNÚMER",
+      "operation": "recover-pointer",
+      "exerciseType": "vocabulary",
+      "grammaticalNumber": "singular",
+      "grammaticalGender": "neuter",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-271.json",
+      "identityStatus": "unique-against-current-main-and-active-candidates"
+    },
+    {
+      "contentId": "is.ordinary.271.03",
+      "conceptId": "ordinary.common.public-transport-departure-time",
+      "sourceEntryId": null,
+      "displayWord": "BROTTFARARTÍMI",
+      "operation": "recover-pointer",
+      "exerciseType": "vocabulary",
+      "grammaticalNumber": "singular",
+      "grammaticalGender": "masculine",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-271.json",
+      "identityStatus": "unique-against-current-main-and-active-candidates"
+    },
+    {
+      "contentId": "is.ordinary.271.04",
+      "conceptId": "ordinary.common.public-transport-destination",
+      "sourceEntryId": null,
+      "displayWord": "ÁFANGASTAÐUR",
+      "operation": "recover-pointer",
+      "exerciseType": "vocabulary",
+      "grammaticalNumber": "singular",
+      "grammaticalGender": "masculine",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-271.json",
+      "identityStatus": "duplicate-identity-blocked"
+    },
+    {
+      "contentId": "is.ordinary.272.01",
+      "conceptId": "ordinary.grammar.plural.public-transport-route-map",
+      "sourceEntryId": "is.ordinary.271.01",
+      "displayWord": "LEIÐAKORT",
+      "operation": "recover-pointer",
+      "exerciseType": "grammar-completion",
+      "grammaticalNumber": "plural",
+      "grammaticalGender": "neuter",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-272.json",
+      "identityStatus": "unique-against-current-main-and-active-candidates"
+    },
+    {
+      "contentId": "is.ordinary.272.02",
+      "conceptId": "ordinary.grammar.plural.public-transport-route-number",
+      "sourceEntryId": "is.ordinary.271.02",
+      "displayWord": "LEIÐARNÚMER",
+      "operation": "recover-pointer",
+      "exerciseType": "grammar-completion",
+      "grammaticalNumber": "plural",
+      "grammaticalGender": "neuter",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-272.json",
+      "identityStatus": "unique-against-current-main-and-active-candidates"
+    },
+    {
+      "contentId": "is.ordinary.272.03",
+      "conceptId": "ordinary.grammar.plural.public-transport-departure-time",
+      "sourceEntryId": "is.ordinary.271.03",
+      "displayWord": "BROTTFARARTÍMAR",
+      "operation": "recover-pointer",
+      "exerciseType": "grammar-completion",
+      "grammaticalNumber": "plural",
+      "grammaticalGender": "masculine",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-272.json",
+      "identityStatus": "unique-against-current-main-and-active-candidates"
+    },
+    {
+      "contentId": "is.ordinary.272.04",
+      "conceptId": "ordinary.grammar.plural.public-transport-destination",
+      "sourceEntryId": "is.ordinary.271.04",
+      "displayWord": "ÁFANGASTAÐIR",
+      "operation": "recover-pointer",
+      "exerciseType": "grammar-completion",
+      "grammaticalNumber": "plural",
+      "grammaticalGender": "masculine",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-272.json",
+      "identityStatus": "duplicate-identity-blocked"
+    }
+  ],
+  "provenance": "Recovered without rewriting from PR #181. This categorized manifest points to exact original blobs, records six unique IDs and one two-ID identity collision. It is storage only, not owner approval, runtime activation, QA dispatch, release-queue registration or publication."
+}
