@@ -3,7 +3,7 @@
 // This small adapter grants an explicitly enabled, serialised workflow a single
 // normal PR merge; it never pushes main, bypasses branch protection or counts a deployment.
 const { createHash } = require('node:crypto');
-const { run, nextPackage, imagePullIdentity } = require('./central-publication.cjs');
+const { run, imagePullIdentity } = require('./central-publication.cjs');
 const { adoptImagePackage } = require('./central-image-adoption.cjs');
 const { adoptGeneralPackage,verifyAdoptedGeneral } = require('./central-general-adoption.cjs');
 const { promoteApprovedImage } = require('./central-image-promotion.cjs');
@@ -57,7 +57,7 @@ async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive
   const block = queueNote.body.match(/```json\n([\s\S]*?)\n```/);
   requireProof(block, 'Missing release journal');
   const queue = JSON.parse(block[1]);
-  const active = nextPackage(queue);
+  const active = queue.packages.find(item=>item.id===plan.id);
   requireProof(active?.id === plan.id && active.pr === pr && active.head === head &&
     active.base === base && active.state === 'queued', 'Active queue position changed');
   const autoImage = active.evidence?.autoImageQa === true;
