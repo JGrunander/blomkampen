@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "packageId": "SOUNDPLAY-EN-LISTENING-CONTRAST-20261221-1746",
+  "type": "sound-play",
+  "rotation": "Svenska/Engelska",
+  "language": "en",
+  "locale": "en-GB",
+  "role": ":46",
+  "status": "editorial-draft-not-activation-ready",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "sourceBlobs": {
+    "englishSoundPlayPictures.json": "658193b306c0b690234961d9b123e5994ac80183",
+    "englishPictureContrast.ts": "67775b665d704603aca490134ff0f5199c2e0f7d",
+    "englishMemoryPolicy.ts": "0584e40b58eb15d9886aca87479904a051fe8fcd",
+    "englishSoundPlay.ts": "8152aca1bcae5dd5ea20abdc72858318594afe3d",
+    "playableSoundRounds.ts": "0e9bc726055ed372cd884d88304465b395f0d2a8"
+  },
+  "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7919552081",
+  "sourceVerification": {
+    "reviewedSourceIndices": [
+      701,
+      750
+    ],
+    "reviewedSourceRows": 50,
+    "reconstructedSourceRows": 2306,
+    "policyActiveKeys": 1296,
+    "reconstructedVariantSequences": 3000,
+    "isolatedAssertions": 275,
+    "actualRuntimeNotMeasured": true,
+    "sourceIdsAreGeneratorIndicesBoundToExactSourceBlobs": true,
+    "historyCommentsChecked": 2500,
+    "historyExhaustive": false
+  },
+  "target": {
+    "category": "listening memory",
+    "source": "src/content/englishSoundPlay.ts",
+    "adapter": "src/content/playableSoundRounds.ts",
+    "routes": [
+      "/",
+      "/dela/spraklekar"
+    ],
+    "actualRuntimeId": "unverified; source indices and exact blobs only",
+    "routeAcceptance": "not verified"
+  },
+  "corrections": [
+    {
+      "id": "en/listening[708]",
+      "contentId": "en/listening[708]",
+      "category": "first",
+      "status": "editorial-proposal-not-active",
+      "reason": "Two facial expressions, both with open mouths; replace the non-answer with a familiar object.",
+      "before": {
+        "id": "en/listening[708]",
+        "index": 708,
+        "mode": "first",
+        "question": "Which picture is named first? cowboy hat face. face with open mouth. notebook.",
+        "answer": "cowboy hat face",
+        "sequence": [
+          "cowboy hat face",
+          "face with open mouth",
+          "notebook"
+        ],
+        "options": [
+          "notebook",
+          "face with open mouth",
+          "cowboy hat face"
+        ],
+        "position": 0,
+        "answerOptionIndex": 2
+      },
+      "after": {
+        "id": "en/listening[708]",
+        "index": 708,
+        "mode": "first",
+        "question": "Which picture is named first? cowboy hat face. red apple. notebook.",
+        "answer": "cowboy hat face",
+        "sequence": [
+          "cowboy hat face",
+          "red apple",
+          "notebook"
+        ],
+        "options": [
+          "notebook",
+          "red apple",
+          "cowboy hat face"
+        ],
+        "position": 0,
+        "answerOptionIndex": 2
+      },
+      "sourceModeIndex": 236,
+      "existingPictureKeys": {
+        "cowboy hat face": "🤠",
+        "red apple": "🍎",
+        "notebook": "📓"
+      },
+      "activationApproved": false,
+      "audioHandoff": {
+        "text": "Which picture is named first? cowboy hat face. red apple. notebook.",
+        "voice": "en-GB-SoniaNeural",
+        "rate": "-35%",
+        "notBefore": "2026-12-22",
+        "dedupExistingClipFirst": true,
+        "approvedForSynthesis": false
+      },
+      "media": {
+        "picture": "Existing glyph keys only; actual rendered image/child acceptance unverified",
+        "azure": "Private clip and exact runtime-ID mapping must be checked before handoff; no synthesis",
+        "elevenLabs": "not required",
+        "design": "not changed"
+      }
+    },
+    {
+      "id": "en/listening[716]",
+      "contentId": "en/listening[716]",
+      "category": "last",
+      "status": "editorial-proposal-not-active",
+      "reason": "Facial expressions can be confused by young learners; use a distinct non-face distractor.",
+      "before": {
+        "id": "en/listening[716]",
+        "index": 716,
+        "mode": "last",
+        "question": "Which picture is named last? expressionless face. razor. anguished face.",
+        "answer": "anguished face",
+        "sequence": [
+          "expressionless face",
+          "razor",
+          "anguished face"
+        ],
+        "options": [
+          "razor",
+          "anguished face",
+          "expressionless face"
+        ],
+        "position": 2,
+        "answerOptionIndex": 1
+      },
+      "after": {
+        "id": "en/listening[716]",
+        "index": 716,
+        "mode": "last",
+        "question": "Which picture is named last? banana. razor. anguished face.",
+        "answer": "anguished face",
+        "sequence": [
+          "banana",
+          "razor",
+          "anguished face"
+        ],
+        "options": [
+          "razor",
+          "anguished face",
+          "banana"
+        ],
+        "position": 2,
+        "answerOptionIndex": 1
+      },
+      "sourceModeIndex": 238,
+      "existingPictureKeys": {
+        "banana": "🍌",
+        "razor": "🪒",
+        "anguished face": "😧"
+      },
+      "activationApproved": false,
+      "audioHandoff": {
+        "text": "Which picture is named last? banana. razor. anguished face.",
+        "voice": "en-GB-SoniaNeural",
+        "rate": "-35%",
+        "notBefore": "2026-12-22",
+        "dedupExistingClipFirst": true,
+        "approvedForSynthesis": false
+      },
+      "media": {
+        "picture": "Existing glyph keys only; actual rendered image/child acceptance unverified",
+        "azure": "Private clip and exact runtime-ID mapping must be checked before handoff; no synthesis",
+        "elevenLabs": "not required",
+        "design": "not changed"
+      }
+    },
+    {
+      "id": "en/listening[725]",
+      "contentId": "en/listening[725]",
+      "category": "last",
+      "status": "editorial-proposal-not-active",
+      "reason": "Two professional people in similar coats may be difficult to distinguish; use a familiar object distractor.",
+      "before": {
+        "id": "en/listening[725]",
+        "index": 725,
+        "mode": "last",
+        "question": "Which picture is named last? woman scientist. T-Rex. health worker.",
+        "answer": "health worker",
+        "sequence": [
+          "woman scientist",
+          "T-Rex",
+          "health worker"
+        ],
+        "options": [
+          "T-Rex",
+          "health worker",
+          "woman scientist"
+        ],
+        "position": 2,
+        "answerOptionIndex": 1
+      },
+      "after": {
+        "id": "en/listening[725]",
+        "index": 725,
+        "mode": "last",
+        "question": "Which picture is named last? carrot. T-Rex. health worker.",
+        "answer": "health worker",
+        "sequence": [
+          "carrot",
+          "T-Rex",
+          "health worker"
+        ],
+        "options": [
+          "T-Rex",
+          "health worker",
+          "carrot"
+        ],
+        "position": 2,
+        "answerOptionIndex": 1
+      },
+      "sourceModeIndex": 241,
+      "existingPictureKeys": {
+        "carrot": "🥕",
+        "T-Rex": "🦖",
+        "health worker": "🧑‍⚕️"
+      },
+      "activationApproved": false,
+      "audioHandoff": {
+        "text": "Which picture is named last? carrot. T-Rex. health worker.",
+        "voice": "en-GB-SoniaNeural",
+        "rate": "-35%",
+        "notBefore": "2026-12-22",
+        "dedupExistingClipFirst": true,
+        "approvedForSynthesis": false
+      },
+      "media": {
+        "picture": "Existing glyph keys only; actual rendered image/child acceptance unverified",
+        "azure": "Private clip and exact runtime-ID mapping must be checked before handoff; no synthesis",
+        "elevenLabs": "not required",
+        "design": "not changed"
+      }
+    }
+  ],
+  "holds": [
+    {
+      "id": "en/listening[705]",
+      "reason": "Man vampire: verify age-appropriate target and actual image.",
+      "before": {
+        "id": "en/listening[705]",
+        "index": 705,
+        "mode": "first",
+        "question": "Which picture is named first? man vampire. man astronaut. umbrella with rain drops.",
+        "answer": "man vampire",
+        "sequence": [
+          "man vampire",
+          "man astronaut",
+          "umbrella with rain drops"
+        ],
+        "options": [
+          "umbrella with rain drops",
+          "man vampire",
+          "man astronaut"
+        ],
+        "position": 0,
+        "answerOptionIndex": 1
+      }
+    },
+    {
+      "id": "en/listening[712]",
+      "reason": "Microbe is abstract: child/image recognition.",
+      "before": {
+        "id": "en/listening[712]",
+        "index": 712,
+        "mode": "middle",
+        "question": "Which picture is named in the middle? hippopotamus. microbe. crossed fingers.",
+        "answer": "microbe",
+        "sequence": [
+          "hippopotamus",
+          "microbe",
+          "crossed fingers"
+        ],
+        "options": [
+          "microbe",
+          "crossed fingers",
+          "hippopotamus"
+        ],
+        "position": 1,
+        "answerOptionIndex": 0
+      }
+    },
+    {
+      "id": "en/listening[713]",
+      "reason": "Firecracker: age-appropriate recognition and actual image.",
+      "before": {
+        "id": "en/listening[713]",
+        "index": 713,
+        "mode": "last",
+        "question": "Which picture is named last? weary face. locked with key. firecracker.",
+        "answer": "firecracker",
+        "sequence": [
+          "weary face",
+          "locked with key",
+          "firecracker"
+        ],
+        "options": [
+          "firecracker",
+          "locked with key",
+          "weary face"
+        ],
+        "position": 2,
+        "answerOptionIndex": 0
+      }
+    },
+    {
+      "id": "en/listening[715]",
+      "reason": "DNA molecule distractor and clock label: check image/child recognition.",
+      "before": {
+        "id": "en/listening[715]",
+        "index": 715,
+        "mode": "middle",
+        "question": "Which picture is named in the middle? eleven o’clock. man swimming. DNA molecule.",
+        "answer": "man swimming",
+        "sequence": [
+          "eleven o’clock",
+          "man swimming",
+          "DNA molecule"
+        ],
+        "options": [
+          "DNA molecule",
+          "man swimming",
+          "eleven o’clock"
+        ],
+        "position": 1,
+        "answerOptionIndex": 1
+      }
+    },
+    {
+      "id": "en/listening[717]",
+      "reason": "Japanese post office: culturally specific distractor, verify actual image.",
+      "before": {
+        "id": "en/listening[717]",
+        "index": 717,
+        "mode": "first",
+        "question": "Which picture is named first? woman facepalming. Japanese post office. necktie.",
+        "answer": "woman facepalming",
+        "sequence": [
+          "woman facepalming",
+          "Japanese post office",
+          "necktie"
+        ],
+        "options": [
+          "necktie",
+          "Japanese post office",
+          "woman facepalming"
+        ],
+        "position": 0,
+        "answerOptionIndex": 2
+      }
+    },
+    {
+      "id": "en/listening[722]",
+      "reason": "Sparkler versus firework: check actual rendered image.",
+      "before": {
+        "id": "en/listening[722]",
+        "index": 722,
+        "mode": "last",
+        "question": "Which picture is named last? wind face. zipper-mouth face. sparkler.",
+        "answer": "sparkler",
+        "sequence": [
+          "wind face",
+          "zipper-mouth face",
+          "sparkler"
+        ],
+        "options": [
+          "sparkler",
+          "zipper-mouth face",
+          "wind face"
+        ],
+        "position": 2,
+        "answerOptionIndex": 0
+      }
+    },
+    {
+      "id": "en/listening[732]",
+      "reason": "Wastebasket: prior proposal en/listening[589] uses wastepaper basket; coordinate shared spoken label and exact adapter, no independent global rename.",
+      "before": {
+        "id": "en/listening[732]",
+        "index": 732,
+        "mode": "first",
+        "question": "Which picture is named first? wastebasket. baby bottle. light blue heart.",
+        "answer": "wastebasket",
+        "sequence": [
+          "wastebasket",
+          "baby bottle",
+          "light blue heart"
+        ],
+        "options": [
+          "light blue heart",
+          "wastebasket",
+          "baby bottle"
+        ],
+        "position": 0,
+        "answerOptionIndex": 1
+      }
+    },
+    {
+      "id": "en/listening[733]",
+      "reason": "Eye in speech bubble: ambiguous child-facing symbol.",
+      "before": {
+        "id": "en/listening[733]",
+        "index": 733,
+        "mode": "middle",
+        "question": "Which picture is named in the middle? smiling face. two hearts. eye in speech bubble.",
+        "answer": "two hearts",
+        "sequence": [
+          "smiling face",
+          "two hearts",
+          "eye in speech bubble"
+        ],
+        "options": [
+          "eye in speech bubble",
+          "two hearts",
+          "smiling face"
+        ],
+        "position": 1,
+        "answerOptionIndex": 1
+      }
+    },
+    {
+      "id": "en/listening[737]",
+      "reason": "Eight-thirty clock and health-worker image: verify actual rendered image.",
+      "before": {
+        "id": "en/listening[737]",
+        "index": 737,
+        "mode": "last",
+        "question": "Which picture is named last? shell. eight-thirty. woman health worker.",
+        "answer": "woman health worker",
+        "sequence": [
+          "shell",
+          "eight-thirty",
+          "woman health worker"
+        ],
+        "options": [
+          "eight-thirty",
+          "shell",
+          "woman health worker"
+        ],
+        "position": 2,
+        "answerOptionIndex": 2
+      }
+    }
+  ],
+  "dependencies": [
+    "Exact typed source integration #793",
+    "Owner approval",
+    "Native/visual/audio/browser/iPad acceptance",
+    "Private clip dedup and runtime ID mapping"
+  ],
+  "report": {
+    "workstream": "sound-play",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "newExercises": 0,
+    "newCorrectionProposals": 3
+  },
+  "releaseQueue": false
+}
