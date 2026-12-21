@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-B10-20261221",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-00.json",
+      "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+    },
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-05"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-05-20261217",
+      "head": "47f79b6375aeeeb90145d5c725c0db04e10a9cdc",
+      "base": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+      "path": "content/source/existing-review/en.json",
+      "blob": "3e5372d11b6a5c28ec74844ce368a902195f0296",
+      "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572",
+      "successorPath": "content/source/sync-review-successors.json",
+      "successorBlob": "964fbf9a3748deb06f012c153fa9a15089f390f4",
+      "successorBefore": "bb263242adab77d19a9e564f50ab53c427789375",
+      "successorCurrentMain": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "originalCompanionBlobs": [
+        {
+          "path": "content/source/danish-75.json",
+          "previousBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+          "blob": "64d80db46067ae257c65ce1ba95a3a2257578e64"
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "previousBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+          "blob": "dd5cca69dfab1c0ab3e7c62729725cefd2933c97"
+        },
+        {
+          "path": "content/source/icelandic-22.json",
+          "previousBlob": "1891ba048d7dcdbb0104002f4ebff63ff556af38",
+          "blob": "a8d93c07e1b075e062988630531d4db7e63530b9"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0051:direct",
+    "legacy.en.0078:direct",
+    "legacy.en.0520:direct",
+    "legacy.en.0520:vague",
+    "legacy.en.0612:direct"
+  ],
+  "counts": {
+    "changedPairs": 4,
+    "changedFields": 5,
+    "newEntries": 0
+  },
+  "intendedIntegration": {
+    "sourcePath": "content/source/existing-review/en.json",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "scope": "shared source for full and sv/en variants",
+    "requires": [
+      "Preserve #761, B08 and B09; reconcile successor register against current main, no whole-file overwrite.",
+      "FARMER English support text in Danish 75 and Icelandic 15; FINGERPRINT English support text in Icelandic 22; before blobs equal main. No native clue or answer changes.",
+      "Fingerprint later reports explicitly skip already registered successor; do not count twice.",
+      "Typed #793 handoff, exact owner approval, history checks, content build, applicable QA, central registration and actual browser receipt."
+    ]
+  },
+  "provenance": "Original named ref identical to historical head; five-path compare and exact source before/after verified. Historical journal reports 19/19 history checks, 7/7 catalog tests, build and workstream validation; not fresh QA.",
+  "verificationLimitations": {
+    "actualCloudflare": "Direct build-info access failed; no new live receipt",
+    "fullQA": "Not run; archive JSON only",
+    "historyCompleteness": "1181 #731 and 2500 #118 returned comments checked; later FINGERPRINT reports refer to same registered successor. Not exhaustive semantic reconciliation.",
+    "approval": "No exact owner approval established; activation false.",
+    "media": "Not changed; visual/audio quality not independently verified."
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0051:direct",
+      "entryId": "legacy.en.0051",
+      "conceptId": "subject.animal.squirrel",
+      "displayWord": "SQUIRREL",
+      "acceptedAnswers": [
+        "SQUIRREL"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Collects nuts in the trees",
+      "next": "A small tree-climbing rodent with a bushy tail.",
+      "counterpartBefore": "A forgotten nut underground may accidentally become the start of a new tree.",
+      "counterpartAfter": "A forgotten nut underground may accidentally become the start of a new tree.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-05-20261217",
+        "head": "47f79b6375aeeeb90145d5c725c0db04e10a9cdc",
+        "base": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3e5372d11b6a5c28ec74844ce368a902195f0296",
+        "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
+      "relatedJournal": []
+    },
+    {
+      "contentId": "legacy.en.0078:direct",
+      "entryId": "legacy.en.0078",
+      "conceptId": "legacy.sv.0078",
+      "displayWord": "VIOLET",
+      "acceptedAnswers": [
+        "VIOLET"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-46c3a472676572"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Deep purple like a flower",
+      "next": "A blue-leaning purple hue at the rainbow's opposite edge from red.",
+      "counterpartBefore": "Your eyes follow the rainbow all the way from its red edge to the far end.",
+      "counterpartAfter": "Your eyes follow the rainbow all the way from its red edge to the far end.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-05-20261217",
+        "head": "47f79b6375aeeeb90145d5c725c0db04e10a9cdc",
+        "base": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3e5372d11b6a5c28ec74844ce368a902195f0296",
+        "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
+      "relatedJournal": []
+    },
+    {
+      "contentId": "legacy.en.0520:direct",
+      "entryId": "legacy.en.0520",
+      "conceptId": "subject.job.farmer",
+      "displayWord": "FARMER",
+      "acceptedAnswers": [
+        "FARMER"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Grows crops on fields as a job.",
+      "next": "A person whose job involves growing crops or keeping farm animals.",
+      "counterpartBefore": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil.",
+      "counterpartAfter": "The workplace may have fields, a tractor and a barn.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-05-20261217",
+        "head": "47f79b6375aeeeb90145d5c725c0db04e10a9cdc",
+        "base": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3e5372d11b6a5c28ec74844ce368a902195f0296",
+        "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
+      "relatedJournal": []
+    },
+    {
+      "contentId": "legacy.en.0520:vague",
+      "entryId": "legacy.en.0520",
+      "conceptId": "subject.job.farmer",
+      "displayWord": "FARMER",
+      "acceptedAnswers": [
+        "FARMER"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil.",
+      "next": "The workplace may have fields, a tractor and a barn.",
+      "counterpartBefore": "Grows crops on fields as a job.",
+      "counterpartAfter": "A person whose job involves growing crops or keeping farm animals.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-05-20261217",
+        "head": "47f79b6375aeeeb90145d5c725c0db04e10a9cdc",
+        "base": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3e5372d11b6a5c28ec74844ce368a902195f0296",
+        "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
+      "relatedJournal": []
+    },
+    {
+      "contentId": "legacy.en.0612:direct",
+      "entryId": "legacy.en.0612",
+      "conceptId": "shared.extra.fingerprint",
+      "displayWord": "FINGERPRINT",
+      "acceptedAnswers": [
+        "FINGERPRINT"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53616b6572"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Unique mark on your finger",
+      "next": "A mark left on a surface by the tiny ridges on the skin of a fingertip.",
+      "counterpartBefore": "Tiny ridges on a fingertip can leave a pattern when you touch a surface.",
+      "counterpartAfter": "Tiny ridges on a fingertip can leave a pattern when you touch a surface.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-05-20261217",
+        "head": "47f79b6375aeeeb90145d5c725c0db04e10a9cdc",
+        "base": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3e5372d11b6a5c28ec74844ce368a902195f0296",
+        "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
+      "relatedJournal": [
+        7827980233,
+        7828262484
+      ]
+    }
+  ]
+}
