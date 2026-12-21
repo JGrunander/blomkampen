@@ -123,5 +123,79 @@
     "Original #660 full QA and layout failed; exact combined candidate full/risk QA required",
     "Central #793 draft, registration/promotion and live proof outstanding"
   ],
-  "live": "unverified"
+  "live": "unverified",
+  "a25Reconciliation": {
+    "date": "2026-12-21",
+    "activationApproved": false,
+    "role": ":30",
+    "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "coordinatedHead": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+    "scope": "A25 targeted reconciliation with A18/A19; reuse original PRs, no separate release",
+    "sourceOrders": [
+      7802169232
+    ],
+    "sourceEvidence": [
+      {
+        "pr": 659,
+        "head": "59aecee6bf14bc2667ec6f44e51ee2ce45e16e16",
+        "base": "b9c71b454b53440b6824aa510a9959cdb81927e7",
+        "afterBlob": "fdf80cdbfaa634f72670a0dde9f1e814c67e24ab",
+        "historicalQa": {
+          "run": 47940213373,
+          "conclusion": "failure"
+        },
+        "status": "same intended sound trigger label in original #660, still missing in current main and #759; apply once inside A19"
+      },
+      {
+        "pr": 637,
+        "head": "94ee58e05e9b0145240fc80c36eee26037a9aaf0",
+        "status": "overlapping trigger label and older broad changes; reuse targeted beginner regression concept only"
+      },
+      {
+        "pr": 647,
+        "head": "1a40a2b7de83cd4c8f06ba82ade159e2cdf32db3",
+        "status": "current overlay already sibling of button wrapper inside positioned gameSettingsRowRef menu row; original wrapper-static delta obsolete; max-width and child sizing held pending actual 110% zoom check, preserve current max-height and scroll"
+      },
+      {
+        "pr": 605,
+        "head": "9f160ffd2f6730125dd1df1e131cb444ddeae01e",
+        "status": "three-line icon present in main, preserve later orange color, chevron and current accessible label; no older purple icon-only replacement"
+      },
+      {
+        "pr": 626,
+        "head": "a310256a7a726a3df5b92b09a2f107c90da66ff9",
+        "status": "main already applies same SVG sharpening and contrast filter in game and zoom; preserve newer filter and fitWordZoom; visual verification remains"
+      },
+      {
+        "pr": 651,
+        "head": "4158dd8bb4e5f8d45d3ebd4039848a517e06b98d",
+        "status": "original portrait badge test contradicts current hidden portrait badge and current help-in-settings test; 1px badge reserve no longer justified; hold 4px sound title shift until current measured clearance, no copy of old test"
+      }
+    ],
+    "delta": [
+      {
+        "path": "src/components/GameCategorySelector.tsx",
+        "mainBlob": "c0b0f9fbb04727f4fd4cf0401c861a5402cf2c0b",
+        "coordinatedBlob": "6c7f5eb218d05f4ce0dbb437fe851aa6b05fdc67",
+        "before": "  <Dialog.Trigger asChild><button type=\"button\" className=\"category-picker-trigger\"><span>{soundPlay ? (showBeginner&&beginnerActive ? beginnerLabel : soundPlayName) : (language === 'sv' ? 'Blomkampen' : gameTitles[language])}</span><ChevronDown size={16} aria-hidden=\"true\"/></button></Dialog.Trigger>",
+        "after": "  <Dialog.Trigger asChild><button type=\"button\" className=\"category-picker-trigger\"><span>{soundPlay ? soundPlayName : (language === 'sv' ? 'Blomkampen' : gameTitles[language])}</span><ChevronDown size={16} aria-hidden=\"true\"/></button></Dialog.Trigger>",
+        "staticUniqueContextMatches": 2
+      },
+      {
+        "path": "src/test/categoryPickerInteraction.test.tsx",
+        "mainBlob": "2cf66e333944e7f72638739201ca325f4fbc6156",
+        "coordinatedBlob": "f501082de730bfc40ba1812d48f956d588e7d2f0",
+        "before": "it.each([false,true])('selects one or more sound categories and starts only on confirmation (reduced=%s)', reduced => {",
+        "after": "it.each(['sv', 'en'] as const)('keeps the game name on the trigger when beginner practice is active (%s)', language => {\n const onSoundCategories=vi.fn();\n const onSoundPlay=vi.fn();\n const onWordFilterChange=vi.fn();\n render(<GameCategorySelector language={language} soundPlay beginnerActive onSoundPlay={onSoundPlay}\n  onSoundCategories={onSoundCategories} wordFilter={{type:'all'}} onWordFilterChange={onWordFilterChange}/>);\n const gameName=soundPlayDisplayName(language);\n const beginnerName=language==='sv'?'Blomkampen för nybörjare':'Blomkampen for beginners';\n const trigger=screen.getByRole('button',{name:gameName,exact:true});\n fireEvent.click(trigger);\n const sound=screen.getByRole('radio',{name:gameName,exact:true});\n const beginner=screen.getByRole('radio',{name:beginnerName,exact:true});\n expect(sound.compareDocumentPosition(beginner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();\n expect(beginner).toBeChecked();\n expect(sound).not.toBeChecked();\n expect(onSoundCategories).not.toHaveBeenCalled();\n expect(onSoundPlay).not.toHaveBeenCalled();\n expect(onWordFilterChange).not.toHaveBeenCalled();\n});\n\nit.each([false,true])('selects one or more sound categories and starts only on confirmation (reduced=%s)', reduced => {",
+        "staticUniqueContextMatches": 2,
+        "source": "adapted targeted historical #637 regression concept; new sv/en parameterized assertions not executed"
+      }
+    ],
+    "acceptance": [
+      "Keep upper Språklekar / localized sound game label when beginner is selected, keep beginner radio separate below sound game choice, preserve checked state and no unconfirmed selection callback.",
+      "Validate active shared component on main/Dela/sv-en; test on actual current base and preserve #759 sharing, #749/#750 beginner behavior and other A19 features.",
+      "No new media; no QA dispatch, runtime edit, activation or merge. Full risk QA and central handoff only once when reserved slot available."
+    ],
+    "status": "exact scoped static delta and regression proposal, not runtime QA or release approval"
+  }
 }
