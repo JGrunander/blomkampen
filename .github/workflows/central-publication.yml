@@ -40,6 +40,13 @@ permissions:
   issues: read
 
 jobs:
+  production-trial:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/test/central-production-783-20261220'
+    uses: ./.github/workflows/production-783-trial.yml
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
   dry-run:
     if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/test/central-publication-20261213'
     runs-on: ubuntu-latest
