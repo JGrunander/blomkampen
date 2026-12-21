@@ -196,6 +196,72 @@
       "Validate active shared component on main/Dela/sv-en; test on actual current base and preserve #759 sharing, #749/#750 beginner behavior and other A19 features.",
       "No new media; no QA dispatch, runtime edit, activation or merge. Full risk QA and central handoff only once when reserved slot available."
     ],
-    "status": "exact scoped static delta and regression proposal, not runtime QA or release approval"
+    "status": "exact scoped static delta and regression proposal, not runtime QA or release approval",
+    "followup20261222": {
+      "date": "2026-12-22",
+      "role": ":30",
+      "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "coordinatedHead": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+      "activationApproved": false,
+      "sourceEvidence": [
+        {
+          "pr": 635,
+          "head": "f9f2a103bcd6344d01263cf560cca59667fe3b2e",
+          "path": "src/components/GameCategorySelector.tsx",
+          "originalBlob": "4a481172bcdc7dd85a5009b6e9ba807f54873a53",
+          "mainBlob": "c0b0f9fbb04727f4fd4cf0401c861a5402cf2c0b",
+          "coordinatedBlob": "6c7f5eb218d05f4ce0dbb437fe851aa6b05fdc67",
+          "localeCount": 12,
+          "map": "const shareExerciseLabels: Record<ContentLanguage, string> = {\n sv: \"Dela övningen\",\n en: \"Share the exercise\",\n sr: \"Подели вежбу\",\n de: \"Übung teilen\",\n es: \"Compartir el ejercicio\",\n \"zh-Hans\": \"分享练习\",\n ja: \"練習を共有\",\n ko: \"연습 공유\",\n fr: \"Partager l’exercice\",\n fi: \"Jaa harjoitus\",\n nb: \"Del øvelsen\",\n da: \"Del øvelsen\",\n};",
+          "status": "Original exact 12-language map and rendering expression match #759. Main still sv/en conditional. Reuse #759 once; no separate #635 merge."
+        },
+        {
+          "pr": 624,
+          "head": "7be1dade61ade7b7e65acffacb30cddcfea370a8",
+          "path": "src/components/HangmanGame.tsx",
+          "mainBlob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+          "coordinatedBlob": "101660e3205f3070c2968da160e74e30f15d075b",
+          "status": "Theme selector is already in main settings, but old Alla tecken default is literal Swedish. #759 has shared styled pill, localized Välj tema/Alla teman and pupil-assignment guard; do not restore original older broad patch. Verify real theme selection and placement; no separate merge."
+        },
+        {
+          "pr": 634,
+          "head": "0d1a9e2d79e883b663408c36a3277bf174565111",
+          "status": "Same Asian new-word placement as #641; reuse existing A17 manifest, not another PR."
+        },
+        {
+          "pr": 608,
+          "head": "6a5c2a1235f7511f4617e53568204fb7a51b3d42",
+          "status": "Main CSS already includes portrait 28px control, 13.6px icon and -8px hit-area inset; no historical CSS replay. Actual geometry and touch verification outstanding."
+        },
+        {
+          "pr": 619,
+          "head": "d0c25e4f490df2ede0e118cae21482f6c60ef52e",
+          "status": "Old browser test requires portrait info badge visible contrary to later user order; do not revive; other unique title alignment awaits fresh geometry."
+        },
+        {
+          "pr": 606,
+          "head": "8b28b7551201b2a727a34e5e1371a773d3b66dc5",
+          "status": "Same outdated info-badge test; preserve current hidden portrait badge; no old broad CSS replay."
+        }
+      ],
+      "delta": [
+        {
+          "path": "src/test/categoryPickerInteraction.test.tsx",
+          "mainBlob": "2cf66e333944e7f72638739201ca325f4fbc6156",
+          "coordinatedBlob": "f501082de730bfc40ba1812d48f956d588e7d2f0",
+          "before": "afterEach(cleanup);",
+          "after": "afterEach(cleanup);\n\n// A19 / #635: word language, never clue language, controls the share heading.\nfor (const reduced of [false,true]) {\n it.each([[\"sv\",\"Dela övningen\"],[\"en\",\"Share the exercise\"],[\"sr\",\"Подели вежбу\"],[\"de\",\"Übung teilen\"],[\"es\",\"Compartir el ejercicio\"],[\"zh-Hans\",\"分享练习\"],[\"ja\",\"練習を共有\"],[\"ko\",\"연습 공유\"],[\"fr\",\"Partager l’exercice\"],[\"fi\",\"Jaa harjoitus\"],[\"nb\",\"Del øvelsen\"],[\"da\",\"Del øvelsen\"]] as const)('localizes the share heading independently of the clue language (%s)', (language, expected) => {\n  const onWordFilterChange=vi.fn(), onSoundPlay=vi.fn();\n  const hintLanguage=language==='sv'?'en':'sv';\n  render(<GameCategorySelector reduced={reduced} language={language} hintLanguage={hintLanguage}\n   soundPlay onSoundPlay={onSoundPlay} wordFilter={{type:'all'}} onWordFilterChange={onWordFilterChange}/>);\n  fireEvent.click(screen.getByRole('button',{name:soundPlayDisplayName(language),exact:true}));\n  const heading=screen.getByRole('button',{name:expected,exact:true});\n  expect(heading).toBeVisible();\n  expect(heading).toHaveAttribute('aria-expanded','false');\n  fireEvent.click(heading);\n  expect(heading).toHaveAttribute('aria-expanded','true');\n  fireEvent.click(heading);\n  expect(heading).toHaveAttribute('aria-expanded','false');\n  expect(onWordFilterChange).not.toHaveBeenCalled();\n  expect(onSoundPlay).not.toHaveBeenCalled();\n });\n}",
+          "staticUniqueContextMatches": 2,
+          "proposedCases": 24,
+          "source": "Exact original #635 12-locale map, actual component and existing test conventions. Proposal only; no runtime QA executed."
+        }
+      ],
+      "acceptance": [
+        "Test all 12 word languages with deliberately different hintLanguage in full/reduced component: localized share heading, actual expand/collapse, no game-state callbacks.",
+        "Verify actual shared routes sv/en launch and full language routes when QA slot opens; preserve existing #759 QR/link and #757 copy. #624 verify theme selection and clearing, pupil assignment guard and no layout overflow.",
+        "Reuse current A17, A18/A19/A25 manifests; do not open duplicate branches or PRs. No new media."
+      ],
+      "status": "exact original localization already present in coordinated candidate; new targeted regression proposal saved, not QA or live"
+    }
   }
 }
