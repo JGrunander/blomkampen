@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-COMPOUNDS-SIGNS-0606-0625-20261221-1716",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": {
+    "ref": "main",
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+  },
+  "checkpointRange": {
+    "first": "legacy.sv.0606",
+    "last": "legacy.sv.0625"
+  },
+  "contentIds": [
+    "legacy.sv.0607:direct",
+    "legacy.sv.0607:vague",
+    "legacy.sv.0608:direct",
+    "legacy.sv.0609:vague",
+    "legacy.sv.0610:vague",
+    "legacy.sv.0611:direct",
+    "legacy.sv.0612:direct",
+    "legacy.sv.0612:vague",
+    "legacy.sv.0613:direct",
+    "legacy.sv.0614:direct",
+    "legacy.sv.0614:vague",
+    "legacy.sv.0616:direct",
+    "legacy.sv.0617:direct",
+    "legacy.sv.0620:direct",
+    "legacy.sv.0621:direct"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "builtCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "historicalEvidence": {
+    "searchedJournal": "https://github.com/JGrunander/blomkampen/issues/731",
+    "searchedComments": 1177,
+    "exactPriorAuthoredAlternativesForChangedIds": 9,
+    "recoveredPairs": 6,
+    "newEditorialPairs": 6,
+    "sourceComments": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7675807027"
+    ],
+    "note": "Nine previously authored field alternatives were recovered verbatim for six pairs. Six additional weak pairs received new Swedish editorial drafts only after source/build and journal deduplication."
+  },
+  "counts": {
+    "reviewedPairs": 20,
+    "weakPairs": 12,
+    "changedPairs": 12,
+    "changedFields": 15,
+    "changedDirect": 10,
+    "changedVague": 5,
+    "recoveredFields": 9,
+    "newlyAuthoredFields": 6,
+    "retainedPairs": 8,
+    "newEntries": 0
+  },
+  "retainedEntryIds": [
+    "legacy.sv.0606",
+    "legacy.sv.0615",
+    "legacy.sv.0618",
+    "legacy.sv.0619",
+    "legacy.sv.0622",
+    "legacy.sv.0623",
+    "legacy.sv.0624",
+    "legacy.sv.0625"
+  ],
+  "dependencyLinks": [
+    {
+      "entryId": "legacy.sv.0606",
+      "related": [
+        "legacy.sv.0582",
+        "extension.fr.sv.0606"
+      ],
+      "action": "retained-current-pair"
+    },
+    {
+      "entryId": "legacy.sv.0607",
+      "related": [
+        "shared.expression.coffee-cup.sv"
+      ],
+      "action": "recovered-related-authored-pair"
+    },
+    {
+      "entryId": "legacy.sv.0608",
+      "related": [
+        "shared.expression.chocolate-cake.sv"
+      ],
+      "action": "recovered-related-authored-direct"
+    },
+    {
+      "entryId": "legacy.sv.0609",
+      "related": [
+        "shared.expression.gardener.sv"
+      ],
+      "action": "recovered-related-authored-vague"
+    },
+    {
+      "entryId": "legacy.sv.0612",
+      "related": [
+        "shared.expression.water-pistol.sv"
+      ],
+      "action": "recovered-related-authored-pair"
+    },
+    {
+      "entryId": "legacy.sv.0613",
+      "related": [
+        "shared.extra.hamburger.sv",
+        "extension.fr.sv.0613"
+      ],
+      "action": "recovered-related-authored-direct"
+    },
+    {
+      "entryId": "legacy.sv.0614",
+      "related": [
+        "shared.extra.dishwasher.sv",
+        "extension.fr.sv.0614"
+      ],
+      "action": "recovered-related-authored-pair"
+    },
+    {
+      "entryId": "legacy.sv.0616",
+      "related": [
+        "sign.shared.sv-word-sign.HEJ"
+      ],
+      "action": "preserve-media-and-support-translations"
+    },
+    {
+      "entryId": "legacy.sv.0617",
+      "related": [
+        "sign.shared.sv-word-sign.HEJDÅ"
+      ],
+      "action": "preserve-media-and-support-translations"
+    },
+    {
+      "entryId": "legacy.sv.0620",
+      "related": [
+        "sign.shared.sv-word-sign.FÖRLÅT"
+      ],
+      "action": "preserve-media-and-support-translations"
+    },
+    {
+      "entryId": "legacy.sv.0621",
+      "related": [
+        "sign.shared.sv-word-sign.JA"
+      ],
+      "action": "preserve-media-and-support-translations"
+    },
+    {
+      "entryId": "legacy.sv.0622",
+      "related": [
+        "sign.shared.sv-handalphabet.A"
+      ],
+      "action": "retained-image-dependent-control"
+    },
+    {
+      "entryId": "legacy.sv.0623",
+      "related": [
+        "sign.shared.sv-handalphabet.B"
+      ],
+      "action": "retained-image-dependent-control"
+    },
+    {
+      "entryId": "legacy.sv.0624",
+      "related": [
+        "sign.shared.sv-handalphabet.C"
+      ],
+      "action": "retained-image-dependent-control"
+    },
+    {
+      "entryId": "legacy.sv.0625",
+      "related": [
+        "sign.shared.sv-handalphabet.D"
+      ],
+      "action": "retained-image-dependent-control"
+    }
+  ],
+  "parts": {
+    "textAndClue": "required-exact-delta-recorded",
+    "answer": "unchanged",
+    "workImage": "not-required-or-modified",
+    "azureSpeech": "not-required-or-modified",
+    "elevenLabsEffect": "not-required-or-modified",
+    "design": "not-required-or-modified"
+  },
+  "intendedIntegration": {
+    "adapter": "launch-clue-revisions",
+    "sourcePath": "content/source/launch-sv-clue-revisions.json",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "requirements": [
+      "Exact current-before values and dependency mappings must still match.",
+      "Run truthful history validation before any history checkpoint.",
+      "Obtain exact owner activation approval.",
+      "Run typed clue validation and required project QA without bypass.",
+      "Register only through central Actions.",
+      "Verify all changed IDs on both routes in Swedish on the served Cloudflare version."
+    ]
+  },
+  "validation": {
+    "sourcePairsMatched": "20/20",
+    "builtPairsMatched": "20/20",
+    "previousValuesMatched": "15/15",
+    "recoveredValuesMatchedAgainstJournal": "9/9",
+    "competingExactAuthoredAlternativesFound": 0,
+    "wipAtCheck": "3/3",
+    "projectQaRun": false,
+    "qaReason": "WIP 3/3; storage-only draft created without a competing PR or QA run.",
+    "checkedAt": "2026-12-21T17:16:00+01:00"
+  },
+  "entries": [
+    {
+      "entryId": "legacy.sv.0607",
+      "conceptId": "legacy.variant.legacy.sv.0607",
+      "displayWord": "KAFFEKOPP",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett mindre dryckeskärl för kaffe, ofta med öra.",
+      "next": "En liten kopp för kaffe, ofta med ett handtag.",
+      "reviewNote": "Gör den direkta ledtråden barnvänlig genom att ersätta dryckeskärl och öra med kopp och handtag.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7675807027"
+    },
+    {
+      "entryId": "legacy.sv.0607",
+      "conceptId": "legacy.variant.legacy.sv.0607",
+      "displayWord": "KAFFEKOPP",
+      "level": "hard",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Doften av rostade bönor kan stiga från den på fikabordet.",
+      "next": "På fatet efter fikat står något med handtag. I botten syns en brun ring.",
+      "reviewNote": "Återanvänder den tidigare författade indirekta fikascenen utan att säga dryckens namn igen.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7675807027"
+    },
+    {
+      "entryId": "legacy.sv.0608",
+      "conceptId": "legacy.variant.legacy.sv.0608",
+      "displayWord": "CHOKLADKAKA",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett bakverk som får smak av choklad eller kakao.",
+      "next": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+      "reviewNote": "Återanvänder tidigare samordnad barnvänlig beskrivning av konsistens, smak och bakning.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294"
+    },
+    {
+      "entryId": "legacy.sv.0609",
+      "conceptId": "legacy.variant.legacy.sv.0609",
+      "displayWord": "TRÄDGÅRDSMÄSTARE",
+      "level": "hard",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Sekatören och vattenkannan kan vara arbetskamrater.",
+      "next": "När jorden är redo kan den här personen sätta små plantor i rabatten och klippa buskar som har vuxit för mycket.",
+      "reviewNote": "Återanvänder den tidigare författade scenen och ersätter det svåra ordet sekatör med synliga arbetsmoment.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
+    },
+    {
+      "entryId": "legacy.sv.0610",
+      "conceptId": "legacy.variant.legacy.sv.0610",
+      "displayWord": "SKATEBOARD",
+      "level": "hard",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "En lyckad ollie får både åkaren och brädan upp från marken.",
+      "next": "Åkaren böjer på knäna och hoppar så att både fötterna och brädan lämnar marken.",
+      "reviewNote": "Ersätter fackordet ollie med en konkret rörelse som barn kan föreställa sig.",
+      "status": "newly-authored-draft"
+    },
+    {
+      "entryId": "legacy.sv.0611",
+      "conceptId": "legacy.variant.legacy.sv.0611",
+      "displayWord": "SOLSKYDD",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Sådant som minskar hudens exponering för solens strålning, till exempel kläder, skugga och kräm.",
+      "next": "Kläder, skugga eller kräm som gör att huden får mindre av solens starka strålar.",
+      "reviewNote": "Ersätter den tekniska formuleringen minskar hudens exponering med vardagliga ord utan att använda svarsstammen.",
+      "status": "newly-authored-draft"
+    },
+    {
+      "entryId": "legacy.sv.0612",
+      "conceptId": "legacy.variant.legacy.sv.0612",
+      "displayWord": "VATTENPISTOL",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En leksak som sprutar vatten när man trycker på en avtryckare.",
+      "next": "En leksak som skjuter ut en tunn stråle vatten när du trycker på en knapp.",
+      "reviewNote": "Återanvänder tidigare barnvänlig direkt ledtråd och ersätter avtryckare.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7675807027"
+    },
+    {
+      "entryId": "legacy.sv.0612",
+      "conceptId": "legacy.variant.legacy.sv.0612",
+      "displayWord": "VATTENPISTOL",
+      "level": "hard",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Den träffade lekkompisen behöver kanske en handduk.",
+      "next": "Du fyller den vid kranen. Ute på gården kan du sikta på en tom hink och få den att skvätta.",
+      "reviewNote": "Återanvänder tidigare indirekt lekscen med konkreta handlingar.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7675807027"
+    },
+    {
+      "entryId": "legacy.sv.0613",
+      "conceptId": "legacy.variant.legacy.sv.0613",
+      "displayWord": "HAMBURGARE",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En rund biff av färs, ofta serverad i ett delat bröd med tillbehör.",
+      "next": "En rund, platt biff i ett bröd, ofta med sallad och sås.",
+      "reviewNote": "Återanvänder tidigare författad barnvänlig formulering och ersätter färs, serverad och tillbehör.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294"
+    },
+    {
+      "entryId": "legacy.sv.0614",
+      "conceptId": "legacy.variant.legacy.sv.0614",
+      "displayWord": "DISKMASKIN",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En apparat som rengör tallrikar, glas och bestick automatiskt.",
+      "next": "Maskin som diskar tallrikar, koppar och bestick.",
+      "reviewNote": "Återanvänder tidigare samordnad direkt ledtråd och ersätter apparat och rengör automatiskt.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7675807027"
+    },
+    {
+      "entryId": "legacy.sv.0614",
+      "conceptId": "legacy.variant.legacy.sv.0614",
+      "displayWord": "DISKMASKIN",
+      "level": "hard",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Efter middagen kan de smutsiga tallrikarna få åka in i korgar.",
+      "next": "Efter middagen ställer du tallrikarna i en korg. När luckan stängs sprutar vatten på dem.",
+      "reviewNote": "Återanvänder tidigare författad konkret middags- och luckscen.",
+      "status": "recovered-authored-draft",
+      "evidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7675807027"
+    },
+    {
+      "entryId": "legacy.sv.0616",
+      "conceptId": "sign.shared.sv-word-sign.HEJ",
+      "displayWord": "HEJ",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En hälsning när man möts",
+      "next": "En hälsning man kan säga när man möter någon.",
+      "reviewNote": "Gör fragmentet till en fullständig, direkt och barnvänlig mening.",
+      "status": "newly-authored-draft"
+    },
+    {
+      "entryId": "legacy.sv.0617",
+      "conceptId": "sign.shared.sv-word-sign.HEJDÅ",
+      "displayWord": "HEJDÅ",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Säger man när man går",
+      "next": "En hälsning man kan säga när man går eller skiljs åt.",
+      "reviewNote": "Gör fragmentet till en fullständig mening och förklarar när ordet används.",
+      "status": "newly-authored-draft"
+    },
+    {
+      "entryId": "legacy.sv.0620",
+      "conceptId": "sign.shared.sv-word-sign.FÖRLÅT",
+      "displayWord": "FÖRLÅT",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "När man gjort något tokigt",
+      "next": "Ett ord du kan säga när du gjort någon ledsen eller gjort något fel.",
+      "reviewNote": "Ersätter det vaga fragmentet gjort något tokigt med två tydliga situationer.",
+      "status": "newly-authored-draft"
+    },
+    {
+      "entryId": "legacy.sv.0621",
+      "conceptId": "sign.shared.sv-word-sign.JA",
+      "displayWord": "JA",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Motsats till nej",
+      "next": "Det korta ordet som betyder motsatsen till nej.",
+      "reviewNote": "Gör den korta frasen till en fullständig ledtråd utan att avslöja svaret.",
+      "status": "newly-authored-draft"
+    }
+  ],
+  "provenance": {
+    "kind": "mixed-recovered-and-new-editorial-draft-after-history-dedup",
+    "note": "Storage-only exact handoff. This file is not owner approval, runtime source, a pull request, a release-queue entry, a merge or publication instruction. #793 currently lacks general source-JSON/history promotion."
+  }
+}
