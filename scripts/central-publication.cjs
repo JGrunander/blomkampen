@@ -417,6 +417,18 @@ function planFileRebase(item, { main, pr, oldBaseTree, candidateTree, currentMai
     fileCount:files.length, conflicts, qa:'fresh-base-and-head-required'};
 }
 
+function rebaseQueueBlocker(item, pr) {
+  if (pr.number !== item.pr) {
+    return {state:'rebase-blocked',reason:'queue-pr-number-mismatch',expectedPr:item.pr,actualPr:pr.number};
+  }
+  if (pr.head?.sha !== item.head) {
+    return {state:'rebase-blocked',reason:'queue-pr-head-mismatch',expectedHead:item.head,actualHead:pr.head?.sha};
+  }
+  if (pr.base?.ref !== 'main' || pr.state !== 'open') {
+    return {state:'rebase-blocked',reason:'queue-pr-not-open-on-main',base:pr.base?.ref,stateOnGitHub:pr.state};
+  }
+}
+
 async function treeFor(revision, get) {
   demand(sha(revision), 'Invalid git commit revision');
   const commit = await get('/git/commits/'+revision);
@@ -551,11 +563,11 @@ async function run({ eventPath, repo, token }) {
     return response.json();
   }).then(build => build.commit);
   const [main, pr] = await Promise.all([readMain(), readPr()]);
-  async function confirmUnchanged(result) {
+  async function confirmUnchanged(result, expectedPrHead=result.head) {
     const [freshMain, freshNote, freshPr] = await Promise.all([
       readMain(), get('/issues/comments/'+queueComment), readPr(),
     ]);
-    demand(freshMain === result.main && freshPr.head.sha === result.head &&
+    demand(freshMain === result.main && freshPr.head.sha === expectedPrHead &&
       freshPr.merged === pr.merged && freshPr.base.sha === pr.base.sha &&
       freshPr.state === pr.state && freshPr.draft === pr.draft &&
       freshPr.mergeable === pr.mergeable && freshNote.body === note.body,
@@ -589,6 +601,10 @@ async function run({ eventPath, repo, token }) {
   }
   if (['file-delta','general-package'].includes(item.integrationManifest?.kind)) {
     if (item.base !== main) {
+      const blocker = rebaseQueueBlocker(item,pr);
+      if (blocker) {
+        return confirmUnchanged({id:item.id,pr:item.pr,head:item.head,base:item.base,main,rebase:blocker},pr.head?.sha);
+      }
       const [oldBaseTree,candidateTree,currentMainTree,ancestry] = await Promise.all([
         treeFor(item.base,get),treeFor(item.head,get),treeFor(main,get),get('/compare/'+item.base+'...'+main),
       ]);
@@ -622,4 +638,4 @@ if (require.main === module) {
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
 module.exports = { run, nextPackage, verifyMergedIdentity, observeMergedPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
-  compareFileTrees, planFileRebase, verifyTargetedBrowser, verifyPriorityEvidence, imagePullIdentity };
+  compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser, verifyPriorityEvidence, imagePullIdentity };

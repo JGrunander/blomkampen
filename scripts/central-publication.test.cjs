@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase, verifyTargetedBrowser } =
+const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser } =
   require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
@@ -275,6 +275,21 @@ test('a stale but exact file package can be projected onto newer main without re
   assert.throws(()=>planFileRebase(item,{...inputs,candidateTree:tree(...inputs.candidateTree.tree,
     file('src/extra.ts',head))}),/file set/);
   assert.throws(()=>planFileRebase(item,{...inputs,pr:{...inputs.pr,head:{sha:merge}}}),/different queue item/);
+});
+
+test('a queued package with a changed PR head is blocked read-only, not planned as a different candidate', () => {
+  const item={pr:739,head,base:main};
+  const changed={number:739,state:'open',head:{sha:'c'.repeat(40)},base:{ref:'main'}};
+  assert.deepEqual(rebaseQueueBlocker(item,changed),{
+    state:'rebase-blocked',reason:'queue-pr-head-mismatch',expectedHead:head,actualHead:'c'.repeat(40),
+  });
+  assert.equal(rebaseQueueBlocker(item,{...changed,head:{sha:head}}),undefined);
+  assert.deepEqual(rebaseQueueBlocker(item,{...changed,number:740}),{
+    state:'rebase-blocked',reason:'queue-pr-number-mismatch',expectedPr:739,actualPr:740,
+  });
+  assert.deepEqual(rebaseQueueBlocker(item,{...changed,head:{sha:head},base:{ref:'release'}}),{
+    state:'rebase-blocked',reason:'queue-pr-not-open-on-main',base:'release',stateOnGitHub:'open',
+  });
 });
 
 test('standard layout result is accepted only with the exact repository, PR, base, head, job and test step', () => {
