@@ -127,7 +127,7 @@ function ObjectSoundPicture({ language, word }: { language: ContentLanguage; wor
 function SoundPictureGlyph({ picture }: { picture?: string }) {
   const count = Math.max(1, pictureSegmenter
     ? Array.from(pictureSegmenter.segment(picture ?? "")).length
-    : Array.from((picture ?? "").replace(/[\p{Mark}\u200d\u{1f3fb}-\u{1f3ff}]/gu, "")).length);
+    : Array.from((picture ?? "").replace(/[\p{Mark}\u200d]|[\u{1f3fb}-\u{1f3ff}]/gu, "")).length);
   // Preserve the approved single-glyph size. Multi-glyph motifs must fit on
   // one row in the same square, with a little room for emoji font bearings.
   return <span aria-hidden="true" data-sound-picture-glyph-count={count}
