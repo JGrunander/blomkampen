@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "SOUNDPLAY-SR-ORAL-20261221-1846",
+  "category": "sound-play",
+  "language": "sr",
+  "locale": "sr-RS",
+  "rotation": "Alla språk",
+  "mode": "spraklekar",
+  "exerciseKind": "oddOnset",
+  "owner": ":46",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "contentIds": [
+    "sr-odd-onset-037",
+    "sr-odd-onset-038",
+    "sr-odd-onset-039",
+    "sr-odd-onset-040",
+    "sr-odd-onset-041"
+  ],
+  "source": {
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "files": [
+      {
+        "path": "src/content/serbianOralChallenges.ts",
+        "blob": "255b6c1a08f3331645b7aa72a13d530627801155"
+      },
+      {
+        "path": "src/content/soundPlay/sr.json",
+        "blob": "865456f3029b001d6cede7714f2d9846153c9565"
+      },
+      {
+        "path": "src/content/playableSoundRounds.ts",
+        "blob": "0e9bc726055ed372cd884d88304465b395f0d2a8"
+      }
+    ],
+    "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7921386997"
+  },
+  "candidateTargetPaths": [
+    "src/content/serbianOralChallenges.ts"
+  ],
+  "mapping": "Append only after exact 027–036 are accepted and materialized, or in one coordinated append after the existing 26 rows. Preserve all original indices; no activation without typed validation and approval.",
+  "entries": [
+    {
+      "runtimeId": "sr-odd-onset-037",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "мачка",
+          "мама",
+          "зуб",
+          "m",
+          "z"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "мачка",
+          "мама",
+          "зуб"
+        ],
+        "answer": "зуб",
+        "answerExplanation": "„мачка“ и „мама“ почињу гласом /m/. „зуб“ почиње гласом /z/.",
+        "spokenPrompt": "Слушај речи: мачка … мама … зуб. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "мачка",
+            "key": "🐈",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "мама",
+            "key": "👩",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "зуб",
+            "key": "🦷",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: мачка … мама … зуб. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-22"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 36,
+        "plannedRuntimeId": "sr-odd-onset-037"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-038",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "рука",
+          "ружа",
+          "пиле",
+          "r",
+          "p"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "рука",
+          "ружа",
+          "пиле"
+        ],
+        "answer": "пиле",
+        "answerExplanation": "„рука“ и „ружа“ почињу гласом /r/. „пиле“ почиње гласом /p/.",
+        "spokenPrompt": "Слушај речи: рука … ружа … пиле. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "рука",
+            "key": "✋",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "ружа",
+            "key": "🌹",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "пиле",
+            "key": "🐥",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: рука … ружа … пиле. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-22"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 37,
+        "plannedRuntimeId": "sr-odd-onset-038"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-039",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "сова",
+          "сир",
+          "банана",
+          "s",
+          "b"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "сова",
+          "сир",
+          "банана"
+        ],
+        "answer": "банана",
+        "answerExplanation": "„сова“ и „сир“ почињу гласом /s/. „банана“ почиње гласом /b/.",
+        "spokenPrompt": "Слушај речи: сова … сир … банана. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "сова",
+            "key": "🦉",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "сир",
+            "key": "🧀",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "банана",
+            "key": "🍌",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: сова … сир … банана. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-22"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 38,
+        "plannedRuntimeId": "sr-odd-onset-039"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-040",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "лисица",
+          "лимун",
+          "нога",
+          "l",
+          "n"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "лисица",
+          "лимун",
+          "нога"
+        ],
+        "answer": "нога",
+        "answerExplanation": "„лисица“ и „лимун“ почињу гласом /l/. „нога“ почиње гласом /n/.",
+        "spokenPrompt": "Слушај речи: лисица … лимун … нога. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "лисица",
+            "key": "🦊",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "лимун",
+            "key": "🍋",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "нога",
+            "key": "🦵",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: лисица … лимун … нога. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-22"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 39,
+        "plannedRuntimeId": "sr-odd-onset-040"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-041",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "вода",
+          "врата",
+          "трешња",
+          "v",
+          "t"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "вода",
+          "врата",
+          "трешња"
+        ],
+        "answer": "трешња",
+        "answerExplanation": "„вода“ и „врата“ почињу гласом /v/. „трешња“ почиње гласом /t/.",
+        "spokenPrompt": "Слушај речи: вода … врата … трешња. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "вода",
+            "key": "💧",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "врата",
+            "key": "🚪",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "трешња",
+            "key": "🍒",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: вода … врата … трешња. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-22"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 40,
+        "plannedRuntimeId": "sr-odd-onset-041"
+      },
+      "activationApproved": false
+    }
+  ],
+  "reference": [
+    {
+      "scope": "Explicit phoneme mapping in pinned Serbian source; same-source editorial phonology, not independent native review."
+    }
+  ],
+  "checks": {
+    "isolatedSourceAssertions": 64,
+    "existingOnsetRows": 26,
+    "previousDraftRows": 10,
+    "distinctCandidateIds": 5,
+    "historyScope": "1184 #731 and 2500 #118 returned comments checked; two named Serbian refs; Serbian oral commit search read earlier; not exhaustive history",
+    "linguistic": "editorial phoneme design; native review pending",
+    "audio": "not run",
+    "visual": "not run",
+    "project": "not run",
+    "browser": "not run",
+    "physicalDevice": "not run"
+  },
+  "counts": {
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "authoredSourceDrafts": 5,
+    "newMedia": 0,
+    "costSEK": 0
+  },
+  "requiredChecks": [
+    "verify-exact-current-data-and-dedup",
+    "native-phonology-review",
+    "picture-mapping",
+    "real-audio-acceptance",
+    "history-validation",
+    "project-QA",
+    "exact-owner-approval",
+    "typed-central-registration",
+    "actual-activity-device-playback"
+  ],
+  "dependencies": [
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-1446",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1446",
+      "head": "ff195f8de0cd142cbe40e76099754302d82cbacc",
+      "blob": "d78ccf311e0d2548b0052c8f6d5205f929c45046",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-1446.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-1646",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1646",
+      "head": "6dc2923f78d9ea3ad475dfac5dca4d8ebcacbc47",
+      "blob": "35f4936a2f1cec44855d5eecb187ced7f2b204f2",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-1646.json",
+      "requiredForRuntimeIdStability": true
+    }
+  ],
+  "counterScope": "Runtime totals not measured; inactive source-only drafts."
+}
