@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-21",
+  "activationApproved": false,
+  "approvalNote": "Product order recorded in #731; this evidence is not OWNER approval, release queue or runtime source.",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "sourceOrders": [
+    7764065151,
+    7770964484,
+    7802169232
+  ],
+  "id": "toast-above-keyboard-734",
+  "pr": 734,
+  "mapping": [
+    "A16"
+  ],
+  "sourceRef": "fix/qa-toast-placement-20261213",
+  "originalBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+  "head": "22f27587e393834cd263e94c2689c2e2bd063d0d",
+  "files": [
+    {
+      "path": "src/components/ui/sonner.tsx",
+      "before": "b7f198b5928a228fb55ef595e26d9d74ac0241f2",
+      "after": "6bdf3cc9a6c7a8bbc46360ad82a77508e964ca1c"
+    }
+  ],
+  "acceptance": [
+    "Sonner position=top-center; main App uses Sonner without override",
+    "Verify actual key Z and other keyboard clicks while notice visible in Beginner and applicable main/shared game routes; check upper controls, safe area, portrait and landscape mobile/tablet/desktop, sv/en"
+  ],
+  "qa": {
+    "priorRun": 49108119128,
+    "conclusion": "failure",
+    "required": "2 success",
+    "regression": "failure Run unit tests, exit 1; exact current-base QA absent",
+    "failedJob": 151061366480
+  },
+  "dependsOn": [],
+  "dedup": "No matching path in #759 or previous #757/#748 exact deltas. Existing original PR retained.",
+  "media": {
+    "workImage": "not-needed",
+    "azure": "not-needed",
+    "elevenLabs": "not-needed"
+  },
+  "targetRoutes": [
+    "/",
+    "/dela",
+    "/dela/svenska/engelska"
+  ],
+  "status": "durable-original-candidate-delta-prepared-not-qa-approved",
+  "blockers": [
+    "WIP 3, no new QA or release candidate",
+    "exact current base/head QA and targeted tests required",
+    "central registration/promotion contract and production proof"
+  ],
+  "live": "unverified"
+}
