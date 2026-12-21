@@ -1,5 +1,5 @@
 import {test, expect, type Page} from "@playwright/test";
-import {execFileSync} from "node:child_process";
+import audioQaSelection from "../scripts/audio-qa-selection.cjs";
 import {mkdirSync, readFileSync, readdirSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {objectSound, objectSoundRounds} from "../src/content/objectSoundPlay";
@@ -19,11 +19,7 @@ const publishedWords=(language:string)=>publishedCatalog.entries
     entryId:entry.entryId,word:entry.acceptedAnswers[0].normalize("NFC").toUpperCase(),
   }));
 const report: {route:string; probes:Playback[]}[] = [];
-const expectedIds=process.env.AUDIO_QA_EXPECTED_IDS
-  ? new Set<string>(JSON.parse(process.env.AUDIO_QA_EXPECTED_IDS))
-  : new Set<string>(execFileSync("git",["diff","--name-only","HEAD^1","HEAD^2"],{encoding:"utf8"})
-      .split("\n").filter(path=>path.endsWith(".mp3.manifest.json"))
-      .map(path=>JSON.parse(readFileSync(path,"utf8")).id));
+const expectedIds:Set<string>=audioQaSelection.expectedAudioIds();
 
 function files(directory:string):string[] {
   return readdirSync(directory,{withFileTypes:true}).flatMap(entry=>{
@@ -53,9 +49,9 @@ async function watchAudio(page:Page,startChoice?:"word") {
       target.__qaAudioWatcherInstalled=true;
       window.addEventListener("blomkampen:approved-audio-played",event=>{
         target.__qaApprovedAudioPlayed!.push((event as CustomEvent<Playback>).detail);
-      },startChoice);
+      });
     }
-  });
+  },startChoice);
 }
 
 async function prepareGame(page:Page,route:string,language:string,mode:"listen"|"beginner") {
