@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-B09-20261221",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-04"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7789078980"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-04-20261217",
+      "head": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+      "base": "0bb2185b8c528f25869e75b3e70f183859b434be",
+      "path": "content/source/existing-review/en.json",
+      "blob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+      "previousBlob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7789078980",
+      "successorPath": "content/source/sync-review-successors.json",
+      "successorBlob": "bb263242adab77d19a9e564f50ab53c427789375",
+      "successorBefore": "3624f88d1c4aeccea8700701fa767604510496a0",
+      "successorCurrentMain": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "originalCompanionBlobs": [
+        {
+          "path": "content/source/danish-76.json",
+          "blob": "161605756639a36a4042486f659418b0fc23fddc"
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "blob": "7b0484cd9a43fa2c91febb76ce032d7cdcd021fb"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "blob": "7aa6a27b31e9f1be68e0b1193d37a142790a2f0f"
+        },
+        {
+          "path": "content/source/icelandic-11.json",
+          "blob": "fed78b23c9b224c1214bdf2bc7885a4780949d70"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0009:direct",
+    "legacy.en.0043:direct",
+    "legacy.en.0045:direct",
+    "legacy.en.0047:vague"
+  ],
+  "counts": {
+    "changedPairs": 4,
+    "changedFields": 4,
+    "newEntries": 0
+  },
+  "intendedIntegration": {
+    "sourcePath": "content/source/existing-review/en.json",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "scope": "shared source for full and sv/en variants",
+    "requires": [
+      "Preserve #761 and historical sequential B08 dependency; current main successor blob differs from historical base; no whole-file overwrite.",
+      "Reconcile exact English support text in four companion source files without changing Danish/Icelandic answers or native clues.",
+      "Typed source adapter #793, exact owner approval, history checks, content build, full applicable QA and central registration.",
+      "Actual browser receipt."
+    ]
+  },
+  "provenance": "Original ref resolved to exact historical head; six-file compare and original before/after verified. Journal records 19/19 history checks, 7/7 catalog tests, content build and workstream validation; not fresh QA. Original bytes retained by reference, not duplicated.",
+  "verificationLimitations": {
+    "actualCloudflare": "Direct build-info/site inaccessible; no new live receipt",
+    "fullQA": "Not run; archival reference only, no runtime or history files changed",
+    "historyCompleteness": "1176 returned #731 comments and 2500 returned #118 comments filtered for exact IDs; only original journal hit in #731, none in #118; no queue content-ID match. Not exhaustive semantic reconciliation.",
+    "approval": "No exact owner approval established; activation false."
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0009:direct",
+      "entryId": "legacy.en.0009",
+      "conceptId": "subject.animal.rooster",
+      "displayWord": "ROOSTER",
+      "acceptedAnswers": [
+        "ROOSTER"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "It wakes us up in the morning",
+      "next": "A male chicken that crows.",
+      "unchangedVague": "On a farm, the alarm clock may sometimes have feathers and a red comb.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-04-20261217",
+        "head": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "base": "0bb2185b8c528f25869e75b3e70f183859b434be",
+        "path": "content/source/existing-review/en.json",
+        "blob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "previousBlob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7789078980"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical before/after, unchanged counterpart and current main editorial source/catalog identity verified; named original ref resolved to exact head."
+    },
+    {
+      "contentId": "legacy.en.0043:direct",
+      "entryId": "legacy.en.0043",
+      "conceptId": "subject.animal.shark",
+      "displayWord": "SHARK",
+      "acceptedAnswers": [
+        "SHARK"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A sea fish with rows of sharp teeth.",
+      "next": "A sea fish with a cartilage skeleton and several gill slits on each side of its head.",
+      "unchangedVague": "A pointed fin rises above the waves in a sea adventure.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-04-20261217",
+        "head": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "base": "0bb2185b8c528f25869e75b3e70f183859b434be",
+        "path": "content/source/existing-review/en.json",
+        "blob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "previousBlob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7789078980"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical before/after, unchanged counterpart and current main editorial source/catalog identity verified; named original ref resolved to exact head."
+    },
+    {
+      "contentId": "legacy.en.0045:direct",
+      "entryId": "legacy.en.0045",
+      "conceptId": "subject.animal.dolphin",
+      "displayWord": "DOLPHIN",
+      "acceptedAnswers": [
+        "DOLPHIN"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Smart and playful in the ocean",
+      "next": "A streamlined sea mammal that often swims in groups and uses clicking sounds.",
+      "unchangedVague": "Beside a boat, a sea-going relative of whales may suddenly leap into the air.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-04-20261217",
+        "head": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "base": "0bb2185b8c528f25869e75b3e70f183859b434be",
+        "path": "content/source/existing-review/en.json",
+        "blob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "previousBlob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7789078980"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical before/after, unchanged counterpart and current main editorial source/catalog identity verified; named original ref resolved to exact head."
+    },
+    {
+      "contentId": "legacy.en.0047:vague",
+      "entryId": "legacy.en.0047",
+      "conceptId": "subject.animal.turtle",
+      "displayWord": "TURTLE",
+      "acceptedAnswers": [
+        "TURTLE"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its head can hide behind a built-in shield.",
+      "next": "In many species, the head can be pulled behind the protective shell when the animal is frightened.",
+      "unchangedDirect": "An animal with a hard shell around its body.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-04-20261217",
+        "head": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+        "base": "0bb2185b8c528f25869e75b3e70f183859b434be",
+        "path": "content/source/existing-review/en.json",
+        "blob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
+        "previousBlob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7789078980"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical before/after, unchanged counterpart and current main editorial source/catalog identity verified; named original ref resolved to exact head."
+    }
+  ]
+}
