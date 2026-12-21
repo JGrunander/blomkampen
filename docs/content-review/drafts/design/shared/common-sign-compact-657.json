@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "languages": [
+    "sv",
+    "en",
+    "all supported"
+  ],
+  "role": ":30",
+  "date": "2026-12-21",
+  "activationApproved": false,
+  "approvalNote": "Tidigare uttryckligt beställt sakkrav; ej ägarintyg för exakt kandidat. Endast referensunderlag, inte runtime, kö eller releasebeslut.",
+  "base": "00dfe234889e108ae045ac6ae6a487a8874a63d4",
+  "observedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "targetRoutes": [
+    "/",
+    "/dela",
+    "/dela/teckensprak/vanliga-tecken",
+    "sv/en fullversion"
+  ],
+  "media": {
+    "image": "ej behövs för kodändringen",
+    "azure": "ej behövs",
+    "elevenlabs": "ej behövs",
+    "textFacitLedtrad": "befintligt bevaras"
+  },
+  "live": "ej verifierat",
+  "sourceOrders": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7770964484",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802169232"
+  ],
+  "id": "A11/#657",
+  "pr": 759,
+  "originalPR": 657,
+  "originalHead": "3d2e791d37bf6dfff640221ff898e406a64da1e6",
+  "sourceRef": "fix/share-sound-exercise-roundtrip-20261215",
+  "head": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+  "originalPRHead": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+  "priorManifest": {
+    "ref": "c7941559dbaca1e9d3ae0d3346929dc3375c0736",
+    "path": "docs/content-review/drafts/design/shared/share-all-exercises-layout-759.json",
+    "blob": "fe92e34b725a9e19a88d33467c9ad8489e325769"
+  },
+  "files": [
+    {
+      "path": "e2e/hand-alphabet-menu.spec.ts",
+      "after": "f9b791af63bae5862a75f847c0d0d067d97a248c",
+      "additions": 42,
+      "deletions": 0,
+      "operation": "modified"
+    },
+    {
+      "path": "e2e/handAlphabetTablet.spec.ts",
+      "after": "0e147d4561ff67ea7a5df5b66c3eae4212617744",
+      "additions": 50,
+      "deletions": 0,
+      "operation": "added"
+    },
+    {
+      "path": "e2e/nurseryMainGame.spec.ts",
+      "after": "f0dd91fee955b80f71f96cf9673303632d251264",
+      "additions": 9,
+      "deletions": 1,
+      "operation": "modified"
+    },
+    {
+      "path": "e2e/svRhymeActivation.spec.ts",
+      "after": "ce3c52ec7d13157c03291e886b61d6c44ad53c5a",
+      "additions": 92,
+      "deletions": 0,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/GameCategorySelector.css",
+      "after": "aaff1f87e5196749126a298eab2a70b9d62cc216",
+      "additions": 38,
+      "deletions": 0,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/GameCategorySelector.tsx",
+      "after": "6c7f5eb218d05f4ce0dbb437fe851aa6b05fdc67",
+      "additions": 36,
+      "deletions": 12,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/HangmanGame.tsx",
+      "after": "101660e3205f3070c2968da160e74e30f15d075b",
+      "additions": 191,
+      "deletions": 64,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/LanguageFlagSelector.tsx",
+      "after": "ab3065f769a453af971c4379b3098ed2559826ee",
+      "additions": 3,
+      "deletions": 3,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/LanguageSelector.tsx",
+      "after": "71f4635d1c189ffd88b7d87775643fdd3bd15257",
+      "additions": 2,
+      "deletions": 2,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/ShareCategories.tsx",
+      "after": "d4e1cb8b13e5555bb822ecec75184a71f0965509",
+      "additions": 22,
+      "deletions": 8,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/SoundPlayModePicker.tsx",
+      "after": "8455ca6fbd4c54af5416581571e5a34cc4062ef9",
+      "additions": 6,
+      "deletions": 0,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/TeacherModeEntry.css",
+      "after": "7f51975da19546dea4e479d54eeb0c5529b4df0c",
+      "additions": 8,
+      "deletions": 4,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/ThreeStepSign.test.tsx",
+      "after": "4fe70402f2f422f57b4de0c53620544d3c5dbc7e",
+      "additions": 24,
+      "deletions": 1,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/ThreeStepSign.tsx",
+      "after": "0c93f0f96497740a19806c340c91203ffd8aafd8",
+      "additions": 5,
+      "deletions": 1,
+      "operation": "modified"
+    },
+    {
+      "path": "src/components/ToddlerDragDrop.tsx",
+      "after": "fb98b441c9b6e4cb3b139ee6aa56b019547c663e",
+      "additions": 18,
+      "deletions": 9,
+      "operation": "modified"
+    },
+    {
+      "path": "src/content/beginnerSession.ts",
+      "after": "b3a4bc4d30f7bc1d8a71569ef3ee58ad6e6d4599",
+      "additions": 4,
+      "deletions": 3,
+      "operation": "modified"
+    },
+    {
+      "path": "src/hooks/useCompactSignClue.ts",
+      "after": "49c6855bdd1e08823d536f26c45a6adc43ea7b21",
+      "additions": 80,
+      "deletions": 0,
+      "operation": "added"
+    },
+    {
+      "path": "src/index.css",
+      "after": "053fc815199cde81233de7ee7e817930a9c8cb0f",
+      "additions": 185,
+      "deletions": 4,
+      "operation": "modified"
+    },
+    {
+      "path": "src/pages/BeginnerSoundPlay.tsx",
+      "after": "0fd570b74e26f76374000ba2a75c9979491aaacb",
+      "additions": 10,
+      "deletions": 3,
+      "operation": "modified"
+    },
+    {
+      "path": "src/pages/SharedEdition.tsx",
+      "after": "453d6b696395668c2ada859bdb92af4376333a98",
+      "additions": 5,
+      "deletions": 0,
+      "operation": "modified"
+    },
+    {
+      "path": "src/test/categoryPickerInteraction.test.tsx",
+      "after": "f501082de730bfc40ba1812d48f956d588e7d2f0",
+      "additions": 25,
+      "deletions": 0,
+      "operation": "modified"
+    },
+    {
+      "path": "src/test/categorySharing.test.ts",
+      "after": "85caa57628c0cb36d70a0da0dea946a184d2e863",
+      "additions": 77,
+      "deletions": 1,
+      "operation": "modified"
+    },
+    {
+      "path": "src/test/handAlphabetTabletTarget.test.tsx",
+      "after": "800bf8c0083434525956baaa56cd6e5130c06099",
+      "additions": 55,
+      "deletions": 0,
+      "operation": "added"
+    },
+    {
+      "path": "src/test/shareCategoriesRuntime.test.tsx",
+      "after": "3570a7139adba672fb3f075683892364aec57701",
+      "additions": 35,
+      "deletions": 0,
+      "operation": "modified"
+    },
+    {
+      "path": "src/test/sizeSettingsGame.test.tsx",
+      "after": "baad8f17680558186d3f729f769b2e6783269285",
+      "additions": 1,
+      "deletions": 0,
+      "operation": "modified"
+    },
+    {
+      "path": "src/utils/categorySharing.ts",
+      "after": "f8b797f6751acb6166c7cd9ff4ccf0adfc82ff02",
+      "additions": 70,
+      "deletions": 1,
+      "operation": "modified"
+    }
+  ],
+  "mapping": {
+    "before": "compact sign image, flower and word row need shared space; existing old #657 code incompatible with current CSS/HangmanGame",
+    "after": "existing combined candidate canonical category compact guard, one-line answer with FEL, artwork/flower shared, max three clue lines; retain existing zoom and corrected iPad target geometry",
+    "scope": "A11 within existing #759 only; not a new independent release"
+  },
+  "status": "corrected combined candidate persisted, incomplete acceptance; no new runtime QA",
+  "qa": {
+    "historicalRun": 50217725657,
+    "historicalRunUrl": "https://github.com/JGrunander/blomkampen/actions/runs/50217725657",
+    "evidence": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7877576199",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7879092450",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7890359985"
+    ],
+    "fresh": "compare 26 paths; 0 overlap with 11 intervening main paths; 3 corrected blobs retained; no app or visual QA",
+    "required": [
+      "two unresolved 320x568 geometry cases main and Dela: inspect bounding boxes per predicate for image/flower/keyboard",
+      "word one line, FEL visible, at most three clue lines",
+      "320/390/430, portrait and compact landscape, desktop unchanged",
+      "shared routes and sv/en, preserve #771 zoom and #758",
+      "full QA on exact integrated head/base"
+    ]
+  },
+  "dependsOn": [
+    "#759 coordinated package; dedup #757 if already merged; preserve #748/#658 and #772 as appropriate"
+  ],
+  "blockers": [
+    "Two known compact sign P2 geometry failures not resolved by iPad fix; no QA approval",
+    "WIP 3; central #793 promotion and exact candidate approval"
+  ],
+  "dedup": [
+    "Do not merge old #657 or replace entire HangmanGame/index.css. Original useSignFit pixel-crop implementation is not selected.",
+    "A10/#652 isolated is alternative; same keyboard hunks in this candidate.",
+    "Prior #759 manifest points to older candidate; these references preserve the corrected version, no independent release."
+  ]
+}
