@@ -1,0 +1,164 @@
+{
+  "schema": "source-review-draft",
+  "packageId": "SOUNDPLAY-DE-ORAL-20261221-1046",
+  "rotation": "Alla språk",
+  "language": "de",
+  "locale": "de-DE",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "workstream": "sound-play",
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "baseTasks": null,
+  "variants": null,
+  "counterScope": "Runtime not measured. Five authored source drafts; not imported or playable.",
+  "sourceBlobs": {
+    "src/content/germanOralChallenges.ts": "5143d72f6d0e26c777f0162314a73cc2ece17f84",
+    "src/content/soundPlay/de.json": "e17be0eb63ed9f174392ceaa14369f50cdcdb9f3"
+  },
+  "existingSourceCounts": {
+    "oddOnset": 24,
+    "removePart": 19,
+    "pictureLabels": 1300
+  },
+  "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7908043379",
+  "phonologyReferences": [
+    "https://www.duden.de/rechtschreibung/Zebra",
+    "https://www.duden.de/rechtschreibung/Zitronenschale",
+    "https://www.duden.de/rechtschreibung/Vogelfeder",
+    "https://de.wiktionary.org/wiki/Zitrone",
+    "https://de.wiktionary.org/wiki/Rakete",
+    "https://de.wiktionary.org/wiki/Vogel"
+  ],
+  "notes": [
+    "Initial phonemes not letters: Zebra/Zitrone /t͡s/ as an affricate, Vogel/Fahrrad /f/. German rhotic realization may vary; both Rakete and Roboter use the same initial rhotic in the chosen de-DE model. Native and actual auditory acceptance pending.",
+    "Prompt uses existing German challenge wording. Source pictures are glyph/meaning keys, not verified media files; confirm child interpretation and semantics before use.",
+    "No activation or history edits before mandatory checks."
+  ],
+  "acceptance": {
+    "isolatedSourceAssertions": 45,
+    "nativeSpeaker": false,
+    "auditory": false,
+    "visual": false,
+    "projectQA": false,
+    "browser": false,
+    "iPad": false,
+    "mediaProduced": 0,
+    "live": false
+  },
+  "handoff": {
+    "audio": "de-DE whole prompt per ID; use existing clips where exact and deduplicate privately before any GitHub production no earlier than 2026-12-22. No synthesis authorization.",
+    "image": "Work confirm existing source keys map to intended meanings, no new media requested."
+  },
+  "drafts": [
+    {
+      "id": "de-odd-onset-025",
+      "mode": "oddOnset",
+      "options": [
+        "Zebra",
+        "Zitrone",
+        "Hund"
+      ],
+      "answer": "Hund",
+      "initialPhonemes": [
+        "t͡s",
+        "t͡s",
+        "h"
+      ],
+      "prompt": "Hör zu: Zebra … Zitrone … Hund. Welches Wort beginnt mit einem anderen Laut?",
+      "explanation": "Zebra und Zitrone beginnen mit dem Laut /t͡s/. Hund beginnt mit /h/.",
+      "existingPictureKeys": {
+        "Zebra": "🦓",
+        "Zitrone": "🍋",
+        "Hund": "🐕"
+      }
+    },
+    {
+      "id": "de-odd-onset-026",
+      "mode": "oddOnset",
+      "options": [
+        "Vogel",
+        "Fahrrad",
+        "Katze"
+      ],
+      "answer": "Katze",
+      "initialPhonemes": [
+        "f",
+        "f",
+        "k"
+      ],
+      "prompt": "Hör zu: Vogel … Fahrrad … Katze. Welches Wort beginnt mit einem anderen Laut?",
+      "explanation": "Vogel und Fahrrad beginnen mit dem Laut /f/. Katze beginnt mit /k/.",
+      "existingPictureKeys": {
+        "Vogel": "🐦",
+        "Fahrrad": "🚲",
+        "Katze": "🐈"
+      }
+    },
+    {
+      "id": "de-odd-onset-027",
+      "mode": "oddOnset",
+      "options": [
+        "Banane",
+        "Bett",
+        "Löwe"
+      ],
+      "answer": "Löwe",
+      "initialPhonemes": [
+        "b",
+        "b",
+        "l"
+      ],
+      "prompt": "Hör zu: Banane … Bett … Löwe. Welches Wort beginnt mit einem anderen Laut?",
+      "explanation": "Banane und Bett beginnen mit dem Laut /b/. Löwe beginnt mit /l/.",
+      "existingPictureKeys": {
+        "Banane": "🍌",
+        "Bett": "🛏",
+        "Löwe": "🦁"
+      }
+    },
+    {
+      "id": "de-odd-onset-028",
+      "mode": "oddOnset",
+      "options": [
+        "Rakete",
+        "Roboter",
+        "Maus"
+      ],
+      "answer": "Maus",
+      "initialPhonemes": [
+        "ʁ",
+        "ʁ",
+        "m"
+      ],
+      "prompt": "Hör zu: Rakete … Roboter … Maus. Welches Wort beginnt mit einem anderen Laut?",
+      "explanation": "Rakete und Roboter beginnen mit dem Laut /ʁ/. Maus beginnt mit /m/.",
+      "existingPictureKeys": {
+        "Rakete": "🚀",
+        "Roboter": "🤖",
+        "Maus": "🐭"
+      }
+    },
+    {
+      "id": "de-odd-onset-029",
+      "mode": "oddOnset",
+      "options": [
+        "Birne",
+        "Biene",
+        "Fisch"
+      ],
+      "answer": "Fisch",
+      "initialPhonemes": [
+        "b",
+        "b",
+        "f"
+      ],
+      "prompt": "Hör zu: Birne … Biene … Fisch. Welches Wort beginnt mit einem anderen Laut?",
+      "explanation": "Birne und Biene beginnen mit dem Laut /b/. Fisch beginnt mit /f/.",
+      "existingPictureKeys": {
+        "Birne": "🍐",
+        "Biene": "🐝",
+        "Fisch": "🐟"
+      }
+    }
+  ]
+}
