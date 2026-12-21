@@ -106,6 +106,12 @@ function nextPackage(queue) {
   return queue.packages.find(item => item.state !== 'published');
 }
 
+function independentlyQueuedPackages(queue) {
+  const published = new Set(queue.packages.filter(item => item.state === 'published').map(item => item.id));
+  return queue.packages.filter(item => item.state === 'queued' &&
+    Array.isArray(item.dependsOn) && item.dependsOn.every(id => published.has(id)));
+}
+
 function clueManifest(item) {
   const manifest = item.integrationManifest;
   demand(manifest?.kind === 'launch-clue-revisions' &&
@@ -480,8 +486,9 @@ function rehearseSuccessor(queue, active, main, get) {
     waiting.dependsOn?.includes(active.id)) return rehearseFilePackage(waiting,main,get,queue.packages);
 }
 
-function planFileMerge(queue, { main, live, pr, verified }) {
-  const item = nextPackage(queue);
+function planFileMerge(queue, { main, live, pr, verified, selectedItem }) {
+  const item = selectedItem ?? nextPackage(queue);
+  demand(queue.packages.includes(item), 'Selected package is not in the release queue');
   const autoImage = item?.evidence?.autoImageQa === true;
   demand(['file-delta','general-package'].includes(item?.integrationManifest?.kind) &&
     item.base === main && (autoImage ? imagePullIdentity(pr,item) :
@@ -553,16 +560,66 @@ async function run({ eventPath, repo, token }) {
   const queueBlock = note.body.match(/```json\n([\s\S]*?)\n```/);
   demand(queueBlock, 'Release journal has no queue block');
   const queue = JSON.parse(queueBlock[1]);
-  const item = nextPackage(queue);
-  if (!item || (item.state === 'awaiting_qa' &&
-    !['file-delta','general-package'].includes(item.integrationManifest?.kind))) return evaluate(queue);
+  const firstPending = nextPackage(queue);
+  if (!firstPending) return evaluate(queue);
+  const awaitingLive = queue.packages.find(row => row.state === 'awaiting_live');
   const readMain = () => get('/git/ref/heads/main').then(ref => ref.object.sha);
+  const main = await readMain();
+  let item = awaitingLive;
+  let pr;
+  let verifiedForSelected;
+  const skippedPackages = [];
+  if (item) {
+    pr = await get('/pulls/'+item.pr);
+  } else {
+    for (const candidate of independentlyQueuedPackages(queue)) {
+      if (!['file-delta','general-package'].includes(candidate.integrationManifest?.kind)) continue;
+      const pull = await get('/pulls/'+candidate.pr);
+      if (pull.merged === true) {
+        item = candidate;
+        pr = pull;
+        break;
+      }
+      const identityBlocker = rebaseQueueBlocker(candidate,pull);
+      if (identityBlocker) {
+        skippedPackages.push({id:candidate.id,pr:candidate.pr,...identityBlocker});
+        continue;
+      }
+      if (candidate.base !== main) {
+        skippedPackages.push({id:candidate.id,pr:candidate.pr,state:'rebase-blocked',reason:'stale-queue-base'});
+        continue;
+      }
+      const qa = await rehearseFilePackage(candidate,main,get,queue.packages);
+      if (qa.state !== 'waiting-package-qa-confirmed') {
+        skippedPackages.push({id:candidate.id,pr:candidate.pr,state:'publication-blocked',
+          reason:qa.reason ?? qa.state ?? 'exact-qa-unconfirmed'});
+        continue;
+      }
+      if (pull.draft || pull.mergeable !== true ||
+        (candidate.evidence?.autoImageQa !== true && pull.base?.sha !== main)) {
+        skippedPackages.push({id:candidate.id,pr:candidate.pr,state:'publication-blocked',
+          reason:pull.draft?'pull-request-is-draft':pull.mergeable!==true?'mergeability-unconfirmed':'pr-base-mismatch'});
+        continue;
+      }
+      item = candidate;
+      pr = pull;
+      verifiedForSelected = qa;
+      break;
+    }
+    if (!item) {
+      item = firstPending;
+      if (item) pr = await get('/pulls/'+item.pr);
+    }
+  }
+  if (!item || (item.state === 'awaiting_qa' &&
+    !['file-delta','general-package'].includes(item.integrationManifest?.kind))) {
+    return {...evaluate(queue),...(skippedPackages.length&&{skippedPackages})};
+  }
   const readPr = () => get('/pulls/'+item.pr);
   const readLive = () => fetch(liveBuild, { signal: AbortSignal.timeout(20000), cache: 'no-store' }).then(response => {
     demand(response.ok, 'Cannot read Cloudflare production revision');
     return response.json();
   }).then(build => build.commit);
-  const [main, pr] = await Promise.all([readMain(), readPr()]);
   async function confirmUnchanged(result, expectedPrHead=result.head) {
     const [freshMain, freshNote, freshPr] = await Promise.all([
       readMain(), get('/issues/comments/'+queueComment), readPr(),
@@ -572,7 +629,8 @@ async function run({ eventPath, repo, token }) {
       freshPr.state === pr.state && freshPr.draft === pr.draft &&
       freshPr.mergeable === pr.mergeable && freshNote.body === note.body,
       'Main, candidate or release queue changed during the read-only trial');
-    return {...result, queueRevision:createHash('sha256').update(note.body).digest('hex')};
+    return {...result,...(skippedPackages.length&&{skippedPackages}),
+      queueRevision:createHash('sha256').update(note.body).digest('hex')};
   }
   if (item.state === 'awaiting_live' || pr.merged) {
     demand(pr.merged === true && sha(pr.merge_commit_sha), 'Missing GitHub merge evidence for queued package');
@@ -611,9 +669,11 @@ async function run({ eventPath, repo, token }) {
       const rebase = planFileRebase(item,{main,pr,oldBaseTree,candidateTree,currentMainTree,ancestry});
       return confirmUnchanged({id:item.id,head:item.head,base:item.base,main,rebase});
     }
-    const [verified,live] = await Promise.all([rehearseFilePackage(item,main,get,queue.packages),readLive()]);
-    return confirmUnchanged({ id:item.id, pr:item.pr, head:item.head, base:item.base, main, live,
-      qa:verified, publication:planFileMerge(queue,{main,live,pr,verified}) });
+    const [verified,live] = await Promise.all([
+      verifiedForSelected ?? rehearseFilePackage(item,main,get,queue.packages),readLive(),
+    ]);
+    return confirmUnchanged({ id: item.id, pr: item.pr, head: item.head, base: item.base, main, live,
+      qa:verified, publication:planFileMerge(queue,{main,live,pr,verified,selectedItem:item}) });
   }
   const { evidence } = item;
   const manifest = clueManifest(item);
@@ -638,4 +698,5 @@ if (require.main === module) {
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
 module.exports = { run, nextPackage, verifyMergedIdentity, observeMergedPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
-  compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser, verifyPriorityEvidence, imagePullIdentity };
+  independentlyQueuedPackages, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser,
+  verifyPriorityEvidence, imagePullIdentity };

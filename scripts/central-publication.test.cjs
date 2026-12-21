@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser } =
+const { nextPackage, independentlyQueuedPackages, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser } =
   require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
@@ -248,6 +248,27 @@ test('a live merge plan is pinned and remains read-only even when its QA is conf
   assert.equal(planFileMerge(q,{...inputs,live:head}).proposedRequest,undefined);
   assert.equal(planFileMerge(q,{...inputs,verified:{...verified,head:main}}).proposedRequest,undefined);
   assert.throws(()=>planFileMerge(q,{...inputs,pr:{...pr,head:{sha:main}}}),/different queue item/);
+});
+
+test('independent queued packages can proceed around QA-blocked rows, but not unmet dependencies', () => {
+  const fileDelta={kind:'file-delta',files:[]};
+  const queue={schemaVersion:1,packages:[
+    {...second,id:'blocked',pr:739,state:'awaiting_qa',dependsOn:[]},
+    {...second,id:'independent',pr:740,state:'queued',dependsOn:[],integrationManifest:fileDelta},
+    {...second,id:'dependent',pr:741,state:'queued',dependsOn:['blocked'],integrationManifest:fileDelta},
+    {...second,id:'after-published',pr:742,state:'queued',dependsOn:['done'],integrationManifest:fileDelta},
+    {...second,id:'done',pr:743,state:'published',dependsOn:[]},
+  ]};
+  assert.deepEqual(independentlyQueuedPackages(queue).map(item=>item.id),['independent','after-published']);
+  const selected=queue.packages[1];
+  const result=planFileMerge(queue,{main,live:main,selectedItem:selected,
+    pr:{...evidence.pr,number:selected.pr,draft:false},
+    verified:{state:'waiting-package-qa-confirmed',pr:selected.pr,head,base:main}});
+  assert.equal(result.proposedRequest.path,'/pulls/740/merge');
+  const blocked=planFileMerge(queue,{main,live:main,selectedItem:queue.packages[2],
+    pr:{...evidence.pr,number:741,draft:false},
+    verified:{state:'waiting-package-qa-confirmed',pr:741,head,base:main}});
+  assert.ok(blocked.blockers.includes('dependency-not-production-verified'));
 });
 
 test('a stale but exact file package can be projected onto newer main without reusing QA', () => {

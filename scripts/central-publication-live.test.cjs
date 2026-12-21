@@ -17,10 +17,30 @@ function fixture(){
   const api={plan,enabled:true,readQueue:async()=>({body}),readMain:async()=>main,readPr:async()=>pull(),
     readLive:async()=>base,readCommit:async id=>({sha:id,tree:{sha:tree},parents:[{sha:base}]}),
     merge:async(pr,values)=>{assert.equal(pr,100);assert.deepEqual(values,{sha:head,merge_method:'squash'});writes++;merged=true;main=mergeSha;return {merged:true,sha:mergeSha};}};
-  return {api,writes:()=>writes};
+  return {api,writes:()=>writes,item,body};
 }
 test('exact release plan performs one normal merge, waits for live verification',async()=>{
   const f=fixture();assert.deepEqual(await publishOnce(f.api),{state:'awaiting_live',wroteMain:true,pr:100,base,head,merge:mergeSha});assert.equal(f.writes(),1);
+});
+test('an exact independent queued package can merge around an awaiting-QA row only when dependencies are published',async()=>{
+  const f=fixture();
+  const blocked={...f.item,id:'waiting',pr:99,state:'awaiting_qa',head:'e'.repeat(40),
+    base:'f'.repeat(40),contentIds:['waiting']};
+  const encode=packages=>'queue\n```json\n'+JSON.stringify({schemaVersion:1,packages})+'\n```';
+  const body=encode([blocked,f.item]);
+  const plan={...f.api.plan,queueRevision:createHash('sha256').update(body).digest('hex')};
+  const result=await publishOnce({...f.api,plan,readQueue:async()=>({body})});
+  assert.equal(result.state,'awaiting_live');
+  assert.equal(result.pr,100);
+  assert.equal(f.writes(),1);
+
+  const dependent={...f.item,dependsOn:['waiting']};
+  const dependentBody=encode([blocked,dependent]);
+  const dependentPlan={...f.api.plan,queueRevision:createHash('sha256').update(dependentBody).digest('hex')};
+  const fresh=fixture();
+  await assert.rejects(publishOnce({...fresh.api,plan:dependentPlan,readQueue:async()=>({body:dependentBody})}),
+    /Dependencies are not production verified/);
+  assert.equal(fresh.writes(),0);
 });
 test('disabled and QA-blocked packages issue no write',async()=>{
   const f=fixture();assert.equal((await publishOnce({...f.api,enabled:false})).wroteMain,false);
