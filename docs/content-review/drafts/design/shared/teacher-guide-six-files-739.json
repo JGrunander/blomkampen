@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "languages": [
+    "sv",
+    "en"
+  ],
+  "role": ":30",
+  "date": "2026-12-21",
+  "activationApproved": false,
+  "approvalNote": "Product order is recorded; this evidence is not an OWNER approval, new release queue, activation, or merge instruction.",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "sourceOrders": [
+    7764065151,
+    7764303626,
+    7771953669,
+    7898028818,
+    7908472020
+  ],
+  "media": {
+    "workImage": "not-needed",
+    "azure": "not-needed",
+    "elevenLabs": "not-needed"
+  },
+  "targetRoutes": [
+    "/",
+    "/dela",
+    "/dela/svenska/engelska"
+  ],
+  "live": "unverified",
+  "id": "teacher-guide-six-files-739",
+  "pr": 739,
+  "sourceRole": ":46",
+  "sourceRef": "integration/sv-en-teacher-guide-six-files-20261213",
+  "head": "13ae3243907f9ff99cc9dde5a5275718d816ae7f",
+  "files": [
+    {
+      "path": "e2e/teacher.spec.ts",
+      "before": "164b3b0c3179de9e39ccaa40e6c2bd61d191b0f6",
+      "after": "20db7a84a2b19476c1f2ef1c27fec30c170ce817"
+    },
+    {
+      "path": "src/content/aboutGame.ts",
+      "before": "2cf0794f38035bc231d2523e908041e2bd485229",
+      "after": "026a97a244bfc29a141fbc674ecb36c42aa7477a"
+    },
+    {
+      "path": "src/content/aboutTeacher.ts",
+      "before": "a6c226ce304f525c25312463b10df614130e6198",
+      "after": "20f7e5db38a959729ec32d91173168a19457bd46"
+    },
+    {
+      "path": "src/pages/Larare.tsx",
+      "before": "6eaf96e184565c7af7441728c85f9f5265339892",
+      "after": "7225ba071b8d85fc430d9640b62f801e9004051c"
+    },
+    {
+      "path": "src/test/gameAbout.test.tsx",
+      "before": "6d875e9bac9ffab341d76c1af00c4fe3912301c9",
+      "after": "393e36abd6f8179a0039b3f590f61a1fcd19e4e8"
+    },
+    {
+      "path": "src/test/teacherEntryInfo.test.tsx",
+      "before": "2ace3463880c9615b537ec3214794bbec88a1b1e",
+      "after": "785440f6ed13afac0770b530427d897b63ae07c6"
+    }
+  ],
+  "status": "exact-qa-passed-existing-awaiting_qa-queue-entry-stale",
+  "qa": {
+    "run": 50711532041,
+    "mergeCandidate": "eef2f9b72d73393bc64661a1bcc4afa7c7c35c6d",
+    "tree": "8d01595ccbd12d598a099e78c0e5ce834a249e4d",
+    "parents": [
+      "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+      "13ae3243907f9ff99cc9dde5a5275718d816ae7f"
+    ],
+    "jobsPassed": 9,
+    "requiredJobs": [
+      156482893290,
+      156483116154
+    ],
+    "riskJob": 156482893617,
+    "regressionJob": 156483116177,
+    "browserJob": 156510901351
+  },
+  "mapping": "8+8 teacher sections and 14+16 exercise explanations; full editions show teacher mode; specific shared exercise hides it. Preserve existing #739 ID and queue row; never merge #732 as a duplicate.",
+  "dependsOn": [],
+  "blockers": [
+    "existing central queue points to stale head; only central owner may reconcile exact identity",
+    "draft PR; central approval/readiness and production proof outstanding"
+  ],
+  "centralRefs": [
+    792,
+    793
+  ]
+}

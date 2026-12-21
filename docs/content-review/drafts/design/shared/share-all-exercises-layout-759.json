@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "languages": [
+    "sv",
+    "en"
+  ],
+  "role": ":30",
+  "date": "2026-12-21",
+  "activationApproved": false,
+  "approvalNote": "Product order is recorded; this evidence is not an OWNER approval, new release queue, activation, or merge instruction.",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "sourceOrders": [
+    7764065151,
+    7764303626,
+    7771953669,
+    7898028818,
+    7908472020
+  ],
+  "media": {
+    "workImage": "not-needed",
+    "azure": "not-needed",
+    "elevenLabs": "not-needed"
+  },
+  "targetRoutes": [
+    "/",
+    "/dela",
+    "/dela/svenska/engelska"
+  ],
+  "live": "unverified",
+  "id": "share-all-exercises-layout-759",
+  "pr": 759,
+  "sourceRef": "fix/share-sound-exercise-roundtrip-20261215",
+  "head": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+  "originalBase": "06376e9397229d4f6ed9d0c23382ba3c6b696ecc",
+  "files": [
+    {
+      "path": "e2e/hand-alphabet-menu.spec.ts",
+      "before": "9b75339c0bd43e7b9d9b4739519e0d7fbf818887",
+      "after": "d2df820a8eac373ed071f1ca99c4dca4ef9c6c9e",
+      "originalBefore": "9b75339c0bd43e7b9d9b4739519e0d7fbf818887"
+    },
+    {
+      "path": "e2e/handAlphabetTablet.spec.ts",
+      "before": null,
+      "after": "6f6e3a151c7e9f9af6941f15cfc46625fd96241c",
+      "originalBefore": null
+    },
+    {
+      "path": "e2e/nurseryMainGame.spec.ts",
+      "before": "aa1bfc3e70b729b2416002874a3d73f33dcc141f",
+      "after": "f0dd91fee955b80f71f96cf9673303632d251264",
+      "originalBefore": "aa1bfc3e70b729b2416002874a3d73f33dcc141f"
+    },
+    {
+      "path": "e2e/svRhymeActivation.spec.ts",
+      "before": "305fd14181411304aca8b784150b9fe129eb8b62",
+      "after": "ce3c52ec7d13157c03291e886b61d6c44ad53c5a",
+      "originalBefore": "305fd14181411304aca8b784150b9fe129eb8b62"
+    },
+    {
+      "path": "src/components/GameCategorySelector.css",
+      "before": "a6710546b27523846d9ebe55db8fff546646ca86",
+      "after": "aaff1f87e5196749126a298eab2a70b9d62cc216",
+      "originalBefore": "a6710546b27523846d9ebe55db8fff546646ca86"
+    },
+    {
+      "path": "src/components/GameCategorySelector.tsx",
+      "before": "c0b0f9fbb04727f4fd4cf0401c861a5402cf2c0b",
+      "after": "6c7f5eb218d05f4ce0dbb437fe851aa6b05fdc67",
+      "originalBefore": "c0b0f9fbb04727f4fd4cf0401c861a5402cf2c0b"
+    },
+    {
+      "path": "src/components/HangmanGame.tsx",
+      "before": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+      "after": "101660e3205f3070c2968da160e74e30f15d075b",
+      "originalBefore": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3"
+    },
+    {
+      "path": "src/components/LanguageFlagSelector.tsx",
+      "before": "8ad2c1123f87c5f63cf8c62984a924cb5aa5d129",
+      "after": "ab3065f769a453af971c4379b3098ed2559826ee",
+      "originalBefore": "8ad2c1123f87c5f63cf8c62984a924cb5aa5d129"
+    },
+    {
+      "path": "src/components/LanguageSelector.tsx",
+      "before": "d4f29d39be9912f5ade6438b6a94545cfe9f66cd",
+      "after": "71f4635d1c189ffd88b7d87775643fdd3bd15257",
+      "originalBefore": "d4f29d39be9912f5ade6438b6a94545cfe9f66cd"
+    },
+    {
+      "path": "src/components/ShareCategories.tsx",
+      "before": "7b08d111b85fe28bc79f8a5a0587e40d55d8b824",
+      "after": "d4e1cb8b13e5555bb822ecec75184a71f0965509",
+      "originalBefore": "7b08d111b85fe28bc79f8a5a0587e40d55d8b824"
+    },
+    {
+      "path": "src/components/SoundPlayModePicker.tsx",
+      "before": "7275f3d38bf28677e277136b8674c294e6f2eb2f",
+      "after": "8455ca6fbd4c54af5416581571e5a34cc4062ef9",
+      "originalBefore": "7275f3d38bf28677e277136b8674c294e6f2eb2f"
+    },
+    {
+      "path": "src/components/TeacherModeEntry.css",
+      "before": "5bdc366f1fbc9763471e1954bd202c0be504d3ca",
+      "after": "7f51975da19546dea4e479d54eeb0c5529b4df0c",
+      "originalBefore": "5bdc366f1fbc9763471e1954bd202c0be504d3ca"
+    },
+    {
+      "path": "src/components/ThreeStepSign.test.tsx",
+      "before": "20185c2809e54553e4de4001d8d4fb4948c34de3",
+      "after": "4fe70402f2f422f57b4de0c53620544d3c5dbc7e",
+      "originalBefore": "20185c2809e54553e4de4001d8d4fb4948c34de3"
+    },
+    {
+      "path": "src/components/ThreeStepSign.tsx",
+      "before": "f64f417dd2fd13db4d127990e745046498ced678",
+      "after": "0c93f0f96497740a19806c340c91203ffd8aafd8",
+      "originalBefore": "f64f417dd2fd13db4d127990e745046498ced678"
+    },
+    {
+      "path": "src/components/ToddlerDragDrop.tsx",
+      "before": "5f066f2af5891a936778c2803350f76a04f567ea",
+      "after": "fb98b441c9b6e4cb3b139ee6aa56b019547c663e",
+      "originalBefore": "5f066f2af5891a936778c2803350f76a04f567ea"
+    },
+    {
+      "path": "src/content/beginnerSession.ts",
+      "before": "1fb69957959df521920855d54ea5eb213b56ca5c",
+      "after": "b3a4bc4d30f7bc1d8a71569ef3ee58ad6e6d4599",
+      "originalBefore": "1fb69957959df521920855d54ea5eb213b56ca5c"
+    },
+    {
+      "path": "src/hooks/useCompactSignClue.ts",
+      "before": null,
+      "after": "49c6855bdd1e08823d536f26c45a6adc43ea7b21",
+      "originalBefore": null
+    },
+    {
+      "path": "src/index.css",
+      "before": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+      "after": "0b52b032115ade7b4bf9b68b2b34371a4b093d56",
+      "originalBefore": "fc37a7b5fb3868edcc85e3ef9c26526d37551084"
+    },
+    {
+      "path": "src/pages/BeginnerSoundPlay.tsx",
+      "before": "6e5bc56cbfd621420662a199e9a78778dfa95ca6",
+      "after": "0fd570b74e26f76374000ba2a75c9979491aaacb",
+      "originalBefore": "6e5bc56cbfd621420662a199e9a78778dfa95ca6"
+    },
+    {
+      "path": "src/pages/SharedEdition.tsx",
+      "before": "ca544e4f606da6dbbec6f6453543203290f0cc41",
+      "after": "453d6b696395668c2ada859bdb92af4376333a98",
+      "originalBefore": "ca544e4f606da6dbbec6f6453543203290f0cc41"
+    },
+    {
+      "path": "src/test/categoryPickerInteraction.test.tsx",
+      "before": "2cf66e333944e7f72638739201ca325f4fbc6156",
+      "after": "f501082de730bfc40ba1812d48f956d588e7d2f0",
+      "originalBefore": "2cf66e333944e7f72638739201ca325f4fbc6156"
+    },
+    {
+      "path": "src/test/categorySharing.test.ts",
+      "before": "0f4f37d60bb3ba1dc403baba7ca7eac685ca608e",
+      "after": "85caa57628c0cb36d70a0da0dea946a184d2e863",
+      "originalBefore": "0f4f37d60bb3ba1dc403baba7ca7eac685ca608e"
+    },
+    {
+      "path": "src/test/handAlphabetTabletTarget.test.tsx",
+      "before": null,
+      "after": "800bf8c0083434525956baaa56cd6e5130c06099",
+      "originalBefore": null
+    },
+    {
+      "path": "src/test/shareCategoriesRuntime.test.tsx",
+      "before": "a0ea0b69e97a1c22cc6efdc5ff2bf00ba5f128e5",
+      "after": "3570a7139adba672fb3f075683892364aec57701",
+      "originalBefore": "a0ea0b69e97a1c22cc6efdc5ff2bf00ba5f128e5"
+    },
+    {
+      "path": "src/test/sizeSettingsGame.test.tsx",
+      "before": "ac20965e415fada9ed7d855b83b5c3e4cd7dec6e",
+      "after": "baad8f17680558186d3f729f769b2e6783269285",
+      "originalBefore": "ac20965e415fada9ed7d855b83b5c3e4cd7dec6e"
+    },
+    {
+      "path": "src/utils/categorySharing.ts",
+      "before": "8c117d67f2fbdd136e2390f2574d2d8291638905",
+      "after": "f8b797f6751acb6166c7cd9ff4ccf0adfc82ff02",
+      "originalBefore": "8c117d67f2fbdd136e2390f2574d2d8291638905"
+    }
+  ],
+  "status": "durable-original-candidate-delta-prepared-not-qa-approved",
+  "qa": {
+    "fullExactCurrentBase": "not run",
+    "priorEvidence": "PR description reports 42 local Vitest passes, incomplete local tsc/browser; not transferable full QA"
+  },
+  "mapping": [
+    "A02 QR/link all modes including SoundPlay, Beginner and sign language",
+    "A03 no age dialog on specific shared task",
+    "A04 language and difficulty lock roundtrip",
+    "A05 text overlaps #757, count once",
+    "DnD/iPad/compact sign clue: verify individually against exact order and viewports"
+  ],
+  "dependsOn": [
+    "coordinate #757 first or deduplicate exact shared text at integration; do not overwrite approved copy",
+    "coordinate #749 beginner logic; verify #748 and #771 regressions"
+  ],
+  "blockers": [
+    "WIP 3, no new QA or candidate branch",
+    "fresh exact base/head QA after central integration slot becomes available",
+    "no production proof"
+  ],
+  "dedup": {
+    "overlapPath": "src/components/ShareCategories.tsx",
+    "sharedText": "Tillåt ändring av svårighetsgrad",
+    "explanation": "Om rutan inte är ikryssad är svårighetsgraden låst för den som spelar.",
+    "note": "Verified same text in #759 diff in sign and beginner settings; #757 accounts for sign copy only, #759 retains remaining unique functionality. Re-evaluate before integration after main changes."
+  }
+}
