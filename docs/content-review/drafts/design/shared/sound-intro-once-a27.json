@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-21",
+  "id": "UI-SOUND-INTRO-ONCE-20261217",
+  "mapping": [
+    "A27"
+  ],
+  "pr": 772,
+  "sourceOrders": [
+    7805885415,
+    7805938724,
+    7806220014
+  ],
+  "reservation": 7809286268,
+  "previousEvidence": 7809383304,
+  "activationApproved": false,
+  "approvalNote": "Product order only; exact activation and release QA not yet approved. This draft is not queue or runtime source.",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "sourceRef": "drafts/design/shared/sound-intro-once-a27",
+  "originalBase": "32e21b892c332425760b08494e1b13796ee5b81a",
+  "head": "54a525270f90ba47cd291f261b74648b8b08b794",
+  "sourceTree": "32280f4a400416f70834481d90c97bd1c8a1431e",
+  "files": [
+    {
+      "path": "src/pages/SwedishSoundPlay.tsx",
+      "before": "5250620022754cae5506f71241071f98667b4fe2",
+      "after": "036484749f3f9afc7d611c783cf96f038cf207bd",
+      "currentMainBefore": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+      "exactPatch": "@@ -308,7 +308,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p\n     }\n     return key;\n   }\n-  function playRound(item: SoundPlayRound, fullReplay = false) {\n+  function playRound(item: SoundPlayRound) {\n     const oralChallenge = item[3]?.stage === \"oddOnset\" || item[3]?.stage === \"removePart\";\n     stopPlayback();\n     setAudioIssue(\"\");\n@@ -318,7 +318,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p\n     }\n     const activity = item[3];\n     const categoryKey=enterIntroductionCategory(item);\n-    const firstInstruction=fullReplay || !introducedCategories.current.has(categoryKey);\n+    // Manual Hör and automatic playback share the same category introduction gate.\n+    const firstInstruction=!introducedCategories.current.has(categoryKey);\n     const question = oral ? questionForSoundRound(language, item, trainingMode) : item[0];\n     if (activity?.clip) {\n       const generation = playbackGeneration.current;\n@@ -700,7 +701,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p\n             </>}\n           </p>\n         </div>\n-        <button type=\"button\" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}\n+        <button type=\"button\" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}\n           className=\"flex min-h-[var(--hear-height)] self-stretch items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700\">\n           <Volume2 aria-hidden=\"true\" className=\"h-6 w-6 shrink-0\" />\n           <span className=\"min-w-0 [overflow-wrap:anywhere]\">{language === \"sv\" ? \"Hör\" : replayLabel}</span>"
+    },
+    {
+      "path": "src/test/soundRoundAutoplay.test.tsx",
+      "before": "b9c96771a55e44d925528618acf4f4db5efc98de",
+      "after": "a5b1d27fe0db709b743a073e30c0267ccf9fc933",
+      "currentMainBefore": "b9c96771a55e44d925528618acf4f4db5efc98de",
+      "exactPatch": "@@ -1,6 +1,7 @@\n import {afterEach,beforeEach,expect,it,vi} from 'vitest';\n import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';\n import SwedishSoundPlay,{Picture} from '../pages/SwedishSoundPlay';\n+import {soundPlayText} from '../content/swedishSoundPlayWords';\n import {speakText,cancelSpeech} from '../utils/speechHelper';\n import {isAudioMuted} from '../utils/audioMute';\n import {playableSoundRounds} from '../content/playableSoundRounds';\n@@ -31,9 +32,18 @@ for(const language of languages)for(const mode of (['rhyme','sentence','syllable\n  expect(vi.mocked(speakText).mock.calls[1]).toEqual([changedQuestion&&question!==brief?question+' … '+brief:brief,language]);\n });\n for(const language of languages)it(language+': automatically introduces recorded sounds only once',async()=>{\n- render(<SwedishSoundPlay language={language} trainingMode=\"listen\"/>);\n+ const rounds=playableSoundRounds(language,'listen');\n+ const {container}=render(<SwedishSoundPlay language={language} trainingMode=\"listen\"/>);\n  await waitFor(()=>expect(clips).toHaveLength(1));expect(speakText).toHaveBeenCalledTimes(1);\n- next(language);await waitFor(()=>expect(clips).toHaveLength(2));expect(speakText).toHaveBeenCalledTimes(1);\n+ const hear=()=>fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound(language,rounds[0],'listen')}));\n+ hear();await waitFor(()=>expect(clips).toHaveLength(2));\n+ expect(clips[1]).toBe(clips[0]);expect(speakText).toHaveBeenCalledTimes(1);\n+ const wrong=Array.from(container.querySelectorAll<HTMLButtonElement>('.sound-play-picture-card')).find(card=>card.getAttribute('aria-label')!==soundPlayText(rounds[0][1]));\n+ expect(wrong).toBeDefined();fireEvent.click(wrong!);\n+ hear();await waitFor(()=>expect(clips).toHaveLength(3));\n+ expect(clips[2]).toBe(clips[0]);expect(speakText).toHaveBeenCalledTimes(1);\n+ next(language);await waitFor(()=>expect(clips).toHaveLength(4));expect(speakText).toHaveBeenCalledTimes(1);\n+ expect(clips[3]).not.toBe(clips[0]);\n });\n it('reintroduces a completed category when returning to it',async()=>{\n  const view=render(<SwedishSoundPlay language=\"sv\" trainingMode=\"rhyme\"/>);await act(async()=>{});\n@@ -116,14 +126,14 @@ it('ignores a late failure of an introduction after the child has advanced',asyn\n  expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([shortSoundPrompt(rounds[1],'sv'),'sv']);\n });\n \n-for(const language of languages)it(language+': manual Hör replays the full instruction, while Next remains short',async()=>{\n+for(const language of languages)it(language+': manual Hör and Next both replay only the cue after introduction',async()=>{\n  const rounds=playableSoundRounds(language,'rhyme');\n  render(<SwedishSoundPlay language={language} trainingMode=\"rhyme\"/>);\n  await act(async()=>{});next(language);await act(async()=>{});\n  const cue=shortSoundPrompt(rounds[1],language);\n  expect(cue).toBeTruthy();expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([cue,language]);\n  fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound(language,rounds[1],'rhyme')}));await act(async()=>{});\n- expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([questionForSoundRound(language,rounds[1],'rhyme')+' … '+cue,language]);\n+ expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([cue,language]);\n });\n it('uses only selected category decks and keeps consecutive tasks short',async()=>{\n  const selection=[{mode:'rhyme' as const},{mode:'onset' as const}];"
+    },
+    {
+      "path": "src/test/swedishSoundPlayRuntime.test.tsx",
+      "before": "5a14ff32c06c978f524c5fc7388d5120b360441c",
+      "after": "079e6e829ee4f7da89bd431591bd1f1667888e8b",
+      "currentMainBefore": "5a14ff32c06c978f524c5fc7388d5120b360441c",
+      "exactPatch": "@@ -1,5 +1,5 @@\n import { afterEach, beforeEach, expect, it, vi } from \"vitest\";\n-import { cleanup, fireEvent, render, screen, waitFor } from \"@testing-library/react\";\n+import { act, cleanup, fireEvent, render, screen, waitFor } from \"@testing-library/react\";\n import SwedishSoundPlay from \"../pages/SwedishSoundPlay\";\n import { speakText, cancelSpeech } from \"../utils/speechHelper\";\n import { soundChallengeVoiceCopy } from \"../content/soundChallengeVoiceCopy\";\n@@ -159,8 +159,9 @@ it(\"announces a new rhyme while keeping its target word out of the heading\", asy\n   expect(initial.startsWith(intro)).toBe(true);\n   const target = initial.slice(intro.length);\n   expect(target).toMatch(/\\S/u);\n+  await act(async () => {}); // Complete the initial speech promise before replay.\n   hear(\"sv\",\"rhyme\");\n-  await waitFor(() => expect(vi.mocked(speakText).mock.lastCall?.[0]).toBe(initial));\n+  await waitFor(() => expect(vi.mocked(speakText).mock.lastCall?.[0]).toBe(target));\n   const calls = vi.mocked(speakText).mock.calls.length;\n   fireEvent.click(screen.getByRole(\"button\", { name: \"Nästa\" }));\n   await waitFor(() => expect(vi.mocked(speakText).mock.calls.length).toBeGreaterThan(calls));"
+    }
+  ],
+  "verification": {
+    "originalBase": "8/8 unique exact-context hunks applied; reconstructed all 3 original after files byte-identically",
+    "main": "8/8 hunks applied uniquely; component differs from historical full after file; preserve main content outside hunks",
+    "coordinated759": "Same three before blobs as main on 8c4862b4b426e255cd01ae39ff0fd587581c7a9e; 8/8 hunks apply uniquely",
+    "qa": "No Vitest, browser, auditory or device tests executed. Historical tests not reusable as exact release approval."
+  },
+  "acceptance": [
+    "First category entry plays full instruction and effect or appropriate prompt; subsequently Hör plays current effect/short cue only even after wrong answer; Next plays next effect/short cue; returning to category reintroduces full instruction.",
+    "Keep failed introduction retry, category/locale reset, mute/cancel, generation guards, Next and Undo.",
+    "Only Språklekar; preserve Alla ord and Nybörjare behavior. Test recorded effect playback and cue calls in sv/en and all supported languages."
+  ],
+  "dedup": "Use only this 8-hunk delta with current main and existing #772/#759 streams. Ancestor tree includes old #772 layout and is NOT eligible for wholesale merge. Retain #772 merge stop; no duplicate release, no old full-file overwrite. A01b and other #772 deltas separate acceptance; no new work on sound synthesis.",
+  "media": {
+    "workImage": "not-needed",
+    "azure": "not-needed for code fix; existing approved audio must be checked in real app",
+    "elevenLabs": "not-needed for code fix; existing approved audio must be checked in real app"
+  },
+  "targetRoutes": [
+    "/",
+    "/dela/spraklekar",
+    "/dela/svenska/engelska"
+  ],
+  "dependsOn": [
+    "#772 coordination: resolve layout and P1/P2 before publication",
+    "#793 central exact handoff/promotion; existing WIP reservations"
+  ],
+  "status": "durable-exact-patch-prepared-not-qa-approved",
+  "live": "unverified"
+}
