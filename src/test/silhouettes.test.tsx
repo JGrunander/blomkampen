@@ -79,6 +79,13 @@ it.each([
 });
 
 it('dismisses the silhouette offer without consuming the last guess or revealing the answer', () => {
+  // Use the real supported reduced-motion preference so jsdom does not inspect
+  // the counter mid entrance animation (initial opacity: 0).
+  const originalMatchMedia = window.matchMedia.bind(window);
+  vi.spyOn(window, 'matchMedia').mockImplementation(query => {
+    const result = originalMatchMedia(query);
+    return query === '(prefers-reduced-motion: reduce)' ? { ...result, matches: true } : result;
+  });
   startElephant();
   guess('BCDGH');
   const remaining = () => screen.getByRole('img', { name: 'Fel: 5 / 6' });
