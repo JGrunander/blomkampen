@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "packageId": "SOUNDPLAY-EN-LISTENING-CONTRAST-20261221-1546",
+  "type": "sound-play",
+  "rotation": "Svenska/Engelska",
+  "language": "en",
+  "locale": "en-GB",
+  "role": ":46",
+  "status": "editorial-draft-not-activation-ready",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "sourceBlobs": {
+    "englishSoundPlayPictures.json": "658193b306c0b690234961d9b123e5994ac80183",
+    "englishPictureContrast.ts": "67775b665d704603aca490134ff0f5199c2e0f7d",
+    "englishMemoryPolicy.ts": "0584e40b58eb15d9886aca87479904a051fe8fcd",
+    "englishSoundPlay.ts": "8152aca1bcae5dd5ea20abdc72858318594afe3d",
+    "playableSoundRounds.ts": "0e9bc726055ed372cd884d88304465b395f0d2a8"
+  },
+  "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7916059174",
+  "sourceVerification": {
+    "reviewedSourceIndices": [
+      651,
+      700
+    ],
+    "reconstructedSourceRows": 2306,
+    "policyActiveKeys": 1296,
+    "isolatedAssertions": 267,
+    "actualRuntimeNotMeasured": true,
+    "sourceIdsAreGeneratorIndicesBoundToExactSourceBlobs": true,
+    "historyCommentsChecked": 2500,
+    "historyExhaustive": false
+  },
+  "target": {
+    "category": "listening memory",
+    "source": "src/content/englishSoundPlay.ts",
+    "adapter": "src/content/playableSoundRounds.ts",
+    "routes": [
+      "/",
+      "/dela/spraklekar"
+    ],
+    "actualRuntimeId": "unverified; source indices and exact blobs only",
+    "routeAcceptance": "not verified"
+  },
+  "corrections": [
+    {
+      "id": "en/listening[662]",
+      "contentId": "en/listening[662]",
+      "category": "last",
+      "status": "editorial-proposal-not-active",
+      "reason": "The hair-only pictogram is readily confused with the person with curly hair; use a familiar fruit distractor.",
+      "before": {
+        "id": "en/listening[662]",
+        "index": 662,
+        "mode": "last",
+        "question": "Which picture is named last? oden. curly hair. person with curly hair.",
+        "answer": "person with curly hair",
+        "sequence": [
+          "oden",
+          "curly hair",
+          "person with curly hair"
+        ],
+        "options": [
+          "curly hair",
+          "person with curly hair",
+          "oden"
+        ],
+        "position": 2,
+        "answerOptionIndex": 1
+      },
+      "after": {
+        "id": "en/listening[662]",
+        "index": 662,
+        "mode": "last",
+        "question": "Which picture is named last? oden. banana. person with curly hair.",
+        "answer": "person with curly hair",
+        "sequence": [
+          "oden",
+          "banana",
+          "person with curly hair"
+        ],
+        "options": [
+          "banana",
+          "person with curly hair",
+          "oden"
+        ],
+        "position": 2,
+        "answerOptionIndex": 1
+      },
+      "existingPictureKeys": {
+        "oden": "🍢",
+        "banana": "🍌",
+        "person with curly hair": "🧑‍🦱"
+      },
+      "activationApproved": false,
+      "audioHandoff": {
+        "text": "Which picture is named last? oden. banana. person with curly hair.",
+        "voice": "en-GB-SoniaNeural",
+        "rate": "-35%",
+        "notBefore": "2026-12-22",
+        "dedupExistingClipFirst": true,
+        "approvedForSynthesis": false
+      },
+      "media": {
+        "picture": "Existing glyph keys; actual rendering, image mapping and visual acceptance unverified",
+        "azure": "Private clip and exact runtime-ID mapping must be checked before handoff; no synthesis",
+        "elevenLabs": "not required",
+        "design": "not changed"
+      }
+    },
+    {
+      "id": "en/listening[667]",
+      "contentId": "en/listening[667]",
+      "category": "middle",
+      "status": "editorial-proposal-not-active",
+      "reason": "Two film-related pictograms are difficult to distinguish; use an unrelated familiar fruit distractor.",
+      "before": {
+        "id": "en/listening[667]",
+        "index": 667,
+        "mode": "middle",
+        "question": "Which picture is named in the middle? clapper board. film frames. person with white hair.",
+        "answer": "film frames",
+        "sequence": [
+          "clapper board",
+          "film frames",
+          "person with white hair"
+        ],
+        "options": [
+          "film frames",
+          "person with white hair",
+          "clapper board"
+        ],
+        "position": 1,
+        "answerOptionIndex": 0
+      },
+      "after": {
+        "id": "en/listening[667]",
+        "index": 667,
+        "mode": "middle",
+        "question": "Which picture is named in the middle? red apple. film frames. person with white hair.",
+        "answer": "film frames",
+        "sequence": [
+          "red apple",
+          "film frames",
+          "person with white hair"
+        ],
+        "options": [
+          "film frames",
+          "person with white hair",
+          "red apple"
+        ],
+        "position": 1,
+        "answerOptionIndex": 0
+      },
+      "existingPictureKeys": {
+        "red apple": "🍎",
+        "film frames": "🎞",
+        "person with white hair": "🧑‍🦳"
+      },
+      "activationApproved": false,
+      "audioHandoff": {
+        "text": "Which picture is named in the middle? red apple. film frames. person with white hair.",
+        "voice": "en-GB-SoniaNeural",
+        "rate": "-35%",
+        "notBefore": "2026-12-22",
+        "dedupExistingClipFirst": true,
+        "approvedForSynthesis": false
+      },
+      "media": {
+        "picture": "Existing glyph keys; actual rendering, image mapping and visual acceptance unverified",
+        "azure": "Private clip and exact runtime-ID mapping must be checked before handoff; no synthesis",
+        "elevenLabs": "not required",
+        "design": "not changed"
+      }
+    }
+  ],
+  "holds": [
+    {
+      "id": "en/listening[652]",
+      "reason": "Moon viewing ceremony pictogram is culturally specific; verify child recognition rather than relabel."
+    },
+    {
+      "id": "en/listening[675]",
+      "reason": "Trackball is a technical object; check actual image and child recognition."
+    },
+    {
+      "id": "en/listening[694]",
+      "reason": "Check clock hands and natural spoken time on actual rendered image."
+    }
+  ],
+  "dependencies": [
+    "Exact typed source integration #793",
+    "Owner approval",
+    "Native/visual/audio/browser/iPad acceptance",
+    "Private clip dedup and runtime ID mapping"
+  ],
+  "report": {
+    "workstream": "sound-play",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "newExercises": 0,
+    "newCorrectionProposals": 2
+  },
+  "releaseQueue": false
+}
