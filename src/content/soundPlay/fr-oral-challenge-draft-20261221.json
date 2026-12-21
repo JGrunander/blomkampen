@@ -1,0 +1,161 @@
+{
+  "schema": "source-review-draft",
+  "packageId": "SOUNDPLAY-FR-ORAL-20261221-0846",
+  "rotation": "Alla språk",
+  "language": "fr",
+  "locale": "fr-FR",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "workstream": "sound-play",
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "baseTasks": null,
+  "variants": null,
+  "counterScope": "Runtime not measured. Five authored source drafts; not imported or playable.",
+  "sourceBlobs": {
+    "src/content/frenchOralChallenges.ts": "db13ab70684bc7858495ee68710c6f1df3f8637e",
+    "src/content/soundPlay/fr.json": "e8ef65f47319a688a36358720ab1f1144d6c12f9"
+  },
+  "existingSourceCounts": {
+    "oddOnset": 22,
+    "removePart": 18
+  },
+  "phonologyReferences": [
+    "https://www.larousse.fr/dictionnaires/francais/c/11846",
+    "https://www.larousse.fr/dictionnaires/francais/g/35716",
+    "https://www.cnrtl.fr/definition/girafe",
+    "https://www.cnrtl.fr/definition/chameau"
+  ],
+  "notes": [
+    "Phoneme not grapheme: girafe and journal both start /ʒ/; citron and ciseaux start /s/. Separate bare words with clear pauses; fr-FR auditory/native review still required.",
+    "Reservation trio chou/chameau/radis replaced by château/chameau/piano before save: chou and radis both map to 🥬 in actual bank.",
+    "Existing source picture keys are provisional, not verified image files or acceptance; no new media requested.",
+    "No activation or history edits before mandatory checks."
+  ],
+  "acceptance": {
+    "isolatedSourceAssertions": 56,
+    "nativeSpeaker": false,
+    "auditory": false,
+    "visual": false,
+    "projectQA": false,
+    "browser": false,
+    "iPad": false,
+    "mediaProduced": 0,
+    "live": false
+  },
+  "handoff": {
+    "audio": "fr-FR full prompt and whole words; dedup existing private clips, no earlier than 2026-12-22, no synthesis authorization in this draft.",
+    "image": "Work verify listed existing source keys, no new media production."
+  },
+  "drafts": [
+    {
+      "id": "fr-odd-onset-023",
+      "mode": "oddOnset",
+      "options": [
+        "tomate",
+        "tortue",
+        "vélo"
+      ],
+      "answer": "vélo",
+      "initialPhonemes": [
+        "/t/",
+        "/t/",
+        "/v/"
+      ],
+      "prompt": "Écoute les mots : Tomate … Tortue … Vélo. Quel mot commence par un son différent ?",
+      "explanation": "Tomate et tortue commencent par le son /t/. Vélo commence par le son /v/.",
+      "existingPictureKeys": {
+        "tomate": "🍅",
+        "tortue": "🐢",
+        "vélo": "🚲"
+      }
+    },
+    {
+      "id": "fr-odd-onset-024",
+      "mode": "oddOnset",
+      "options": [
+        "renard",
+        "robot",
+        "lune"
+      ],
+      "answer": "lune",
+      "initialPhonemes": [
+        "/ʁ/",
+        "/ʁ/",
+        "/l/"
+      ],
+      "prompt": "Écoute les mots : Renard … Robot … Lune. Quel mot commence par un son différent ?",
+      "explanation": "Renard et robot commencent par le son /ʁ/. Lune commence par le son /l/.",
+      "existingPictureKeys": {
+        "renard": "🦊",
+        "robot": "🤖",
+        "lune": "🌙"
+      }
+    },
+    {
+      "id": "fr-odd-onset-025",
+      "mode": "oddOnset",
+      "options": [
+        "girafe",
+        "journal",
+        "tasse"
+      ],
+      "answer": "tasse",
+      "initialPhonemes": [
+        "/ʒ/",
+        "/ʒ/",
+        "/t/"
+      ],
+      "prompt": "Écoute les mots : Girafe … Journal … Tasse. Quel mot commence par un son différent ?",
+      "explanation": "Girafe et journal commencent par le son /ʒ/. Tasse commence par le son /t/.",
+      "existingPictureKeys": {
+        "girafe": "🦒",
+        "journal": "📰",
+        "tasse": "🍵"
+      }
+    },
+    {
+      "id": "fr-odd-onset-026",
+      "mode": "oddOnset",
+      "options": [
+        "château",
+        "chameau",
+        "piano"
+      ],
+      "answer": "piano",
+      "initialPhonemes": [
+        "/ʃ/",
+        "/ʃ/",
+        "/p/"
+      ],
+      "prompt": "Écoute les mots : Château … Chameau … Piano. Quel mot commence par un son différent ?",
+      "explanation": "Château et chameau commencent par le son /ʃ/. Piano commence par le son /p/.",
+      "existingPictureKeys": {
+        "château": "🏰",
+        "chameau": "🐫",
+        "piano": "🎹"
+      }
+    },
+    {
+      "id": "fr-odd-onset-027",
+      "mode": "oddOnset",
+      "options": [
+        "citron",
+        "ciseaux",
+        "moto"
+      ],
+      "answer": "moto",
+      "initialPhonemes": [
+        "/s/",
+        "/s/",
+        "/m/"
+      ],
+      "prompt": "Écoute les mots : Citron … Ciseaux … Moto. Quel mot commence par un son différent ?",
+      "explanation": "Citron et ciseaux commencent par le son /s/. Moto commence par le son /m/.",
+      "existingPictureKeys": {
+        "citron": "🍋",
+        "ciseaux": "✂",
+        "moto": "🏍"
+      }
+    }
+  ]
+}
