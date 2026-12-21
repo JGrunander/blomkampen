@@ -48,11 +48,11 @@ export default function ShareCategories({language, support, ids, label, disabled
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={!!settings.allowDifficultyChange}
       onChange={event => setSignSettings({...settings, allowDifficultyChange: event.target.checked})} />
-    {sv ? 'Låt spelaren öppna svårighetsinställningarna' : 'Let the player open difficulty settings'}
+    {sv ? 'Tillåt ändring av svårighetsgrad' : 'Allow difficulty changes'}
    </label>
    <p className="text-muted-foreground">{sv
-    ? 'Övning, språk och de här inställningarna följer med i både länken och QR-koden.'
-    : 'The exercise, languages and these settings are included in both the link and QR code.'}</p>
+    ? 'Om rutan inte är ikryssad är svårighetsgraden låst för den som spelar. Övning, språk och de här inställningarna följer med i både länken och QR-koden.'
+    : 'If the box is not checked, the difficulty level is locked for the player. The exercise, languages and these settings are included in both the link and QR code.'}</p>
   </fieldset>}
   <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
  </>;
