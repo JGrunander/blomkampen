@@ -1,0 +1,7 @@
+# Bornholmslek :46 – en-AU removePart 354–403 (24 Nov 2026)
+
+50 new distinct normalised compounds; 400 in compared union, 100 to 500; 403 distinct directed questions. 25 first/25 last removals, 44 distinct remaining words and 150 existing picture references. 0 media added, playable, main or published. Examples banana split → banana; school bus → bus; sea turtle → turtle. Open compounds are spoken as two natural units; individually reviewed as source candidates. Do not treat constituent imagery as a definition of the whole compound. Animal and food compounds need child comprehension checks. Tennis/football, seat/door, ice, ticket, tree and car require actual local picture-label and voice checks; spelling and regional usage need native review. Earlier local ice cube excluded; local packages not fully compared.
+
+658 V8 source assertions passed, 9 negative mutations rejected. Node script saved, CLI not run. Actual en-AU TTS/native, picture acceptance, full app/Vitest/TS/build, browser/iPad and production open. No runtime or shared status files modified. Exact sources and picture hashes in JSON. Main base a9904eb2516c3faa32cf4e08387fc0f7a09588d2.
+
+Final semantic review: fish tank and bird box replaced by fish market and circus tent to avoid near-synonyms of earlier fishbowl/birdhouse; counts unchanged except distinct remaining words now 44. Repeated 658 source assertions and 9 negative mutations passed on revised candidate.
