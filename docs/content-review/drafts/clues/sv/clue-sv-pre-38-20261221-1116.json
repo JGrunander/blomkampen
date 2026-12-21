@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-PRE-38-20261221-1116",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7908846881",
+  "contentIds": [
+    "legacy.sv.0561:direct",
+    "legacy.sv.0562:direct",
+    "legacy.sv.0563:direct",
+    "legacy.sv.0565:direct"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "intendedIntegration": {
+    "existingAdapter": "launch-clue-revisions",
+    "sourcePath": "content/source/launch-sv-clue-revisions.json",
+    "requires": [
+      "deduplication-and-exact-current-before-values",
+      "existing-source-build-adapter-review",
+      "history-validation",
+      "exact-owner-approval",
+      "project-QA",
+      "central-registration",
+      "actual-clue-browser-proof"
+    ],
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ]
+  },
+  "counts": {
+    "reviewedPairs": 20,
+    "changedDirect": 4,
+    "newEntries": 0
+  },
+  "provenance": "Exact transcription of existing #731 journal; re-read baseline source; this is storage only, not a new editorial or owner approval. Do not copy all older launch revisions into a new package or activate automatically.",
+  "changes": [
+    {
+      "contentId": "legacy.sv.0561:direct",
+      "entryId": "legacy.sv.0561",
+      "conceptId": "subject.home.kitchen",
+      "displayWord": "KÖK",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Rummet där man lagar mat",
+      "next": "Ett rum där man lagar mat, ofta med spis, ugn och diskho.",
+      "reviewNote": "Fullständig mening med konkreta, välkända föremål som avgränsar rummet."
+    },
+    {
+      "contentId": "legacy.sv.0562:direct",
+      "entryId": "legacy.sv.0562",
+      "conceptId": "subject.home.bedroom",
+      "displayWord": "SOVRUM",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Rummet där man sover",
+      "next": "Ett rum där man sover, oftast med en säng.",
+      "reviewNote": "Behåller den enkla betydelsen men ger en naturlig mening och tydlig vardagskoppling."
+    },
+    {
+      "contentId": "legacy.sv.0563:direct",
+      "entryId": "legacy.sv.0563",
+      "conceptId": "subject.home.bathroom",
+      "displayWord": "BADRUM",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Rummet där man duschar",
+      "next": "Ett rum där man kan duscha, bada och tvätta sig.",
+      "reviewNote": "Beskriver rummets funktion bredare utan att röja facit."
+    },
+    {
+      "contentId": "legacy.sv.0565:direct",
+      "entryId": "legacy.sv.0565",
+      "conceptId": "subject.home.stairs",
+      "displayWord": "TRAPPA",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Man går uppför den till nästa våning",
+      "next": "En rad steg som man går upp eller ner för att komma mellan våningar.",
+      "reviewNote": "Förklarar både vad föremålet består av och hur det används; fungerar även nedför."
+    }
+  ]
+}
