@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-B08-20261221",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261216-03"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7787850920"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-03-20261216",
+      "head": "0bb2185b8c528f25869e75b3e70f183859b434be",
+      "base": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+      "path": "content/source/existing-review/en.json",
+      "blob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+      "previousBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7787850920",
+      "successorPath": "content/source/sync-review-successors.json",
+      "successorBefore": "aeb3ef92d4232adc6aa4a122f7285a59704bea1e",
+      "successorBlob": "3624f88d1c4aeccea8700701fa767604510496a0",
+      "successorCurrentMain": "8cd9426c141ac8ed02cad88791456fd302851b06"
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0046:direct",
+    "legacy.en.0050:direct",
+    "legacy.en.0052:direct",
+    "legacy.en.0058:direct"
+  ],
+  "counts": {
+    "changedPairs": 4,
+    "changedFields": 4,
+    "newEntries": 0
+  },
+  "intendedIntegration": {
+    "sourcePath": "content/source/existing-review/en.json",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "scope": "shared source for full and sv/en variants",
+    "requires": [
+      "preserve #761 dependency and successor signatures; current main successor blob differs from original base, no full-file overwrite",
+      "typed source adapter for #793 and exact owner approval",
+      "history checks, content build, QA and exclusive central registration",
+      "actual browser receipt"
+    ]
+  },
+  "provenance": "Original named ref verified identical to exact historical head; journal records 19/19 history checks, 7/7 catalog tests, content build and workstream checks, not fresh QA. No original file copies or source edits.",
+  "verificationLimitations": {
+    "actualCloudflare": "Direct build-info inaccessible; no new live receipt",
+    "fullQA": "Not run; archival reference only, history files unchanged",
+    "historyCompleteness": "1170 returned #731 comments and 2500 returned #118 comments filtered for exact IDs; no competing exact ID hits beyond original journal; no matching machine-queue content IDs; not exhaustive and semantic candidate reconciliation remains.",
+    "approval": "No exact owner approval established; activation false."
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0046:direct",
+      "entryId": "legacy.en.0046",
+      "conceptId": "subject.animal.crocodile",
+      "displayWord": "CROCODILE",
+      "acceptedAnswers": [
+        "CROCODILE"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Dangerous reptile in the river",
+      "next": "A large reptile with a long snout, a strong tail and sharp teeth.",
+      "unchangedVague": "A log by the river may turn out to have eyes and a long row of teeth.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-03-20261216",
+        "head": "0bb2185b8c528f25869e75b3e70f183859b434be",
+        "base": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "path": "content/source/existing-review/en.json",
+        "blob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+        "previousBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7787850920"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current editorial source and catalog; exact candidate source and original named ref verified."
+    },
+    {
+      "contentId": "legacy.en.0050:direct",
+      "entryId": "legacy.en.0050",
+      "conceptId": "subject.animal.hedgehog",
+      "displayWord": "HEDGEHOG",
+      "acceptedAnswers": [
+        "HEDGEHOG"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Small and spiky",
+      "next": "A small mammal with spines on its back.",
+      "unchangedVague": "A little rustling ball under the leaves is no toy to pick up with bare hands.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-03-20261216",
+        "head": "0bb2185b8c528f25869e75b3e70f183859b434be",
+        "base": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "path": "content/source/existing-review/en.json",
+        "blob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+        "previousBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7787850920"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current editorial source and catalog; exact candidate source and original named ref verified."
+    },
+    {
+      "contentId": "legacy.en.0052:direct",
+      "entryId": "legacy.en.0052",
+      "conceptId": "subject.animal.beaver",
+      "displayWord": "BEAVER",
+      "acceptedAnswers": [
+        "BEAVER"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Builds dams",
+      "next": "A large rodent with a broad, flat tail that often builds dams.",
+      "unchangedVague": "A felled tree may become the start of a new dam in a stream.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-03-20261216",
+        "head": "0bb2185b8c528f25869e75b3e70f183859b434be",
+        "base": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "path": "content/source/existing-review/en.json",
+        "blob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+        "previousBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7787850920"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current editorial source and catalog; exact candidate source and original named ref verified."
+    },
+    {
+      "contentId": "legacy.en.0058:direct",
+      "entryId": "legacy.en.0058",
+      "conceptId": "subject.animal.kangaroo",
+      "displayWord": "KANGAROO",
+      "acceptedAnswers": [
+        "KANGAROO"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Hops and has baby in pouch",
+      "next": "An Australian marsupial with strong hind legs for hopping.",
+      "unchangedVague": "A little youngster may peek from its mother’s living suitcase on her belly.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-03-20261216",
+        "head": "0bb2185b8c528f25869e75b3e70f183859b434be",
+        "base": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "path": "content/source/existing-review/en.json",
+        "blob": "a8c740b24ae4aea02fd3bdcd8eece0b4e359e319",
+        "previousBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7787850920"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current editorial source and catalog; exact candidate source and original named ref verified."
+    }
+  ]
+}
