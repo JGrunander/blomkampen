@@ -178,3 +178,53 @@ test("teacher game locks word/clue difficulty and moves the return icon above ke
   await expect(page).toHaveURL(/lang=sv$/);
   await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toBeVisible();
 });
+
+
+for (const lang of ["sv", "en"] as const) {
+  for (const viewport of [{width:390,height:844},{width:820,height:1180},{width:1180,height:820},{width:1280,height:720}]) {
+    test("teacher guide "+lang+" "+viewport.width, async ({page}) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/larare?lang="+lang);
+      const trigger=page.getByRole("button",{name:lang==="sv"?"Lärarhandledning":"Teacher guide",exact:true});
+      await trigger.click();
+      const dlg=page.getByRole("dialog",{name:lang==="sv"?"Om lärarläget":"About teacher mode"});
+      await expect(dlg).toBeVisible();
+      await expect(dlg).toHaveAttribute("lang",lang);
+      await expect(dlg.locator("section")).toHaveCount(12);
+      const last=dlg.getByRole("heading",{name:lang==="sv"?"Dela och följ upp":"Sharing and follow-up",exact:true});
+      await last.scrollIntoViewIfNeeded();
+      await expect(last).toBeInViewport();
+      await expect(dlg.getByRole("button",{name:lang==="sv"?"Tillbaka till lärarläget":"Back to teacher mode"}).last()).toBeInViewport();
+      expect(await dlg.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(dlg).toHaveCount(0);
+      await expect(trigger).toBeFocused();
+      await trigger.click();
+      await dlg.getByRole("button",{name:lang==="sv"?"Tillbaka till lärarläget":"Back to teacher mode"}).last().click();
+      await expect(dlg).toHaveCount(0);
+    });
+  }
+}
+for (const lang of ["sv", "en"] as const) {
+  for (const shared of [false, true]) {
+    test("language play guide "+lang+" "+(shared?"shared":"main"), async ({page})=>{
+      await page.addInitScript(()=>localStorage.setItem("blomkampen.audioIntroSeen","1"));
+      await page.goto((shared?"/dela/spraklekar":"/")+"?lang="+lang);
+      if(!shared) await page.locator('[data-start-game="sound"]').click();
+      await expect(page.locator("[data-sound-play]")).toBeVisible();
+      const settings=page.getByRole("button",{name:lang==="sv"?"Spelinställningar":"Game settings",exact:true});
+      if(await settings.getAttribute("aria-expanded")!=="true") await settings.click();
+      const overlay=page.locator("[data-game-settings-overlay]");
+      await overlay.getByRole("button",{name:lang==="sv"?"Om spelet":"About the game",exact:true}).click();
+      const teacherRead=overlay.getByRole("button",{name:(lang==="sv"?"Läs ":"Read ")+teacherText(lang,"title"),exact:true});
+      await expect(teacherRead).toHaveCount(shared?0:1);
+      await overlay.locator('[data-guide-index="3"]').click();
+      const dialog=page.getByRole("dialog",{name:lang==="sv"?"Om Språklekar":"About Language Play"});
+      await expect(dialog).toHaveAttribute("lang",lang);
+      await expect(dialog.locator("section")).toHaveCount(lang==="sv"?14:16);
+      await expect(dialog.getByRole("heading",{name:lang==="sv"?"Blomkampen nybörjare":"Blomkampen beginner"})).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+    });
+  }
+}
