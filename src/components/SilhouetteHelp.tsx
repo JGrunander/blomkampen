@@ -32,11 +32,11 @@ export default function SilhouetteHelp({ id, revealed, language, onAccept, onUna
     {revealed
       ? <div className="silhouette-help__picture" role="status">
           <ZoomableSignImage src={silhouetteAssets[id]} alt={labels.image} title={labels.image} zoomAlt={labels.image}
-            compactZoom triggerClassName="h-full w-full" width={104} height={104}
+            silhouetteZoom compactZoom triggerClassName="h-full w-full" width={104} height={104}
             style={id === 's143' ? { transform: 'scale(1.25)' } : id === 's47' ? { transform: 'scale(1.2)' } : undefined}
             draggable={false} onError={onUnavailable} />
         </div>
-      : <button type="button" className="silhouette-help__offer" aria-label={labels.offer} onClick={onAccept}>
+      : <><button type="button" className="silhouette-help__offer" aria-label={labels.offer} onClick={onAccept}>
           <span className="silhouette-help__icon" aria-hidden="true">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M3 12s3-7 9-7 9 7 9 7-3 7-9 7-9-7-9-7Z" stroke="currentColor" strokeWidth="1.8" />
@@ -46,6 +46,6 @@ export default function SilhouetteHelp({ id, revealed, language, onAccept, onUna
           <span className="silhouette-help__label">{language === 'sv'
             ? <><span>Visa en</span><span>siluett</span><span className="silhouette-help__detail">av ordet</span></>
             : labels.offer}</span>
-        </button>}
+        </button><button type="button" className="silhouette-help__dismiss" aria-label={language === "sv" ? "Stäng siluettledtråden" : "Dismiss silhouette clue"} onClick={onUnavailable}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></>}
   </div>;
 }
