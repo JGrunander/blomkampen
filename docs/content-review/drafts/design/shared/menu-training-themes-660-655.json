@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-21",
+  "id": "menu-training-themes-660-655",
+  "pr": 660,
+  "mapping": [
+    "A18",
+    "#655",
+    "A19",
+    "#660"
+  ],
+  "activationApproved": false,
+  "approvalNote": "Product orders in #731; reference archive only, not owner approval, queue or release candidate.",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "sourceOrders": [
+    7764065151,
+    7770964484,
+    7802169232
+  ],
+  "sourceRef": "manual/samordnade-menyer-1208",
+  "originalBase": "0a2fb78e2ae66a6a5f797d5e694b51da77da5251",
+  "head": "fcb5419006ab77c71f81edc708d6cc8ac6c1e1b8",
+  "files": [
+    {
+      "path": "src/components/GameCategorySelector.css",
+      "before": "a6710546b27523846d9ebe55db8fff546646ca86",
+      "after": "30eaa68f54a338363be57193ac9279ad9bc38ecc",
+      "main": "a6710546b27523846d9ebe55db8fff546646ca86",
+      "coordinated": "aaff1f87e5196749126a298eab2a70b9d62cc216"
+    },
+    {
+      "path": "src/components/GameCategorySelector.tsx",
+      "before": "33c0aea5d4d694b2bfd0054bcd8ceb049b84bb6b",
+      "after": "854d1cd7d999162b88cc061cba351eefc9473695",
+      "main": "c0b0f9fbb04727f4fd4cf0401c861a5402cf2c0b",
+      "coordinated": "6c7f5eb218d05f4ce0dbb437fe851aa6b05fdc67"
+    },
+    {
+      "path": "src/components/HangmanGame.tsx",
+      "before": "2f5225f068895d50f47ce2d795bd0ec99ea92ca7",
+      "after": "3840eef695aaa80c4eb24e11469fa34d0cfc8ddd",
+      "main": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+      "coordinated": "101660e3205f3070c2968da160e74e30f15d075b"
+    },
+    {
+      "path": "src/components/TeacherModeEntry.css",
+      "before": "5bdc366f1fbc9763471e1954bd202c0be504d3ca",
+      "after": "7f51975da19546dea4e479d54eeb0c5529b4df0c",
+      "main": "5bdc366f1fbc9763471e1954bd202c0be504d3ca",
+      "coordinated": "7f51975da19546dea4e479d54eeb0c5529b4df0c"
+    },
+    {
+      "path": "src/test/categoryPickerInteraction.test.tsx",
+      "before": "0454de08aa9644b9f47f691bab13ed7a275a1361",
+      "after": "b23a98dcab4a4ead83bb7c9ff41128ad4b6a0135",
+      "main": "2cf66e333944e7f72638739201ca325f4fbc6156",
+      "coordinated": "f501082de730bfc40ba1812d48f956d588e7d2f0"
+    }
+  ],
+  "coordinatedCandidate": {
+    "pr": 759,
+    "ref": "fix/share-sound-exercise-roundtrip-20261215",
+    "head": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+    "note": "Prefer coordinated #759; inspected source markers for picker trigger, theme selector, share title and teacher menu. Full functional equivalence not proven; three original before blobs diverge from main. Do not copy entire older files."
+  },
+  "isolatedAlternatives": [
+    {
+      "mapping": "A18",
+      "pr": 655,
+      "sourceHead": "bdfd5855fbd7041a28e4070b5357524105b755bb",
+      "sourceBase": "b9c71b454b53440b6824aa510a9959cdb81927e7",
+      "ref": "f56ef6379886195f6a22819d798a697bf2cac1e0",
+      "before": "a6710546b27523846d9ebe55db8fff546646ca86",
+      "after": "aaff1f87e5196749126a298eab2a70b9d62cc216",
+      "journal": 7889496016,
+      "note": "Exact after blob identical to #759. Current main before matches. Alternative only, not independent additional release."
+    },
+    {
+      "mapping": "A19 share title only",
+      "pr": 660,
+      "ref": "3486948e9ccc067eb0071a9a32bf6c359824a97a",
+      "before": "c0b0f9fbb04727f4fd4cf0401c861a5402cf2c0b",
+      "after": "a4460836e5b920e828e7afd5bfb8e98507f467f8",
+      "journal": 7893198351,
+      "note": "Current main before matches; 12-language label map exactly identical to #759. Not entire A19."
+    }
+  ],
+  "acceptance": [
+    "A18 roughly 12% larger choices, darker/bolder readable typography, preserve accepted colors, geometry and long labels, verify light/dark and actual rendered size.",
+    "A19 coordinated menus, practice choice, localized share heading and theme selection; retain Språklekar above Nybörjare, correct teacher visibility and mobile menu; preserve #759 QR/link and #757 text, test actual choice and share flow.",
+    "Both main/Dela/sv-en; desktop, iPad and mobile; confirm actual shared-component usage; no duplicate implementation."
+  ],
+  "qa": {
+    "originalFullRun": 47999004482,
+    "conclusion": "failure",
+    "jobs": {
+      "word-bank-qa": "success",
+      "full-regression": "failure",
+      "validate-and-test": "cancelled"
+    },
+    "originalLayoutRun": 47999004656,
+    "layoutConclusion": "failure",
+    "currentBaseQA": "not run"
+  },
+  "dependsOn": [],
+  "dedup": "A18 identical exact improved CSS in #759; A19 localized map exact same as #759, teacher CSS same as original #660; other source markers present but not proof of complete coverage. If #759 adopts these, reconcile same IDs once; no independent QA or new PR for alternate at full WIP. Coordinate #762 teacher layout without overriding it.",
+  "media": {
+    "workImage": "not-needed",
+    "azure": "not-needed",
+    "elevenLabs": "not-needed"
+  },
+  "targetRoutes": [
+    "/",
+    "/dela",
+    "/dela/svenska/engelska"
+  ],
+  "status": "durable-reference-to-existing-deltas-not-qa-approved",
+  "blockers": [
+    "WIP 3 currently #739/#757/#748; no additional QA",
+    "Original #660 full QA and layout failed; exact combined candidate full/risk QA required",
+    "Central #793 draft, registration/promotion and live proof outstanding"
+  ],
+  "live": "unverified"
+}
