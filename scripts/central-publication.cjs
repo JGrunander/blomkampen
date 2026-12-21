@@ -432,6 +432,8 @@ async function rehearseFilePackage(waiting, main, get, packages = [waiting]) {
       const pull=await get('/pulls/'+waiting.pr);
       return await require('./central-image-promotion.cjs').verifiedQueuedImage({read:get,item:waiting,main,pull,packages,repository});
     }
+    if (waiting.integrationManifest?.kind === 'general-package')
+      await require('./central-general-adoption.cjs').verifyAdoptedGeneral({read:get,repository,item:waiting,main,packages});
     const { evidence } = waiting;
     demand(Number.isSafeInteger(evidence?.targetedBrowserRun) && evidence.targetedBrowserRun > 0 &&
       Number.isSafeInteger(evidence.targetedBrowserJob) && evidence.targetedBrowserJob > 0,

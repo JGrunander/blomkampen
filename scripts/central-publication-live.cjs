@@ -5,6 +5,7 @@
 const { createHash } = require('node:crypto');
 const { run, nextPackage, imagePullIdentity } = require('./central-publication.cjs');
 const { adoptImagePackage } = require('./central-image-adoption.cjs');
+const { adoptGeneralPackage,verifyAdoptedGeneral } = require('./central-general-adoption.cjs');
 const { promoteApprovedImage } = require('./central-image-promotion.cjs');
 const { reconcileImageProduction,runBrowserProbe,hasImageProbe } = require('./central-image-production.cjs');
 const { reconcileGeneralProduction,runBrowserProbe:runGeneralBrowserProbe } = require('./central-general-production.cjs');
@@ -38,7 +39,7 @@ function plannedRequest(plan) {
   }
 }
 
-async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive, readCommit, merge}) {
+async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive, readCommit, verifyGeneral, merge}) {
   if (!enabled) return {state:'disabled',wroteMain:false};
   const proposed = plannedRequest(plan);
   if (!proposed) return {state:plan.state ?? 'not-ready',wroteMain:false};
@@ -68,6 +69,10 @@ async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive
   const published = new Set(queue.packages.filter(row=>row.state==='published').map(row=>row.id));
   requireProof(Array.isArray(active.dependsOn) && active.dependsOn.every(id=>published.has(id)),
     'Dependencies are not production verified');
+  if (active.integrationManifest?.kind === 'general-package') {
+    requireProof(typeof verifyGeneral === 'function' &&
+      await verifyGeneral(active,main,queue.packages) === true, 'Current general approval required');
+  }
   if (pull.merged) return {state:'already-merged-reconcile',wroteMain:false,pr};
   requireProof(main === base && served === base && pull.number === pr && pull.state === 'open' &&
     !pull.draft && pull.mergeable === true && (autoImage ?
@@ -174,6 +179,10 @@ async function main(env=process.env) {
     }});
   console.log(JSON.stringify(promotion));
   if(['image-marked-ready','image-promoted','promotion-stale','promotion-reconcile-existing-pr'].includes(promotion.state)) return;
+  const generalAdoption = await adoptGeneralPackage({read:get,readQueue,readMain,repository,
+    writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body})});
+  console.log(JSON.stringify(generalAdoption));
+  if (['general-adopted-awaiting-qa','general-adoption-stale'].includes(generalAdoption.state)) return;
   const plan = await run({eventPath:env.GITHUB_EVENT_PATH,repo:repository,token:env.GH_TOKEN});
   const result = await publishOnce({plan,enabled:true,
     readQueue,
@@ -181,6 +190,7 @@ async function main(env=process.env) {
     readPr:pr=>get('/pulls/'+pr),
     readLive,
     readCommit:commit=>get('/git/commits/'+commit),
+    verifyGeneral:(item,main,packages)=>verifyAdoptedGeneral({read:get,repository,item,main,packages}),
     merge:(pr,body)=>get('/pulls/'+pr+'/merge','PUT',body)
   });
   console.log(JSON.stringify(result));
