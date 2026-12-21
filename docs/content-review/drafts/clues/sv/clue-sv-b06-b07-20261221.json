@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-B06-B07-20261221",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-reconciliation",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "originalPackages": [
+    "QA-AUTO-20261215-CLUE-FOLLOWUP-SV-01",
+    "MAIN-CLUES-SV-20261216-02"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786012253",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "existingAdapter": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+  },
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-20261216",
+      "head": "53ae116d99eea2cf709fbd18fe1812b40bb08113",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "546e6dad6475a476feadcfb83409b5fc08c15bc7",
+      "successorBlob": "af7535b517d0c6b88827d9c7b7ed707112f9d88c"
+    },
+    {
+      "ref": "work/qa-auto-clues-sv-02-20261216",
+      "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+      "successorBlob": "aeb3ef92d4232adc6aa4a122f7285a59704bea1e"
+    }
+  ],
+  "contentIds": [
+    "legacy.sv.0143:direct",
+    "legacy.sv.0143:vague",
+    "legacy.sv.0169:direct",
+    "legacy.sv.0169:vague",
+    "legacy.sv.0266:direct",
+    "legacy.sv.0266:vague",
+    "legacy.sv.0246:direct",
+    "legacy.sv.0246:vague",
+    "legacy.sv.0249:direct",
+    "legacy.sv.0249:vague",
+    "legacy.sv.0279:direct",
+    "legacy.sv.0279:vague",
+    "legacy.sv.0287:direct",
+    "legacy.sv.0287:vague"
+  ],
+  "counts": {
+    "changedPairs": 7,
+    "changedFields": 14,
+    "heldForReconciliation": 14,
+    "newEntries": 0
+  },
+  "intendedIntegration": {
+    "existingAdapter": "launch-clue-revisions",
+    "sourcePath": "content/source/launch-sv-clue-revisions.json",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "requires": [
+      "reconcile #730/#733 per field",
+      "preserve #761 dependency and successor signatures",
+      "exact owner approval",
+      "history checks, typed source build and QA",
+      "central registration and actual browser receipt"
+    ]
+  },
+  "provenance": "Original named refs preserved, no original file copies or source edits. Historical journal reports 19/19 history and 7/7 catalog tests, not current QA or activation approval. Current source and catalog confirm 14 prior field values; all seven IDs overlap #730/#733.",
+  "verificationLimitations": {
+    "actualCloudflare": "Direct build-info inaccessible; no new live receipt",
+    "fullQA": "Not run; archival reference only; history files unchanged",
+    "historyCompleteness": "Current journal tail, A-F, selected PRs and refs examined; not exhaustive",
+    "approval": "No exact owner approval located; held, not promoted"
+  },
+  "changes": [
+    {
+      "contentId": "legacy.sv.0143:direct",
+      "entryId": "legacy.sv.0143",
+      "conceptId": "core.moon",
+      "displayWord": "MÅNE",
+      "acceptedAnswers": [
+        "MÅNE"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "nature"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En naturlig himlakropp som går runt jorden",
+      "next": "Ett stort klot som kretsar runt jorden och syns på himlen.",
+      "source": {
+        "ref": "work/qa-auto-clues-20261216",
+        "head": "53ae116d99eea2cf709fbd18fe1812b40bb08113",
+        "blob": "546e6dad6475a476feadcfb83409b5fc08c15bc7",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786012253"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "En naturlig himlakropp som går runt jorden",
+          "next": "Den går runt jorden, och vi kan ofta se den lysa på natten."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "En naturlig himlakropp som går runt jorden",
+          "next": "Den går runt jorden, och vi kan ofta se den lysa på natten."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0143:vague",
+      "entryId": "legacy.sv.0143",
+      "conceptId": "core.moon",
+      "displayWord": "MÅNE",
+      "acceptedAnswers": [
+        "MÅNE"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "nature"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ser ut att ändra form på himlen",
+      "next": "Ibland ser du en tunn skära, ibland en halv skiva och ibland en hel rund skiva.",
+      "source": {
+        "ref": "work/qa-auto-clues-20261216",
+        "head": "53ae116d99eea2cf709fbd18fe1812b40bb08113",
+        "blob": "546e6dad6475a476feadcfb83409b5fc08c15bc7",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786012253"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Ser ut att ändra form på himlen",
+          "next": "Ibland ser den ut som en rund skiva. Ibland syns bara en tunn skära."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Ser ut att ändra form på himlen",
+          "next": "Ibland ser den ut som en rund skiva. Ibland syns bara en tunn skära."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0169:direct",
+      "entryId": "legacy.sv.0169",
+      "conceptId": "core.star",
+      "displayWord": "STJÄRNA",
+      "acceptedAnswers": [
+        "STJÄRNA"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "nature"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En himlakropp som lyser med eget ljus, till exempel solen.",
+      "next": "Ett mycket stort, hett gasklot som lyser med eget ljus. Solen är en sådan.",
+      "source": {
+        "ref": "work/qa-auto-clues-20261216",
+        "head": "53ae116d99eea2cf709fbd18fe1812b40bb08113",
+        "blob": "546e6dad6475a476feadcfb83409b5fc08c15bc7",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786012253"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "En himlakropp som lyser med eget ljus, till exempel solen.",
+          "next": "Ett klot långt borta i rymden som lyser av sig självt. Solen är ett exempel."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "En himlakropp som lyser med eget ljus, till exempel solen.",
+          "next": "Ett klot långt borta i rymden som lyser av sig självt. Solen är ett exempel."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0169:vague",
+      "entryId": "legacy.sv.0169",
+      "conceptId": "core.star",
+      "displayWord": "STJÄRNA",
+      "acceptedAnswers": [
+        "STJÄRNA"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "nature"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Glittrar i mörkret",
+      "next": "Den ser liten ut på natthimlen men kan vara mycket större än jorden.",
+      "source": {
+        "ref": "work/qa-auto-clues-20261216",
+        "head": "53ae116d99eea2cf709fbd18fe1812b40bb08113",
+        "blob": "546e6dad6475a476feadcfb83409b5fc08c15bc7",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786012253"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Glittrar i mörkret",
+          "next": "Flera sådana kan bilda ett mönster på natthimlen, som en vagn eller en björn."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Glittrar i mörkret",
+          "next": "Flera sådana kan bilda ett mönster på natthimlen, som en vagn eller en björn."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0266:direct",
+      "entryId": "legacy.sv.0266",
+      "conceptId": "legacy.sv.0266",
+      "displayWord": "KRITA",
+      "acceptedAnswers": [
+        "KRITA"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En mjuk vit eller färgad pinne att skriva på tavlan med.",
+      "next": "En vit eller färgad pinne som du kan skriva eller rita med på en tavla.",
+      "source": {
+        "ref": "work/qa-auto-clues-20261216",
+        "head": "53ae116d99eea2cf709fbd18fe1812b40bb08113",
+        "blob": "546e6dad6475a476feadcfb83409b5fc08c15bc7",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786012253"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "En mjuk vit eller färgad pinne att skriva på tavlan med.",
+          "next": "En mjuk vit eller färgad pinne som du kan skriva eller rita med."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "En mjuk vit eller färgad pinne att skriva på tavlan med.",
+          "next": "En mjuk vit eller färgad pinne som du kan skriva eller rita med."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0266:vague",
+      "entryId": "legacy.sv.0266",
+      "conceptId": "legacy.sv.0266",
+      "displayWord": "KRITA",
+      "acceptedAnswers": [
+        "KRITA"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Smular av sig",
+      "next": "När den dras över tavlan blir ett pudrigt streck kvar och små smulor kan falla.",
+      "source": {
+        "ref": "work/qa-auto-clues-20261216",
+        "head": "53ae116d99eea2cf709fbd18fe1812b40bb08113",
+        "blob": "546e6dad6475a476feadcfb83409b5fc08c15bc7",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786012253"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Smular av sig",
+          "next": "När man suddar efter den kan det bli ett fint damm på händerna."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Smular av sig",
+          "next": "När man suddar efter den kan det bli ett fint damm på händerna."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0246:direct",
+      "entryId": "legacy.sv.0246",
+      "conceptId": "subject.body.shoulder",
+      "displayWord": "AXEL",
+      "acceptedAnswers": [
+        "AXEL"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b726f7070656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Området där armen möter överdelen av bålen.",
+      "next": "Kroppsdelen där armen sitter fast vid överkroppen.",
+      "source": {
+        "ref": "work/qa-auto-clues-sv-02-20261216",
+        "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Området där armen möter överdelen av bålen.",
+          "next": "Delen högst upp på sidan av kroppen, där armen sitter fast."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Området där armen möter överdelen av bålen.",
+          "next": "Delen högst upp på sidan av kroppen, där armen sitter fast."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0246:vague",
+      "entryId": "legacy.sv.0246",
+      "conceptId": "subject.body.shoulder",
+      "displayWord": "AXEL",
+      "acceptedAnswers": [
+        "AXEL"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b726f7070656e"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Här kan remmen till en väska vila.",
+      "next": "Här kan en ryggsäcksrem vila när du bär den.",
+      "source": {
+        "ref": "work/qa-auto-clues-sv-02-20261216",
+        "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Här kan remmen till en väska vila.",
+          "next": "Här kan remmen till en väska vila."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Här kan remmen till en väska vila.",
+          "next": "Här kan remmen till en väska vila."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0249:direct",
+      "entryId": "legacy.sv.0249",
+      "conceptId": "subject.body.eyebrow",
+      "displayWord": "ÖGONBRYN",
+      "acceptedAnswers": [
+        "ÖGONBRYN"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4b726f7070656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Hår ovanför ögonen",
+      "next": "Hårraderna som sitter som två bågar ovanför ögonen.",
+      "source": {
+        "ref": "work/qa-auto-clues-sv-02-20261216",
+        "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Hår ovanför ögonen",
+          "next": "Den böjda raden av hår ovanför ett öga."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Hår ovanför ögonen",
+          "next": "Den böjda raden av hår ovanför ett öga."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0249:vague",
+      "entryId": "legacy.sv.0249",
+      "conceptId": "subject.body.eyebrow",
+      "displayWord": "ÖGONBRYN",
+      "acceptedAnswers": [
+        "ÖGONBRYN"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4b726f7070656e"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Kan höjas för att visa förvåning.",
+      "next": "De kan höjas när du blir förvånad och rynkas när du funderar.",
+      "source": {
+        "ref": "work/qa-auto-clues-sv-02-20261216",
+        "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Kan höjas för att visa förvåning.",
+          "next": "När du ser något oväntat kan du höja det utan att säga ett ord."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Kan höjas för att visa förvåning.",
+          "next": "När du ser något oväntat kan du höja det utan att säga ett ord."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0279:direct",
+      "entryId": "legacy.sv.0279",
+      "conceptId": "legacy.sv.0279",
+      "displayWord": "SÅNG",
+      "acceptedAnswers": [
+        "SÅNG"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett musikstycke med ord som framförs med rösten.",
+      "next": "Musik med både melodi och ord som sjungs med rösten.",
+      "source": {
+        "ref": "work/qa-auto-clues-sv-02-20261216",
+        "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Ett musikstycke med ord som framförs med rösten.",
+          "next": "Ett musikstycke med ord som framförs med rösten."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Ett musikstycke med ord som framförs med rösten.",
+          "next": "Ett musikstycke med ord som framförs med rösten."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0279:vague",
+      "entryId": "legacy.sv.0279",
+      "conceptId": "legacy.sv.0279",
+      "displayWord": "SÅNG",
+      "acceptedAnswers": [
+        "SÅNG"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Melodi och text",
+      "next": "Den kan ha verser och en refräng som många lär sig att sjunga med i.",
+      "source": {
+        "ref": "work/qa-auto-clues-sv-02-20261216",
+        "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Melodi och text",
+          "next": "Någon nynnar först och sjunger sedan orden till samma melodi."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Melodi och text",
+          "next": "Någon nynnar först och sjunger sedan orden till samma melodi."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0287:direct",
+      "entryId": "legacy.sv.0287",
+      "conceptId": "legacy.sv.0287",
+      "displayWord": "ATLAS",
+      "acceptedAnswers": [
+        "ATLAS"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Bok med geografiska kartor",
+      "next": "En bok med kartor över länder, världsdelar och andra platser.",
+      "source": {
+        "ref": "work/qa-auto-clues-sv-02-20261216",
+        "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Bok med geografiska kartor",
+          "next": "En bok med kartor över olika delar av världen."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Bok med geografiska kartor",
+          "next": "En bok med kartor över olika delar av världen."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    },
+    {
+      "contentId": "legacy.sv.0287:vague",
+      "entryId": "legacy.sv.0287",
+      "conceptId": "legacy.sv.0287",
+      "displayWord": "ATLAS",
+      "acceptedAnswers": [
+        "ATLAS"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Visar världen",
+      "next": "Du bläddrar mellan kartor för att hitta var ett land, ett hav eller en stad ligger.",
+      "source": {
+        "ref": "work/qa-auto-clues-sv-02-20261216",
+        "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "blob": "17f06f52b81a4f29ba7b2ffcb4703dbdaab9aac6",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7786277515"
+      },
+      "alternatives": [
+        {
+          "pr": 730,
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "previous": "Visar världen",
+          "next": "Bläddra vidare från Norden till andra världsdelar utan att lämna stolen."
+        },
+        {
+          "pr": 733,
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "previous": "Visar världen",
+          "next": "Bläddra vidare från Norden till andra världsdelar utan att lämna stolen."
+        }
+      ],
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
+    }
+  ]
+}
