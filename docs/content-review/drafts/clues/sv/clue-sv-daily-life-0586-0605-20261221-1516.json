@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-DAILY-LIFE-0586-0605-20261221-1516",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": {
+    "ref": "main",
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+  },
+  "checkpointRange": {
+    "first": "legacy.sv.0586",
+    "last": "legacy.sv.0605"
+  },
+  "contentIds": [
+    "legacy.sv.0596:direct",
+    "legacy.sv.0598:direct",
+    "legacy.sv.0599:direct"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "builtCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "historicalEvidence": {
+    "searchedJournal": "https://github.com/JGrunander/blomkampen/issues/731",
+    "searchedComments": 1166,
+    "exactPriorAuthoredAlternativesForChangedIds": 0,
+    "relatedDependencyComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+    "protectedControlCase": "legacy.sv.0600",
+    "protectedControlEvidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7900375811",
+    "note": "Existing dependency-linked duplicates and the already closed GLASÖGON control case were reviewed but not changed."
+  },
+  "counts": {
+    "reviewedPairs": 20,
+    "weakPairs": 3,
+    "changedPairs": 3,
+    "changedFields": 3,
+    "changedDirect": 3,
+    "changedVague": 0,
+    "retainedPairs": 17,
+    "newEntries": 0
+  },
+  "retainedEntryIds": [
+    "legacy.sv.0586",
+    "legacy.sv.0587",
+    "legacy.sv.0588",
+    "legacy.sv.0589",
+    "legacy.sv.0590",
+    "legacy.sv.0591",
+    "legacy.sv.0592",
+    "legacy.sv.0593",
+    "legacy.sv.0594",
+    "legacy.sv.0595",
+    "legacy.sv.0597",
+    "legacy.sv.0600",
+    "legacy.sv.0601",
+    "legacy.sv.0602",
+    "legacy.sv.0603",
+    "legacy.sv.0604",
+    "legacy.sv.0605"
+  ],
+  "dependencyLinkedRetainedIds": [
+    {
+      "entryId": "legacy.sv.0586",
+      "related": [
+        "legacy.sv.0123",
+        "legacy.en.0588",
+        "legacy.sr.0587",
+        "extension.fr.sv.0586"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0587",
+      "related": [
+        "legacy.sv.0126",
+        "legacy.en.0589",
+        "legacy.sr.0588",
+        "extension.fr.sv.0587"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0589",
+      "related": [
+        "shared.extra.sunshine.sv"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0592",
+      "related": [
+        "legacy.sv.0128",
+        "extension.fr.sv.0592"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0602",
+      "related": [
+        "shared.expression.potato-gratin.sv"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0603",
+      "related": [
+        "legacy.sv.0583",
+        "extension.fr.sv.0603"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0604",
+      "related": [
+        "shared.expression.fruit-salad.sv"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0605",
+      "related": [
+        "shared.expression.tomato-soup.sv"
+      ]
+    }
+  ],
+  "parts": {
+    "textAndClue": "required-exact-delta-recorded",
+    "answer": "unchanged",
+    "workImage": "not-required-for-clue-only-revision",
+    "azureSpeech": "not-required-for-clue-only-revision",
+    "elevenLabsEffect": "not-required-for-clue-only-revision",
+    "design": "not-required-for-clue-only-revision"
+  },
+  "intendedIntegration": {
+    "adapter": "launch-clue-revisions",
+    "sourcePath": "content/source/launch-sv-clue-revisions.json",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "requirements": [
+      "Exact current-before values must still match.",
+      "Run truthful history validation.",
+      "Obtain exact owner activation approval.",
+      "Run typed clue validation and required project QA.",
+      "Register only through central Actions.",
+      "Verify all three IDs on both routes in the browser on the served Cloudflare version."
+    ]
+  },
+  "validation": {
+    "sourcePairsMatched": "20/20",
+    "builtPairsMatched": "20/20",
+    "previousValuesMatched": "3/3",
+    "competingExactAuthoredAlternativesFound": 0,
+    "projectQaRun": false,
+    "checkedAt": "2026-12-21T15:16:00+01:00"
+  },
+  "entries": [
+    {
+      "entryId": "legacy.sv.0596",
+      "conceptId": "legacy.variant.legacy.sv.0596",
+      "displayWord": "SJUKHUS",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En vårdinrättning där sjuka och skadade undersöks och behandlas.",
+      "next": "En stor plats där läkare och sjuksköterskor undersöker och tar hand om sjuka och skadade.",
+      "reviewNote": "Byter det svåra ordet vårdinrättning mot välkända personer och konkreta handlingar utan att säga svaret.",
+      "status": "newly-authored-draft"
+    },
+    {
+      "entryId": "legacy.sv.0598",
+      "conceptId": "legacy.variant.legacy.sv.0598",
+      "displayWord": "FLYGPLAN",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett luftfartyg med fasta vingar som kan transportera människor eller gods.",
+      "next": "Ett stort fordon med vingar som flyger och kan ta människor eller saker långt bort.",
+      "reviewNote": "Ersätter luftfartyg, fasta och transportera gods med barnvänliga konkreta ord.",
+      "status": "newly-authored-draft"
+    },
+    {
+      "entryId": "legacy.sv.0599",
+      "conceptId": "legacy.variant.legacy.sv.0599",
+      "displayWord": "SKOLVÄSKA",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En väska för böcker och andra saker till undervisningen.",
+      "next": "En väska där man kan bära böcker, pennor och andra saker till skolan.",
+      "reviewNote": "Ersätter det abstrakta ordet undervisningen med konkreta skolsaker och en tydlig användning.",
+      "status": "newly-authored-draft"
+    }
+  ],
+  "provenance": {
+    "kind": "new-editorial-draft-after-history-dedup",
+    "note": "Three direct Swedish clue improvements were authored only after exact source/build comparison and journal search. This file is storage-only, not owner approval, runtime source, pull request, release-queue entry or publication instruction."
+  }
+}
