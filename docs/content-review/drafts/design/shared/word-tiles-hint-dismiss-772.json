@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-21",
+  "id": "word-tiles-hint-dismiss-772",
+  "pr": 772,
+  "mapping": [
+    "A26"
+  ],
+  "activationApproved": false,
+  "approvalNote": "Product order recorded in #731; this evidence is not OWNER approval, release queue or runtime source.",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "sourceOrders": [
+    7805422849,
+    7805453863,
+    7802169232
+  ],
+  "sourceRef": "fix/sound-word-tiles-hint-dismiss-20261217",
+  "originalBase": "036d1b800416e3f50dc2175b5d72606d85a48388",
+  "head": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+  "files": [
+    {
+      "path": "e2e/svFiveSentenceActivation.spec.ts",
+      "before": "6fe2fd2c95928a41f5309241999d096b93426a8f",
+      "after": "63a02ca001daff00f31aee83b9fbd9fc336afeb2"
+    },
+    {
+      "path": "src/index.css",
+      "before": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+      "after": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a"
+    },
+    {
+      "path": "src/pages/SwedishSoundPlay.tsx",
+      "before": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+      "after": "f6478f910b21871a98ff27d4ae310c890e062815"
+    },
+    {
+      "path": "src/test/soundTapAnswerReveal.test.tsx",
+      "before": "9e81c40ae98bd6d9003ce2c37be9f83567af5bbb",
+      "after": "f8aace889d1421a3d368d211c3f2d58219dbbda3"
+    }
+  ],
+  "acceptance": [
+    "Dynamic centered whole word tiles, no intra-word linebreaks, preserve #758 +40% label typography and verified syllable boundaries",
+    "Check long-word font fitting against the actual 17/12 order: current original uses horizontal scrolling inside exceptionally wide tile/segment; not accepted as a substitute for shrink-to-fit without verification.",
+    "Independent HintOffer dismissal without revealing or spending attempt, reset Next and restore Undo; confirm Undo behavior, 44px close hit target, actual Krabban gräver and long translations, both routes and relevant viewports."
+  ],
+  "qa": {
+    "priorRun": 50049964456,
+    "conclusion": "failure",
+    "required": "2 success",
+    "regression": "failure classification and enforcement; full-browser aggregate failed despite all four shards success",
+    "regressionJob": 154293911672,
+    "layoutRun": 50049964581,
+    "layoutConclusion": "success",
+    "currentBaseQA": "not run"
+  },
+  "dependsOn": [],
+  "dedup": "All four original before blobs match checked main. #759 shares index.css, but its original patch hunks near line 2327 onward differ from #772 hunks at 973 and 1748 onward; do not overwrite whole file; re-evaluate cascade and exact merge after #759/#748. #748 silhouette is a distinct offer; preserve one accounting per ID. #758 already merged; do not reapply typography.",
+  "media": {
+    "workImage": "not-needed",
+    "azure": "not-needed",
+    "elevenLabs": "not-needed"
+  },
+  "targetRoutes": [
+    "/",
+    "/dela/spraklekar",
+    "/dela/svenska/engelska"
+  ],
+  "status": "durable-original-candidate-delta-prepared-not-qa-approved",
+  "blockers": [
+    "WIP 3, no new QA or release candidate",
+    "exact current base/head QA with regression findings classification and product acceptance",
+    "central registration/promotion contract and production proof"
+  ],
+  "live": "unverified"
+}
