@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "packageId": "SOUNDPLAY-EN-LISTENING-CONTRAST-20261221-0546",
+  "rotation": "Svenska/Engelska",
+  "language": "en",
+  "locale": "en-GB",
+  "status": "source-only-proposed-corrections",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "sourceBlobs": {
+    "englishSoundPlay.ts": "8152aca1bcae5dd5ea20abdc72858318594afe3d",
+    "englishSoundPlayPictures.json": "658193b306c0b690234961d9b123e5994ac80183",
+    "englishPictureContrast.ts": "67775b665d704603aca490134ff0f5199c2e0f7d",
+    "englishMemoryPolicy.ts": "0584e40b58eb15d9886aca87479904a051fe8fcd",
+    "playableSoundRounds.ts": "0e9bc726055ed372cd884d88304465b395f0d2a8"
+  },
+  "scope": {
+    "from": 501,
+    "to": 550,
+    "sourceBaseReviewed": 50,
+    "sourceModeCounts": {
+      "first": 17,
+      "middle": 17,
+      "last": 16
+    },
+    "reconstructedSourceVariants": 3000,
+    "sourceGeneratorListeningCount": 2306,
+    "sourceAssertions": 362,
+    "baseAssertions": 350,
+    "correctionAssertions": 12,
+    "workstream": "sound-play",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "counterScope": "Playable runtime not measured; no activation."
+  },
+  "corrections": [
+    {
+      "contentId": "en/listening[524]",
+      "locale": "en-GB",
+      "status": "editorial-proposal-not-active",
+      "reason": "Film frames and a camera with flash are both photographic/film symbols; a familiar fruit increases distractor contrast for early listening memory. Target is unchanged. Actual child visual acceptance still required.",
+      "before": {
+        "id": "en/listening[524]",
+        "index": 524,
+        "mode": "last",
+        "question": "Which picture is named last? film frames. camera with flash. old key.",
+        "answer": "old key",
+        "sequence": [
+          "film frames",
+          "camera with flash",
+          "old key"
+        ],
+        "options": [
+          "old key",
+          "camera with flash",
+          "film frames"
+        ],
+        "position": 2,
+        "answerOptionIndex": 0
+      },
+      "after": {
+        "id": "en/listening[524]",
+        "index": 524,
+        "mode": "last",
+        "question": "Which picture is named last? red apple. camera with flash. old key.",
+        "answer": "old key",
+        "sequence": [
+          "red apple",
+          "camera with flash",
+          "old key"
+        ],
+        "options": [
+          "old key",
+          "camera with flash",
+          "red apple"
+        ],
+        "position": 2,
+        "answerOptionIndex": 0
+      },
+      "existingPictureKeys": {
+        "red apple": "🍎",
+        "camera with flash": "📸",
+        "old key": "🗝"
+      },
+      "audioHandoff": {
+        "text": "Which picture is named last? red apple. camera with flash. old key.",
+        "voice": "en-GB-SoniaNeural",
+        "rate": "-35%",
+        "notBefore": "2026-12-22",
+        "dedupExistingClipFirst": true,
+        "approvedForSynthesis": false
+      }
+    },
+    {
+      "contentId": "en/listening[526]",
+      "locale": "en-GB",
+      "status": "spoken-alias-proposal-not-active",
+      "reason": "Use the common British label flip-flop for the existing toe-post sandal. Cambridge lists thong as US/Australian in this sense. Preserve stable internal answer key and existing image; no global source rename or regional change. Implementation needs verified display/spoken label adapter to avoid leaking old label into prompt, facit or audio.",
+      "reference": "https://dictionary.cambridge.org/dictionary/english/flip-flop",
+      "before": {
+        "id": "en/listening[526]",
+        "index": 526,
+        "mode": "middle",
+        "question": "Which picture is named in the middle? pouring liquid. thong sandal. coat.",
+        "answer": "thong sandal",
+        "sequence": [
+          "pouring liquid",
+          "thong sandal",
+          "coat"
+        ],
+        "options": [
+          "coat",
+          "thong sandal",
+          "pouring liquid"
+        ],
+        "position": 1,
+        "answerOptionIndex": 1
+      },
+      "after": {
+        "id": "en/listening[526]",
+        "index": 526,
+        "mode": "middle",
+        "question": "Which picture is named in the middle? pouring liquid. flip-flop. coat.",
+        "answer": "thong sandal",
+        "sequence": [
+          "pouring liquid",
+          "thong sandal",
+          "coat"
+        ],
+        "options": [
+          "coat",
+          "thong sandal",
+          "pouring liquid"
+        ],
+        "position": 1,
+        "answerOptionIndex": 1,
+        "spokenLabel": "flip-flop",
+        "stablePictureAndAnswerKey": "thong sandal",
+        "spokenSequence": [
+          "pouring liquid",
+          "flip-flop",
+          "coat"
+        ]
+      },
+      "existingPictureKeys": {
+        "pouring liquid": "🫗",
+        "thong sandal": "🩴",
+        "coat": "🧥"
+      },
+      "audioHandoff": {
+        "text": "Which picture is named in the middle? pouring liquid. flip-flop. coat.",
+        "voice": "en-GB-SoniaNeural",
+        "rate": "-35%",
+        "notBefore": "2026-12-22",
+        "dedupExistingClipFirst": true,
+        "approvedForSynthesis": false
+      }
+    }
+  ],
+  "lexicalHolds": [
+    {
+      "id": "en/listening[501]",
+      "label": "fish cake with swirl",
+      "reason": "Culturally specific food; verify picture and spoken label, not a deletion."
+    },
+    {
+      "id": "en/listening[505]",
+      "label": "supervillain / man tipping hand",
+      "reason": "Check actual illustrations for distinguishability; no replacement assumed."
+    },
+    {
+      "id": "en/listening[510]",
+      "label": "flower playing cards",
+      "reason": "Specific culturally rooted card type; verify child recognition without cultural exclusion."
+    },
+    {
+      "id": "en/listening[532]",
+      "label": "alembic",
+      "reason": "Specialist instrument; check age-appropriate spoken label and exact image, no arbitrary relabel."
+    },
+    {
+      "id": "en/listening[539]",
+      "label": "mate",
+      "reason": "Drink sense; check actual image and en-GB pronunciation, not English word mate meaning friend."
+    }
+  ],
+  "reviewedIds": [
+    "en/listening[501]",
+    "en/listening[502]",
+    "en/listening[503]",
+    "en/listening[504]",
+    "en/listening[505]",
+    "en/listening[506]",
+    "en/listening[507]",
+    "en/listening[508]",
+    "en/listening[509]",
+    "en/listening[510]",
+    "en/listening[511]",
+    "en/listening[512]",
+    "en/listening[513]",
+    "en/listening[514]",
+    "en/listening[515]",
+    "en/listening[516]",
+    "en/listening[517]",
+    "en/listening[518]",
+    "en/listening[519]",
+    "en/listening[520]",
+    "en/listening[521]",
+    "en/listening[522]",
+    "en/listening[523]",
+    "en/listening[524]",
+    "en/listening[525]",
+    "en/listening[526]",
+    "en/listening[527]",
+    "en/listening[528]",
+    "en/listening[529]",
+    "en/listening[530]",
+    "en/listening[531]",
+    "en/listening[532]",
+    "en/listening[533]",
+    "en/listening[534]",
+    "en/listening[535]",
+    "en/listening[536]",
+    "en/listening[537]",
+    "en/listening[538]",
+    "en/listening[539]",
+    "en/listening[540]",
+    "en/listening[541]",
+    "en/listening[542]",
+    "en/listening[543]",
+    "en/listening[544]",
+    "en/listening[545]",
+    "en/listening[546]",
+    "en/listening[547]",
+    "en/listening[548]",
+    "en/listening[549]",
+    "en/listening[550]"
+  ],
+  "next": {
+    "id": "en/listening[551]",
+    "sequence": [
+      "six-thirty",
+      "pound banknote",
+      "burrito"
+    ]
+  },
+  "mediaFiles": 0,
+  "mediaCost": 0,
+  "actualAudio": false,
+  "visualAcceptance": false,
+  "browser": false,
+  "physicalIPad": false,
+  "projectQA": false
+}
