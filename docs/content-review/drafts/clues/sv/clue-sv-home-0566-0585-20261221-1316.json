@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-HOME-0566-0585-20261221-1316",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": {
+    "ref": "main",
+    "commit": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e"
+  },
+  "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+  "contentIds": [
+    "legacy.sv.0566:vague",
+    "legacy.sv.0567:direct",
+    "legacy.sv.0567:vague",
+    "legacy.sv.0570:direct",
+    "legacy.sv.0571:direct",
+    "legacy.sv.0572:direct",
+    "legacy.sv.0572:vague",
+    "legacy.sv.0574:direct",
+    "legacy.sv.0575:vague",
+    "legacy.sv.0576:direct",
+    "legacy.sv.0576:vague",
+    "legacy.sv.0577:direct",
+    "legacy.sv.0579:direct",
+    "legacy.sv.0580:direct",
+    "legacy.sv.0581:direct",
+    "legacy.sv.0583:direct",
+    "legacy.sv.0584:direct"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "builtCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "intendedIntegration": {
+    "adapter": "launch-clue-revisions",
+    "sourcePath": "content/source/launch-sv-clue-revisions.json",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "requirements": [
+      "Exact current-before values must still match.",
+      "Resolve recorded dependency coordination for legacy.sv.0581 and legacy.sv.0583.",
+      "Run truthful history validation.",
+      "Obtain exact owner activation approval.",
+      "Run required content QA and central registration.",
+      "Verify both routes in the browser on the served Cloudflare version."
+    ]
+  },
+  "counts": {
+    "reviewedPairs": 20,
+    "changedPairs": 14,
+    "changedFields": 17,
+    "changedDirect": 12,
+    "changedVague": 5,
+    "retainedPairs": 6,
+    "newEntries": 0
+  },
+  "retainedEntryIds": [
+    "legacy.sv.0568",
+    "legacy.sv.0569",
+    "legacy.sv.0573",
+    "legacy.sv.0578",
+    "legacy.sv.0582",
+    "legacy.sv.0585"
+  ],
+  "dependencies": [
+    {
+      "contentId": "legacy.sv.0581:direct",
+      "relatedEntryIds": [
+        "legacy.en.0640",
+        "extension.fr.en.0640"
+      ],
+      "status": "coordination-required"
+    },
+    {
+      "contentId": "legacy.sv.0583:direct",
+      "relatedEntryIds": [
+        "legacy.sv.0603",
+        "extension.fr.sv.0603"
+      ],
+      "status": "coordination-required"
+    }
+  ],
+  "provenance": {
+    "kind": "recovered-authored-delta",
+    "authoredAt": "2026-12-13",
+    "recoveredAt": "2026-12-21T13:16:00+01:00",
+    "note": "The exact earlier authored rows were recovered without rewriting. All 17 previous values still match both the current source and built catalog. This file is storage-only, not an approval, runtime source, pull request, release queue entry, or publication instruction."
+  },
+  "validation": {
+    "sourcePairsMatched": "20/20",
+    "builtPairsMatched": "20/20",
+    "previousValuesMatched": "17/17",
+    "competingNewerAuthoredAlternativesFound": 0,
+    "projectQaRun": false
+  },
+  "entries": [
+    {
+      "entryId": "legacy.sv.0566",
+      "conceptId": "subject.home.window",
+      "displayWord": "FÖNSTER",
+      "level": "easy",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Släpper in dagsljus men kan hålla regnet ute när det är stängt.",
+      "next": "Från rummet kan du titta ut och se vad som händer på gatan.",
+      "reviewNote": "Mer konkret vardagssituation utan att nämna svaret.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0567",
+      "conceptId": "subject.home.roof",
+      "displayWord": "TAK",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Den översta delen av huset som täcker det och skyddar mot regn.",
+      "next": "Den del högst upp på huset som skyddar rummen mot regn och snö.",
+      "reviewNote": "Tydligare funktion och naturligare svenska.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0567",
+      "conceptId": "subject.home.roof",
+      "displayWord": "TAK",
+      "level": "easy",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Om det börjar läcka här kan regndroppar nå vinden trots att alla fönster är stängda.",
+      "next": "Om det läcker här kan det droppa ned i ett rum fast alla fönster är stängda.",
+      "reviewNote": "Barnnära följd av läckage och mindre ovanligt ordval.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0570",
+      "conceptId": "subject.home.fridge",
+      "displayWord": "KYLSKÅP",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Håller maten kall",
+      "next": "Ett kallt skåp där mat förvaras så att den håller längre.",
+      "reviewNote": "Hel mening som förklarar både plats och funktion.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0571",
+      "conceptId": "subject.home.stove",
+      "displayWord": "SPIS",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Man lagar mat på den",
+      "next": "Något i köket med plattor som värmer kastruller och stekpannor.",
+      "reviewNote": "Mer konkret utan att säga ordet.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0572",
+      "conceptId": "subject.home.kitchen-sink",
+      "displayWord": "DISKHO",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ho i köket där man sköljer och diskar.",
+      "next": "En skål av metall eller annat hårt material som sitter i köksbänken. Där kan man diska.",
+      "reviewNote": "Förklarar föremålet med bekanta ord.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0572",
+      "conceptId": "subject.home.kitchen-sink",
+      "displayWord": "DISKHO",
+      "level": "easy",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Efter maten hamnar glasen ofta här och vattnet försvinner genom ett silförsett hål.",
+      "next": "Efter maten hamnar glasen här och vattnet rinner ned genom hålet i botten.",
+      "reviewNote": "Tar bort det svåra ordet silförsett men behåller vagheten.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0574",
+      "conceptId": "subject.home.rug",
+      "displayWord": "MATTA",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Vävd eller knuten textil som läggs på golvet.",
+      "next": "Ett stycke tyg eller annat mjukt material som läggs på golvet.",
+      "reviewNote": "Barnvänligare ordval.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0575",
+      "conceptId": "subject.home.bookshelf",
+      "displayWord": "BOKHYLLA",
+      "level": "easy",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "För att hitta nästa berättelse låter du blicken vandra längs ryggarna som står tätt tillsammans.",
+      "next": "För att hitta nästa berättelse läser du titlarna på en rad böcker som står sida vid sida.",
+      "reviewNote": "Tydligare situation utan att avslöja svaret.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0576",
+      "conceptId": "subject.home.balcony",
+      "displayWord": "BALKONG",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En plattform med räcke utanför en byggnad, vanligen på en övre våning.",
+      "next": "En liten yta utanför en övre våning där man kan stå. Ett räcke hindrar en från att falla.",
+      "reviewNote": "Konkret beskrivning med enklare ord.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0576",
+      "conceptId": "subject.home.balcony",
+      "displayWord": "BALKONG",
+      "level": "hard",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Du kan se gatan nedanför utan att lämna din våning, men räcket får du hålla dig innanför.",
+      "next": "Här kan du se gatan långt nedanför utan att gå ut genom porten.",
+      "reviewNote": "Naturligare och fortsatt indirekt.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0577",
+      "conceptId": "subject.home.basement",
+      "displayWord": "KÄLLARE",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Rum under marknivå i huset",
+      "next": "Ett rum eller en våning som ligger helt eller delvis under marken.",
+      "reviewNote": "Korrekt och fullständig definition.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0579",
+      "conceptId": "subject.home.veranda",
+      "displayWord": "VERANDA",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Uteplats med tak längs husets vägg.",
+      "next": "En uteplats intill husets vägg som har tak.",
+      "reviewNote": "Naturligare formulering.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0580",
+      "conceptId": "subject.home.chimney",
+      "displayWord": "SKORSTEN",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Rök går ut genom den",
+      "next": "Ett rör eller en kanal där rök från en eldstad kan gå ut ovanför huset.",
+      "reviewNote": "Förklarar form, funktion och placering.",
+      "status": "authored-recovered"
+    },
+    {
+      "entryId": "legacy.sv.0581",
+      "conceptId": "subject.home.mailbox",
+      "displayWord": "BREVLÅDA",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Där posten landar",
+      "next": "En låda med en öppning där någon kan lämna post till den som bor i huset.",
+      "reviewNote": "Konkret funktion; kräver samordning med registrerade engelska/franska motsvarigheter.",
+      "status": "coordination-required"
+    },
+    {
+      "entryId": "legacy.sv.0583",
+      "conceptId": "subject.home.laundry-room",
+      "displayWord": "TVÄTTSTUGA",
+      "level": "hard",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Rum med utrustning för att tvätta kläder.",
+      "next": "Ett rum med maskiner där man tvättar kläder.",
+      "reviewNote": "Enklare och mer konkret; kräver samordning med registrerad svensk/fransk motsvarighet.",
+      "status": "coordination-required"
+    },
+    {
+      "entryId": "legacy.sv.0584",
+      "conceptId": "subject.home.deck",
+      "displayWord": "ALTAN",
+      "level": "easy",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Öppen plattform av trä intill huset.",
+      "next": "En uteplats av trä som ligger intill huset och ofta är lite upphöjd.",
+      "reviewNote": "Barnvänligare beskrivning med särskiljande egenskap.",
+      "status": "authored-recovered"
+    }
+  ]
+}
