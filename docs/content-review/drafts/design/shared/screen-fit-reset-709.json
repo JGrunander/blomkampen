@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "packageId": "UI-SCREEN-FIT-RESET-709",
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "status": "draft-context-checked",
+  "activationApproved": false,
+  "order": "https://github.com/JGrunander/blomkampen/issues/709",
+  "checklistId": "A23",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "dependencies": [
+    "A29/UI-SPRAKLEKAR-RESPONSIVE-CENTER-20261217",
+    "coordinate #759 existing candidate 8c4862b4b426e255cd01ae39ff0fd587581c7a9e"
+  ],
+  "diagnosis": "enableAutoView only sets boolean and clears input; repeated auto clicks do not invalidate the fit hook's retained envelope or request a fresh measure. This is a static code finding, not confirmed browser root cause.",
+  "files": [
+    {
+      "path": "src/components/HangmanGame.tsx",
+      "edits": [
+        {
+          "before": "  const [zoomInput, setZoomInput] = useState<string | null>(null);",
+          "after": "  const [zoomInput, setZoomInput] = useState<string | null>(null);\n  const [fitRevision, setFitRevision] = useState(0);"
+        },
+        {
+          "before": "  const enableAutoView = () => {\n    setZoomInput(null);\n    if (separateSoundScale) setSoundAuto(true);\n    else setViewAuto(true);\n  };",
+          "after": "  const enableAutoView = () => {\n    setZoomInput(null);\n    if (separateSoundScale) { setSoundPlayScale(100); setSoundAuto(true); }\n    else { setViewScale(90); setViewAuto(true); }\n    setFitRevision(revision => revision + 1);\n  };"
+        },
+        {
+          "before": "  const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${fitLayout}:${language}`, soundPlay ? \"sound\" : \"word\");",
+          "after": "  const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${fitLayout}:${language}`, soundPlay ? \"sound\" : \"word\", fitRevision);"
+        },
+        {
+          "before": "                onClick={() => { resetSizeMenuTimeout(); enableAutoView(); }}",
+          "after": "                onClick={() => { dismissSizeSettings(); enableAutoView(); }}"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+          "blob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3"
+        },
+        {
+          "ref": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+          "blob": "101660e3205f3070c2968da160e74e30f15d075b"
+        }
+      ]
+    },
+    {
+      "path": "src/hooks/useGameScreenFit.ts",
+      "edits": [
+        {
+          "before": "  profile: \"word\" | \"sound\" = \"word\",\n): ScreenFit {",
+          "after": "  profile: \"word\" | \"sound\" = \"word\",\n  fitRevision = 0,\n): ScreenFit {"
+        },
+        {
+          "before": "  }, [content, frame, layoutKey, profile]);",
+          "after": "  }, [content, frame, layoutKey, profile, fitRevision]);"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+          "blob": "f897b88ae8d475b3a85e2c31adbabcff101ef888"
+        },
+        {
+          "ref": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+          "blob": "f897b88ae8d475b3a85e2c31adbabcff101ef888"
+        }
+      ]
+    },
+    {
+      "path": "src/test/gameScreenFit.test.tsx",
+      "edits": [
+        {
+          "before": "  it('starts a fresh fit profile when the exercise mode changes', () => {",
+          "after": "  it('explicit fit resets the retained height even without a viewport or exercise change', () => {\n    const fixture = setup(1920, 1080, 950);\n    const { result, rerender } = renderHook(({ revision }) => useGameScreenFit(fixture.refs.frame, fixture.refs.content, 'word:sv', 'word', revision), { initialProps: { revision: 0 } });\n    const previous = result.current.autoScale;\n    fixture.geometry.contentHeight = 500;\n    rerender({ revision: 1 });\n    expect(result.current.autoScale).toBeGreaterThan(previous);\n    fixture.geometry.contentHeight = 950;\n    rerender({ revision: 2 });\n    expect(result.current.autoScale).toBe(previous);\n  });\n  it('starts a fresh fit profile when the exercise mode changes', () => {"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+          "blob": "35843059668c549c59431e183d9c5ed203ede6d3"
+        },
+        {
+          "ref": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+          "blob": "35843059668c549c59431e183d9c5ed203ede6d3"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "uniqueExactReplacementContexts": 7,
+    "checkedRefs": [
+      "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "8c4862b4b426e255cd01ae39ff0fd587581c7a9e"
+    ],
+    "runtimeTestsExecuted": false,
+    "notes": "All seven replacement contexts matched exactly once on each ref. New hook regression is authored, not run. No native pinch zoom override. No source code materialized, no activation."
+  },
+  "remaining": [
+    "Verify actual visualViewport and panel exit timing on mobile; check internal shell scroll offset after manual zoom, reset only app-owned displacement if measured necessary; preserve native zoom and keyboard/row preferences.",
+    "Run targeted unit and actual UI regression for manual to auto and repeated auto clicks, unchanged viewport, correct game state and no extra guess.",
+    "Check both game surfaces sv/en, relevant categories, portrait/landscape, fullscreen, physical Safari/Chrome and Messenger where possible.",
+    "Coordinate with #759 and A29 without whole-file overwrite; exact owner approval, WIP release, typad central #793 handoff, full QA and live proof."
+  ],
+  "media": {
+    "image": "not needed",
+    "azure": "not needed",
+    "elevenLabs": "not needed",
+    "text": "no new content"
+  },
+  "routes": [
+    "/",
+    "/dela/alla-ord",
+    "/dela/spraklekar"
+  ],
+  "cost": 0
+}
