@@ -1,0 +1,155 @@
+{
+  "schema": "source-review-draft",
+  "packageId": "SOUNDPLAY-ES-ORAL-20261221-0646",
+  "rotation": "Alla språk",
+  "language": "es",
+  "locale": "es-ES",
+  "base": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+  "workstream": "sound-play",
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "baseTasks": null,
+  "variants": null,
+  "counterScope": "Runtime not measured. Five authored source drafts; not imported or playable.",
+  "sourceBlobs": {
+    "src/content/spanishOralChallenges.ts": "151377b02a704dbca6606641a48c8d3e55c783a7",
+    "src/content/soundPlay/es.json": "f812702fab512cd95cbe0179ddc284cb2a654a65"
+  },
+  "phonologyReferences": [
+    "https://temporalweb.asale.org/ortograf%C3%ADa/los-fonemas-conson%C3%A1nticos",
+    "https://temporalweb.asale.org/ortograf%C3%ADa/representaci%C3%B3n-gr%C3%A1fica-de-los-fonemas-ch-d-f-l-ll-m-n-%C3%B1-p-r-t",
+    "https://www.fundeu.es/recomendacion/bvw-pronunciacion/"
+  ],
+  "notes": [
+    "Initial phonemes, not merely written letters: vaca and biberón both begin with /b/. Present each word with clear pause; actual es-ES audio and native speaker review required.",
+    "No new media requested; bank keys are provisional existing images, not proof of actual visual acceptance.",
+    "All five are source-only. No history or runtime mutation before mandatory history and project QA."
+  ],
+  "acceptance": {
+    "isolatedSourceAssertions": 57,
+    "nativeSpeaker": false,
+    "auditory": false,
+    "visual": false,
+    "projectQA": false,
+    "browser": false,
+    "iPad": false,
+    "mediaProduced": 0,
+    "live": false
+  },
+  "handoff": {
+    "audio": "es-ES full prompt and whole words; deduplicate existing audio before authorized GitHub handoff no earlier than 2026-12-22; voice and cost not approved by this draft.",
+    "image": "Reuse listed source picture keys; Work verifies actual motifs; no new images requested."
+  },
+  "drafts": [
+    {
+      "id": "es-odd-onset-017",
+      "mode": "oddOnset",
+      "options": [
+        "dado",
+        "diente",
+        "fresa"
+      ],
+      "answer": "fresa",
+      "initialPhonemes": [
+        "/d/",
+        "/d/",
+        "/f/"
+      ],
+      "prompt": "Escucha las palabras: Dado … Diente … Fresa. ¿Qué palabra empieza con un sonido diferente?",
+      "explanation": "Dado y diente empiezan con el sonido /d/. Fresa empieza con /f/.",
+      "existingPictureKeys": {
+        "dado": "🎲",
+        "diente": "🦷",
+        "fresa": "🍓"
+      }
+    },
+    {
+      "id": "es-odd-onset-018",
+      "mode": "oddOnset",
+      "options": [
+        "mango",
+        "mapa",
+        "tren"
+      ],
+      "answer": "tren",
+      "initialPhonemes": [
+        "/m/",
+        "/m/",
+        "/t/"
+      ],
+      "prompt": "Escucha las palabras: Mango … Mapa … Tren. ¿Qué palabra empieza con un sonido diferente?",
+      "explanation": "Mango y mapa empiezan con el sonido /m/. Tren empieza con /t/.",
+      "existingPictureKeys": {
+        "mango": "🥭",
+        "mapa": "🗺️",
+        "tren": "🚆"
+      }
+    },
+    {
+      "id": "es-odd-onset-019",
+      "mode": "oddOnset",
+      "options": [
+        "nube",
+        "nudo",
+        "pera"
+      ],
+      "answer": "pera",
+      "initialPhonemes": [
+        "/n/",
+        "/n/",
+        "/p/"
+      ],
+      "prompt": "Escucha las palabras: Nube … Nudo … Pera. ¿Qué palabra empieza con un sonido diferente?",
+      "explanation": "Nube y nudo empiezan con el sonido /n/. Pera empieza con /p/.",
+      "existingPictureKeys": {
+        "nube": "☁",
+        "nudo": "🪢",
+        "pera": "🍐"
+      }
+    },
+    {
+      "id": "es-odd-onset-020",
+      "mode": "oddOnset",
+      "options": [
+        "vaca",
+        "biberón",
+        "lápiz"
+      ],
+      "answer": "lápiz",
+      "initialPhonemes": [
+        "/b/",
+        "/b/",
+        "/l/"
+      ],
+      "prompt": "Escucha las palabras: Vaca … Biberón … Lápiz. ¿Qué palabra empieza con un sonido diferente?",
+      "explanation": "Vaca y biberón empiezan con el sonido /b/. Lápiz empieza con /l/.",
+      "existingPictureKeys": {
+        "vaca": "🐄",
+        "biberón": "🍼",
+        "lápiz": "✏"
+      }
+    },
+    {
+      "id": "es-odd-onset-021",
+      "mode": "oddOnset",
+      "options": [
+        "tigre",
+        "tetera",
+        "mono"
+      ],
+      "answer": "mono",
+      "initialPhonemes": [
+        "/t/",
+        "/t/",
+        "/m/"
+      ],
+      "prompt": "Escucha las palabras: Tigre … Tetera … Mono. ¿Qué palabra empieza con un sonido diferente?",
+      "explanation": "Tigre y tetera empiezan con el sonido /t/. Mono empieza con /m/.",
+      "existingPictureKeys": {
+        "tigre": "🐅",
+        "tetera": "🫖",
+        "mono": "🐒"
+      }
+    }
+  ]
+}
