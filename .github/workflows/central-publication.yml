@@ -1,5 +1,6 @@
 name: Central publication (read-only trial)
 on:
+  workflow_dispatch:
   push:
     branches:
       - test/central-publication-20261213
