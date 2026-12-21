@@ -217,7 +217,9 @@ for (const lang of ["sv", "en"] as const) {
       const overlay=page.locator("[data-game-settings-overlay]");
       await overlay.getByRole("button",{name:lang==="sv"?"Om spelet":"About the game",exact:true}).click();
       const teacherRead=overlay.getByRole("button",{name:(lang==="sv"?"Läs ":"Read ")+teacherText(lang,"title"),exact:true});
-      await expect(teacherRead).toHaveCount(shared?0:1);
+      // Both routes are full editions; only a specific pupil assignment hides teacher controls.
+      // Actual recipient QR/link exclusions remain covered by startChoice.spec.ts.
+      await expect(teacherRead).toHaveCount(1);
       await overlay.locator('[data-guide-index="3"]').click();
       const dialog=page.getByRole("dialog",{name:lang==="sv"?"Om Språklekar":"About Language Play"});
       await expect(dialog).toHaveAttribute("lang",lang);
