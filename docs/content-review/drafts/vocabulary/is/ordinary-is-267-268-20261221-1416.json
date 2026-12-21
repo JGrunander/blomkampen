@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "VOCABULARY-IS-ORDINARY-267-268-20261221-1416",
+  "category": "vocabulary",
+  "contentKinds": [
+    "vocabulary",
+    "grammar-completion"
+  ],
+  "language": "is",
+  "clueLocales": [
+    "sv",
+    "en",
+    "sr",
+    "de",
+    "es",
+    "zh-Hans",
+    "ja",
+    "ko",
+    "fr",
+    "fi",
+    "nb",
+    "da",
+    "is"
+  ],
+  "mode": "alla-ord",
+  "owner": ":16",
+  "rotation": "Alla språk",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "originalCandidate": {
+    "pullRequest": 174,
+    "branch": "draft/ordinary-is-active-travel-267-268-20261124-1216",
+    "commit": "0a41687e5bc79855ecbad85d834cc3830b31f218",
+    "parent": "3d9188625a6f894d4bd6de7692232d178925f99f",
+    "tree": "ec25f8803ef49c4fbc8faa8ba73448a2692ede43"
+  },
+  "originalJournal": "https://github.com/JGrunander/blomkampen/pull/174",
+  "previousCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7910274094",
+  "workstream": {
+    "path": "docs/content-review/current-workstream.json",
+    "blob": "733299b1c51721fcf7a239947bbd24a0606ddd9b"
+  },
+  "contentIds": [
+    "is.ordinary.267.01",
+    "is.ordinary.267.02",
+    "is.ordinary.267.03",
+    "is.ordinary.267.04",
+    "is.ordinary.268.01",
+    "is.ordinary.268.02",
+    "is.ordinary.268.03"
+  ],
+  "sources": [
+    {
+      "path": "content/source/icelandic-267.json",
+      "blob": "b3c6b70b54a73dd4e30da963006ec43371be8774",
+      "bytes": 18199
+    },
+    {
+      "path": "content/source/icelandic-268.json",
+      "blob": "b41228650dd2cefe65b51698f4aa486116fdcf4f",
+      "bytes": 10223
+    },
+    {
+      "path": "docs/content-review/icelandic-267.md",
+      "blob": "cea3da9a747c869209433d376bba2b22629ca963",
+      "bytes": 1335
+    },
+    {
+      "path": "docs/content-review/icelandic-268.md",
+      "blob": "797e454e1e1e4cb3d9c8296dd62892c5f1b7e3b4",
+      "bytes": 1001
+    },
+    {
+      "path": "scripts/icelandic-267.test.cjs",
+      "blob": "afb801d83f149b50c125cde04ea9bbb67597cc5a",
+      "bytes": 4627
+    },
+    {
+      "path": "scripts/icelandic-268.test.cjs",
+      "blob": "4854dd9ea2bb4f69c068a577704cdf8fe3f2898c",
+      "bytes": 4438
+    }
+  ],
+  "counts": {
+    "newVocabularyEntries": 4,
+    "newGrammarEntries": 3,
+    "reviewedPairs": 91,
+    "directPairs": 45,
+    "vaguePairs": 46,
+    "publishedEntries": 0
+  },
+  "currentMainEvidence": {
+    "checkedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "source267Present": false,
+    "source268Present": false,
+    "matchingEntryIds": 0,
+    "matchingConceptIds": 0,
+    "matchingDisplayAnswers": 0,
+    "builtRuntimeIds": 0,
+    "method": "Exact repository code search for all seven entry IDs, seven concept IDs and seven display answers, plus current content/source directory inventory."
+  },
+  "dependencies": {
+    "declaredBy267": [
+      "icelandic255",
+      "icelandic256",
+      "icelandic257",
+      "icelandic258",
+      "icelandic259",
+      "icelandic260",
+      "icelandic261",
+      "icelandic262",
+      "icelandic263",
+      "icelandic264",
+      "icelandic265",
+      "icelandic266"
+    ],
+    "packageInternal": [
+      "icelandic267 -> icelandic268"
+    ],
+    "currentMainSourcePresent": [
+      "icelandic255",
+      "icelandic256",
+      "icelandic257",
+      "icelandic258",
+      "icelandic259",
+      "icelandic260"
+    ],
+    "durableDraftOnly": [
+      {
+        "ids": [
+          "icelandic265",
+          "icelandic266"
+        ],
+        "ref": "drafts/vocabulary/is/ordinary-is-265-266-20261221-1216",
+        "head": "d52d0641efac3d5f14d99afd4ac31e20c50926ec"
+      }
+    ],
+    "absentFromCurrentMainSource": [
+      "icelandic261",
+      "icelandic262",
+      "icelandic263",
+      "icelandic264",
+      "icelandic265",
+      "icelandic266",
+      "icelandic267",
+      "icelandic268"
+    ],
+    "note": "Do not activate until all predecessor blocks have exact current-source mapping and integration evidence. Presence of 255-260 source files is not claimed as live verification."
+  },
+  "intendedIntegration": {
+    "adapterStatus": "typed-vocabulary-adapter-not-yet-available-in-793",
+    "candidateSourcePaths": [
+      "content/source/icelandic-267.json",
+      "content/source/icelandic-268.json"
+    ],
+    "generatedRuntimePath": "src/content/published.json",
+    "generatedRuntimeIsNotPrimarySource": true,
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "requires": [
+      "exact-owner-approval",
+      "fresh-deduplication-and-current-source-mapping",
+      "dependency-resolution-261-266",
+      "independent-native-icelandic-language-acceptance",
+      "typed-vocabulary-and-grammar-validation",
+      "history-validation",
+      "controlled-content-build",
+      "project-QA",
+      "central-registration",
+      "actual-entry-answer-and-clue-browser-proof"
+    ]
+  },
+  "verification": {
+    "originalCandidateSourceTests": "25/25 reported pass in PR #174; not rerun in this storage pass",
+    "originalNegativeMutations": "16 reported rejected",
+    "originalPreview": "Cloudflare preview build/deployment reported success for original commit, but sources are explicitly inactive and this is not runtime proof",
+    "independentNativeAcceptance": false,
+    "fullDictionarySenseAcceptance": false,
+    "currentMainDedup": "0/7 entry IDs, 0/7 concept IDs, 0/7 display answers",
+    "projectQaRun": false,
+    "checkedAt": "2026-12-21T14:16:00+01:00"
+  },
+  "entries": [
+    {
+      "contentId": "is.ordinary.267.01",
+      "conceptId": "ordinary.common.cycle-path",
+      "sourceEntryId": null,
+      "displayWord": "HJÓLASTÍGUR",
+      "operation": "add",
+      "previous": null,
+      "exerciseType": "vocabulary",
+      "grammaticalNumber": "singular",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-267.json"
+    },
+    {
+      "contentId": "is.ordinary.267.02",
+      "conceptId": "ordinary.common.pedestrian-street",
+      "sourceEntryId": null,
+      "displayWord": "GÖNGUGATA",
+      "operation": "add",
+      "previous": null,
+      "exerciseType": "vocabulary",
+      "grammaticalNumber": "singular",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-267.json"
+    },
+    {
+      "contentId": "is.ordinary.267.03",
+      "conceptId": "ordinary.common.traffic-island",
+      "sourceEntryId": null,
+      "displayWord": "UMFERÐAREYJA",
+      "operation": "add",
+      "previous": null,
+      "exerciseType": "vocabulary",
+      "grammaticalNumber": "singular",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-267.json"
+    },
+    {
+      "contentId": "is.ordinary.267.04",
+      "conceptId": "ordinary.common.bicycle-rack",
+      "sourceEntryId": null,
+      "displayWord": "HJÓLASTANDUR",
+      "operation": "add",
+      "previous": null,
+      "exerciseType": "vocabulary",
+      "grammaticalNumber": "singular",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-267.json"
+    },
+    {
+      "contentId": "is.ordinary.268.01",
+      "conceptId": "ordinary.grammar.plural.pedestrian-street",
+      "sourceEntryId": "is.ordinary.267.02",
+      "displayWord": "GÖNGUGÖTUR",
+      "operation": "add",
+      "previous": null,
+      "exerciseType": "grammar-completion",
+      "grammaticalNumber": "plural",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-268.json"
+    },
+    {
+      "contentId": "is.ordinary.268.02",
+      "conceptId": "ordinary.grammar.plural.traffic-island",
+      "sourceEntryId": "is.ordinary.267.03",
+      "displayWord": "UMFERÐAREYJAR",
+      "operation": "add",
+      "previous": null,
+      "exerciseType": "grammar-completion",
+      "grammaticalNumber": "plural",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-268.json"
+    },
+    {
+      "contentId": "is.ordinary.268.03",
+      "conceptId": "ordinary.grammar.plural.bicycle-rack",
+      "sourceEntryId": "is.ordinary.267.04",
+      "displayWord": "HJÓLASTANDAR",
+      "operation": "add",
+      "previous": null,
+      "exerciseType": "grammar-completion",
+      "grammaticalNumber": "plural",
+      "level": "hard",
+      "sourcePath": "content/source/icelandic-268.json"
+    }
+  ],
+  "provenance": "Recovered without rewriting from PR #174. This categorized manifest points to the exact original blobs and records current-main deduplication. It is storage only, not owner approval, runtime activation, QA dispatch, release-queue registration or publication."
+}
