@@ -77,6 +77,7 @@ describe('actual game size settings', () => {
     localStorage.setItem('blomkampen.hideSizeText', '1');
     game();
     expect(screen.queryByRole('checkbox', { name: 'Visa inte denna text igen' })).not.toBeInTheDocument();
+    expect(menu()).toBeVisible();
     await act(async () => { await vi.advanceTimersByTimeAsync(800); });
     expect(menu()).toBeVisible();
     openZoom();

@@ -25,6 +25,9 @@ type BeginnerSoundPlayProps = {
   flowerType?: FlowerType;
   potType?: PotType;
   muted?: boolean;
+  initialLevel?: BeginnerLevel;
+  lockLevel?: boolean;
+  onLevelChange?: (level:BeginnerLevel)=>void;
 };
 
 export default function BeginnerSoundPlay(props: BeginnerSoundPlayProps) {
@@ -38,11 +41,15 @@ function BeginnerSoundPlaySession({
   flowerType,
   potType,
   muted,
+  initialLevel,
+  lockLevel,
+  onLevelChange,
 }: BeginnerSoundPlayProps) {
   const banks = language === "sv" ? reviewedSwedishBeginnerBanks : language === "en" ? reviewedEnglishBeginnerBanks : null;
   const availableLevels = banks ? activeBeginnerLevels(banks) : [];
-  const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
+  const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks,Math.random,initialLevel) : null);
   const level = session?.level ?? "easy";
+  useEffect(()=>{onLevelChange?.(level);},[level,onLevelChange]);
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
   const [guessHistory, setGuessHistory] = useState<string[]>([]);
   const playbackToken = useRef(0);
@@ -220,8 +227,8 @@ function BeginnerSoundPlaySession({
     <div className="beginner-hint hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-left text-xl font-black text-foreground sm:text-2xl">{title}</h2>
-        {availableLevels.length === 1 && <span className="text-sm font-bold">{levelLabels[level]}</span>}
-        {availableLevels.length > 1 && <div role="group" aria-label={english ? "Choose level" : "Välj nivå"} className="flex flex-wrap justify-center gap-1">
+        {(availableLevels.length === 1 || lockLevel) && <span className="text-sm font-bold">{levelLabels[level]}</span>}
+        {availableLevels.length > 1 && !lockLevel && <div role="group" aria-label={english ? "Choose level" : "Välj nivå"} className="flex flex-wrap justify-center gap-1">
           {availableLevels.map(value =>
             <button type="button" key={value} aria-pressed={level === value}
               className={"min-h-11 rounded-xl border-2 px-2.5 py-1 text-sm font-bold " +

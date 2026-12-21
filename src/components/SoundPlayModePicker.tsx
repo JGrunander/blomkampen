@@ -165,6 +165,12 @@ export function soundCategoryOptions(language: ContentLanguage): (SoundCategoryS
     .map(c => ({mode:c.mode,categoryId:c.id,label:c.label}));
   return [...options,...categories];
 }
+// The same runtime choices are accepted by shared assignments; never accept arbitrary URL mode or category IDs.
+export function soundShareOptions(language: ContentLanguage): SoundCategorySelection[] {
+  const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
+  const general = modes.filter(m=>m.value==="all"||m.value==="course").map(m=>({mode:m.value}));
+  return [...general,...soundCategoryOptions(language),...(beginnerWords[language]?.length===50?[{mode:"beginner" as const}]:[])];
+}
 // Skill explanations must follow the spoken language rather than letters on screen.
 export function soundPracticeDescription(language: ContentLanguage, mode: SoundPlayMode): string {
   const copy = details[mode];

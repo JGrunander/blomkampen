@@ -2,6 +2,8 @@ import {fireEvent, render, screen, cleanup} from '@testing-library/react';
 import {afterEach, expect, it, vi} from 'vitest';
 import {soundPlayDisplayName} from '@/content/soundPlayDisplayName';
 import GameCategorySelector from '@/components/GameCategorySelector';
+import {soundShareOptions} from '@/components/SoundPlayModePicker';
+import {sharedSoundSelection,soundShareUrl} from '@/utils/categorySharing';
 
 vi.mock('@/content/categoryMenu', async importOriginal => {
  const actual = await importOriginal<typeof import('@/content/categoryMenu')>();
@@ -112,4 +114,27 @@ it('offers beginner Blomkampen separately and starts it on confirmation', () => 
  expect(onSoundCategories).toHaveBeenCalledWith([{mode:'beginner'}]);
  expect(onSoundPlay).not.toHaveBeenCalled();
  expect(onWordFilterChange).not.toHaveBeenCalled();
+});
+
+it.each([false,true])('shows and prepares sharing for selected sound categories even before applying (reduced=%s)',reduced=>{
+ render(<GameCategorySelector reduced={reduced} language="sv" wordFilter={{type:'all'}} onSoundPlay={vi.fn()} onSoundCategories={vi.fn()} onWordFilterChange={vi.fn()}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ fireEvent.click(screen.getByRole('radio',{name:'Välj en kategori inom Språklekar'}));
+ fireEvent.click(screen.getByRole('button',{name:'Dela övningen'}));
+ expect(screen.getByRole('button',{name:'Visa QR-kod'})).toBeDisabled();
+ fireEvent.click(screen.getByRole('button',{name:'Hitta rim'}));
+ fireEvent.click(screen.getByRole('button',{name:'Första ljudet'}));
+ fireEvent.click(screen.getByRole('button',{name:'Dela valda kategorier'}));
+ const url=new URL((screen.getByRole('textbox') as HTMLInputElement).value);
+ expect(url.searchParams.getAll('sound')).toEqual(['["rhyme",null]','["onset",null]']);
+ expect(url.pathname).toBe(reduced?'/dela':'/');
+});
+
+it.each(['sv','en','fi','nb','da','de','es','fr','sr','zh-Hans','ja','ko'] as const)('round trips every available named sound option (%s)',language=>{
+ const options=soundShareOptions(language);
+ expect(options.length).toBeGreaterThan(0);
+ for(const option of options){
+  const link=new URL(soundShareUrl('https://example.com',language,language,[option]));
+  expect(sharedSoundSelection(link.search,options)).toEqual([{mode:option.mode,...(option.categoryId?{categoryId:option.categoryId}:{})}]);
+ }
 });
