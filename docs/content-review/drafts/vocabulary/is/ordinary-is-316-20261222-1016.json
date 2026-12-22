@@ -2217,7 +2217,7 @@
           }
         ]
       },
-      "review": "Målarpensel, inte allmän borste eller verbet BRUSH. Direkt skaft och strån, vag doppa spetsen. Lång sammansättning, behåll Svår; två gamla BRUSH-träffar avser handling, inte godkänt ankare.",
+      "review": "Målarpensel, inte allmän borste eller verbet BRUSH. Direkt skaft och strån, vag doppa spetsen. Lång sammansättning, behåll Svår; den gamla BRUSH-träffen avser handling, inte godkänt ankare.",
       "pairQA": {
         "locales": 13,
         "structuralSourceTest": "passed",
@@ -2952,7 +2952,38 @@
     "candidateSourceBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
     "checkedCandidateRef": "work/qa-auto-clues-en-23-20261217",
     "directDifferences": 4,
-    "vagueEqual": 4
+    "vagueEqual": 4,
+    "checkedThisPass": true,
+    "differences": [
+      {
+        "id": "legacy.en.0509",
+        "word": "BLAZER",
+        "beforeDirect": "Finer jacket over a shirt",
+        "proposedDirect": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers.",
+        "vagueEqual": true
+      },
+      {
+        "id": "legacy.en.0510",
+        "word": "WAISTCOAT",
+        "beforeDirect": "Sleeveless garment over a shirt",
+        "proposedDirect": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket.",
+        "vagueEqual": true
+      },
+      {
+        "id": "legacy.en.0511",
+        "word": "SANDALS",
+        "beforeDirect": "Open shoes for summer.",
+        "proposedDirect": "Open shoes held on the feet by straps, often worn in warm weather.",
+        "vagueEqual": true
+      },
+      {
+        "id": "legacy.en.0515",
+        "word": "BATHROBE",
+        "beforeDirect": "Soft garment worn at home after shower",
+        "proposedDirect": "A loose, soft garment tied with a belt and often worn after a bath or shower.",
+        "vagueEqual": true
+      }
+    ]
   },
   "provenance": "Recovered old exact source pointers, no new reauthoring, no owner approval or release queue. #793 currently draft; typed source promotion not proven.",
   "next": {
