@@ -1039,6 +1039,38 @@
       "canonicalFieldMappingVerified": false,
       "actualRuntimeNotMeasured": true,
       "notes": "Read-only reconstruction of exact generator formula on new main, not a GitHub QA run or approval. No new positional drafts until relevant inventory and stable mapping can be established. Existing proposal checks and holds remain open; no source files edited."
+    },
+    "identityMappingReview": {
+      "date": "2026-12-22",
+      "pass": "19:46",
+      "base": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+      "priorDraftHead": "1bcd452beb8906bba8c3f625225532342dfc0e4d",
+      "priorDraftBlob": "46d20c9897578cd689aa3f50842e9211cae28201",
+      "sourceBlobMatches": 5,
+      "roundTypeBlob": "015d126ed4cb04888f382e2377e314333d293ad5",
+      "source": "src/content/englishSoundPlay.ts: listening Array.from; src/content/swedishSoundPlayWords.ts: SoundPlayRound",
+      "finding": "Generator index depends on ordered words array and current length; emitted tuple contains question, answer, options and sequence/position/stage, no oralTaskId although the shared type optionally permits it. Index is not a persisted entryId. No allowed field adapter for this generated row evidenced.",
+      "candidatePRFileListsChecked": 37,
+      "candidateLoaderPatchesRead": [
+        412,
+        409,
+        408,
+        397,
+        391,
+        389
+      ],
+      "candidateLoaderChanges": "Six candidate PR patches touch loader; no adoption or stable entryId asserted. Open PR search capped at 100; historical/private inventory incomplete.",
+      "draftRefsRead": 18,
+      "editorialHoldsAnnotated": [
+        1251,
+        1254,
+        1258,
+        1261,
+        1286,
+        1292
+      ],
+      "actualRuntimeNotMeasured": true,
+      "activationApproved": false
     }
   },
   "proposedChanges": [
@@ -1265,7 +1297,8 @@
     {
       "id": "en/listening[1251]",
       "reason": "blossom: flower label",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🌼 for \"blossom\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183. In ordinary en-GB usage blossom often refers to flowers on a tree; this generic single-flower glyph could be called a daisy or flower. Keep the existing target on hold for image/spoken-label agreement; no global rename."
     },
     {
       "id": "en/listening[1252]",
@@ -1280,7 +1313,8 @@
     {
       "id": "en/listening[1254]",
       "reason": "puff of air/vulcan salute",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🖖 for \"vulcan salute\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183. The visible raised hand with separated fingers is a specific pop-culture gesture; a child may call it a hand or wave. The target puff of air also requires contextual interpretation of a motion glyph; neither should be silently relabelled."
     },
     {
       "id": "en/listening[1256]",
@@ -1295,7 +1329,8 @@
     {
       "id": "en/listening[1258]",
       "reason": "smiling face with tear",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🥲 for \"smiling face with tear\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183. A single tear with a smile can be read as happy crying or sadness; the target requires precise emotional-label comprehension. Verify actual glyph and heard phrase rather than infer an unambiguous answer from the Unicode description."
     },
     {
       "id": "en/listening[1259]",
@@ -1310,7 +1345,8 @@
     {
       "id": "en/listening[1261]",
       "reason": "elevator/mountain railway",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🛗 for \"elevator\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183. Elevator is understandable but lift is the common everyday British English term. Verify the actual rendered lift symbol and selected en-GB spoken label before any local change; no global label change."
     },
     {
       "id": "en/listening[1262]",
@@ -1438,7 +1474,8 @@
     {
       "id": "en/listening[1286]",
       "reason": "ewe/handball",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🐑 for \"ewe\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183. Ewe means adult female sheep; the generic sheep image does not reliably communicate sex. The word is also a homophone of you. It is a distractor here; do not alter the handball target or order, and require a verified picture/word match."
     },
     {
       "id": "en/listening[1287]",
@@ -1468,7 +1505,8 @@
     {
       "id": "en/listening[1292]",
       "reason": "level slider",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🎚 for \"level slider\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183. A control-slider glyph may be read as a switch or volume control; the target is specialist vocabulary and needs a recognizability check for children. Keep held without substituting a new label."
     },
     {
       "id": "en/listening[1293]",
@@ -1637,7 +1675,7 @@
     "deviceVerified": false,
     "liveVerified": false
   },
-  "next": "C15: verify stable entryId/field mapping and finish targeted review of existing holds; next unreviewed source position en/listening[1301] is provisional, not a new task ID.",
+  "next": "C15: keep positional proposals on hold; verified receiver must supply stable entryId and canonical field mapping before changes. Next independent task: check remaining existing 1251–1300 targeted holds; en/listening[1301] remains provisional only.",
   "dependencies": [
     "#794: verified and approved content-type receiver after prior stages",
     "Stable entryId and canonical field mapping, exact previous on current base",
