@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-SPORTS-18-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-18"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7805892573"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-18-20261217",
+      "head": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+      "base": "9da944665a6c60885749294b4625a478afbfd9d7",
+      "path": "content/source/existing-review/en.json",
+      "blob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+      "previousBlob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7805892573",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-22.json",
+          "previousBlob": "fe0e078f20a5e6ff279976cbcadb5b3adbb5cd23",
+          "blob": "b0ff0952321b3395081548431c8301aa5d5afd14",
+          "verification": "Exact original base/head read and JSON parsed; semantic companion validation and independent byte hash pending"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "previousBlob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+          "blob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+          "verification": "Full 753-row source comparison: exactly four hint fields changed"
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "previousBlob": "50605321167737e30802b08147653e9ff304ed0f",
+          "blob": "b11b0bb7ad2f39bfd86b4cc418dd02fb96dc66d5",
+          "verification": "Exact original base/head read and JSON parsed; semantic companion validation and independent byte hash pending"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "previousBlob": "d4e48888a67332512346d84a2e511215bb276fde",
+          "blob": "9d1176e8e23cdb442cc24fa6f322894b4eea5c5b",
+          "verification": "Exact original base/head read and JSON parsed; semantic companion validation and independent byte hash pending"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "previousBlob": "86399239d7ecfe32658efb4634bc1268bdec5f69",
+          "blob": "dd3c24670142077f12055753e22b42a33dc388a4",
+          "verification": "Exact original base/head read and JSON parsed; semantic companion validation and independent byte hash pending"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "previousBlob": "667bf0069110f612bfe867b91068db92350fe01a",
+          "blob": "205b7b7b0e42af5d04c09be4ed0398851b192693",
+          "verification": "Exact original base/head read and JSON parsed; semantic companion validation and independent byte hash pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0471:direct",
+    "legacy.en.0476:direct",
+    "legacy.en.0479:direct",
+    "legacy.en.0480:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 and exact owner approval",
+    "semantic validation of five companion files and successor signatures against current main",
+    "do not replay historical overview/current-workstream files wholesale",
+    "global semantic/reservation dedup and full QA through central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "355 history rows / 134 sound-play rows; 19/19 history; content build; 7/7 catalog tests; historic, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 6,
+    "liveVerified": false,
+    "dedupScope": "15 named English draft manifests read, no exact IDs; 1252 returned #731 and 2500 #118 comments exact-ID searched, only original journal matched; 100 open PR search results and machine queue reviewed; full global semantic dedup pending",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0471:direct",
+      "entryId": "legacy.en.0471",
+      "conceptId": "legacy.sv.0471",
+      "displayWord": "HANDBALL",
+      "acceptedAnswers": [
+        "HANDBALL"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Throw ball into the goal with your hand",
+      "next": "A team sport in which players throw a ball with their hands into the other team's goal.",
+      "counterpartBefore": "You jump towards the goal and throw while still airborne, before landing inside the goal-area line.",
+      "counterpartAfter": "You jump towards the goal and throw while still airborne, before landing inside the goal-area line.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-18-20261217",
+        "head": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "base": "9da944665a6c60885749294b4625a478afbfd9d7",
+        "path": "content/source/existing-review/en.json",
+        "blob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "previousBlob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7805892573"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0476:direct",
+      "entryId": "legacy.en.0476",
+      "conceptId": "legacy.sv.0476",
+      "displayWord": "BADMINTON",
+      "acceptedAnswers": [
+        "BADMINTON"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Sport with shuttlecock and racket",
+      "next": "A racket sport in which players hit a light shuttlecock over a net.",
+      "counterpartBefore": "What you hit over the net has a light skirt of feathers or plastic.",
+      "counterpartAfter": "What you hit over the net has a light skirt of feathers or plastic.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-18-20261217",
+        "head": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "base": "9da944665a6c60885749294b4625a478afbfd9d7",
+        "path": "content/source/existing-review/en.json",
+        "blob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "previousBlob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7805892573"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0479:direct",
+      "entryId": "legacy.en.0479",
+      "conceptId": "legacy.sv.0479",
+      "displayWord": "WRESTLING",
+      "acceptedAnswers": [
+        "WRESTLING"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Body-to-body combat on a mat",
+      "next": "A combat sport in which two opponents try to pin or control each other on a mat.",
+      "counterpartBefore": "Holds and balance are used to control an opponent on the mat.",
+      "counterpartAfter": "Holds and balance are used to control an opponent on the mat.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-18-20261217",
+        "head": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "base": "9da944665a6c60885749294b4625a478afbfd9d7",
+        "path": "content/source/existing-review/en.json",
+        "blob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "previousBlob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7805892573"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0480:direct",
+      "entryId": "legacy.en.0480",
+      "conceptId": "legacy.sv.0480",
+      "displayWord": "SAILING",
+      "acceptedAnswers": [
+        "SAILING"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Sport on water with sails",
+      "next": "A sport or activity in which a boat moves across water using wind in its sails.",
+      "counterpartBefore": "Wind fills large sheets of cloth and helps drive the boat.",
+      "counterpartAfter": "Wind fills large sheets of cloth and helps drive the boat.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-18-20261217",
+        "head": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "base": "9da944665a6c60885749294b4625a478afbfd9d7",
+        "path": "content/source/existing-review/en.json",
+        "blob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "previousBlob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7805892573"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    }
+  ]
+}
