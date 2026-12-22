@@ -112,6 +112,22 @@ function independentlyQueuedPackages(queue) {
     Array.isArray(item.dependsOn) && item.dependsOn.every(id => published.has(id)));
 }
 
+function independentlyPromotablePackages(queue) {
+  const published = new Set(queue.packages.filter(item => item.state === 'published').map(item => item.id));
+  return queue.packages.filter(item => item.state === 'awaiting_qa' &&
+    ['general-package','typed-content-delta'].includes(item.integrationManifest?.kind) &&
+    Array.isArray(item.dependsOn) && item.dependsOn.every(id => published.has(id)));
+}
+
+function independentPublicationCandidates(queue) {
+  const published = new Set(queue.packages.filter(item => item.state === 'published').map(item => item.id));
+  return queue.packages.filter(item =>
+    (item.state === 'queued' ||
+      (item.state === 'awaiting_qa' &&
+       ['general-package','typed-content-delta'].includes(item.integrationManifest?.kind))) &&
+    Array.isArray(item.dependsOn) && item.dependsOn.every(id => published.has(id)));
+}
+
 function clueManifest(item) {
   const manifest = item.integrationManifest;
   demand(manifest?.kind === 'launch-clue-revisions' &&
@@ -450,7 +466,7 @@ async function rehearseFilePackage(waiting, main, get, packages = [waiting]) {
       const pull=await get('/pulls/'+waiting.pr);
       return await require('./central-image-promotion.cjs').verifiedQueuedImage({read:get,item:waiting,main,pull,packages,repository});
     }
-    if (waiting.integrationManifest?.kind === 'general-package')
+    if (['general-package','typed-content-delta'].includes(waiting.integrationManifest?.kind))
       await require('./central-general-adoption.cjs').verifyAdoptedGeneral({read:get,repository,item:waiting,main,packages});
     const { evidence } = waiting;
     demand(Number.isSafeInteger(evidence?.targetedBrowserRun) && evidence.targetedBrowserRun > 0 &&
@@ -574,7 +590,7 @@ async function run({ eventPath, repo, token }) {
   if (item) {
     pr = await get('/pulls/'+item.pr);
   } else {
-    for (const candidate of independentlyQueuedPackages(queue)) {
+    for (const candidate of independentPublicationCandidates(queue)) {
       if (!['file-delta','general-package','typed-content-delta'].includes(candidate.integrationManifest?.kind)) continue;
       const pull = await get('/pulls/'+candidate.pr);
       if (pull.merged === true) {
@@ -700,5 +716,6 @@ if (require.main === module) {
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
 module.exports = { run, nextPackage, verifyMergedIdentity, observeMergedPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
-  independentlyQueuedPackages, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser,
+  independentlyQueuedPackages, independentlyPromotablePackages, independentPublicationCandidates,
+  compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser,
   verifyPriorityEvidence, verifyClueManifest, imagePullIdentity };

@@ -5,7 +5,7 @@
 const { createHash } = require('node:crypto');
 const { run, imagePullIdentity } = require('./central-publication.cjs');
 const { adoptImagePackage } = require('./central-image-adoption.cjs');
-const { adoptGeneralPackage,verifyAdoptedGeneral } = require('./central-general-adoption.cjs');
+const { adoptGeneralPackage,verifyAdoptedGeneral,promoteGeneralPackage } = require('./central-general-adoption.cjs');
 const { promoteApprovedImage } = require('./central-image-promotion.cjs');
 const { reconcileImageProduction,runBrowserProbe,hasImageProbe } = require('./central-image-production.cjs');
 const { reconcileGeneralProduction,runBrowserProbe:runGeneralBrowserProbe } = require('./central-general-production.cjs');
@@ -184,6 +184,24 @@ async function main(env=process.env) {
   console.log(JSON.stringify(generalAdoption));
   if (['general-adopted-awaiting-qa','general-adoption-stale'].includes(generalAdoption.state)) return;
   const plan = await run({eventPath:env.GITHUB_EVENT_PATH,repo:repository,token:env.GH_TOKEN});
+  if(plan.publication?.state==='merge-plan-read-only' &&
+      plan.publication.blockers?.includes('queue-item-not-released') &&
+      plan.qa?.state==='waiting-package-qa-confirmed'){
+    const note=await readQueue();
+    const block=note.body.match(/```json\n([\s\S]*?)\n```/);
+    requireProof(block,'Missing release queue');
+    const queue=JSON.parse(block[1]);
+    const item=queue.packages.find(row=>row.id===plan.id);
+    if(item?.state==='awaiting_qa' &&
+        ['general-package','typed-content-delta'].includes(item.integrationManifest?.kind)){
+      const promotion=await promoteGeneralPackage({read:get,readQueue,readMain,
+        readPr:pr=>get('/pulls/'+pr),
+        writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body}),
+        repository,plan});
+      console.log(JSON.stringify(promotion));
+      return;
+    }
+  }
   const result = await publishOnce({plan,enabled:true,
     readQueue,
     readMain,

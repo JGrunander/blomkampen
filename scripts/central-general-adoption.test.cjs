@@ -1,7 +1,10 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {adoptGeneralPackage,verifyAdoptedGeneral} = require('./central-general-adoption.cjs');
+const {
+  adoptGeneralPackage,verifyAdoptedGeneral,generalPromotionBlockers,promoteGeneralPackage,
+} = require('./central-general-adoption.cjs');
+const {createHash}=require('node:crypto');
 
 const base='1'.repeat(40),head='2'.repeat(40),baseTree='3'.repeat(40),headTree='4'.repeat(40);
 const oldBlob='a'.repeat(40),newBlob='b'.repeat(40),repository='JGrunander/blomkampen';
@@ -14,7 +17,7 @@ function fixture() {
     integrationManifest:{kind:'general-package',files:[file]},productionManifest:{routes:['/','/dela/spraklekar']}};
   const pull={number:800,state:'open',merged:false,draft:false,
     head:{sha:head,ref:'fix/share-copy',repo:{full_name:repository}},
-    base:{sha:base,ref:'main',repo:{full_name:repository}}};
+    base:{sha:base,ref:'main',repo:{full_name:repository}},mergeable:true};
   const comment={id:101,user:{login:'JGrunander'},author_association:'OWNER',body:fence(manifest)};
   const blob=(sha,path=file.path)=>({path,sha,type:'blob',mode:'100644'});
   const responses=new Map([
@@ -109,31 +112,86 @@ test('recovers after an interrupted queue write without adding a duplicate',asyn
 test('registers a typed content package only with exact activation, source and entry identity',async()=>{
   const f=fixture();
   const sourcePath='content/source/german-beginner-01-2026-11-04.json';
-  const source={path:sourcePath,sha:newBlob,encoding:'base64',
-    content:Buffer.from(JSON.stringify([{entryId:'de-hallo'}])).toString('base64')};
+  const makeSource=row=>{
+    const content=JSON.stringify([row]);
+    const sha=createHash('sha1').update('blob '+Buffer.byteLength(content)+'\0').update(content).digest('hex');
+    return {path:sourcePath,sha,encoding:'base64',content:Buffer.from(content).toString('base64')};
+  };
+  const baseSource=makeSource({entryId:'de-hallo',language:'de',hint:'Old',name:'HALLO'});
+  const candidateSource=makeSource({entryId:'de-hallo',language:'de',hint:'New',name:'HALLO'});
   f.manifest.integrationManifest={
     kind:'typed-content-delta',
     contentManifest:{kind:'typed-content-delta-v1',category:'ordinary-words',language:'de',
-      activationApproved:true,source:{path:sourcePath,blob:newBlob,encoding:'base64'},
+      activationApproved:true,source:{path:sourcePath,blob:candidateSource.sha,encoding:'base64'},
       changes:[{id:'word:de:hallo',entryId:'de-hallo',operation:'replace',
-        category:'ordinary-words',language:'de',fields:['answer','hint','vagueHint'],
-        previous:{answer:'HALLO',hint:'Old',vagueHint:'Old vague'},
-        next:{answer:'HALLO',hint:'New',vagueHint:'New vague'}}]},
-    files:[{path:sourcePath,before:oldBlob,after:newBlob}],
+        category:'ordinary-words',language:'de',fields:['hint'],
+        previous:{hint:'Old'},next:{hint:'New'}}]},
+    files:[{path:sourcePath,before:baseSource.sha,after:candidateSource.sha}],
   };
   f.manifest.contentIds=['word:de:hallo'];
   f.pull.head.sha=head;
   f.comment.body=fence(f.manifest);
   f.file.path=sourcePath;
   f.responses.set('/git/trees/'+headTree+'?recursive=1',{sha:headTree,truncated:false,
-    tree:[{path:sourcePath,sha:newBlob,type:'blob',mode:'100644'}]});
+    tree:[{path:sourcePath,sha:candidateSource.sha,type:'blob',mode:'100644'}]});
   f.responses.set('/git/trees/'+baseTree+'?recursive=1',{sha:baseTree,truncated:false,
-    tree:[{path:sourcePath,sha:oldBlob,type:'blob',mode:'100644'}]});
-  f.responses.set('/contents/'+sourcePath+'?ref='+head,source);
+    tree:[{path:sourcePath,sha:baseSource.sha,type:'blob',mode:'100644'}]});
+  f.responses.set('/contents/'+sourcePath+'?ref='+base,baseSource);
+  f.responses.set('/contents/'+sourcePath+'?ref='+head,candidateSource);
   const read=f.api.read;
-  f.api.read=async path=>path.startsWith('/contents/')?source:read(path);
+  f.api.read=async path=>path.startsWith('/contents/')?f.responses.get(path):read(path);
   assert.deepEqual(await adoptGeneralPackage(f.api),
     {state:'general-adopted-awaiting-qa',pr:800,id:'general-share-copy',rejected:[]});
+});
+
+test('promotion requires exact QA, published dependencies, current base/head and ready PR',()=>{
+  const f=fixture();
+  const item={id:'general-copy',pr:800,head,base,state:'awaiting_qa',
+    approval:{kind:'central-general-package-approval-v1'},dependsOn:[],
+    integrationManifest:{kind:'general-package'}};
+  const qa={state:'waiting-package-qa-confirmed',pr:800,head,base,
+    priorityVerified:true,fileCount:1};
+  assert.deepEqual(generalPromotionBlockers(item,{qa,pr:f.pull,main:base,packages:[item]}),[]);
+  assert.ok(generalPromotionBlockers(item,{qa:{...qa,head:'c'.repeat(40)},
+    pr:f.pull,main:base,packages:[item]}).includes('exact-current-qa-unconfirmed'));
+  assert.ok(generalPromotionBlockers(item,{qa,pr:{...f.pull,draft:true},
+    main:base,packages:[item]}).includes('pull-request-is-draft'));
+  assert.ok(generalPromotionBlockers({...item,dependsOn:['blocked']},{qa,pr:f.pull,
+    main:base,packages:[item]}).includes('dependency-not-production-verified'));
+  assert.ok(generalPromotionBlockers({...item,integrationManifest:{kind:'typed-content-delta'}},
+    {qa,pr:f.pull,main:base,packages:[item]}).includes('typed-content-runtime-proof-missing'));
+});
+
+test('promotion rechecks approval and revisions and writes queued once only after QA',async()=>{
+  const f=fixture();
+  await adoptGeneralPackage(f.api);
+  const item=JSON.parse(f.note().body.match(/```json\n([\s\S]*?)\n```/)[1]).packages[0];
+  const plan={id:item.id,pr:item.pr,head:item.head,base:item.base,main:base,
+    queueRevision:createHash('sha256').update(f.note().body).digest('hex'),
+    qa:{state:'waiting-package-qa-confirmed',pr:item.pr,head:item.head,base:item.base,
+      priorityVerified:true,fileCount:1}};
+  const promotion=()=>promoteGeneralPackage({...f.api,readPr:async()=>f.pull,plan});
+  assert.equal((await promotion()).state,'general-promoted-queued');
+  const saved=JSON.parse(f.note().body.match(/```json\n([\s\S]*?)\n```/)[1]).packages[0];
+  assert.equal(saved.state,'queued');
+  assert.equal(saved.qaPromotion.kind,'central-exact-qa-promotion-v1');
+  assert.equal(f.writes(),2);
+  assert.equal((await promotion()).state,'general-promotion-stale');
+  assert.equal(f.writes(),2);
+});
+
+test('promotion rejects an owner approval changed after registration',async()=>{
+  const f=fixture();
+  await adoptGeneralPackage(f.api);
+  const item=JSON.parse(f.note().body.match(/```json\n([\s\S]*?)\n```/)[1]).packages[0];
+  const plan={id:item.id,pr:item.pr,head:item.head,base:item.base,main:base,
+    queueRevision:createHash('sha256').update(f.note().body).digest('hex'),
+    qa:{state:'waiting-package-qa-confirmed',pr:item.pr,head:item.head,base:item.base,
+      priorityVerified:true,fileCount:1}};
+  f.setComments([{...f.comment,body:f.comment.body+' changed'}]);
+  await assert.rejects(promoteGeneralPackage({...f.api,readPr:async()=>f.pull,plan}),
+    /general-approval-or-package-changed: approval/);
+  assert.equal(f.writes(),1);
 });
 
 test('revalidates owner approval and exact package before future promotion or merge',async()=>{

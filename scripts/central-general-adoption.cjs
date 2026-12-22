@@ -75,7 +75,24 @@ function validateIdentity({manifest,comment}, pull, main, repository, packages) 
       'unsupported-clue-content-manifest');
   }
   if (integrationManifest.kind === 'typed-content-delta') {
-    validateTypedContentManifest(integrationManifest.contentManifest);
+    const typed = validateTypedContentManifest(integrationManifest.contentManifest);
+    demand(integrationManifest.files.length === 1 &&
+      integrationManifest.files[0].path === typed.source.path &&
+      integrationManifest.files[0].before !== null &&
+      integrationManifest.files[0].after === typed.source.blob,
+      'typed-content-file-delta-mismatch');
+  }
+  if (manifest.evidence !== undefined) {
+    const evidence = manifest.evidence;
+    const evidenceKeys=['targetedBrowserRun','targetedBrowserJob','regressionBaseArtifact',
+      'regressionCandidateArtifact','regressionReceiptComment','regressionPriorityRun',
+      'regressionPriorityArtifact','regressionFindings'];
+    demand(evidence && ['targetedBrowserRun','targetedBrowserJob','regressionBaseArtifact',
+      'regressionCandidateArtifact','regressionReceiptComment','regressionPriorityRun',
+      'regressionPriorityArtifact'].every(key => Number.isSafeInteger(evidence[key]) && evidence[key] > 0) &&
+      Number.isSafeInteger(evidence.regressionFindings) && evidence.regressionFindings === 0 &&
+      isDeepStrictEqual(Object.keys(evidence).sort(),evidenceKeys.sort()),
+      'invalid-owner-qa-evidence-references');
   }
   demand(Array.isArray(productionManifest?.routes) && productionManifest.routes.length > 0 &&
     productionManifest.routes.length <= 20 && new Set(productionManifest.routes).size === productionManifest.routes.length &&
@@ -87,6 +104,7 @@ function validateIdentity({manifest,comment}, pull, main, repository, packages) 
     item.integrationManifest?.files?.some(existing =>
       integrationManifest.files.some(file => file.path === existing.path))), 'active-file-overlap');
   return {id,owner,pr,base,head,state:'awaiting_qa',contentIds,dependsOn,integrationManifest,
+    ...(manifest.evidence && {evidence:manifest.evidence}),
     productionManifest,approval:{kind:manifest.kind,comment:comment.id,bodySha256:digest(comment.body)}};
 }
 
@@ -113,8 +131,12 @@ async function generalPackage({read,repository,pull,main,packages,comments}) {
   demand(expected.size === 0, 'file-manifest-mismatch');
   if (item.integrationManifest.kind === 'typed-content-delta') {
     const content = item.integrationManifest.contentManifest;
-    const source = await read('/contents/'+content.source.path+'?ref='+item.head);
-    verifyTypedContentSource(content,source);
+    const file = item.integrationManifest.files[0];
+    const [baseSource,candidateSource] = await Promise.all([
+      read('/contents/'+content.source.path+'?ref='+item.base),
+      read('/contents/'+content.source.path+'?ref='+item.head),
+    ]);
+    verifyTypedContentSource(content,baseSource,candidateSource,file.before,item.contentIds);
   } else if (item.integrationManifest.kind === 'launch-clue-revisions') {
     const source = await read('/contents/'+item.integrationManifest.source.path+'?ref='+item.head);
     verifyClueManifest(item,source);
@@ -127,7 +149,8 @@ async function verifyAdoptedGeneral({read,repository,item,main,packages}) {
   const [pull,comments] = await Promise.all([read('/pulls/'+item.pr),commentsFor(read,item.pr)]);
   const actual = await generalPackage({read,repository,pull,main,comments,
     packages:packages.filter(row => row.id !== item.id)});
-  for (const key of ['id','owner','pr','base','head','contentIds','dependsOn','integrationManifest','productionManifest','approval'])
+  for (const key of ['id','owner','pr','base','head','contentIds','dependsOn','integrationManifest',
+    'productionManifest','approval','evidence'])
     demand(isDeepStrictEqual(actual[key],item[key]), 'general-approval-or-package-changed: '+key);
   return true;
 }
@@ -174,4 +197,66 @@ async function adoptGeneralPackage({read,readQueue,readMain,writeQueue,repositor
   }
 }
 
-module.exports = {adoptGeneralPackage,generalPackage,verifyAdoptedGeneral,approvalFrom,commentsFor,InvalidGeneralPackage};
+function generalPromotionBlockers(item,{qa,pr,main,packages}) {
+  const blockers=[];
+  if (!['general-package','typed-content-delta'].includes(item?.integrationManifest?.kind))
+    blockers.push('unsupported-general-promotion-kind');
+  if (item?.state !== 'awaiting_qa') blockers.push('package-not-awaiting-qa');
+  if (item?.base !== main || pr?.base?.sha !== main || pr?.base?.ref !== 'main' ||
+      pr?.head?.sha !== item?.head || pr?.number !== item?.pr || pr?.state !== 'open' || pr?.merged)
+    blockers.push('candidate-base-head-or-state-mismatch');
+  if (pr?.draft) blockers.push('pull-request-is-draft');
+  if (pr?.mergeable !== true) blockers.push('mergeability-unconfirmed');
+  if (item?.approval?.kind !== 'central-general-package-approval-v1')
+    blockers.push('missing-exact-owner-approval');
+  if (qa?.state !== 'waiting-package-qa-confirmed' || qa.pr !== item.pr ||
+      qa.head !== item.head || qa.base !== item.base || qa.priorityVerified !== true)
+    blockers.push('exact-current-qa-unconfirmed');
+  if (item?.integrationManifest?.kind === 'typed-content-delta' &&
+      qa?.typedContentRuntimeVerified !== true)
+    blockers.push('typed-content-runtime-proof-missing');
+  const published=new Set((packages||[]).filter(row=>row.state==='published').map(row=>row.id));
+  if (!Array.isArray(item?.dependsOn) || !item.dependsOn.every(id=>published.has(id)))
+    blockers.push('dependency-not-production-verified');
+  return blockers;
+}
+
+async function promoteGeneralPackage({
+  read,readQueue,readMain,readPr,writeQueue,repository,plan,
+}) {
+  const [note,main]=await Promise.all([readQueue(),readMain()]);
+  if (createHash('sha256').update(note.body).digest('hex')!==plan.queueRevision ||
+      main!==plan.main) return {state:'general-promotion-stale'};
+  const block=note.body?.match(/```json\n([\s\S]*?)\n```/);
+  if(!block) throw Error('Missing publication queue');
+  const queue=JSON.parse(block[1]);
+  const item=queue.packages.find(row=>row.id===plan.id);
+  if(!item||item.pr!==plan.pr||item.head!==plan.head||item.base!==plan.base)
+    return {state:'general-promotion-stale'};
+  const [pr]=await Promise.all([readPr(item.pr)]);
+  const blockers=generalPromotionBlockers(item,{qa:plan.qa,pr,main,packages:queue.packages});
+  if(blockers.length)return {state:'general-promotion-blocked',pr:item.pr,id:item.id,blockers};
+  await verifyAdoptedGeneral({read,repository,item,main,packages:queue.packages});
+  const updated={...queue,packages:queue.packages.map(row=>row===item
+    ? {...row,state:'queued',qaPromotion:{kind:'central-exact-qa-promotion-v1',
+      base:plan.base,head:plan.head,contentIds:plan.qa.contentIds??item.contentIds,
+      fileCount:plan.qa.fileCount,priorityVerified:true}}
+    : row)};
+  nextPackage(updated);
+  const body=note.body.replace(/```json\n([\s\S]*?)\n```/,
+    ()=>'```json\n'+JSON.stringify(updated,null,2)+'\n```');
+  demand(Buffer.byteLength(body)<=65536,'publication-queue-size-limit');
+  const [freshNote,freshMain,freshPr]=await Promise.all([readQueue(),readMain(),readPr(item.pr)]);
+  if(freshNote.body!==note.body||freshNote.updated_at!==note.updated_at||freshMain!==main||
+      !isDeepStrictEqual(freshPr,pr))
+    return {state:'general-promotion-stale'};
+  await verifyAdoptedGeneral({read,repository,item,main,packages:queue.packages});
+  await writeQueue(body);
+  if((await readQueue()).body!==body)throw Error('General QA promotion write needs reconciliation');
+  return {state:'general-promoted-queued',pr:item.pr,id:item.id,base:main,head:item.head};
+}
+
+module.exports = {
+  adoptGeneralPackage,generalPackage,verifyAdoptedGeneral,approvalFrom,commentsFor,
+  generalPromotionBlockers,promoteGeneralPackage,InvalidGeneralPackage,
+};
