@@ -525,5 +525,109 @@
     "media": "not-needed",
     "live": "unverified",
     "nextTask": "Review combined original #772 geometry against latest order and prepare actual regression test cases; revalidate text fit on real app when #794 permits normal code PR. No new PR or QA now."
+  },
+  "geometryFollowup20261222": {
+    "date": "2026-12-22",
+    "time": "22:30 CET",
+    "type": "design",
+    "language": "shared",
+    "role": ":30",
+    "entryId": "A26",
+    "field": "word-tile-geometry-and-fit",
+    "activationApproved": false,
+    "status": "prepared-static-context-only-not-runtime",
+    "checkedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "sourceRef": "fix/sound-word-tiles-hint-dismiss-20261217",
+    "candidateHead": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+    "sourceOrders": [
+      7805797681,
+      7805819984,
+      7866158303
+    ],
+    "targetRoutes": [
+      "/?lang=sv",
+      "/dela/spraklekar?lang=sv",
+      "same shared component for en and other supported locales"
+    ],
+    "scope": "Correct prior #772 structural changes to preserve original 22rem cap, two-word row and flex shrink. Do not copy entire historical CSS; no new candidate PR. 19/12 allows dynamic width in separate proportional layout, not geometry change as a text-fit trick; A29 remains separately coordinated.",
+    "sourceBlobs": [
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "candidate": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "main": "8beb8dc49ce74068ea6384dce8faa696fc90d023"
+      },
+      {
+        "path": "src/index.css",
+        "candidate": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a"
+      },
+      {
+        "path": "src/components/SoundPictureLabel.tsx",
+        "candidate": "cd207a4d74503d4ecabf5be887c9cfdf5936594a"
+      },
+      {
+        "path": "e2e/svFiveSentenceActivation.spec.ts",
+        "candidate": "63a02ca001daff00f31aee83b9fbd9fc336afeb2"
+      },
+      {
+        "path": "src/test/soundTapAnswerReveal.test.tsx",
+        "candidate": "f8aace889d1421a3d368d211c3f2d58219dbbda3"
+      }
+    ],
+    "patches": [
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "before": "            className={`sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full ${countsWords ? \"max-w-full\" : \"max-w-[22rem]\"} px-3 py-2 text-center text-purple-950 sm:px-4`}>",
+        "after": "            className=\"sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] px-3 py-2 text-center text-purple-950 sm:px-4\">",
+        "purpose": "Restore exact main wrapper width; no permanent wider box just to fit text.",
+        "sourceBlob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "before": "            ) : <div ref={wordTilesRef} aria-hidden=\"true\" className=\"sound-play-word-tiles flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-2 p-2 text-[1.875rem] font-black leading-snug sm:text-[2.34375rem]\">",
+        "after": "            ) : <div ref={wordTilesRef} aria-hidden=\"true\" className={`sound-play-word-tiles flex max-w-full ${revealedAnswer.parts.length === 2 ? \"flex-nowrap\" : \"flex-wrap\"} items-center justify-center gap-x-1.5 gap-y-2 p-2 text-[1.875rem] font-black leading-snug sm:text-[2.34375rem]`}>",
+        "purpose": "Restore two-word same-row rule; other groups retain wrapping.",
+        "sourceBlob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "before": "                <span key={partIndex} className=\"inline-flex max-w-full min-w-0 flex-none items-center gap-1.5\">",
+        "after": "                <span key={partIndex} className=\"inline-flex max-w-full min-w-0 items-center gap-1.5\">",
+        "purpose": "Restore main flex shrink instead of preventing shrink of word groups.",
+        "sourceBlob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "before": "      for (const tile of group.querySelectorAll<HTMLElement>('.sound-play-word-tile')) {\n        const label = tile.querySelector<HTMLElement>('.sound-play-word-tile-text');\n        if (!label) continue;\n        tile.style.removeProperty('width');\n        tile.style.removeProperty('min-height');\n        label.style.removeProperty('font-size');\n        const style = getComputedStyle(tile);\n        const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);\n        const available = tile.clientWidth - padding;\n        const natural = tile.scrollWidth - padding;\n        const preferred = parseFloat(getComputedStyle(label).fontSize);\n        if (available > 1 && natural > available && Number.isFinite(preferred)) {\n          tile.style.width = `${tile.offsetWidth}px`;\n          tile.style.minHeight = `${tile.offsetHeight}px`;\n          label.style.fontSize = `${preferred * (available - 1) / natural}px`;\n        }\n      }",
+        "after": "      const pairs = Array.from(group.querySelectorAll<HTMLElement>('.sound-play-word-tile')).flatMap(tile => {\n        const label = tile.querySelector<HTMLElement>('.sound-play-word-tile-text');\n        return label ? [{ tile, label }] : [];\n      });\n      // Reset all tiles before measuring any; otherwise one fit changes the next tile's geometry.\n      for (const { tile, label } of pairs) {\n        tile.style.removeProperty('width');\n        tile.style.removeProperty('min-height');\n        label.style.removeProperty('font-size');\n      }\n      const geometry = pairs.map(({ tile, label }) => {\n        const style = getComputedStyle(tile);\n        const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);\n        return { tile, label, available: tile.clientWidth - padding, natural: label.offsetWidth,\n          preferred: parseFloat(getComputedStyle(label).fontSize), width: tile.offsetWidth, height: tile.offsetHeight };\n      });\n      // Work in unscaled layout pixels; the shared game zoom may transform rendered rectangles.\n      for (const { tile, label, available, natural, preferred, width, height } of geometry) {\n        if (available > 1 && natural > available && Number.isFinite(preferred) && preferred > 0) {\n          tile.style.width = `${width}px`;\n          tile.style.minHeight = `${height}px`;\n          label.style.fontSize = `${preferred * (available - 1) / natural}px`;\n        }\n      }",
+        "purpose": "Avoid measurement order dependence; keep text measurement in layout CSS pixels.",
+        "sourceBlob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "e2e/svFiveSentenceActivation.spec.ts",
+        "before": "          await expect.poll(() => reveal.locator('.sound-play-word-tiles').evaluate(group => {\n            const bounds = group.getBoundingClientRect();\n            return Array.from(group.children).every(child => {\n              const rect = child.getBoundingClientRect();\n              return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;\n            });\n          })).toBe(true);",
+        "after": "          await expect.poll(() => reveal.locator('.sound-play-word-tiles').evaluate(group => {\n            const bounds = group.getBoundingClientRect();\n            const rects = Array.from(group.children).map(child => child.getBoundingClientRect());\n            const contained = rects.every(rect => rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1);\n            const sameRow = rects.length !== 2 ||\n              Math.abs((rects[0].top + rects[0].bottom) / 2 - (rects[1].top + rects[1].bottom) / 2) <= 1;\n            const revealBox = group.closest<HTMLElement>('[data-testid=\"sound-play-revealed-answer\"]');\n            if (!revealBox) return false;\n            const cap = 22 * parseFloat(getComputedStyle(document.documentElement).fontSize);\n            return contained && sameRow && revealBox.offsetWidth <= cap + 1;\n          })).toBe(true);",
+        "purpose": "Retain original two-word row and 22rem cap under actual viewport changes; existing no-scroll/text tests remain.",
+        "sourceBlob": "63a02ca001daff00f31aee83b9fbd9fc336afeb2",
+        "uniqueContextMatches": 1
+      }
+    ],
+    "staticEvidence": {
+      "previousBlocks": 15,
+      "newBlocks": 5,
+      "uniqueContexts": 20,
+      "mainGeometryMatches": 3,
+      "limitations": "Exact string replacement in memory, not compiled or visually tested. No guarantee that width freeze preserves pre-fit or main pixel geometry in actual flex layout. Need base/candidate pixel comparison and full app test."
+    },
+    "dedup": "Read 9 named design draft manifests, listed 398 open PRs over four pages, reviewed targeted PR file patches for 39 related PRs (some file pages capped at 100; no exhaustive older patch verification). #62/#61 historical picture label; #772 own geometry only. #759 CSS overlap not matching targeted geometry; A29 moves middle rows only. Existing A26 prior patches retained. No media.",
+    "dependencies": [
+      "All preceding A26 patches in this manifest in sequence",
+      "A29 later proportional layout separately reviewed",
+      "#794 correct gate, owner approval of exact normal PR and full QA"
+    ],
+    "nextTask": "Validate actual base/candidate screenshot geometry and text fit (including long labels, colored spans, font readiness, same mounted resize, both routes and en), correct any width/height movement before materialization. No separate QA launch during A–E."
   }
 }
