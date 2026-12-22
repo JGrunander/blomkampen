@@ -38,6 +38,8 @@ function validatePlainText(value, label) {
       /[\w.+-]+@[\w.-]+\.[a-z]{2,}/iu.test(value) ||
       /\b(?:\d{1,3}\.){3}\d{1,3}\b/u.test(value) ||
       /\b(?:localhost|127\.0\.0\.1)(?::\d+)?\b/iu.test(value) ||
+      /\b(?:lösenord|password|passphrase|secret|api[-\s]?key|access[-\s]?token|credential|hemlighet)\b/iu.test(value) ||
+      /\b(?:ange|skriv|mata|inmatning av)\b.{0,20}\b(?:lösenord|password|passphrase|secret|hemlighet|token)\b/iu.test(value) ||
       /(?:^|\s)[\p{L}\d-]+(?:\.[\p{L}\d-]+)+(?:\/\S*)?(?=$|[\s,!?])/iu.test(value)) {
     fail(`${label} must be bounded plain display text`);
   }
@@ -93,7 +95,7 @@ function runGit(root, args, options = {}) {
   });
 }
 
-function verifyExactRefs(root, base, head, expectedBase, expectedHead) {
+function verifyRefIdentity(root, base, head, expectedBase, expectedHead) {
   const shaPattern = /^[0-9a-f]{40}$/u;
   if (![base, head, expectedBase, expectedHead].every(sha => shaPattern.test(sha)) ||
       base === head || base !== expectedBase || head !== expectedHead) {
@@ -104,6 +106,10 @@ function verifyExactRefs(root, base, head, expectedBase, expectedHead) {
       fail(`exact commit unavailable: ${sha}`);
     }
   }
+}
+
+function verifyExactRefs(root, base, head, expectedBase, expectedHead) {
+  verifyRefIdentity(root, base, head, expectedBase, expectedHead);
   try {
     runGit(root, ['merge-base', '--is-ancestor', base, head], {stdio: 'ignore'});
   } catch {
@@ -149,6 +155,25 @@ function readTextDiff(root, base, head) {
   return {baseText, headText, changes: compareTextData(baseText, headText)};
 }
 
+function classifyDiff(root, base, head, expectedBase, expectedHead) {
+  verifyRefIdentity(root, base, head, expectedBase, expectedHead);
+  const rows = runGit(root, [
+    'diff', '--name-status', '--no-renames', '-z', base, head,
+  ]).split('\0').filter(Boolean);
+  if (rows.length % 2 !== 0) fail('incomplete git diff');
+  const files = [];
+  for (let index = 0; index < rows.length; index += 2) {
+    files.push({status: rows[index], path: rows[index + 1]});
+  }
+  const textPackage = files.length === 1 &&
+    files[0].status === 'M' && files[0].path === DATA_PATH;
+  if (textPackage) verifyExactRefs(root, base, head, expectedBase, expectedHead);
+  return {
+    classification: textPackage ? 'text-package' : 'not-text-package',
+    files,
+  };
+}
+
 function assertTrustedRunner(root, base) {
   for (const file of ['scripts/ui-text-policy.cjs', 'scripts/ui-text-probe.cjs']) {
     const trusted = execFileSync('git', ['show', `${base}:${file}`], {
@@ -185,6 +210,7 @@ module.exports = {
   TEXT_KEYS,
   assertTrustedRunner,
   compareTextData,
+  classifyDiff,
   parseTextData,
   runDataPolicy,
   validateDataDiff,
@@ -194,12 +220,19 @@ module.exports = {
 
 if (require.main === module) {
   try {
-    const [base, head, expectedBase, expectedHead] = process.argv.slice(2);
+    const args = process.argv.slice(2);
+    const classify = args[0] === '--classify';
+    const [base, head, expectedBase, expectedHead] = classify ? args.slice(1) : args;
     const root = path.resolve(__dirname, '..');
-    const result = runDataPolicy(root, base, head, expectedBase, expectedHead);
-    process.stdout.write(
-      `UI text data PASS: base=${base} head=${head} file=${DATA_PATH} changedValues=${result.changes.length}\n`,
-    );
+    if (classify) {
+      const result = classifyDiff(root, base, head, expectedBase, expectedHead);
+      process.stdout.write(`classification=${result.classification}\n`);
+    } else {
+      const result = runDataPolicy(root, base, head, expectedBase, expectedHead);
+      process.stdout.write(
+        `UI text data PASS: base=${base} head=${head} file=${DATA_PATH} changedValues=${result.changes.length}\n`,
+      );
+    }
   } catch (error) {
     process.stderr.write(`UI text data BLOCK: ${error.message}\n`);
     process.exitCode = 1;

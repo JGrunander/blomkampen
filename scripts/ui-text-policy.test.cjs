@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 const policy = require('./ui-text-policy.cjs');
+const {assertBoundTextDelta} = require('./ui-text-probe.cjs');
 
 const initial = fs.readFileSync(
   path.join(__dirname, '../src/content/shareCategoryCopy.json'),
@@ -22,21 +23,56 @@ function packageText(changes) {
   return `${JSON.stringify({schemaVersion: 1, texts}, null, 2)}\n`;
 }
 
+function differentText(current, fixture) {
+  return current === fixture ? `${fixture} alternate` : fixture;
+}
+
 const textPackageA = packageText({
   difficultyChangeLabel: {
-    sv: 'Tillåt ändring av svårighetsgrad',
-    en: 'Allow difficulty changes',
+    sv: differentText(base.texts.difficultyChangeLabel.sv, 'Allow difficulty changes'),
+    en: differentText(base.texts.difficultyChangeLabel.en, 'Player may change difficulty'),
   },
   difficultyHelp: {
-    sv: 'Om rutan inte är ikryssad är svårighetsgraden låst för den som spelar. Övning, språk och de här inställningarna följer med i både länken och QR-koden.',
-    en: 'If the box is not checked, the difficulty level is locked for the player. The exercise, languages and these settings are included in both the link and QR code.',
+    sv: differentText(base.texts.difficultyHelp.sv, 'Difficulty controls stay in the shared link and QR code.'),
+    en: differentText(base.texts.difficultyHelp.en, 'Difficulty controls stay in the shared link and QR code.'),
   },
 });
 const textPackageB = packageText({
   difficultyHelp: {
-    sv: 'Kryssa i rutan för att låta spelaren ändra svårighetsgraden.',
-    en: 'Check the box to let players change the difficulty.',
+    sv: differentText(base.texts.difficultyHelp.sv, 'Player can change difficulty.'),
+    en: differentText(base.texts.difficultyHelp.en, 'Player can change difficulty.'),
   },
+});
+
+function packageWithLabel(value) {
+  const data = JSON.parse(textPackageA);
+  data.texts.difficultyChangeLabel.sv = value;
+  return `${JSON.stringify(data, null, 2)}\n`;
+}
+
+test('binds base and candidate probe values to the exact changed text pair', () => {
+  const changes = [{
+    key: 'difficultyHelp',
+    language: 'sv',
+    before: 'Gammal synlig text',
+    after: 'Ny synlig text',
+  }];
+  assert.doesNotThrow(() => assertBoundTextDelta(
+    changes, 'difficultyHelp', 'sv', 'Gammal synlig text', 'Ny synlig text', 'base',
+  ));
+  assert.doesNotThrow(() => assertBoundTextDelta(
+    changes, 'difficultyHelp', 'sv', 'Gammal synlig text', 'Ny synlig text', 'candidate',
+  ));
+  assert.throws(() => assertBoundTextDelta(
+    [], 'difficultyHelp', 'sv', 'Gammal synlig text', 'Ny synlig text', 'base',
+  ), /unbound base text delta/);
+  assert.throws(() => assertBoundTextDelta(
+    [{...changes[0], after: 'Different text'}],
+    'difficultyHelp', 'sv', 'Gammal synlig text', 'Ny synlig text', 'candidate',
+  ), /unbound candidate text delta/);
+  assert.throws(() => assertBoundTextDelta(
+    changes, 'difficultyHelp', 'sv', 'Samma text', 'Samma text', 'candidate',
+  ), /unbound candidate text delta/);
 });
 const missingKey = structuredClone(base);
 delete missingKey.texts.difficultyHelp;
@@ -56,43 +92,88 @@ test('accepts two distinct text-only packages with the same unchanged policy', (
     'difficultyHelp',
   ]);
   assert.deepEqual(packageB.map(item => item.key), ['difficultyHelp', 'difficultyHelp']);
-  assert.ok(packageA[2].after.includes(packageA[2].before));
-  assert.ok(packageA[3].after.includes(packageA[3].before));
+  assert.ok(packageA.every(item => item.before !== item.after));
   assert.notDeepEqual(packageA, packageB);
 });
 
-test('keeps the bootstrapped strings byte-for-byte equal to the original component text', () => {
-  const original = require('node:child_process').execFileSync(
+test('preserves the bootstrap strings and keeps their component bindings', () => {
+  const bootstrapSha = '926a941c5dca7e6db64e20cd5622f6227baf073b';
+  const bootstrapData = JSON.parse(require('node:child_process').execFileSync(
     'git',
-    ['show', '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23:src/components/ShareCategories.tsx'],
+    ['show', `${bootstrapSha}:src/content/shareCategoryCopy.json`],
+    {cwd: path.resolve(__dirname, '..'), encoding: 'utf8'},
+  ));
+  const mainComponent = require('node:child_process').execFileSync(
+    'git',
+    ['show', `${bootstrapSha}:src/components/ShareCategories.tsx`],
     {cwd: path.resolve(__dirname, '..'), encoding: 'utf8'},
   );
-  for (const [key, texts] of Object.entries(base.texts)) {
-    for (const [language, value] of Object.entries(texts)) {
-      assert.ok(original.includes(value), `${key}.${language} should remain unchanged`);
+  const expectedBootstrapText = {
+    difficultyChangeLabel: {
+      sv: 'Låt spelaren öppna svårighetsinställningarna',
+      en: 'Let the player open difficulty settings',
+    },
+    difficultyHelp: {
+      sv: 'Övning, språk och de här inställningarna följer med i både länken och QR-koden.',
+      en: 'The exercise, languages and these settings are included in both the link and QR code.',
+    },
+  };
+  assert.deepEqual(bootstrapData.texts, expectedBootstrapText);
+  for (const [key, texts] of Object.entries(expectedBootstrapText)) {
+    for (const language of Object.keys(texts)) {
+      assert.ok(mainComponent.includes(
+        `shareCategoryCopy.texts.${key}.${language}`,
+      ), `${key}.${language} should remain wired in the main component`);
     }
   }
 });
 
+test('runs the trusted workflow only for the classifier’s text-package output', () => {
+  const workflow = fs.readFileSync(
+    path.join(__dirname, '../.github/workflows/ui-text-policy.yml'),
+    'utf8',
+  );
+  assert.match(workflow, /pull_request_target:/u);
+  assert.match(workflow, /test "\$BASE_REF" = main/u);
+  assert.match(workflow, /echo "classification=\$classification" >> "\$GITHUB_OUTPUT"/u);
+  assert.match(workflow, /if: steps\.classify\.outputs\.classification == 'text-package'/u);
+  assert.match(workflow, /if: steps\.classify\.outputs\.classification == 'not-text-package'/u);
+  assert.doesNotMatch(workflow, /\$\{\{\s*secrets\./u);
+});
+
 for (const [label, invalid] of [
-  ['empty text', textPackageA.replace('Tillåt ändring av svårighetsgrad', '')],
-  ['URL', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'https://example.com')],
-  ['email address', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'help@example.com')],
-  ['domain address', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'visit example.com now')],
-  ['markup', textPackageA.replace('Tillåt ändring av svårighetsgrad', '<script>alert(1)</script>')],
-  ['code braces', textPackageA.replace('Tillåt ändring av svårighetsgrad', '{window.location}')],
-  ['script expression', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'alert(1)')],
-  ['style assignment', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'style=color')],
-  ['option assignment', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'option=value')],
-  ['control characters', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'New\ntext')],
-  ['oversized text', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'x'.repeat(241))],
-  ['unknown key', textPackageA.replace('"difficultyHelp": {', '"script": {"sv": "x", "en": "x"},\n    "difficultyHelp": {')],
+  ['empty text', packageWithLabel('')],
+  ['URL', packageWithLabel('https://example.com')],
+  ['email address', packageWithLabel('help@example.com')],
+  ['domain address', packageWithLabel('visit example.com now')],
+  ['password prompt', packageWithLabel('Ange ditt lösenord')],
+  ['password word', packageWithLabel('Password required')],
+  ['secret prompt', packageWithLabel('Write the secret here')],
+  ['token prompt', packageWithLabel('Enter your access token')],
+  ['markup', packageWithLabel('<script>alert(1)</script>')],
+  ['code braces', packageWithLabel('{window.location}')],
+  ['script expression', packageWithLabel('alert(1)')],
+  ['style assignment', packageWithLabel('style=color')],
+  ['option assignment', packageWithLabel('option=value')],
+  ['control characters', packageWithLabel('New\ntext')],
+  ['oversized text', packageWithLabel('x'.repeat(241))],
+  ['unknown key', (() => {
+    const data = JSON.parse(textPackageA);
+    data.texts.script = {sv: 'x', en: 'x'};
+    return `${JSON.stringify(data, null, 2)}\n`;
+  })()],
   ['removed key', missingKeyText],
-  ['wrong language key', initial.replace(
-    '"sv": "Låt spelaren öppna svårighetsinställningarna"',
-    '"fr": "Texte"',
-  )],
-  ['unsupported schema', textPackageA.replace('"schemaVersion": 1', '"schemaVersion": 2')],
+  ['wrong language key', (() => {
+    const data = JSON.parse(initial);
+    delete data.texts.difficultyChangeLabel.sv;
+    data.texts.difficultyChangeLabel.fr = 'Texte';
+    return `${JSON.stringify(data, null, 2)}\n`;
+  })()],
+  ['unsupported schema', (() => {
+    const data = JSON.parse(textPackageA);
+    data.schemaVersion = 2;
+    return `${JSON.stringify(data, null, 2)}\n`;
+  })()],
   ['duplicate key', textPackageA.replace('"difficultyChangeLabel": {', '"difficultyChangeLabel": {"sv":"dup","en":"dup"},\n    "difficultyChangeLabel": {')],
   ['non-canonical JSON', textPackageA.replaceAll('  ', ' ')],
   ['invalid JSON', textPackageA.slice(0, -2)],
@@ -136,20 +217,43 @@ test('rejects missing, duplicate and extra diff entries', () => {
 });
 
 test('rejects stale exact refs and non-ancestor base', () => {
-  const root = path.resolve(__dirname, '..');
-  const baseSha = '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23';
-  const headSha = require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD'], {
-    cwd: root,
-    encoding: 'utf8',
-  }).trim();
-  assert.throws(
-    () => policy.verifyExactRefs(root, baseSha, headSha, '4a6dbc08e8b7932710a2f8400154ea70a8277d7b', headSha),
-    /stale or unexpected/,
-  );
-  assert.throws(
-    () => policy.verifyExactRefs(root, headSha, baseSha, headSha, baseSha),
-    /base is not an ancestor/,
-  );
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-text-policy-refs-'));
+  try {
+    const git = (...args) => execFileSync('git', args, {cwd: root, stdio: 'ignore'});
+    git('init', '--quiet');
+    git('config', 'user.name', 'Policy test');
+    git('config', 'user.email', 'policy-test@example.invalid');
+    fs.mkdirSync(path.join(root, 'src/content'), {recursive: true});
+    fs.writeFileSync(path.join(root, policy.DATA_PATH), '{"schemaVersion":1}\n');
+    git('add', '.');
+    git('commit', '--quiet', '-m', 'base');
+    const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: root,
+      encoding: 'utf8',
+    }).trim();
+    git('checkout', '--quiet', '--orphan', 'unrelated');
+    fs.writeFileSync(path.join(root, policy.DATA_PATH), '{"schemaVersion":2}\n');
+    git('add', '.');
+    git('commit', '--quiet', '-m', 'unrelated');
+    const headSha = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: root,
+      encoding: 'utf8',
+    }).trim();
+    assert.throws(
+      () => policy.verifyExactRefs(root, baseSha, headSha, '4a6dbc08e8b7932710a2f8400154ea70a8277d7b', headSha),
+      /stale or unexpected/,
+    );
+    assert.throws(
+      () => policy.verifyExactRefs(root, headSha, baseSha, headSha, baseSha),
+      /base is not an ancestor/,
+    );
+    assert.throws(
+      () => policy.classifyDiff(root, baseSha, headSha, baseSha, headSha),
+      /base is not an ancestor/,
+    );
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
 });
 
 test('binds a real git text-only candidate to exact refs and trusted base tools', t => {
@@ -175,6 +279,14 @@ test('binds a real git text-only candidate to exact refs and trusted base tools'
   const headSha = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
   const result = policy.runDataPolicy(root, baseSha, headSha, baseSha, headSha);
   assert.equal(result.changes.length, 4);
+  assert.equal(
+    policy.classifyDiff(root, baseSha, headSha, baseSha, headSha).classification,
+    'text-package',
+  );
+  assert.equal(execFileSync(process.execPath, [
+    path.join(root, 'scripts/ui-text-policy.cjs'),
+    '--classify', baseSha, headSha, baseSha, headSha,
+  ], {cwd: root, encoding: 'utf8'}), 'classification=text-package\n');
   assert.throws(
     () => policy.runDataPolicy(root, baseSha, headSha, baseSha, baseSha),
     /stale or unexpected/,
@@ -188,8 +300,26 @@ test('binds a real git text-only candidate to exact refs and trusted base tools'
     () => policy.runDataPolicy(root, baseSha, unsafeHead, baseSha, unsafeHead),
     /only the approved UI text JSON file/,
   );
+  assert.equal(
+    policy.classifyDiff(root, baseSha, unsafeHead, baseSha, unsafeHead).classification,
+    'not-text-package',
+  );
+  assert.equal(execFileSync(process.execPath, [
+    path.join(root, 'scripts/ui-text-policy.cjs'),
+    '--classify', baseSha, unsafeHead, baseSha, unsafeHead,
+  ], {cwd: root, encoding: 'utf8'}), 'classification=not-text-package\n');
 
   fs.rmSync(path.join(root, 'src/content/other.json'));
+  fs.writeFileSync(path.join(root, 'src/content/extra.json'), '{}\n');
+  git('add', '.');
+  git('commit', '--quiet', '-m', 'added unrelated file');
+  const addedHead = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
+  assert.equal(
+    policy.classifyDiff(root, baseSha, addedHead, baseSha, addedHead).classification,
+    'not-text-package',
+  );
+
+  fs.rmSync(path.join(root, 'src/content/extra.json'));
   fs.chmodSync(path.join(root, policy.DATA_PATH), 0o755);
   git('add', '.');
   git('commit', '--quiet', '-m', 'executable text file');
