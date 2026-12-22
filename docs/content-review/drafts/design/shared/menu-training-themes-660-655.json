@@ -262,6 +262,64 @@
         "Reuse current A17, A18/A19/A25 manifests; do not open duplicate branches or PRs. No new media."
       ],
       "status": "exact original localization already present in coordinated candidate; new targeted regression proposal saved, not QA or live"
+    },
+    "2026-12-22-0430": {
+      "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "coordinatedHead": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+      "sourceBlobs": {
+        "mainCss": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+        "coordinatedCss": "0b52b032115ade7b4bf9b68b2b34371a4b093d56"
+      },
+      "activationApproved": false,
+      "items": [
+        {
+          "pr": 649,
+          "head": "2591e6a9a54140cce288182804f59a3e49f5981c",
+          "status": "keyboard size and controls-padding already covered by A10/#652 and #759; row gap 0 already in main. Only historical flower-size/padding alternatives below retained conditionally; do not activate without A29 and real geometry."
+        },
+        {
+          "pr": 639,
+          "head": "c13c94269da94bf335b5dabf4548577bde828ff8",
+          "status": "superseded by #649; never replay earlier badge offsets or duplicate keyboard delta"
+        },
+        {
+          "pr": 611,
+          "head": "1889af2027af53caff479c0575e91084320b8d05",
+          "status": "old seven-file patch includes portrait vertical sequence and zoom refactors beyond original CSS intent; do not replay over #771 and #704. Retain original e2e/screenFit.spec.ts 29-image containment test as reference; adapt to current route and zoom behavior, check latest A09/A11/A12 in current shared components."
+        }
+      ],
+      "conditionalFlowerDelta": [
+        {
+          "path": "src/index.css",
+          "before": "--portrait-flower-scale: .5;\n    min-height: 0;\n    padding-block: .375rem;",
+          "after": "--portrait-flower-scale: .46;\n    min-height: 0;\n    padding-block: .125rem;",
+          "staticUniqueContextMatches": 2
+        },
+        {
+          "path": "src/index.css",
+          "before": "--portrait-flower-scale: .42;",
+          "after": "--portrait-flower-scale: .43;",
+          "staticUniqueContextMatches": 2
+        },
+        {
+          "path": "src/index.css",
+          "before": "--portrait-flower-scale: .35;",
+          "after": "--portrait-flower-scale: .39;",
+          "staticUniqueContextMatches": 2
+        }
+      ],
+      "staticUniqueContextMatches": 6,
+      "existingKeyboardChecks": [
+        "min-height: clamp(51px, 7.5dvh, 58px);",
+        "min-height: clamp(54px, 8dvh, 62px);",
+        "padding-block: 6px;"
+      ],
+      "acceptance": [
+        "A29 latest requirement takes precedence; confirm original approved relative flower scale and actual layout before choosing values. Test 320x568, 390x844, 430x932 normal/fullscreen, no lost keyboard anchors, no clipping or change to sound-play/newcomer.",
+        "Reuse A10 and #759 keyboard hunks exactly once. Preserve hidden portrait info badge (current e2e/mobilePortrait.spec.ts), #771 zoom and #704/ThreeStepSign behavior. Test all 29 letters and affected one/two/three-step signs in main/Dela/sv-en; do not replace old zoom code."
+      ],
+      "media": "ej behövs för kod/layout",
+      "status": "historical exact source delta mapped and statically checked; no active QA, no activation or live"
     }
   }
 }
