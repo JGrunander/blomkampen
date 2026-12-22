@@ -75,5 +75,37 @@
     "exact current base/head QA with regression findings classification and product acceptance",
     "central registration/promotion contract and production proof"
   ],
-  "live": "unverified"
+  "live": "unverified",
+  "acceptanceFollowup20261222": {
+    "sourceOrder": 7805453863,
+    "candidateHead": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+    "checkedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "scope": "A26 additional regression-only delta against existing #772 candidate; do not activate automatically",
+    "runtimeStaticEvidence": [
+      "captureRound includes countHintOpen",
+      "undoNext restores saved.countHintOpen",
+      "next resets countHintOpen to null",
+      "HintOffer uses size-11 close target; actual layout remains unverified"
+    ],
+    "patches": [
+      {
+        "path": "src/test/soundTapAnswerReveal.test.tsx",
+        "sourceBlob": "f8aace889d1421a3d368d211c3f2d58219dbbda3",
+        "before": "  fireEvent.click(screen.getByRole(\"button\", {name:\"Nästa\"}));\n  wrong(); wrong();\n  expect(screen.getByRole(\"button\", {name:\"Visa ledtråd\"})).toBeTruthy();\n});",
+        "after": "  fireEvent.click(screen.getByRole(\"button\", {name:\"Nästa\"}));\n  fireEvent.click(screen.getByRole(\"button\", {name:\"Ångra\"}));\n  await waitFor(() => expect(screen.queryByRole(\"button\", {name:\"Visa ledtråd\"})).toBeNull());\n  expect(screen.queryByTestId(\"sound-play-count-hint\")).toBeNull();\n  expect(screen.queryByTestId(\"sound-play-revealed-answer\")).toBeNull();\n  expect(screen.getByTestId(\"flower\")).toBeTruthy();\n  expect(check).toBeDisabled();\n  fireEvent.click(screen.getByRole(\"button\", {name:\"Nästa\"}));\n  wrong(); wrong();\n  expect(screen.getByRole(\"button\", {name:\"Visa ledtråd\"})).toBeTruthy();\n});",
+        "acceptance": "Restore dismissed offer on Undo, no revealed answer or consumed tap, reset for next round.",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "e2e/svFiveSentenceActivation.spec.ts",
+        "sourceBlob": "63a02ca001daff00f31aee83b9fbd9fc336afeb2",
+        "before": "        await expect(close).toBeVisible();\n        await close.click();",
+        "after": "        await expect(close).toBeVisible();\n        // The small visual icon must keep the approved 44 CSS px touch target.\n        await expect.poll(() => close.evaluate(button => button.offsetWidth)).toBeGreaterThanOrEqual(44);\n        await expect.poll(() => close.evaluate(button => button.offsetHeight)).toBeGreaterThanOrEqual(44);\n        await close.click();",
+        "acceptance": "At least 44 CSS px hit target for close in existing two route test cases.",
+        "uniqueContextMatches": 1
+      }
+    ],
+    "qa": "2/2 unique exact static contexts; no runtime, browser or unit tests executed. Apply to existing candidate after central reservation becomes available; verify on rebased base/head.",
+    "remaining": "Shrink-to-fit instead of horizontal scrolling for exceptionally wide whole words remains unresolved; no new runtime styling introduced."
+  }
 }
