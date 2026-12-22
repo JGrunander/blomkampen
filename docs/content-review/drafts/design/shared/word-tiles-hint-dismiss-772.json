@@ -629,5 +629,130 @@
       "#794 correct gate, owner approval of exact normal PR and full QA"
     ],
     "nextTask": "Validate actual base/candidate screenshot geometry and text fit (including long labels, colored spans, font readiness, same mounted resize, both routes and en), correct any width/height movement before materialization. No separate QA launch during A–E."
+  },
+  "pictureLabelScaleFollowup20261222": {
+    "date": "2026-12-22",
+    "time": "23:30 CET",
+    "type": "design",
+    "language": "shared",
+    "role": ":30",
+    "entryId": "A26",
+    "field": "picture-label-scale-measurement",
+    "activationApproved": false,
+    "status": "prepared-source-delta-isolated-browser-tested-not-runtime",
+    "checkedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "sourceRef": "fix/sound-word-tiles-hint-dismiss-20261217",
+    "candidateHead": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+    "sourceOrders": [
+      7805797681,
+      7866158303
+    ],
+    "targetRoutes": [
+      "/",
+      "/dela/spraklekar",
+      "/dela/svenska/engelska"
+    ],
+    "sourceBlobs": [
+      {
+        "path": "src/components/SoundPictureLabel.tsx",
+        "candidate": "cd207a4d74503d4ecabf5be887c9cfdf5936594a"
+      },
+      {
+        "path": "src/index.css",
+        "candidate": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a"
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "candidate": "f6478f910b21871a98ff27d4ae310c890e062815"
+      },
+      {
+        "path": "e2e/svFiveSentenceActivation.spec.ts",
+        "candidate": "63a02ca001daff00f31aee83b9fbd9fc336afeb2"
+      },
+      {
+        "path": "src/test/soundTapAnswerReveal.test.tsx",
+        "candidate": "f8aace889d1421a3d368d211c3f2d58219dbbda3"
+      }
+    ],
+    "patches": [
+      {
+        "path": "src/components/SoundPictureLabel.tsx",
+        "sourceBlob": "cd207a4d74503d4ecabf5be887c9cfdf5936594a",
+        "before": "      const width = () => textBox.getBoundingClientRect().width;",
+        "after": "      // Compare layout CSS pixels on both sides; a game transform changes rendered rectangles.\n      const width = () => Math.max(textBox.offsetWidth, textBox.scrollWidth);",
+        "uniqueContextMatches": 1,
+        "appliesAfter": "pictureLabelFitFollowup20261222; all earlier A26 blocks retained in order",
+        "purpose": "Use layout CSS pixels for both label and available width. Prevent overflow at reduced game scale and unnecessary shrinking when enlarged."
+      }
+    ],
+    "staticEvidence": {
+      "previousBlocks": 20,
+      "newBlocks": 1,
+      "uniqueContexts": 21
+    },
+    "isolatedBrowserEvidence": {
+      "browser": "Chromium 144.0.7559.96",
+      "fixture": "Actual DOM CSS reproducing prepared SoundPictureLabel grid, min-height, colored flex-nowrap max-content spans and 16-step font fit; transformed parent, not the mounted React app. Compared old getBoundingClientRect().width vs new max(offsetWidth,scrollWidth) to box.clientWidth.",
+      "widths": [
+        68,
+        96,
+        140,
+        220
+      ],
+      "transformScales": [
+        0.6,
+        0.8,
+        1,
+        1.25,
+        1.5
+      ],
+      "sampleParts": [
+        [
+          "sol"
+        ],
+        [
+          "brand",
+          "bils",
+          "ste",
+          "ge"
+        ],
+        [
+          "extra",
+          "ordin",
+          "arily",
+          "long",
+          "word"
+        ]
+      ],
+      "cases": 60,
+      "oldOverflowCases": 14,
+      "newCasesPassingAll": 60,
+      "zoomInvariantGroups": 12,
+      "totalGroups": 12,
+      "assertions": [
+        "label within rendered box tolerance 1 CSS px",
+        "same outer label and image dimensions before/after fit",
+        "single row of spans",
+        "alternating colors retained for multiple spans",
+        "unchanged text",
+        "font no larger than preferred",
+        "same selected font across five transform scales per width/text group"
+      ],
+      "limitations": "Fixture geometry only; no React build, actual game viewport, physical device, Cloudflare or actual language-corpus acceptance. Synthetic stress strings are not new pedagogical entries."
+    },
+    "dedup": "Nine named design drafts re-read; 12 targeted candidate file lists and 10 overlapping file patches reviewed; recent non-dependency PRs #793/#795/#796 checked. #748 old index.css hunk would set compact multi-syllable white-space: normal and repeats #758 font sizes. Preserve #748 independent silhouette changes only, do not transplant its outdated label hunk; reconcile exact current base/head once authorized. #759 shared CSS changes not this label. A29 zoom/row centering remains separate. Older PR inventory not exhaustive.",
+    "dependsOn": [
+      "Earlier A26 manifest patches",
+      "#794 relevant gate",
+      "Owner approval of exact normal PR and full QA",
+      "#748/A13–A14: avoid old picture-label CSS on eventual materialization"
+    ],
+    "media": {
+      "workImage": "not-needed",
+      "azure": "not-needed",
+      "elevenLabs": "not-needed"
+    },
+    "live": "unverified",
+    "nextTask": "Run real combined A26 base/candidate geometry and all text-fit states in both routes incl. sv/en and full viewport set after correct gate; verify the actual game zoom and CSS cascade with #748 and A29 without reintroducing wrapping. No new active PR or QA now."
   }
 }
