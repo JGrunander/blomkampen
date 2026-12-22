@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-CLOTHING-21-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-21"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7810830968"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-21-20261217",
+      "head": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+      "base": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+      "path": "content/source/existing-review/en.json",
+      "blob": "484c71ceac90441a800315a29e3024d4812f3130",
+      "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566",
+      "originalFileManifest": [
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "484c71ceac90441a800315a29e3024d4812f3130",
+          "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+          "verification": "753 unique original source rows compared; only 4 exact direct clue fields changed"
+        },
+        {
+          "path": "content/source/danish-12.json",
+          "blob": "666526eaa66ff184fb2bb72f94dbc15ad9738e1f",
+          "previousBlob": "7b3d98957a9ea9ad10d5c431b7ef4d7c9ed386a6",
+          "verification": "Original base/head read and JSON parsed; semantic delta and current-main successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "content/source/danish-90.json",
+          "blob": "302c4805cef85141abb9e1942c6b7550a1395b3e",
+          "previousBlob": "6248ac0bef89ed493f6edc6bd4eb06ac2d61f069",
+          "verification": "Original base/head read and JSON parsed; semantic delta and current-main successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "b525e10ab9946f2e8a2e58264bba15273759bc30",
+          "previousBlob": "781440bfd245dd2526416ed06df6dbef9fe70401",
+          "verification": "Original base/head read and JSON parsed; semantic delta and current-main successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "blob": "5f817b7c39a9c2e9d61d55a62408d4c02dfe053e",
+          "previousBlob": "8f1258a1d86813d72305d49f08e5194118039ecd",
+          "verification": "Original base/head read and JSON parsed; semantic delta and current-main successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "blob": "0c01a5f09b06192c92b1fe7be57a6bb190adfa2c",
+          "previousBlob": "c1316c733519c64c1ab7611a3a08ac72e30e9cc0",
+          "verification": "Original base/head read and JSON parsed; semantic delta and current-main successor/history validation pending; not approved for replay"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0491:direct",
+    "legacy.en.0492:direct",
+    "legacy.en.0497:direct",
+    "legacy.en.0499:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 and exact owner approval",
+    "original predecessor MAIN-CLUES-EN-20261217-20; reconcile 5 companion files, successor signatures and history against fresh main; no ancestor replay",
+    "global semantic/reservation dedup and full QA through central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "358 history rows / 134 sound-play rows; 19/19 history; 7/7 catalog tests; historical, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 6,
+    "liveVerified": false,
+    "dedupScope": "18 named English manifests read without exact entry-ID overlap; 1270 #731 and 2500 returned #118 comments checked; open PR list and existing reservations reviewed; global semantic dedup pending",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0491:direct",
+      "entryId": "legacy.en.0491",
+      "conceptId": "subject.clothing.trousers",
+      "displayWord": "TROUSERS",
+      "acceptedAnswers": [
+        "TROUSERS"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Clothing for the legs",
+      "next": "Clothing worn from the waist down, with a separate part for each leg.",
+      "counterpartBefore": "As the child walks through tall grass, the fabric protects each leg separately.",
+      "counterpartAfter": "As the child walks through tall grass, the fabric protects each leg separately.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-21-20261217",
+        "head": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+        "base": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+        "path": "content/source/existing-review/en.json",
+        "blob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0492:direct",
+      "entryId": "legacy.en.0492",
+      "conceptId": "subject.clothing.sweater",
+      "displayWord": "SWEATER",
+      "acceptedAnswers": [
+        "SWEATER"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Warm top made of fabric",
+      "next": "A warm top for the upper body, often knitted from wool or yarn.",
+      "counterpartBefore": "Knitting needles click as a soft winter top takes shape.",
+      "counterpartAfter": "Knitting needles click as a soft winter top takes shape.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-21-20261217",
+        "head": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+        "base": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+        "path": "content/source/existing-review/en.json",
+        "blob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0497:direct",
+      "entryId": "legacy.en.0497",
+      "conceptId": "subject.clothing.shoes",
+      "displayWord": "SHOES",
+      "acceptedAnswers": [
+        "SHOES"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Protects feet when walking.",
+      "next": "Things worn on the feet to protect them while walking or running.",
+      "counterpartBefore": "A pair waits by the door to meet the pavement instead of your bare feet.",
+      "counterpartAfter": "A pair waits by the door to meet the pavement instead of your bare feet.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-21-20261217",
+        "head": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+        "base": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+        "path": "content/source/existing-review/en.json",
+        "blob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0499:direct",
+      "entryId": "legacy.en.0499",
+      "conceptId": "subject.clothing.shorts",
+      "displayWord": "SHORTS",
+      "acceptedAnswers": [
+        "SHORTS"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Short pants for summer.",
+      "next": "Clothing with two leg openings that ends above or near the knees.",
+      "counterpartBefore": "On a hot day, the child wants bare lower legs but a separate opening for each leg.",
+      "counterpartAfter": "On a hot day, the child wants bare lower legs but a separate opening for each leg.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-21-20261217",
+        "head": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+        "base": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+        "path": "content/source/existing-review/en.json",
+        "blob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    }
+  ]
+}
