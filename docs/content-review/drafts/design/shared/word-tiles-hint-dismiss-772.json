@@ -242,5 +242,142 @@
     ],
     "media": "none",
     "nextTask": "Continue remaining image-label and geometry acceptance under existing A26 manifest; send only exact reviewed source delta to Copilot at appropriate gate; no active source change here."
+  },
+  "pictureLabelFitFollowup20261222": {
+    "date": "2026-12-22",
+    "type": "design",
+    "language": "shared",
+    "role": 30,
+    "entryId": "A26",
+    "field": "picture-label-fit",
+    "activationApproved": false,
+    "status": "prepared-inactive-isolated-browser-tested-not-runtime",
+    "sourceOrders": [
+      7805797681,
+      7805819984,
+      7866158303
+    ],
+    "checkedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "sourceRef": "fix/sound-word-tiles-hint-dismiss-20261217",
+    "candidateHead": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+    "targetRoutes": [
+      "/",
+      "/dela/spraklekar",
+      "/dela/svenska/engelska"
+    ],
+    "scope": "Existing A26/#772 picture-label subdelta only; no new entry or queue. Preserve earlier word-tile/Undo patches, leave standalone segmented-answer fit for next step. Do not copy entire historical CSS or merge #772 old head.",
+    "dependencies": [
+      "A26 previous fontFitFollowup20261222",
+      "A29 layout coordination without changing picture/card size in text-fit step",
+      "#794 correct gate, exact normal PR approval and full QA"
+    ],
+    "sourceBlobs": [
+      {
+        "path": "src/components/SoundPictureLabel.tsx",
+        "main": "cd207a4d74503d4ecabf5be887c9cfdf5936594a",
+        "candidate": "cd207a4d74503d4ecabf5be887c9cfdf5936594a",
+        "coordinated759": "cd207a4d74503d4ecabf5be887c9cfdf5936594a"
+      },
+      {
+        "path": "src/index.css",
+        "main": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+        "candidate": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a",
+        "coordinated759": "0b52b032115ade7b4bf9b68b2b34371a4b093d56"
+      }
+    ],
+    "patches": [
+      {
+        "path": "src/components/SoundPictureLabel.tsx",
+        "blob": "cd207a4d74503d4ecabf5be887c9cfdf5936594a",
+        "before": "import { useEffect, useRef, useState } from \"react\";\nimport type { ContentLanguage } from \"@/content/validation\";\nimport { soundPictureSyllables } from \"@/content/soundPictureSyllables\";\n\nexport function SoundPictureLabel({ text, language }: { text: string; language: ContentLanguage }) {\n  const label = useRef<HTMLSpanElement>(null);\n  const measure = useRef<HTMLSpanElement>(null);\n  const [compact, setCompact] = useState(false);\n\n  useEffect(() => {\n    const box = label.current;\n    const ruler = measure.current;\n    if (!box || !ruler) return;\n    const update = () => setCompact(ruler.getBoundingClientRect().width > box.getBoundingClientRect().width);\n    update();\n    if (typeof ResizeObserver === \"undefined\") return;\n    const observer = new ResizeObserver(update);\n    observer.observe(box);\n    observer.observe(ruler);\n    return () => observer.disconnect();\n  }, [text]);\n\n  const syllables = soundPictureSyllables(language, text);\n  return (\n    <span ref={label} className=\"sound-picture-label\" data-compact={compact} aria-hidden=\"true\">\n      <span ref={measure} className=\"sound-picture-label-measure\" data-text={text} />\n      <span className=\"sound-picture-label-text\">\n        {syllables.map((part, index) => (\n          <span key={index} className=\"sound-picture-syllable\">{part}</span>\n        ))}\n      </span>\n    </span>\n  );\n}\n",
+        "after": "import { useLayoutEffect, useRef } from \"react\";\nimport type { ContentLanguage } from \"@/content/validation\";\nimport { soundPictureSyllables } from \"@/content/soundPictureSyllables\";\n\nexport function SoundPictureLabel({ text, language }: { text: string; language: ContentLanguage }) {\n  const label = useRef<HTMLSpanElement>(null);\n  const labelText = useRef<HTMLSpanElement>(null);\n\n  useLayoutEffect(() => {\n    const box = label.current;\n    const textBox = labelText.current;\n    if (!box || !textBox) return;\n    let active = true;\n    const fit = () => {\n      if (!active || box.clientWidth <= 1) return;\n      textBox.style.removeProperty('font-size');\n      const available = box.clientWidth;\n      const preferred = parseFloat(getComputedStyle(textBox).fontSize);\n      if (!Number.isFinite(preferred) || preferred <= 0) return;\n      const width = () => textBox.getBoundingClientRect().width;\n      box.dataset.compact = String(width() > available);\n      if (width() <= available) return;\n      let low = 0;\n      let high = preferred;\n      for (let i = 0; i < 16; i++) {\n        const mid = (low + high) / 2;\n        textBox.style.fontSize = `${mid}px`;\n        if (width() <= available - 0.5) low = mid;\n        else high = mid;\n      }\n      textBox.style.fontSize = `${low}px`;\n    };\n    fit();\n    const observer = typeof ResizeObserver === \"undefined\" ? undefined : new ResizeObserver(fit);\n    observer?.observe(box);\n    const owner = box.closest(\"[data-sound-play]\");\n    if (owner) observer?.observe(owner);\n    window.addEventListener(\"resize\", fit);\n    document.fonts?.addEventListener(\"loadingdone\", fit);\n    void document.fonts?.ready.then(fit);\n    return () => {\n      active = false;\n      observer?.disconnect();\n      window.removeEventListener(\"resize\", fit);\n      document.fonts?.removeEventListener(\"loadingdone\", fit);\n    };\n  }, [text, language]);\n\n  const syllables = soundPictureSyllables(language, text);\n  return (\n    <span ref={label} className=\"sound-picture-label\" aria-hidden=\"true\">\n      <span ref={labelText} className=\"sound-picture-label-text\">\n        {syllables.map((part, index) => (\n          <span key={index} className=\"sound-picture-syllable\">{part}</span>\n        ))}\n      </span>\n    </span>\n  );\n}\n",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/index.css",
+        "blob": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a",
+        "before": "  place-items: center;\n  width: 100%;\n  min-height: calc(var(--sound-label-size) * 2.4);",
+        "after": "  place-items: center;\n  grid-template-columns: minmax(0, 1fr);\n  width: 100%;\n  min-width: 0;\n  min-height: calc(var(--sound-label-size) * 2.4);",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/index.css",
+        "blob": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a",
+        "before": "/* Only break at verified syllable boundaries; never split an unknown word.\n   An exceptionally wide segment remains readable by scrolling within the label. */\n.sound-picture-label-text,\n.sound-play-segmented-answer {",
+        "after": "/* Keep the label on one line; the component measures its actual colored spans. */\n.sound-picture-label-text {\n  display: flex;\n  flex-wrap: nowrap;\n  justify-content: center;\n  width: max-content;\n  white-space: nowrap;\n  font-size: calc(var(--sound-label-size) * 1.15);\n}\n/* Existing segmented-answer rules remain separate until their own fit is prepared. */\n.sound-play-segmented-answer {",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/index.css",
+        "blob": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a",
+        "before": ".sound-picture-label[data-compact=\"true\"] .sound-picture-label-text {\n  font-size: calc(var(--sound-label-size) - 1.4px);\n}\n.sound-picture-label-measure {\n  position: absolute;\n  visibility: hidden;\n  width: max-content;\n  white-space: nowrap;\n}\n.sound-picture-label-measure::before {\n  content: attr(data-text);\n}\n",
+        "after": "",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/index.css",
+        "blob": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a",
+        "before": ".sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {\n  color: #000000;\n  flex-wrap: nowrap;\n}\n.sound-picture-label[data-compact=\"true\"] .sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {\n  flex-wrap: wrap;\n}",
+        "after": ".sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {\n  color: #000000;\n}",
+        "uniqueContextMatches": 1
+      }
+    ],
+    "isolatedChromiumEvidence": {
+      "total": 42,
+      "passed": 42,
+      "samples": [
+        [
+          "Väckarklocka"
+        ],
+        [
+          "Mo",
+          "tor",
+          "cy",
+          "kel"
+        ],
+        [
+          "Mo",
+          "tor",
+          "cy",
+          "cle"
+        ],
+        [
+          "Sjuksköterskeutbildningsprogrammet"
+        ],
+        [
+          "Donaudampfschifffahrtsgesellschaftskapitän"
+        ],
+        [
+          "長い日本語の文章を一つの長い単語として表示する"
+        ],
+        [
+          "고",
+          "양",
+          "이"
+        ]
+      ],
+      "cardWidths": [
+        142,
+        214,
+        320,
+        520,
+        142,
+        520
+      ],
+      "assertions": "One row, center, no overflow, exact text, alternating color, font <= preferred, same picture/card/label offset geometry before/after shrink. Repeated same DOM narrow-wide-narrow-wide (manual fit invocation, not observer lifecycle).",
+      "example": {
+        "word": "Väckarklocka",
+        "narrowPreferred": 25.76,
+        "narrowActual": 19.3298,
+        "widePreferred": 28.98,
+        "wideActual": 28.98
+      },
+      "limitation": "HTML/CSS fixture, not React/app/Tailwind, not actual language banks or hardware. Long synthetic Swedish word reached 6.87984px at 142px card: legibility must be reviewed on actual exercise, cannot claim acceptance. Test excludes actual font loading/observer cleanup, narrow extreme and segmented-answer components."
+    },
+    "dedup": "Existing #772/#759 and their current exact label component blobs, nine named design draft manifests, existing delivery manifest and targeted PR search (SoundPictureLabel/#397, bildetiketter, ordbrickor) checked; no duplicate fit implementation found there. Older PR inventory not exhaustive. Preserve prior source orders and exact candidate; no additional branch.",
+    "qa": "4 unique CSS anchors + exact whole component before verified; isolated fixture 42/42. Full normal QA, not picture-label-css fast path (changes component and CSS); do not change narrow QA planner or its tests. Real route test should measure all syllables fit on one row, both colors preserved, picture/card/label geometry, wide/narrow resize same DOM, exact 25.76/28.98 maximum, sv/en and supported languages; check actual long labels and no answer leaks. Actual browser/React/physical-device QA not run.",
+    "media": "not needed; no synthesis",
+    "live": "unverified",
+    "nextTask": "Finish standalone segmented-answer fit and verify current source before a single coordinated #772 code PR at appropriate gate; preserve old merge stop. Verify legibility/geometry in real game."
   }
 }
