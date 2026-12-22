@@ -648,7 +648,113 @@
     "audio": "not run",
     "project": "not run",
     "browser": "not run",
-    "physicalDevice": "not run"
+    "physicalDevice": "not run",
+    "currentSourceRevalidation": {
+      "date": "2026-12-22",
+      "base": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+      "previousDraftHead": "8bf2555d9a6c5a5b60756d9610e0694e92c3d912",
+      "previousDraftBlob": "41fa4d7e0281cbab4204ee219435de07423858b8",
+      "sourceFiles": [
+        {
+          "path": "src/content/serbianOralChallenges.ts",
+          "blob": "255b6c1a08f3331645b7aa72a13d530627801155"
+        },
+        {
+          "path": "src/content/soundPlay/sr.json",
+          "blob": "865456f3029b001d6cede7714f2d9846153c9565"
+        },
+        {
+          "path": "src/content/playableSoundRounds.ts",
+          "blob": "0e9bc726055ed372cd884d88304465b395f0d2a8"
+        }
+      ],
+      "mainSourceRows": 26,
+      "namedSerbianDraftsRead": 13,
+      "existingDraftRows": 57,
+      "duplicateUnorderedWordTriples": 0,
+      "missingCanonicalPhonemeWordsAcrossDrafts": 44,
+      "missingCanonicalPictureKeys": 0,
+      "pictureKeyDifferences": 0,
+      "existingCanonicalPhonemeMismatches": 0,
+      "unpaddedProvisionalIds": [
+        "sr-odd-onset-76",
+        "sr-odd-onset-77",
+        "sr-odd-onset-78",
+        "sr-odd-onset-79"
+      ],
+      "scope": "Revalidation of existing drafts and current source, not a new task count or native language QA. No additional drafts authored. Full older PR/history/private media inventory not proven.",
+      "next": "Resolve stable add/field mapping for existing 027–083 before any new positional ID; 084 remains preliminary."
+    },
+    "workReuseEvidence": {
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7956095050",
+      "base": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+      "matchedExistingAssets": [
+        {
+          "provisionalId": "sr-odd-onset-080",
+          "word": "слон",
+          "concept": "elephant",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-elephant.webp",
+          "blob": "0610973065a6c17721759305e8a8b41acf77ec21"
+        },
+        {
+          "provisionalId": "sr-odd-onset-080",
+          "word": "риба",
+          "concept": "fish",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+          "blob": "eba26d58d9033dd1ec99382ee1404bb4ef647ed3"
+        },
+        {
+          "provisionalId": "sr-odd-onset-081",
+          "word": "банана",
+          "concept": "banana",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-banana.webp",
+          "blob": "536d001c4a87a82a5f106c11dcb68fadd7e43e24"
+        },
+        {
+          "provisionalId": "sr-odd-onset-081",
+          "word": "пас",
+          "concept": "dog",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+          "blob": "3e88df06203da52a921966153c63d5a35606ca7d"
+        },
+        {
+          "provisionalId": "sr-odd-onset-082",
+          "word": "лептир",
+          "concept": "butterfly",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-butterfly.webp",
+          "blob": "17409ddd320b24942a4ad4e87a40928ac9016dd2"
+        },
+        {
+          "provisionalId": "sr-odd-onset-082",
+          "word": "мачка",
+          "concept": "cat",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+          "blob": "0039a233e0326342d1d682c7f291f82cbbd645c8"
+        },
+        {
+          "provisionalId": "sr-odd-onset-083",
+          "word": "кофа",
+          "concept": "bucket",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-bucket.webp",
+          "blob": "4511c83d10c9db131a7338eb5fb8cac56fafb9d7"
+        },
+        {
+          "provisionalId": "sr-odd-onset-083",
+          "word": "коњ",
+          "concept": "horse",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-horse.webp",
+          "blob": "1fbcc2b2b56b758e1b71ecec8b6a0fda075fbbc6"
+        },
+        {
+          "provisionalId": "sr-odd-onset-083",
+          "word": "сунце",
+          "concept": "sun",
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp",
+          "blob": "ce5e3eab7c9ffb0b67c8fc2881d5bdacdcda99cd"
+        }
+      ],
+      "limitations": "Work reported visual preview; these nine exact assets exist, but Serbian runtime uses local symbols, not proven Work mapping. Candle, balloon and shovel/spade: no verified Work ID yet; alias/archive dedup and physical glyph test remain. No new order or image approval."
+    }
   },
   "counts": {
     "newEntries": 0,
@@ -673,9 +779,13 @@
   ],
   "handoff": {
     "issue": 794,
-    "phase": "B1 QA completed, independent review pending; F content not approved",
+    "phase": "Hold: #795 merged as dormant bootstrap; B1 completion and approved Språklekar typed recipient remain pending",
     "releasePR": false,
     "qaDispatch": false,
-    "legacy793": "archived; never merge or develop"
-  }
+    "legacy793": "archived; never merge or develop",
+    "receiptStatus": "not-receivable",
+    "reason": "The current canonical onsetRows has only 26 rows and derives oralTaskId from array position. No stable add-form/field mapping for these provisional IDs or phoneme dictionary entries has been approved. No executable changes; preserve original proposed delta and exact prior dependencies for future recipient review.",
+    "activationApproved": false
+  },
+  "changes": []
 }
