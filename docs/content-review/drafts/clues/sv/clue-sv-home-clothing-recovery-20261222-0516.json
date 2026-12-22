@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-HOME-CLOTHING-RECOVERY-20261222-0516",
+  "category": "clues",
+  "language": "sv",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "mode": "alla-ord",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": {
+    "ref": "main",
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+  },
+  "contentIds": [
+    "subject.home.hallway.sv:vague",
+    "subject.home.yard.sv:vague",
+    "subject.clothing.suspenders.sv:vague"
+  ],
+  "previousOwnCheckpoints": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7934257172",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7935664180"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+    "operation": "Exact verified previous values; use existing typed launch clue adapter for materialization; no changes to source in this storage ref."
+  },
+  "builtCatalog": {
+    "path": "src/content/catalog/entries-03.json",
+    "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+    "scope": "inchecked catalogue only, not current full runtime"
+  },
+  "existingAdapter": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+    "targetEntries": 0
+  },
+  "candidateEvidence": [
+    {
+      "ref": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+      "name": "work/qa-auto-clues-sv-02-20261216",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "targetRows": 3,
+      "result": "All 3 source pairs and effective word values match current before values"
+    },
+    {
+      "ref": "c2f12cd18a31a2aa56d127d920db8d7d82790b19",
+      "name": "work/qa-auto-clues-sv-34-20261219",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "30c32f0ffb1291215049e9f46b36433ab8f5fd81",
+      "targetRows": 3,
+      "result": "All 3 source pairs and effective word values match current before values"
+    },
+    {
+      "ref": "1ad624966b356f8e9bc59b2d5db6b353c9981c53",
+      "name": "work/qa-auto-clues-sv-35-20261219",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+      "targetRows": 3,
+      "result": "All 3 source pairs and effective word values match current before values"
+    },
+    {
+      "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+      "name": "draft/launch-sv-ordinary-clues-20261212",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+      "targetRows": 0,
+      "result": "No selected ID in existing adapter"
+    },
+    {
+      "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "name": "draft/launch-sv-animal-clues-20261213",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+      "targetRows": 0,
+      "result": "No selected ID in existing adapter"
+    },
+    {
+      "ref": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+      "name": "qa/delivery-snow-20261216",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+      "targetRows": 0,
+      "result": "No selected ID in existing adapter"
+    },
+    {
+      "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "name": "main",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+      "targetRows": 0,
+      "result": "No selected ID in existing adapter"
+    }
+  ],
+  "historicalEvidence": {
+    "sourceComments": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+    ],
+    "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+    "originalCatalogBlob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+    "originalManifestSha256": "4d3ab37f18bac5303f4e44cbae6be5a598e2f7eeee5b6ed3e40b5ebb8119457f",
+    "originalManifestSize": 70,
+    "pairDigests": [
+      {
+        "entryId": "subject.home.hallway.sv",
+        "beforeSha256": "ac1009cf59311cf3e617ab5586e40492ec1195dce983f986b549dbf9e632d0d0",
+        "afterSha256": "c81abd0780dde14ffec3b9dca2556dc02945c04d06dff5ee404cb50e5193d547",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "subject.home.yard.sv",
+        "beforeSha256": "f46cc4a0b7d27b47adf23ffd9f7f6c0cd45a87a45d8f23b12e9d45259ba1acbf",
+        "afterSha256": "01aee2a59d7aefa8cd587b07db19f308b075b23c14c6cadf2395cd9196809f8b",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "subject.clothing.suspenders.sv",
+        "beforeSha256": "071f205dc38baab22da7f0fa318c71913fb529a6e7b3172e3fb67b1599a1a609",
+        "afterSha256": "ea7a4b7c49f58e5e9367a8f23b5f58d7810d7f8db105849ae861abd959881d47",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      }
+    ],
+    "historicalTest": "Original combined local production build, content validation and 25 voice checks reported passed; applies to earlier combined candidate, not present exact head."
+  },
+  "dedup": {
+    "journalComments": 1242,
+    "historicalComments118": 2500,
+    "matchingComments": [
+      7670486054,
+      7671183575,
+      7934257172,
+      7935664180
+    ],
+    "svDrafts": [
+      {
+        "ref": "fb15dd26ed7f4c3088b48091c2ca3d4f53774bb4",
+        "name": "drafts/clues/sv/clue-sv-b06-b07-20261221",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-b06-b07-20261221.json",
+        "blob": "92ee1cee88ff3441c3cd9038a5aadde7caa08755",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "10b65cf8951ffcacf7add5e696de468e6d678672",
+        "name": "drafts/clues/sv/clue-sv-b22-20261221",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json",
+        "blob": "69c51b10e9f713641aa5f30abf55d629aa66e1ce",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "72df634b3209f16d753c6d01ac7e7ec8b451a60f",
+        "name": "drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716.json",
+        "blob": "85373051db5496550bad555613f11c663513a37f",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "10f18dd78596961e8cc05f10fdcba959078276a9",
+        "name": "drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516.json",
+        "blob": "cb8ff19cf7ca5f290427e16bcc0a81f74ca79aa8",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "2f6e7a3ba8b571e0c50cb6983b1cc344cdaeeb20",
+        "name": "drafts/clues/sv/clue-sv-feelings-0546-0560-20261221-2316",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-feelings-0546-0560-20261221-2316.json",
+        "blob": "cef85ad249a98511c52d66c3dc870f3393f4c715",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "2bc5598e6133ec3123f2bfb597336c346d04f9f4",
+        "name": "drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316.json",
+        "blob": "4864613df451a90bb2adbca9afc73ddd88a35828",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "2969b73c6a1d12d5f0648b031efb880a2fb85718",
+        "name": "drafts/clues/sv/clue-sv-home-recovery-0563-0565-20261222-0316",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-home-recovery-0563-0565-20261222-0316.json",
+        "blob": "7bd9d4cb92279ac0cc455a938f717f53aae52af6",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "da9ea477b3672bb2fd0d4d5d13d14f4b0b8a7b1f",
+        "name": "drafts/clues/sv/clue-sv-jobs-expression-recovery-20261222-0116",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-jobs-expression-recovery-20261222-0116.json",
+        "blob": "9853b2f6fdcc48a6796fe6be664d8f2c02342c32",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "f4658cb52bdd21b4641d160918e7faa78773d8b4",
+        "name": "drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116.json",
+        "blob": "729a782316c640eaa2ea710b80060552c14b81e3",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "630ce92f85f4f11a64b74c589d7510bc70138d8c",
+        "name": "drafts/clues/sv/clue-sv-pre-38-20261221-1116",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-pre-38-20261221-1116.json",
+        "blob": "0c0bf47b04535f71ee2d110022f17c431d2e845f",
+        "exactTargetMatches": 0
+      },
+      {
+        "ref": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+        "name": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json",
+        "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+        "exactTargetMatches": 0
+      }
+    ],
+    "catalogScan": [
+      {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-02.json",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-03.json",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 3
+      },
+      {
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-07.json",
+        "blob": "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-08.json",
+        "blob": "6eb51809d87362306b584d2cd2d90900297c9340",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-09.json",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-10.json",
+        "blob": "eebe68d04fd94dbf109545846b6c536a8d66cf7f",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-11.json",
+        "blob": "b1787e4cf91c98dfc4791727bee9271216e7f608",
+        "shaMatch": true,
+        "rows": 1000,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-12.json",
+        "blob": "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7",
+        "shaMatch": true,
+        "rows": 363,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-13.json",
+        "blob": "73db9aeae2c18e6eaca41c6e1ff56f43b3605410",
+        "shaMatch": true,
+        "rows": 299,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-14.json",
+        "blob": "208c45d046da3de39c2f71d26b4f5b4ed15255d5",
+        "shaMatch": true,
+        "rows": 974,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-15.json",
+        "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58",
+        "shaMatch": true,
+        "rows": 849,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "shaMatch": true,
+        "rows": 1528,
+        "targets": 0
+      },
+      {
+        "path": "src/content/catalog/entries-17.json",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "shaMatch": true,
+        "rows": 308,
+        "targets": 0
+      }
+    ],
+    "catalogRows": 16321,
+    "machineQueueTargetMatches": 0,
+    "scope": "Current exact source, inchecked catalog and known refs plus returned history. Not complete semantic/Drive/full runtime dedup."
+  },
+  "englishReconciliation": {
+    "packageId": "MAIN-CLUES-EN-20261217-23",
+    "ref": "work/qa-auto-clues-en-23-20261217",
+    "head": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+    "entries": [
+      {
+        "id": "legacy.en.0511",
+        "word": "SANDALS",
+        "before": "Open shoes for summer.",
+        "candidate": "Open shoes held on the feet by straps, often worn in warm weather."
+      },
+      {
+        "id": "legacy.en.0509",
+        "word": "BLAZER",
+        "before": "Finer jacket over a shirt",
+        "candidate": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers."
+      },
+      {
+        "id": "legacy.en.0510",
+        "word": "WAISTCOAT",
+        "before": "Sleeveless garment over a shirt",
+        "candidate": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket."
+      },
+      {
+        "id": "legacy.en.0515",
+        "word": "BATHROBE",
+        "before": "Soft garment worn at home after shower",
+        "candidate": "A loose, soft garment tied with a belt and often worn after a bath or shower."
+      }
+    ],
+    "note": "Already on stable candidate, not on main. VEST is current labelled WAISTCOAT for legacy.en.0510; do not duplicate.",
+    "mainSourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+    "candidateSourceBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
+    "result": "4 direct differences, 4 vague equal; no reauthoring"
+  },
+  "dependencyEvidence": {
+    "peerRows": [
+      {
+        "id": "legacy.en.0585",
+        "language": "en",
+        "word": "HALLWAY",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "legacy.sr.0585",
+        "language": "sr",
+        "word": "ХОДНИК",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "subject.home.hallway.de",
+        "language": "de",
+        "word": "Flur",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "subject.home.hallway.es",
+        "language": "es",
+        "word": "pasillo",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "subject.home.hallway.zh-Hans",
+        "language": "zh-Hans",
+        "word": "走廊",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "subject.home.hallway.ja",
+        "language": "ja",
+        "word": "ろうか",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "subject.home.hallway.ko",
+        "language": "ko",
+        "word": "복도",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "subject.home.hallway.fr",
+        "language": "fr",
+        "word": "couloir",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "subject.home.hallway.fi",
+        "language": "fi",
+        "word": "KÄYTÄVÄ",
+        "parent": "subject.home.hallway.sv"
+      },
+      {
+        "id": "legacy.sr.0584",
+        "language": "sr",
+        "word": "ДВОРИШТЕ",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "subject.home.yard.en",
+        "language": "en",
+        "word": "YARD",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "subject.home.yard.de",
+        "language": "de",
+        "word": "Hof",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "subject.home.yard.es",
+        "language": "es",
+        "word": "patio",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "subject.home.yard.zh-Hans",
+        "language": "zh-Hans",
+        "word": "院子",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "subject.home.yard.ja",
+        "language": "ja",
+        "word": "にわ",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "subject.home.yard.ko",
+        "language": "ko",
+        "word": "마당",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "subject.home.yard.fr",
+        "language": "fr",
+        "word": "cour",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "subject.home.yard.fi",
+        "language": "fi",
+        "word": "PIHA",
+        "parent": "subject.home.yard.sv"
+      },
+      {
+        "id": "legacy.en.0513",
+        "language": "en",
+        "word": "SUSPENDERS",
+        "parent": "subject.clothing.suspenders.sv"
+      },
+      {
+        "id": "legacy.sr.0513",
+        "language": "sr",
+        "word": "ТРЕГЕРИ",
+        "parent": "subject.clothing.suspenders.sv"
+      },
+      {
+        "id": "subject.clothing.suspenders.de",
+        "language": "de",
+        "word": "Hosenträger",
+        "parent": "subject.clothing.suspenders.sv"
+      },
+      {
+        "id": "subject.clothing.suspenders.es",
+        "language": "es",
+        "word": "tirantes",
+        "parent": "subject.clothing.suspenders.sv"
+      },
+      {
+        "id": "subject.clothing.suspenders.zh-Hans",
+        "language": "zh-Hans",
+        "word": "背带",
+        "parent": "subject.clothing.suspenders.sv"
+      },
+      {
+        "id": "subject.clothing.suspenders.ja",
+        "language": "ja",
+        "word": "サスペンダー",
+        "parent": "subject.clothing.suspenders.sv"
+      },
+      {
+        "id": "subject.clothing.suspenders.ko",
+        "language": "ko",
+        "word": "멜빵",
+        "parent": "subject.clothing.suspenders.sv"
+      },
+      {
+        "id": "subject.clothing.suspenders.fr",
+        "language": "fr",
+        "word": "bretelles",
+        "parent": "subject.clothing.suspenders.sv"
+      },
+      {
+        "id": "subject.clothing.suspenders.fi",
+        "language": "fi",
+        "word": "HENKSELIT",
+        "parent": "subject.clothing.suspenders.sv"
+      }
+    ],
+    "scope": "27 existing other-language peer rows found through concept IDs in checked catalog. No edits to those languages. Actual Swedish clue lookup and exact successor signatures need build validation. No row-position mapping."
+  },
+  "counts": {
+    "reviewedSourcePairs": 3,
+    "recoveredHistoricalFields": 3,
+    "recoveredEntries": 3,
+    "newAuthoredTextFields": 0,
+    "newEntries": 0,
+    "changedRuntimeFields": 0,
+    "activatedFields": 0
+  },
+  "parts": {
+    "text": "3 old proposals recovered without rewriting. Only Swedish vague hint changes intended; no answer, level, category, grammar or other-language edits.",
+    "workImage": "Not needed for this clue-only change; reuse existing image mapping, do not order new media.",
+    "azureSpeech": "No new voice production or private delivery, no handoff before 23/12 00:00 CET. Verify existing speech playback after exact approved integration.",
+    "elevenLabsEffect": "Not required.",
+    "design": "Not required."
+  },
+  "intendedIntegration": {
+    "source": "Existing typed launch-sv-clue-revisions special path, verified exact field-level delta and all linked Swedish clue lookup; no direct catalog edit.",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "conditions": [
+      "Exact owner approval of this candidate and semantic review, including existing replacement HALL → KORRIDOR and concept boundaries.",
+      "Recheck full current built bank, actual Swedish lookup for all affected peer IDs, direct/vague separation and exact predecessor/successor signatures; preserve other languages and all answers/levels/category IDs.",
+      "Materialization requires true history checkpoint in docs/content-review/overview-runs.json and current-workstream.json, before changes run both history validators.",
+      "Obligatory validate-and-test and word-bank-qa, full project build and appropriate regression. Actual gameplay, playback on relevant devices and Cloudflare commit receipt required.",
+      "WIP 3, central :00/Actions only; no competing PR or QA dispatch."
+    ],
+    "intake": "#793 draft, typed content contract unresolved as of 7931881782. Use existing adapter only after approval and coordinated gates."
+  },
+  "validation": {
+    "structuralChecks": [
+      {
+        "id": "subject.home.hallway.sv",
+        "sourceCount": 1,
+        "catalogCount": 1,
+        "oldCatalogCount": 1,
+        "sourcePairMatches": true,
+        "oldPairMatches": true,
+        "sourceEffectiveWord": "KORRIDOR",
+        "effectiveWordMatches": true,
+        "manifestBeforeMatches": true,
+        "reportPairHashesMatch": true,
+        "tableValuesMatch": true,
+        "directUnchanged": true,
+        "distinctPair": true,
+        "newVagueDiff": true,
+        "exactAnswerLeaks": [],
+        "sourceCandidateMatches": [
+          true,
+          true,
+          true
+        ],
+        "peerIDs": [
+          [
+            "legacy.en.0585",
+            "en",
+            "HALLWAY"
+          ],
+          [
+            "legacy.sr.0585",
+            "sr",
+            "ХОДНИК"
+          ],
+          [
+            "subject.home.hallway.de",
+            "de",
+            "Flur"
+          ],
+          [
+            "subject.home.hallway.es",
+            "es",
+            "pasillo"
+          ],
+          [
+            "subject.home.hallway.zh-Hans",
+            "zh-Hans",
+            "走廊"
+          ],
+          [
+            "subject.home.hallway.ja",
+            "ja",
+            "ろうか"
+          ],
+          [
+            "subject.home.hallway.ko",
+            "ko",
+            "복도"
+          ],
+          [
+            "subject.home.hallway.fr",
+            "fr",
+            "couloir"
+          ],
+          [
+            "subject.home.hallway.fi",
+            "fi",
+            "KÄYTÄVÄ"
+          ]
+        ]
+      },
+      {
+        "id": "subject.home.yard.sv",
+        "sourceCount": 1,
+        "catalogCount": 1,
+        "oldCatalogCount": 1,
+        "sourcePairMatches": true,
+        "oldPairMatches": true,
+        "sourceEffectiveWord": "GÅRD",
+        "effectiveWordMatches": true,
+        "manifestBeforeMatches": true,
+        "reportPairHashesMatch": true,
+        "tableValuesMatch": true,
+        "directUnchanged": true,
+        "distinctPair": true,
+        "newVagueDiff": true,
+        "exactAnswerLeaks": [],
+        "sourceCandidateMatches": [
+          true,
+          true,
+          true
+        ],
+        "peerIDs": [
+          [
+            "legacy.sr.0584",
+            "sr",
+            "ДВОРИШТЕ"
+          ],
+          [
+            "subject.home.yard.en",
+            "en",
+            "YARD"
+          ],
+          [
+            "subject.home.yard.de",
+            "de",
+            "Hof"
+          ],
+          [
+            "subject.home.yard.es",
+            "es",
+            "patio"
+          ],
+          [
+            "subject.home.yard.zh-Hans",
+            "zh-Hans",
+            "院子"
+          ],
+          [
+            "subject.home.yard.ja",
+            "ja",
+            "にわ"
+          ],
+          [
+            "subject.home.yard.ko",
+            "ko",
+            "마당"
+          ],
+          [
+            "subject.home.yard.fr",
+            "fr",
+            "cour"
+          ],
+          [
+            "subject.home.yard.fi",
+            "fi",
+            "PIHA"
+          ]
+        ]
+      },
+      {
+        "id": "subject.clothing.suspenders.sv",
+        "sourceCount": 1,
+        "catalogCount": 1,
+        "oldCatalogCount": 1,
+        "sourcePairMatches": true,
+        "oldPairMatches": true,
+        "sourceEffectiveWord": "HÄNGSLEN",
+        "effectiveWordMatches": true,
+        "manifestBeforeMatches": true,
+        "reportPairHashesMatch": true,
+        "tableValuesMatch": true,
+        "directUnchanged": true,
+        "distinctPair": true,
+        "newVagueDiff": true,
+        "exactAnswerLeaks": [],
+        "sourceCandidateMatches": [
+          true,
+          true,
+          true
+        ],
+        "peerIDs": [
+          [
+            "legacy.en.0513",
+            "en",
+            "SUSPENDERS"
+          ],
+          [
+            "legacy.sr.0513",
+            "sr",
+            "ТРЕГЕРИ"
+          ],
+          [
+            "subject.clothing.suspenders.de",
+            "de",
+            "Hosenträger"
+          ],
+          [
+            "subject.clothing.suspenders.es",
+            "es",
+            "tirantes"
+          ],
+          [
+            "subject.clothing.suspenders.zh-Hans",
+            "zh-Hans",
+            "背带"
+          ],
+          [
+            "subject.clothing.suspenders.ja",
+            "ja",
+            "サスペンダー"
+          ],
+          [
+            "subject.clothing.suspenders.ko",
+            "ko",
+            "멜빵"
+          ],
+          [
+            "subject.clothing.suspenders.fr",
+            "fr",
+            "bretelles"
+          ],
+          [
+            "subject.clothing.suspenders.fi",
+            "fi",
+            "HENKSELIT"
+          ]
+        ]
+      }
+    ],
+    "originalManifestSHA256Verified": true,
+    "sourceCatalogPairs": 3,
+    "distinctPairs": 3,
+    "exactAnswerLeaks": 0,
+    "sourceCandidateMatches": 9,
+    "allCatalogShardBlobsMatch": true,
+    "projectQaRun": false,
+    "history": {
+      "workstreamBlob": "733299b1c51721fcf7a239947bbd24a0606ddd9b",
+      "overviewRunsBlob": "d02cc32c81c9ce099642556fbb8f7ea7b6a8fbc1",
+      "status": "Unchanged; storage-only recovery preserves earlier editorial checkpoint. No new published content or falsely increased history count."
+    },
+    "limitations": "No new built bank, exerciseHint lookup, native/child acceptance, project QA, browser, physical iPad, audio or live verification. Historical pretest not rerun without materialized candidate."
+  },
+  "entries": [
+    {
+      "contentId": "subject.home.hallway.sv:vague",
+      "entryId": "subject.home.hallway.sv",
+      "conceptId": "subject.home.hallway",
+      "language": "sv",
+      "clueLanguage": "sv",
+      "displayWord": "KORRIDOR",
+      "acceptedAnswers": [
+        "KORRIDOR"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "När du lämnar ett rum kan du behöva gå längs denna för att nå nästa.",
+      "next": "Flera dörrar sitter på rad på vägen mellan två klassrum.",
+      "directUnchanged": "En lång gång inomhus som förbinder olika rum.",
+      "originalSourceDisplayWord": "HALL",
+      "effectiveSourceDisplayWord": "KORRIDOR",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "School corridor scene is concrete and separate from the direct definition; preserve existing KORRIDOR replacement, never restore HALL.",
+      "dependencies": [
+        {
+          "id": "legacy.en.0585",
+          "language": "en",
+          "word": "HALLWAY",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "legacy.sr.0585",
+          "language": "sr",
+          "word": "ХОДНИК",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.hallway.de",
+          "language": "de",
+          "word": "Flur",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.hallway.es",
+          "language": "es",
+          "word": "pasillo",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.hallway.zh-Hans",
+          "language": "zh-Hans",
+          "word": "走廊",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.hallway.ja",
+          "language": "ja",
+          "word": "ろうか",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.hallway.ko",
+          "language": "ko",
+          "word": "복도",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.hallway.fr",
+          "language": "fr",
+          "word": "couloir",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.hallway.fi",
+          "language": "fi",
+          "word": "KÄYTÄVÄ",
+          "operation": "none; verify Swedish clue lookup at integration"
+        }
+      ]
+    },
+    {
+      "contentId": "subject.home.yard.sv:vague",
+      "entryId": "subject.home.yard.sv",
+      "conceptId": "subject.home.yard",
+      "language": "sv",
+      "clueLanguage": "sv",
+      "displayWord": "GÅRD",
+      "acceptedAnswers": [
+        "GÅRD"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Marken utanför huset där man kan leka eller ställa utemöbler.",
+      "next": "Där ute kan en boll rulla mellan huset och staketet.",
+      "directUnchanged": "Öppen mark intill ett hus.",
+      "originalSourceDisplayWord": "GÅRD",
+      "effectiveSourceDisplayWord": "GÅRD",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Play scene is separate from direct definition; a fence is an example rather than a necessary feature of every yard. Check against neighbouring patio/deck concepts during semantic acceptance.",
+      "dependencies": [
+        {
+          "id": "legacy.sr.0584",
+          "language": "sr",
+          "word": "ДВОРИШТЕ",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.yard.en",
+          "language": "en",
+          "word": "YARD",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.yard.de",
+          "language": "de",
+          "word": "Hof",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.yard.es",
+          "language": "es",
+          "word": "patio",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.yard.zh-Hans",
+          "language": "zh-Hans",
+          "word": "院子",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.yard.ja",
+          "language": "ja",
+          "word": "にわ",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.yard.ko",
+          "language": "ko",
+          "word": "마당",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.yard.fr",
+          "language": "fr",
+          "word": "cour",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.home.yard.fi",
+          "language": "fi",
+          "word": "PIHA",
+          "operation": "none; verify Swedish clue lookup at integration"
+        }
+      ]
+    },
+    {
+      "contentId": "subject.clothing.suspenders.sv:vague",
+      "entryId": "subject.clothing.suspenders.sv",
+      "conceptId": "subject.clothing.suspenders",
+      "language": "sv",
+      "clueLanguage": "sv",
+      "displayWord": "HÄNGSLEN",
+      "acceptedAnswers": [
+        "HÄNGSLEN"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Två band tar vägen över axlarna när midjan behöver hjälp att hålla upp byxorna.",
+      "next": "När barnet klär upp sig knäpps två remmar fast både fram och bak vid midjan.",
+      "directUnchanged": "Band över axlarna som håller byxorna uppe.",
+      "originalSourceDisplayWord": "HÄNGSLEN",
+      "effectiveSourceDisplayWord": "HÄNGSLEN",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Clothing fastening provides different inference from shoulders/trousers; fastening is an example, not universal hardware. Preserve exact historical wording until approval.",
+      "dependencies": [
+        {
+          "id": "legacy.en.0513",
+          "language": "en",
+          "word": "SUSPENDERS",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "legacy.sr.0513",
+          "language": "sr",
+          "word": "ТРЕГЕРИ",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.clothing.suspenders.de",
+          "language": "de",
+          "word": "Hosenträger",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.clothing.suspenders.es",
+          "language": "es",
+          "word": "tirantes",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.clothing.suspenders.zh-Hans",
+          "language": "zh-Hans",
+          "word": "背带",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.clothing.suspenders.ja",
+          "language": "ja",
+          "word": "サスペンダー",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.clothing.suspenders.ko",
+          "language": "ko",
+          "word": "멜빵",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.clothing.suspenders.fr",
+          "language": "fr",
+          "word": "bretelles",
+          "operation": "none; verify Swedish clue lookup at integration"
+        },
+        {
+          "id": "subject.clothing.suspenders.fi",
+          "language": "fi",
+          "word": "HENKSELIT",
+          "operation": "none; verify Swedish clue lookup at integration"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "createdFor": "2026-12-22 05:16 CET",
+    "journal": "#731",
+    "scope": "storage only; not approval, release queue or runtime source"
+  },
+  "next": {
+    "oddRotation": [
+      "shared.school.mathematics.sv:direct",
+      "shared.school.written-test.sv:direct",
+      "shared.expression.high-school.sv:direct"
+    ],
+    "evenRotation": [
+      "is.ordinary.313.01",
+      "is.ordinary.313.02",
+      "is.ordinary.314.01"
+    ],
+    "condition": "Fresh dedup and exact historical signatures before recovery."
+  }
+}
