@@ -416,6 +416,7 @@ async function buildAndProbe(base, head, expectedBase, expectedHead, bootstrap) 
     const browserPath = '/usr/bin/chromium';
     browser = await chromium.launch({
       ...(fs.existsSync(browserPath) ? {executablePath: browserPath} : {}),
+      env,
       args: ['--no-sandbox', '--disable-dev-shm-usage'],
     });
     const previews = {base: basePreview, candidate: candidatePreview};

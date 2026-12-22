@@ -188,4 +188,14 @@ test('binds a real git text-only candidate to exact refs and trusted base tools'
     () => policy.runDataPolicy(root, baseSha, unsafeHead, baseSha, unsafeHead),
     /only the approved UI text JSON file/,
   );
+
+  fs.rmSync(path.join(root, 'src/content/other.json'));
+  fs.chmodSync(path.join(root, policy.DATA_PATH), 0o755);
+  git('add', '.');
+  git('commit', '--quiet', '-m', 'executable text file');
+  const executableHead = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
+  assert.throws(
+    () => policy.runDataPolicy(root, baseSha, executableHead, baseSha, executableHead),
+    /regular non-executable file/,
+  );
 });
