@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "scope": "sv / Språklekar / Vad rimmar på",
+  "date": "2026-12-11",
+  "sourceCommit": "c4862aabcb9da7e2628f06e64d1390d245a75a15",
+  "sourceFiles": [
+    "src/content/swedishSoundPlayWords.ts",
+    "src/content/swedishListeningPictures.json",
+    "src/content/swedishPictureOverrides.ts",
+    "src/pages/SwedishSoundPlay.tsx",
+    "src/content/soundPlay/variantWords.json",
+    "src/content/soundPlay/sv-rhyme-reviewed-selection.json"
+  ],
+  "reviewedSelectionCount": 47,
+  "batchLimit": 5,
+  "reference": {
+    "path": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+    "blob": "13b7f8f9203f5684356ceda686e3faac69b24aa7"
+  },
+  "pipeline": {
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "inputMaxPx": 480,
+    "generationPx": 512,
+    "deliveryPx": 384,
+    "format": "lossless WebP",
+    "background": "#FFFFFF",
+    "noRetries": true
+  },
+  "cost": {
+    "batchBudgetUSD": 1,
+    "nominalFullBillableUSDPerImage": 0.000346,
+    "nominalFullBillableUSDBatch": 0.00173,
+    "conservativeReserveUSD": 0.05,
+    "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "quotaVerified": false,
+    "actualChargeUSD": null
+  },
+  "verification": "All five are active Swedish rhyme options in original rounds, generated legacy rounds or variant pool. No entries in Swedish sprite-sheet index or reviewed override map. Canonical English and Swedish candidate filenames returned 404 at pinned main. Other differently named reusable assets not exhaustively audited. Recheck main and existing candidates before dispatch. Current Picture renderer needs explicit rhyme-scoped integration; do not change answer strings or rules.",
+  "status": "batch_01_generated_qa_complete_integration_pending_no_more_inference",
+  "items": [
+    {
+      "id": "hat",
+      "word": "hatt",
+      "priority": 1,
+      "currentRender": "emoji_fallback",
+      "glyph": "🎩",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-hat.webp",
+      "prompt": "one classic brimmed hat, no person or head",
+      "status": "generated_qa_pass",
+      "attempts": 1,
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable brimmed hat; clean white background; style acceptable",
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "sha256": "32ad3f7eab58e9f4182a75cee8351fc0308b0f8d53059500552a24bf803eb6ec"
+      },
+      "integration": "pending_safe_window",
+      "runId": 48765287073,
+      "artifactFile": "spraklekar-hat.webp"
+    },
+    {
+      "id": "chair",
+      "word": "stol",
+      "priority": 2,
+      "currentRender": "emoji_fallback",
+      "glyph": "🪑",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-chair.webp",
+      "prompt": "one simple wooden chair with a backrest and four legs",
+      "status": "generated_qa_pass",
+      "attempts": 1,
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable simple wooden chair; clean white background",
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "sha256": "4ba5260a00af830a52f68fde2849872fe9e1af56708bbfe7da43076b99c177c3"
+      },
+      "integration": "pending_safe_window",
+      "runId": 48765287073,
+      "artifactFile": "spraklekar-chair.webp"
+    },
+    {
+      "id": "mouse",
+      "word": "mus",
+      "priority": 3,
+      "currentRender": "emoji_fallback",
+      "glyph": "🐭",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-mouse.webp",
+      "prompt": "one small grey mouse animal with round ears and a visible tail, not a computer mouse",
+      "status": "generated_qa_flagged",
+      "attempts": 1,
+      "qa": {
+        "verdict": "flag",
+        "note": "Reference leaked into motif: dog collar and tag on mouse; do not integrate",
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "sha256": "e1ae2e3f0fc538784babc71a88a287be031a344da557d7ef0ad2aec15b701391"
+      },
+      "integration": "blocked_by_visual_qa",
+      "runId": 48765287073,
+      "artifactFile": "spraklekar-mouse.webp"
+    },
+    {
+      "id": "car",
+      "word": "bil",
+      "priority": 4,
+      "currentRender": "emoji_fallback",
+      "glyph": "🚗",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-car.webp",
+      "prompt": "one recognizable compact passenger car, three-quarter view",
+      "status": "generated_qa_flagged",
+      "attempts": 1,
+      "qa": {
+        "verdict": "flag",
+        "note": "Cast shadow and noticeably realistic styling; do not integrate",
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "sha256": "ff8f32f6cf5ff4643fb8c2e6d49b2ab3decebdf437ac46672f6c3684ede638f0"
+      },
+      "integration": "blocked_by_visual_qa",
+      "runId": 48765287073,
+      "artifactFile": "spraklekar-car.webp"
+    },
+    {
+      "id": "sun",
+      "word": "sol",
+      "priority": 5,
+      "currentRender": "emoji_fallback",
+      "glyph": "☀️",
+      "expectedAsset": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp",
+      "prompt": "one round golden sun with clear rays, no face, sky or clouds",
+      "status": "generated_qa_pass",
+      "attempts": 1,
+      "qa": {
+        "verdict": "pass",
+        "note": "Recognizable golden sun with no face; clean white background",
+        "dimensions": [
+          384,
+          384
+        ],
+        "format": "lossless WebP",
+        "opaque": true,
+        "allEdgesPureWhite": true,
+        "sha256": "10009665f9d0b5de54851328989089c3f9ad95bb3e0b4f98b0dc5743cf6fdb1b"
+      },
+      "integration": "pending_safe_window",
+      "runId": 48765287073,
+      "artifactFile": "spraklekar-sun.webp"
+    }
+  ],
+  "batchRun": {
+    "id": 48765287073,
+    "commit": "8dd1e00a1643c3fafa102bc8787aa3b4c77621ec",
+    "url": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073",
+    "state": "completed_success",
+    "maxAttempts": 5,
+    "doNotRedispatch": true,
+    "artifactId": 16513575963,
+    "artifactUrl": "https://github.com/JGrunander/blomkampen/actions/runs/48765287073/artifacts/16513575963",
+    "verifiedAttempts": 5
+  },
+  "nextStep": "Integrate only hat, chair and sun during safe window. Never dispatch more inference under batch 01 authorization. Mouse and car flagged; retain fallback. Verify active main and renderer before integration."
+}
