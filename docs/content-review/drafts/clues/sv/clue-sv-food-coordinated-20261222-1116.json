@@ -1,0 +1,4034 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-FOOD-COORDINATED-20261222-1116",
+  "category": "clues",
+  "language": "sv",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "mode": "Alla ord",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "contentIds": [
+    "legacy.sv.0089:direct",
+    "legacy.sv.0124:vague",
+    "legacy.sv.0126:direct",
+    "legacy.sv.0128:direct",
+    "legacy.sv.0129:direct",
+    "shared.extra.hamburger.sv:direct",
+    "shared.expression.potato-gratin.sv:vague",
+    "shared.expression.fruit-salad.sv:vague",
+    "shared.expression.tomato-soup.sv:direct",
+    "shared.expression.chocolate-cake.sv:direct",
+    "shared.expression.hot-dog.sv:vague",
+    "shared.expression.peanut-butter.sv:vague"
+  ],
+  "eligibleDraftContentIds": [
+    "legacy.sv.0089:direct",
+    "legacy.sv.0124:vague",
+    "legacy.sv.0126:direct",
+    "legacy.sv.0128:direct",
+    "shared.extra.hamburger.sv:direct",
+    "shared.expression.potato-gratin.sv:vague",
+    "shared.expression.fruit-salad.sv:vague",
+    "shared.expression.hot-dog.sv:vague",
+    "shared.expression.peanut-butter.sv:vague"
+  ],
+  "heldContentIds": [
+    "legacy.sv.0129:direct",
+    "shared.expression.tomato-soup.sv:direct",
+    "shared.expression.chocolate-cake.sv:direct"
+  ],
+  "previousOwnCheckpoints": [
+    7943253500,
+    7945172590
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+    "operation": "No runtime change. Reuse typed native Swedish clue adapter only after real source delta, current verified promotion/QA rules and exact owner acceptance."
+  },
+  "historicalEvidence": {
+    "sourceComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+    "contextComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+    "note": "All 12 previously categorized Samordnas and left out of 70-pair local test manifest. The historical prefix hashes match full reconstructed actual pair bytes; not an original full SHA for these 12. PANNKAKA kept unchanged by the historical report.",
+    "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+    "originalCatalogBlobs": [
+      {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "blob": "35187aa6350705f4424e4453e0ce0a576117ca3b"
+      },
+      {
+        "path": "src/content/catalog/entries-05.json",
+        "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+      },
+      {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    ],
+    "previousHistoricMeatballLink": "https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7516618827",
+    "meatballConstraint": "KÖTTBULLAR plural; never infer singular translation or activate is.ordinary.18.13. Danish-123 explicitly preserves separate en singular support."
+  },
+  "builtCatalog": {
+    "scope": "inchecked catalogue, not actual complete build/runtime",
+    "entries": 16321,
+    "shards": [
+      {
+        "path": "src/content/catalog/entries-02.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-13.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "73db9aeae2c18e6eaca41c6e1ff56f43b3605410",
+        "count": 299
+      },
+      {
+        "path": "src/content/catalog/entries-08.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6eb51809d87362306b584d2cd2d90900297c9340",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-07.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-17.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "count": 308
+      },
+      {
+        "path": "src/content/catalog/entries-10.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "eebe68d04fd94dbf109545846b6c536a8d66cf7f",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-12.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7",
+        "count": 363
+      },
+      {
+        "path": "src/content/catalog/entries-11.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "b1787e4cf91c98dfc4791727bee9271216e7f608",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-01.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-15.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58",
+        "count": 849
+      },
+      {
+        "path": "src/content/catalog/entries-09.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-16.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "count": 1528
+      },
+      {
+        "path": "src/content/catalog/entries-14.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "208c45d046da3de39c2f71d26b4f5b4ed15255d5",
+        "count": 974
+      },
+      {
+        "path": "src/content/catalog/entries-05.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-04.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "count": 1000
+      },
+      {
+        "path": "src/content/catalog/entries-03.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+        "count": 1000
+      }
+    ]
+  },
+  "levelMapping": {
+    "path": "src/content/word-levels.json",
+    "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+    "implementation": {
+      "path": "src/utils/wordLevels.ts",
+      "blob": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+    },
+    "scope": "12 existing exact entryId+answer decisions; no level changes."
+  },
+  "existingAdapter": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+    "implementation": {
+      "path": "scripts/review-existing-content.cjs",
+      "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+    },
+    "exerciseLookup": {
+      "path": "src/content/exercises.ts",
+      "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+    },
+    "build": {
+      "path": "scripts/build-content.cjs",
+      "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+    },
+    "semanticOverlay": {
+      "path": "content/source/danish-123.json",
+      "blob": "c1c4f4ac439383bca6bc34fe04c55952fb50573a",
+      "implementation": "scripts/danish-123.cjs",
+      "implementationBlob": "15e9eea40ad2020ca91efc5346c0d0b5b1cccdf4",
+      "scope": "Exact source patch executed in isolated projection, including 24 historical originalRows needed for the full overlay; not full built bank."
+    }
+  },
+  "entries": [
+    {
+      "contentId": "legacy.sv.0089:direct",
+      "entryId": "legacy.sv.0089",
+      "conceptId": "legacy.sv.0089",
+      "displayWord": "GLASS",
+      "acceptedAnswers": [
+        "GLASS"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+      "next": "En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.",
+      "sourceCluePair": {
+        "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+        "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+      },
+      "reviewedCluePair": {
+        "hint": "En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.",
+        "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0089",
+        "beforeSha256": "753efb6d78d0ecd53b0ff361131de322976669545e5b901bf57698141d3b5df9",
+        "afterSha256": "cbc66927b7463b4d56dfc74490b24c44716388acdec1fbbd7fef6f45366edad8"
+      },
+      "originalReportHashPrefixes": [
+        "753efb6d78d0",
+        "cbc66927b746"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”serveras” och ”bägare” mot enklare ord. Den vaga låter barnet tänka på något som smälter.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0616",
+          "extension.fr.en.0616"
+        ],
+        "knownSupportClueSourceIds": [],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0124:vague",
+      "entryId": "legacy.sv.0124",
+      "conceptId": "legacy.sv.0124",
+      "displayWord": "KÖTTBULLAR",
+      "acceptedAnswers": [
+        "KÖTTBULLAR"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln.",
+      "next": "En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln.",
+      "sourceCluePair": {
+        "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+        "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+      },
+      "reviewedCluePair": {
+        "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+        "vagueHint": "En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0124",
+        "beforeSha256": "5da7d61f7f5d9c4fa1085c82d2c7ce1d038b05ee5f6c850889c67f09819faf33",
+        "afterSha256": "ab3893735446a17066035dbdabd17fe58b2dd91d5ea0cd873e72b5f192b04653"
+      },
+      "originalReportHashPrefixes": [
+        "5da7d61f7f5d",
+        "ab3893735446"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Kortare mening som behåller ledtrådens rörelse och undviker ”spetsa”.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0592",
+          "legacy.sr.0592"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0601"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0126:direct",
+      "entryId": "legacy.sv.0126",
+      "conceptId": "shared-game.strawberry",
+      "displayWord": "JORDGUBBE",
+      "acceptedAnswers": [
+        "JORDGUBBE"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+      "next": "Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.",
+      "sourceCluePair": {
+        "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+        "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.",
+        "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0126",
+        "beforeSha256": "8e570afe27376c15b0a6e71d39f6d8404c7307dedfc541bb04db9a5193c86a5b",
+        "afterSha256": "55e8b3c94d414bacef81dda46f3a510e7b584fd08c52ae15f6fd38a334fa0ec6"
+      },
+      "originalReportHashPrefixes": [
+        "8e570afe2737",
+        "55e8b3c94d41"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter tekniskt och osäkert formulerade ”fröliknande” mot det synliga kännetecknet.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0587",
+          "legacy.en.0589",
+          "legacy.sr.0588",
+          "extension.fr.sv.0587"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0587"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0128:direct",
+      "entryId": "legacy.sv.0128",
+      "conceptId": "legacy.sv.0128",
+      "displayWord": "BLÅBÄR",
+      "acceptedAnswers": [
+        "BLÅBÄR"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "easy",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+      "next": "Ett litet mörkblått bär som ofta växer på låga plantor i skogen.",
+      "sourceCluePair": {
+        "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+        "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett litet mörkblått bär som ofta växer på låga plantor i skogen.",
+        "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0128",
+        "beforeSha256": "e931489ab22443907825ab5739a47c984461bbaf9c192c50e11e207444560936",
+        "afterSha256": "6bd174fd5071fb2dfc079f130520dcbfc26bb12fa5b2f693cef6454e7b66a8ff"
+      },
+      "originalReportHashPrefixes": [
+        "e931489ab224",
+        "6bd174fd5071"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”vilda ris” och ”hedmark” mot vardagliga ord och behåller miljön.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0592",
+          "extension.fr.sv.0592"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0592"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0129:direct",
+      "entryId": "legacy.sv.0129",
+      "conceptId": "legacy.sv.0129",
+      "displayWord": "VATTENMELON",
+      "acceptedAnswers": [
+        "VATTENMELON"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+      "next": "En stor frukt med grönt skal. När man delar den är den oftast röd och full av söt saft.",
+      "sourceCluePair": {
+        "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+        "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+      },
+      "reviewedCluePair": {
+        "hint": "En stor frukt med grönt skal. När man delar den är den oftast röd och full av söt saft.",
+        "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0129",
+        "beforeSha256": "6363afc72421bc840020973be9025719929468c2f204c35b6c361fe10d87aba3",
+        "afterSha256": "968583003a97a8beb3978695bbec7892eb8ee2988d176b8a1dae6824156c5e5a"
+      },
+      "originalReportHashPrefixes": [
+        "6363afc72421",
+        "968583003a97"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "hold-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”saftigt fruktkött” mot det barnet ser när frukten delas.",
+      "holdReason": "Direktförslaget och oförändrad vag innehåller samma fras 'söt saft'; håll för en mer självständig direkt/vag avgränsning. Inget nytt förslag författat.",
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0593",
+          "legacy.sr.0591"
+        ],
+        "knownSupportClueSourceIds": [],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "shared.extra.hamburger.sv:direct",
+      "entryId": "shared.extra.hamburger.sv",
+      "conceptId": "shared.extra.hamburger",
+      "displayWord": "HAMBURGARE",
+      "acceptedAnswers": [
+        "HAMBURGARE"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+      "next": "En rund, platt biff i ett bröd, ofta med sallad och sås.",
+      "sourceCluePair": {
+        "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+        "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+      },
+      "reviewedCluePair": {
+        "hint": "En rund, platt biff i ett bröd, ofta med sallad och sås.",
+        "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+      },
+      "pairEvidence": {
+        "entryId": "shared.extra.hamburger.sv",
+        "beforeSha256": "90fa5d23598d2d2325dfe366423fdcdf36ae339903d3ff6c19156a3479b6f5a8",
+        "afterSha256": "2df91f2078575eacbf80477336546a8eddd62dc58b5d846873e9fd2363c499c0"
+      },
+      "originalReportHashPrefixes": [
+        "90fa5d23598d",
+        "2df91f207857"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-05.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”färsbiff och andra tillbehör” mot form och kända exempel.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "extension.fr.sv.0613"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0613"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "shared.expression.potato-gratin.sv:vague",
+      "entryId": "shared.expression.potato-gratin.sv",
+      "conceptId": "shared.expression.potato-gratin",
+      "displayWord": "POTATISGRATÄNG",
+      "acceptedAnswers": [
+        "POTATISGRATÄNG"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn.",
+      "next": "Det som brukar skäras till pommes frites skivas tunt och får puttra i grädde i ugnen.",
+      "sourceCluePair": {
+        "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+        "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+      },
+      "reviewedCluePair": {
+        "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+        "vagueHint": "Det som brukar skäras till pommes frites skivas tunt och får puttra i grädde i ugnen."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.potato-gratin.sv",
+        "beforeSha256": "8ec6068f1be7b34659004bb480ec309f6730dde1be154e48e18c4c429b03db47",
+        "afterSha256": "33436b7ff762c33d80a576a53e6d19e0fb81ceef265fa514fb639b50860646df"
+      },
+      "originalReportHashPrefixes": [
+        "8ec6068f1be7",
+        "33436b7ff762"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”huvudråvaran får sällskap” mot två synliga handlingar utan att ge rättens namn.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0602"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0602"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "shared.expression.fruit-salad.sv:vague",
+      "entryId": "shared.expression.fruit-salad.sv",
+      "conceptId": "shared.expression.fruit-salad",
+      "displayWord": "FRUKTSALLAD",
+      "acceptedAnswers": [
+        "FRUKTSALLAD"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter.",
+      "next": "Alla får varsin skål där bitar i olika färger har blandats till efterrätt.",
+      "sourceCluePair": {
+        "hint": "En blandning av olika frukter skurna i små bitar.",
+        "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+      },
+      "reviewedCluePair": {
+        "hint": "En blandning av olika frukter skurna i små bitar.",
+        "vagueHint": "Alla får varsin skål där bitar i olika färger har blandats till efterrätt."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.fruit-salad.sv",
+        "beforeSha256": "bed5adc05747f8dff07cee62b45e37990b7b9b126bfbf791092c7f974f6d0b6c",
+        "afterSha256": "18b7cb1a09643768983119ba274f694ca20aa30d99210abf915b60ad27de0e2d"
+      },
+      "originalReportHashPrefixes": [
+        "bed5adc05747",
+        "18b7cb1a0964"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Ger ett spår om den färdiga rätten. Den direkta nämner fortfarande frukten uttryckligen.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0604"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0604"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "shared.expression.tomato-soup.sv:direct",
+      "entryId": "shared.expression.tomato-soup.sv",
+      "conceptId": "shared.expression.tomato-soup",
+      "displayWord": "TOMATSOPPA",
+      "acceptedAnswers": [
+        "TOMATSOPPA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+      "next": "En varm rätt av tomater som brukar serveras i skål och ätas med sked.",
+      "sourceCluePair": {
+        "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+        "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+      },
+      "reviewedCluePair": {
+        "hint": "En varm rätt av tomater som brukar serveras i skål och ätas med sked.",
+        "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.tomato-soup.sv",
+        "beforeSha256": "e117f5de58495a933e3bf24467e9e68110249f32a6dbb8ed0aadedbb6cffe5ee",
+        "afterSha256": "98c3035fb8ed7e88d11b30cb8475e5cd67912e2dc09bc5dba7b6a8737a2c90a3"
+      },
+      "originalReportHashPrefixes": [
+        "e117f5de5849",
+        "98c3035fb8ed"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "hold-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Tar bort formuleringen ”flytande maträtt” och använder ett vanligt sätt att servera rätten.",
+      "holdReason": "Nya direkta 'äts med sked' återger den redan vaga skedledtråden. Behåll källan tills de två typerna granskats separat.",
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0605"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0605"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "shared.expression.chocolate-cake.sv:direct",
+      "entryId": "shared.expression.chocolate-cake.sv",
+      "conceptId": "shared.expression.chocolate-cake",
+      "displayWord": "CHOKLADKAKA",
+      "acceptedAnswers": [
+        "CHOKLADKAKA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Mjukt sött bakverk som smakar kakao.",
+      "next": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+      "sourceCluePair": {
+        "hint": "Mjukt sött bakverk som smakar kakao.",
+        "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+        "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.chocolate-cake.sv",
+        "beforeSha256": "0af2da84a5d089ca096aac83d42e7cfed1d4ca082f2f7b31223b9292792fa9fd",
+        "afterSha256": "22b67739a2c110b1dde3f3b4ae31aaddcb4a16bf9de5747dc73658e3f610bb51"
+      },
+      "originalReportHashPrefixes": [
+        "0af2da84a5d0",
+        "22b67739a2c1"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "hold-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Gör fragmentet till en naturlig mening och ger ett ytterligare kännetecken.",
+      "holdReason": "Exakt samma nya direkttext är redan sparad för relaterade men skilda legacy.sv.0608 i ref 72df634b3209f16d753c6d01ac7e7ec8b451a60f, blob 85373051db5496550bad555613f11c663513a37f. Samordna exakt mål/den delade texten, två separata entryId men inte ny omförfattning eller blind dubbelaktivering.",
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0608"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0608"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "shared.expression.hot-dog.sv:vague",
+      "entryId": "shared.expression.hot-dog.sv",
+      "conceptId": "shared.expression.hot-dog",
+      "displayWord": "VARMKORV MED BRÖD",
+      "acceptedAnswers": [
+        "VARMKORV MED BRÖD"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen.",
+      "next": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen.",
+      "sourceCluePair": {
+        "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+        "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+      },
+      "reviewedCluePair": {
+        "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+        "vagueHint": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.hot-dog.sv",
+        "beforeSha256": "360f50bd64024af63b7959259dfc5f26a85a786a4ed30dc6fd8b29f7f47cf22c",
+        "afterSha256": "6c99718b16baf4db64f1109ad6ec2b541a58cf07038466094a49caed687d5bc6"
+      },
+      "originalReportHashPrefixes": [
+        "360f50bd6402",
+        "6c99718b16ba"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter berättarramen mot ett konkret syfte som fungerar vid uppläsning.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0617"
+        ],
+        "knownSupportClueSourceIds": [],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    },
+    {
+      "contentId": "shared.expression.peanut-butter.sv:vague",
+      "entryId": "shared.expression.peanut-butter.sv",
+      "conceptId": "shared.expression.peanut-butter",
+      "displayWord": "JORDNÖTSSMÖR",
+      "acceptedAnswers": [
+        "JORDNÖTSSMÖR"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd.",
+      "next": "En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar.",
+      "sourceCluePair": {
+        "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+        "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+        "vagueHint": "En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.peanut-butter.sv",
+        "beforeSha256": "b299703d36322ac7862ff818695a7edfbb68693a610328ef52e1c7373355fdc4",
+        "afterSha256": "f094caccd930d6afc17e135e31feddf21e7e6ae4f0a0cf75cd3160b05cccc2c2"
+      },
+      "originalReportHashPrefixes": [
+        "b299703d3632",
+        "f094caccd930"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter det otydliga ”slätt” mot kontrasten mellan ett bredbart pålägg och knapriga bitar.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0625"
+        ],
+        "knownSupportClueSourceIds": [],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      }
+    }
+  ],
+  "peerEvidence": {
+    "historicalNamedPeerIds": [
+      "legacy.en.0616",
+      "extension.fr.en.0616",
+      "legacy.en.0592",
+      "legacy.sr.0592",
+      "legacy.sv.0587",
+      "legacy.en.0589",
+      "legacy.sr.0588",
+      "extension.fr.sv.0587",
+      "legacy.sv.0592",
+      "extension.fr.sv.0592",
+      "legacy.en.0593",
+      "legacy.sr.0591",
+      "extension.fr.sv.0613",
+      "legacy.sv.0602",
+      "legacy.sv.0604",
+      "legacy.sv.0605",
+      "legacy.sv.0608",
+      "legacy.en.0617",
+      "legacy.en.0625"
+    ],
+    "testedNamedPeerOutcomes": [
+      {
+        "entryId": "legacy.en.0589",
+        "language": "en",
+        "nativePair": {
+          "hint": "A fruit that is often red, with tiny seed-like dots on its surface.",
+          "vagueHint": "At the party, the red fruit gets a place on top of the white cream."
+        },
+        "svBefore": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "svAfter": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      },
+      {
+        "entryId": "legacy.en.0592",
+        "language": "en",
+        "nativePair": {
+          "hint": "A small round ball of cooked meat.",
+          "vagueHint": "This part of dinner can roll away from your fork."
+        },
+        "svBefore": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "svAfter": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "svEquivalentBefore": "legacy.sv.0124",
+        "svEquivalentAfter": "legacy.sv.0124"
+      },
+      {
+        "entryId": "legacy.en.0593",
+        "language": "en",
+        "nativePair": {
+          "hint": "A large fruit with a green rind and very juicy, usually red flesh.",
+          "vagueHint": "The child holds a large triangle and wipes sweet juice from their chin."
+        },
+        "svBefore": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "svAfter": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "svEquivalentBefore": "legacy.sv.0129",
+        "svEquivalentAfter": "legacy.sv.0129"
+      },
+      {
+        "entryId": "legacy.en.0616",
+        "language": "en",
+        "nativePair": {
+          "hint": "A frozen sweet food often served in a cone.",
+          "vagueHint": "Eat it before it melts and drips onto your fingers."
+        },
+        "svBefore": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "svAfter": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      },
+      {
+        "entryId": "legacy.en.0617",
+        "language": "en",
+        "nativePair": {
+          "hint": "A cooked sausage served in a long split bread roll.",
+          "vagueHint": "Mustard may leave a yellow stripe along this stadium snack."
+        },
+        "svBefore": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "svAfter": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      },
+      {
+        "entryId": "legacy.en.0625",
+        "language": "en",
+        "nativePair": {
+          "hint": "A spread made from ground roasted peanuts.",
+          "vagueHint": "A sandwich filling that may share its bread with jelly."
+        },
+        "svBefore": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "svAfter": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      },
+      {
+        "entryId": "legacy.sr.0588",
+        "language": "sr",
+        "nativePair": {
+          "hint": "Црвено воће са ситним тачкицама по површини.",
+          "vagueHint": "На торти се црвени плод лепо види преко белог шлага."
+        },
+        "svBefore": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "svAfter": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      },
+      {
+        "entryId": "legacy.sr.0591",
+        "language": "sr",
+        "nativePair": {
+          "hint": "Велико воће са зеленом кором и веома сочним, најчешће црвеним месом.",
+          "vagueHint": "Дете држи велики троугао и брише сладак сок са браде."
+        },
+        "svBefore": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "svAfter": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      },
+      {
+        "entryId": "legacy.sr.0592",
+        "language": "sr",
+        "nativePair": {
+          "hint": "Мала куглица од зачињеног млевеног меса која се кува или пржи.",
+          "vagueHint": "У причи се комад вечере котрља кроз сос док дете покушава да га набоде виљушком."
+        },
+        "svBefore": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "svAfter": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      },
+      {
+        "entryId": "legacy.sv.0587",
+        "language": "sv",
+        "nativePair": {
+          "hint": "Ett rött bär med små frön på utsidan och en grön bladrosett.",
+          "vagueHint": "En välkänd sommargäst i gräddskålen."
+        },
+        "svBefore": {
+          "hint": "Ett rött bär med små frön på utsidan och en grön bladrosett.",
+          "vagueHint": "En välkänd sommargäst i gräddskålen."
+        },
+        "svAfter": {
+          "hint": "Ett rött bär med små frön på utsidan och en grön bladrosett.",
+          "vagueHint": "En välkänd sommargäst i gräddskålen."
+        },
+        "svEquivalentBefore": "legacy.sv.0587",
+        "svEquivalentAfter": "legacy.sv.0587"
+      },
+      {
+        "entryId": "legacy.sv.0592",
+        "language": "sv",
+        "nativePair": {
+          "hint": "Ett litet mörkblått skogsbär vars saft kan färga tungan.",
+          "vagueHint": "Den som smakat i skogen kan avslöjas av sina blå läppar."
+        },
+        "svBefore": {
+          "hint": "Ett litet mörkblått skogsbär vars saft kan färga tungan.",
+          "vagueHint": "Den som smakat i skogen kan avslöjas av sina blå läppar."
+        },
+        "svAfter": {
+          "hint": "Ett litet mörkblått skogsbär vars saft kan färga tungan.",
+          "vagueHint": "Den som smakat i skogen kan avslöjas av sina blå läppar."
+        },
+        "svEquivalentBefore": "legacy.sv.0592",
+        "svEquivalentAfter": "legacy.sv.0592"
+      },
+      {
+        "entryId": "legacy.sv.0602",
+        "language": "sv",
+        "nativePair": {
+          "hint": "En ugnsrätt med skivad potatis och ofta grädde eller mjölk.",
+          "vagueHint": "Under den gyllene ytan ligger tunna skivor i lager."
+        },
+        "svBefore": {
+          "hint": "En ugnsrätt med skivad potatis och ofta grädde eller mjölk.",
+          "vagueHint": "Under den gyllene ytan ligger tunna skivor i lager."
+        },
+        "svAfter": {
+          "hint": "En ugnsrätt med skivad potatis och ofta grädde eller mjölk.",
+          "vagueHint": "Under den gyllene ytan ligger tunna skivor i lager."
+        },
+        "svEquivalentBefore": "legacy.sv.0602",
+        "svEquivalentAfter": "legacy.sv.0602"
+      },
+      {
+        "entryId": "legacy.sv.0604",
+        "language": "sv",
+        "nativePair": {
+          "hint": "En blandning av olika frukter skurna i bitar.",
+          "vagueHint": "Äpplet och bananen kan mötas under samma dessertsked."
+        },
+        "svBefore": {
+          "hint": "En blandning av olika frukter skurna i bitar.",
+          "vagueHint": "Äpplet och bananen kan mötas under samma dessertsked."
+        },
+        "svAfter": {
+          "hint": "En blandning av olika frukter skurna i bitar.",
+          "vagueHint": "Äpplet och bananen kan mötas under samma dessertsked."
+        },
+        "svEquivalentBefore": "legacy.sv.0604",
+        "svEquivalentAfter": "legacy.sv.0604"
+      },
+      {
+        "entryId": "legacy.sv.0605",
+        "language": "sv",
+        "nativePair": {
+          "hint": "En flytande maträtt där tomater är en huvudingrediens.",
+          "vagueHint": "Ketchupens röda råvara får här sällskap av en sked."
+        },
+        "svBefore": {
+          "hint": "En flytande maträtt där tomater är en huvudingrediens.",
+          "vagueHint": "Ketchupens röda råvara får här sällskap av en sked."
+        },
+        "svAfter": {
+          "hint": "En flytande maträtt där tomater är en huvudingrediens.",
+          "vagueHint": "Ketchupens röda råvara får här sällskap av en sked."
+        },
+        "svEquivalentBefore": "legacy.sv.0605",
+        "svEquivalentAfter": "legacy.sv.0605"
+      },
+      {
+        "entryId": "legacy.sv.0608",
+        "language": "sv",
+        "nativePair": {
+          "hint": "Ett bakverk som får smak av choklad eller kakao.",
+          "vagueHint": "En brun smula på fatet kan bli kvar efter fikat."
+        },
+        "svBefore": {
+          "hint": "Ett bakverk som får smak av choklad eller kakao.",
+          "vagueHint": "En brun smula på fatet kan bli kvar efter fikat."
+        },
+        "svAfter": {
+          "hint": "Ett bakverk som får smak av choklad eller kakao.",
+          "vagueHint": "En brun smula på fatet kan bli kvar efter fikat."
+        },
+        "svEquivalentBefore": "legacy.sv.0608",
+        "svEquivalentAfter": "legacy.sv.0608"
+      },
+      {
+        "entryId": "extension.fr.sv.0587",
+        "language": "fr",
+        "nativePair": {
+          "hint": "Fruit rouge portant de petits grains à sa surface.",
+          "vagueHint": "Ce fruit peut laisser une trace rouge sur les doigts et parfumer la confiture."
+        },
+        "svBefore": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "svAfter": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "svEquivalentBefore": "legacy.sv.0587",
+        "svEquivalentAfter": "legacy.sv.0587"
+      },
+      {
+        "entryId": "extension.fr.sv.0592",
+        "language": "fr",
+        "nativePair": {
+          "hint": "Petite baie bleu foncé.",
+          "vagueHint": "Après la cueillette de ces petites baies sombres, les doigts peuvent rester violets."
+        },
+        "svBefore": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "svAfter": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "svEquivalentBefore": "legacy.sv.0592",
+        "svEquivalentAfter": "legacy.sv.0592"
+      },
+      {
+        "entryId": "extension.fr.sv.0613",
+        "language": "fr",
+        "nativePair": {
+          "hint": "Sandwich rond contenant notamment un steak haché.",
+          "vagueHint": "Il peut arriver dans une petite boîte en carton pliable à côté d’un sachet de frites."
+        },
+        "svBefore": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "svAfter": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      },
+      {
+        "entryId": "extension.fr.en.0616",
+        "language": "fr",
+        "nativePair": {
+          "hint": "Dessert froid et sucré que l'on peut lécher.",
+          "vagueHint": "Le cornet attend un gourmand, mais la chaleur oblige à se dépêcher."
+        },
+        "svBefore": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "svAfter": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "svEquivalentBefore": null,
+        "svEquivalentAfter": null
+      }
+    ],
+    "separateRelatedVariant": {
+      "entryId": "legacy.sv.0608",
+      "ref": "72df634b3209f16d753c6d01ac7e7ec8b451a60f",
+      "blob": "85373051db5496550bad555613f11c663513a37f",
+      "path": "docs/content-review/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716.json"
+    },
+    "rawProjection": [
+      {
+        "entryId": "shared-game.strawberry.de",
+        "conceptId": "shared-game.strawberry",
+        "language": "de",
+        "word": "Erdbeere",
+        "path": "src/content/catalog/entries-02.json",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared-game.strawberry.es",
+        "conceptId": "shared-game.strawberry",
+        "language": "es",
+        "word": "Fresa",
+        "path": "src/content/catalog/entries-02.json",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared-game.strawberry.zh-Hans",
+        "conceptId": "shared-game.strawberry",
+        "language": "zh-Hans",
+        "word": "草莓",
+        "path": "src/content/catalog/entries-02.json",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared-game.strawberry.ja",
+        "conceptId": "shared-game.strawberry",
+        "language": "ja",
+        "word": "いちご",
+        "path": "src/content/catalog/entries-02.json",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared-game.strawberry.ko",
+        "conceptId": "shared-game.strawberry",
+        "language": "ko",
+        "word": "딸기",
+        "path": "src/content/catalog/entries-02.json",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.extra.hamburger.fi",
+        "conceptId": "shared.extra.hamburger",
+        "language": "fi",
+        "word": "HAMPURILAINEN",
+        "path": "src/content/catalog/entries-17.json",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.potato-gratin.fi",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "fi",
+        "word": "PERUNAGRATIINI",
+        "path": "src/content/catalog/entries-17.json",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.fruit-salad.fi",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "fi",
+        "word": "HEDELMÄSALAATTI",
+        "path": "src/content/catalog/entries-17.json",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.tomato-soup.fi",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "fi",
+        "word": "TOMAATTIKEITTO",
+        "path": "src/content/catalog/entries-17.json",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.chocolate-cake.fi",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "fi",
+        "word": "SUKLAAKAKKU",
+        "path": "src/content/catalog/entries-17.json",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.hot-dog.fi",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "fi",
+        "word": "NAKKISÄMPYLÄ",
+        "path": "src/content/catalog/entries-17.json",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.peanut-butter.fi",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "fi",
+        "word": "MAAPÄHKINÄVOI",
+        "path": "src/content/catalog/entries-17.json",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.en.0588",
+        "conceptId": "legacy.variant.legacy.en.0588",
+        "language": "en",
+        "word": "PANCAKE",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "En tunn, platt maträtt som gräddas av smet i en panna.",
+          "vagueHint": "Kocken rycker till med pannan så att den tunna middagen flyger upp och vänds i luften."
+        },
+        "translationEntryIdSv": "legacy.sv.0123",
+        "supportCluesFromEntryId": "legacy.en.0123"
+      },
+      {
+        "entryId": "legacy.en.0589",
+        "conceptId": "legacy.variant.legacy.en.0589",
+        "language": "en",
+        "word": "STRAWBERRY",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.en.0126"
+      },
+      {
+        "entryId": "legacy.en.0592",
+        "conceptId": "legacy.variant.legacy.en.0592",
+        "language": "en",
+        "word": "MEATBALL",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": "legacy.sv.0124",
+        "supportCluesFromEntryId": "legacy.en.0124"
+      },
+      {
+        "entryId": "legacy.en.0593",
+        "conceptId": "legacy.variant.legacy.en.0593",
+        "language": "en",
+        "word": "WATERMELON",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": "legacy.sv.0129",
+        "supportCluesFromEntryId": "legacy.en.0129"
+      },
+      {
+        "entryId": "legacy.en.0594",
+        "conceptId": "shared.extra.hamburger",
+        "language": "en",
+        "word": "HAMBURGER",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": "shared.extra.hamburger.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.en.0616",
+        "conceptId": "legacy.variant.legacy.en.0616",
+        "language": "en",
+        "word": "ICE CREAM",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.en.0089"
+      },
+      {
+        "entryId": "legacy.en.0617",
+        "conceptId": "legacy.variant.legacy.en.0617",
+        "language": "en",
+        "word": "HOT DOG",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "shared.expression.hot-dog.en"
+      },
+      {
+        "entryId": "legacy.en.0625",
+        "conceptId": "legacy.variant.legacy.en.0625",
+        "language": "en",
+        "word": "PEANUT BUTTER",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "shared.expression.peanut-butter.en"
+      },
+      {
+        "entryId": "legacy.sr.0089",
+        "conceptId": "legacy.sv.0089",
+        "language": "sr",
+        "word": "СЛАДОЛЕД",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": "legacy.sv.0089",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sr.0124",
+        "conceptId": "legacy.sv.0124",
+        "language": "sr",
+        "word": "ЋУФТЕ",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": "legacy.sv.0124",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sr.0126",
+        "conceptId": "shared-game.strawberry",
+        "language": "sr",
+        "word": "ЈАГОДА",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sr.0128",
+        "conceptId": "legacy.sv.0128",
+        "language": "sr",
+        "word": "БОРОВНИЦА",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": "legacy.sv.0128",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sr.0129",
+        "conceptId": "legacy.sv.0129",
+        "language": "sr",
+        "word": "ЛУБЕНИЦА",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": "legacy.sv.0129",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sr.0587",
+        "conceptId": "legacy.variant.legacy.sr.0587",
+        "language": "sr",
+        "word": "ПАЛАЧИНКА",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "En tunn, platt maträtt som gräddas av smet i en panna.",
+          "vagueHint": "Kocken rycker till med pannan så att den tunna middagen flyger upp och vänds i luften."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.sr.0123"
+      },
+      {
+        "entryId": "legacy.sr.0588",
+        "conceptId": "legacy.variant.legacy.sr.0588",
+        "language": "sr",
+        "word": "ЈАГОДА",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.sr.0126"
+      },
+      {
+        "entryId": "legacy.sr.0591",
+        "conceptId": "legacy.variant.legacy.sr.0591",
+        "language": "sr",
+        "word": "ЛУБЕНИЦА",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.sr.0129"
+      },
+      {
+        "entryId": "legacy.sr.0592",
+        "conceptId": "legacy.variant.legacy.sr.0592",
+        "language": "sr",
+        "word": "ЋУФТА",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.sr.0124"
+      },
+      {
+        "entryId": "legacy.sr.0593",
+        "conceptId": "shared.extra.hamburger",
+        "language": "sr",
+        "word": "ХАМБУРГЕР",
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": "shared.extra.hamburger.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0089.fi",
+        "conceptId": "legacy.sv.0089",
+        "language": "fi",
+        "word": "JÄÄTELÖ",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0128.fi",
+        "conceptId": "legacy.sv.0128",
+        "language": "fi",
+        "word": "MUSTIKKA",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0124.fi",
+        "conceptId": "legacy.sv.0124",
+        "language": "fi",
+        "word": "LIHAPULLAT",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared-game.strawberry.fi",
+        "conceptId": "shared-game.strawberry",
+        "language": "fi",
+        "word": "MANSIKKA",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "svSupport": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0129.fi",
+        "conceptId": "legacy.sv.0129",
+        "language": "fi",
+        "word": "VESIMELONI",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.extra.hamburger.sv",
+        "conceptId": "shared.extra.hamburger",
+        "language": "sv",
+        "word": "HAMBURGARE",
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hamburger.de",
+        "conceptId": "shared.extra.hamburger",
+        "language": "de",
+        "word": "Hamburger",
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": "shared.extra.hamburger.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hamburger.es",
+        "conceptId": "shared.extra.hamburger",
+        "language": "es",
+        "word": "hamburguesa",
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": "shared.extra.hamburger.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hamburger.zh-Hans",
+        "conceptId": "shared.extra.hamburger",
+        "language": "zh-Hans",
+        "word": "汉堡包",
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hamburger.ja",
+        "conceptId": "shared.extra.hamburger",
+        "language": "ja",
+        "word": "ハンバーガー",
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hamburger.ko",
+        "conceptId": "shared.extra.hamburger",
+        "language": "ko",
+        "word": "햄버거",
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0089",
+        "conceptId": "legacy.sv.0089",
+        "language": "sv",
+        "word": "GLASS",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0124",
+        "conceptId": "legacy.sv.0124",
+        "language": "sv",
+        "word": "KÖTTBULLAR",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0126",
+        "conceptId": "shared-game.strawberry",
+        "language": "sv",
+        "word": "JORDGUBBE",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0128",
+        "conceptId": "legacy.sv.0128",
+        "language": "sv",
+        "word": "BLÅBÄR",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0129",
+        "conceptId": "legacy.sv.0129",
+        "language": "sv",
+        "word": "VATTENMELON",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0586",
+        "conceptId": "legacy.variant.legacy.sv.0586",
+        "language": "sv",
+        "word": "PANNKAKA",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.sv.0123"
+      },
+      {
+        "entryId": "legacy.sv.0587",
+        "conceptId": "legacy.variant.legacy.sv.0587",
+        "language": "sv",
+        "word": "JORDGUBBE",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.sv.0126"
+      },
+      {
+        "entryId": "legacy.sv.0592",
+        "conceptId": "legacy.variant.legacy.sv.0592",
+        "language": "sv",
+        "word": "BLÅBÄR",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.sv.0128"
+      },
+      {
+        "entryId": "legacy.sv.0602",
+        "conceptId": "legacy.variant.legacy.sv.0602",
+        "language": "sv",
+        "word": "POTATISGRATÄNG",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "shared.expression.potato-gratin.sv"
+      },
+      {
+        "entryId": "legacy.sv.0604",
+        "conceptId": "legacy.variant.legacy.sv.0604",
+        "language": "sv",
+        "word": "FRUKTSALLAD",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "shared.expression.fruit-salad.sv"
+      },
+      {
+        "entryId": "legacy.sv.0605",
+        "conceptId": "legacy.variant.legacy.sv.0605",
+        "language": "sv",
+        "word": "TOMATSOPPA",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "shared.expression.tomato-soup.sv"
+      },
+      {
+        "entryId": "legacy.sv.0608",
+        "conceptId": "legacy.variant.legacy.sv.0608",
+        "language": "sv",
+        "word": "CHOKLADKAKA",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "shared.expression.chocolate-cake.sv"
+      },
+      {
+        "entryId": "legacy.en.0089",
+        "conceptId": "legacy.sv.0089",
+        "language": "en",
+        "word": "ICE CREAM",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": "legacy.sv.0089",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.en.0124",
+        "conceptId": "legacy.sv.0124",
+        "language": "en",
+        "word": "MEATBALL",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": "legacy.sv.0124",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.en.0126",
+        "conceptId": "shared-game.strawberry",
+        "language": "en",
+        "word": "STRAWBERRY",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.en.0128",
+        "conceptId": "legacy.sv.0128",
+        "language": "en",
+        "word": "BILBERRY",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": "legacy.sv.0128",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.en.0129",
+        "conceptId": "legacy.sv.0129",
+        "language": "en",
+        "word": "WATERMELON",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": "legacy.sv.0129",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.potato-gratin.sv",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "sv",
+        "word": "POTATISGRATÄNG",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.potato-gratin.en",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "en",
+        "word": "POTATO GRATIN",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": "shared.expression.potato-gratin.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.potato-gratin.sr",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "sr",
+        "word": "ГРАТИНИРАНИ КРОМПИР",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": "shared.expression.potato-gratin.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.potato-gratin.de",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "de",
+        "word": "Kartoffelgratin",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": "shared.expression.potato-gratin.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.potato-gratin.es",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "es",
+        "word": "gratinado de patatas",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": "shared.expression.potato-gratin.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.potato-gratin.zh-Hans",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "zh-Hans",
+        "word": "焗土豆",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.potato-gratin.ja",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "ja",
+        "word": "じゃがいものグラタン",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.potato-gratin.ko",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "ko",
+        "word": "감자 그라탱",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.fruit-salad.sv",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "sv",
+        "word": "FRUKTSALLAD",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.fruit-salad.en",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "en",
+        "word": "FRUIT SALAD",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": "shared.expression.fruit-salad.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.fruit-salad.sr",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "sr",
+        "word": "ВОЋНА САЛАТА",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": "shared.expression.fruit-salad.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.fruit-salad.de",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "de",
+        "word": "Obstsalat",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": "shared.expression.fruit-salad.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.fruit-salad.es",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "es",
+        "word": "ensalada de frutas",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": "shared.expression.fruit-salad.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.fruit-salad.zh-Hans",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "zh-Hans",
+        "word": "水果沙拉",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.fruit-salad.ja",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "ja",
+        "word": "フルーツサラダ",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.fruit-salad.ko",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "ko",
+        "word": "과일 샐러드",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.tomato-soup.sv",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "sv",
+        "word": "TOMATSOPPA",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.tomato-soup.en",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "en",
+        "word": "TOMATO SOUP",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": "shared.expression.tomato-soup.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.tomato-soup.sr",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "sr",
+        "word": "СУПА ОД ПАРАДАЈЗА",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": "shared.expression.tomato-soup.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tomato-soup.de",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "de",
+        "word": "Tomatensuppe",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": "shared.expression.tomato-soup.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tomato-soup.es",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "es",
+        "word": "sopa de tomate",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": "shared.expression.tomato-soup.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tomato-soup.zh-Hans",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "zh-Hans",
+        "word": "番茄汤",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tomato-soup.ja",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "ja",
+        "word": "トマトスープ",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tomato-soup.ko",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "ko",
+        "word": "토마토 수프",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.chocolate-cake.sv",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "sv",
+        "word": "CHOKLADKAKA",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.chocolate-cake.en",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "en",
+        "word": "CHOCOLATE CAKE",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": "shared.expression.chocolate-cake.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.chocolate-cake.sr",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "sr",
+        "word": "ЧОКОЛАДНИ КОЛАЧ",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": "shared.expression.chocolate-cake.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.chocolate-cake.de",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "de",
+        "word": "Schokoladenkuchen",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": "shared.expression.chocolate-cake.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.chocolate-cake.es",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "es",
+        "word": "pastel de chocolate",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": "shared.expression.chocolate-cake.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.chocolate-cake.zh-Hans",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "zh-Hans",
+        "word": "巧克力蛋糕",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.chocolate-cake.ja",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "ja",
+        "word": "チョコレートケーキ",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.chocolate-cake.ko",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "ko",
+        "word": "초콜릿 케이크",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.hot-dog.sv",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "sv",
+        "word": "VARMKORV MED BRÖD",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.hot-dog.en",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "en",
+        "word": "HOT DOG",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": "shared.expression.hot-dog.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.hot-dog.sr",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "sr",
+        "word": "ХОТ ДОГ",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": "shared.expression.hot-dog.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hot-dog.de",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "de",
+        "word": "Hotdog",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": "shared.expression.hot-dog.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hot-dog.es",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "es",
+        "word": "perrito caliente",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": "shared.expression.hot-dog.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hot-dog.zh-Hans",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "zh-Hans",
+        "word": "热狗",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hot-dog.ja",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "ja",
+        "word": "ホットドッグ",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.hot-dog.ko",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "ko",
+        "word": "핫도그",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.peanut-butter.sv",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "sv",
+        "word": "JORDNÖTSSMÖR",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.peanut-butter.en",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "en",
+        "word": "PEANUT BUTTER",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": "shared.expression.peanut-butter.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.peanut-butter.sr",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "sr",
+        "word": "ПУТЕР ОД КИКИРИКИЈА",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": "shared.expression.peanut-butter.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.peanut-butter.de",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "de",
+        "word": "Erdnussbutter",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": "shared.expression.peanut-butter.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.peanut-butter.es",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "es",
+        "word": "crema de cacahuete",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": "shared.expression.peanut-butter.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.peanut-butter.zh-Hans",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "zh-Hans",
+        "word": "花生酱",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.peanut-butter.ja",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "ja",
+        "word": "ピーナッツバター",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.peanut-butter.ko",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "ko",
+        "word": "땅콩버터",
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.en.0594",
+        "conceptId": "shared.extra.hamburger",
+        "language": "fr",
+        "word": "hamburger",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": "shared.extra.hamburger.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0586",
+        "conceptId": "legacy.variant.extension.fr.sv.0586",
+        "language": "fr",
+        "word": "crêpe",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En tunn, platt maträtt som gräddas av smet i en panna.",
+          "vagueHint": "Kocken rycker till med pannan så att den tunna middagen flyger upp och vänds i luften."
+        },
+        "translationEntryIdSv": "legacy.sv.0586",
+        "supportCluesFromEntryId": "extension.fr.sv.0123"
+      },
+      {
+        "entryId": "extension.fr.sv.0587",
+        "conceptId": "legacy.variant.extension.fr.sv.0587",
+        "language": "fr",
+        "word": "fraise",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "translationEntryIdSv": "legacy.sv.0587",
+        "supportCluesFromEntryId": "shared-game.strawberry.fr"
+      },
+      {
+        "entryId": "extension.fr.sv.0592",
+        "conceptId": "legacy.variant.extension.fr.sv.0592",
+        "language": "fr",
+        "word": "myrtille",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": "legacy.sv.0592",
+        "supportCluesFromEntryId": "extension.fr.sv.0128"
+      },
+      {
+        "entryId": "extension.fr.sv.0602",
+        "conceptId": "shared.expression.potato-gratin",
+        "language": "fr",
+        "word": "gratin de pommes de terre",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+          "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+        },
+        "translationEntryIdSv": "shared.expression.potato-gratin.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0604",
+        "conceptId": "shared.expression.fruit-salad",
+        "language": "fr",
+        "word": "salade de fruits",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En blandning av olika frukter skurna i små bitar.",
+          "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+        },
+        "translationEntryIdSv": "shared.expression.fruit-salad.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0605",
+        "conceptId": "shared.expression.tomato-soup",
+        "language": "fr",
+        "word": "soupe de tomates",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+        },
+        "translationEntryIdSv": "shared.expression.tomato-soup.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0608",
+        "conceptId": "shared.expression.chocolate-cake",
+        "language": "fr",
+        "word": "gâteau au chocolat",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "translationEntryIdSv": "shared.expression.chocolate-cake.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0613",
+        "conceptId": "legacy.variant.extension.fr.sv.0613",
+        "language": "fr",
+        "word": "hamburger",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+          "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+        },
+        "translationEntryIdSv": "legacy.sv.0613",
+        "supportCluesFromEntryId": "extension.fr.en.0594"
+      },
+      {
+        "entryId": "extension.fr.en.0616",
+        "conceptId": "legacy.variant.extension.fr.en.0616",
+        "language": "fr",
+        "word": "glace",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "extension.fr.sv.0089"
+      },
+      {
+        "entryId": "extension.fr.en.0617",
+        "conceptId": "shared.expression.hot-dog",
+        "language": "fr",
+        "word": "hot-dog",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "translationEntryIdSv": "shared.expression.hot-dog.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.en.0625",
+        "conceptId": "shared.expression.peanut-butter",
+        "language": "fr",
+        "word": "beurre de cacahuète",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "translationEntryIdSv": "shared.expression.peanut-butter.sv",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0089.de",
+        "conceptId": "legacy.sv.0089",
+        "language": "de",
+        "word": "Eiscreme",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": "legacy.sv.0089",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0089.es",
+        "conceptId": "legacy.sv.0089",
+        "language": "es",
+        "word": "helado",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": "legacy.sv.0089",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0089.zh-Hans",
+        "conceptId": "legacy.sv.0089",
+        "language": "zh-Hans",
+        "word": "冰淇淋",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0089.ja",
+        "conceptId": "legacy.sv.0089",
+        "language": "ja",
+        "word": "アイスクリーム",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0089.ko",
+        "conceptId": "legacy.sv.0089",
+        "language": "ko",
+        "word": "아이스크림",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0124.de",
+        "conceptId": "legacy.sv.0124",
+        "language": "de",
+        "word": "Fleischbällchen",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": "legacy.sv.0124",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0124.es",
+        "conceptId": "legacy.sv.0124",
+        "language": "es",
+        "word": "albóndigas",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": "legacy.sv.0124",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0124.zh-Hans",
+        "conceptId": "legacy.sv.0124",
+        "language": "zh-Hans",
+        "word": "肉丸",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0124.ja",
+        "conceptId": "legacy.sv.0124",
+        "language": "ja",
+        "word": "ミートボール",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0124.ko",
+        "conceptId": "legacy.sv.0124",
+        "language": "ko",
+        "word": "미트볼",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0128.de",
+        "conceptId": "legacy.sv.0128",
+        "language": "de",
+        "word": "Heidelbeere",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": "legacy.sv.0128",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0128.es",
+        "conceptId": "legacy.sv.0128",
+        "language": "es",
+        "word": "arándano",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": "legacy.sv.0128",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0128.zh-Hans",
+        "conceptId": "legacy.sv.0128",
+        "language": "zh-Hans",
+        "word": "欧洲越橘",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0128.ja",
+        "conceptId": "legacy.sv.0128",
+        "language": "ja",
+        "word": "ビルベリー",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0128.ko",
+        "conceptId": "legacy.sv.0128",
+        "language": "ko",
+        "word": "빌베리",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0129.de",
+        "conceptId": "legacy.sv.0129",
+        "language": "de",
+        "word": "Wassermelone",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": "legacy.sv.0129",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0129.es",
+        "conceptId": "legacy.sv.0129",
+        "language": "es",
+        "word": "sandía",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": "legacy.sv.0129",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0129.zh-Hans",
+        "conceptId": "legacy.sv.0129",
+        "language": "zh-Hans",
+        "word": "西瓜",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0129.ja",
+        "conceptId": "legacy.sv.0129",
+        "language": "ja",
+        "word": "すいか",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.food.legacy.sv.0129.ko",
+        "conceptId": "legacy.sv.0129",
+        "language": "ko",
+        "word": "수박",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared-game.strawberry.fr",
+        "conceptId": "shared-game.strawberry",
+        "language": "fr",
+        "word": "fraise",
+        "path": "src/content/catalog/entries-03.json",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0089",
+        "conceptId": "legacy.sv.0089",
+        "language": "fr",
+        "word": "glace",
+        "path": "src/content/catalog/entries-03.json",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+        "svSupport": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "translationEntryIdSv": "legacy.sv.0089",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0124",
+        "conceptId": "legacy.sv.0124",
+        "language": "fr",
+        "word": "boulettes de viande",
+        "path": "src/content/catalog/entries-03.json",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": "legacy.sv.0124",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0128",
+        "conceptId": "legacy.sv.0128",
+        "language": "fr",
+        "word": "myrtille",
+        "path": "src/content/catalog/entries-03.json",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+        "svSupport": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "translationEntryIdSv": "legacy.sv.0128",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0129",
+        "conceptId": "legacy.sv.0129",
+        "language": "fr",
+        "word": "pastèque",
+        "path": "src/content/catalog/entries-03.json",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+        "svSupport": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "translationEntryIdSv": "legacy.sv.0129",
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "legacy.sv.0601",
+        "conceptId": "legacy.variant.legacy.sv.0601",
+        "language": "sv",
+        "word": "KÖTTBULLAR",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "legacy.sv.0124"
+      },
+      {
+        "entryId": "legacy.sv.0613",
+        "conceptId": "legacy.variant.legacy.sv.0613",
+        "language": "sv",
+        "word": "HAMBURGARE",
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "svSupport": null,
+        "translationEntryIdSv": null,
+        "supportCluesFromEntryId": "shared.extra.hamburger.sv"
+      },
+      {
+        "entryId": "extension.fr.sv.0601",
+        "conceptId": "legacy.variant.extension.fr.sv.0601",
+        "language": "fr",
+        "word": "boulettes de viande",
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+        "svSupport": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "translationEntryIdSv": "legacy.sv.0601",
+        "supportCluesFromEntryId": "extension.fr.sv.0124"
+      }
+    ]
+  },
+  "dedup": {
+    "journalComments": 1276,
+    "historicalComments118": 2500,
+    "matchedHistoricalComment": 7516618827,
+    "openPRMetadata": 398,
+    "openPRMetadataScope": "Titles and heads, not exhaustive diff of all historical PRs",
+    "draftRefs": [
+      {
+        "ref": "da9ea477b3672bb2fd0d4d5d13d14f4b0b8a7b1f",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-jobs-expression-recovery-20261222-0116.json",
+        "blob": "9853b2f6fdcc48a6796fe6be664d8f2c02342c32",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "e313b5d6763fea873535a674542156c72c5cbc33",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b09-20261221.json",
+        "blob": "2b562949ef61ebac53bcde512c55402f82b9d9c0",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "f4658cb52bdd21b4641d160918e7faa78773d8b4",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116.json",
+        "blob": "729a782316c640eaa2ea710b80060552c14b81e3",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "72df634b3209f16d753c6d01ac7e7ec8b451a60f",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716.json",
+        "blob": "85373051db5496550bad555613f11c663513a37f",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "03890cd2cdf707e3e749c801dcd53e7bcedadc25",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b13-20261221.json",
+        "blob": "52247a2cf593f57613968f0a0ba0f038ba17620d",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "6141c75dd021130f4e9d4765f582d6f672451dbb",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b08-20261221.json",
+        "blob": "2ff2085473a2e711788a42fcbaa39d592faab14f",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "63800752a7235bde7f9dde225ec8c1c3b6932a41",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b14-20261221.json",
+        "blob": "559415aa35d5f1478f616beb9fb20f86e84851b8",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "669a34ab85ce665a60c61ba86fce1627cb5e6c6c",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b11-20261221.json",
+        "blob": "98b3ea9ba1531a5f94856e191585dcd0fe5d4174",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "e0e1d75d5e0a46ba09a4845a31337e1d8f881999",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516.json",
+        "blob": "f02e8488fa27def5523d240df42c676bb77b2b0f",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json",
+        "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "2bc5598e6133ec3123f2bfb597336c346d04f9f4",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316.json",
+        "blob": "4864613df451a90bb2adbca9afc73ddd88a35828",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "2caa7a63ee7cf990ce87f45b5ac998f503ffd5a7",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b10-20261221.json",
+        "blob": "878f545c12d8abd9a7615aec79efa86281724fcd",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "10f18dd78596961e8cc05f10fdcba959078276a9",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516.json",
+        "blob": "cb8ff19cf7ca5f290427e16bcc0a81f74ca79aa8",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "fb15dd26ed7f4c3088b48091c2ca3d4f53774bb4",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-b06-b07-20261221.json",
+        "blob": "92ee1cee88ff3441c3cd9038a5aadde7caa08755",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "2969b73c6a1d12d5f0648b031efb880a2fb85718",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-home-recovery-0563-0565-20261222-0316.json",
+        "blob": "7bd9d4cb92279ac0cc455a938f717f53aae52af6",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "ed2630ae6a8e0d6db82bdcdbaec03f1fdc89cc91",
+        "path": "docs/content-review/drafts/clues/en/clue-en-sports-17-20261222.json",
+        "blob": "b699007aca0b946ac1a3dcf1f544825b69fe700d",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "e5c6910485e228b06b6d1db7157f7a9d67c0cae4",
+        "path": "docs/content-review/drafts/clues/en/clue-en-sports-18-20261222.json",
+        "blob": "f66aa7377d6d5bd232d3325df39a07b38bcc7266",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "630ce92f85f4f11a64b74c589d7510bc70138d8c",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-pre-38-20261221-1116.json",
+        "blob": "0c0bf47b04535f71ee2d110022f17c431d2e845f",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "ffd1b9a1a7927abe0e1ba2a159e8867ad5b2ec81",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-food-recovery-20261222-0916.json",
+        "blob": "4f99c76147d26078558afec9c90528dee4d5382c",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "c0612d0a5285873f03cb33e61a730d762bcd5862",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b18-20261222.json",
+        "blob": "b06bda9b2d039af253bbdb371808b72cbf7e8cb2",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "1819e99ba8a707122da38658094ec42e8d42a2fd",
+        "path": "docs/content-review/drafts/clues/en/clue-en-clothing-21-20261222.json",
+        "blob": "24be9bc84dff9f2c8818517bf1f6e200da5be9db",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "8846329d61ee2052334f5c24cf28e177a6f071ed",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-school-recovery-20261222-0716.json",
+        "blob": "3babd4918e9f0563299f2285db52770aa6b51529",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "f7a1965e224fca0cbc8fedcba8962e2d4fc18ed1",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b20-20261222.json",
+        "blob": "2972722d28649069e96f73b4417bb31577a03cb6",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "fd019f769377942937e58d7b1c8412b1350ba478",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b19-20261222.json",
+        "blob": "eba33e0b7f5760abcf09b72635efe809e2d6de40",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "10b65cf8951ffcacf7add5e696de468e6d678672",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json",
+        "blob": "69c51b10e9f713641aa5f30abf55d629aa66e1ce",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "c9d78cfe92b5949fa80d286417622c55ab77cdc5",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b12-20261221.json",
+        "blob": "b90f48248f5685a61696e279d274c3734c136f82",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "2f6e7a3ba8b571e0c50cb6983b1cc344cdaeeb20",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-feelings-0546-0560-20261221-2316.json",
+        "blob": "cef85ad249a98511c52d66c3dc870f3393f4c715",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "c7beaf719afeb804ab95a7583f3ebafe8031c47c",
+        "path": "docs/content-review/drafts/clues/en/clue-en-sports-20-20261222.json",
+        "blob": "9b338082951bf11f024ea9e96b720dc67f708b1e",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "cf8c612daf24ce1127fc45beee2951e35430f972",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b17-20261222.json",
+        "blob": "58d95b0b42661c26f801feea6cbb46c4f265c2e0",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "6df86476ee152135bc03d3a666845908ebaefc94",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b15-20261221.json",
+        "blob": "a835ce65411f785a3d865586a7e99d42b7c57c04",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "39d89e80a6704cbbb63b21634b1636f1846b062b",
+        "path": "docs/content-review/drafts/clues/en/clue-en-b16-20261222.json",
+        "blob": "fb4063292dd9a0ee68fe856d0dfcaa9b1b5125be",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "14e12497664f1564736f90be06f6cc26d137c647",
+        "path": "docs/content-review/drafts/clues/en/clue-en-clothing-22-20261222.json",
+        "blob": "17f13480dabe0b178f1ff890c841b984deae4a01",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "be861fb519c3e807e2aa7a628b60188411450e8d",
+        "path": "docs/content-review/drafts/clues/en/clue-en-family-16-20261222.json",
+        "blob": "ca36c5e95786409e66a2102159c3e5b51591d2bb",
+        "exactTargetMatches": []
+      },
+      {
+        "ref": "13e93f989234e30be2e780b7f1ad92c06d0f6cad",
+        "path": "docs/content-review/drafts/clues/en/clue-en-sports-19-20261222.json",
+        "blob": "e5135ceb73b509cff07d3abc24ad7259a4c8d4b1",
+        "exactTargetMatches": []
+      }
+    ],
+    "selectedSourceCandidates": [
+      {
+        "ref": "1ad624966b356f8e9bc59b2d5db6b353c9981c53",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+        "matchingBeforePairs": 12
+      },
+      {
+        "ref": "c2f12cd18a31a2aa56d127d920db8d7d82790b19",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "30c32f0ffb1291215049e9f46b36433ab8f5fd81",
+        "matchingBeforePairs": 12
+      },
+      {
+        "ref": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "matchingBeforePairs": 12
+      }
+    ],
+    "selectedAdapterCandidates": [
+      {
+        "ref": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+        "targetIds": []
+      },
+      {
+        "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "targetIds": []
+      },
+      {
+        "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+        "targetIds": []
+      },
+      {
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "targetIds": []
+      }
+    ],
+    "queueRef": 7679677087,
+    "queueSelectedExactContentIds": [],
+    "noExactDraftOverlap": true
+  },
+  "verification": {
+    "pairCheck": [
+      {
+        "entryId": "legacy.sv.0089",
+        "beforeSha256": "753efb6d78d0ecd53b0ff361131de322976669545e5b901bf57698141d3b5df9",
+        "afterSha256": "cbc66927b7463b4d56dfc74490b24c44716388acdec1fbbd7fef6f45366edad8"
+      },
+      {
+        "entryId": "legacy.sv.0124",
+        "beforeSha256": "5da7d61f7f5d9c4fa1085c82d2c7ce1d038b05ee5f6c850889c67f09819faf33",
+        "afterSha256": "ab3893735446a17066035dbdabd17fe58b2dd91d5ea0cd873e72b5f192b04653"
+      },
+      {
+        "entryId": "legacy.sv.0126",
+        "beforeSha256": "8e570afe27376c15b0a6e71d39f6d8404c7307dedfc541bb04db9a5193c86a5b",
+        "afterSha256": "55e8b3c94d414bacef81dda46f3a510e7b584fd08c52ae15f6fd38a334fa0ec6"
+      },
+      {
+        "entryId": "legacy.sv.0128",
+        "beforeSha256": "e931489ab22443907825ab5739a47c984461bbaf9c192c50e11e207444560936",
+        "afterSha256": "6bd174fd5071fb2dfc079f130520dcbfc26bb12fa5b2f693cef6454e7b66a8ff"
+      },
+      {
+        "entryId": "legacy.sv.0129",
+        "beforeSha256": "6363afc72421bc840020973be9025719929468c2f204c35b6c361fe10d87aba3",
+        "afterSha256": "968583003a97a8beb3978695bbec7892eb8ee2988d176b8a1dae6824156c5e5a"
+      },
+      {
+        "entryId": "shared.extra.hamburger.sv",
+        "beforeSha256": "90fa5d23598d2d2325dfe366423fdcdf36ae339903d3ff6c19156a3479b6f5a8",
+        "afterSha256": "2df91f2078575eacbf80477336546a8eddd62dc58b5d846873e9fd2363c499c0"
+      },
+      {
+        "entryId": "shared.expression.potato-gratin.sv",
+        "beforeSha256": "8ec6068f1be7b34659004bb480ec309f6730dde1be154e48e18c4c429b03db47",
+        "afterSha256": "33436b7ff762c33d80a576a53e6d19e0fb81ceef265fa514fb639b50860646df"
+      },
+      {
+        "entryId": "shared.expression.fruit-salad.sv",
+        "beforeSha256": "bed5adc05747f8dff07cee62b45e37990b7b9b126bfbf791092c7f974f6d0b6c",
+        "afterSha256": "18b7cb1a09643768983119ba274f694ca20aa30d99210abf915b60ad27de0e2d"
+      },
+      {
+        "entryId": "shared.expression.tomato-soup.sv",
+        "beforeSha256": "e117f5de58495a933e3bf24467e9e68110249f32a6dbb8ed0aadedbb6cffe5ee",
+        "afterSha256": "98c3035fb8ed7e88d11b30cb8475e5cd67912e2dc09bc5dba7b6a8737a2c90a3"
+      },
+      {
+        "entryId": "shared.expression.chocolate-cake.sv",
+        "beforeSha256": "0af2da84a5d089ca096aac83d42e7cfed1d4ca082f2f7b31223b9292792fa9fd",
+        "afterSha256": "22b67739a2c110b1dde3f3b4ae31aaddcb4a16bf9de5747dc73658e3f610bb51"
+      },
+      {
+        "entryId": "shared.expression.hot-dog.sv",
+        "beforeSha256": "360f50bd64024af63b7959259dfc5f26a85a786a4ed30dc6fd8b29f7f47cf22c",
+        "afterSha256": "6c99718b16baf4db64f1109ad6ec2b541a58cf07038466094a49caed687d5bc6"
+      },
+      {
+        "entryId": "shared.expression.peanut-butter.sv",
+        "beforeSha256": "b299703d36322ac7862ff818695a7edfbb68693a610328ef52e1c7373355fdc4",
+        "afterSha256": "f094caccd930d6afc17e135e31feddf21e7e6ae4f0a0cf75cd3160b05cccc2c2"
+      }
+    ],
+    "raw": {
+      "label": "raw catalogue, all historical proposals",
+      "rows": 146,
+      "published": 146,
+      "changed": 12,
+      "otherSvUnchanged": 134,
+      "nonSvUnchanged": 1898,
+      "nonSvNullLookups": 610,
+      "identities": 146,
+      "idempotent": true,
+      "duplicateRejected": true,
+      "staleRejected": true
+    },
+    "overlay": {
+      "label": "raw + exact Danish-123 overlay (source projection), all historical proposals",
+      "rows": 170,
+      "published": 170,
+      "changed": 12,
+      "otherSvUnchanged": 158,
+      "nonSvUnchanged": 2210,
+      "nonSvNullLookups": 628,
+      "identities": 170,
+      "idempotent": true,
+      "duplicateRejected": true,
+      "staleRejected": true
+    },
+    "eligible": {
+      "label": "raw + Danish-123 projection, selected draft-only rows",
+      "rows": 170,
+      "published": 170,
+      "changed": 9,
+      "otherSvUnchanged": 161,
+      "nonSvUnchanged": 2210,
+      "nonSvNullLookups": 628,
+      "identities": 170,
+      "idempotent": true,
+      "duplicateRejected": true,
+      "staleRejected": true,
+      "peerOutcomes": [
+        {
+          "entryId": "legacy.en.0589",
+          "language": "en",
+          "nativePair": {
+            "hint": "A fruit that is often red, with tiny seed-like dots on its surface.",
+            "vagueHint": "At the party, the red fruit gets a place on top of the white cream."
+          },
+          "svBefore": {
+            "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+            "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+          },
+          "svAfter": {
+            "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+            "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        },
+        {
+          "entryId": "legacy.en.0592",
+          "language": "en",
+          "nativePair": {
+            "hint": "A small round ball of cooked meat.",
+            "vagueHint": "This part of dinner can roll away from your fork."
+          },
+          "svBefore": {
+            "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+            "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+          },
+          "svAfter": {
+            "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+            "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+          },
+          "svEquivalentBefore": "legacy.sv.0124",
+          "svEquivalentAfter": "legacy.sv.0124"
+        },
+        {
+          "entryId": "legacy.en.0593",
+          "language": "en",
+          "nativePair": {
+            "hint": "A large fruit with a green rind and very juicy, usually red flesh.",
+            "vagueHint": "The child holds a large triangle and wipes sweet juice from their chin."
+          },
+          "svBefore": {
+            "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+            "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+          },
+          "svAfter": {
+            "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+            "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+          },
+          "svEquivalentBefore": "legacy.sv.0129",
+          "svEquivalentAfter": "legacy.sv.0129"
+        },
+        {
+          "entryId": "legacy.en.0616",
+          "language": "en",
+          "nativePair": {
+            "hint": "A frozen sweet food often served in a cone.",
+            "vagueHint": "Eat it before it melts and drips onto your fingers."
+          },
+          "svBefore": {
+            "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+            "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+          },
+          "svAfter": {
+            "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+            "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        },
+        {
+          "entryId": "legacy.en.0617",
+          "language": "en",
+          "nativePair": {
+            "hint": "A cooked sausage served in a long split bread roll.",
+            "vagueHint": "Mustard may leave a yellow stripe along this stadium snack."
+          },
+          "svBefore": {
+            "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+            "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+          },
+          "svAfter": {
+            "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+            "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        },
+        {
+          "entryId": "legacy.en.0625",
+          "language": "en",
+          "nativePair": {
+            "hint": "A spread made from ground roasted peanuts.",
+            "vagueHint": "A sandwich filling that may share its bread with jelly."
+          },
+          "svBefore": {
+            "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+            "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+          },
+          "svAfter": {
+            "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+            "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        },
+        {
+          "entryId": "legacy.sr.0588",
+          "language": "sr",
+          "nativePair": {
+            "hint": "Црвено воће са ситним тачкицама по површини.",
+            "vagueHint": "На торти се црвени плод лепо види преко белог шлага."
+          },
+          "svBefore": {
+            "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+            "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+          },
+          "svAfter": {
+            "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+            "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        },
+        {
+          "entryId": "legacy.sr.0591",
+          "language": "sr",
+          "nativePair": {
+            "hint": "Велико воће са зеленом кором и веома сочним, најчешће црвеним месом.",
+            "vagueHint": "Дете држи велики троугао и брише сладак сок са браде."
+          },
+          "svBefore": {
+            "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+            "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+          },
+          "svAfter": {
+            "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+            "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        },
+        {
+          "entryId": "legacy.sr.0592",
+          "language": "sr",
+          "nativePair": {
+            "hint": "Мала куглица од зачињеног млевеног меса која се кува или пржи.",
+            "vagueHint": "У причи се комад вечере котрља кроз сос док дете покушава да га набоде виљушком."
+          },
+          "svBefore": {
+            "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+            "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+          },
+          "svAfter": {
+            "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+            "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        },
+        {
+          "entryId": "legacy.sv.0587",
+          "language": "sv",
+          "nativePair": {
+            "hint": "Ett rött bär med små frön på utsidan och en grön bladrosett.",
+            "vagueHint": "En välkänd sommargäst i gräddskålen."
+          },
+          "svBefore": {
+            "hint": "Ett rött bär med små frön på utsidan och en grön bladrosett.",
+            "vagueHint": "En välkänd sommargäst i gräddskålen."
+          },
+          "svAfter": {
+            "hint": "Ett rött bär med små frön på utsidan och en grön bladrosett.",
+            "vagueHint": "En välkänd sommargäst i gräddskålen."
+          },
+          "svEquivalentBefore": "legacy.sv.0587",
+          "svEquivalentAfter": "legacy.sv.0587"
+        },
+        {
+          "entryId": "legacy.sv.0592",
+          "language": "sv",
+          "nativePair": {
+            "hint": "Ett litet mörkblått skogsbär vars saft kan färga tungan.",
+            "vagueHint": "Den som smakat i skogen kan avslöjas av sina blå läppar."
+          },
+          "svBefore": {
+            "hint": "Ett litet mörkblått skogsbär vars saft kan färga tungan.",
+            "vagueHint": "Den som smakat i skogen kan avslöjas av sina blå läppar."
+          },
+          "svAfter": {
+            "hint": "Ett litet mörkblått skogsbär vars saft kan färga tungan.",
+            "vagueHint": "Den som smakat i skogen kan avslöjas av sina blå läppar."
+          },
+          "svEquivalentBefore": "legacy.sv.0592",
+          "svEquivalentAfter": "legacy.sv.0592"
+        },
+        {
+          "entryId": "legacy.sv.0602",
+          "language": "sv",
+          "nativePair": {
+            "hint": "En ugnsrätt med skivad potatis och ofta grädde eller mjölk.",
+            "vagueHint": "Under den gyllene ytan ligger tunna skivor i lager."
+          },
+          "svBefore": {
+            "hint": "En ugnsrätt med skivad potatis och ofta grädde eller mjölk.",
+            "vagueHint": "Under den gyllene ytan ligger tunna skivor i lager."
+          },
+          "svAfter": {
+            "hint": "En ugnsrätt med skivad potatis och ofta grädde eller mjölk.",
+            "vagueHint": "Under den gyllene ytan ligger tunna skivor i lager."
+          },
+          "svEquivalentBefore": "legacy.sv.0602",
+          "svEquivalentAfter": "legacy.sv.0602"
+        },
+        {
+          "entryId": "legacy.sv.0604",
+          "language": "sv",
+          "nativePair": {
+            "hint": "En blandning av olika frukter skurna i bitar.",
+            "vagueHint": "Äpplet och bananen kan mötas under samma dessertsked."
+          },
+          "svBefore": {
+            "hint": "En blandning av olika frukter skurna i bitar.",
+            "vagueHint": "Äpplet och bananen kan mötas under samma dessertsked."
+          },
+          "svAfter": {
+            "hint": "En blandning av olika frukter skurna i bitar.",
+            "vagueHint": "Äpplet och bananen kan mötas under samma dessertsked."
+          },
+          "svEquivalentBefore": "legacy.sv.0604",
+          "svEquivalentAfter": "legacy.sv.0604"
+        },
+        {
+          "entryId": "legacy.sv.0605",
+          "language": "sv",
+          "nativePair": {
+            "hint": "En flytande maträtt där tomater är en huvudingrediens.",
+            "vagueHint": "Ketchupens röda råvara får här sällskap av en sked."
+          },
+          "svBefore": {
+            "hint": "En flytande maträtt där tomater är en huvudingrediens.",
+            "vagueHint": "Ketchupens röda råvara får här sällskap av en sked."
+          },
+          "svAfter": {
+            "hint": "En flytande maträtt där tomater är en huvudingrediens.",
+            "vagueHint": "Ketchupens röda råvara får här sällskap av en sked."
+          },
+          "svEquivalentBefore": "legacy.sv.0605",
+          "svEquivalentAfter": "legacy.sv.0605"
+        },
+        {
+          "entryId": "legacy.sv.0608",
+          "language": "sv",
+          "nativePair": {
+            "hint": "Ett bakverk som får smak av choklad eller kakao.",
+            "vagueHint": "En brun smula på fatet kan bli kvar efter fikat."
+          },
+          "svBefore": {
+            "hint": "Ett bakverk som får smak av choklad eller kakao.",
+            "vagueHint": "En brun smula på fatet kan bli kvar efter fikat."
+          },
+          "svAfter": {
+            "hint": "Ett bakverk som får smak av choklad eller kakao.",
+            "vagueHint": "En brun smula på fatet kan bli kvar efter fikat."
+          },
+          "svEquivalentBefore": "legacy.sv.0608",
+          "svEquivalentAfter": "legacy.sv.0608"
+        },
+        {
+          "entryId": "extension.fr.sv.0587",
+          "language": "fr",
+          "nativePair": {
+            "hint": "Fruit rouge portant de petits grains à sa surface.",
+            "vagueHint": "Ce fruit peut laisser une trace rouge sur les doigts et parfumer la confiture."
+          },
+          "svBefore": {
+            "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+            "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+          },
+          "svAfter": {
+            "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+            "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+          },
+          "svEquivalentBefore": "legacy.sv.0587",
+          "svEquivalentAfter": "legacy.sv.0587"
+        },
+        {
+          "entryId": "extension.fr.sv.0592",
+          "language": "fr",
+          "nativePair": {
+            "hint": "Petite baie bleu foncé.",
+            "vagueHint": "Après la cueillette de ces petites baies sombres, les doigts peuvent rester violets."
+          },
+          "svBefore": {
+            "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+            "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+          },
+          "svAfter": {
+            "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+            "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+          },
+          "svEquivalentBefore": "legacy.sv.0592",
+          "svEquivalentAfter": "legacy.sv.0592"
+        },
+        {
+          "entryId": "extension.fr.sv.0613",
+          "language": "fr",
+          "nativePair": {
+            "hint": "Sandwich rond contenant notamment un steak haché.",
+            "vagueHint": "Il peut arriver dans une petite boîte en carton pliable à côté d’un sachet de frites."
+          },
+          "svBefore": {
+            "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+            "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+          },
+          "svAfter": {
+            "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+            "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        },
+        {
+          "entryId": "extension.fr.en.0616",
+          "language": "fr",
+          "nativePair": {
+            "hint": "Dessert froid et sucré que l'on peut lécher.",
+            "vagueHint": "Le cornet attend un gourmand, mais la chaleur oblige à se dépêcher."
+          },
+          "svBefore": {
+            "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+            "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+          },
+          "svAfter": {
+            "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+            "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+          },
+          "svEquivalentBefore": null,
+          "svEquivalentAfter": null
+        }
+      ]
+    },
+    "addedFromDanishOriginal": 24,
+    "eligibleIds": [
+      "legacy.sv.0089",
+      "legacy.sv.0124",
+      "legacy.sv.0126",
+      "legacy.sv.0128",
+      "shared.extra.hamburger.sv",
+      "shared.expression.potato-gratin.sv",
+      "shared.expression.fruit-salad.sv",
+      "shared.expression.hot-dog.sv",
+      "shared.expression.peanut-butter.sv"
+    ]
+  },
+  "acceptance": {
+    "state": "Not approved/not integrated",
+    "requirements": [
+      "New #794 controls release technology from 22 Dec. #793 stays draft archived; no merge or promotion under that strategy.",
+      "Keep this inactive categorized source evidence through stage F, content after UI and images. Copilot is sole technical code author; no new candidate PR, no active QA slot, no release change by :16.",
+      "At real materialization, compare exact current source pair, verify all actual build transformations and existing peer mappings, record truthful overview/current-workstream checkpoint with both history validator commands; mandatory checks/P1–P2; exact source and runtime lookup with correct word, sv/en, level, both game routes, affected devices, actual Cloudflare version.",
+      "No media need newly evidenced; existing image/voice mappings require real inventory and eventual display/voice checks. No new image, Azure or ElevenLabs generation/order or private transfer; sound handoff no earlier than Dec 23 00:00 and stage F requirements. Effect and UI modifications not needed for this specific clue delta."
+    ],
+    "limits": [
+      "Raw inchecked projection and exact Danish123 source overlay; not entire content build or all later language overlays.",
+      "2210 unaffected non-Swedish lookup comparisons include 628 null-on-both-sides; not coverage certification.",
+      "No live check and global historical/Drive/all PR diff dedup not exhaustive."
+    ]
+  },
+  "report": {
+    "newAuthoredWords": 0,
+    "newAuthoredTextFields": 0,
+    "recoveredPairs": 12,
+    "recoveredFields": 12,
+    "eligiblePairs": 9,
+    "heldPairs": 3,
+    "mainActivated": 0,
+    "liveVerified": 0,
+    "totalRemaining": null,
+    "historyRuntimeCountersUnchanged": true
+  },
+  "next": {
+    "evenScheduled": [
+      "is.ordinary.317.01",
+      "is.ordinary.317.02",
+      "is.ordinary.317.03"
+    ],
+    "oddScheduled": [
+      "shared.expression.childbook.sv:direct",
+      "shared.expression.schoolbag.sv:direct",
+      "shared.expression.notebook.sv:direct",
+      "shared.expression.tshirt.sv:direct",
+      "shared.expression.tshirt.sv:vague"
+    ],
+    "sourceComment": 7670486054,
+    "note": "Four earlier 70-manifest clothing IDs .0494/.0506/.0513/.0515 have prior-text differences against current main; inspect exact signatures separately, do not blindly promote. The school proposals are visible in source with old text and no matching examined sv draft; recheck peer and actual source."
+  }
+}
