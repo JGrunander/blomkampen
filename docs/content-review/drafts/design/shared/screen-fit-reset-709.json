@@ -115,5 +115,116 @@
     "/dela/alla-ord",
     "/dela/spraklekar"
   ],
-  "cost": 0
+  "cost": 0,
+  "scrollResetFollowup20261223": {
+    "date": "2026-12-23",
+    "order": "https://github.com/JGrunander/blomkampen/issues/709",
+    "priorityOrder": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7971323509",
+    "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "companionHead": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+    "previousDraftHead": "acba550b668405b8b8b429c051ba31925157891b",
+    "status": "prepared-source-delta-static-context-checked-not-runtime",
+    "activationApproved": false,
+    "applyAfterOriginalEdits": true,
+    "edits": [
+      {
+        "entryId": "A23",
+        "field": "HangmanGame.enableAutoView",
+        "path": "src/components/HangmanGame.tsx",
+        "before": "  const enableAutoView = () => {\n    setZoomInput(null);\n    if (separateSoundScale) { setSoundPlayScale(100); setSoundAuto(true); }\n    else { setViewScale(90); setViewAuto(true); }\n    setFitRevision(revision => revision + 1);\n  };",
+        "after": "  const enableAutoView = () => {\n    setZoomInput(null);\n    if (separateSoundScale) { setSoundPlayScale(100); setSoundAuto(true); }\n    else { setViewScale(90); setViewAuto(true); }\n    // Reset only the game's horizontal scroll; never touch native browser zoom or document scroll.\n    const shell = gameFrameRef.current?.closest<HTMLElement>(\".word-game-shell\");\n    if (shell) shell.scrollLeft = 0;\n    setFitRevision(revision => revision + 1);\n  };"
+      },
+      {
+        "entryId": "A23",
+        "field": "sizeSettingsGame.manualZoomResetRegression",
+        "path": "src/test/sizeSettingsGame.test.tsx",
+        "before": "  it('does not turn typing in size controls into a guess, and resumes normal guesses outside', () => {",
+        "after": "  it('resets the game scroll and manual zoom without resetting a guessed letter', () => {\n    game();\n    const letter = screen.getByRole('button', { name: 'S' });\n    fireEvent.click(letter);\n    expect(letter).toBeDisabled();\n    openZoom();\n    fireEvent.click(pageButton()!);\n    fireEvent.change(screen.getByRole('slider', { name: 'Helsidans storlek' }), { target: { value: '140' } });\n    const shell = document.querySelector<HTMLElement>('.word-game-shell')!;\n    expect(shell).toHaveAttribute('data-size-mode', 'manual');\n    shell.scrollLeft = 80;\n    fireEvent.click(screen.getByRole('button', { name: 'Anpassa till skärmen' }));\n    expect(shell).toHaveAttribute('data-size-mode', 'auto');\n    expect(shell.scrollLeft).toBe(0);\n    expect(panel()).toHaveAttribute('data-visible', 'false');\n    expect(screen.getByRole('button', { name: 'S' })).toBeDisabled();\n  });\n\n  it('does not turn typing in size controls into a guess, and resumes normal guesses outside', () => {"
+      }
+    ],
+    "sourceVerification": [
+      {
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+        "uniqueEdits": 5
+      },
+      {
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "path": "src/hooks/useGameScreenFit.ts",
+        "blob": "f897b88ae8d475b3a85e2c31adbabcff101ef888",
+        "uniqueEdits": 2
+      },
+      {
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "path": "src/test/gameScreenFit.test.tsx",
+        "blob": "35843059668c549c59431e183d9c5ed203ede6d3",
+        "uniqueEdits": 1
+      },
+      {
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "path": "src/test/sizeSettingsGame.test.tsx",
+        "blob": "ac20965e415fada9ed7d855b83b5c3e4cd7dec6e",
+        "uniqueEdits": 1
+      },
+      {
+        "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "101660e3205f3070c2968da160e74e30f15d075b",
+        "uniqueEdits": 5
+      },
+      {
+        "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+        "path": "src/hooks/useGameScreenFit.ts",
+        "blob": "f897b88ae8d475b3a85e2c31adbabcff101ef888",
+        "uniqueEdits": 2
+      },
+      {
+        "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+        "path": "src/test/gameScreenFit.test.tsx",
+        "blob": "35843059668c549c59431e183d9c5ed203ede6d3",
+        "uniqueEdits": 1
+      },
+      {
+        "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+        "path": "src/test/sizeSettingsGame.test.tsx",
+        "blob": "baad8f17680558186d3f729f769b2e6783269285",
+        "uniqueEdits": 1
+      }
+    ],
+    "notes": [
+      "Original 7 exact replacements plus two follow-up replacements, verified sequentially once each on both exact source refs (18 static contexts).",
+      "word-game-shell is the app-owned overflow-x-auto container; reset only its scrollLeft on explicit Fit click. Do not reset vertical document scroll, visualViewport scale, row/letter choices or other game mode's manual scale. No claim that this is the measured browser root cause.",
+      "Hidden size-panel uses display:none when data-visible=false; original dismissSizeSettings proposal retained. Actual animation timing, scroll anchoring, focus and native Safari/Chrome/Messenger pinch behavior still require browser/device tests.",
+      "Regression test authored but not executed; exact normal QA and owner approval remain mandatory. No source file changed on any branch; only this existing manifest updated. #794 B1 holds integration; do not use #793."
+    ],
+    "dedup": {
+      "openPRCount": 398,
+      "designManifestsRead": 16,
+      "relatedCandidates": [
+        759,
+        748,
+        652,
+        649,
+        641,
+        626,
+        619,
+        772,
+        657,
+        704,
+        635,
+        637,
+        659,
+        634,
+        624,
+        611,
+        608,
+        606,
+        605,
+        639,
+        647
+      ],
+      "limitation": "Targeted file lists and 10 overlapping patches inspected; complete semantic history and all 398 file lists not proven."
+    }
+  }
 }
