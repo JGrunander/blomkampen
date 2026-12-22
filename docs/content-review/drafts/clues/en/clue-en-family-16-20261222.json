@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-FAMILY-16-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-00.json",
+      "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-16"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802848084"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-16-20261217",
+      "head": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+      "base": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+      "path": "content/source/existing-review/en.json",
+      "blob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+      "previousBlob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-15.json",
+          "blob": "81351546d14a1e12a54fdc57e61ce5f76233b836",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "blob": "70966cc6d96bffbe074bc85b95a53313b9cd124b",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "blob": "f4ea8b01d50cb225610571cc36014a26788b6bda",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "blob": "d15a1cd9342f3e20e7afb383b8d7f495ddf130f2",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+          "verification": "Full 753-row comparison: exactly four changed hint fields"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "cde359330216cef43cc7ac53a44427cd9bf791e5",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "blob": "d6981aa2b4d47aae317155e8997ab064c1c96077",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "blob": "3121741779c9c77893935ba81f05aee2e3f19ae0",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        },
+        {
+          "path": "src/content/reviews/finnish-continuation-04-2026-11-06.json",
+          "blob": "2a1227a9bda1a71cedf94d6a655409762c5297e8",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        },
+        {
+          "path": "src/content/reviews/finnish-continuation-2026-11-06.json",
+          "blob": "073355e2f6e6bfbecfab05c3e027184fb12286e7",
+          "verification": "Exact candidate blob fetched and parsed; semantic companion mapping and independent byte hash pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0304:direct",
+    "legacy.en.0305:direct",
+    "legacy.en.0309:direct",
+    "legacy.en.0310:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 and exact owner approval",
+    "semantic validation of nine companion files and successor signatures against current main",
+    "do not replay historical overview/current-workstream files wholesale",
+    "global semantic/reservation dedup and full QA through central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "353 history rows / 134 sound-play rows; 19/19 history; content build; 7/7 catalog tests; historical, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 10,
+    "originalManifestShaMatches": 10,
+    "liveVerified": false,
+    "dedupScope": "13 existing named English draft manifests read, no exact IDs; returned #731 and 2500 #118 comments exact-ID searched, only original #731 journal matched; machine queue reviewed; full global semantic dedup pending",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0304:direct",
+      "entryId": "legacy.en.0304",
+      "conceptId": "shared.extra.uncle",
+      "displayWord": "UNCLE",
+      "acceptedAnswers": [
+        "UNCLE"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-46616d696c6a"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Parent's brother.",
+      "next": "A brother of one of your parents, or the husband of an aunt.",
+      "counterpartBefore": "His children are your cousins; he and one of your parents are siblings.",
+      "counterpartAfter": "His children are your cousins; he and one of your parents are siblings.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-16-20261217",
+        "head": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+        "base": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+        "path": "content/source/existing-review/en.json",
+        "blob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+        "previousBlob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802848084"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0305:direct",
+      "entryId": "legacy.en.0305",
+      "conceptId": "shared.extra.aunt",
+      "displayWord": "AUNT",
+      "acceptedAnswers": [
+        "AUNT"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-46616d696c6a"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Parent's sister.",
+      "next": "A sister of one of your parents, or the wife of an uncle.",
+      "counterpartBefore": "Her children are your cousins; she and one of your parents are siblings.",
+      "counterpartAfter": "Her children are your cousins; she and one of your parents are siblings.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-16-20261217",
+        "head": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+        "base": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+        "path": "content/source/existing-review/en.json",
+        "blob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+        "previousBlob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802848084"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0309:direct",
+      "entryId": "legacy.en.0309",
+      "conceptId": "shared.extra.nephew",
+      "displayWord": "NEPHEW",
+      "acceptedAnswers": [
+        "NEPHEW"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-46616d696c6a"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Brother's or sister's son",
+      "next": "A son of your brother or sister.",
+      "counterpartBefore": "To him, you are an aunt or an uncle.",
+      "counterpartAfter": "To him, you are an aunt or an uncle.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-16-20261217",
+        "head": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+        "base": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+        "path": "content/source/existing-review/en.json",
+        "blob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+        "previousBlob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802848084"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0310:direct",
+      "entryId": "legacy.en.0310",
+      "conceptId": "shared.extra.niece",
+      "displayWord": "NIECE",
+      "acceptedAnswers": [
+        "NIECE"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-46616d696c6a"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Brother's or sister's daughter",
+      "next": "A daughter of your brother or sister.",
+      "counterpartBefore": "To her, you are an aunt or an uncle.",
+      "counterpartAfter": "To her, you are an aunt or an uncle.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-16-20261217",
+        "head": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+        "base": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+        "path": "content/source/existing-review/en.json",
+        "blob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+        "previousBlob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802848084"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    }
+  ]
+}
