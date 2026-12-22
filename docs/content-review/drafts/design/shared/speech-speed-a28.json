@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-22",
+  "id": "speech-speed-a28",
+  "mapping": [
+    "A28"
+  ],
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "sourceOrders": [
+    7802169232,
+    7872956178
+  ],
+  "previousEvidence": 7935928134,
+  "activationApproved": false,
+  "status": "durable-partial-source-proposal-isolated-arithmetic-verified-not-runtime",
+  "scope": "Independent preparation for existing A28 only; no release queue, no new QA slot, no edits to #788, main or runtime. No media synthesis.",
+  "sourceEvidence": [
+    {
+      "path": "src/utils/speechHelper.ts",
+      "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "blob": "ac0fd27fc43b62f24915f139f8c6bf9ffe3f898c",
+      "lines": [
+        137,
+        178
+      ],
+      "before": "utterance.rate = options?.rate ?? 0.85;",
+      "finding": "Existing browser speech fallback has its own 0.85 rate. Do not silently replace all callers or existing explicit rates."
+    },
+    {
+      "path": "src/pages/SwedishSoundPlay.tsx",
+      "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "blob": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+      "lines": [
+        277,
+        342,
+        703
+      ],
+      "finding": "playObjectSound and activity.clip are effect recordings; never adjust their playback rate. Instruction uses speakText. Hear currently passes fullReplay=true; coordinate A27."
+    },
+    {
+      "path": "src/components/HintCard.tsx",
+      "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "blob": "6a58aa39703266efb4c18bf580f7585d1f738640",
+      "lines": [
+        98,
+        112,
+        144
+      ],
+      "finding": "Main-game Hear passes category+hint to speakText; attach shared control here, preserve hint language and Icelandic selection."
+    },
+    {
+      "path": "src/utils/speechHelper.ts",
+      "ref": "6c6e189f770edac580bec71cc78d8f91bc59cef2",
+      "blob": "76a9428158ce5cfecaec4fff158a9c152150fdc8",
+      "lines": [
+        107,
+        124,
+        215,
+        249
+      ],
+      "finding": "#788 approvedSpeechClip verifies identity, text, hashes and voice/rate; en requires Sonia -35%. playApprovedSpeech creates Audio but does not set playbackRate. Only after exact manifest validation is this proposed helper eligible. Existing fallback 0.85 remains separate."
+    },
+    {
+      "path": "src/pages/SwedishSoundPlay.tsx",
+      "ref": "6c6e189f770edac580bec71cc78d8f91bc59cef2",
+      "blob": "6a56c7f9f0dfe1d6f0826ccd3450a526708b94b8",
+      "lines": [
+        90,
+        102,
+        373,
+        391,
+        756
+      ],
+      "finding": "#788 objectSoundClip checks effect identity; keep untouched. Preserve data-audio-exercise-id and playback receipts."
+    },
+    {
+      "path": "src/components/HintCard.tsx",
+      "ref": "6c6e189f770edac580bec71cc78d8f91bc59cef2",
+      "blob": "d81ffad9be195c79bab1cf4569330f2bcb57fad7",
+      "lines": [
+        100,
+        114,
+        148
+      ],
+      "finding": "Preserve #788 stable exerciseId mapping when adding speed selection."
+    }
+  ],
+  "decisionBoundary": {
+    "order": "A–F says standard 35; explicit 19/12 order specifies 50–100% normal tempo, Sonia -35% (65% normal). Proposed equivalent numeric representation: 35% slowdown = 65% of normal. This is a calculation, not a new approved UI value. Do not reinterpret 35 as 35% of normal or double slow the file. Exact default display and fallback behavior remain to be confirmed against authoritative current product order.",
+    "unknownSource": "Leave playback factor 1 until verified source tempo exists, including old unknown recordings. Preserve native speech default and explicit per-call rates until shared fallback semantics are tested.",
+    "pitch": "When eventually applied to approved recorded speech, preserve pitch using supported HTMLMediaElement pitch-preservation behavior. No effect audio changes."
+  },
+  "proposedSource": {
+    "path": "src/utils/speechPlaybackRate.ts",
+    "before": "new file proposal; not materialized",
+    "after": "export function recordedSpeechPlaybackRate(kind: string, targetPercent: number | null, verifiedSourceRate: string | null): number {\n  if (kind !== \"speech\" || targetPercent === null || !Number.isInteger(targetPercent) || targetPercent < 50 || targetPercent > 100 || targetPercent % 5 !== 0) return 1;\n  if (typeof verifiedSourceRate !== \"string\" || !/^-?\\d+(?:\\.\\d+)?%$/.test(verifiedSourceRate)) return 1;\n  const sourceFraction = 1 + Number(verifiedSourceRate.slice(0, -1)) / 100;\n  const factor = (targetPercent / 100) / sourceFraction;\n  return Number.isFinite(factor) && sourceFraction > 0 && factor >= 0.25 && factor <= 4 ? factor : 1;\n}",
+    "application": "Only pass metadata from validated speech manifest; never infer type or source tempo from filename. Future exact patch in existing speech helper after resolving #788 and A27, no new publication engine."
+  },
+  "isolatedTests": {
+    "kind": "20 directly executed JavaScript arithmetic assertions; TypeScript signature adaptation not compiled; no project tests or browser run",
+    "passed": 20,
+    "total": 20,
+    "cases": [
+      {
+        "name": "Sonia at authored 65%",
+        "kind": "speech",
+        "targetPercent": 65,
+        "verifiedSourceRate": "-35%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "Sonia 50%",
+        "kind": "speech",
+        "targetPercent": 50,
+        "verifiedSourceRate": "-35%",
+        "expected": 0.7692307692307693,
+        "actual": 0.7692307692307692,
+        "pass": true
+      },
+      {
+        "name": "Sonia 70%",
+        "kind": "speech",
+        "targetPercent": 70,
+        "verifiedSourceRate": "-35%",
+        "expected": 1.0769230769230769,
+        "actual": 1.0769230769230769,
+        "pass": true
+      },
+      {
+        "name": "Sonia normal",
+        "kind": "speech",
+        "targetPercent": 100,
+        "verifiedSourceRate": "-35%",
+        "expected": 1.5384615384615385,
+        "actual": 1.5384615384615383,
+        "pass": true
+      },
+      {
+        "name": "verified source -10%",
+        "kind": "speech",
+        "targetPercent": 65,
+        "verifiedSourceRate": "-10%",
+        "expected": 0.7222222222222222,
+        "actual": 0.7222222222222222,
+        "pass": true
+      },
+      {
+        "name": "normal source",
+        "kind": "speech",
+        "targetPercent": 65,
+        "verifiedSourceRate": "0%",
+        "expected": 0.65,
+        "actual": 0.65,
+        "pass": true
+      },
+      {
+        "name": "verified decimal source",
+        "kind": "speech",
+        "targetPercent": 75,
+        "verifiedSourceRate": "-12.5%",
+        "expected": 0.8571428571428571,
+        "actual": 0.8571428571428571,
+        "pass": true
+      },
+      {
+        "name": "effects at 50%",
+        "kind": "effects",
+        "targetPercent": 50,
+        "verifiedSourceRate": "-35%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "effects at 100%",
+        "kind": "effects",
+        "targetPercent": 100,
+        "verifiedSourceRate": "0%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "unclassified clip",
+        "kind": "unknown",
+        "targetPercent": 65,
+        "verifiedSourceRate": "-35%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "unknown old recording",
+        "kind": "speech",
+        "targetPercent": 65,
+        "verifiedSourceRate": null,
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "no explicit selected target",
+        "kind": "speech",
+        "targetPercent": null,
+        "verifiedSourceRate": "-35%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "invalid low target",
+        "kind": "speech",
+        "targetPercent": 35,
+        "verifiedSourceRate": "-35%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "invalid off-step target",
+        "kind": "speech",
+        "targetPercent": 67,
+        "verifiedSourceRate": "-35%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "invalid high target",
+        "kind": "speech",
+        "targetPercent": 105,
+        "verifiedSourceRate": "-35%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "malformed source",
+        "kind": "speech",
+        "targetPercent": 65,
+        "verifiedSourceRate": "Sonia",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "source zero tempo",
+        "kind": "speech",
+        "targetPercent": 65,
+        "verifiedSourceRate": "-100%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "negative source fraction",
+        "kind": "speech",
+        "targetPercent": 65,
+        "verifiedSourceRate": "-110%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "extreme ratio rejected",
+        "kind": "speech",
+        "targetPercent": 65,
+        "verifiedSourceRate": "-90%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "name": "noninteger target",
+        "kind": "speech",
+        "targetPercent": 65.5,
+        "verifiedSourceRate": "-35%",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      }
+    ]
+  },
+  "acceptance": [
+    "One shared localised Hastighet/Speed control adjacent to Hear; closed label over down arrow, no extra border/percentage; downward overlay without moving game controls; escape/outside click and focus.",
+    "50–100% normal tempo in 5-point steps; turtle/hare; keep speed checked by default, per-round when unchecked, reset. Resolve standard 35/65 representation and fallback first.",
+    "Sonia -35% source at 65% normal yields playbackRate 1, other verified speech uses target/source ratio; unknown old recordings retain rate 1; effects unchanged.",
+    "Verify main-game Hear (not unrelated game feedback), SwedishSoundPlay, relevant Beginner/sign speech, full/shared and sv/en routes; preserve A27 first instruction and subsequent cue, cancellation, mute and Undo; no regression to #788 exercise IDs or receipts.",
+    "Full exact base/head QA with actual iPad/mobile/desktop layout, pitch and real playback; no new audio generation required."
+  ],
+  "dependsOn": [
+    "Coordinate existing #788 speech-path changes; no new competing edits or activation",
+    "Coordinate A27 and #759 on shared control surfaces; no duplicate implementation"
+  ],
+  "media": {
+    "workImage": "not-needed",
+    "azure": "no new synthesis; existing approved recordings only",
+    "elevenLabs": "effects must be unaffected"
+  },
+  "qa": {
+    "isolated": "20/20 passed",
+    "runtime": "not run",
+    "browser": "not run",
+    "release": "not approved"
+  },
+  "live": "unverified"
+}
