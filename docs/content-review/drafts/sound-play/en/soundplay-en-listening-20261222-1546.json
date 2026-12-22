@@ -988,7 +988,58 @@
         "position": 1,
         "answerOptionIndex": 1
       }
-    ]
+    ],
+    "latestRevalidation": {
+      "date": "2026-12-22",
+      "pass": "17:46",
+      "rotation": "Svenska/Engelska",
+      "mainRef": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+      "priorDraftHead": "396e1503833ae525aee10101baead50de91d2a48",
+      "priorDraftBlob": "34768cf7e0bde622f1183f83baabf33226b41bc5",
+      "sourceBlobMatches": 5,
+      "sourceBlobCount": 5,
+      "sourceRowsReconstructed": 50,
+      "sourceRowsExactMatch": 50,
+      "existingEnglishDraftsRead": 18,
+      "openPRMetadataCount": 100,
+      "checkedCandidatePRs": [
+        759,
+        750,
+        749,
+        739,
+        732,
+        727,
+        721,
+        679,
+        636,
+        596,
+        553,
+        793,
+        788
+      ],
+      "candidatePRsTouchingFiveSourceFiles": 0,
+      "inventoryExhaustive": false,
+      "proposalChecks": [
+        {
+          "sourceIndex": 1253,
+          "previousMatches": true,
+          "answerAndPositionsPreserved": true,
+          "allAfterKeysExist": true,
+          "distinctContrastFamilies": true
+        },
+        {
+          "sourceIndex": 1278,
+          "previousMatches": true,
+          "answerAndPositionsPreserved": true,
+          "allAfterKeysExist": true,
+          "distinctContrastFamilies": true
+        }
+      ],
+      "stableEntryIdVerified": false,
+      "canonicalFieldMappingVerified": false,
+      "actualRuntimeNotMeasured": true,
+      "notes": "Read-only reconstruction of exact generator formula on new main, not a GitHub QA run or approval. No new positional drafts until relevant inventory and stable mapping can be established. Existing proposal checks and holds remain open; no source files edited."
+    }
   },
   "proposedChanges": [
     {
@@ -1289,7 +1340,8 @@
     {
       "id": "en/listening[1267]",
       "reason": "red hair/bat",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🦇 denotes the animal, but the spoken English word bat also denotes sporting equipment. Existing sequence must be heard and image seen together; a future disambiguation needs stable mapping, not a global rename."
     },
     {
       "id": "en/listening[1268]",
@@ -1304,12 +1356,14 @@
     {
       "id": "en/listening[1270]",
       "reason": "custard/clock time",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🍮 may be called flan, crème caramel or caramel custard by an English-speaking child; verify intended en-GB label and whether the target is unambiguous in actual picture. No substitute proposed without approval."
     },
     {
       "id": "en/listening[1271]",
       "reason": "apple tree composite glyph",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph is the two-symbol sequence 🌳🍎, not a single apple-tree illustration; verify actual renderer and whether a child interprets it as one item. Keep the existing answer helicopter."
     },
     {
       "id": "en/listening[1272]",
@@ -1424,7 +1478,8 @@
     {
       "id": "en/listening[1294]",
       "reason": "speaker high volume/manual wheelchair",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source 🦽 is a manual wheelchair, distinct from 🔊 and 🦞; check recognizability and whether the specific adjective manual is appropriate for the learner. Do not remove a disability-related motif simply for being unfamiliar."
     },
     {
       "id": "en/listening[1295]",
@@ -1434,12 +1489,14 @@
     {
       "id": "en/listening[1296]",
       "reason": "foggy bridge",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source 🌁 can be interpreted as fog or a foggy bridge; the spoken distractor label requires targeted picture-language agreement. Keep cat as the answer."
     },
     {
       "id": "en/listening[1297]",
       "reason": "writing hand",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source ✍ is a writing hand; verify on actual device and with spoken label that the child does not hear/interpret just hand or pencil. Preserve swan as the answer."
     },
     {
       "id": "en/listening[1299]",
@@ -1580,7 +1637,7 @@
     "deviceVerified": false,
     "liveVerified": false
   },
-  "next": "en/listening[1301]",
+  "next": "C15: verify stable entryId/field mapping and finish targeted review of existing holds; next unreviewed source position en/listening[1301] is provisional, not a new task ID.",
   "dependencies": [
     "#794: verified and approved content-type receiver after prior stages",
     "Stable entryId and canonical field mapping, exact previous on current base",
