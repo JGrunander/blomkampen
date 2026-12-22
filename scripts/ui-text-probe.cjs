@@ -41,6 +41,16 @@ function gitBlob(sha, file) {
   return decoded;
 }
 
+function gitText(sha, file) {
+  const result = spawnSync('git', ['show', `${sha}:${file}`], {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 8 * 1024 * 1024,
+  });
+  if (result.status !== 0) return null;
+  return result.stdout;
+}
+
 function changedPaths(base, head) {
   const rows = command(['diff', '--name-status', '--no-renames', '-z', base, head])
     .split('\0').filter(Boolean);
@@ -74,10 +84,10 @@ function verifyBootstrapDiff(base, head) {
       throw new Error(`unexpected bootstrap file mode: ${file}`);
     }
   }
-  const packageJson = gitBlob(base, 'package.json');
-  const packageLock = gitBlob(base, 'package-lock.json');
-  if (!packageJson || packageJson !== gitBlob(head, 'package.json') ||
-      !packageLock || packageLock !== gitBlob(head, 'package-lock.json')) {
+  const packageJson = gitText(base, 'package.json');
+  const packageLock = gitText(base, 'package-lock.json');
+  if (!packageJson || packageJson !== gitText(head, 'package.json') ||
+      !packageLock || packageLock !== gitText(head, 'package-lock.json')) {
     throw new Error('bootstrap cannot change dependency manifests or build commands');
   }
   for (const file of [
@@ -86,7 +96,7 @@ function verifyBootstrapDiff(base, head) {
     'scripts/build-content.cjs',
     'scripts/export-wordlists.cjs',
   ]) {
-    if (gitBlob(base, file) !== gitBlob(head, file)) {
+    if (gitText(base, file) !== gitText(head, file)) {
       throw new Error(`bootstrap cannot change trusted build configuration: ${file}`);
     }
   }
