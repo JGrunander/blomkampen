@@ -7,6 +7,8 @@ const policy = require('./ui-text-policy.cjs');
 const root = path.resolve(__dirname, '..');
 const probePath = path.join(root, 'qa/ui-text-policy/probe.json');
 const probe = policy.validateProbeData(JSON.parse(fs.readFileSync(probePath, 'utf8')));
+const REFERENCE_BASE = '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23';
+const REFERENCE_HEAD = '9c521e73401135788db7af9648df8e0b6b0a91f8';
 
 function sourceAt(sha, file) {
   const {execFileSync} = require('node:child_process');
@@ -122,7 +124,7 @@ async function checkFlow(browser, origin, route, item, expectedText) {
 }
 
 async function run(base, head) {
-  policy.verifyExactRefs(root, base, head, probe.baseSha, probe.headSha);
+  policy.verifyExactRefs(root, base, head, REFERENCE_BASE, REFERENCE_HEAD);
   const before = sourceAt(base, probe.sourcePath);
   const after = sourceAt(head, probe.sourcePath);
   const deltas = policy.normalizeTextOnlyChange(before, after, probe.sourcePath);

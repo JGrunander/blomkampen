@@ -10,6 +10,8 @@ const probe = JSON.parse(fs.readFileSync(
   path.join(__dirname, '../qa/ui-text-policy/probe.json'),
   'utf8',
 ));
+const referenceBase = '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23';
+const referenceHead = '9c521e73401135788db7af9648df8e0b6b0a91f8';
 const target = probe.sourcePath;
 const before = `export function Copy({sv}: {sv: boolean}) {
   return <section><label>{sv ? 'Old Swedish' : 'Old English'}</label>
@@ -97,6 +99,10 @@ test('rejects source deltas not exactly covered by schema-bound test data', () =
     ...simpleProbe,
     command: 'node -e process.exit(0)',
   }), /invalid shape/);
+  assert.throws(() => policy.validateProbeData({
+    ...simpleProbe,
+    headSha: referenceHead,
+  }), /invalid shape/);
 });
 
 for (const file of [
@@ -128,13 +134,13 @@ test('rejects extra, missing, or mismatched probe data files', () => {
 
 test('requires a new exact base and head for every probe', () => {
   assert.throws(() => policy.verifyExactRefs(
-    process.cwd(), probe.baseSha, probe.headSha, '4a6dbc08e8b7932710a2f8400154ea70a8277d7b', probe.headSha,
+    process.cwd(), referenceBase, referenceHead, '4a6dbc08e8b7932710a2f8400154ea70a8277d7b', referenceHead,
   ), /stale or unexpected/);
 });
 
 test('requires ordinary non-executable git blobs for both source snapshots', () => {
-  assert.equal(policy.gitMode(process.cwd(), probe.baseSha, target), '100644');
-  assert.equal(policy.gitMode(process.cwd(), probe.headSha, target), '100644');
+  assert.equal(policy.gitMode(process.cwd(), referenceBase, target), '100644');
+  assert.equal(policy.gitMode(process.cwd(), referenceHead, target), '100644');
 });
 
 test('requires actual before and after output for each language and preserved controls', () => {

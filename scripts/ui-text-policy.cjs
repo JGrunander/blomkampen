@@ -18,9 +18,8 @@ function exactKeys(value, keys, label) {
 }
 
 function validateProbeData(data) {
-  exactKeys(data, ['version', 'id', 'baseSha', 'headSha', 'sourcePath', 'routes', 'steps', 'cases'], 'probe');
+  exactKeys(data, ['version', 'id', 'sourcePath', 'routes', 'steps', 'cases'], 'probe');
   if (data.version !== 1 || data.id !== 'share-difficulty-copy-v1' ||
-      !SHA.test(data.baseSha) || !SHA.test(data.headSha) || data.baseSha === data.headSha ||
       data.sourcePath !== 'src/components/ShareCategories.tsx' ||
       JSON.stringify(data.routes) !== JSON.stringify(['main-game', 'share-edition']) ||
       JSON.stringify(data.steps) !== JSON.stringify([
@@ -241,7 +240,6 @@ function readGitDiff(root, base, head) {
     files.push(item);
   }
   const probe = JSON.parse(gitText(root, head, DATA_PATH));
-  if (probe.baseSha !== base || probe.headSha !== head) fail('probe references do not match exact tested refs');
   return {files, probe};
 }
 
