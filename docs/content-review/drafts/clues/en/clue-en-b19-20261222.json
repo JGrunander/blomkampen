@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-B19-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-14"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-14-20261217",
+      "head": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+      "base": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+      "path": "content/source/existing-review/en.json",
+      "blob": "80dfa634a12cabab33e012355af36ca14b049305",
+      "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-19.json",
+          "blob": "e9f726eb687da53127491508e450716c8c265fb0",
+          "previousBlob": "634c53ea1ee519849826ab51bce0c63e1f47dbd7",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "blob": "4c2b60b410db42bb509ee31ca9fe603ed9394ee3",
+          "previousBlob": "38472739169afc9acd91faab8538b75bed051d19",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "blob": "7d0b8eb62cabab6a88479925a93f58c4b83ffd6f",
+          "previousBlob": "a83740a096ea142dd87278c62d8d7b0b588a39ea",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "80dfa634a12cabab33e012355af36ca14b049305",
+          "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+          "verification": "exact four-field semantic diff"
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "blob": "b4fa2b7018fbd26be04c1bf5e3ae8e741b2b23fc",
+          "previousBlob": "33316bf26afedc151d601f25e424d4600575f510",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "045fc4279798827751ddc291f741f0a45607da50",
+          "previousBlob": "44105aaba1529f1f71ba9eb5d9af0ae638c5ab1d",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "src/content/reviews/finnish-continuation-04-2026-11-06.json",
+          "blob": "5b7806715631500d9fc0fd326242940bd8cf43c4",
+          "previousBlob": "ef57f85a74a5d29f96eb77c753b1bcba447434bf",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0519:direct",
+    "legacy.en.0524:direct",
+    "legacy.en.0534:direct",
+    "legacy.en.0540:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 (semantic contract failures documented in #731/7931881782)",
+    "exact owner approval",
+    "original predecessor B18 and coordinate #761",
+    "verify six companion source/review files' semantic mapping and successor signatures",
+    "global reservation/semantic dedup, full QA and central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "19/19 history; content build; workstream; 7/7 catalog tests; historical evidence only, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 7,
+    "originalManifestShaMatches": 7,
+    "liveVerified": false,
+    "dedupScope": "1230 returned #731 and 2500 #118 comments checked for exact entry IDs; only original journal matched; current machine queue checked, no exact IDs found; existing EN drafts listed and B19 absent. Global semantic/historical dedup remains before activation.",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0519:direct",
+      "entryId": "legacy.en.0519",
+      "conceptId": "subject.job.baker",
+      "displayWord": "BAKER",
+      "acceptedAnswers": [
+        "BAKER"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Bakes bread and cakes.",
+      "next": "A person who makes bread, cakes and other baked foods.",
+      "counterpartBefore": "The dough rises before the loaves go into the oven.",
+      "counterpartAfter": "The dough rises before the loaves go into the oven.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-14-20261217",
+        "head": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+        "base": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+        "path": "content/source/existing-review/en.json",
+        "blob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0524:direct",
+      "entryId": "legacy.en.0524",
+      "conceptId": "subject.job.dentist",
+      "displayWord": "DENTIST",
+      "acceptedAnswers": [
+        "DENTIST"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Takes care of teeth.",
+      "next": "A health professional who examines and treats teeth and gums.",
+      "counterpartBefore": "May use a small mirror to spot a cavity in a back tooth.",
+      "counterpartAfter": "May use a small mirror to spot a cavity in a back tooth.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-14-20261217",
+        "head": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+        "base": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+        "path": "content/source/existing-review/en.json",
+        "blob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0534:direct",
+      "entryId": "legacy.en.0534",
+      "conceptId": "subject.job.architect",
+      "displayWord": "ARCHITECT",
+      "acceptedAnswers": [
+        "ARCHITECT"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Draws and plans buildings",
+      "next": "A professional who designs buildings and prepares plans for how they will be built.",
+      "counterpartBefore": "Rooms, doors and stairs must fit together on the plans before construction starts.",
+      "counterpartAfter": "Rooms, doors and stairs must fit together on the plans before construction starts.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-14-20261217",
+        "head": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+        "base": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+        "path": "content/source/existing-review/en.json",
+        "blob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0540:direct",
+      "entryId": "legacy.en.0540",
+      "conceptId": "subject.job.programmer",
+      "displayWord": "PROGRAMMER",
+      "acceptedAnswers": [
+        "PROGRAMMER"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Writes code for computers",
+      "next": "A person who writes and tests computer code to make software work.",
+      "counterpartBefore": "A button in the app does the wrong thing, so this person investigates the instructions behind it.",
+      "counterpartAfter": "A button in the app does the wrong thing, so this person investigates the instructions behind it.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-14-20261217",
+        "head": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+        "base": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+        "path": "content/source/existing-review/en.json",
+        "blob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    }
+  ]
+}
