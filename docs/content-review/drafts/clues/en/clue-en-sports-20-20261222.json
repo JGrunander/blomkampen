@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-SPORTS-20-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-20"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7808929388",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7808730748"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-20-20261217",
+      "head": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+      "base": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+      "path": "content/source/existing-review/en.json",
+      "blob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+      "previousBlob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7808929388",
+      "originalFileManifest": [
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+          "previousBlob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+          "verification": "753 unique source rows compared; 4 exact changed clue fields, no other row/field changes"
+        },
+        {
+          "path": "content/source/danish-22.json",
+          "blob": "94e2d511a9a3a90b187a2a0118d5e0a1e11e25a9",
+          "previousBlob": "f9b59a6e88fdab9ee9f8a1cce3fa8edb4e92d434",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and current-main successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "781440bfd245dd2526416ed06df6dbef9fe70401",
+          "previousBlob": "b1a96b0ce406a1938ccc6018f3ceadd8981a206f",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and current-main successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "blob": "8f1258a1d86813d72305d49f08e5194118039ecd",
+          "previousBlob": "59ed5ffcb624022468ffb5c4894fbe79963b7416",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and current-main successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "blob": "c1316c733519c64c1ab7611a3a08ac72e30e9cc0",
+          "previousBlob": "0810c6b0207806421d5e947c6a7b37f3204d0f7c",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and current-main successor/history validation pending; not approved for replay"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0483:direct",
+    "legacy.en.0483:vague",
+    "legacy.en.0487:direct",
+    "legacy.en.0489:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 and exact owner approval",
+    "original predecessor package MAIN-CLUES-EN-20261217-19; reconcile successor signatures and four companion-file semantic deltas against current main, do not replay ancestor history",
+    "global semantic/reservation dedup and full QA through central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "357 history rows / 134 sound-play rows; 19/19 history; 7/7 catalog tests; historical, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 3,
+    "originalHeadBlobsFetched": 5,
+    "liveVerified": false,
+    "dedupScope": "17 named English manifests read without exact entry-ID overlap; current #731 and returned #118 comments checked; open PR list and machine queue reviewed; full global semantic PR and history dedup pending",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0483:direct",
+      "entryId": "legacy.en.0483",
+      "conceptId": "legacy.sv.0483",
+      "displayWord": "BOXING",
+      "acceptedAnswers": [
+        "BOXING"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Fighting with gloves in a ring.",
+      "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+      "counterpartBefore": "Padded gloves and a roped ring are characteristic of the sport.",
+      "counterpartAfter": "Two competitors wear padded gloves while ropes surround the square place where they compete.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-20-20261217",
+        "head": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+        "base": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "path": "content/source/existing-review/en.json",
+        "blob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "previousBlob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7808929388"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0483:vague",
+      "entryId": "legacy.en.0483",
+      "conceptId": "legacy.sv.0483",
+      "displayWord": "BOXING",
+      "acceptedAnswers": [
+        "BOXING"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+      "next": "Two competitors wear padded gloves while ropes surround the square place where they compete.",
+      "counterpartBefore": "Fighting with gloves in a ring.",
+      "counterpartAfter": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-20-20261217",
+        "head": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+        "base": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "path": "content/source/existing-review/en.json",
+        "blob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "previousBlob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7808929388"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0487:direct",
+      "entryId": "legacy.en.0487",
+      "conceptId": "legacy.sv.0487",
+      "displayWord": "WATER POLO",
+      "acceptedAnswers": [
+        "WATER POLO"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ball game in water with goals",
+      "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+      "counterpartBefore": "Teammates pass and shoot at goal while staying afloat.",
+      "counterpartAfter": "Teammates pass and shoot at goal while staying afloat.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-20-20261217",
+        "head": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+        "base": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "path": "content/source/existing-review/en.json",
+        "blob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "previousBlob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7808929388"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0489:direct",
+      "entryId": "legacy.en.0489",
+      "conceptId": "shared.extra.archery",
+      "displayWord": "ARCHERY",
+      "acceptedAnswers": [
+        "ARCHERY"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Shooting arrows at a target",
+      "next": "A sport in which you use a bow to shoot arrows at a target.",
+      "counterpartBefore": "A curved bow and a taut string send arrows towards the target.",
+      "counterpartAfter": "A curved bow and a taut string send arrows towards the target.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-20-20261217",
+        "head": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+        "base": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "path": "content/source/existing-review/en.json",
+        "blob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "previousBlob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7808929388"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    }
+  ]
+}
