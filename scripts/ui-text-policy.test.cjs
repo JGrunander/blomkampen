@@ -1,163 +1,191 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 const policy = require('./ui-text-policy.cjs');
 
-const probe = JSON.parse(fs.readFileSync(
-  path.join(__dirname, '../qa/ui-text-policy/probe.json'),
+const initial = fs.readFileSync(
+  path.join(__dirname, '../src/content/shareCategoryCopy.json'),
   'utf8',
-));
-const referenceBase = '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23';
-const referenceHead = '9c521e73401135788db7af9648df8e0b6b0a91f8';
-const target = probe.sourcePath;
-const before = `export function Copy({sv}: {sv: boolean}) {
-  return <section><label>{sv ? 'Old Swedish' : 'Old English'}</label>
-    <p>{sv ? 'Old Swedish detail' : 'Old English detail'}</p><button>Share</button></section>;
-}`;
-const after = `export function Copy({sv}: {sv: boolean}) {
-  return <section><label>{sv ? 'New Swedish' : 'New English'}</label>
-    <p>{sv ? 'New Swedish detail' : 'New English detail'}</p><button>Share</button></section>;
-}`;
-const simpleProbe = {
-  ...probe,
-  cases: [
-    {language: 'sv', textChanges: [
-      {before: 'Old Swedish', after: 'New Swedish'},
-      {before: 'Old Swedish detail', after: 'New Swedish detail'},
-    ]},
-    {language: 'en', textChanges: [
-      {before: 'Old English', after: 'New English'},
-      {before: 'Old English detail', after: 'New English detail'},
-    ]},
-  ],
-};
+);
+const base = policy.parseTextData(initial, 'trusted base fixture');
 
-function validFiles(updated = after) {
-  return [
-    {path: target, status: 'modified', before, after: updated},
-    {path: policy.DATA_PATH, status: 'added'},
-  ];
+function packageText(changes) {
+  const texts = structuredClone(base.texts);
+  for (const [key, values] of Object.entries(changes)) {
+    Object.assign(texts[key], values);
+  }
+  return `${JSON.stringify({schemaVersion: 1, texts}, null, 2)}\n`;
 }
 
-test('allows rendered JSX text including unchanged-condition sv/en branches', () => {
-  assert.deepEqual(policy.validateChangeSet(validFiles(), simpleProbe), {
-    sourcePath: target,
-    textChanges: 4,
-  });
+const textPackageA = packageText({
+  difficultyChangeLabel: {
+    sv: 'Tillåt ändring av svårighetsgrad',
+    en: 'Allow difficulty changes',
+  },
+  difficultyHelp: {
+    sv: 'Om rutan inte är ikryssad är svårighetsgraden låst för den som spelar. Övning, språk och de här inställningarna följer med i både länken och QR-koden.',
+    en: 'If the box is not checked, the difficulty level is locked for the player. The exercise, languages and these settings are included in both the link and QR code.',
+  },
+});
+const textPackageB = packageText({
+  difficultyHelp: {
+    sv: 'Kryssa i rutan för att låta spelaren ändra svårighetsgraden.',
+    en: 'Check the box to let players change the difficulty.',
+  },
+});
+const missingKey = structuredClone(base);
+delete missingKey.texts.difficultyHelp;
+const missingKeyText = `${JSON.stringify(missingKey, null, 2)}\n`;
+
+test('accepts two distinct text-only packages with the same unchanged policy', () => {
+  const packageA = policy.validateDataDiff([
+    {path: policy.DATA_PATH, status: 'modified', before: initial, after: textPackageA},
+  ]);
+  const packageB = policy.validateDataDiff([
+    {path: policy.DATA_PATH, status: 'modified', before: initial, after: textPackageB},
+  ]);
+  assert.deepEqual(packageA.map(item => item.key), [
+    'difficultyChangeLabel',
+    'difficultyChangeLabel',
+    'difficultyHelp',
+    'difficultyHelp',
+  ]);
+  assert.deepEqual(packageB.map(item => item.key), ['difficultyHelp', 'difficultyHelp']);
+  assert.ok(packageA[2].after.includes(packageA[2].before));
+  assert.ok(packageA[3].after.includes(packageA[3].before));
+  assert.notDeepEqual(packageA, packageB);
 });
 
-test('allows JSXText changes but rejects an otherwise unchanged source', () => {
-  const a = 'export const Copy = () => <p>Old copy</p>;';
-  const b = 'export const Copy = () => <p>New copy</p>;';
-  assert.equal(policy.normalizeTextOnlyChange(a, b, target).length, 1);
-  assert.throws(() => policy.normalizeTextOnlyChange(a, a, target), /no rendered text changed/);
+test('keeps the bootstrapped strings byte-for-byte equal to the original component text', () => {
+  const original = require('node:child_process').execFileSync(
+    'git',
+    ['show', '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23:src/components/ShareCategories.tsx'],
+    {cwd: path.resolve(__dirname, '..'), encoding: 'utf8'},
+  );
+  for (const [key, texts] of Object.entries(base.texts)) {
+    for (const [language, value] of Object.entries(texts)) {
+      assert.ok(original.includes(value), `${key}.${language} should remain unchanged`);
+    }
+  }
 });
 
-for (const [label, changed] of [
-  ['attributes and URLs', after.replace('<button>', '<button title="New">')],
-  ['keys', after.replace('<button>', '<button key="new">')],
-  ['condition and logic', after.replace('sv ?', 'sv &&')],
-  ['imports', `import './changed';\n${after}`],
-  ['function behavior', after.replace('<button>Share</button>', '<button onClick={() => alert(1)}>Share</button>')],
-  ['element structure', after.replace('<button>Share</button>', '<button>Share</button><a>Extra</a>')],
-  ['comments and formatting', after.replace('return <section>', 'return  <section>')],
+for (const [label, invalid] of [
+  ['empty text', textPackageA.replace('Tillåt ändring av svårighetsgrad', '')],
+  ['URL', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'https://example.com')],
+  ['email address', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'help@example.com')],
+  ['domain address', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'visit example.com now')],
+  ['markup', textPackageA.replace('Tillåt ändring av svårighetsgrad', '<script>alert(1)</script>')],
+  ['code braces', textPackageA.replace('Tillåt ändring av svårighetsgrad', '{window.location}')],
+  ['script expression', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'alert(1)')],
+  ['style assignment', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'style=color')],
+  ['option assignment', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'option=value')],
+  ['control characters', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'New\ntext')],
+  ['oversized text', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'x'.repeat(241))],
+  ['unknown key', textPackageA.replace('"difficultyHelp": {', '"script": {"sv": "x", "en": "x"},\n    "difficultyHelp": {')],
+  ['removed key', missingKeyText],
+  ['wrong language key', initial.replace(
+    '"sv": "Låt spelaren öppna svårighetsinställningarna"',
+    '"fr": "Texte"',
+  )],
+  ['unsupported schema', textPackageA.replace('"schemaVersion": 1', '"schemaVersion": 2')],
+  ['duplicate key', textPackageA.replace('"difficultyChangeLabel": {', '"difficultyChangeLabel": {"sv":"dup","en":"dup"},\n    "difficultyChangeLabel": {')],
+  ['non-canonical JSON', textPackageA.replaceAll('  ', ' ')],
+  ['invalid JSON', textPackageA.slice(0, -2)],
 ]) {
   test(`rejects ${label}`, () => {
-    assert.throws(() => policy.normalizeTextOnlyChange(before, changed, target));
+    assert.throws(() => policy.parseTextData(invalid));
   });
 }
 
-test('rejects JSX string literals outside rendered JSX branches', () => {
-  assert.throws(() => policy.normalizeTextOnlyChange(
-    `const copy = 'Old'; export const Copy = () => <p>{copy}</p>;`,
-    `const copy = 'New'; export const Copy = () => <p>{copy}</p>;`,
-    target,
-  ), /non-text source changed/);
-});
-
-test('rejects source deltas not exactly covered by schema-bound test data', () => {
-  const falseProof = {
-    ...simpleProbe,
-    cases: simpleProbe.cases.map(item => ({
-      ...item,
-      textChanges: item.textChanges.map(change => ({...change, after: 'Unrelated approved copy'})),
-    })),
-  };
-  assert.throws(() => policy.validateChangeSet(validFiles(after), falseProof), /does not exactly match/);
-  assert.throws(() => policy.validateChangeSet(validFiles(after), {
-    ...simpleProbe,
-    steps: ['run-arbitrary-command'],
-  }), /fixed share-copy scenario/);
-  assert.throws(() => policy.validateChangeSet(validFiles(after), {
-    ...simpleProbe,
-    routes: ['https://example.invalid/'],
-  }), /fixed share-copy scenario/);
-  assert.throws(() => policy.validateChangeSet(validFiles(after), {
-    ...simpleProbe,
-    command: 'node -e process.exit(0)',
-  }), /invalid shape/);
-  assert.throws(() => policy.validateProbeData({
-    ...simpleProbe,
-    headSha: referenceHead,
-  }), /invalid shape/);
+test('rejects invalid UTF-8, invalid Unicode and files over the fixed size limit', () => {
+  assert.throws(() => policy.parseTextData('{"x":"\ufffd"}'));
+  assert.throws(() => policy.parseTextData('x'.repeat(policy.MAX_FILE_BYTES + 1)));
+  const invalidUtf8 = Buffer.from([0x7b, 0x22, 0x78, 0x22, 0x3a, 0x22, 0xff, 0x22, 0x7d]).toString('utf8');
+  assert.throws(() => policy.parseTextData(invalidUtf8));
 });
 
 for (const file of [
-  {path: target, status: 'deleted'},
-  {path: 'src/test/unsafe.tsx', status: 'modified', before, after},
-  {path: '.github/workflows/release.yml', status: 'modified', before, after},
-  {path: 'src/content/catalog/entries-00.json', status: 'modified', before, after},
-  {path: target.replace('.tsx', '.js'), status: 'modified', before, after},
+  {path: 'src/components/ShareCategories.tsx', status: 'modified', before: 'old', after: 'style={{color:"red"}}'},
+  {path: 'src/components/ShareCategories.tsx', status: 'modified', before: 'old', after: '<script>code</script>'},
+  {path: 'src/components/ShareCategories.tsx', status: 'modified', before: 'old', after: '<option value="x">y</option>'},
+  {path: 'src/index.css', status: 'modified', before: 'old', after: 'style'},
+  {path: '.github/workflows/release.yml', status: 'modified', before: 'old', after: 'script'},
+  {path: 'package.json', status: 'modified', before: 'old', after: 'new'},
+  {path: 'package-lock.json', status: 'modified', before: 'old', after: 'new'},
+  {path: 'scripts/test.cjs', status: 'modified', before: 'old', after: 'new'},
+  {path: 'src/content/published.json', status: 'modified', before: 'old', after: 'new'},
+  {path: 'src/content/shareCategoryCopy.json', status: 'added', before: initial, after: textPackageA},
+  {path: 'src/content/shareCategoryCopy.json', status: 'deleted', before: initial, after: textPackageA},
+  {path: 'src/content/shareCategoryCopy.js', status: 'modified', before: initial, after: textPackageA},
 ]) {
-  test(`rejects unsupported diff entry ${file.path}`, () => {
-    assert.throws(() => policy.validateChangeSet([
-      file,
-      {path: policy.DATA_PATH, status: 'added'},
-    ], simpleProbe));
+  test(`rejects code/config/file-type change ${file.path} (${file.status})`, () => {
+    assert.throws(() => policy.validateDataDiff([file]));
   });
 }
 
-test('rejects extra, missing, or mismatched probe data files', () => {
-  assert.throws(() => policy.validateChangeSet([validFiles()[0]], simpleProbe), /single fixed probe data/);
-  assert.throws(() => policy.validateChangeSet([
-    ...validFiles(),
-    {path: 'qa/ui-text-policy/second.json', status: 'added'},
-  ], simpleProbe));
-  assert.throws(() => policy.validateChangeSet([
-    ...validFiles(),
-    {path: 'src/components/Other.tsx', status: 'modified', before, after},
-  ], simpleProbe), /single tested TSX source/);
+test('rejects missing, duplicate and extra diff entries', () => {
+  const valid = {path: policy.DATA_PATH, status: 'modified', before: initial, after: textPackageA};
+  assert.throws(() => policy.validateDataDiff([]));
+  assert.throws(() => policy.validateDataDiff([valid, valid]));
+  assert.throws(() => policy.validateDataDiff([valid, {path: 'src/App.tsx', status: 'modified'}]));
 });
 
-test('requires a new exact base and head for every probe', () => {
-  assert.throws(() => policy.verifyExactRefs(
-    process.cwd(), referenceBase, referenceHead, '4a6dbc08e8b7932710a2f8400154ea70a8277d7b', referenceHead,
-  ), /stale or unexpected/);
+test('rejects stale exact refs and non-ancestor base', () => {
+  const root = path.resolve(__dirname, '..');
+  const baseSha = '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23';
+  const headSha = require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD'], {
+    cwd: root,
+    encoding: 'utf8',
+  }).trim();
+  assert.throws(
+    () => policy.verifyExactRefs(root, baseSha, headSha, '4a6dbc08e8b7932710a2f8400154ea70a8277d7b', headSha),
+    /stale or unexpected/,
+  );
+  assert.throws(
+    () => policy.verifyExactRefs(root, headSha, baseSha, headSha, baseSha),
+    /base is not an ancestor/,
+  );
 });
 
-test('requires ordinary non-executable git blobs for both source snapshots', () => {
-  assert.equal(policy.gitMode(process.cwd(), referenceBase, target), '100644');
-  assert.equal(policy.gitMode(process.cwd(), referenceHead, target), '100644');
-});
+test('binds a real git text-only candidate to exact refs and trusted base tools', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-text-policy-git-'));
+  t.after(() => fs.rmSync(root, {recursive: true, force: true}));
+  fs.mkdirSync(path.join(root, 'scripts'), {recursive: true});
+  fs.mkdirSync(path.join(root, 'src/content'), {recursive: true});
+  for (const file of ['scripts/ui-text-policy.cjs', 'scripts/ui-text-probe.cjs']) {
+    fs.copyFileSync(path.resolve(__dirname, '..', file), path.join(root, file));
+  }
+  fs.writeFileSync(path.join(root, policy.DATA_PATH), initial);
+  const git = (...args) => execFileSync('git', args, {cwd: root, stdio: 'ignore'});
+  git('init', '--quiet');
+  git('config', 'user.name', 'Policy test');
+  git('config', 'user.email', 'policy-test@example.invalid');
+  git('add', '.');
+  git('commit', '--quiet', '-m', 'trusted base');
+  const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
 
-test('requires actual before and after output for each language and preserved controls', () => {
-  const goodBase = {
-    sv: 'Old Swedish Old Swedish detail Dela valda kategorier Visa QR-kod',
-    en: 'Old English Old English detail Share selected categories Show QR code',
-  };
-  const goodCandidate = {
-    sv: 'New Swedish New Swedish detail Dela valda kategorier Visa QR-kod',
-    en: 'New English New English detail Allow difficulty changes Share selected categories Show QR code',
-  };
-  assert.doesNotThrow(() => policy.verifyProbeOutput(goodBase, goodCandidate, simpleProbe));
-  assert.throws(() => policy.verifyProbeOutput({en: goodBase.en}, goodCandidate, simpleProbe), /failed to render sv/);
-  assert.throws(() => policy.verifyProbeOutput({sv: '', en: goodBase.en}, goodCandidate, simpleProbe), /before\/after text mismatch/);
-  assert.throws(() => policy.verifyProbeOutput(goodBase, {sv: 'New Swedish', en: goodCandidate.en}, simpleProbe), /before\/after text mismatch/);
-  assert.throws(() => policy.verifyProbeOutput(goodBase, {
-    ...goodCandidate,
-    en: 'New English New English detail Allow difficulty changes',
-  }, simpleProbe), /sharing controls changed/);
+  fs.writeFileSync(path.join(root, policy.DATA_PATH), textPackageA);
+  git('add', '.');
+  git('commit', '--quiet', '-m', 'text-only candidate');
+  const headSha = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
+  const result = policy.runDataPolicy(root, baseSha, headSha, baseSha, headSha);
+  assert.equal(result.changes.length, 4);
+  assert.throws(
+    () => policy.runDataPolicy(root, baseSha, headSha, baseSha, baseSha),
+    /stale or unexpected/,
+  );
+
+  fs.writeFileSync(path.join(root, 'src/content/other.json'), '{}\n');
+  git('add', '.');
+  git('commit', '--quiet', '-m', 'unrelated candidate file');
+  const unsafeHead = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
+  assert.throws(
+    () => policy.runDataPolicy(root, baseSha, unsafeHead, baseSha, unsafeHead),
+    /only the approved UI text JSON file/,
+  );
 });

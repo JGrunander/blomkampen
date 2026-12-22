@@ -2,6 +2,7 @@ import {useEffect, useId, useRef, useState} from 'react';
 import QRCode from 'qrcode';
 import {Share2, Copy, QrCode} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
+import shareCategoryCopy from '@/content/shareCategoryCopy.json';
 import {categoryShareUrl, type SharedSignSettings} from '@/utils/categorySharing';
 
 const copy = {
@@ -48,11 +49,11 @@ export default function ShareCategories({language, support, ids, label, disabled
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={!!settings.allowDifficultyChange}
       onChange={event => setSignSettings({...settings, allowDifficultyChange: event.target.checked})} />
-    {sv ? 'Låt spelaren öppna svårighetsinställningarna' : 'Let the player open difficulty settings'}
+    {sv ? shareCategoryCopy.texts.difficultyChangeLabel.sv : shareCategoryCopy.texts.difficultyChangeLabel.en}
    </label>
    <p className="text-muted-foreground">{sv
-    ? 'Övning, språk och de här inställningarna följer med i både länken och QR-koden.'
-    : 'The exercise, languages and these settings are included in both the link and QR code.'}</p>
+    ? shareCategoryCopy.texts.difficultyHelp.sv
+    : shareCategoryCopy.texts.difficultyHelp.en}</p>
   </fieldset>}
   <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
  </>;
