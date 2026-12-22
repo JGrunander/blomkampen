@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-HOME-RECOVERY-0563-0565-20261222-0316",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": {
+    "ref": "main",
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+  },
+  "contentIds": [
+    "legacy.sv.0563:vague",
+    "legacy.sv.0564:direct",
+    "legacy.sv.0564:vague",
+    "legacy.sv.0565:vague"
+  ],
+  "checkpointRange": {
+    "legacyFirst": "legacy.sv.0561",
+    "legacyLast": "legacy.sv.0565"
+  },
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "builtCatalog": [
+    {
+      "path": "src/content/catalog/entries-00.json",
+      "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+    }
+  ],
+  "existingAdapter": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+    "targetEntries": 0
+  },
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-sv-34-20261219",
+      "head": "c2f12cd18a31a2aa56d127d920db8d7d82790b19",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "30c32f0ffb1291215049e9f46b36433ab8f5fd81",
+      "result": "All five current source pairs identical to main",
+      "matched": 5
+    },
+    {
+      "ref": "work/qa-auto-clues-sv-35-20261219",
+      "head": "1ad624966b356f8e9bc59b2d5db6b353c9981c53",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+      "result": "All five current source pairs identical to main",
+      "matched": 5
+    },
+    {
+      "ref": "draft/launch-sv-ordinary-clues-20261212",
+      "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+      "result": "No selected IDs in adapter",
+      "matched": 0
+    },
+    {
+      "ref": "draft/launch-sv-animal-clues-20261213",
+      "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+      "result": "No selected IDs in adapter",
+      "matched": 0
+    },
+    {
+      "ref": "qa/delivery-snow-20261216",
+      "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+      "result": "No selected IDs in adapter",
+      "matched": 0
+    },
+    {
+      "ref": "work/qa-auto-clues-sv-02-20261216",
+      "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "result": "All five current source pairs identical to main",
+      "matched": 5
+    }
+  ],
+  "dedup": {
+    "checkedJournalComments": 1231,
+    "history118Comments": 2500,
+    "matchedJournalComments": [
+      7670486054,
+      7671183575,
+      7908846881,
+      7931520812,
+      7932918276
+    ],
+    "history118Matched": [],
+    "existingSwedishDraftRefs": [
+      {
+        "ref": "drafts/clues/sv/clue-sv-b06-b07-20261221",
+        "head": "fb15dd26ed7f4c3088b48091c2ca3d4f53774bb4",
+        "blob": "92ee1cee88ff3441c3cd9038a5aadde7caa08755",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+        "head": "10b65cf8951ffcacf7add5e696de468e6d678672",
+        "blob": "69c51b10e9f713641aa5f30abf55d629aa66e1ce",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+        "head": "72df634b3209f16d753c6d01ac7e7ec8b451a60f",
+        "blob": "85373051db5496550bad555613f11c663513a37f",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516",
+        "head": "10f18dd78596961e8cc05f10fdcba959078276a9",
+        "blob": "cb8ff19cf7ca5f290427e16bcc0a81f74ca79aa8",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-feelings-0546-0560-20261221-2316",
+        "head": "2f6e7a3ba8b571e0c50cb6983b1cc344cdaeeb20",
+        "blob": "cef85ad249a98511c52d66c3dc870f3393f4c715",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+        "head": "2bc5598e6133ec3123f2bfb597336c346d04f9f4",
+        "blob": "4864613df451a90bb2adbca9afc73ddd88a35828",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-jobs-expression-recovery-20261222-0116",
+        "head": "da9ea477b3672bb2fd0d4d5d13d14f4b0b8a7b1f",
+        "blob": "9853b2f6fdcc48a6796fe6be664d8f2c02342c32",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116",
+        "head": "f4658cb52bdd21b4641d160918e7faa78773d8b4",
+        "blob": "729a782316c640eaa2ea710b80060552c14b81e3",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-pre-38-20261221-1116",
+        "head": "630ce92f85f4f11a64b74c589d7510bc70138d8c",
+        "blob": "0c0bf47b04535f71ee2d110022f17c431d2e845f",
+        "overlapFields": 0
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+        "head": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+        "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+        "overlapFields": 0
+      }
+    ],
+    "reservedWIP": "#739/#757/#748, no new QA/PR",
+    "englishBlock": {
+      "packageId": "MAIN-CLUES-EN-20261217-23",
+      "ref": "work/qa-auto-clues-en-23-20261217",
+      "head": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+      "entries": [
+        {
+          "id": "legacy.en.0511",
+          "word": "SANDALS",
+          "before": "Open shoes for summer.",
+          "candidate": "Open shoes held on the feet by straps, often worn in warm weather."
+        },
+        {
+          "id": "legacy.en.0509",
+          "word": "BLAZER",
+          "before": "Finer jacket over a shirt",
+          "candidate": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers."
+        },
+        {
+          "id": "legacy.en.0510",
+          "word": "WAISTCOAT",
+          "before": "Sleeveless garment over a shirt",
+          "candidate": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket."
+        },
+        {
+          "id": "legacy.en.0515",
+          "word": "BATHROBE",
+          "before": "Soft garment worn at home after shower",
+          "candidate": "A loose, soft garment tied with a belt and often worn after a bath or shower."
+        }
+      ],
+      "note": "Already on stable candidate, not on main. VEST is current labelled WAISTCOAT for legacy.en.0510; do not duplicate."
+    },
+    "relatedB23": {
+      "ref": "drafts/clues/sv/clue-sv-pre-38-20261221-1116",
+      "head": "630ce92f85f4f11a64b74c589d7510bc70138d8c",
+      "blob": "0c0bf47b04535f71ee2d110022f17c431d2e845f",
+      "contentIds": [
+        "legacy.sv.0561:direct",
+        "legacy.sv.0562:direct",
+        "legacy.sv.0563:direct",
+        "legacy.sv.0565:direct"
+      ],
+      "note": "Preserve later B23 direct proposals, neither duplicate nor replace them; 0563/0565 paired with different old direct text in old test. 0561/0562 in B23 only, older 13/12 retained."
+    }
+  },
+  "historicalEvidence": {
+    "sourceComments": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7908846881"
+    ],
+    "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+    "originalCatalogBlob": "35187aa6350705f4424e4453e0ce0a576117ca3b",
+    "originalManifestSha256": "4d3ab37f18bac5303f4e44cbae6be5a598e2f7eeee5b6ed3e40b5ebb8119457f",
+    "pairDigests": [
+      {
+        "entryId": "legacy.sv.0561",
+        "beforeSha256": "614755b274d7c8d3dfcdc08d6b048bcbb28aa79cd241f1e3c3a981b530060e6f",
+        "oldProposedPairSha256": "614755b274d7c8d3dfcdc08d6b048bcbb28aa79cd241f1e3c3a981b530060e6f",
+        "machineManifestPresent": false,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0562",
+        "beforeSha256": "b9f329166acde5d077a405c957039f983f64dbdd25bf3737b5e6cf49f6d72476",
+        "oldProposedPairSha256": "b9f329166acde5d077a405c957039f983f64dbdd25bf3737b5e6cf49f6d72476",
+        "machineManifestPresent": false,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0563",
+        "beforeSha256": "d7446d223843fd2f42f0c0bb9d4487a3a3a4917d90569b21db051baf521414fb",
+        "oldProposedPairSha256": "3d3658da17a3db49d23670cbf9cebdc0c74f9b94c4535488ae9a010f585ea7a8",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0564",
+        "beforeSha256": "9c2ebb5fa41eba8fde153285a17f1b7dfaaddfe5326a28bc0ff3c9ed493488b1",
+        "oldProposedPairSha256": "890f6fa7c9ef19152ac4ad22fabc8f8f021f84cf6fb1d9c9205d87e71c478a13",
+        "machineManifestPresent": false,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0565",
+        "beforeSha256": "2c33138152769ab838be81ec3458a26035bebf96fcbd7921ce50c4e7557d2021",
+        "oldProposedPairSha256": "2d3a692428e0d2b4b956107c5d0cf05fee467ba0000c3ee228a5e70456714ff7",
+        "machineManifestPresent": true,
+        "verified": true
+      }
+    ],
+    "note": "Reproduced original JSON-line plus newline hash and all five original before/after pair hashes (all short prefixes match journal). Two fields for 0564 were explicitly excluded from old machine manifest; table only. None of the four fields was approved for activation by this recovery."
+  },
+  "dependencyEvidence": [
+    {
+      "id": "legacy.en.0618",
+      "sourcePath": "content/source/existing-review/en.json",
+      "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "word": "LIVING ROOM",
+      "level": "easy",
+      "hint": "A room at home where people sit, relax and spend time together.",
+      "vagueHint": "You may watch a film together on the sofa here."
+    },
+    {
+      "id": "extension.fr.en.0618",
+      "sourcePath": "content/source/existing-review/fr.json",
+      "blob": "408d442846de89150d128cda5469db5860e5e328",
+      "word": "salon",
+      "level": "easy",
+      "hint": "Pièce où la famille se retrouve pour se détendre.",
+      "vagueHint": "Après le repas, la famille peut s’y retrouver sur le canapé pour discuter."
+    }
+  ],
+  "counts": {
+    "verifiedSourceCatalogPairs": 5,
+    "recoveredHistoricalAlternatives": 4,
+    "uniqueRecoveredFields": 4,
+    "heldForReconciliation": 4,
+    "originalLocalPretestFields": 2,
+    "originalSamordnasFields": 2,
+    "newAuthoredFields": 0,
+    "newEntries": 0,
+    "activationApprovedFields": 0
+  },
+  "parts": {
+    "text": "Existing answers and levels retained. Four recovered historical alternatives, all held.",
+    "workImage": "Not required for clue-only change; no new image order.",
+    "azureSpeech": "No new voice production/asset order; verify existing playback on exact approved integration, no handoff before 23/12 00:00 CET.",
+    "elevenLabsEffect": "Not required.",
+    "design": "Not required."
+  },
+  "intendedIntegration": {
+    "source": "Existing typed launch-sv-clue-revisions path or validated existing source mapping; no direct catalog edit.",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "conditions": [
+      "Reconcile four later PRE38 retention decisions and exact owner approval. For 0564, verify support mapping with legacy.en.0618 and extension.fr.en.0618; no changes to either language in this package.",
+      "Verify complete approved before/after pair if combined with B23; never transplant historical pair signature for a different direct clue.",
+      "Fresh exact base/head, source/build checks, historical checkpoint in overview-runs and current-workstream at materialization.",
+      "Obligatory validate-and-test and word-bank-qa; relevant playback and actual Cloudflare version.",
+      "Central Actions only; no direct main and no new intake route."
+    ],
+    "intake": "#793 does not promote source JSON/history yet; source adapter after field-level approval and coordinated WIP slot."
+  },
+  "validation": {
+    "sourceCatalog": "5/5 stable unique entries source, committed built catalog and historical catalog exact both hints, concept, word and level; 4/4 previous fields match. All three current source candidate refs identical for these five pairs. No target IDs in four adapter refs.",
+    "historical": "70-pair original JSON-line hash reproduced; full SHA-256 per five pairs reproduced against source journal prefixes. Two target fields exact machine manifest values; two verified table-only values. No full combined-pair sign-off.",
+    "actualQa": "No build, validation or runtime/live test executed for storage-only draft.",
+    "history": "No runtime progress checkpoint incremented; draft preserves actual earlier editorial checkpoints. Existing history files untouched.",
+    "limitations": "Checked committed source/catalog (not freshly rebuilt), known reservation refs and returned historical comments. French dependency source only; no full linked semantic review or live proof."
+  },
+  "entries": [
+    {
+      "contentId": "legacy.sv.0563:vague",
+      "entryId": "legacy.sv.0563",
+      "conceptId": "subject.home.bathroom",
+      "displayWord": "BADRUM",
+      "acceptedAnswers": [
+        "BADRUM"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Här kan handdukar och tvål finnas nära en dusch.",
+      "next": "Här kan spegeln bli alldeles dimmig när varmt vatten rinner.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [
+        "legacy.sv.0563:direct (pilot B23/PRE38)"
+      ],
+      "historicalStatus": "Lokalt förprov (old complete pair, not combined with B23)",
+      "reviewNote": "Synligt spår vid varmt vatten.",
+      "laterReview": "PRE38 explicitly retained this field; do not activate older proposal without exact reconciliation/approval.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054"
+    },
+    {
+      "contentId": "legacy.sv.0564:direct",
+      "entryId": "legacy.sv.0564",
+      "conceptId": "subject.home.living-room",
+      "displayWord": "VARDAGSRUM",
+      "acceptedAnswers": [
+        "VARDAGSRUM"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett rum där man kan koppla av, ta emot gäster och umgås.",
+      "next": "Ett rum hemma där familjen kan sitta i soffan, prata eller titta på tv.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [
+        "legacy.en.0618",
+        "extension.fr.en.0618"
+      ],
+      "historicalStatus": "Samordnas (table only; not included in combined local pretest)",
+      "reviewNote": "Vardagliga handlingar och kortare gästscen.",
+      "laterReview": "PRE38 explicitly retained this field; do not activate older proposal without exact reconciliation/approval.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054"
+    },
+    {
+      "contentId": "legacy.sv.0564:vague",
+      "entryId": "legacy.sv.0564",
+      "conceptId": "subject.home.living-room",
+      "displayWord": "VARDAGSRUM",
+      "acceptedAnswers": [
+        "VARDAGSRUM"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Här slår gästerna sig ofta ned när middagen är över och samtalet fortsätter.",
+      "next": "Efter maten sätter sig gästerna här och fortsätter prata.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [
+        "legacy.en.0618",
+        "extension.fr.en.0618"
+      ],
+      "historicalStatus": "Samordnas (table only; not included in combined local pretest)",
+      "reviewNote": "Vardagliga handlingar och kortare gästscen.",
+      "laterReview": "PRE38 explicitly retained this field; do not activate older proposal without exact reconciliation/approval.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054"
+    },
+    {
+      "contentId": "legacy.sv.0565:vague",
+      "entryId": "legacy.sv.0565",
+      "conceptId": "subject.home.stairs",
+      "displayWord": "TRAPPA",
+      "acceptedAnswers": [
+        "TRAPPA"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "När hissen står stilla kan du ta den här vägen och bli lite andfådd på väg upp.",
+      "next": "När hissen står stilla tar du en annan väg upp och blir kanske lite andfådd.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [
+        "legacy.sv.0565:direct (pilot B23/PRE38)"
+      ],
+      "historicalStatus": "Lokalt förprov (old complete pair, not combined with B23)",
+      "reviewNote": "Kortare hiss-situation.",
+      "laterReview": "PRE38 explicitly retained this field; do not activate older proposal without exact reconciliation/approval.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054"
+    }
+  ],
+  "provenance": {
+    "createdFor": "2026-12-22 03:16 CET",
+    "journal": "#731",
+    "scope": "storage only"
+  }
+}
