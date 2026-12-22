@@ -1,0 +1,1137 @@
+{
+  "schemaVersion": 1,
+  "packageId": "CLUE-SV-SCHOOL-COORDINATED-20261222-1316",
+  "type": "clues",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "language": "sv",
+  "scheduledLocal": "2026-12-22T13:16:00+01:00",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "status": "recovered-reviewed-inactive",
+  "activationApproved": false,
+  "contentIds": [
+    "shared.expression.childbook.sv",
+    "shared.expression.schoolbag.sv",
+    "shared.expression.notebook.sv",
+    "shared.expression.tshirt.sv"
+  ],
+  "source": {
+    "originalReviewComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+    "historicalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+    "historicalCatalogue": {
+      "path": "src/content/catalog/entries-06.json",
+      "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+    },
+    "currentCatalogue": {
+      "path": "src/content/catalog/entries-06.json",
+      "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+    },
+    "currentEditorial": {
+      "path": "content/source/existing-review/sv.json",
+      "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+    },
+    "wordLevels": {
+      "path": "src/content/word-levels.json",
+      "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+    },
+    "knownPeerSource": [
+      {
+        "path": "content/source/danish-31.json",
+        "blob": "7e09012e19cf8c84f42496414cad0f46f197a770"
+      },
+      {
+        "path": "content/source/danish-12.json",
+        "blob": "6a307007700c5fb6461bb314cc56b9799b335ef8"
+      }
+    ]
+  },
+  "changes": [
+    {
+      "entryId": "shared.expression.childbook.sv",
+      "conceptId": "shared.expression.childbook",
+      "displayWord": "BARNBOK",
+      "previous": {
+        "hint": "Läsning som skrivits särskilt för unga läsare.",
+        "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+      },
+      "reviewed": {
+        "hint": "En bok med berättelser, bilder eller fakta som är gjord för unga läsare.",
+        "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+      },
+      "language": "sv",
+      "changedFields": [
+        "hint"
+      ],
+      "beforePairSha256": "6af7023705f4588706184cd9e173a23347941d6ff61aaa1e98aa64eee27f90ed",
+      "afterPairSha256": "bb1fb78e338c25afb4b6d868ae2e9445a1b879a29064627713fa10f22be58f8c",
+      "gameplayLevel": "easy",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "BARNBOK"
+      ],
+      "reason": "Byt abstrakt läsning mot ett tydligt föremål och innehåll för barn.",
+      "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+      "relatedVariant": "legacy.sv.0591"
+    },
+    {
+      "entryId": "shared.expression.schoolbag.sv",
+      "conceptId": "shared.expression.schoolbag",
+      "displayWord": "SKOLVÄSKA",
+      "previous": {
+        "hint": "Behållare som elever tar med läroböcker och pennor i.",
+        "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+      },
+      "reviewed": {
+        "hint": "En väska som elever kan bära böcker, pennor och annat till lektionen i.",
+        "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+      },
+      "language": "sv",
+      "changedFields": [
+        "hint"
+      ],
+      "beforePairSha256": "fcfb0aadc4a8c692032901b12a6262d8c029d00eb67a1731001bc5f262e730d4",
+      "afterPairSha256": "6e43c60949b76ec7b9b4731a94f317f8e19432497fe71e1b544707814d2f5c7e",
+      "gameplayLevel": "medium",
+      "legacyDifficulty": "hard",
+      "acceptedAnswers": [
+        "SKOLVÄSKA"
+      ],
+      "reason": "Byt behållare mot vardagligt föremål; bevara befintligt vagare vardagsexempel.",
+      "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+      "relatedVariant": "legacy.sv.0599"
+    },
+    {
+      "entryId": "shared.expression.notebook.sv",
+      "conceptId": "shared.expression.notebook",
+      "displayWord": "ANTECKNINGSBOK",
+      "previous": {
+        "hint": "Sammanbundna tomma sidor där man kan skriva.",
+        "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+      },
+      "reviewed": {
+        "hint": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
+        "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+      },
+      "language": "sv",
+      "changedFields": [
+        "hint"
+      ],
+      "beforePairSha256": "8e710ba4faf7c1616c4006bb45cda4133a036e17b4410d5d55d7f35094f9b074",
+      "afterPairSha256": "6a83f92db38cc3ea9701735960a59bbf1749a5c29fd708634ba9d24da54717f4",
+      "gameplayLevel": "hard",
+      "legacyDifficulty": "hard",
+      "acceptedAnswers": [
+        "ANTECKNINGSBOK"
+      ],
+      "reason": "Beskriv sidor och användning med konkreta ord.",
+      "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+      "relatedVariant": "legacy.en.0638"
+    },
+    {
+      "entryId": "shared.expression.tshirt.sv",
+      "conceptId": "shared.expression.tshirt",
+      "displayWord": "T-SHIRT",
+      "previous": {
+        "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+        "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+      },
+      "reviewed": {
+        "hint": "En tunn tröja med korta ärmar, utan knappar framtill.",
+        "vagueHint": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet."
+      },
+      "language": "sv",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "beforePairSha256": "886bb9bc97ad9477015187e58d342140048000a02c4fdfc3993a4c85cb6f2ddc",
+      "afterPairSha256": "a5c197acae470cf6f1dbbb6d589795347aedd3d9fdd0b68e54af695b9fc00a2c",
+      "gameplayLevel": "hard",
+      "legacyDifficulty": "hard",
+      "acceptedAnswers": [
+        "T-SHIRT"
+      ],
+      "reason": "Beskriv synliga egenskaper direkt; vag separat sommarsituation.",
+      "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+      "relatedVariant": "legacy.en.0627"
+    }
+  ],
+  "canonicalSourceDelta": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "operation": "append-exact-reviewed-native-pairs",
+    "beforeSha256": "78dc7461b74160c39123a582de3a4901dd9c176a18815db8918f4a08def80bb3",
+    "afterSha256": "fe83804d4b70ea4d69a7938b28bfb3293acef36cfbcbdf67f6e97edc3808fb4c",
+    "beforeGitBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+    "afterGitBlob": "8a560df4836557d8eda5c4bfad263d1dafc6e3a6",
+    "oldRows": 15,
+    "newRows": 19,
+    "rows": [
+      {
+        "entryId": "shared.expression.childbook.sv",
+        "conceptId": "shared.expression.childbook",
+        "displayWord": "BARNBOK",
+        "previous": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "reviewed": {
+          "hint": "En bok med berättelser, bilder eller fakta som är gjord för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        }
+      },
+      {
+        "entryId": "shared.expression.schoolbag.sv",
+        "conceptId": "shared.expression.schoolbag",
+        "displayWord": "SKOLVÄSKA",
+        "previous": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "reviewed": {
+          "hint": "En väska som elever kan bära böcker, pennor och annat till lektionen i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        }
+      },
+      {
+        "entryId": "shared.expression.notebook.sv",
+        "conceptId": "shared.expression.notebook",
+        "displayWord": "ANTECKNINGSBOK",
+        "previous": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "reviewed": {
+          "hint": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        }
+      },
+      {
+        "entryId": "shared.expression.tshirt.sv",
+        "conceptId": "shared.expression.tshirt",
+        "displayWord": "T-SHIRT",
+        "previous": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "reviewed": {
+          "hint": "En tunn tröja med korta ärmar, utan knappar framtill.",
+          "vagueHint": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet."
+        }
+      }
+    ],
+    "materialization": "After F explicitly supports and approves this type and actual package: reread current canonical bytes; reject changed identity/before pair or existing target; append precisely these four rows only; local before/after hashes valid for this base only; preserve existing 15 rows. Do not edit generated catalog, historic corrections or add new engine."
+  },
+  "mapping": {
+    "game": "Huvudspelet / Alla ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "answerLanguage": "sv",
+    "clueLanguage": "sv",
+    "nativeOnly": true,
+    "doNotAlter": [
+      "facit",
+      "conceptId",
+      "stable entryId",
+      "word levels",
+      "categories",
+      "other-language or independent legacy-variant clues",
+      "translation links",
+      "shared components",
+      "teacher/share policy"
+    ],
+    "testDataProposal": [
+      {
+        "entryId": "shared.expression.childbook.sv",
+        "word": "BARNBOK",
+        "gameplayLevel": "easy",
+        "answerLanguage": "sv",
+        "clueLanguage": "sv",
+        "expectedBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "expectedAfter": {
+          "hint": "En bok med berättelser, bilder eller fakta som är gjord för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "expectedProtectedVariant": "legacy.sv.0591"
+      },
+      {
+        "entryId": "shared.expression.schoolbag.sv",
+        "word": "SKOLVÄSKA",
+        "gameplayLevel": "medium",
+        "answerLanguage": "sv",
+        "clueLanguage": "sv",
+        "expectedBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "expectedAfter": {
+          "hint": "En väska som elever kan bära böcker, pennor och annat till lektionen i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "expectedProtectedVariant": "legacy.sv.0599"
+      },
+      {
+        "entryId": "shared.expression.notebook.sv",
+        "word": "ANTECKNINGSBOK",
+        "gameplayLevel": "hard",
+        "answerLanguage": "sv",
+        "clueLanguage": "sv",
+        "expectedBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "expectedAfter": {
+          "hint": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "expectedProtectedVariant": "legacy.en.0638"
+      },
+      {
+        "entryId": "shared.expression.tshirt.sv",
+        "word": "T-SHIRT",
+        "gameplayLevel": "hard",
+        "answerLanguage": "sv",
+        "clueLanguage": "sv",
+        "expectedBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "expectedAfter": {
+          "hint": "En tunn tröja med korta ärmar, utan knappar framtill.",
+          "vagueHint": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet."
+        },
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "expectedProtectedVariant": "legacy.en.0627"
+      }
+    ],
+    "testDataStatus": "proposed data only; F trusted schema, exact test execution, actual build/runtime/Cloudflare and relevant device tests not yet verified"
+  },
+  "dependencies": {
+    "F": "Not implemented. #794 B1, #795 draft. No activation/PR/QA dispatch until explicit verified supported F content policy and approval.",
+    "legacyPeers": [
+      {
+        "entryId": "legacy.sv.0591",
+        "language": "sv",
+        "svEquivalent": "legacy.sv.0591",
+        "svBefore": {
+          "hint": "En berättelse eller faktabok skriven för yngre läsare.",
+          "vagueHint": "En vuxen kan låna ut sin röst vid läggdags."
+        },
+        "svAfter": {
+          "hint": "En berättelse eller faktabok skriven för yngre läsare.",
+          "vagueHint": "En vuxen kan låna ut sin röst vid läggdags."
+        },
+        "supportCluesFromEntryId": "shared.expression.childbook.sv"
+      },
+      {
+        "entryId": "legacy.sv.0599",
+        "language": "sv",
+        "svEquivalent": "legacy.sv.0599",
+        "svBefore": {
+          "hint": "En väska för böcker och andra saker till undervisningen.",
+          "vagueHint": "Efter sista lektionen kan läxan få följa med hem i den."
+        },
+        "svAfter": {
+          "hint": "En väska för böcker och andra saker till undervisningen.",
+          "vagueHint": "Efter sista lektionen kan läxan få följa med hem i den."
+        },
+        "supportCluesFromEntryId": "shared.expression.schoolbag.sv"
+      },
+      {
+        "entryId": "legacy.en.0627",
+        "language": "en",
+        "svEquivalent": null,
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": "shared.expression.tshirt.en"
+      },
+      {
+        "entryId": "legacy.en.0638",
+        "language": "en",
+        "svEquivalent": null,
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": "shared.expression.notebook.en"
+      },
+      {
+        "entryId": "extension.fr.sv.0591",
+        "language": "fr",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.sv.0599",
+        "language": "fr",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.en.0627",
+        "language": "fr",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "extension.fr.en.0638",
+        "language": "fr",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.childbook.en",
+        "language": "en",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.childbook.sr",
+        "language": "sr",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.childbook.de",
+        "language": "de",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.childbook.es",
+        "language": "es",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.childbook.zh-Hans",
+        "language": "zh-Hans",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.childbook.ja",
+        "language": "ja",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.childbook.ko",
+        "language": "ko",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.schoolbag.en",
+        "language": "en",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.schoolbag.sr",
+        "language": "sr",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.schoolbag.de",
+        "language": "de",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.schoolbag.es",
+        "language": "es",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.schoolbag.zh-Hans",
+        "language": "zh-Hans",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.schoolbag.ja",
+        "language": "ja",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.schoolbag.ko",
+        "language": "ko",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.notebook.en",
+        "language": "en",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.notebook.sr",
+        "language": "sr",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.notebook.de",
+        "language": "de",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.notebook.es",
+        "language": "es",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.notebook.zh-Hans",
+        "language": "zh-Hans",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.notebook.ja",
+        "language": "ja",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.notebook.ko",
+        "language": "ko",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.tshirt.en",
+        "language": "en",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.tshirt.sr",
+        "language": "sr",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tshirt.de",
+        "language": "de",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tshirt.es",
+        "language": "es",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tshirt.zh-Hans",
+        "language": "zh-Hans",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tshirt.ja",
+        "language": "ja",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.next.tshirt.ko",
+        "language": "ko",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.childbook.fi",
+        "language": "fi",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.schoolbag.fi",
+        "language": "fi",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.notebook.fi",
+        "language": "fi",
+        "svEquivalent": "shared.expression.notebook.sv",
+        "svBefore": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "svAfter": {
+          "hint": "Sammanbundna tomma sidor där man kan skriva.",
+          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "shared.expression.tshirt.fi",
+        "language": "fi",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "danish.school.020",
+        "language": "da",
+        "svEquivalent": "shared.expression.childbook.sv",
+        "svBefore": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "svAfter": {
+          "hint": "Läsning som skrivits särskilt för unga läsare.",
+          "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "danish.school.021",
+        "language": "da",
+        "svEquivalent": "shared.expression.schoolbag.sv",
+        "svBefore": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "svAfter": {
+          "hint": "Behållare som elever tar med läroböcker och pennor i.",
+          "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+        },
+        "supportCluesFromEntryId": null
+      },
+      {
+        "entryId": "danish.clothing.shared.expression.tshirt",
+        "language": "da",
+        "svEquivalent": "shared.expression.tshirt.sv",
+        "svBefore": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "svAfter": {
+          "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+        },
+        "supportCluesFromEntryId": null
+      }
+    ],
+    "notebookDanishAlias": [
+      {
+        "entryId": "extension.fr.en.0638",
+        "expectedAnswer": "carnet",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.expression.notebook.sv",
+        "expectedAnswer": "ANTECKNINGSBOK",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.expression.notebook.en",
+        "expectedAnswer": "NOTEBOOK",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.expression.notebook.sr",
+        "expectedAnswer": "СВЕСКА",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.next.notebook.de",
+        "expectedAnswer": "Notizbuch",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.next.notebook.es",
+        "expectedAnswer": "cuaderno",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.next.notebook.zh-Hans",
+        "expectedAnswer": "笔记本",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.next.notebook.ja",
+        "expectedAnswer": "ノート",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.next.notebook.ko",
+        "expectedAnswer": "공책",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": true
+      },
+      {
+        "entryId": "shared.expression.notebook.fi",
+        "expectedAnswer": "MUISTIKIRJA",
+        "pair": {
+          "hint": "En bog med sider, som man skriver sine egne noter i.",
+          "vagueHint": "De tomme sider fyldes langsomt med elevens egne ord."
+        },
+        "targetEntryId": "danish.vocabulary.0267",
+        "hadHintTranslations": false,
+        "hadTranslationEntryIds": false
+      }
+    ],
+    "notebookDanishTarget": "danish.vocabulary.0267; explicit da pair and links preserved in projection, target not in this selected raw fixture; full build required"
+  },
+  "media": {
+    "newImage": "not needed for text-only change; no new media mapping",
+    "newEffect": "not needed",
+    "newDesign": "not needed",
+    "voice": "existing read-clue mapping must be checked for revised text on actual routes; no approved new synthesized clip requested/produced, private inventory not measured; no new audio before 23/12 00:00 and F own gates"
+  },
+  "quality": {
+    "status": "local isolated source test only",
+    "actualFunctions": [
+      {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      {
+        "path": "scripts/build-content.cjs",
+        "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+      }
+    ],
+    "editorialProjectionChanges": 0,
+    "tests": [
+      {
+        "label": "Raw selected catalogue projection",
+        "rows": 44,
+        "changed": 4,
+        "fields": 5,
+        "otherSv": 40,
+        "otherLang": 572,
+        "nulls": 180,
+        "identities": 44,
+        "idempotent": true,
+        "duplicateRejected": true,
+        "staleRejected": true,
+        "emptyRejected": true
+      },
+      {
+        "label": "Selected source corrections + known Danish 12/31 rows and explicit aliases (projected, not complete build)",
+        "rows": 47,
+        "changed": 4,
+        "fields": 5,
+        "otherSv": 43,
+        "otherLang": 611,
+        "nulls": 146,
+        "identities": 47,
+        "idempotent": true,
+        "duplicateRejected": true,
+        "staleRejected": true,
+        "emptyRejected": true
+      }
+    ],
+    "hashes": "all 8 historic prefix signatures verified, four old pairs exact in historical raw/main raw/main existing review. No accepted-answer string present in proposed texts; native and individual gameplay levels preserved.",
+    "limitations": "Not a full content build: selected raw peers, existing correction projection and mapped known Danish 12/31 rows/explicit aliases, not complete Norwegian/Danish/other overlays or final validation. Null lookups identical, not coverage proof. No Actions, browser, physical iPad, acoustic or live test. F approval and actual full content/route QA required.",
+    "historyCheckpoint": "This manifest is not a runtime source, history approval, queue or owner approval. #731 journal delta only. On actual authorized candidate: real docs/content-review/overview-runs.json/current-workstream.json checkpoint, both history validators and existing required checks."
+  },
+  "dedup": {
+    "currentMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "catalogueRawRows": 16321,
+    "catalogueShards": 18,
+    "namedClueDraftRefsChecked": {
+      "sv": 15,
+      "en": 22
+    },
+    "openPrMetadataChecked": 399,
+    "exactDraftTargetConflicts": 0,
+    "mainLaunchRowsBefore": 15,
+    "priorSvSourceCandidateVariantsChecked": 3,
+    "launchAdapterViewsChecked": 4,
+    "scope": "Exact targets and source/descriptor checks, not all PR diffs/hidden archives or fully built bank. B23 and en clothing 23 remain protected; no new copies."
+  },
+  "handoff": {
+    "recipient": ":00 / central Actions coordination only",
+    "stage": "await F explicit content-policy and exact approval",
+    "noActiveRelease": true,
+    "qaDispatch": false,
+    "mainWrite": false,
+    "liveVerified": false
+  },
+  "counts": {
+    "newWords": 0,
+    "newAuthoredTextChanges": 0,
+    "recoveredPairs": 4,
+    "recoveredExactTextFields": 5,
+    "localTargetPairsTested": 4,
+    "mainChanges": 0,
+    "liveVerified": 0
+  }
+}
