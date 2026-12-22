@@ -379,5 +379,151 @@
     "media": "not needed; no synthesis",
     "live": "unverified",
     "nextTask": "Finish standalone segmented-answer fit and verify current source before a single coordinated #772 code PR at appropriate gate; preserve old merge stop. Verify legibility/geometry in real game."
+  },
+  "segmentedAnswerFitFollowup20261222": {
+    "date": "2026-12-22",
+    "role": ":30",
+    "type": "design",
+    "language": "shared",
+    "entryId": "A26",
+    "field": "segmented-answer-fit",
+    "activationApproved": false,
+    "status": "prepared-source-delta-static-context-verified-not-runtime",
+    "sourceOrders": [
+      7805797681,
+      7866158303
+    ],
+    "checkedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "sourceRef": "fix/sound-word-tiles-hint-dismiss-20261217",
+    "candidateHead": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+    "targetRoutes": [
+      "/",
+      "/dela/spraklekar",
+      "/dela/svenska/engelska"
+    ],
+    "scope": "Only the existing A26 segmented syllable reveal and text hint; existing #772 candidate and prior word and picture-label deltas remain in place. Preserve syllable text/order/colors, outer answer and hint font maxima, accessibility text and gameplay. Do not copy entire historical CSS or merge old candidate.",
+    "sourceBlobs": [
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "main": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "candidate": "f6478f910b21871a98ff27d4ae310c890e062815"
+      },
+      {
+        "path": "src/index.css",
+        "main": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+        "candidate": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a"
+      }
+    ],
+    "patches": [
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "before": "export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = \"all\", categoryId, categorySelections, onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; categorySelections?: readonly SoundCategorySelection[]; onCourseComplete?: () => void }) {",
+        "after": "// Keep the verified syllable spans together; resize only their text, never the outer card.\nfunction SegmentedSoundAnswer({ parts }: { parts: readonly string[] }) {\n  const boxRef = useRef<HTMLSpanElement>(null);\n  const textRef = useRef<HTMLSpanElement>(null);\n  const partsKey = JSON.stringify(parts);\n\n  useLayoutEffect(() => {\n    const box = boxRef.current;\n    const label = textRef.current;\n    if (!box || !label) return;\n    let active = true;\n    let lastWidth = -1;\n    const fit = () => {\n      if (!active || box.clientWidth <= 1) return;\n      lastWidth = box.clientWidth;\n      label.style.removeProperty(\"font-size\");\n      const preferred = parseFloat(getComputedStyle(label).fontSize);\n      if (!Number.isFinite(preferred) || preferred <= 0 || label.offsetWidth <= lastWidth) return;\n      const available = lastWidth - 1;\n      let low = 0;\n      let high = preferred;\n      // Measure the real colored spans and their spacing, not a joined string.\n      for (let i = 0; i < 16; i++) {\n        const mid = (low + high) / 2;\n        label.style.fontSize = mid + \"px\";\n        if (label.offsetWidth <= available) low = mid;\n        else high = mid;\n      }\n      label.style.fontSize = low + \"px\";\n    };\n    fit();\n    const observer = typeof ResizeObserver === \"undefined\" ? undefined : new ResizeObserver(() => {\n      if (box.clientWidth !== lastWidth) fit();\n    });\n    observer?.observe(box);\n    window.addEventListener(\"resize\", fit);\n    void document.fonts?.ready.then(fit);\n    document.fonts?.addEventListener(\"loadingdone\", fit);\n    return () => {\n      active = false;\n      observer?.disconnect();\n      window.removeEventListener(\"resize\", fit);\n      document.fonts?.removeEventListener(\"loadingdone\", fit);\n    };\n  }, [partsKey]);\n\n  return (\n    <span ref={boxRef} className=\"sound-play-segment-fit\">\n      <span ref={textRef} className=\"sound-play-segment-fit-text\">\n        {parts.map((part, index) => <span key={index} className=\"sound-picture-syllable\">{part}</span>)}\n      </span>\n    </span>\n  );\n}\n\nexport default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = \"all\", categoryId, categorySelections, onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; categorySelections?: readonly SoundCategorySelection[]; onCourseComplete?: () => void }) {",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "before": "{revealedAnswer.parts.map((part, index) => <span key={index} className=\"sound-picture-syllable\">{part}</span>)}",
+        "after": "<SegmentedSoundAnswer parts={revealedAnswer.parts} />",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "before": "{countDetails.parts.map((part, index) => <span key={index} className=\"sound-picture-syllable\">{part}</span>)}",
+        "after": "<SegmentedSoundAnswer parts={countDetails.parts} />",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/index.css",
+        "blob": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a",
+        "before": ".sound-play-segmented-answer {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: safe center;\n  max-width: 100%;\n  overflow-x: auto;\n  overflow-wrap: normal;\n}",
+        "after": ".sound-play-segmented-answer {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  min-width: 0;\n  overflow-wrap: normal;\n}\n.sound-play-segment-fit {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  min-width: 0;\n  min-height: 1.375em;\n  min-height: 1lh;\n}\n.sound-play-segment-fit-text {\n  display: inline-flex;\n  flex: none;\n  flex-wrap: nowrap;\n  width: max-content;\n  white-space: nowrap;\n}",
+        "context": "Apply only after pictureLabelFitFollowup20261222 CSS separation.",
+        "uniqueContextMatches": 1
+      }
+    ],
+    "dependsOn": [
+      "Apply after fontFitFollowup20261222 and pictureLabelFitFollowup20261222, especially shared CSS anchor; preserve close/Undo patch and #772 MERGE STOPP.",
+      "A29 layout must not change card geometry during text fit.",
+      "#794 correct gate, genuine approval of exact normal PR and exact full QA."
+    ],
+    "dedup": "Relevant named A27/A28/A29 draft sources and targeted open PRs #397/#408/#69/#759/#788/#721/#652/#657/#704/#660 plus #772 were checked for overlapping segmented-answer fit; no identical new field/delta found in these inspected diffs. Historical PR inventory not exhaustive, no extra candidate or branch created. Revalidate complete relevant candidate inventory before materialization.",
+    "qa": {
+      "staticUniqueContextChecks": [
+        {
+          "tag": "prior-word-fit",
+          "path": "src/pages/SwedishSoundPlay.tsx",
+          "matches": 1
+        },
+        {
+          "tag": "prior-word-fit",
+          "path": "src/pages/SwedishSoundPlay.tsx",
+          "matches": 1
+        },
+        {
+          "tag": "prior-word-fit",
+          "path": "src/pages/SwedishSoundPlay.tsx",
+          "matches": 1
+        },
+        {
+          "tag": "prior-picture-fit",
+          "path": "src/index.css",
+          "matches": 1
+        },
+        {
+          "tag": "prior-picture-fit",
+          "path": "src/index.css",
+          "matches": 1
+        },
+        {
+          "tag": "prior-picture-fit",
+          "path": "src/index.css",
+          "matches": 1
+        },
+        {
+          "tag": "prior-picture-fit",
+          "path": "src/index.css",
+          "matches": 1
+        },
+        {
+          "tag": "new-segment-fit",
+          "path": "src/pages/SwedishSoundPlay.tsx",
+          "matches": 1
+        },
+        {
+          "tag": "new-segment-fit",
+          "path": "src/pages/SwedishSoundPlay.tsx",
+          "matches": 1
+        },
+        {
+          "tag": "new-segment-fit",
+          "path": "src/pages/SwedishSoundPlay.tsx",
+          "matches": 1
+        },
+        {
+          "tag": "new-segment-fit",
+          "path": "src/index.css",
+          "matches": 1
+        }
+      ],
+      "assertions": [
+        "Both existing segmented answer/hint font class strings preserved",
+        "Original alternating syllable color selector preserved",
+        "Original segmented wrapping/scroll rule removed after earlier CSS separation"
+      ],
+      "runtime": "not run; no React build, browser or device acceptance",
+      "testPlan": [
+        "Verify correct and hint states separately across main and Dela, sv/en and all supported locales; compare actual parent width/height and position before/after text fit at each viewport.",
+        "Assert concatenated verified syllable texts unchanged; each span one line and all span rects share one line within parent, no horizontal overflow/scroll; colors and count/aria announcements unchanged.",
+        "Test long actual words, short words and font load/resize/fullscreen/zoom, including restoration to max size on wider view. Extremely narrow/long text can be too small; verify actual corpus readability and avoid treating mere fit as acceptable.",
+        "Verify no effect on reveal/dismiss/Undo/Next or playback; exact candidate QA and production proof after gate."
+      ]
+    },
+    "media": "not-needed",
+    "live": "unverified",
+    "nextTask": "Review combined original #772 geometry against latest order and prepare actual regression test cases; revalidate text fit on real app when #794 permits normal code PR. No new PR or QA now."
   }
 }
