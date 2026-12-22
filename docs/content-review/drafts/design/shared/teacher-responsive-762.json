@@ -132,5 +132,321 @@
     "#739 overlap requires exact merge/delta reconciliation after its release; current original before blobs match main 3/3 including absent CSS.",
     "#793 remains open; central handoff only after current exact QA/approval and contract; no promotion of archive."
   ],
-  "live": "unverified"
+  "live": "unverified",
+  "coordinationProof20261222": {
+    "date": "2026-12-22",
+    "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "teacherHead": "13ae3243907f9ff99cc9dde5a5275718d816ae7f",
+    "designHead": "d5df4e91df38f6e79fb7400162d56cdc7db104e2",
+    "activationApproved": false,
+    "status": "static-composition-only; do not activate or merge; rerun against actual post-739 main",
+    "method": "Line LCS reconstruction of both source versions from same main blob; disjoint edit ranges; deduplicate exactly identical Dialog import; append original #762 test suffix after #739 tests (both had appended at same EOF).",
+    "checks": [
+      {
+        "name": "original #762 source reconstructed",
+        "pass": true
+      },
+      {
+        "name": "original #739 source reconstructed",
+        "pass": true
+      },
+      {
+        "name": "disjoint source edit blocks",
+        "pass": true
+      },
+      {
+        "name": "exactly two identical Dialog imports in naive merge",
+        "pass": true
+      },
+      {
+        "name": "one Dialog import after dedup",
+        "pass": true
+      },
+      {
+        "name": "teacher guide preserved",
+        "pass": true
+      },
+      {
+        "name": "responsive wrapper and QR dialog preserved",
+        "pass": true
+      },
+      {
+        "name": "combined source reconstructs from #739",
+        "pass": true
+      },
+      {
+        "name": "both test additions share exact unchanged prefix",
+        "pass": true
+      },
+      {
+        "name": "both test suites preserved verbatim",
+        "pass": true
+      },
+      {
+        "name": "CSS exact original blob",
+        "pass": true
+      }
+    ],
+    "source": {
+      "path": "src/pages/Larare.tsx",
+      "teacherBlob": "7225ba071b8d85fc430d9640b62f801e9004051c",
+      "originalDesignBlob": "a87eb963ba1e81efb318e5545e29bd3a4c4cb146",
+      "patchAgainstTeacher": [
+        {
+          "startLine1": 3,
+          "deleteCount": 0,
+          "before": [],
+          "after": [
+            "import * as Dialog from \"@radix-ui/react-dialog\";",
+            "import \"./Larare.css\";"
+          ]
+        },
+        {
+          "startLine1": 13,
+          "deleteCount": 1,
+          "before": [
+            "import * as Dialog from \"@radix-ui/react-dialog\";"
+          ],
+          "after": []
+        },
+        {
+          "startLine1": 91,
+          "deleteCount": 0,
+          "before": [],
+          "after": [
+            "  const qrExpand = useRef<HTMLButtonElement>(null);"
+          ]
+        },
+        {
+          "startLine1": 141,
+          "deleteCount": 8,
+          "before": [
+            "  useEffect(() => {",
+            "    if (!large) return;",
+            "    const escape = (e: KeyboardEvent) => {",
+            "      if (e.key === \"Escape\") setLarge(false);",
+            "    };",
+            "    window.addEventListener(\"keydown\", escape);",
+            "    return () => window.removeEventListener(\"keydown\", escape);",
+            "  }, [large]);"
+          ],
+          "after": []
+        },
+        {
+          "startLine1": 338,
+          "deleteCount": 2,
+          "before": [
+            "    <main className=\"min-h-screen bg-muted/30 px-4 py-6\">",
+            "      <div className=\"mx-auto max-w-4xl space-y-6\">"
+          ],
+          "after": [
+            "    <main className=\"teacher-workspace min-h-screen bg-muted/30\" data-teacher-workspace>",
+            "      <div className=\"teacher-workspace-inner\">"
+          ]
+        },
+        {
+          "startLine1": 342,
+          "deleteCount": 1,
+          "before": [
+            "            <h1 className=\"text-3xl font-extrabold\">{t(\"title\")}</h1>"
+          ],
+          "after": [
+            "            <h1 className=\"teacher-title font-extrabold\">{t(\"title\")}</h1>"
+          ]
+        },
+        {
+          "startLine1": 369,
+          "deleteCount": 3,
+          "before": [
+            "        <p className=\"rounded-xl border bg-card p-3 text-sm\">",
+            "          {t(\"anonymous\")}",
+            "        </p>"
+          ],
+          "after": [
+            "        {view !== \"lists\" && (",
+            "          <p className=\"rounded-xl border bg-card p-3 text-sm\">{t(\"anonymous\")}</p>",
+            "        )}"
+          ]
+        },
+        {
+          "startLine1": 373,
+          "deleteCount": 1,
+          "before": [
+            "          <section className=\"space-y-4\">"
+          ],
+          "after": [
+            "          <section className=\"teacher-columns teacher-list-view\" data-teacher-view=\"lists\">",
+            "            <div className=\"teacher-stack\">"
+          ]
+        },
+        {
+          "startLine1": 410,
+          "deleteCount": 1,
+          "before": [
+            "                        className=\"min-w-40 flex-1 text-left\""
+          ],
+          "after": [
+            "                        className=\"teacher-list-name flex-1 text-left\""
+          ]
+        },
+        {
+          "startLine1": 458,
+          "deleteCount": 1,
+          "before": [
+            "            <p className=\"text-sm text-muted-foreground\">{t(\"local\")}</p>"
+          ],
+          "after": [
+            "            </div>",
+            "            <aside className=\"teacher-stack\">",
+            "              <p className=\"rounded-xl border bg-card p-3 text-sm\">{t(\"anonymous\")}</p>",
+            "              <p className=\"text-sm text-muted-foreground\">{t(\"local\")}</p>",
+            "            </aside>"
+          ]
+        },
+        {
+          "startLine1": 462,
+          "deleteCount": 1,
+          "before": [
+            "          <section className=\"space-y-4\">"
+          ],
+          "after": [
+            "          <section className=\"teacher-stack\" data-teacher-view=\"edit\">",
+            "            <div className=\"teacher-columns teacher-edit-view\">",
+            "              <div className=\"teacher-stack\">"
+          ]
+        },
+        {
+          "startLine1": 596,
+          "deleteCount": 1,
+          "before": [
+            "            <div className=\"rounded-xl border bg-card\">"
+          ],
+          "after": [
+            "              </div>",
+            "            <div className=\"rounded-xl border bg-card teacher-entry-panel\">"
+          ]
+        },
+        {
+          "startLine1": 711,
+          "deleteCount": 0,
+          "before": [],
+          "after": [
+            "            </div>"
+          ]
+        },
+        {
+          "startLine1": 737,
+          "deleteCount": 10,
+          "before": [
+            "          <section className=\"space-y-4\">",
+            "            <div className=\"flex flex-col items-center gap-4 rounded-xl border bg-card p-5\">",
+            "              <h2 className=\"text-center text-2xl font-bold\">{qrList.name}</h2>",
+            "              <h3>{t(\"qr\")}</h3>",
+            "              <p>{t(\"words\", qrList.words.length)}</p>",
+            "              {qr ? (",
+            "                <img src={qr} alt={t(\"qr\")} className=\"h-64 w-64\" />",
+            "              ) : (",
+            "                <p role=\"status\">{t(qrError ? \"qrError\" : \"loading\")}</p>",
+            "              )}"
+          ],
+          "after": [
+            "          <section className=\"teacher-stack\" data-teacher-view=\"qr\">",
+            "            <div className=\"teacher-qr-card rounded-xl border bg-card p-5\">",
+            "              <div className=\"teacher-qr-heading\">",
+            "                <h2 className=\"text-center text-2xl font-bold\">{qrList.name}</h2>",
+            "                <h3>{t(\"qr\")}</h3>",
+            "                <p>{t(\"words\", qrList.words.length)}</p>",
+            "              </div>",
+            "              <div className=\"teacher-qr-art\">",
+            "                {qr ? (",
+            "                  <img src={qr} alt={t(\"qr\")} className=\"teacher-qr-image\" />",
+            "                ) : (",
+            "                  <p role=\"status\">{t(qrError ? \"qrError\" : \"loading\")}</p>",
+            "                )}",
+            "              </div>",
+            "              <div className=\"teacher-stack teacher-qr-actions\">"
+          ]
+        },
+        {
+          "startLine1": 763,
+          "deleteCount": 0,
+          "before": [],
+          "after": [
+            "                      ref={qrExpand}"
+          ]
+        },
+        {
+          "startLine1": 799,
+          "deleteCount": 0,
+          "before": [],
+          "after": [
+            "              </div>"
+          ]
+        },
+        {
+          "startLine1": 806,
+          "deleteCount": 16,
+          "before": [
+            "      {large && qr && (",
+            "        <div",
+            "          role=\"dialog\"",
+            "          aria-modal=\"true\"",
+            "          aria-label={t(\"qr\")}",
+            "          className=\"fixed inset-0 z-[10000] flex flex-col items-center justify-center gap-4 bg-background p-6\"",
+            "        >",
+            "          <h2 className=\"text-3xl font-bold\">{qrList?.name}</h2>",
+            "          <img src={qr} alt={t(\"qr\")} className=\"h-[65vmin] w-[65vmin]\" />",
+            "          <p>{t(\"scan\")}</p>",
+            "          <Button autoFocus variant=\"secondary\" onClick={() => setLarge(false)}>",
+            "            <X className=\"mr-2 h-4 w-4\" />",
+            "            {t(\"cancel\")}",
+            "          </Button>",
+            "        </div>",
+            "      )}"
+          ],
+          "after": [
+            "      <Dialog.Root open={large && !!qr} onOpenChange={setLarge}>",
+            "        <Dialog.Portal>",
+            "          <Dialog.Overlay className=\"teacher-qr-overlay\" />",
+            "          <Dialog.Content className=\"teacher-qr-dialog bg-background\" aria-label={t(\"qr\")}",
+            "            onCloseAutoFocus={(event) => {",
+            "              event.preventDefault();",
+            "              qrExpand.current?.focus();",
+            "            }}>",
+            "            <Dialog.Title className=\"teacher-title font-bold\">{t(\"qr\")}</Dialog.Title>",
+            "            <p className=\"font-semibold\">{qrList?.name}</p>",
+            "            <img src={qr} alt={t(\"qr\")} className=\"teacher-qr-dialog-image\" />",
+            "            <Dialog.Description>{t(\"scan\")}</Dialog.Description>",
+            "            <Dialog.Close asChild>",
+            "              <Button variant=\"secondary\">",
+            "                <X className=\"mr-2 h-4 w-4\" />",
+            "                {t(\"cancel\")}",
+            "              </Button>",
+            "            </Dialog.Close>",
+            "          </Dialog.Content>",
+            "        </Dialog.Portal>",
+            "      </Dialog.Root>"
+          ]
+        }
+      ],
+      "apply": "apply in descending startLine1 order only when teacherBlob matches exactly; verify each before block",
+      "lines": 841
+    },
+    "test": {
+      "path": "e2e/teacher.spec.ts",
+      "teacherBlob": "20db7a84a2b19476c1f2ef1c27fec30c170ce817",
+      "originalDesignBlob": "eaa1f110a738fbdfa3732b432601108d70db043c",
+      "appendExact": "\n// #762: cover the actual teacher workflow, not only the initial screen.\nfor (const viewport of [\n  {width:1920,height:1080}, {width:1366,height:768},\n  {width:1024,height:768}, {width:768,height:1024},\n  {width:1180,height:820}, {width:820,height:1180},\n  {width:390,height:844}, {width:844,height:390}, {width:320,height:568},\n]) {\n  test(\"teacher responsive workspace and QR dialog \" + viewport.width + \"x\" + viewport.height, async ({page}) => {\n    await page.setViewportSize(viewport);\n    const t = (key: Parameters<typeof teacherText>[1]) => teacherText(\"sv\",key);\n    const noOverflow = async () => {\n      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);\n    };\n    const name = \"En mycket lång ordlista för klassens gemensamma språklektion och lästräning\";\n    await page.goto(\"/larare?lang=sv\");\n    const workspace = page.locator(\"[data-teacher-workspace]\");\n    await expect(workspace).toBeVisible();\n    await noOverflow();\n    await page.getByRole(\"button\",{name:t(\"new\"),exact:true}).click();\n    await page.getByLabel(t(\"name\"),{exact:true}).fill(name);\n    await page.getByLabel(t(\"paste\"),{exact:true}).fill(\"KATT = Ett djur som jamar\");\n    await page.getByRole(\"button\",{name:t(\"import\"),exact:true}).click();\n    await noOverflow();\n    await page.getByRole(\"button\",{name:t(\"save\"),exact:true}).click();\n    await page.reload();\n    await expect(page.getByText(name,{exact:true})).toBeVisible();\n    await noOverflow();\n    await page.getByRole(\"button\",{name:t(\"edit\"),exact:true}).click();\n    await expect(page.getByLabel(t(\"name\"),{exact:true})).toHaveValue(name);\n    const revisedName = name + \" – redigerad\";\n    await page.getByLabel(t(\"name\"),{exact:true}).fill(revisedName);\n    await page.getByRole(\"button\",{name:t(\"save\"),exact:true}).click();\n    await page.reload();\n    await expect(page.getByText(revisedName,{exact:true})).toBeVisible();\n    await noOverflow();\n    await page.getByRole(\"button\",{name:t(\"share\"),exact:true}).click();\n    const qr = page.getByRole(\"img\",{name:t(\"qr\"),exact:true});\n    await expect(qr).toBeVisible();\n    const box = await qr.boundingBox();\n    expect(box).toBeTruthy();\n    expect(box!.width).toBeGreaterThan(150);\n    expect(box!.x).toBeGreaterThanOrEqual(0);\n    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width+1);\n    expect(Math.abs(box!.width-box!.height)).toBeLessThan(2);\n    await noOverflow();\n    const link = await page.getByRole(\"textbox\").inputValue();\n    expect(link).toContain(\"#lista=\");\n    const trigger = page.getByRole(\"button\",{name:t(\"qr\"),exact:true});\n    await trigger.click();\n    const dialog = page.getByRole(\"dialog\",{name:t(\"qr\"),exact:true});\n    await expect(dialog).toBeVisible();\n    await expect(dialog.getByText(revisedName,{exact:true})).toBeVisible();\n    const close = dialog.getByRole(\"button\",{name:t(\"cancel\"),exact:true});\n    await expect(close).toBeVisible();\n    await page.keyboard.press(\"Tab\");\n    await expect.poll(() => dialog.evaluate(e => e.contains(document.activeElement))).toBe(true);\n    await page.keyboard.press(\"Escape\");\n    await expect(dialog).toHaveCount(0);\n    await expect(trigger).toBeFocused();\n    await trigger.click();\n    await close.click();\n    await expect(trigger).toBeFocused();\n    await expect(page.getByRole(\"textbox\")).toHaveValue(link);\n    await noOverflow();\n  });\n}\n",
+      "lines": 300
+    },
+    "css": {
+      "path": "src/pages/Larare.css",
+      "sourceRef": "d5df4e91df38f6e79fb7400162d56cdc7db104e2",
+      "blob": "926e7ea9cd8fd9de83fd721311138fff99e171c7"
+    },
+    "remaining": [
+      "Recheck fresh main after #739 release; exact #762 approval and full QA, nine viewports plus zoom/long translations and sv/en, central handoff and live proof.",
+      "No TS compiler, browser or device test run. No new PR or queue reservation."
+    ]
+  }
 }
