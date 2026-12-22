@@ -291,6 +291,15 @@ async function assertVisibleValue(dialog, key, value, language, ref) {
   throw new Error(`unmapped approved text key: ${key}`);
 }
 
+function assertBoundTextDelta(changes, key, language, before, after, ref) {
+  const relevant = changes.filter(item => item.key === key && item.language === language);
+  const exact = relevant.length === 1 &&
+    relevant[0].before === before && relevant[0].after === after;
+  if ((before === after && relevant.length > 0) || (before !== after && !exact)) {
+    throw new Error(`unbound ${ref} text delta for ${key}.${language}`);
+  }
+}
+
 async function assertShareFunctionality(dialog, language, ref) {
   const checkboxes = dialog.locator('fieldset input[type="checkbox"]');
   const difficulty = checkboxes.nth(2);
@@ -355,11 +364,7 @@ async function runRoute(browser, preview, route, language, baseData, candidateDa
       const before = baseData.texts[key][language];
       const after = candidateData.texts[key][language];
       await assertVisibleValue(baseDialog, key, before, language, 'base');
-      const exactDelta = changes.find(item => item.key === key && item.language === language &&
-        item.before === before && item.after === after);
-      if (before !== after && !exactDelta) {
-        throw new Error(`unbound base text delta for ${key}.${language}`);
-      }
+      assertBoundTextDelta(changes, key, language, before, after, 'base');
     }
     await assertShareFunctionality(baseDialog, language, 'base');
 
@@ -369,12 +374,7 @@ async function runRoute(browser, preview, route, language, baseData, candidateDa
       const before = baseData.texts[key][language];
       const after = candidateData.texts[key][language];
       await assertVisibleValue(candidateDialog, key, after, language, 'candidate');
-      const changed = changes.some(item => item.key === key && item.language === language);
-      if (changed) {
-        const exactDelta = changes.find(item => item.key === key && item.language === language &&
-          item.before === before && item.after === after);
-        if (!exactDelta) throw new Error(`unbound candidate text delta for ${key}.${language}`);
-      }
+      assertBoundTextDelta(changes, key, language, before, after, 'candidate');
     }
     await assertShareFunctionality(candidateDialog, language, 'candidate');
   } finally {
@@ -469,4 +469,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = {buildAndProbe};
+module.exports = {assertBoundTextDelta, buildAndProbe};
