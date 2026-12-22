@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-B17-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-00.json",
+      "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+    },
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-12"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-12-20261217",
+      "head": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+      "base": "da3fde675350a6fae41a00acc1163607d7808767",
+      "path": "content/source/existing-review/en.json",
+      "blob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+      "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-02.json",
+          "blob": "fd9a25b559a71b954df2421d4b13f11086573b93",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/danish-07.json",
+          "blob": "0eee570afc29be62251be7f2580d0dedc3e80af7",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/danish-13.json",
+          "blob": "b27acd3fdf27a176c2409fbe4871bedd7edbff9c",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "blob": "d3aeb1803bebe80cc30de919769f666b63c6cfbb",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/danish-85.json",
+          "blob": "92f9aae9c32e199a72175c396ff9d5a7eb586a88",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "blob": "a83740a096ea142dd87278c62d8d7b0b588a39ea",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+          "verification": "Original source read at both commits; exact four-field semantic diff"
+        },
+        {
+          "path": "content/source/icelandic-09.json",
+          "blob": "e87a0dbba0a87cf6a21c6858f4ff224a1f78a04d",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/icelandic-11.json",
+          "blob": "d6eee573ec1f14a3052d5378342f363eff39fbbf",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/icelandic-19.json",
+          "blob": "5e7dba05537ea4115b62abe06e658fa0e4b129c9",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/icelandic-22.json",
+          "blob": "35f61e1975fecafa266c71afa7c1312292b2b063",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "16d9be2aed77752998c58f123da5a6da638e0750",
+          "verification": "Original Git blob fetched as JSON earlier in pass; compare SHA matches original journal; independent byte hash and before/after semantic mapping pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0016:direct",
+    "legacy.en.0226:direct",
+    "legacy.en.0569:direct",
+    "legacy.en.0580:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 (in progress; exact candidate acceptance still required)",
+    "exact owner approval",
+    "coordinate #761 and sequential B08–B16; original explicit dependency on block 11/B16",
+    "semantic and reservation dedup against all older candidates",
+    "verify 11 companion source files' before/after semantic mapping and successor signatures",
+    "full QA and central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "19/19 history, content build, workstream, 7/7 catalog tests; historical evidence only, not current full QA",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 12,
+    "originalManifestShaMatches": 12,
+    "liveVerified": false,
+    "dedupScope": "1219 returned #731 and 2500 #118 comments checked for exact entry IDs; original journal and two later SOFA successor exclusions, no new competing proposal in returned comments. Global historical/semantic dedup remains before activation.",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0016:direct",
+      "entryId": "legacy.en.0016",
+      "conceptId": "core.elephant",
+      "displayWord": "ELEPHANT",
+      "acceptedAnswers": [
+        "ELEPHANT"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "animals"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Big animal with a trunk",
+      "next": "A very large land animal with a long trunk and big ears.",
+      "counterpartBefore": "Water can be sprayed over its back using a tool in the middle of its face.",
+      "counterpartAfter": "Water can be sprayed over its back using a tool in the middle of its face.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-12-20261217",
+        "head": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+        "base": "da3fde675350a6fae41a00acc1163607d7808767",
+        "path": "content/source/existing-review/en.json",
+        "blob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
+    },
+    {
+      "contentId": "legacy.en.0226:direct",
+      "entryId": "legacy.en.0226",
+      "conceptId": "legacy.sv.0226",
+      "displayWord": "MICROSCOPE",
+      "acceptedAnswers": [
+        "MICROSCOPE"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53616b6572"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Makes small things look big",
+      "next": "An instrument with lenses that magnifies objects too small to see clearly.",
+      "counterpartBefore": "Through lenses you can examine details too small to see unaided.",
+      "counterpartAfter": "Through lenses you can examine details too small to see unaided.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-12-20261217",
+        "head": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+        "base": "da3fde675350a6fae41a00acc1163607d7808767",
+        "path": "content/source/existing-review/en.json",
+        "blob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
+    },
+    {
+      "contentId": "legacy.en.0569:direct",
+      "entryId": "legacy.en.0569",
+      "conceptId": "subject.home.sofa",
+      "displayWord": "SOFA",
+      "acceptedAnswers": [
+        "SOFA"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Soft furniture to sit on.",
+      "next": "A padded seat with a back, made for two or more people.",
+      "counterpartBefore": "You might sink into this beside someone during a film night.",
+      "counterpartAfter": "You might sink into this beside someone during a film night.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-12-20261217",
+        "head": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+        "base": "da3fde675350a6fae41a00acc1163607d7808767",
+        "path": "content/source/existing-review/en.json",
+        "blob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
+    },
+    {
+      "contentId": "legacy.en.0580:direct",
+      "entryId": "legacy.en.0580",
+      "conceptId": "subject.home.chimney",
+      "displayWord": "CHIMNEY",
+      "acceptedAnswers": [
+        "CHIMNEY"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Smoke goes out through it",
+      "next": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+      "counterpartBefore": "A sweep cleans the inside of this above the fireplace.",
+      "counterpartAfter": "A sweep cleans the inside of this above the fireplace.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-12-20261217",
+        "head": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+        "base": "da3fde675350a6fae41a00acc1163607d7808767",
+        "path": "content/source/existing-review/en.json",
+        "blob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
+    }
+  ]
+}
