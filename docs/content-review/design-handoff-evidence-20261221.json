@@ -141,7 +141,111 @@
         "trusted exact manifest binding per final #793 contract",
         "central adoption/promotion",
         "targeted production proof"
-      ]
+      ],
+      "revalidation20261222AfterBootstrap": {
+        "date": "2026-12-22",
+        "role": ":30",
+        "type": "design",
+        "language": "shared",
+        "mapping": [
+          "A13",
+          "A14"
+        ],
+        "activationApproved": false,
+        "status": "existing-candidate-delta-revalidated-against-new-main-not-qa-approved",
+        "authority": "https://github.com/JGrunander/blomkampen/issues/794",
+        "sourceOrders": [
+          7764065151,
+          7764303626,
+          7770964484,
+          7802169232
+        ],
+        "currentMain": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+        "actualMergeBase": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+        "head": "0373a59e869cf7d284f2c0a0cc576d6347b7a546",
+        "candidateRef": "fix/silhouette-dismiss",
+        "ahead": 5,
+        "behind": 10,
+        "files": [
+          {
+            "path": "src/components/HandAlphabetLetter.tsx",
+            "before": "544327addf07b3d04c881395281f81ad653a859e",
+            "after": "00289e42e06d8e06d93997a5936bb3d23b5b1de8",
+            "originalBeforeMatches": true,
+            "sourceChanged": true,
+            "patchReconstruction": {
+              "hunks": 2,
+              "byteIdentical": true
+            },
+            "additions": 6,
+            "deletions": 4
+          },
+          {
+            "path": "src/components/SilhouetteHelp.css",
+            "before": "9b1baa56a9dcd30050326e634be0204e9e2f8337",
+            "after": "f7d2adf148c5f02a9a834347a21f0e5f4e4e3243",
+            "originalBeforeMatches": true,
+            "sourceChanged": true,
+            "patchReconstruction": {
+              "hunks": 1,
+              "byteIdentical": true
+            },
+            "additions": 4,
+            "deletions": 0
+          },
+          {
+            "path": "src/components/SilhouetteHelp.tsx",
+            "before": "127d5b415b0fa9c2eb0e60ec288ea8e60bdfb9da",
+            "after": "fd021c56275ce551ecd8e50e8ee0ddc945b5447d",
+            "originalBeforeMatches": true,
+            "sourceChanged": true,
+            "patchReconstruction": {
+              "hunks": 2,
+              "byteIdentical": true
+            },
+            "additions": 3,
+            "deletions": 3
+          },
+          {
+            "path": "src/test/silhouettes.test.tsx",
+            "before": "a3c0a16b65568460c3d0ed1f97f851d9fe6a2d3e",
+            "after": "cce6da6f4b89b3ea82561689b8bc54a7c27c1c85",
+            "originalBeforeMatches": true,
+            "sourceChanged": true,
+            "patchReconstruction": {
+              "hunks": 4,
+              "byteIdentical": true
+            },
+            "additions": 56,
+            "deletions": 5
+          }
+        ],
+        "priorQA": {
+          "run": 50743003768,
+          "exactBase": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e",
+          "jobsPassed": 9,
+          "note": "Historical evidence only; no QA on new main."
+        },
+        "dedup": "A14 #658 already incorporated into #748; no independent replay. Preserve fitWordZoom and accessible decorative icons from actual main. The open #759 HangmanGame changes are separate; verify actual integration after eventual adoption.",
+        "acceptance": [
+          "A13 separate top-right purple close control calls existing onUnavailable without revealing hint or consuming a guess; confirm no overlap with consent area on narrow screens, and no offer recurrence until new round.",
+          "A14 visual close circle 33px vs 44px, X 18px vs 24px, 44px hit target retained. Separate top strip and compact max-height. Verify short landscape and portrait, focus return, Escape and ordinary sign zoom unchanged.",
+          "Offer control CSS is 1.65rem; unlike A14 its touch target is not proven 44 CSS px. Measure actual geometry; do not silently change approved design."
+        ],
+        "targetRoutes": [
+          "/",
+          "/dela/alla-ord",
+          "/dela/svenska/engelska"
+        ],
+        "dependsOn": [
+          "#794 appropriate gate and genuine owner approval of exact normal PR",
+          "fresh exact base/head QA before release",
+          "Cloudflare function proof"
+        ],
+        "media": "not needed",
+        "nextTask": "When correct gate opens, reuse same #748 ref and only these four exact file deltas on then-current main, recheck all overlaps/reservations, run required exact QA and targeted actual viewport tests; no new PR or test dispatch from this pass."
+      }
     }
-  ]
+  ],
+  "currentContractNote20261222": "Historical proposals retained for provenance only; #794 supersedes #793. These are existing ordinary-code candidate references, not an intake manifest, approval or release queue. #793 must not be developed or merged."
 }
