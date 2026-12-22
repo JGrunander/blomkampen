@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-SPORTS-19-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-19"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7807336779",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7806276647"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-19-20261217",
+      "head": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+      "base": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+      "path": "content/source/existing-review/en.json",
+      "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+      "previousBlob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7807336779",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-22.json",
+          "blob": "f9b59a6e88fdab9ee9f8a1cce3fa8edb4e92d434",
+          "verification": "Commit file manifest only; base/head byte and semantic validation pending"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+          "previousBlob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+          "verification": "Full 753-row source comparison, 5 exact clue fields"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "b1a96b0ce406a1938ccc6018f3ceadd8981a206f",
+          "verification": "Commit file manifest only; base/head byte and semantic validation pending"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "blob": "59ed5ffcb624022468ffb5c4894fbe79963b7416",
+          "verification": "Commit file manifest only; base/head byte and semantic validation pending"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "blob": "0810c6b0207806421d5e947c6a7b37f3204d0f7c",
+          "verification": "Commit file manifest only; base/head byte and semantic validation pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0482:direct",
+    "legacy.en.0484:direct",
+    "legacy.en.0484:vague",
+    "legacy.en.0485:direct",
+    "legacy.en.0486:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 and exact owner approval",
+    "byte and semantic validation of four companion files and successor signatures against current main",
+    "do not replay historical overview/current-workstream files wholesale",
+    "global semantic/reservation dedup and full QA through central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "356 history rows / 134 sound-play rows; 19/19 history; 7/7 catalog tests; historical, not rerun",
+    "exactOriginalChangedFields": 5,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 1,
+    "liveVerified": false,
+    "dedupScope": "16 named English manifests no exact ID overlap; 1258 #731 comments: original reservation/production and prior handoff; open PR list and machine queue reviewed; full global semantic PR and #118 dedup pending",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0482:direct",
+      "entryId": "legacy.en.0482",
+      "conceptId": "legacy.sv.0482",
+      "displayWord": "ATHLETICS",
+      "acceptedAnswers": [
+        "ATHLETICS"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Running, jumping and throwing at arena",
+      "next": "A group of sports in which people compete in running, jumping and throwing events.",
+      "counterpartBefore": "Sprinting, long jump and shot put belong to this group of sports.",
+      "counterpartAfter": "Sprinting, long jump and shot put belong to this group of sports.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-19-20261217",
+        "head": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "base": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "previousBlob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7807336779"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0484:direct",
+      "entryId": "legacy.en.0484",
+      "conceptId": "legacy.sv.0484",
+      "displayWord": "SURFING",
+      "acceptedAnswers": [
+        "SURFING"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Stand on a board and ride waves",
+      "next": "A sport in which you ride ocean waves while standing or balancing on a board.",
+      "counterpartBefore": "You balance on a board as a wave carries it forward.",
+      "counterpartAfter": "You paddle out, wait for the swell and stand as the water lifts you.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-19-20261217",
+        "head": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "base": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "previousBlob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7807336779"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0484:vague",
+      "entryId": "legacy.en.0484",
+      "conceptId": "legacy.sv.0484",
+      "displayWord": "SURFING",
+      "acceptedAnswers": [
+        "SURFING"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You balance on a board as a wave carries it forward.",
+      "next": "You paddle out, wait for the swell and stand as the water lifts you.",
+      "counterpartBefore": "Stand on a board and ride waves",
+      "counterpartAfter": "A sport in which you ride ocean waves while standing or balancing on a board.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-19-20261217",
+        "head": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "base": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "previousBlob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7807336779"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0485:direct",
+      "entryId": "legacy.en.0485",
+      "conceptId": "legacy.sv.0485",
+      "displayWord": "TRIATHLON",
+      "acceptedAnswers": [
+        "TRIATHLON"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Swim, cycle and run in one race",
+      "next": "A race in which competitors swim, cycle and run, one after another.",
+      "counterpartBefore": "After the swim comes the bicycle, and the final section is on foot.",
+      "counterpartAfter": "After the swim comes the bicycle, and the final section is on foot.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-19-20261217",
+        "head": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "base": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "previousBlob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7807336779"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0486:direct",
+      "entryId": "legacy.en.0486",
+      "conceptId": "legacy.sv.0486",
+      "displayWord": "CURLING",
+      "acceptedAnswers": [
+        "CURLING"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Slide stones on ice toward a target",
+      "next": "A team sport in which players slide heavy stones across ice towards a marked target.",
+      "counterpartBefore": "Teammates sweep ahead of a sliding stone on the frozen lane.",
+      "counterpartAfter": "Teammates sweep ahead of a sliding stone on the frozen lane.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-19-20261217",
+        "head": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+        "base": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+        "path": "content/source/existing-review/en.json",
+        "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70",
+        "previousBlob": "b608492038f39e757812e3995f2f6f3fd6834d47",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7807336779"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    }
+  ]
+}
