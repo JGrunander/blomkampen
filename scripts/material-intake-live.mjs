@@ -3,8 +3,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { githubCheckpointStorage, persistIntake, runMaterialIntake } from './material-intake-checkpoint.mjs';
-
 import { githubImageQueue } from './material-image-handoff.mjs';
+import { githubAudioQueue } from './material-audio-handoff.mjs';
 
 const repository = 'JGrunander/blomkampen';
 const approvalPath = 'docs/content-review/material-intake-approvals.json';
@@ -82,7 +82,13 @@ async function main() {
     const queue = githubImageQueue({token:process.env.BLOMKAMPEN_PUBLICATION_TOKEN,source,storage});
     const handoff = await runMaterialIntake({storage,queue,sources:[source],now:Date.now()});
     console.log(JSON.stringify({imageHandoff:handoff.status}));
+  } else if (lane === 'private-audio' && process.env.BLOMKAMPEN_PUBLICATION_TOKEN &&
+      !result.failedSources.includes('private-audio')) {
+    const queue = githubAudioQueue({token:process.env.BLOMKAMPEN_PUBLICATION_TOKEN,source,storage});
+    const handoff = await runMaterialIntake({storage,queue,sources:[source],now:Date.now()});
+    console.log(JSON.stringify({audioHandoff:handoff.status}));
   } else if (imageOnly) console.log(JSON.stringify({imageHandoff:'not-enabled-or-source-unavailable'}));
+  else console.log(JSON.stringify({audioHandoff:'not-enabled-or-source-unavailable'}));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch(() => { console.error('Material scan failed; private checkpoint unchanged or must be re-read before retry. Check source access and manifest format.'); process.exitCode = 1; });

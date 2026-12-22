@@ -22,8 +22,9 @@ MAX_RATIO = 200
 CHUNK_BYTES = 64 * 1024
 AUDIO_SUFFIXES = {"speech": {".mp3", ".wav"}, "effects": {".mp3"}}
 FILE_HASH = re.compile(r"[a-f0-9]{64}")
-STABLE_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,99}")
+STABLE_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,99}")
 SAFE_NAME = re.compile(r"[a-zA-Z0-9_./-]{1,240}")
+LANGUAGE_TAG = re.compile(r"[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?")
 
 
 class ArchiveRejected(ValueError):
@@ -165,9 +166,12 @@ def stage_member(archive, members, root, asset, bank):
     kind = asset.get("kind")
     if kind not in ("speech", "effects"):
         return "unsupported-audio-kind"
-    scopes = {"sv", "en"} if kind == "speech" else {"language-independent", "shared"}
     scope = asset.get("scope")
-    if not isinstance(scope, str) or scope not in scopes:
+    if kind == "speech":
+        valid_scope = isinstance(scope, str) and LANGUAGE_TAG.fullmatch(scope) is not None
+    else:
+        valid_scope = scope in {"language-independent", "shared"}
+    if not valid_scope:
         return "invalid-audio-scope"
     if asset.get("deliveryAllowed") is not True:
         return "private-delivery-unapproved"

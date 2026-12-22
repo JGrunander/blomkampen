@@ -46,7 +46,9 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     const replay = result.getByRole("button", { name: "Läs upp igen" });
     vi.mocked(speakText).mockClear();
     fireEvent.click(replay);
-    expect(speakText).toHaveBeenCalledWith("SOL", "sv");
+    expect(speakText).toHaveBeenCalledWith("SOL", "sv", {
+      exerciseId: "beginner:sv:beginner.sv.easy.sol:answer",
+    });
     fireEvent.click(result.getByRole("button", { name: "Nästa" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByTestId("beginner-slots").textContent).toBe("B__");
@@ -177,7 +179,9 @@ describe("English beginner Easy uses the existing shared game", () => {
     expect(screen.queryByRole("button", { name: "Medium" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Hard" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Hear the clue" }));
-    expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("bright star"), "en");
+    expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("bright star"), "en", {
+      exerciseId: "beginner:en:beginner.en.easy.sun:clue",
+    });
     fireEvent.keyDown(window, { key: "Q" });
     expect(screen.getByTestId("beginner-keys").getAttribute("data-guessed")).toContain("Q");
     expect(screen.getByTestId("beginner-flower").getAttribute("data-wrong-guesses")).toBe("0");
@@ -194,7 +198,9 @@ describe("English beginner Easy uses the existing shared game", () => {
     const result = within(screen.getByRole("dialog", { name: /GREAT JOB!/ }));
     expect(result.getByText("SUN")).toBeTruthy();
     fireEvent.click(result.getByRole("button", { name: "Listen" }));
-    expect(speakText).toHaveBeenLastCalledWith("SUN", "en");
+    expect(speakText).toHaveBeenLastCalledWith("SUN", "en", {
+      exerciseId: "beginner:en:beginner.en.easy.sun:answer",
+    });
     fireEvent.click(result.getByRole("button", { name: "New word" }));
     expect(screen.getByTestId("beginner-slots").textContent).toBe("C__");
     expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.easy.cat");

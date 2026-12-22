@@ -1,3 +1,4 @@
+import { createElement, forwardRef } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -5,6 +6,19 @@ import HangmanGame from '@/components/HangmanGame';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
+vi.mock('framer-motion', () => {
+  const cache = new Map();
+  return {
+    AnimatePresence: ({ children }: { children: React.ReactNode }) => children,
+    motion: new Proxy({}, { get: (_, tag: string) => {
+      if (!cache.has(tag)) cache.set(tag, forwardRef<HTMLElement, Record<string, unknown>>((props, ref) => {
+        const { initial, animate, exit, transition, whileHover, whileTap, children, ...rest } = props;
+        return createElement(tag, { ...rest, ref }, children as React.ReactNode);
+      }));
+      return cache.get(tag);
+    } }),
+  };
+});
 vi.mock('@/content/runtime', async (importOriginal) => ({
   ...await importOriginal<typeof import('@/content/runtime')>(),
   publishedWords: () => [],

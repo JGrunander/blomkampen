@@ -56,7 +56,9 @@ describe('hint card reduced motion', () => {
       }
     }
     expect(screen.getByText('Le soleil brille.')).toHaveAttribute('lang', 'fr');
-    fireEvent.click(audio); expect(speakText).toHaveBeenCalledExactlyOnceWith('Le soleil brille.', 'fr');
+    fireEvent.click(audio); expect(speakText).toHaveBeenCalledExactlyOnceWith('Le soleil brille.', 'fr', {
+      exerciseId: 'hint:fr:shared',
+    });
     fireEvent.click(nextButton); expect(next).toHaveBeenCalledOnce();
   });
 

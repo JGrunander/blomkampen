@@ -48,7 +48,7 @@ it('keeps the real shuffled task and picture positions on wrong answer and repla
   const before = positions(view.container);expect(before).toEqual(options.map(soundPlayText));
   click(soundPlayText(options.find(word => word !== answer)!));
   expect(positions(view.container)).toEqual(before);
-  click('Hör ordet');expect(speakText).toHaveBeenLastCalledWith('Vilket slutar med samma ljud? … '+cue,'sv');
+  click('Hör ordet');expect(speakText).toHaveBeenLastCalledWith('Vilket slutar med samma ljud? … '+cue,'sv',{exerciseId:expect.stringMatching(/^sound-play:sv:/)});
   expect(positions(view.container)).toEqual(before);
   await flush();
   const calls=vi.mocked(speakText).mock.calls.length;
@@ -57,7 +57,7 @@ it('keeps the real shuffled task and picture positions on wrong answer and repla
   click('Nästa');
   const nextCue=deck[1][0].match(/^Vilket ord slutar med samma ljud som (.+)\?$/u)?.[1];
   expect(nextCue).toBeTruthy();expect(deck[1][0]).not.toBe(question);
-  expect(speakText).toHaveBeenLastCalledWith(nextCue,'sv');
+  expect(speakText).toHaveBeenLastCalledWith(nextCue,'sv',{exerciseId:expect.stringMatching(/^sound-play:sv:/)});
   expect(view.container.querySelector('[data-sound-play]')).toHaveAttribute('data-round-index','1');
   expect(positions(view.container)).toEqual(deck[1][2].map(soundPlayText));
 });
@@ -72,7 +72,7 @@ it('resets a progressed same-mode session when the language changes', async () =
   await flush();
   view.rerender(<SwedishSoundPlay language="en" trainingMode="rhyme"/>);
   expect(view.container.querySelector('[data-sound-play]')).toHaveAttribute('data-round-index','0');
-  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining('What rhymes with?'),'en');
+  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining('What rhymes with?'),'en',{exerciseId:expect.stringMatching(/^sound-play:en:/)});
   expect(screen.getByRole('button', {name:'Next game'})).toBeEnabled();
   expect(cancelSpeech).toHaveBeenCalled();
 });

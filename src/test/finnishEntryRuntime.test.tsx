@@ -16,7 +16,9 @@ it('enters the Finnish course through the ordinary category and selects explicit
   fireEvent.click(screen.getByRole('button',{name:'Äänekäs kettu'}));
   expect(screen.getByRole('heading',{name:'Mitä kuulet?'})).toBeTruthy();
   expect(screen.getByRole('button',{name:'Valitse harjoitus'}).textContent).toContain('Vaiheittain');
-  expect(speakText).toHaveBeenCalledWith('Mitä kuulet? Kuuntele ja valitse kuva.','fi');
+  expect(speakText).toHaveBeenCalledWith('Mitä kuulet? Kuuntele ja valitse kuva.','fi', {
+    exerciseId: expect.stringMatching(/^sound-play:fi:.*:instruction$/),
+  });
   fireEvent.click(screen.getByRole('button',{name:'Valitse harjoitus'}));
   fireEvent.click(await screen.findByRole('button',{name:/Taputa tavut/}));
   expect(screen.getByRole('heading',{name:'Napauta kerran tavua kohti'})).toBeTruthy();

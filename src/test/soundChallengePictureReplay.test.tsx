@@ -44,7 +44,9 @@ describe("Bornholmslek: on-demand challenge picture replay", () => {
         expect(queryByText(challengeAudioStatus(language, mode, soundChallengeVoiceCopy[language].failed))).not.toBeNull()
       );
       expect(speakText).toHaveBeenCalledTimes(1);
-      expect(speakText).toHaveBeenCalledWith(expect.any(String), language);
+      expect(speakText).toHaveBeenCalledWith(expect.any(String), language, {
+        exerciseId: expect.stringMatching(/^sound-play:/),
+      });
     });
     it(`${language}/${mode}: rejects picture speech while muted and explains why`, () => {
       const { getByRole, queryByText } = render(

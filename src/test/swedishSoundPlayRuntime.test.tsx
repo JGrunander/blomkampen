@@ -54,7 +54,9 @@ it("lets a child hear a whole sentence, count, retry and move to the next one", 
   expect(screen.queryByText("Hunden sover.")).toBeNull();
   expect(speakText).toHaveBeenCalledTimes(1);
   hear("sv","sentence");
-  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Hunden sover."), "sv");
+  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Hunden sover."), "sv", {
+    exerciseId: expect.stringMatching(/^sound-play:sv:/),
+  });
   const tap = () => fireEvent.click(screen.getByRole("button", { name: /Tryck här/ }));
   const check = () => fireEvent.click(screen.getByRole("button", { name: "Kolla svaret" }));
   tap(); check();
@@ -64,7 +66,9 @@ it("lets a child hear a whole sentence, count, retry and move to the next one", 
   tap(); tap(); check();
   expect(screen.getByText("Rätt!")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
-  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Jag ser dig"), "sv");
+  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Jag ser dig"), "sv", {
+    exerciseId: expect.stringMatching(/^sound-play:sv:/),
+  });
   expect(screen.getByText("0 gånger")).toBeTruthy();
 });
 

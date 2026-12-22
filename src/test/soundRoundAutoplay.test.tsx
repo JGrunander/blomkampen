@@ -19,16 +19,20 @@ let clips:string[];
 beforeEach(()=>{clips=[];vi.mocked(speakText).mockResolvedValue('spoken');vi.mocked(isAudioMuted).mockReturnValue(false);vi.stubGlobal('Audio',class{onerror=null;pause=vi.fn();play=vi.fn().mockResolvedValue(undefined);constructor(src:string){clips.push(src);}});});
 afterEach(()=>{cleanup();vi.clearAllMocks();vi.unstubAllGlobals();});
 function next(language:ContentLanguage='sv'){const name=language==='sv'?'Nästa':localSoundPlay(language)?.ui[3]??(language==='en'?'Next game':'Nästa');const b=screen.getByRole('button',{name:accessibleName=>accessibleName===name});expect(b).toBeEnabled();fireEvent.click(b);}
+function expectInstructionCall(call:unknown,text:string,language:ContentLanguage,round:ReturnType<typeof playableSoundRounds>[number]){
+ expect(call).toEqual([text,language,{exerciseId:`sound-play:${language}:${round[3]?.oralTaskId??'general'}:instruction`}]);
+}
 for(const language of languages)for(const mode of (['rhyme','sentence','syllables','onset','oddOnset','removePart','memory'] as PracticeMode[]).filter(mode=>!(language==='ja'&&mode==='sentence')))it(`${language}/${mode}: starts both rounds automatically, then uses the actual short cue`,async()=>{
  const rounds=playableSoundRounds(language,mode);expect(rounds.length).toBeGreaterThan(1);
  render(<SwedishSoundPlay language={language} trainingMode={mode}/>);
  await waitFor(()=>expect(speakText).toHaveBeenCalledTimes(1));await act(async()=>{});
  const first=vi.mocked(speakText).mock.calls[0];expect(first[1]).toBe(language);expect(first[0].length).toBeGreaterThan(0);
+ expect(first[2]).toEqual({exerciseId:`sound-play:${language}:${rounds[0][3]?.oralTaskId??'general'}:instruction`});
  next(language);await waitFor(()=>expect(speakText).toHaveBeenCalledTimes(2));
  const brief=shortSoundPrompt(rounds[1],language)??rounds[1][0];
  const question=questionForSoundRound(language,rounds[1],mode);
  const changedQuestion=question!==questionForSoundRound(language,rounds[0],mode);
- expect(vi.mocked(speakText).mock.calls[1]).toEqual([changedQuestion&&question!==brief?question+' … '+brief:brief,language]);
+ expectInstructionCall(vi.mocked(speakText).mock.calls[1],changedQuestion&&question!==brief?question+' … '+brief:brief,language,rounds[1]);
 });
 for(const language of languages)it(language+': automatically introduces recorded sounds only once',async()=>{
  render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
@@ -65,7 +69,7 @@ for (const mode of ['rhyme','syllables','sentence'] as const) it(mode+': does no
  expect(speakText).toHaveBeenCalledTimes(1);
  next();
  await waitFor(()=>expect(speakText).toHaveBeenCalledTimes(2));
- expect(vi.mocked(speakText).mock.calls[1]).toEqual([shortSoundPrompt(rounds[1],'sv')??rounds[1][0],'sv']);
+ expectInstructionCall(vi.mocked(speakText).mock.calls[1],shortSoundPrompt(rounds[1],'sv')??rounds[1][0],'sv',rounds[1]);
 });
 it('does not repeat a recorded-sound instruction or start an old clip after quick Next',async()=>{
  let finish:(result:'spoken')=>void=()=>{};
@@ -96,7 +100,7 @@ it('keeps introductions separate for languages and reintroduces on return',async
  expect(finnishFirst?.[1]).toBe('fi');
  expect(finnishFirst?.[0]).not.toBe(shortSoundPrompt(playableSoundRounds('fi','rhyme')[0],'fi'));
  view.rerender(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
- expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([swedishFirst,'sv']);
+ expectInstructionCall(vi.mocked(speakText).mock.calls.at(-1),swedishFirst!,'sv',playableSoundRounds('sv','rhyme')[0]);
 });
 it('does not consume an introduction cancelled by mute',async()=>{
  vi.mocked(speakText).mockImplementationOnce(()=>new Promise(()=>{}));
@@ -113,7 +117,7 @@ it('ignores a late failure of an introduction after the child has advanced',asyn
  render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);
  next();await act(async()=>finish('error'));
  expect(screen.queryByText(/Frågan kunde inte läsas upp/)).toBeNull();
- expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([shortSoundPrompt(rounds[1],'sv'),'sv']);
+ expectInstructionCall(vi.mocked(speakText).mock.calls.at(-1),shortSoundPrompt(rounds[1],'sv')!,'sv',rounds[1]);
 });
 
 for(const language of languages)it(language+': manual Hör replays the full instruction, while Next remains short',async()=>{
@@ -121,9 +125,9 @@ for(const language of languages)it(language+': manual Hör replays the full inst
  render(<SwedishSoundPlay language={language} trainingMode="rhyme"/>);
  await act(async()=>{});next(language);await act(async()=>{});
  const cue=shortSoundPrompt(rounds[1],language);
- expect(cue).toBeTruthy();expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([cue,language]);
+ expect(cue).toBeTruthy();expectInstructionCall(vi.mocked(speakText).mock.calls.at(-1),cue!,language,rounds[1]);
  fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound(language,rounds[1],'rhyme')}));await act(async()=>{});
- expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([questionForSoundRound(language,rounds[1],'rhyme')+' … '+cue,language]);
+ expectInstructionCall(vi.mocked(speakText).mock.calls.at(-1),questionForSoundRound(language,rounds[1],'rhyme')+' … '+cue,language,rounds[1]);
 });
 it('uses only selected category decks and keeps consecutive tasks short',async()=>{
  const selection=[{mode:'rhyme' as const},{mode:'onset' as const}];
@@ -132,7 +136,7 @@ it('uses only selected category decks and keeps consecutive tasks short',async()
  expect(view.container.querySelector('[data-sound-play]')).toHaveAttribute('data-round-count',String(rhymes.length+onsets.length));
  expect(screen.getByRole('heading',{name:questionForSoundRound('sv',rhymes[0],'all')})).toBeVisible();
  next();await act(async()=>{});
- expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([shortSoundPrompt(rhymes[1],'sv'),'sv']);
+ expectInstructionCall(vi.mocked(speakText).mock.calls.at(-1),shortSoundPrompt(rhymes[1],'sv')!,'sv',rhymes[1]);
 });
 
 it('introduces A, uses a short cue within A, introduces B, and reintroduces A in a mixed deck',async()=>{
@@ -145,6 +149,6 @@ it('introduces A, uses a short cue within A, introduces B, and reintroduces A in
   if(i>0){next();await act(async()=>{});}
   const cue=shortSoundPrompt(deck[i],'sv');expect(cue).toBeTruthy();
   const full=questionForSoundRound('sv',deck[i],'all')+' … '+cue;
-  expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([i===1?cue:full,'sv']);
+  expectInstructionCall(vi.mocked(speakText).mock.calls.at(-1),i===1?cue!:full,'sv',deck[i]);
  }
 });

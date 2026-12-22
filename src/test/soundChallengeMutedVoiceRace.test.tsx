@@ -42,7 +42,9 @@ describe("Bornholmslek: a late question-voice result must not outlive mute", () 
       );
       fireEvent.click(getByRole("button", { name: challengeReplayName(language, trainingMode) }));
       expect(speakText).toHaveBeenCalledTimes(1);
-      expect(speakText).toHaveBeenCalledWith(expect.any(String), language);
+      expect(speakText).toHaveBeenCalledWith(expect.any(String), language, {
+        exerciseId: expect.stringMatching(/^sound-play:/),
+      });
       // The shared mute flag can change before the custom event reaches this component.
       vi.mocked(isAudioMuted).mockReturnValue(true);
       await act(async () => { finish("unavailable"); await Promise.resolve(); });

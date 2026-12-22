@@ -208,6 +208,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -228,7 +230,7 @@ jobs:
         run: node --test scripts/commit-activity.test.cjs
 
       - name: Test central publication contracts (read-only fixtures)
-        run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs
+        run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs scripts/central-audio-adoption.test.cjs scripts/central-audio-production.test.cjs scripts/audio-publication-manifest.test.cjs scripts/audio-qa-selection.test.cjs
 
       - name: Install dependencies
         run: npm ci
@@ -274,6 +276,30 @@ jobs:
       - name: Install Chromium for end-to-end tests
         if: needs.risk-classification.outputs.scope != 'native-clues'
         run: npx playwright install --with-deps chromium
+
+      - name: Verify actual approved audio playback in the game
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'material-intake/asset-intake-')
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$QA_AUDIO_CANDIDATE"
+          test "$(git rev-parse "$QA_AUDIO_CANDIDATE^1")" = "$QA_AUDIO_BASE"
+          test "$(git rev-parse "$QA_AUDIO_CANDIDATE^2")" = "$PR_HEAD"
+          test "$(git rev-parse "$PR_HEAD^1")" = "$QA_AUDIO_BASE"
+          test "$(git rev-parse "$QA_AUDIO_CANDIDATE^{tree}")" = "$(git rev-parse "$PR_HEAD^{tree}")"
+          npx playwright test e2e/materialAudioPlayback.spec.ts
+        env:
+          E2E_PRODUCTION: '1'
+          QA_AUDIO_BASE: ${{ needs.risk-classification.outputs.base }}
+          QA_AUDIO_CANDIDATE: ${{ needs.risk-classification.outputs.candidate }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Preserve exact game audio playback report
+        if: always() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'material-intake/asset-intake-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: blomkampen-audio-game-playback-${{ github.event.pull_request.head.sha }}
+          path: test-results/audio-game-playback.json
+          if-no-files-found: error
 
       - name: Verify picture label typography on production routes
         if: needs.risk-classification.outputs.scope == 'picture-label-css'
@@ -461,6 +487,8 @@ jobs:
       E2E_PRODUCTION: '1'
       QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}
       QA_IMPACT_PLAN: ${{ needs.risk-classification.outputs.plan }}
+      QA_AUDIO_BASE: ${{ needs.risk-classification.outputs.base }}
+      QA_AUDIO_CANDIDATE: ${{ needs.risk-classification.outputs.candidate }}
       QA_SHARD_COUNT: ${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'source-intake' || needs.risk-classification.outputs.scope == 'picture-label-css') && '1' || '4' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -472,6 +500,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4

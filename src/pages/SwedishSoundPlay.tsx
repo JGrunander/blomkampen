@@ -57,6 +57,20 @@ const audioClips = import.meta.glob<string>("/src/assets/bornholmslek/ljud/*.mp3
   eager: true, import: "default", query: "?url",
 });
 const stormClips = import.meta.glob<string>("/src/assets/bornholmslek/ljud/*.wav", {eager: true, import: "default", query: "?url"});
+type ApprovedEffectManifest = {
+  schemaVersion: number;
+  id: string;
+  kind: string;
+  scope: string;
+  target: string;
+  sha256: string;
+  producer: string;
+  exerciseId: string;
+  sourceManifestSha256: string;
+};
+const approvedEffectManifests = import.meta.glob<ApprovedEffectManifest>(
+  "/src/assets/bornholmslek/ljud/*.mp3.manifest.json", {eager: true, import: "default"},
+);
 const pictureIndices = new Map(listeningPictures.map(([name], index) => [name, index]));
 const sheets = import.meta.glob<string>("/src/assets/bornholmslek/bilder-*.webp", {
   eager: true, import: "default", query: "?url",
@@ -73,6 +87,35 @@ const pictureSegmenter = PictureSegmenterConstructor
   ? new PictureSegmenterConstructor(undefined, { granularity: "grapheme" })
   : null;
 
+function objectSoundClip(name: string): HTMLAudioElement | undefined | null {
+  const audioPath = `/src/assets/bornholmslek/ljud/${name}.mp3`;
+  const url = audioClips[audioPath];
+  if (!url) return undefined;
+  const manifest = approvedEffectManifests[`${audioPath}.manifest.json`];
+  if (manifest && (manifest.schemaVersion !== 1 || manifest.kind !== "effects" ||
+      manifest.id !== name || manifest.scope !== "shared" ||
+      manifest.target !== `src/assets/bornholmslek/ljud/${name}.mp3` ||
+      manifest.producer !== "ElevenLabs" ||
+      manifest.exerciseId !== `sound-play:object:${name}` ||
+      !/^[a-f0-9]{64}$/.test(manifest.sha256) ||
+      !/^[a-f0-9]{64}$/.test(manifest.sourceManifestSha256))) return null;
+  const clip = new Audio(url);
+  if (clip.dataset) {
+    clip.dataset.audioAssetId = name;
+    clip.dataset.audioExerciseId = `sound-play:object:${name}`;
+    if (manifest) clip.dataset.audioSha256 = manifest.sha256;
+  }
+  if (manifest) {
+    clip.onplaying = () => window.dispatchEvent(new CustomEvent("blomkampen:approved-audio-playing", {
+      detail: {assetId: name, exerciseId: manifest.exerciseId, sha256: manifest.sha256, src: clip.currentSrc},
+    }));
+    clip.onended = () => window.dispatchEvent(new CustomEvent("blomkampen:approved-audio-played", {
+      detail: {assetId: name, exerciseId: manifest.exerciseId, sha256: manifest.sha256, src: clip.currentSrc},
+    }));
+  }
+  return clip;
+}
+
 function ObjectSoundPicture({ language, word }: { language: ContentLanguage; word: string }) {
   const sound = objectSound(language, word);
   const illustration = sound && soundPlayIllustration(sound.clip);
@@ -84,7 +127,7 @@ function ObjectSoundPicture({ language, word }: { language: ContentLanguage; wor
 function SoundPictureGlyph({ picture }: { picture?: string }) {
   const count = Math.max(1, pictureSegmenter
     ? Array.from(pictureSegmenter.segment(picture ?? "")).length
-    : Array.from((picture ?? "").replace(/[\p{Mark}\u200d\u{1f3fb}-\u{1f3ff}]/gu, "")).length);
+    : Array.from((picture ?? "").replace(/[\p{Mark}\u200d]|[\u{1f3fb}-\u{1f3ff}]/gu, "")).length);
   // Preserve the approved single-glyph size. Multi-glyph motifs must fit on
   // one row in the same square, with a little room for emoji font bearings.
   return <span aria-hidden="true" data-sound-picture-glyph-count={count}
@@ -281,10 +324,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       setAudioIssue(objectSoundCopy[language].muted);
       return;
     }
-    const url = audioClips[`/src/assets/bornholmslek/ljud/${name}.mp3`]
-      ?? stormClips[`/src/assets/bornholmslek/ljud/${name}.wav`];
-    if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
-    const clip = new Audio(url);
+    const approvedClip = objectSoundClip(name);
+    if (approvedClip === null) { setAudioIssue(objectSoundCopy[language].error); return; }
+    const clip = approvedClip ?? (() => {
+      const url = stormClips[`/src/assets/bornholmslek/ljud/${name}.wav`];
+      return url ? new Audio(url) : undefined;
+    })();
+    if (!clip) { setAudioIssue(objectSoundCopy[language].error); return; }
     audio.current = clip;
     const generation = playbackGeneration.current;
     const failed = () => {
@@ -324,10 +370,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const generation = playbackGeneration.current;
       const startClip = () => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
-        const url = audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]
-          ?? stormClips[`/src/assets/bornholmslek/ljud/${activity.clip}.wav`];
-        if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
-        const clip = new Audio(url);
+        const approvedClip = objectSoundClip(activity.clip);
+        if (approvedClip === null) { setAudioIssue(objectSoundCopy[language].error); return; }
+        const clip = approvedClip ?? (() => {
+          const url = stormClips[`/src/assets/bornholmslek/ljud/${activity.clip}.wav`];
+          return url ? new Audio(url) : undefined;
+        })();
+        if (!clip) { setAudioIssue(objectSoundCopy[language].error); return; }
         audio.current = clip;
         const onError = () => {
           // Audio.play() may reject after global mute, before its event arrives.
@@ -339,7 +388,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       };
       if(!firstInstruction){startClip();return;}
       pendingIntroduction.current = categoryKey;
-      void Promise.resolve(speakText(question, language)).then(result => {
+      void Promise.resolve(speakText(question, language, {
+        exerciseId: `sound-play:${language}:object:${activity.clip}:instruction`,
+      })).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         pendingIntroduction.current = null;
         if (result === "cancelled") return;
@@ -375,7 +426,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const cue = reviewedCount ? item[0] : syllableParts ?? brief ?? spokenQuestion;
       const spoken = firstInstruction && question !== cue ? question + " … " + cue : cue;
       if (firstInstruction) pendingIntroduction.current = categoryKey;
-      void Promise.resolve(speakText(spoken,language)).then(result => {
+      void Promise.resolve(speakText(spoken,language, {
+        exerciseId: `sound-play:${language}:${activity?.oralTaskId ?? 'general'}:instruction`,
+      })).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (firstInstruction) {
           pendingIntroduction.current = null;
@@ -409,12 +462,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }, [sessionKey]);
 
 
-  function say(text: string) {
+  function say(text: string, exerciseId = `sound-play:${language}:general:replay`) {
     stopPlayback();
     // In the two oral challenges, picture-by-picture replay needs the same
     // visible voice-error feedback as the main Hör/Listen control.
     if (!challenge) {
-      if (!muted && !isAudioMuted()) void speakText(text, language);
+      if (!muted && !isAudioMuted()) void speakText(text, language, {exerciseId});
       return;
     }
     setAudioIssue("");
@@ -423,7 +476,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       return;
     }
     const generation = playbackGeneration.current;
-    void Promise.resolve(speakText(text, language)).then(result => {
+    void Promise.resolve(speakText(text, language, {exerciseId})).then(result => {
       // A later picture, Hör, mute or Nästa must never revive an old error.
       if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
       if (result === "unavailable" || result === "error") setAudioIssue(challengeVoice.failed);
@@ -700,7 +753,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </>}
           </p>
         </div>
-        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}
+        <button type="button" aria-label={replayLabel} title={replayLabel}
+          data-audio-exercise-id={activity?.clip
+            ? `sound-play:${language}:object:${activity.clip}:instruction`
+            : `sound-play:${language}:${activity?.oralTaskId ?? 'general'}:instruction`}
+          onClick={() => playRound(round, true)}
           className="flex min-h-[var(--hear-height)] self-stretch items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
@@ -764,7 +821,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </span>
             {(!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>
-          {(!adaptiveBlend||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
+          {(!adaptiveBlend||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} data-audio-exercise-id={environmental ? `sound-play:object:${objectSound(language, word)?.clip ?? ''}` : `sound-play:${language}:${activity?.oralTaskId ?? 'general'}:answer`}          onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word), `sound-play:${language}:${activity?.oralTaskId ?? 'general'}:answer`); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>}
           </div>)}</div>}

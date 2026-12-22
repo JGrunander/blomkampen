@@ -32,7 +32,10 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
     let active = true;
     // Let the final key sound finish, then pronounce the answer before feedback.
     const timer = window.setTimeout(() => {
-      void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 })
+      void speakText(word, speechLanguage, {
+        rate: 0.8, pitch: 1, volume: 1,
+        exerciseId: `word:${speechLanguage}:${word.normalize('NFC').toLowerCase()}`,
+      })
         .catch(() => undefined)
         .then((result) => {
           if (!active || result === "cancelled") return;
@@ -166,7 +169,11 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             </div></Dialog.Description>
             <Button
               variant="outline"
-              onClick={onReplayWord ?? (() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); })}
+              data-audio-exercise-id={`word:${speechLanguage}:${word.normalize('NFC').toLowerCase()}`}
+              onClick={onReplayWord ?? (() => { resetSoundState(); void speakText(word, speechLanguage, {
+                rate: 0.8, pitch: 1, volume: 1,
+                exerciseId: `word:${speechLanguage}:${word.normalize('NFC').toLowerCase()}`,
+              }); })}
               className={`${actionButtonClass} border-sky-500 bg-sky-100 hover:bg-sky-200 hover:text-sky-950 focus-visible:ring-sky-600`}
             >
               <Volume2 aria-hidden="true" className="shrink-0" strokeWidth={3} />

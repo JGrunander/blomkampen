@@ -2,6 +2,8 @@
 
 const { readFile } = require('node:fs/promises');
 const { createHash } = require('node:crypto');
+const { isDeepStrictEqual } = require('node:util');
+const audioPublication = require('./audio-publication-manifest.cjs');
 
 const repository = 'JGrunander/blomkampen';
 const publicWebbtest = 'JGrunander/blomkampen-webbtest';
@@ -31,10 +33,20 @@ function imagePullIdentity(pull, item, repo = repository) {
     pull.base?.repo?.full_name === repo && pull.base.ref === 'main' && sha(pull.base.sha);
 }
 
+function audioPullIdentity(pull, item, repo = repository) {
+  return /^asset-intake-[a-f0-9]{32}$/.test(item?.id || '') &&
+    Number.isSafeInteger(item.pr) && item.pr > 0 && pull?.number === item.pr &&
+    pull.state === 'open' && pull.merged !== true &&
+    pull.head?.ref === 'material-intake/' + item.id &&
+    pull.head.repo?.full_name === repo && pull.head.sha === item.head && sha(item.head) &&
+    pull.base?.repo?.full_name === repo && pull.base.ref === 'main' && sha(pull.base.sha);
+}
+
 function validProductionReceipt(item) {
   const receipt = item.production;
   if (receipt?.kind === 'image-browser-production') return require('./central-image-production.cjs').validImageReceipt(item);
   if (receipt?.kind === 'general-browser-production') return require('./central-general-production.cjs').validGeneralReceipt(item);
+  if (receipt?.kind === 'audio-game-production') return require('./central-audio-production.cjs').validAudioReceipt(item);
   if (receipt?.kind === 'historical-dela-production') return require('./central-historical-dela.cjs').validHistoricalDela(item);
   if (receipt?.pr !== item.pr || receipt.head !== item.head || !sha(receipt.merge) ||
     receipt.servedBefore !== receipt.merge || receipt.servedAfter !== receipt.merge ||
@@ -79,6 +91,42 @@ function nextPackage(queue) {
       'Unsupported package integration manifest');
     demand(['awaiting_qa','queued','awaiting_live','published'].includes(item.state), 'Invalid release state');
     demand(Array.isArray(item.contentIds) && item.contentIds.length, 'Package needs stable content IDs');
+    const audio = (item.materialEvidence ?? []).filter(row => row.kind === 'speech' || row.kind === 'effects');
+    if (audio.length) {
+      demand(item.integrationManifest?.kind === 'file-delta' &&
+        Array.isArray(item.integrationManifest.files) && item.integrationManifest.files.length === audio.length * 2 &&
+        item.contentIds.length === audio.length && Array.isArray(item.sourceEvidence) &&
+        item.sourceEvidence.length === audio.length, 'Audio package manifest is incomplete');
+      const audioIds = new Set(), targets = new Set();
+      for (const [index, material] of audio.entries()) {
+        const { id, kind, scope, target, sha256, audioMetadata } = material;
+        const contentId = [kind, scope, id].join(':');
+        demand(typeof id === 'string' && /^[a-z0-9][a-z0-9_-]{0,99}$/.test(id) &&
+          /^[a-f0-9]{64}$/.test(sha256) && audioMetadata?.id === id &&
+          audioMetadata.kind === kind && audioMetadata.scope === scope &&
+          audioMetadata.target === target && audioMetadata.sha256 === sha256 &&
+          /^[a-f0-9]{64}$/.test(audioMetadata.sourceManifestSha256) &&
+          !audioIds.has(id) && !targets.has(target) && item.contentIds[index] === contentId,
+        'Invalid audio package identity');
+        let verified;
+        try {
+          verified = audioPublication.validateAudioAsset({
+            ...audioMetadata, deliveryAllowed: true, deliveryMode: 'public-game-asset',
+            state: 'ready', qa: { passed: true },
+          });
+        } catch { verified = null; }
+        demand(verified && isDeepStrictEqual(verified, audioMetadata),
+          'Invalid audio production metadata');
+        const file = item.integrationManifest.files[index * 2];
+        const sidecar = item.integrationManifest.files[index * 2 + 1];
+        demand(file?.path === target && sidecar?.path === target + '.manifest.json' &&
+          (file.before === null || sha(file.before)) && sha(file.after) &&
+          (sidecar.before === null || sha(sidecar.before)) && sha(sidecar.after),
+        'Invalid audio file delta');
+        audioIds.add(id);
+        targets.add(target);
+      }
+    }
     for (const id of item.contentIds) {
       demand(typeof id === 'string' && id, 'Duplicate or invalid content ID');
       const previous = content.get(id);
@@ -88,7 +136,7 @@ function nextPackage(queue) {
       const file = image && item.integrationManifest?.kind === 'file-delta' &&
         item.integrationManifest.files?.find?.(entry => entry.path === image.target);
       const hashes = imageHashes.get(id) ?? new Set();
-      demand(!previous || (previous.item.state === 'published' && previous.file && file &&
+      demand(!previous || (image && previous.item.state === 'published' && previous.file && file &&
         previous.file.path === file.path && sha(file.before) && sha(file.after) &&
         file.before === previous.file.after && file.after !== file.before && !hashes.has(image.sha256)),
       'Duplicate or invalid content ID');
@@ -287,8 +335,9 @@ function verifyPriorityEvidence(item, { run, jobs, followUp, baseReport, candida
     requireStep(gate[0],'Require selected browser shards and unit regression to succeed');
     const shards = browserJobs.filter(j=>j.name!=='full-browser');
     const total = shards.length;
-    const imageIntegration = item.materialEvidence?.some(row=>row.kind==='images');
-    demand(total===4 || (total===1 && !imageIntegration),'Incomplete or under-scoped browser matrix');
+    const assetIntegration = item.materialEvidence?.some(row=>
+      row.kind==='images' || row.kind==='speech' || row.kind==='effects');
+    demand(total===4 || (total===1 && !assetIntegration),'Incomplete or under-scoped browser matrix');
     const names = new Set(shards.map(j=>j.name));
     demand(names.size===total,'Duplicate browser shard');
     demand(artifacts?.total_count===artifacts?.artifacts?.length && Array.isArray(artifacts?.artifacts),
@@ -444,8 +493,14 @@ async function treeFor(revision, get) {
   return tree;
 }
 
-async function rehearseFilePackage(waiting, main, get, packages = [waiting]) {
+async function rehearseFilePackage(waiting, main, get, packages = [waiting], readPrivate) {
   try {
+    if(waiting.evidence?.autoAudioQa===true) {
+      const pull=await get('/pulls/'+waiting.pr);
+      return await require('./central-audio-promotion.cjs').verifiedQueuedAudio({
+        read:get, readPrivate, item:waiting, main, pull, packages, repository,
+      });
+    }
     if(waiting.evidence?.autoImageQa===true) {
       const pull=await get('/pulls/'+waiting.pr);
       return await require('./central-image-promotion.cjs').verifiedQueuedImage({read:get,item:waiting,main,pull,packages,repository});
@@ -480,18 +535,20 @@ async function rehearseFilePackage(waiting, main, get, packages = [waiting]) {
   }
 }
 
-function rehearseSuccessor(queue, active, main, get) {
+function rehearseSuccessor(queue, active, main, get, readPrivate) {
   const waiting = queue.packages[queue.packages.indexOf(active) + 1];
   if (waiting?.state === 'awaiting_qa' && waiting.integrationManifest?.kind === 'file-delta' &&
-    waiting.dependsOn?.includes(active.id)) return rehearseFilePackage(waiting,main,get,queue.packages);
+    waiting.dependsOn?.includes(active.id)) return rehearseFilePackage(waiting,main,get,queue.packages,readPrivate);
 }
 
 function planFileMerge(queue, { main, live, pr, verified, selectedItem }) {
   const item = selectedItem ?? nextPackage(queue);
   demand(queue.packages.includes(item), 'Selected package is not in the release queue');
   const autoImage = item?.evidence?.autoImageQa === true;
+  const autoAudio = item?.evidence?.autoAudioQa === true;
   demand(['file-delta','general-package'].includes(item?.integrationManifest?.kind) &&
     item.base === main && (autoImage ? imagePullIdentity(pr,item) :
+      autoAudio ? audioPullIdentity(pr,item) :
       pr.base?.ref === 'main' && pr.base.sha === main) &&
     pr.state === 'open' && pr.number === item.pr && pr.head?.sha === item.head,
     'Cannot plan merge for a different queue item, base, or head');
@@ -506,7 +563,9 @@ function planFileMerge(queue, { main, live, pr, verified, selectedItem }) {
   }
   const qaConfirmed = verified?.state === 'waiting-package-qa-confirmed' &&
     verified.pr === item.pr && verified.head === item.head && verified.base === item.base &&
-    (!autoImage || verified.exactImageBase === true && verified.priorityVerified === true);
+    (!autoImage || verified.exactImageBase === true && verified.priorityVerified === true) &&
+    (!autoAudio || verified.exactAudioBase === true && verified.priorityVerified === true &&
+      verified.audioPlaybackVerified === true);
   if (!qaConfirmed) blockers.push('exact-qa-unconfirmed');
   return {
     state:'merge-plan-read-only', canWriteMain:false, blockers,
@@ -542,7 +601,7 @@ function evaluate(queue, evidence) {
   return { ...result, state: 'qa-ready-dry-run', contentCount: item.contentIds.length, manifestCount, main, live, ...(priorityVerified && {priorityVerified:true}) };
 }
 
-async function run({ eventPath, repo, token }) {
+async function run({ eventPath, repo, token, audioToken }) {
   const event = JSON.parse(await readFile(eventPath, 'utf8'));
   demand(repo === repository && event.repository?.full_name === repository && token, 'Invalid Actions repository context');
   async function get(endpoint, target = repository) {
@@ -553,6 +612,15 @@ async function run({ eventPath, repo, token }) {
       signal: AbortSignal.timeout(20000),
     });
     demand(response.ok, 'GitHub read failed: '+endpoint+' ('+response.status+')');
+    return response.json();
+  }
+  async function getPrivate(endpoint) {
+    demand(audioToken, 'Private audio source identity unavailable; audio publication is blocked');
+    const response = await fetch('https://api.github.com/repos/JGrunander/blomkampen-audio'+endpoint,{
+      headers:{authorization:'Bearer '+audioToken,accept:'application/vnd.github+json'},
+      signal:AbortSignal.timeout(20000),
+    });
+    demand(response.ok,'Private audio source read failed ('+response.status+'); audio publication is blocked');
     return response.json();
   }
   const note = await get('/issues/comments/'+queueComment);
@@ -589,7 +657,7 @@ async function run({ eventPath, repo, token }) {
         skippedPackages.push({id:candidate.id,pr:candidate.pr,state:'rebase-blocked',reason:'stale-queue-base'});
         continue;
       }
-      const qa = await rehearseFilePackage(candidate,main,get,queue.packages);
+      const qa = await rehearseFilePackage(candidate,main,get,queue.packages,getPrivate);
       if (qa.state !== 'waiting-package-qa-confirmed') {
         skippedPackages.push({id:candidate.id,pr:candidate.pr,state:'publication-blocked',
           reason:qa.reason ?? qa.state ?? 'exact-qa-unconfirmed'});
@@ -638,7 +706,7 @@ async function run({ eventPath, repo, token }) {
       get('/git/commits/'+pr.merge_commit_sha), get('/git/commits/'+item.head), readLive(),
     ]);
     const result = evaluate(queue, { main, pr, mergeCommit, candidateCommit, live });
-    const followUpPromise = rehearseSuccessor(queue,item,main,get);
+    const followUpPromise = rehearseSuccessor(queue,item,main,get,getPrivate);
     let productionProof;
     const trial = item.observedProduction?.publicSuiteFix;
     if (result.state === 'ready-for-production-probes' && trial && item.integrationManifest?.kind === 'launch-clue-revisions') {
@@ -670,7 +738,7 @@ async function run({ eventPath, repo, token }) {
       return confirmUnchanged({id:item.id,head:item.head,base:item.base,main,rebase});
     }
     const [verified,live] = await Promise.all([
-      verifiedForSelected ?? rehearseFilePackage(item,main,get,queue.packages),readLive(),
+      verifiedForSelected ?? rehearseFilePackage(item,main,get,queue.packages,getPrivate),readLive(),
     ]);
     return confirmUnchanged({ id: item.id, pr: item.pr, head: item.head, base: item.base, main, live,
       qa:verified, publication:planFileMerge(queue,{main,live,pr,verified,selectedItem:item}) });
@@ -699,4 +767,4 @@ if (require.main === module) {
 }
 module.exports = { run, nextPackage, verifyMergedIdentity, observeMergedPackage, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge,
   independentlyQueuedPackages, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser,
-  verifyPriorityEvidence, imagePullIdentity };
+  verifyPriorityEvidence, imagePullIdentity, audioPullIdentity };
