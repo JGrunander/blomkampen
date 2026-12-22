@@ -1334,6 +1334,111 @@
       "scope": "Editorial semantic naming risk assessment from exact existing glyph labels and stored source rows; no actual visual or audio test, no native approval, no claimed media gap, no new content delta, no new canonical field mapping. Preserve all earlier data and changes:[]; review existing Work assets/approved mapping before any media request. Candidate PR metadata 398, 31 targeted file lists screened in this pass; pagination of very large file lists and historical/private-media inventory not exhaustive.",
       "next": "Work visual assessment against existing approved image assets; native sr-RS verification of target labels and spoken prompt. Existing 027–083 remain held until approved typed recipient and stable IDs; no 084 on positional guess.",
       "activationApproved": false
+    },
+    "pictureNamingReview20261222_2246": {
+      "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+      "priorManifestHead": "ec640ac95cbeee165b2461b2d432f2a64042b99d",
+      "priorManifestBlob": "515767b8e07117b075ffde3408f7383fe508b7eb",
+      "sourceFiles": [
+        {
+          "path": "src/content/soundPlay/sr.json",
+          "blob": "865456f3029b001d6cede7714f2d9846153c9565"
+        },
+        {
+          "path": "src/content/serbianOralChallenges.ts",
+          "blob": "255b6c1a08f3331645b7aa72a13d530627801155"
+        }
+      ],
+      "reviewedNamedRefs": 13,
+      "reviewedDraftRows": 57,
+      "dependencyBlobMatches": 12,
+      "findings": [
+        {
+          "word": "рак",
+          "key": "🦀",
+          "alternate": "краба /k/",
+          "reason": "Crab may be called краба, not рак (/r/). Both paired /r/ rows would acquire three distinct onsets.",
+          "reference": "https://srpskipravopis.com/rec/kraba",
+          "occurrences": [
+            {
+              "id": "sr-odd-onset-034",
+              "row": [
+                "риба",
+                "рак",
+                "вук",
+                "r",
+                "v"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1646",
+              "head": "6dc2923f78d9ea3ad475dfac5dca4d8ebcacbc47",
+              "blob": "35f4936a2f1cec44855d5eecb187ced7f2b204f2"
+            },
+            {
+              "id": "sr-odd-onset-048",
+              "row": [
+                "рука",
+                "рак",
+                "сир",
+                "r",
+                "s"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2246",
+              "head": "9a1a3acdc60c0a4912c4b3453a1d8c6dc4536a24",
+              "blob": "eda26fbff74908e86758b265baa2444fd99ee547"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not native or visual acceptance; no media order"
+        },
+        {
+          "word": "во",
+          "key": "🐂",
+          "alternate": "бик /b/ or говече /g/",
+          "reason": "A generic bovine image does not distinguish an ox from a bull. The intended /v/ pair вода–во can break.",
+          "reference": "https://sr.pons.com/prevo%C4%91enje/engleski-srpski/ox",
+          "occurrences": [
+            {
+              "id": "sr-odd-onset-056",
+              "row": [
+                "вода",
+                "во",
+                "мачка",
+                "v",
+                "m"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0246",
+              "head": "c8d26b298606236654daa473999f02355ff7ce41",
+              "blob": "7c043e02fa68f4de0cf88442918e636480a307e8"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not native or visual acceptance; no media order"
+        },
+        {
+          "word": "учитељ",
+          "key": "🧑‍🏫",
+          "alternate": "наставник /n/ or професор /p/",
+          "reason": "A generic teacher symbol may cue another familiar teacher label, so the intended /u/ pair уво–учитељ can break.",
+          "reference": "https://sr.wiktionary.org/wiki/u%C4%8Ditelj",
+          "occurrences": [
+            {
+              "id": "sr-odd-onset-071",
+              "row": [
+                "уво",
+                "учитељ",
+                "риба",
+                "u",
+                "r"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0846",
+              "head": "f0fb7cc247d768287e07afdfbaefd1f68b18ccab",
+              "blob": "657a1498ea2b36d3709a23f95bb071ab80ef95de"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not native or visual acceptance; no media order"
+        }
+      ],
+      "scope": "Editorial naming risk only. Three distinct labels not previously recorded, four draft rows (034,048,056,071); 048/056 already held for other labels, two newly flagged rows. Existing 8 findings preserved (11 distinct labels, 14 distinct rows total). All 13 named sr draft refs re-read; 57 distinct stored provisional IDs, not approved stable runtime IDs; 12 dependency blob matches. 23 targeted open PR changed-filename lists screened; shared loader/picture changes and full historical/private media dedup not exhaustively reviewed. No source changes, no native audio/visual/device/browser QA, no media gap claim. Current source labels verified on exact main; lexical references indicate possible alternate labels, not observed child responses. changes remains empty; no activation or queue entry.",
+      "next": "Work visual assessment against existing approved assets and native sr-RS verification. Keep 027–083 held pending stable typed mapping; no new positional 084. Review remaining independent existing content in next allowed rotation.",
+      "activationApproved": false
     }
   },
   "counts": {
