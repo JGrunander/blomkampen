@@ -1,0 +1,819 @@
+{
+  "packageId": "CLUE-SV-MOSSA-20261222-1516",
+  "type": "clues",
+  "language": "sv",
+  "role": ":16 Huvudspelet",
+  "rotation": "Svenska/Engelska",
+  "scheduledLocal": "2026-12-22T15:16:00+01:00",
+  "activationApproved": false,
+  "status": "hold-F-policy-and-vague-reassessment",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "ref": "drafts/clues/sv/clue-sv-mossa-20261222-1516",
+  "entryId": "legacy.sv.0494",
+  "conceptId": "subject.clothing.winter-hat",
+  "word": "MÖSSA",
+  "acceptedAnswers": [
+    "MÖSSA"
+  ],
+  "level": "easy",
+  "targetRoutes": [
+    "/",
+    "/dela/alla-ord"
+  ],
+  "changes": [
+    {
+      "entryId": "legacy.sv.0494",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Mjuk huvudbonad som värmer när det är kallt.",
+      "next": "Ett mjukt plagg som du har på huvudet för att hålla dig varm."
+    },
+    {
+      "entryId": "legacy.sv.0494",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Före snöleken letar barnet efter något mjukt till hjässan och öronen.",
+      "next": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen."
+    }
+  ],
+  "provenance": {
+    "direct": {
+      "source": "https://github.com/JGrunander/blomkampen/pull/735#issuecomment-7674847222",
+      "existingRef": "fix/sv-mossa-clue-20261213",
+      "head": "b9ddaa2ea9a06c09777a64d309c0d92b9b7a551b",
+      "originalPR": 735,
+      "originalMerged": "ca5e10e063c207b5e96cde3ba67c1578e7a8a215",
+      "note": "Original PR merged but only catalogue/sync correction; old existing-review overlay persisted; historical source correction recovered exactly, not new text or current activation."
+    },
+    "vague": {
+      "source": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+      "historicalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "historicalCatalogueBlob": "35187aa6350705f4424e4453e0ce0a576117ca3b",
+      "oldPairHash": "6ef01a3199578c5476376c74bbdcc9f108f5a8efe105293de75cb59cec4e98d7",
+      "independentReviewOrder": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7674853050",
+      "laterRetain": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "note": "Later review retained 0494; historical vague is a held candidate requiring explicit new editorial choice, not approved for delivery. Earlier direct proposal superseded by #735 and never reused."
+    }
+  },
+  "canonicalPreparation": {
+    "sources": [
+      {
+        "path": "content/source/existing-review/sv.json",
+        "before": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "sha256": "f4cef77f28e481e4be8cb0f1f57ba1b590f4f0cf6f4a7bda9a5d77aad11fbb2a"
+      },
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "before": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "sha256": "78dc7461b74160c39123a582de3a4901dd9c176a18815db8918f4a08def80bb3"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "before": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "sha256": "a13dfc862f21cd0fdab822a777c984758eaff55126737da5b57d17f7cecfa11c"
+      }
+    ],
+    "steps": [
+      {
+        "field": "hint",
+        "state": "prepared-historical-repair-waiting-F-and-exact-PR",
+        "targetPath": "content/source/existing-review/sv.json",
+        "sourceEntryId": "legacy.sv.0494",
+        "beforeBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "afterBlob": "8c7e90e225905ab00af5dffdd4f98274be0a5e89",
+        "sha256": "f8399b4ee0ced42b1e7b35e64e3e156f1f9104f905c9e31b1e0292b351eab6b2",
+        "operation": "replace only existing row hint; verified historical exact blob",
+        "successor": {
+          "targetPath": "content/source/sync-review-successors.json",
+          "beforeBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "preparedAfterBlob": "3ed4fc9cfbf79b69158729a2a7d5b0d5d35ee80e",
+          "row": {
+            "entryId": "legacy.sv.0494",
+            "previous": {
+              "reviewedEntrySignatures": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448",
+              "secondReviewSignatures": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448"
+            },
+            "current": "0dfc47f2cf38dd0f4f77ec4b39c76d223858329693c1f83ca2493dd3bcc7c550",
+            "historicalComparisonSignature": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448",
+            "decision": "Godkänd svensk direktledtråd i #735. Skriv ut vad plagget gör i stället för det svårare ordet huvudbonad."
+          }
+        }
+      },
+      {
+        "field": "vagueHint",
+        "state": "hold-later-retain-7901455312-and-direct-dependency",
+        "targetPath": "content/source/launch-sv-clue-revisions.json",
+        "beforeBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "preparedAfterBlob": "1a21f5ea70189deacf26f6353e2b55a0f6b237fd",
+        "appendOnlyRow": {
+          "entryId": "legacy.sv.0494",
+          "conceptId": "subject.clothing.winter-hat",
+          "displayWord": "MÖSSA",
+          "previous": {
+            "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+            "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+          },
+          "reviewed": {
+            "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+            "vagueHint": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen."
+          }
+        },
+        "requires": "direct source correction or independently verified exact approved direct counterpart, fresh source/policy and explicit editorial approval of vague; never silently change native direct",
+        "conditionalSuccessor": {
+          "targetPath": "content/source/sync-review-successors.json",
+          "previousDirectPreparedBlob": "3ed4fc9cfbf79b69158729a2a7d5b0d5d35ee80e",
+          "combinedPreparedBlob": "25137434fe285cec6108081ab6ffc7b1f6105b92",
+          "row": {
+            "entryId": "legacy.sv.0494",
+            "previous": {
+              "reviewedEntrySignatures": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448",
+              "secondReviewSignatures": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448"
+            },
+            "current": "83ba067b7252b1165d83c4f3172b1ee674d33cebdebe98db9813a34c5ffb5afe",
+            "historicalComparisonSignature": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448",
+            "decision": "Behåll direktledtråden från #735 och för in den separat behandlade vaga ledtråden enligt #731 7671183575/7674853050, först efter exakt godkänd PR."
+          },
+          "operation": "replace exactly the successor for this entry after first repair, or append once if approved together; preserve original baseline signatures"
+        }
+      }
+    ],
+    "note": "No canonical bytes committed. Candidate successors are projected, not authorization. If F uses a different verified typed mapping, rebase/rematerialize from actual current source. Existing raw catalogue and generator already use #735 hint; do not edit built catalogue."
+  },
+  "dedup": {
+    "mainCatalogShards": 18,
+    "mainRawEntries": 16321,
+    "openPRMetadata": 399,
+    "svEnDraftManifests": 38,
+    "checkedCandidateRefs": [
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+        "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d"
+      },
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f"
+      },
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "ref": "8b1fde3",
+        "sha": "7e2f2514d64defd1106506adab6c3682d2f87437"
+      },
+      {
+        "path": "content/source/existing-review/sv.json",
+        "ref": "b09f985",
+        "sha": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+      }
+    ],
+    "originalMossaRef": "b9ddaa2ea9a06c09777a64d309c0d92b9b7a551b",
+    "relatedRetainedIDs": [
+      "legacy.sv.0506",
+      "legacy.sv.0513",
+      "legacy.sv.0515"
+    ],
+    "scope": "Targeted candidate source and historical journal checked; no duplicate named draft. No exhaustive unrelated PR-diff or full built/live bank."
+  },
+  "evidence": {
+    "method": "Node 24.24.0 exact main applyCorrections, applyPublishedClueRevisions, exerciseHint/equivalentEntry and final translation pruning, source blobs and historical pair hash checked. Local raw 10 concept peers and projected Danish-12 HUE row; not full build or Actions.",
+    "historicalDirectSignature": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448",
+    "restoredSignature": "0dfc47f2cf38dd0f4f77ec4b39c76d223858329693c1f83ca2493dd3bcc7c550",
+    "vagueConditionalSignature": "83ba067b7252b1165d83c4f3172b1ee674d33cebdebe98db9813a34c5ffb5afe",
+    "projection": [
+      {
+        "label": "raw catalogue and target peer editorial corrections",
+        "rows": 10,
+        "directChanged": [
+          {
+            "id": "legacy.sv.0494",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "legacy.en.0494",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "legacy.sr.0494",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.de",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.es",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.zh-Hans",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.ja",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.ko",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.fr",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.fi",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          }
+        ],
+        "vagueChanged": [
+          {
+            "id": "legacy.sv.0494",
+            "previous": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen."
+            }
+          }
+        ],
+        "otherSame": 130,
+        "nulls": 40,
+        "metadata": 10,
+        "tests": [
+          {
+            "entryId": "legacy.sv.0494",
+            "lang": "sv",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen."
+            }
+          },
+          {
+            "entryId": "legacy.en.0494",
+            "lang": "en",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "legacy.sr.0494",
+            "lang": "sr",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.de",
+            "lang": "de",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.es",
+            "lang": "es",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.zh-Hans",
+            "lang": "zh-Hans",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.ja",
+            "lang": "ja",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.ko",
+            "lang": "ko",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.fr",
+            "lang": "fr",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.fi",
+            "lang": "fi",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          }
+        ]
+      },
+      {
+        "label": "with Danish-12 explicit HUE row projected",
+        "rows": 11,
+        "directChanged": [
+          {
+            "id": "legacy.sv.0494",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "legacy.en.0494",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "legacy.sr.0494",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.de",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.es",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.zh-Hans",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.ja",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.ko",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.fr",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "id": "subject.clothing.winter-hat.fi",
+            "previous": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          }
+        ],
+        "vagueChanged": [
+          {
+            "id": "legacy.sv.0494",
+            "previous": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "next": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen."
+            }
+          }
+        ],
+        "otherSame": 143,
+        "nulls": 32,
+        "metadata": 11,
+        "tests": [
+          {
+            "entryId": "legacy.sv.0494",
+            "lang": "sv",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen."
+            }
+          },
+          {
+            "entryId": "legacy.en.0494",
+            "lang": "en",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "legacy.sr.0494",
+            "lang": "sr",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.de",
+            "lang": "de",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.es",
+            "lang": "es",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.zh-Hans",
+            "lang": "zh-Hans",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.ja",
+            "lang": "ja",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.ko",
+            "lang": "ko",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.fr",
+            "lang": "fr",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "subject.clothing.winter-hat.fi",
+            "lang": "fi",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          },
+          {
+            "entryId": "danish.clothing.subject.clothing.winter-hat",
+            "lang": "da",
+            "beforeDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterDirect": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            },
+            "afterVague": {
+              "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+              "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+            }
+          }
+        ]
+      }
+    ],
+    "negativeTests": [
+      "Stale direct counterpart rejects vague append",
+      "duplicate revision rejects",
+      "empty clue rejects",
+      "repeat idempotent"
+    ],
+    "discrepancy": "Danish-12 HUE has its independent explicit Swedish pair, remains unchanged. 10 projected Swedish direct lookups change, historical full-build 11 may include another overlay, full impact not verified. Native vague changes only target in both projections."
+  },
+  "dependencies": {
+    "F": "https://github.com/JGrunander/blomkampen/issues/794",
+    "bootstrapPR": 795,
+    "bootstrapHead": "b50bd738d121920df7692b32104f0e6bac3de155",
+    "required": "explicit typed policy, actual receiver, fresh exact base/head, real source diff + trusted targeted tests and owner normal PR review; mandatory QA and centralized merge; actual game/live verification including correct Swedish/English route and device.",
+    "image": "no new image evidenced/needed for text delta; verify existing mapping",
+    "speech": "no new synthesis; check existing Hör mapping and actual playback after permitted F",
+    "effect": "not required for this delta",
+    "design": "not required"
+  },
+  "historyCheckpoint": {
+    "status": "inactive draft only",
+    "overviewRuns": "unchanged; exact true runtime checkpoint after receiver materializes and validates, no measurements invented",
+    "currentWorkstream": "unchanged",
+    "reviewedPairs": 1,
+    "recoveredFields": 2,
+    "newWords": 0,
+    "newAuthoredText": 0,
+    "mainNew": 0,
+    "liveVerifiedNew": 0,
+    "totalPublished": null
+  },
+  "next": "B25 legacy.en.0533 and .0537; recover previous exact branch without reauthoring."
+}
