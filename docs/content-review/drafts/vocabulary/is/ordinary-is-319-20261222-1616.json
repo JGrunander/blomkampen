@@ -1,0 +1,3422 @@
+{
+  "schemaVersion": 1,
+  "recordType": "categorized-draft-canonical-delta-preparation",
+  "packageId": "ordinary-is-319-20261222-1616",
+  "category": "vocabulary",
+  "contentKinds": [
+    "vocabulary",
+    "clues"
+  ],
+  "language": "is",
+  "clueLocales": [
+    "sv",
+    "en",
+    "sr",
+    "de",
+    "es",
+    "zh-Hans",
+    "ja",
+    "ko",
+    "fr",
+    "fi",
+    "nb",
+    "da",
+    "is"
+  ],
+  "mode": "alla-ord",
+  "role": ":16",
+  "rotation": "Alla språk",
+  "scheduledLocal": "2026-12-22T16:16:00+01:00",
+  "status": "hold-not-receiver-ready",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "contentIds": [
+    "is.ordinary.319.01",
+    "is.ordinary.319.02",
+    "is.ordinary.319.03",
+    "is.ordinary.319.04",
+    "is.ordinary.319.05",
+    "is.ordinary.319.06",
+    "is.ordinary.319.07",
+    "is.ordinary.319.08",
+    "is.ordinary.319.09",
+    "is.ordinary.319.10"
+  ],
+  "eligibleContentIds": [],
+  "changes": [],
+  "changesHoldReason": "New vocabulary records absent at exact main; no verified vocabulary addition schema or F receiver. The source-relative proposed replacements below apply only after recovering the exact historical file, not to absent main fields. Do not treat them as receiver-ready or activate; verified typed policy and exact owner PR approval required.",
+  "originalCandidates": [
+    {
+      "pr": 366,
+      "branch": "draft/ordinary-is-315-320-20261126-1616",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "base": "1d1ae674aea715ed3274577e439725d6cd81d87f",
+      "sourceBlob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd"
+    },
+    {
+      "pr": 383,
+      "branch": "integration/16-20261127-0016-is-321-332-338-342",
+      "ref": "effdc9c78cfb962330881ec8c1bf1361df97f5ae",
+      "base": "5b9095978b5225d987ddaa0276b5d30ebd79db35",
+      "sourceBlob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd"
+    }
+  ],
+  "sources": [
+    {
+      "path": "content/source/icelandic-319.json",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+      "sha256": "c51ab165aa3452c4f9c4ba4c81b507b6160d73167e121f2dae080a615c92d732"
+    },
+    {
+      "path": "content/source/icelandic-319.json",
+      "ref": "effdc9c78cfb962330881ec8c1bf1361df97f5ae",
+      "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd"
+    },
+    {
+      "path": "scripts/icelandic-315-320.test.cjs",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "f5a6c3f3f01c9883160416dd1b9eeacc6f622b9b",
+      "sha256": "4b2af74eac1e805472e47122c20577f078cf1db577bf77e94f60f4662360ddd4"
+    }
+  ],
+  "originalTestDependencies": [
+    {
+      "path": "content/source/icelandic-315.json",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "b233eb477c6baa360826003c6b61d48ed8ee6d70"
+    },
+    {
+      "path": "content/source/icelandic-316.json",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "661d45d834881c3925673eabed7d80b71efd5fa7"
+    },
+    {
+      "path": "content/source/icelandic-317.json",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "644a6a8d4afc1773f7dcef663777b71c888cd21d"
+    },
+    {
+      "path": "content/source/icelandic-318.json",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "dcd564faa5d5179dc7fe28445edab23dd9d9aba1"
+    },
+    {
+      "path": "content/source/icelandic-319.json",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd"
+    },
+    {
+      "path": "content/source/icelandic-320.json",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "08fdfd5b5824912f4f6f9f5f827c50bd44ada164"
+    },
+    {
+      "path": "scripts/icelandic-315-320.test.cjs",
+      "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+      "blob": "f5a6c3f3f01c9883160416dd1b9eeacc6f622b9b"
+    }
+  ],
+  "provenance": {
+    "history": "https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7197388597",
+    "license": "Existing repository source, existing BÍN morphology metadata and original source licenses preserved. No new external material copied; no independently certified native acceptance."
+  },
+  "previousCheckpoint": {
+    "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7952556696",
+    "ref": "2303d49d35e721ce1358835d082504fc1ee20496"
+  },
+  "latestOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7954808621",
+  "workstream": {
+    "current": "is",
+    "latestCheckpoint": "icelandicCoatRack20261209",
+    "fileBlob": "733299b1c51721fcf7a239947bbd24a0606ddd9b",
+    "historyBlob": "d02cc32c81c9ce099642556fbb8f7ea7b6a8fbc1",
+    "noRuntimeCheckpoint": true,
+    "reason": "Inactive source-delta working draft only under #794 A–E; actual history/workstream row belongs to the reviewed runtime checkpoint, with real built counts and both history validators. This manifest and #731 record only actual work now."
+  },
+  "counts": {
+    "sourceRowsRecovered": 10,
+    "newAuthoredWords": 0,
+    "newDirectTextsProposed": 5,
+    "newVagueTextsProposed": 5,
+    "changedPairs": 10,
+    "unchangedPairs": 120,
+    "sourcePairs": 130,
+    "structurallyCheckedPairs": 130,
+    "semanticReviewLocales": [
+      "is",
+      "sv",
+      "en"
+    ],
+    "semanticPairsReviewed": 30,
+    "sourceLevels": {
+      "easy": 3,
+      "medium": 4,
+      "hard": 3
+    },
+    "newPublishedEntries": 0,
+    "liveVerifiedThisPass": 0,
+    "totalPublishedEntries": null
+  },
+  "currentMainEvidence": {
+    "checkedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "sourcePathPresent": false,
+    "sourceFiles": 82,
+    "catalogShards": 18,
+    "catalogRows": 16321,
+    "sourceAndCatalogueScan": [
+      {
+        "path": "content/source/icelandic-23-support-es-fr-20261122.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "a1d6f738eab63b92f13df986e0ec623ee37bd893"
+      },
+      {
+        "path": "content/source/icelandic-11.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "92ceb67bb3368d4b32fef34a9393b0aed7fec677"
+      },
+      {
+        "path": "content/source/icelandic-19.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "a87f3adfd7a9a362cef282c6a5a97f17448d26f3"
+      },
+      {
+        "path": "content/source/icelandic-22.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "1891ba048d7dcdbb0104002f4ebff63ff556af38"
+      },
+      {
+        "path": "content/source/icelandic-01.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "397fdf3e6450730387d1f66cf9e073e73fc695dd"
+      },
+      {
+        "path": "content/source/icelandic-07.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "5cc2d23621937ee055940eb9635fef7316703df2"
+      },
+      {
+        "path": "content/source/icelandic-21.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "cf64394b9ea70ee4a214ecc4cbab7afe9a837019"
+      },
+      {
+        "path": "content/source/icelandic-08.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "332fd8e3d87b418c3b0babbf3b16244914e77390"
+      },
+      {
+        "path": "content/source/icelandic-18.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "1eacc25dbfb6c940451fa4443a7434c2d1b78af1"
+      },
+      {
+        "path": "content/source/icelandic-16.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "341f009bd41187a56118892e82cd431c0d8659bf"
+      },
+      {
+        "path": "content/source/icelandic-02.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "df4584071d36376b2a8c90fd4cb221b5f2f44f77"
+      },
+      {
+        "path": "content/source/icelandic-09.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "2874b6963d4ea0eb863da710f39539621d361dfc"
+      },
+      {
+        "path": "content/source/icelandic-14.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "b577d345fd03aaaafe0f8b18ba570229644d4441"
+      },
+      {
+        "path": "content/source/icelandic-10.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "55ddf8c59a1d5862ec5da77679eb598f2719e3c6"
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9"
+      },
+      {
+        "path": "content/source/icelandic-05.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "d5b22edd9bd8c8fd147eeaa46fd39d1962933d0b"
+      },
+      {
+        "path": "content/source/icelandic-03.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "2832b6df09e95235a24ee01f41c73d38f6ac5fd0"
+      },
+      {
+        "path": "content/source/icelandic-12.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "ffbe5dcd0153b53e0b8fd4ad42687d2a978d5bb5"
+      },
+      {
+        "path": "content/source/icelandic-04.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "2d2a465b20883b976903b5df20f44144f2fca7ee"
+      },
+      {
+        "path": "content/source/icelandic-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "2a7009e050f967b49c4a15d4650bbc50c53ab8a0"
+      },
+      {
+        "path": "content/source/icelandic-23.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "92ab39f2d78be7baf4b79569890ed4750591825c"
+      },
+      {
+        "path": "content/source/icelandic-253.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "9120bf1e0bad65548e69edde035eb8cc8722c055"
+      },
+      {
+        "path": "content/source/icelandic-247.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "456c4bfa1f3a67e010a4aa1abef9f68423217583"
+      },
+      {
+        "path": "content/source/icelandic-23-support-sr-de-20261122.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "fb4c1edc395daed3de48761fc2d62ad93e517ffc"
+      },
+      {
+        "path": "content/source/icelandic-252.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "eab9e039f39567af608224a526b453553cb06462"
+      },
+      {
+        "path": "content/source/icelandic-248.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "2fbdd92d2798397835a00ce3a2a1022769295a9a"
+      },
+      {
+        "path": "content/source/icelandic-246.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "da3e5198bd1f9d381412c099461c7bbd44e2aee1"
+      },
+      {
+        "path": "content/source/icelandic-249.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "7fe9df2ec4c61d18f744589e15072eee1cf43831"
+      },
+      {
+        "path": "content/source/icelandic-256.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "70a6303c17d7a226489f4a3cee242a1ae0eeb0f0"
+      },
+      {
+        "path": "content/source/icelandic-254.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "48b34fb6f36194d1ab3439b818ae43bfb43c8ae1"
+      },
+      {
+        "path": "content/source/icelandic-260.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "dde447a3040de4c1a3ad8c36466e38744c9dfdcb"
+      },
+      {
+        "path": "content/source/icelandic-258.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "24c5188d1cdf175e4badfdf85f6f5d0a45f6672f"
+      },
+      {
+        "path": "content/source/icelandic-23-support-fi-nb-da-20261122.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "ab86baccc12b1a2ba440c79f28532ca97f08fd2e"
+      },
+      {
+        "path": "content/source/icelandic-259.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "4ead7a136d5c19e1aa88fe7a20fcde4d9450d035"
+      },
+      {
+        "path": "content/source/icelandic-257.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "5a95fb46a29325c237c4c56d93f9417bf10f182d"
+      },
+      {
+        "path": "content/source/icelandic-24-food-plurals-20261122.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "accf9b07838c4a4dd3a21ecc292e16592d2c8be6"
+      },
+      {
+        "path": "content/source/icelandic-255.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "2bad969cbe20b69b34e3c04d0250af0ce578e001"
+      },
+      {
+        "path": "content/source/icelandic-251.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "121262e7ef30b4a56f96c3bd40d2cde49aeb664f"
+      },
+      {
+        "path": "content/source/icelandic-250.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "dcdc1618259d1ed2b6f2801c6f000070024747a9"
+      },
+      {
+        "path": "content/source/icelandic-23-support-zh-ja-ko-20261122.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "11a511cdbcb1230e1c5ff46d466e305df31c56f3"
+      },
+      {
+        "path": "content/source/icelandic-292.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "94dbcdd9034532a97f92da2bca8bebecabbc637e"
+      },
+      {
+        "path": "content/source/icelandic-285.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "462b0c2fad48b633b7f7e42133c7ac39822a0da5"
+      },
+      {
+        "path": "content/source/icelandic-293.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "c979d4b1b28d7d850d75e2d72347f547cb4b1e68"
+      },
+      {
+        "path": "content/source/icelandic-286.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "b2556de82a85f073574c0c3c74466d8ecfa91763"
+      },
+      {
+        "path": "content/source/icelandic-297.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "9a9fa7f121bef59e80044cf88d8602603dd2fe45"
+      },
+      {
+        "path": "content/source/icelandic-284.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "e721129d04993bf0e3bb1e8cabacbdd0280abb98"
+      },
+      {
+        "path": "content/source/icelandic-279.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "b7c768810ef3c4050b9a74ecc9af74f6e77d4f40"
+      },
+      {
+        "path": "content/source/icelandic-296.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "275de26a96b9156f8b8380601a3f6233789db539"
+      },
+      {
+        "path": "content/source/icelandic-294.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "3e23ab1692e9885d12bc632a4c56b285407108ac"
+      },
+      {
+        "path": "content/source/icelandic-290.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "f1bf0d17908dc17bc509a65970015ec1a422b7cf"
+      },
+      {
+        "path": "content/source/icelandic-282.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "313f8d13cf138ff159cbedc965ff254ef1d7a9cd"
+      },
+      {
+        "path": "content/source/icelandic-287.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "ea5c24602809691446ec51721507aec62fc6869d"
+      },
+      {
+        "path": "content/source/icelandic-291.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "9150f10be4f85faedbfa1315a235513f4945def2"
+      },
+      {
+        "path": "content/source/icelandic-298.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "4bb471ef732454899a953bda77fab933df91475e"
+      },
+      {
+        "path": "content/source/icelandic-288.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "8a314b4904a9752ce74ff1c7473ec909207b9c67"
+      },
+      {
+        "path": "content/source/icelandic-283.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "0e97035c6da1be729984fb2509165b5e18133b76"
+      },
+      {
+        "path": "content/source/icelandic-281.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "fca219c8fde97c644a42bc60757b619246d48c40"
+      },
+      {
+        "path": "content/source/icelandic-280.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "ac36bc530cb7d08311549312681363c02be47c86"
+      },
+      {
+        "path": "content/source/icelandic-295.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "5b50c3528a28cf112e2c8ef4f554970026b4af63"
+      },
+      {
+        "path": "content/source/icelandic-289.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "5d140d046c89a4aba42116bc37dc6a1d16253c0c"
+      },
+      {
+        "path": "content/source/icelandic-300.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "4a9c3a8e3e5ef3b2fceb5dba99d001889f814617"
+      },
+      {
+        "path": "content/source/icelandic-food-plurals-grammar-20261208.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "cc34acf4947adab4e9036166f024907310b2bc2f"
+      },
+      {
+        "path": "content/source/icelandic-form-instructions-05.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "87387c975c6e306ed91a925f7d8a1eb33ab9dd0b"
+      },
+      {
+        "path": "content/source/icelandic-reviewed-vocabulary-6-20261205.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "97cc3186d6b01cfdd741b51cc1743e165efce2af"
+      },
+      {
+        "path": "content/source/icelandic-305.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "95ff01bc1f220b9abd07f8c8eb3d6ee300cb8fcf"
+      },
+      {
+        "path": "content/source/icelandic-primary-evidence-20.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "b3895b9b8600a61045f1c042283d0fce9d346621"
+      },
+      {
+        "path": "content/source/icelandic-primary-evidence-13.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "f0135a0cb9b3e1372a93b07e3a000be44d9d43d2"
+      },
+      {
+        "path": "content/source/icelandic-301.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "92b5db7a7b097ca129a335209909acf31386b424"
+      },
+      {
+        "path": "content/source/icelandic-orange-plural-20261207.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6bf93cb9839c1ac34ba6d67c7115573d7b63b021"
+      },
+      {
+        "path": "content/source/icelandic-302.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6635675954462f157ec3c53b234c04b2d3bdd189"
+      },
+      {
+        "path": "content/source/icelandic-food-plurals-parent-20261203.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "f43d2633d50cbd4ccac8298448a34bebebf76a51"
+      },
+      {
+        "path": "content/source/icelandic-303.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "5e4b3c6a1af198c60e155c0573ecd482d9d03cbf"
+      },
+      {
+        "path": "content/source/icelandic-299.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "4449404e21df17d3a9e9024c2c4c04b53e0b3a89"
+      },
+      {
+        "path": "content/source/icelandic-primary-evidence-17.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "ce58067c5f3d9ca9bd7fe59052e664085d6c791a"
+      },
+      {
+        "path": "content/source/icelandic24-food-hints-nb-de-es-20261122.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "43af29087bc293d7704b2307e4d55bc9781cee65"
+      },
+      {
+        "path": "content/source/icelandic-food-plurals-grammar-20261203.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "8b96a5884f1b9973cc5008f794d3f510306ac137"
+      },
+      {
+        "path": "content/source/icelandic-food-plurals-parent-20261208.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "5051d10583f33a86c24f53926b43a467ebefe0aa"
+      },
+      {
+        "path": "content/source/icelandic-reviewed-plurals-2-20261205.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "83daac3909b0797c82c8618c15f76f4fb1eec85b"
+      },
+      {
+        "path": "content/source/icelandic-reviewed-vocabulary-29-20261205.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "7c6b3ca7780f5f726244201da9ae9ea541980585"
+      },
+      {
+        "path": "content/source/icelandic-304.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "2a2995f963f0db47b4db5dc025c29b6100e713b6"
+      },
+      {
+        "path": "src/content/catalog/entries-12.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7"
+      },
+      {
+        "path": "content/source/icelandic24-food-hints-sr-fr-fi-da-20261123.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "d8b2e7fe3f0a37fb3234eee00d52b72dc528eab2"
+      },
+      {
+        "path": "content/source/icelandic24-food-hints-zh-ja-ko-20261123.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "8c552ed592849aaef13122a786bc1af4684c4ccd"
+      },
+      {
+        "path": "src/content/catalog/entries-08.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6eb51809d87362306b584d2cd2d90900297c9340"
+      },
+      {
+        "path": "src/content/catalog/entries-11.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "b1787e4cf91c98dfc4791727bee9271216e7f608"
+      },
+      {
+        "path": "src/content/catalog/entries-17.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8"
+      },
+      {
+        "path": "src/content/catalog/entries-02.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe"
+      },
+      {
+        "path": "src/content/catalog/entries-10.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "eebe68d04fd94dbf109545846b6c536a8d66cf7f"
+      },
+      {
+        "path": "src/content/catalog/entries-14.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "208c45d046da3de39c2f71d26b4f5b4ed15255d5"
+      },
+      {
+        "path": "src/content/catalog/entries-07.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4"
+      },
+      {
+        "path": "src/content/catalog/entries-09.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      {
+        "path": "src/content/catalog/entries-03.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd"
+      },
+      {
+        "path": "src/content/catalog/entries-05.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+      },
+      {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      {
+        "path": "src/content/catalog/entries-15.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58"
+      },
+      {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      },
+      {
+        "path": "src/content/catalog/entries-16.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      {
+        "path": "src/content/catalog/entries-01.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      {
+        "path": "src/content/catalog/entries-04.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+      },
+      {
+        "path": "src/content/catalog/entries-13.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "73db9aeae2c18e6eaca41c6e1ff56f43b3605410"
+      },
+      {
+        "path": "scripts/icelandic-ordinary-source-adapter.cjs",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "fc0e341bc67180406571413c9792201751f8c077"
+      },
+      {
+        "path": "src/content/word-levels-icelandic-pilot-expansion.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "699b1b2e952caaa5be980f6c3893cd60749be3ad"
+      },
+      {
+        "path": "docs/content-review/icelandic-ordinary-pilot-ids.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "edcd7e42e6c80bdc5d139456553d66c74fe31db9"
+      },
+      {
+        "path": "content/source/existing-review/sv.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      },
+      {
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      },
+      {
+        "path": "docs/BLOMKAMPEN-ARBETSGANG.md",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "ba4b24698b3eb7c428ecaec878ebc8cd4bda5f37"
+      },
+      {
+        "path": "content/source/shared-school-followup.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "907607e9f9d678f9efab4c051a9e251d5357d732"
+      },
+      {
+        "path": "content/source/shared-school.psv",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "928ffac1c81c25b4d89707af2bcce4d53accfd5c"
+      },
+      {
+        "path": "docs/content-review/icelandic-reviewed-29-plus-2-20261205.md",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "a1698a890d91d4f059f61de5d32d896e1a7fbff2"
+      },
+      {
+        "path": "scripts/icelandic-ordinary-pilot-runtime.cjs",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "3ed50dd98a549f43ef374a300f1b214a660a986c"
+      },
+      {
+        "path": "scripts/check-icelandic-ordinary-pilot.cjs",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "38ea8666aed82278f1a5b03dd96037b0b9e97ede"
+      },
+      {
+        "path": "docs/content-review/icelandic-ordinary-pilot-verification-20261203.md",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "29b5423284949f1bf1bf223eb286e49e69846fa6"
+      },
+      {
+        "path": "src/content/word-levels.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      }
+    ],
+    "exactMatchingIcelandicEntryConceptOrAnswer": 0,
+    "swEnExactAnchorHits": 0,
+    "categories": [
+      {
+        "id": "legacy-536b6f6c61",
+        "sv": "🏫 Skola",
+        "en": "🏫 School",
+        "blob": "f11b6c3feb18faac8e1392b3d5c3089d3d8d87ed"
+      }
+    ],
+    "caveat": "Source/catalog objects and exact word alias lookup, not exhaustive semantic identity or fresh built/live bank."
+  },
+  "candidateCollision": {
+    "openPRMetadataReturned": 399,
+    "relevantPRFilesRead": [
+      {
+        "pr": 729,
+        "ref": "a13595e60bd32dc2112642752012d6d0f18900ab",
+        "fileCount": 14
+      },
+      {
+        "pr": 388,
+        "ref": "49741a68466bfa4f8d58bba33ecae17f9c8d6c12",
+        "fileCount": 6
+      },
+      {
+        "pr": 385,
+        "ref": "a25b3069a6ad60877c0f1ac5345679c6888c86a2",
+        "fileCount": 5
+      },
+      {
+        "pr": 383,
+        "ref": "effdc9c78cfb962330881ec8c1bf1361df97f5ae",
+        "fileCount": 55
+      },
+      {
+        "pr": 378,
+        "ref": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+        "fileCount": 11
+      },
+      {
+        "pr": 372,
+        "ref": "c34442cf123fca460c0f2bf8aee653459dd41e0e",
+        "fileCount": 6
+      },
+      {
+        "pr": 371,
+        "ref": "647fae03c96a2a40d70c62d0ac563aff4ee3181e",
+        "fileCount": 6
+      },
+      {
+        "pr": 370,
+        "ref": "924515cb0c0c5f0bf22c723cd25de24a00680752",
+        "fileCount": 7
+      },
+      {
+        "pr": 369,
+        "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+        "fileCount": 7
+      },
+      {
+        "pr": 366,
+        "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+        "fileCount": 7
+      },
+      {
+        "pr": 358,
+        "ref": "68396b5f88311ccd2736120bac547433da18ca93",
+        "fileCount": 3
+      },
+      {
+        "pr": 353,
+        "ref": "4775a9a1be4b10dde7a81f7c8c978d3a14ffe0a2",
+        "fileCount": 2
+      },
+      {
+        "pr": 348,
+        "ref": "68d67b0ad79776cf0d0e6b4a843c403d3bb114d3",
+        "fileCount": 2
+      },
+      {
+        "pr": 341,
+        "ref": "fd4529888b1e15bee6325668c6d10f34c1fe0222",
+        "fileCount": 2
+      },
+      {
+        "pr": 334,
+        "ref": "8d5dba2013883e6981fcb882407abade4a7cbce6",
+        "fileCount": 2
+      },
+      {
+        "pr": 333,
+        "ref": "51008133a9d56abd6d563df0c1dd2b0498fe32b5",
+        "fileCount": 2
+      },
+      {
+        "pr": 330,
+        "ref": "392669be1ac8119c6e74e1aca13546202aa82642",
+        "fileCount": 2
+      },
+      {
+        "pr": 329,
+        "ref": "384f2b963d90244ac6bfd10c8ea54b72201f5306",
+        "fileCount": 2
+      },
+      {
+        "pr": 284,
+        "ref": "57640fc49187d477056af675d86109c4c3e613f0",
+        "fileCount": 2
+      },
+      {
+        "pr": 281,
+        "ref": "7772cedcf0fab13c29e7538692ea812bba698aee",
+        "fileCount": 2
+      },
+      {
+        "pr": 279,
+        "ref": "fb83df968e6eff09d3eb3385208bc604a59c8415",
+        "fileCount": 2
+      },
+      {
+        "pr": 276,
+        "ref": "388da354c78ffafb5c5db538fe68401ed772aec2",
+        "fileCount": 2
+      },
+      {
+        "pr": 275,
+        "ref": "7350e2a9b15cfd7067faee58f5a06bed5cf71b23",
+        "fileCount": 2
+      },
+      {
+        "pr": 272,
+        "ref": "afeeb6cf2c0a0c411d20ce3ecf0d1ffd83c4e19c",
+        "fileCount": 2
+      },
+      {
+        "pr": 271,
+        "ref": "b9a950f455e233964588934932f7118486887952",
+        "fileCount": 2
+      },
+      {
+        "pr": 267,
+        "ref": "09b5b1a3ec309c72bd37d394a570cc4c68c78a57",
+        "fileCount": 2
+      },
+      {
+        "pr": 266,
+        "ref": "419253fd7e8bacbdd1ead90604fdf22c6c6df30f",
+        "fileCount": 2
+      },
+      {
+        "pr": 265,
+        "ref": "c22aecf8f80575ea53d10d31e1b982dcb2c9daf9",
+        "fileCount": 2
+      },
+      {
+        "pr": 262,
+        "ref": "fc192d2ab0323316b3757c3b26b0946c1594979f",
+        "fileCount": 2
+      },
+      {
+        "pr": 261,
+        "ref": "4fd52f500e0fb29edaa53c0869f76f621a217b8b",
+        "fileCount": 2
+      },
+      {
+        "pr": 258,
+        "ref": "e2ef622c21cd1c840d73c8ad13253b9fe945570f",
+        "fileCount": 2
+      },
+      {
+        "pr": 257,
+        "ref": "7e35b03332e8851b26853f17add0e291d75eb462",
+        "fileCount": 2
+      },
+      {
+        "pr": 253,
+        "ref": "4d9ac8eabf6ea4e0974698737f3b3c0c610e4e68",
+        "fileCount": 2
+      },
+      {
+        "pr": 252,
+        "ref": "ddb29411d59a750a822a21692586411a365ee1a0",
+        "fileCount": 2
+      },
+      {
+        "pr": 248,
+        "ref": "5ab4d3d679a3ade768781263ace62a7ec8c62e53",
+        "fileCount": 2
+      },
+      {
+        "pr": 247,
+        "ref": "e80e5b062a60d036388173abc13e7b5d6de023db",
+        "fileCount": 2
+      },
+      {
+        "pr": 244,
+        "ref": "42a8b58ecc736b3edd5f1250b80964cac802ab60",
+        "fileCount": 2
+      },
+      {
+        "pr": 243,
+        "ref": "1693c981d79da0f0d4d6c18815c016afbf842dcc",
+        "fileCount": 2
+      },
+      {
+        "pr": 239,
+        "ref": "d40c4d6d72c1884a870dab6470905aa76c51b2be",
+        "fileCount": 2
+      },
+      {
+        "pr": 238,
+        "ref": "b810613be902588f36a421429ac6f487bcfcf161",
+        "fileCount": 2
+      },
+      {
+        "pr": 233,
+        "ref": "82b30d11c1a672416df411132e86f05e3685ff5b",
+        "fileCount": 2
+      },
+      {
+        "pr": 190,
+        "ref": "327ab8d65c4c96532571aa6ea2a7bc34bbbf409b",
+        "fileCount": 6
+      },
+      {
+        "pr": 189,
+        "ref": "42568cfb96a6e23e0c515b35aefc086d860235c1",
+        "fileCount": 6
+      },
+      {
+        "pr": 186,
+        "ref": "5680b9ad3164a9daf0cd301bf023ceec761bcc27",
+        "fileCount": 6
+      },
+      {
+        "pr": 185,
+        "ref": "aa04f1b0b5f9361761387268b7885e6317706f63",
+        "fileCount": 6
+      },
+      {
+        "pr": 182,
+        "ref": "ab7b1ca2ecc1ccfac5e87a385662ab47f00068cf",
+        "fileCount": 6
+      },
+      {
+        "pr": 181,
+        "ref": "9f303a867cdd43289c1bd273a43a412c60c0ef29",
+        "fileCount": 6
+      },
+      {
+        "pr": 177,
+        "ref": "efa009ddad20d7b283b09f205d81b73a42249d53",
+        "fileCount": 6
+      },
+      {
+        "pr": 174,
+        "ref": "0a41687e5bc79855ecbad85d834cc3830b31f218",
+        "fileCount": 6
+      },
+      {
+        "pr": 170,
+        "ref": "671bf34f887852f0f8c5ff3049f1971dc3237f84",
+        "fileCount": 6
+      },
+      {
+        "pr": 167,
+        "ref": "8951370d1705d095614c3cb56b4ae162881a6076",
+        "fileCount": 6
+      },
+      {
+        "pr": 163,
+        "ref": "623db660d31dbd31fb1a5c3806c6454b4e9ddac4",
+        "fileCount": 6
+      },
+      {
+        "pr": 150,
+        "ref": "d45d738c05a1440399a7f8cced33e9d994fda230",
+        "fileCount": 6
+      },
+      {
+        "pr": 146,
+        "ref": "1c51f227fd832ea9ae032abe76666641e7313c59",
+        "fileCount": 5
+      },
+      {
+        "pr": 143,
+        "ref": "94164609caadc196edc58be0e5ed3f8b88d299f7",
+        "fileCount": 31
+      },
+      {
+        "pr": 140,
+        "ref": "e4e38f124784f56b4d90aa46050d88ae647547f3",
+        "fileCount": 6
+      },
+      {
+        "pr": 139,
+        "ref": "0e6be9182602b3c089f65c792696a03f21e81ef5",
+        "fileCount": 6
+      },
+      {
+        "pr": 136,
+        "ref": "6e6c0564dd4991e01415b4d8caedaef2b162fb73",
+        "fileCount": 6
+      },
+      {
+        "pr": 135,
+        "ref": "6c8740d005c99b752a363dabef29c1448bcfdd7c",
+        "fileCount": 5
+      },
+      {
+        "pr": 131,
+        "ref": "c789839da2d7f6e6c752adf58bfd2f94b8e0ac3e",
+        "fileCount": 3
+      },
+      {
+        "pr": 130,
+        "ref": "8b5812adeb59275be74e3035f709b3c138a1da72",
+        "fileCount": 8
+      },
+      {
+        "pr": 127,
+        "ref": "c68d1445da2c03278a8e37a9d54f04c38ccc6d78",
+        "fileCount": 3
+      },
+      {
+        "pr": 126,
+        "ref": "afe4c3e11a2e9749ad28c18fac71fc55eed3c10d",
+        "fileCount": 6
+      },
+      {
+        "pr": 122,
+        "ref": "bf595be1c9228b766b4da5146d5058ffc0123289",
+        "fileCount": 6
+      },
+      {
+        "pr": 106,
+        "ref": "543a1c7d3cd17b8ccb462dc1f0205bbf0cddf6da",
+        "fileCount": 3
+      },
+      {
+        "pr": 104,
+        "ref": "970bf0f3e7b35cec3e3c1d2c8144d74cd80e0831",
+        "fileCount": 3
+      },
+      {
+        "pr": 100,
+        "ref": "d4106b8f687a10ba96147500be2beb7b1d140d0f",
+        "fileCount": 3
+      },
+      {
+        "pr": 95,
+        "ref": "db97bc31a38bc508ea2febd49714567f33a53570",
+        "fileCount": 4
+      },
+      {
+        "pr": 92,
+        "ref": "19ebca1020a0fc7fe00cbb70c20353caab9b518f",
+        "fileCount": 3
+      },
+      {
+        "pr": 89,
+        "ref": "c456572ff478b477bc32289a988bf7bde231bde8",
+        "fileCount": 5
+      },
+      {
+        "pr": 86,
+        "ref": "ffde7a27e4c2d70c3f7eb35ccd79a32a328e8d02",
+        "fileCount": 2
+      }
+    ],
+    "categorizedDraftRefs": [
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-265-266-20261221-1216.json",
+        "ref": "d52d0641efac3d5f14d99afd4ac31e20c50926ec",
+        "blob": "f47cc687b015e3a3fc9584e0645c5b602648c1f6"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-267-268-20261221-1416.json",
+        "ref": "f99c22fd9601e212f65fff4414b2eaee750eeefd",
+        "blob": "837a254436989d5716cb89e7c2df85a745f9ad24"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-269-270-20261221-1616.json",
+        "ref": "c5a2db842efa5586173a6af14bc31324a795dc92",
+        "blob": "cad4f92e9c1f88d74ec422a47619622a3bed37a9"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-271-272-20261221-1816.json",
+        "ref": "3062889054f4b8ddb8271bb2766adcdbdca90007",
+        "blob": "a7b2046867fb17f69197f0ec229aa72c753c594a"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-273-274-20261221-2016.json",
+        "ref": "e2ed0af9cec5b5fb5c73c442d2d68779a7f3f1db",
+        "blob": "021648d2c8a7abbf454ce4110fd135588d9fc975"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-275-276-20261221-2216.json",
+        "ref": "dd967b311f65cdc07fd7f18901c40f7e8358453f",
+        "blob": "72c7ea4a971e208fb9119a49f6c074871c28b1a2"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-277-278-20261222-0016.json",
+        "ref": "cea8bd4003c5976813a18723a519cec9e32af740",
+        "blob": "db547765bbbd8b78e4a875c9f4b93f31c02190ff"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-309-310-20261222-0216.json",
+        "ref": "d796f388a0fb527ca32c11934fe8c2511c3ddffb",
+        "blob": "43f317bcf7d715e7950fa544652027c52cc8e46f"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-311-312-20261222-0416.json",
+        "ref": "d8a4451f87c752d5b826db99f28afcc6fe89fe94",
+        "blob": "92bb98ee6acb27e1806c9cb7eab543f24a0cd92b"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-313-314-20261222-0616.json",
+        "ref": "3381628fb0b0877a8cee826d0669bab8da511d6d",
+        "blob": "11ddc80f106b6c50f70e92486a84a0388273a67d"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-315-20261222-0816.json",
+        "ref": "7d9e5ad2b7da62a3ffa7f7273189cdea2df29046",
+        "blob": "2391161fcaa84c22bc9deb19a97ff346ba8b8a8a"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-316-20261222-1016.json",
+        "ref": "ef36d79264bfb3cbb6cf176b63f71bd3f9e9bb75",
+        "blob": "167bcfcf535d95206eb4b3897be98333a8c621b0"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-317-20261222-1216.json",
+        "ref": "e5a4b132a1bdef6a469770ed7dc7f62fe0019c64",
+        "blob": "53fc01fcc5402737b24e8d118ca23df8dcc62542"
+      },
+      {
+        "path": "docs/content-review/drafts/vocabulary/is/ordinary-is-318-20261222-1416.json",
+        "ref": "2303d49d35e721ce1358835d082504fc1ee20496",
+        "blob": "78e015fd40cd8a6aee784be04bc7e1cb49dcf8e4"
+      }
+    ],
+    "matchingSeparateCompletedDrafts": 0,
+    "originalSources": "Two original PRs byte-identical. 318 manifest mentions all ten as next checkpoint only, and 320.02 plural exercise refers to .319.08 without duplicating it.",
+    "otherCandidateFiles": [
+      {
+        "path": "content/source/icelandic-273.json",
+        "ref": "ab7b1ca2ecc1ccfac5e87a385662ab47f00068cf",
+        "blob": "8339710b4ecfcd3842150aa9514ab4e7c85f42c6",
+        "pr": 182
+      },
+      {
+        "path": "content/source/icelandic-261.json",
+        "ref": "623db660d31dbd31fb1a5c3806c6454b4e9ddac4",
+        "blob": "96c71e948bedc3a3daed738240cd897e0a263e4b",
+        "pr": 163
+      },
+      {
+        "path": "content/source/icelandic-278.json",
+        "ref": "5680b9ad3164a9daf0cd301bf023ceec761bcc27",
+        "blob": "3f99c6dd8167f05f369e92bce0967fb65f52aa42",
+        "pr": 186
+      },
+      {
+        "path": "content/source/icelandic-267.json",
+        "ref": "0a41687e5bc79855ecbad85d834cc3830b31f218",
+        "blob": "b3c6b70b54a73dd4e30da963006ec43371be8774",
+        "pr": 174
+      },
+      {
+        "path": "content/source/icelandic-271.json",
+        "ref": "9f303a867cdd43289c1bd273a43a412c60c0ef29",
+        "blob": "3696014feb5d9cf96fced97b3126ea3f26036c32",
+        "pr": 181
+      },
+      {
+        "path": "content/source/icelandic-272.json",
+        "ref": "9f303a867cdd43289c1bd273a43a412c60c0ef29",
+        "blob": "7cd9f64d1e4fd15f72431cf474c817b9c7c41187",
+        "pr": 181
+      },
+      {
+        "path": "content/source/icelandic-277.json",
+        "ref": "5680b9ad3164a9daf0cd301bf023ceec761bcc27",
+        "blob": "5fd8b3e325f185fbc525fe6667751af5a16bf648",
+        "pr": 186
+      },
+      {
+        "path": "content/source/icelandic-270.json",
+        "ref": "efa009ddad20d7b283b09f205d81b73a42249d53",
+        "blob": "e6a009bdff67b81a948a559ab22f50150bde3b9f",
+        "pr": 177
+      },
+      {
+        "path": "content/source/icelandic-268.json",
+        "ref": "0a41687e5bc79855ecbad85d834cc3830b31f218",
+        "blob": "b41228650dd2cefe65b51698f4aa486116fdcf4f",
+        "pr": 174
+      },
+      {
+        "path": "content/source/icelandic-263.json",
+        "ref": "8951370d1705d095614c3cb56b4ae162881a6076",
+        "blob": "baaafc79c9366fc8f8eff3f92c07548016483032",
+        "pr": 167
+      },
+      {
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "ref": "a13595e60bd32dc2112642752012d6d0f18900ab",
+        "blob": "d1f7eb03a703c79ef0c8e20f57f411094ca91a19",
+        "pr": 729
+      },
+      {
+        "path": "content/source/icelandic-265.json",
+        "ref": "671bf34f887852f0f8c5ff3049f1971dc3237f84",
+        "blob": "57509dd66d4b437230598849c1ae2858c0a09bd4",
+        "pr": 170
+      },
+      {
+        "path": "content/source/icelandic-262.json",
+        "ref": "623db660d31dbd31fb1a5c3806c6454b4e9ddac4",
+        "blob": "1421f96a3a1995437b9a616bd20fe7e6962e6756",
+        "pr": 163
+      },
+      {
+        "path": "content/source/icelandic-266.json",
+        "ref": "671bf34f887852f0f8c5ff3049f1971dc3237f84",
+        "blob": "7d0c71f3802fe4e307db2d60079e50f478b4c4d5",
+        "pr": 170
+      },
+      {
+        "path": "content/source/icelandic-264.json",
+        "ref": "8951370d1705d095614c3cb56b4ae162881a6076",
+        "blob": "9305f6feb96740f6a1c9eac3cf56d180478cfbbc",
+        "pr": 167
+      },
+      {
+        "path": "content/source/icelandic-317.json",
+        "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+        "blob": "644a6a8d4afc1773f7dcef663777b71c888cd21d",
+        "pr": 366
+      },
+      {
+        "path": "content/source/icelandic-269.json",
+        "ref": "efa009ddad20d7b283b09f205d81b73a42249d53",
+        "blob": "6129f22441f54343d11f6303245107d6a83ec2e6",
+        "pr": 177
+      },
+      {
+        "path": "content/source/icelandic-321.json",
+        "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+        "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c",
+        "pr": 369
+      },
+      {
+        "path": "content/source/icelandic-331.json",
+        "ref": "924515cb0c0c5f0bf22c723cd25de24a00680752",
+        "blob": "4deec7eaded34e19fd1cd8473e396aa426bddd6c",
+        "pr": 370
+      },
+      {
+        "path": "content/source/icelandic-307.json",
+        "ref": "392669be1ac8119c6e74e1aca13546202aa82642",
+        "blob": "1c0a9e8b217b602ed6913f50f611dd31546b8ad3",
+        "pr": 330
+      },
+      {
+        "path": "content/source/icelandic-319.json",
+        "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+        "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+        "pr": 366
+      },
+      {
+        "path": "content/source/icelandic-329.json",
+        "ref": "924515cb0c0c5f0bf22c723cd25de24a00680752",
+        "blob": "f6426746fa9bf3ff6aee21f28fc427893df3ca0c",
+        "pr": 370
+      },
+      {
+        "path": "content/source/icelandic-316.json",
+        "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+        "blob": "661d45d834881c3925673eabed7d80b71efd5fa7",
+        "pr": 366
+      },
+      {
+        "path": "content/source/icelandic-325.json",
+        "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+        "blob": "0c32cdbad01870397cc24826202bf747985d092e",
+        "pr": 369
+      },
+      {
+        "path": "content/source/icelandic-322.json",
+        "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+        "blob": "bec0a7f34e8ca9f7b1b352511afe941397353009",
+        "pr": 369
+      },
+      {
+        "path": "content/source/icelandic-328.json",
+        "ref": "924515cb0c0c5f0bf22c723cd25de24a00680752",
+        "blob": "9988babce936fbeaa81b85eb521a04cfb3ef1073",
+        "pr": 370
+      },
+      {
+        "path": "content/source/icelandic-274.json",
+        "ref": "ab7b1ca2ecc1ccfac5e87a385662ab47f00068cf",
+        "blob": "e14ad7b1186add95af09cc214426c70932dc8678",
+        "pr": 182
+      },
+      {
+        "path": "content/source/icelandic-323.json",
+        "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+        "blob": "2f53bde20021e2ffb0cd6809ffa885c3fe4fa2d2",
+        "pr": 369
+      },
+      {
+        "path": "content/source/icelandic-320.json",
+        "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+        "blob": "08fdfd5b5824912f4f6f9f5f827c50bd44ada164",
+        "pr": 366
+      },
+      {
+        "path": "content/source/icelandic-315.json",
+        "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+        "blob": "b233eb477c6baa360826003c6b61d48ed8ee6d70",
+        "pr": 366
+      },
+      {
+        "path": "content/source/icelandic-330.json",
+        "ref": "924515cb0c0c5f0bf22c723cd25de24a00680752",
+        "blob": "92520e4b4e69f2bbb6379565c9f37bcd622a07a5",
+        "pr": 370
+      },
+      {
+        "path": "content/source/icelandic-318.json",
+        "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+        "blob": "dcd564faa5d5179dc7fe28445edab23dd9d9aba1",
+        "pr": 366
+      },
+      {
+        "path": "content/source/icelandic-324.json",
+        "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+        "blob": "c2e232d9a6a15cb7a7be9b88afaf88c651f20a98",
+        "pr": 369
+      },
+      {
+        "path": "content/source/icelandic-326.json",
+        "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+        "blob": "13ea83b763d881a57d05a348a76285a9ac6f9449",
+        "pr": 369
+      },
+      {
+        "path": "content/source/icelandic-327.json",
+        "ref": "924515cb0c0c5f0bf22c723cd25de24a00680752",
+        "blob": "a315d1f0b7da93faf121d2ae4b0b70c71fda5aee",
+        "pr": 370
+      },
+      {
+        "path": "content/source/icelandic-313.json",
+        "ref": "68396b5f88311ccd2736120bac547433da18ca93",
+        "blob": "7980abb696f4bd73319faf6d1bd19390176eb4a5",
+        "pr": 358
+      },
+      {
+        "path": "content/source/icelandic-314.json",
+        "ref": "68396b5f88311ccd2736120bac547433da18ca93",
+        "blob": "5d08fbcc4c9b08ee2331c3f47f8452eb5274b86f",
+        "pr": 358
+      },
+      {
+        "path": "content/source/icelandic-275.json",
+        "ref": "aa04f1b0b5f9361761387268b7885e6317706f63",
+        "blob": "0d39bf5529a7aa570c107f2bb8679c8040ead270",
+        "pr": 185
+      },
+      {
+        "path": "content/source/icelandic-309.json",
+        "ref": "8d5dba2013883e6981fcb882407abade4a7cbce6",
+        "blob": "7d0d8d68090a93955d1282c18d01c72c7e4e6426",
+        "pr": 334
+      },
+      {
+        "path": "content/source/icelandic-306.json",
+        "ref": "384f2b963d90244ac6bfd10c8ea54b72201f5306",
+        "blob": "28669d73f6ac736b491d024198f9815abb9c617b",
+        "pr": 329
+      },
+      {
+        "path": "content/source/icelandic-276.json",
+        "ref": "aa04f1b0b5f9361761387268b7885e6317706f63",
+        "blob": "ca553eeeaf1fdc3f6bc0bff7b3975a89c47a6bdf",
+        "pr": 185
+      },
+      {
+        "path": "content/source/icelandic-332.json",
+        "ref": "924515cb0c0c5f0bf22c723cd25de24a00680752",
+        "blob": "a78880ac43f8df24ac478e75fb17f4dd4d08f8ef",
+        "pr": 370
+      },
+      {
+        "path": "content/source/icelandic-312.json",
+        "ref": "4775a9a1be4b10dde7a81f7c8c978d3a14ffe0a2",
+        "blob": "e8afb732f65de2b610b7667830a21a6a4168643e",
+        "pr": 353
+      },
+      {
+        "path": "content/source/icelandic-310.json",
+        "ref": "fd4529888b1e15bee6325668c6d10f34c1fe0222",
+        "blob": "cb96335779c5592ec52df17a724c8f52b3499449",
+        "pr": 341
+      },
+      {
+        "path": "content/source/icelandic-311.json",
+        "ref": "68d67b0ad79776cf0d0e6b4a843c403d3bb114d3",
+        "blob": "cbcb88c3fd0e08128ae8663760124b31d4cb7933",
+        "pr": 348
+      },
+      {
+        "path": "content/source/icelandic-308.json",
+        "ref": "51008133a9d56abd6d563df0c1dd2b0498fe32b5",
+        "blob": "e7443df88c279de36f53304910aa77b744a38f2e",
+        "pr": 333
+      },
+      {
+        "path": "content/source/icelandic-296.json",
+        "ref": "c22aecf8f80575ea53d10d31e1b982dcb2c9daf9",
+        "blob": "1a068b31d76c872fd01bfb197406869304517193",
+        "pr": 265
+      },
+      {
+        "path": "content/source/icelandic-19.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "96f375253bceb44eff31e99f9636cebf628d306e"
+      },
+      {
+        "path": "content/source/icelandic-299.json",
+        "ref": "b9a950f455e233964588934932f7118486887952",
+        "blob": "c534d12950534a1fb3ab9ee58c8231195c9c375d",
+        "pr": 271
+      },
+      {
+        "path": "content/source/icelandic-01.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "fe4a3cdd795ba198e82c04cccb97d9677e59899b"
+      },
+      {
+        "path": "content/source/icelandic-10.json",
+        "ref": "94164609caadc196edc58be0e5ed3f8b88d299f7",
+        "blob": "36b402180d8a814e8cee50b812923c0b50627a2e",
+        "pr": 143
+      },
+      {
+        "path": "content/source/icelandic-09.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "ade6ea9ab6ffab53046449da04369f54e20fbf19"
+      },
+      {
+        "path": "content/source/icelandic-07.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "126604e3fd036286c3f9f82625187bdaaa8a5c41"
+      },
+      {
+        "path": "content/source/icelandic-11.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "e5b59cd5beee27abe8de4fa81901177a0d67541c"
+      },
+      {
+        "path": "content/source/icelandic-02.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "cc5541e580f8e099b4e1a8263fa722b770761eac"
+      },
+      {
+        "path": "content/source/icelandic-16.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "1d7cdc9f70d71c9a805d1a2fed6729d652ad83a0"
+      },
+      {
+        "path": "content/source/icelandic-03.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "5eec387c137f39d08660d546f6af75918fa412b5"
+      },
+      {
+        "path": "content/source/icelandic-18.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "4288dec1c0975938b701adcc6d58073ab8328e82"
+      },
+      {
+        "path": "content/source/icelandic-14.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "446270f29e15652be04e35644c351596e6e067dc"
+      },
+      {
+        "path": "content/source/icelandic-04.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "e70bfe31bbe7ed8a4cbef629dba564c84b6b8048"
+      },
+      {
+        "path": "content/source/icelandic-21.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "b19d474211496bf271455c680094f1c482f948ea"
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "858c4115fa88839467a356900ac2d53b0347ba63"
+      },
+      {
+        "path": "content/source/icelandic-08.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "70744a45685b45474309a48df465c5f1246129d3"
+      },
+      {
+        "path": "content/source/icelandic-ordinary-reverse-links.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "e6cbdc1313e02bccd9748e6b579b0c45516c3d11"
+      },
+      {
+        "path": "content/source/icelandic-11.json",
+        "ref": "49741a68466bfa4f8d58bba33ecae17f9c8d6c12",
+        "blob": "17b0db253dd775be5174623e2720885d42d3a92e"
+      },
+      {
+        "path": "content/source/icelandic-01.json",
+        "ref": "49741a68466bfa4f8d58bba33ecae17f9c8d6c12",
+        "blob": "464d441397a9247a4ba2011a1f276124906cc0b7"
+      },
+      {
+        "path": "docs/content-review/icelandic-startbank-review-decisions-01-20261127.json",
+        "ref": "49741a68466bfa4f8d58bba33ecae17f9c8d6c12",
+        "blob": "244fff238e78d72600cadc064640c1736dc2b18a",
+        "pr": 388
+      },
+      {
+        "path": "docs/content-review/icelandic-startbank-review-decisions-02-20261127.json",
+        "ref": "49741a68466bfa4f8d58bba33ecae17f9c8d6c12",
+        "blob": "be947424c1acc81a7621702a2c5ee463ba6e8324",
+        "pr": 388
+      },
+      {
+        "path": "docs/content-review/icelandic-activation-readiness-20261126.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "2a8862db64c947bad54d5070a80d740cb72df245"
+      },
+      {
+        "path": "docs/content-review/icelandic-activation-readiness-20261126.json",
+        "ref": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+        "blob": "8cbfcddfed4baf07981cd417ba57d62112b6f3c6",
+        "pr": 378
+      },
+      {
+        "path": "content/source/icelandic-03.json",
+        "ref": "49741a68466bfa4f8d58bba33ecae17f9c8d6c12",
+        "blob": "4a5e781eaf98b22ed31fa233f8943f1340f568e6"
+      },
+      {
+        "path": "content/source/icelandic-334.json",
+        "ref": "647fae03c96a2a40d70c62d0ac563aff4ee3181e",
+        "blob": "92a0755598b909637c0a2795fc6d17fb4da49f51",
+        "pr": 371
+      },
+      {
+        "path": "content/source/icelandic-333.json",
+        "ref": "647fae03c96a2a40d70c62d0ac563aff4ee3181e",
+        "blob": "0c6d4c75b6da2d0ebe78026a8006e68f4844bdc9",
+        "pr": 371
+      },
+      {
+        "path": "docs/content-review/icelandic-startbank-review-decisions-02-20261127.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "de7e0ac23521f9732638c7a13e61638b57fc7ab3"
+      },
+      {
+        "path": "content/source/icelandic-340.json",
+        "ref": "c34442cf123fca460c0f2bf8aee653459dd41e0e",
+        "blob": "930914401b324c2dcc04537adac19c9629ebf9c5",
+        "pr": 372
+      },
+      {
+        "path": "content/source/icelandic-341.json",
+        "ref": "c34442cf123fca460c0f2bf8aee653459dd41e0e",
+        "blob": "e53b9d3c616d4955b2d9d5ece72e4301134dd3f7",
+        "pr": 372
+      },
+      {
+        "path": "scripts/icelandic-315-320.test.cjs",
+        "ref": "effdc9c78cfb962330881ec8c1bf1361df97f5ae",
+        "blob": "f5a6c3f3f01c9883160416dd1b9eeacc6f622b9b"
+      },
+      {
+        "path": "content/source/icelandic-342.json",
+        "ref": "c34442cf123fca460c0f2bf8aee653459dd41e0e",
+        "blob": "10ede9f3b3f105edbc09b7dae7cc7a504dd7a68f",
+        "pr": 372
+      },
+      {
+        "path": "docs/content-review/icelandic-startbank-review-decisions-01-20261127.json",
+        "ref": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+        "blob": "c773bae9d14b64e86d6e19152f62bdc6491eea81"
+      },
+      {
+        "path": "content/source/icelandic-338.json",
+        "ref": "c34442cf123fca460c0f2bf8aee653459dd41e0e",
+        "blob": "7a1d36b6e3f4c0ed425e1ac511fd0471a58db517",
+        "pr": 372
+      },
+      {
+        "path": "content/source/icelandic-19.json",
+        "ref": "49741a68466bfa4f8d58bba33ecae17f9c8d6c12",
+        "blob": "d6adbd841f0cb7205b124ad3aa0f8a675483b428"
+      },
+      {
+        "path": "content/source/icelandic-06.json",
+        "ref": "49741a68466bfa4f8d58bba33ecae17f9c8d6c12",
+        "blob": "cb6ba9c2b2763d55e1d6efdb52cd281bf46e8b38"
+      },
+      {
+        "path": "content/source/icelandic-339.json",
+        "ref": "c34442cf123fca460c0f2bf8aee653459dd41e0e",
+        "blob": "acfba254e0d0e6c36f60f21d9aa416c609153567",
+        "pr": 372
+      },
+      {
+        "path": "content/source/icelandic-336.json",
+        "ref": "647fae03c96a2a40d70c62d0ac563aff4ee3181e",
+        "blob": "7d7c5c22ab3c86e03ee063c2a080843cb00b3f4a",
+        "pr": 371
+      },
+      {
+        "path": "content/source/icelandic-337.json",
+        "ref": "647fae03c96a2a40d70c62d0ac563aff4ee3181e",
+        "blob": "c29355cf53f7ada4c3f2269c2adb469dcac0ee9b",
+        "pr": 371
+      },
+      {
+        "path": "content/source/icelandic-335.json",
+        "ref": "647fae03c96a2a40d70c62d0ac563aff4ee3181e",
+        "blob": "33aa9a35f8e7fc30ca9085ecdf1ff1e4b8258b28",
+        "pr": 371
+      },
+      {
+        "path": "src/content/word-levels-icelandic-pilot-expansion.json",
+        "ref": "a13595e60bd32dc2112642752012d6d0f18900ab",
+        "blob": "6dcdb69bcb4cdc847fd2dd659993315bf4c92810",
+        "pr": 729
+      },
+      {
+        "path": "docs/content-review/icelandic-level-coverage-ledger-20261127.json",
+        "ref": "a25b3069a6ad60877c0f1ac5345679c6888c86a2",
+        "blob": "5807389b16956524a9de3daa85705e2ecdd1ec0b",
+        "pr": 385
+      },
+      {
+        "path": "docs/content-review/icelandic-ordinary-wiring-slice-20261127.json",
+        "ref": "a25b3069a6ad60877c0f1ac5345679c6888c86a2",
+        "blob": "d87416b359b1cfce6fe5008cda30a64e39b60861",
+        "pr": 385
+      },
+      {
+        "path": "src/content/icelandicOrdinaryWiring.ts",
+        "ref": "a25b3069a6ad60877c0f1ac5345679c6888c86a2",
+        "blob": "ab87c875a9445845f019841256ccdd99cb26f750",
+        "pr": 385
+      },
+      {
+        "path": "docs/content-review/icelandic-startbank-review-batch-01-20261126.json",
+        "ref": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+        "blob": "06c259ed5eecdac955d6ed52a7a5dcdd7c5c43c3",
+        "pr": 378
+      },
+      {
+        "path": "docs/content-review/icelandic-startbank-selection-20261126.json",
+        "ref": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+        "blob": "4e42179eaaadac3989dd510ce77e1715212d509a",
+        "pr": 378
+      },
+      {
+        "path": "src/content/icelandicOrdinaryActivation.ts",
+        "ref": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+        "blob": "977af923d4909b77b19a389a251ca1495e33c118",
+        "pr": 378
+      },
+      {
+        "path": "src/content/icelandicOrdinaryStartBank.ts",
+        "ref": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+        "blob": "2edad03d80c5ea2116841ff238d655be3421e28a",
+        "pr": 378
+      },
+      {
+        "path": "content/source/icelandic-305.json",
+        "ref": "57640fc49187d477056af675d86109c4c3e613f0",
+        "blob": "95ff01bc1f220b9abd07f8c8eb3d6ee300cb8fcf",
+        "pr": 284
+      },
+      {
+        "path": "content/source/icelandic-304.json",
+        "ref": "7772cedcf0fab13c29e7538692ea812bba698aee",
+        "blob": "2a2995f963f0db47b4db5dc025c29b6100e713b6",
+        "pr": 281
+      },
+      {
+        "path": "content/source/icelandic-303.json",
+        "ref": "fb83df968e6eff09d3eb3385208bc604a59c8415",
+        "blob": "5e4b3c6a1af198c60e155c0573ecd482d9d03cbf",
+        "pr": 279
+      },
+      {
+        "path": "content/source/icelandic-302.json",
+        "ref": "388da354c78ffafb5c5db538fe68401ed772aec2",
+        "blob": "6635675954462f157ec3c53b234c04b2d3bdd189",
+        "pr": 276
+      },
+      {
+        "path": "content/source/icelandic-301.json",
+        "ref": "7350e2a9b15cfd7067faee58f5a06bed5cf71b23",
+        "blob": "92b5db7a7b097ca129a335209909acf31386b424",
+        "pr": 275
+      },
+      {
+        "path": "content/source/icelandic-300.json",
+        "ref": "afeeb6cf2c0a0c411d20ce3ecf0d1ffd83c4e19c",
+        "blob": "4a9c3a8e3e5ef3b2fceb5dba99d001889f814617",
+        "pr": 272
+      },
+      {
+        "path": "content/source/icelandic-298.json",
+        "ref": "09b5b1a3ec309c72bd37d394a570cc4c68c78a57",
+        "blob": "4bb471ef732454899a953bda77fab933df91475e",
+        "pr": 267
+      },
+      {
+        "path": "content/source/icelandic-297.json",
+        "ref": "419253fd7e8bacbdd1ead90604fdf22c6c6df30f",
+        "blob": "9a9fa7f121bef59e80044cf88d8602603dd2fe45",
+        "pr": 266
+      },
+      {
+        "path": "content/source/icelandic-295.json",
+        "ref": "fc192d2ab0323316b3757c3b26b0946c1594979f",
+        "blob": "5b50c3528a28cf112e2c8ef4f554970026b4af63",
+        "pr": 262
+      },
+      {
+        "path": "content/source/icelandic-294.json",
+        "ref": "4fd52f500e0fb29edaa53c0869f76f621a217b8b",
+        "blob": "3e23ab1692e9885d12bc632a4c56b285407108ac",
+        "pr": 261
+      },
+      {
+        "path": "content/source/icelandic-293.json",
+        "ref": "e2ef622c21cd1c840d73c8ad13253b9fe945570f",
+        "blob": "c979d4b1b28d7d850d75e2d72347f547cb4b1e68",
+        "pr": 258
+      },
+      {
+        "path": "content/source/icelandic-292.json",
+        "ref": "7e35b03332e8851b26853f17add0e291d75eb462",
+        "blob": "94dbcdd9034532a97f92da2bca8bebecabbc637e",
+        "pr": 257
+      },
+      {
+        "path": "content/source/icelandic-291.json",
+        "ref": "4d9ac8eabf6ea4e0974698737f3b3c0c610e4e68",
+        "blob": "9150f10be4f85faedbfa1315a235513f4945def2",
+        "pr": 253
+      },
+      {
+        "path": "content/source/icelandic-290.json",
+        "ref": "ddb29411d59a750a822a21692586411a365ee1a0",
+        "blob": "f1bf0d17908dc17bc509a65970015ec1a422b7cf",
+        "pr": 252
+      },
+      {
+        "path": "content/source/icelandic-289.json",
+        "ref": "5ab4d3d679a3ade768781263ace62a7ec8c62e53",
+        "blob": "5d140d046c89a4aba42116bc37dc6a1d16253c0c",
+        "pr": 248
+      },
+      {
+        "path": "content/source/icelandic-288.json",
+        "ref": "e80e5b062a60d036388173abc13e7b5d6de023db",
+        "blob": "8a314b4904a9752ce74ff1c7473ec909207b9c67",
+        "pr": 247
+      },
+      {
+        "path": "content/source/icelandic-287.json",
+        "ref": "42a8b58ecc736b3edd5f1250b80964cac802ab60",
+        "blob": "ea5c24602809691446ec51721507aec62fc6869d",
+        "pr": 244
+      },
+      {
+        "path": "content/source/icelandic-286.json",
+        "ref": "1693c981d79da0f0d4d6c18815c016afbf842dcc",
+        "blob": "b2556de82a85f073574c0c3c74466d8ecfa91763",
+        "pr": 243
+      },
+      {
+        "path": "content/source/icelandic-285.json",
+        "ref": "d40c4d6d72c1884a870dab6470905aa76c51b2be",
+        "blob": "462b0c2fad48b633b7f7e42133c7ac39822a0da5",
+        "pr": 239
+      },
+      {
+        "path": "content/source/icelandic-284.json",
+        "ref": "b810613be902588f36a421429ac6f487bcfcf161",
+        "blob": "e721129d04993bf0e3bb1e8cabacbdd0280abb98",
+        "pr": 238
+      },
+      {
+        "path": "content/source/icelandic-283.json",
+        "ref": "82b30d11c1a672416df411132e86f05e3685ff5b",
+        "blob": "0e97035c6da1be729984fb2509165b5e18133b76",
+        "pr": 233
+      },
+      {
+        "path": "content/source/icelandic-281.json",
+        "ref": "327ab8d65c4c96532571aa6ea2a7bc34bbbf409b",
+        "blob": "fca219c8fde97c644a42bc60757b619246d48c40",
+        "pr": 190
+      },
+      {
+        "path": "content/source/icelandic-282.json",
+        "ref": "327ab8d65c4c96532571aa6ea2a7bc34bbbf409b",
+        "blob": "313f8d13cf138ff159cbedc965ff254ef1d7a9cd",
+        "pr": 190
+      },
+      {
+        "path": "content/source/icelandic-279.json",
+        "ref": "42568cfb96a6e23e0c515b35aefc086d860235c1",
+        "blob": "b7c768810ef3c4050b9a74ecc9af74f6e77d4f40",
+        "pr": 189
+      },
+      {
+        "path": "content/source/icelandic-280.json",
+        "ref": "42568cfb96a6e23e0c515b35aefc086d860235c1",
+        "blob": "ac36bc530cb7d08311549312681363c02be47c86",
+        "pr": 189
+      },
+      {
+        "path": "content/source/icelandic-246.json",
+        "ref": "afe4c3e11a2e9749ad28c18fac71fc55eed3c10d",
+        "blob": "da3e5198bd1f9d381412c099461c7bbd44e2aee1",
+        "pr": 126
+      },
+      {
+        "path": "content/source/icelandic-23-support-es-fr-20261122.json",
+        "ref": "c456572ff478b477bc32289a988bf7bde231bde8",
+        "blob": "a1d6f738eab63b92f13df986e0ec623ee37bd893",
+        "pr": 89
+      },
+      {
+        "path": "content/source/icelandic-23-support-fi-nb-da-20261122.json",
+        "ref": "19ebca1020a0fc7fe00cbb70c20353caab9b518f",
+        "blob": "ab86baccc12b1a2ba440c79f28532ca97f08fd2e",
+        "pr": 92
+      },
+      {
+        "path": "content/source/icelandic-23-support-sr-de-20261122.json",
+        "ref": "c456572ff478b477bc32289a988bf7bde231bde8",
+        "blob": "fb4c1edc395daed3de48761fc2d62ad93e517ffc",
+        "pr": 89
+      },
+      {
+        "path": "content/source/icelandic-23-support-zh-ja-ko-20261122.json",
+        "ref": "db97bc31a38bc508ea2febd49714567f33a53570",
+        "blob": "11a511cdbcb1230e1c5ff46d466e305df31c56f3",
+        "pr": 95
+      },
+      {
+        "path": "content/source/icelandic-23.json",
+        "ref": "ffde7a27e4c2d70c3f7eb35ccd79a32a328e8d02",
+        "blob": "92ab39f2d78be7baf4b79569890ed4750591825c",
+        "pr": 86
+      },
+      {
+        "path": "content/source/icelandic-24-food-plurals-20261122.json",
+        "ref": "94164609caadc196edc58be0e5ed3f8b88d299f7",
+        "blob": "accf9b07838c4a4dd3a21ecc292e16592d2c8be6",
+        "pr": 143
+      },
+      {
+        "path": "content/source/icelandic24-food-hints-nb-de-es-20261122.json",
+        "ref": "970bf0f3e7b35cec3e3c1d2c8144d74cd80e0831",
+        "blob": "43af29087bc293d7704b2307e4d55bc9781cee65",
+        "pr": 104
+      },
+      {
+        "path": "content/source/icelandic24-food-hints-sr-fr-fi-da-20261123.json",
+        "ref": "543a1c7d3cd17b8ccb462dc1f0205bbf0cddf6da",
+        "blob": "d8b2e7fe3f0a37fb3234eee00d52b72dc528eab2",
+        "pr": 106
+      },
+      {
+        "path": "content/source/icelandic24-food-hints-zh-ja-ko-20261123.json",
+        "ref": "bf595be1c9228b766b4da5146d5058ffc0123289",
+        "blob": "8c552ed592849aaef13122a786bc1af4684c4ccd",
+        "pr": 122
+      },
+      {
+        "path": "docs/content-review/icelandic24-food-invariant-plural-prompt-corrections-20261123.json",
+        "ref": "bf595be1c9228b766b4da5146d5058ffc0123289",
+        "blob": "9b7e30a22924c5147c264480a910cd30cbdc82dd",
+        "pr": 122
+      },
+      {
+        "path": "docs/content-review/icelandic24-food-plural-bin-20261123.json",
+        "ref": "94164609caadc196edc58be0e5ed3f8b88d299f7",
+        "blob": "3483ce9e83c6a1e662f47509840b7182f05c41ff",
+        "pr": 143
+      },
+      {
+        "path": "docs/content-review/icelandic24-food-plural-overlap-20261123.json",
+        "ref": "94164609caadc196edc58be0e5ed3f8b88d299f7",
+        "blob": "bf969d57c016b34df0f7a0aec7bae73b9167ae75",
+        "pr": 143
+      },
+      {
+        "path": "content/source/icelandic-259.json",
+        "ref": "e4e38f124784f56b4d90aa46050d88ae647547f3",
+        "blob": "4ead7a136d5c19e1aa88fe7a20fcde4d9450d035",
+        "pr": 140
+      },
+      {
+        "path": "content/source/icelandic-260.json",
+        "ref": "e4e38f124784f56b4d90aa46050d88ae647547f3",
+        "blob": "dde447a3040de4c1a3ad8c36466e38744c9dfdcb",
+        "pr": 140
+      },
+      {
+        "path": "content/source/icelandic-257.json",
+        "ref": "0e6be9182602b3c089f65c792696a03f21e81ef5",
+        "blob": "5a95fb46a29325c237c4c56d93f9417bf10f182d",
+        "pr": 139
+      },
+      {
+        "path": "content/source/icelandic-258.json",
+        "ref": "0e6be9182602b3c089f65c792696a03f21e81ef5",
+        "blob": "24c5188d1cdf175e4badfdf85f6f5d0a45f6672f",
+        "pr": 139
+      },
+      {
+        "path": "content/source/icelandic-255.json",
+        "ref": "6e6c0564dd4991e01415b4d8caedaef2b162fb73",
+        "blob": "2bad969cbe20b69b34e3c04d0250af0ce578e001",
+        "pr": 136
+      },
+      {
+        "path": "content/source/icelandic-256.json",
+        "ref": "6e6c0564dd4991e01415b4d8caedaef2b162fb73",
+        "blob": "70a6303c17d7a226489f4a3cee242a1ae0eeb0f0",
+        "pr": 136
+      },
+      {
+        "path": "content/source/icelandic-253.json",
+        "ref": "6c8740d005c99b752a363dabef29c1448bcfdd7c",
+        "blob": "9120bf1e0bad65548e69edde035eb8cc8722c055",
+        "pr": 135
+      },
+      {
+        "path": "content/source/icelandic-254.json",
+        "ref": "6c8740d005c99b752a363dabef29c1448bcfdd7c",
+        "blob": "48b34fb6f36194d1ab3439b818ae43bfb43c8ae1",
+        "pr": 135
+      },
+      {
+        "path": "content/source/icelandic-252.json",
+        "ref": "c789839da2d7f6e6c752adf58bfd2f94b8e0ac3e",
+        "blob": "eab9e039f39567af608224a526b453553cb06462",
+        "pr": 131
+      },
+      {
+        "path": "content/source/icelandic-249.json",
+        "ref": "8b5812adeb59275be74e3035f709b3c138a1da72",
+        "blob": "7fe9df2ec4c61d18f744589e15072eee1cf43831",
+        "pr": 130
+      },
+      {
+        "path": "content/source/icelandic-250.json",
+        "ref": "8b5812adeb59275be74e3035f709b3c138a1da72",
+        "blob": "dcdc1618259d1ed2b6f2801c6f000070024747a9",
+        "pr": 130
+      },
+      {
+        "path": "content/source/icelandic-251.json",
+        "ref": "8b5812adeb59275be74e3035f709b3c138a1da72",
+        "blob": "121262e7ef30b4a56f96c3bd40d2cde49aeb664f",
+        "pr": 130
+      },
+      {
+        "path": "content/source/icelandic-248.json",
+        "ref": "c68d1445da2c03278a8e37a9d54f04c38ccc6d78",
+        "blob": "2fbdd92d2798397835a00ce3a2a1022769295a9a",
+        "pr": 127
+      },
+      {
+        "path": "content/source/icelandic-247.json",
+        "ref": "afe4c3e11a2e9749ad28c18fac71fc55eed3c10d",
+        "blob": "456c4bfa1f3a67e010a4aa1abef9f68423217583",
+        "pr": 126
+      },
+      {
+        "path": "docs/content-review/icelandic24-food-plural-bin-20261123.json",
+        "ref": "bf595be1c9228b766b4da5146d5058ffc0123289",
+        "blob": "d2597f4f6432e09c0501d4acaa907ad60d1c5894",
+        "pr": 122
+      },
+      {
+        "path": "docs/content-review/icelandic24-food-plural-overlap-20261123.json",
+        "ref": "bf595be1c9228b766b4da5146d5058ffc0123289",
+        "blob": "855b5842d461c19f68d1778d5877418f64ac8305",
+        "pr": 122
+      },
+      {
+        "path": "content/source/icelandic-24-food-plurals-20261122.json",
+        "ref": "d4106b8f687a10ba96147500be2beb7b1d140d0f",
+        "blob": "29800acaedc7f9f1e30165516947b3fdbcf5c06f",
+        "pr": 100
+      }
+    ],
+    "caveat": "All 71 Icelandic-title/branch relevant open PR file listings read, all 149 targeted distinct candidate data blobs and 14 named vocabulary/is drafts read, no relevant clues/is or clues/shared refs. Does not constitute complete semantic diff of all 399 unrelated PRs or external/private archive."
+  },
+  "entries": [
+    {
+      "entryId": "is.ordinary.319.01",
+      "conceptId": "ordinary.common.bookmark",
+      "language": "is",
+      "displayWord": "BÓKAMERKI",
+      "acceptedAnswers": [
+        "BÓKAMERKI"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "easy",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.01"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.01"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.319.01",
+            "field": "vagueHint",
+            "operation": "replace",
+            "previous": "Með henni finnurðu strax aftur staðinn í sögunni.",
+            "next": "Með því finnurðu strax aftur staðinn í sögunni.",
+            "reason": "Bókamerki är neutrum (hk); den vaga ledtråden ska fungera fristående och inte anta direkttextens feminina ræma."
+          }
+        ],
+        "level": {
+          "word": "BÓKAMERKI",
+          "level": "easy"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "bókamerki",
+        "attestedForm": "bókamerki",
+        "attestedGender": "hk",
+        "binId": 50326,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=50326",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "bookmark",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Fysiskt bokmärke som håller läsplatsen, inte digital favorit.",
+      "individualLevelReview": "Lätt: två igenkännbara ordled, bruksvana väger upp längd och ó.",
+      "swAnchor": {
+        "meaningLabel": "BOKMÄRKE",
+        "searched": [
+          "BOKMÄRKE",
+          "BOKMÄRKEN",
+          "BOOKMARK",
+          "BOOK MARK"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.02",
+      "conceptId": "ordinary.common.test-tube",
+      "language": "is",
+      "displayWord": "TILRAUNAGLAS",
+      "acceptedAnswers": [
+        "TILRAUNAGLAS"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "hard",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.02"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.02"
+        },
+        "exactFieldChanges": [],
+        "level": {
+          "word": "TILRAUNAGLAS",
+          "level": "hard"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "tilraunaglas",
+        "attestedForm": "tilraunaglas",
+        "attestedGender": "hk",
+        "binId": 31983,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=31983",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "test-tube",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Provrör för vätskeprov, inte mätcylinder eller pipett.",
+      "individualLevelReview": "Svår: tolv bokstäver, au och fackord; konkret betydelse räcker inte för låg stavsvårighet.",
+      "swAnchor": {
+        "meaningLabel": "PROVRÖR",
+        "searched": [
+          "PROVRÖR",
+          "TEST TUBE",
+          "TEST-TUBE"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.03",
+      "conceptId": "ordinary.common.terrestrial-globe",
+      "language": "is",
+      "displayWord": "HNATTLÍKAN",
+      "acceptedAnswers": [
+        "HNATTLÍKAN"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "hard",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.03"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.03"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.319.03",
+            "field": "hint",
+            "operation": "replace",
+            "previous": "Hringlaga líkan af jörðinni sem sýnir höf og lönd.",
+            "next": "Kúla sem sýnir jörðina í smækkaðri mynd, með höfum og löndum.",
+            "reason": "Kúla (tredimensionell kropp) i stället för hringlaga (rund i plan); undviker även ordledet líkan."
+          },
+          {
+            "entryId": "is.ordinary.319.03",
+            "field": "hintTranslations.sv.hint",
+            "operation": "replace",
+            "previous": "Rund modell av jorden med hav och länder på ytan.",
+            "next": "Ett klot som visar jorden i liten skala, med hav och länder.",
+            "reason": "Klot särskiljer jordglob från en rund världskarta."
+          },
+          {
+            "entryId": "is.ordinary.319.03",
+            "field": "hintTranslations.en.hint",
+            "operation": "replace",
+            "previous": "A round model of Earth that shows seas and countries.",
+            "next": "A ball-shaped model of Earth with seas and countries marked on it.",
+            "reason": "Ball-shaped distinguishes a globe from a circular map."
+          }
+        ],
+        "level": {
+          "word": "HNATTLÍKAN",
+          "level": "hard"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "hnattlíkan",
+        "attestedForm": "hnattlíkan",
+        "attestedGender": "hk",
+        "binId": 46123,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=46123",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "terrestrial-globe",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Tredimensionell jordglob, inte platt karta eller allmän boll.",
+      "individualLevelReview": "Svår: komplex konsonantföljd hn- och sammansättning, í.",
+      "swAnchor": {
+        "meaningLabel": "JORDGLOB",
+        "searched": [
+          "JORDGLOB",
+          "GLOB",
+          "GLOBE",
+          "TERRESTRIAL GLOBE"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.04",
+      "conceptId": "ordinary.common.thermometer",
+      "language": "is",
+      "displayWord": "HITAMÆLIR",
+      "acceptedAnswers": [
+        "HITAMÆLIR"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "medium",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.04"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.04"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.319.04",
+            "field": "vagueHint",
+            "operation": "replace",
+            "previous": "Talan getur lækkað þegar þú ferð með það úr herberginu út í snjóinn.",
+            "next": "Talan getur lækkað þegar þú ferð með hann úr herberginu út í snjóinn.",
+            "reason": "Hitamælir är maskulinum (kk); fristående vag ledtråd ska inte hänvisa med neutrum till tæki i direkttexten."
+          }
+        ],
+        "level": {
+          "word": "HITAMÆLIR",
+          "level": "medium"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "hitamælir",
+        "attestedForm": "hitamælir",
+        "attestedGender": "kk",
+        "binId": 74789,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=74789",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "thermometer",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Termometer som mäter temperatur, inte väderstation.",
+      "individualLevelReview": "Medel: konkret verktyg, æ och två ordled.",
+      "swAnchor": {
+        "meaningLabel": "TERMOMETER",
+        "searched": [
+          "TERMOMETER",
+          "THERMOMETER"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.05",
+      "conceptId": "ordinary.common.measuring-tape",
+      "language": "is",
+      "displayWord": "MÆLIBAND",
+      "acceptedAnswers": [
+        "MÆLIBAND"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "medium",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.05"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.05"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.319.05",
+            "field": "vagueHint",
+            "operation": "replace",
+            "previous": "Hún getur fylgt bogadreginni brún þar sem stíf reglustika hentar illa.",
+            "next": "Það getur fylgt bogadreginni brún þar sem stíf reglustika hentar illa.",
+            "reason": "Mæliband är neutrum (hk); fristående vag ledtråd ska inte anta direkttextens feminina ræma."
+          }
+        ],
+        "level": {
+          "word": "MÆLIBAND",
+          "level": "medium"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "mæliband",
+        "attestedForm": "mæliband",
+        "attestedGender": "hk",
+        "binId": 18398,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=18398",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "measuring-tape",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Böjligt måttband som kan följa en böjd kant, inte stel linjal.",
+      "individualLevelReview": "Medel: konkret verktyg, æ och sammansättning.",
+      "swAnchor": {
+        "meaningLabel": "MÅTTBAND",
+        "searched": [
+          "MÅTTBAND",
+          "MEASURING TAPE",
+          "TAPE MEASURE"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.06",
+      "conceptId": "ordinary.common.counting-abacus",
+      "language": "is",
+      "displayWord": "TALNAGRIND",
+      "acceptedAnswers": [
+        "TALNAGRIND"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "hard",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.06"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.06"
+        },
+        "exactFieldChanges": [],
+        "level": {
+          "word": "TALNAGRIND",
+          "level": "hard"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "talnagrind",
+        "attestedForm": "talnagrind",
+        "attestedGender": "kvk",
+        "binId": 129445,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=129445",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "counting-abacus",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Kulram med skjutbara kulor för räkning, inte vanligt rutnät.",
+      "individualLevelReview": "Svår: mindre självklar sammansättning och referent.",
+      "swAnchor": {
+        "meaningLabel": "KULRAM",
+        "searched": [
+          "KULRAM",
+          "ABACUS",
+          "COUNTING FRAME"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.07",
+      "conceptId": "ordinary.common.postage-stamp",
+      "language": "is",
+      "displayWord": "FRÍMERKI",
+      "acceptedAnswers": [
+        "FRÍMERKI"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "easy",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.07"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.07"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.319.07",
+            "field": "hintTranslations.sv.hint",
+            "operation": "replace",
+            "previous": "Liten pappersbit som visar att portot är betalt.",
+            "next": "Liten pappersbit som visar att du har betalat för att skicka ett brev.",
+            "reason": "Förklarar porto med en konkret barnnära handling."
+          },
+          {
+            "entryId": "is.ordinary.319.07",
+            "field": "vagueHint",
+            "operation": "replace",
+            "previous": "Hann fer oft efst til hægri áður en bréfið er sent.",
+            "next": "Það fer oft efst til hægri áður en bréfið er sent.",
+            "reason": "Frímerki är neutrum (hk); fristående vag ledtråd ska inte anta direkttextens maskulina pappírsmiði."
+          }
+        ],
+        "level": {
+          "word": "FRÍMERKI",
+          "level": "easy"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "frímerki",
+        "attestedForm": "frímerki",
+        "attestedGender": "hk",
+        "binId": 473075,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=473075",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "postage-stamp",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Fysiskt frimärke för porto, inte stämpel eller själva avgiften.",
+      "individualLevelReview": "Lätt: vanligt föremål, igenkännbara led trots í.",
+      "swAnchor": {
+        "meaningLabel": "FRIMÄRKE",
+        "searched": [
+          "FRIMÄRKE",
+          "STAMP",
+          "POSTAGE STAMP"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.08",
+      "conceptId": "ordinary.common.mail-envelope",
+      "language": "is",
+      "displayWord": "UMSLAG",
+      "acceptedAnswers": [
+        "UMSLAG"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "easy",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.08"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.08"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.319.08",
+            "field": "hintTranslations.en.vagueHint",
+            "operation": "replace",
+            "previous": "The recipient’s name goes on the outside.",
+            "next": "The name of the person getting the letter goes on the outside.",
+            "reason": "Ersätter det svårare recipient utan att avslöja facit."
+          }
+        ],
+        "level": {
+          "word": "UMSLAG",
+          "level": "easy"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "umslag",
+        "attestedForm": "umslag",
+        "attestedGender": "hk",
+        "binId": 470770,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=470770",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "mail-envelope",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Kuvert för brev, inte bokomslag (umslag har andra betydelser).",
+      "individualLevelReview": "Lätt: kort vanligt konkret substantiv.",
+      "swAnchor": {
+        "meaningLabel": "KUVERT",
+        "searched": [
+          "KUVERT",
+          "ENVELOPE",
+          "MAIL ENVELOPE"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.09",
+      "conceptId": "ordinary.common.sheet-music-page",
+      "language": "is",
+      "displayWord": "NÓTNABLAÐ",
+      "acceptedAnswers": [
+        "NÓTNABLAÐ"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "neuter",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "medium",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.09"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.09"
+        },
+        "exactFieldChanges": [],
+        "level": {
+          "word": "NÓTNABLAÐ",
+          "level": "medium"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "nótnablað",
+        "attestedForm": "nótnablað",
+        "attestedGender": "hk",
+        "binId": 20076,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=20076",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "sheet-music-page",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Notblad, läsbart ark med musiknotation, inte notställ eller en ensam not.",
+      "individualLevelReview": "Medel: musikalisk betydelse, ó och ð i två led.",
+      "swAnchor": {
+        "meaningLabel": "NOTBLAD",
+        "searched": [
+          "NOTBLAD",
+          "NOTPAPPER",
+          "SHEET MUSIC",
+          "MUSIC SHEET"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.319.10",
+      "conceptId": "ordinary.common.recorder-instrument",
+      "language": "is",
+      "displayWord": "BLOKKFLAUTA",
+      "acceptedAnswers": [
+        "BLOKKFLAUTA"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "level": "medium",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+          "path": "content/source/icelandic-319.json",
+          "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+          "selector": {
+            "entryId": "is.ordinary.319.10"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-319.json",
+        "preparedSourceBlob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "selector": {
+          "entryId": "is.ordinary.319.10"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.319.10",
+            "field": "hint",
+            "operation": "replace",
+            "previous": "Flauta sem þú heldur beint fyrir framan þig og blæst í að ofan á meðan þú lokar götunum með fingrunum.",
+            "next": "Hljóðfæri með götum sem þú lokar með fingrunum. Þú heldur því beint fyrir framan þig og blæst í endann efst.",
+            "reason": "Ersätter ordledet flauta och behåller den särskiljande spelställningen; inga givna svar."
+          }
+        ],
+        "level": {
+          "word": "BLOKKFLAUTA",
+          "level": "medium"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "blokkflauta",
+        "attestedForm": "blokkflauta",
+        "attestedGender": "kvk",
+        "binId": 153582,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=153582",
+            "role": "BÍN-lemma-gender-morphology"
+          },
+          {
+            "url": "https://tonis.is/hljodfaerin/blokkflauta/",
+            "role": "Icelandic-music-school-instrument-description"
+          }
+        ],
+        "editorialSense": "recorder-instrument",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Blockflöjt med ändblåsning och fingerhål, inte tvärflöjt eller visselpipa.",
+      "individualLevelReview": "Medel: välkänt instrument, men kk och au i sammansättning.",
+      "swAnchor": {
+        "meaningLabel": "BLOCKFLÖJT",
+        "searched": [
+          "BLOCKFLÖJT",
+          "RECORDER"
+        ],
+        "status": "No exact matched sv/en peer in measured source/catalog/candidate objects; not approved mapping. Semantic search not exhaustive."
+      },
+      "media": {
+        "image": "Exact approved Work mapping/private original unverified. No new order on conjecture.",
+        "azure": "No approved speech mapping or synthesis. Acute stop and 0 kr. Actual playback not verified.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    }
+  ],
+  "canonicalSourceDelta": {
+    "sourceFile": {
+      "targetPath": "content/source/icelandic-319.json",
+      "before": null,
+      "exactOriginal": {
+        "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+        "blob": "e051358e93021b6d07ffdc7b3e2ef56470862ecd",
+        "sha256": "c51ab165aa3452c4f9c4ba4c81b507b6160d73167e121f2dae080a615c92d732"
+      },
+      "selection": {
+        "rows": [
+          "is.ordinary.319.01",
+          "is.ordinary.319.02",
+          "is.ordinary.319.03",
+          "is.ordinary.319.04",
+          "is.ordinary.319.05",
+          "is.ordinary.319.06",
+          "is.ordinary.319.07",
+          "is.ordinary.319.08",
+          "is.ordinary.319.09",
+          "is.ordinary.319.10"
+        ]
+      },
+      "applyOnlyExactFieldChanges": [
+        {
+          "entryId": "is.ordinary.319.03",
+          "field": "hint",
+          "operation": "replace",
+          "previous": "Hringlaga líkan af jörðinni sem sýnir höf og lönd.",
+          "next": "Kúla sem sýnir jörðina í smækkaðri mynd, með höfum og löndum.",
+          "reason": "Kúla (tredimensionell kropp) i stället för hringlaga (rund i plan); undviker även ordledet líkan."
+        },
+        {
+          "entryId": "is.ordinary.319.03",
+          "field": "hintTranslations.sv.hint",
+          "operation": "replace",
+          "previous": "Rund modell av jorden med hav och länder på ytan.",
+          "next": "Ett klot som visar jorden i liten skala, med hav och länder.",
+          "reason": "Klot särskiljer jordglob från en rund världskarta."
+        },
+        {
+          "entryId": "is.ordinary.319.03",
+          "field": "hintTranslations.en.hint",
+          "operation": "replace",
+          "previous": "A round model of Earth that shows seas and countries.",
+          "next": "A ball-shaped model of Earth with seas and countries marked on it.",
+          "reason": "Ball-shaped distinguishes a globe from a circular map."
+        },
+        {
+          "entryId": "is.ordinary.319.07",
+          "field": "hintTranslations.sv.hint",
+          "operation": "replace",
+          "previous": "Liten pappersbit som visar att portot är betalt.",
+          "next": "Liten pappersbit som visar att du har betalat för att skicka ett brev.",
+          "reason": "Förklarar porto med en konkret barnnära handling."
+        },
+        {
+          "entryId": "is.ordinary.319.08",
+          "field": "hintTranslations.en.vagueHint",
+          "operation": "replace",
+          "previous": "The recipient’s name goes on the outside.",
+          "next": "The name of the person getting the letter goes on the outside.",
+          "reason": "Ersätter det svårare recipient utan att avslöja facit."
+        },
+        {
+          "entryId": "is.ordinary.319.10",
+          "field": "hint",
+          "operation": "replace",
+          "previous": "Flauta sem þú heldur beint fyrir framan þig og blæst í að ofan á meðan þú lokar götunum með fingrunum.",
+          "next": "Hljóðfæri með götum sem þú lokar með fingrunum. Þú heldur því beint fyrir framan þig og blæst í endann efst.",
+          "reason": "Ersätter ordledet flauta och behåller den särskiljande spelställningen; inga givna svar."
+        },
+        {
+          "entryId": "is.ordinary.319.01",
+          "field": "vagueHint",
+          "operation": "replace",
+          "previous": "Með henni finnurðu strax aftur staðinn í sögunni.",
+          "next": "Með því finnurðu strax aftur staðinn í sögunni.",
+          "reason": "Bókamerki är neutrum (hk); den vaga ledtråden ska fungera fristående och inte anta direkttextens feminina ræma."
+        },
+        {
+          "entryId": "is.ordinary.319.04",
+          "field": "vagueHint",
+          "operation": "replace",
+          "previous": "Talan getur lækkað þegar þú ferð með það úr herberginu út í snjóinn.",
+          "next": "Talan getur lækkað þegar þú ferð með hann úr herberginu út í snjóinn.",
+          "reason": "Hitamælir är maskulinum (kk); fristående vag ledtråd ska inte hänvisa med neutrum till tæki i direkttexten."
+        },
+        {
+          "entryId": "is.ordinary.319.05",
+          "field": "vagueHint",
+          "operation": "replace",
+          "previous": "Hún getur fylgt bogadreginni brún þar sem stíf reglustika hentar illa.",
+          "next": "Það getur fylgt bogadreginni brún þar sem stíf reglustika hentar illa.",
+          "reason": "Mæliband är neutrum (hk); fristående vag ledtråd ska inte anta direkttextens feminina ræma."
+        },
+        {
+          "entryId": "is.ordinary.319.07",
+          "field": "vagueHint",
+          "operation": "replace",
+          "previous": "Hann fer oft efst til hægri áður en bréfið er sent.",
+          "next": "Það fer oft efst til hægri áður en bréfið er sent.",
+          "reason": "Frímerki är neutrum (hk); fristående vag ledtråd ska inte anta direkttextens maskulina pappírsmiði."
+        }
+      ],
+      "preparedBytes": {
+        "blob": "4bd42e1b118a99177cf1229ed0c7fb483014d3ad",
+        "sha256": "e9f0077952549c3ac4548f6d5e4590a3f3bf8ba579983bda3e7748cdd1e63091"
+      },
+      "note": "Conditional source preparation, not receiver input. Reconstruct the historical original by ten unique exact JSON value substitutions after matching its blob; verify both hashes, preserve all other bytes. Main has no such source file; no actual runtime or source change in this draft."
+    },
+    "levelFile": {
+      "path": "src/content/word-levels-icelandic-pilot-expansion.json",
+      "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "blob": "699b1b2e952caaa5be980f6c3893cd60749be3ad",
+      "status": "planned exact per-ID addition after verified F receiver/policy; base entries checked absent",
+      "changes": [
+        {
+          "pointer": "/is/is.ordinary.319.01",
+          "before": null,
+          "after": {
+            "word": "BÓKAMERKI",
+            "level": "easy"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.02",
+          "before": null,
+          "after": {
+            "word": "TILRAUNAGLAS",
+            "level": "hard"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.03",
+          "before": null,
+          "after": {
+            "word": "HNATTLÍKAN",
+            "level": "hard"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.04",
+          "before": null,
+          "after": {
+            "word": "HITAMÆLIR",
+            "level": "medium"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.05",
+          "before": null,
+          "after": {
+            "word": "MÆLIBAND",
+            "level": "medium"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.06",
+          "before": null,
+          "after": {
+            "word": "TALNAGRIND",
+            "level": "hard"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.07",
+          "before": null,
+          "after": {
+            "word": "FRÍMERKI",
+            "level": "easy"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.08",
+          "before": null,
+          "after": {
+            "word": "UMSLAG",
+            "level": "easy"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.09",
+          "before": null,
+          "after": {
+            "word": "NÓTNABLAÐ",
+            "level": "medium"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.319.10",
+          "before": null,
+          "after": {
+            "word": "BLOKKFLAUTA",
+            "level": "medium"
+          }
+        }
+      ]
+    },
+    "typedIntegration": {
+      "sourceAdapter": {
+        "path": "scripts/icelandic-ordinary-source-adapter.cjs",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "fc0e341bc67180406571413c9792201751f8c077"
+      },
+      "runtime": {
+        "path": "scripts/icelandic-ordinary-pilot-runtime.cjs",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "3ed50dd98a549f43ef374a300f1b214a660a986c"
+      },
+      "planner": {
+        "path": "scripts/plan-icelandic-ordinary-import.cjs",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "ab0f38c4c6d70206f4536b2a6099bc1a320fde1f"
+      },
+      "links": {
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      },
+      "status": "held; no link fabricated",
+      "requires": "Canonical typed runtime registration, independently verified and approved Swedish vocabulary anchors and reverse clue mapping. No implementation while Copilot sole author; no current source/runtime change."
+    },
+    "testData": {
+      "status": "planned, not trusted/approved F data",
+      "route": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "mode": "alla-ord",
+      "answerLanguage": "is",
+      "clueLanguages": [
+        "is",
+        "sv",
+        "en"
+      ],
+      "categories": [
+        "legacy-536b6f6c61"
+      ],
+      "expectedBase": "IDs absent in inspected source/catalog; built baseline not verified.",
+      "entries": [
+        {
+          "entryId": "is.ordinary.319.01",
+          "conceptId": "ordinary.common.bookmark",
+          "word": "BÓKAMERKI",
+          "level": "easy",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Lítil ræma sem sýnir hvar þú hættir að lesa í bók.",
+          "vague": "Með því finnurðu strax aftur staðinn í sögunni.",
+          "sv": {
+            "hint": "Liten remsa som visar var du slutade läsa i en bok.",
+            "vagueHint": "Med den hittar du tillbaka till berättelsen direkt."
+          },
+          "en": {
+            "hint": "A strip that marks where you stopped reading a book.",
+            "vagueHint": "It takes you straight back to the story."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.02",
+          "conceptId": "ordinary.common.test-tube",
+          "word": "TILRAUNAGLAS",
+          "level": "hard",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Mjótt rör, lokað í annan endann, fyrir lítil vökvasýni.",
+          "vague": "Nokkur geta staðið upprétt í rekka á meðan þið kannið innihaldið.",
+          "sv": {
+            "hint": "Smalt rör, stängt i ena änden, för små vätskeprov.",
+            "vagueHint": "I ett ställ kan flera stå upprätt medan ni undersöker innehållet."
+          },
+          "en": {
+            "hint": "A narrow tube closed at one end for small liquid samples.",
+            "vagueHint": "Several can stand upright in a rack during a test."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.03",
+          "conceptId": "ordinary.common.terrestrial-globe",
+          "word": "HNATTLÍKAN",
+          "level": "hard",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Kúla sem sýnir jörðina í smækkaðri mynd, með höfum og löndum.",
+          "vague": "Þegar þú snýrð því getur önnur heimsálfa komið í ljós.",
+          "sv": {
+            "hint": "Ett klot som visar jorden i liten skala, med hav och länder.",
+            "vagueHint": "När du vrider den kan nästa världsdel komma fram."
+          },
+          "en": {
+            "hint": "A ball-shaped model of Earth with seas and countries marked on it.",
+            "vagueHint": "Turn it to bring another continent into view."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.04",
+          "conceptId": "ordinary.common.thermometer",
+          "word": "HITAMÆLIR",
+          "level": "medium",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Tæki sem sýnir hve heitt eða kalt er.",
+          "vague": "Talan getur lækkað þegar þú ferð með hann úr herberginu út í snjóinn.",
+          "sv": {
+            "hint": "Instrument som visar hur varmt eller kallt det är.",
+            "vagueHint": "En siffra kan sjunka när du går från rummet ut i snön."
+          },
+          "en": {
+            "hint": "An instrument that shows how hot or cold it is.",
+            "vagueHint": "The number may drop when you carry it out into the snow."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.05",
+          "conceptId": "ordinary.common.measuring-tape",
+          "word": "MÆLIBAND",
+          "level": "medium",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Sveigjanleg ræma með strikum til að mæla lengd.",
+          "vague": "Það getur fylgt bogadreginni brún þar sem stíf reglustika hentar illa.",
+          "sv": {
+            "hint": "Böjligt band med markeringar för att mäta längd.",
+            "vagueHint": "Det kan följa en rund kant där en stel linjal är svår att använda."
+          },
+          "en": {
+            "hint": "A flexible strip marked for measuring length.",
+            "vagueHint": "It follows a curve where a stiff ruler would be awkward."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.06",
+          "conceptId": "ordinary.common.counting-abacus",
+          "word": "TALNAGRIND",
+          "level": "hard",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Rammi með kúlum sem þú færir eftir stöngum til að telja.",
+          "vague": "Færðu fimm til hliðar og athugaðu hvað margar eru eftir.",
+          "sv": {
+            "hint": "Ram med kulor som du skjuter på pinnar för att räkna.",
+            "vagueHint": "Du kan flytta fem åt ena sidan och se hur många som blir kvar."
+          },
+          "en": {
+            "hint": "A frame with beads you slide along rods to count.",
+            "vagueHint": "Move five to one side and see how many are left."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.07",
+          "conceptId": "ordinary.common.postage-stamp",
+          "word": "FRÍMERKI",
+          "level": "easy",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Lítill pappírsmiði sem sýnir að búið er að borga sendingargjaldið.",
+          "vague": "Það fer oft efst til hægri áður en bréfið er sent.",
+          "sv": {
+            "hint": "Liten pappersbit som visar att du har betalat för att skicka ett brev.",
+            "vagueHint": "Den hamnar ofta högst upp till höger innan brevet skickas."
+          },
+          "en": {
+            "hint": "A small paper label that shows postage is paid.",
+            "vagueHint": "It often goes in the top-right corner before a letter is sent."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.08",
+          "conceptId": "ordinary.common.mail-envelope",
+          "word": "UMSLAG",
+          "level": "easy",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Pappírshlíf sem þú setur bréf í til að senda það.",
+          "vague": "Nafn þess sem á að fá bréfið er skrifað utan á.",
+          "sv": {
+            "hint": "Pappersfodral som du lägger ett brev i för att skicka det.",
+            "vagueHint": "Namnet på den som ska få brevet står på utsidan."
+          },
+          "en": {
+            "hint": "A paper cover you put a letter in to mail it.",
+            "vagueHint": "The name of the person getting the letter goes on the outside."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.09",
+          "conceptId": "ordinary.common.sheet-music-page",
+          "word": "NÓTNABLAÐ",
+          "level": "medium",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Blað með táknum sem segja hvaða tóna á að spila.",
+          "vague": "Á standinum fyrir framan þig sérðu hvað kemur næst.",
+          "sv": {
+            "hint": "Papper med tecken som visar vilka toner du ska spela.",
+            "vagueHint": "På stället framför dig hjälper det dig att veta vad som kommer härnäst."
+          },
+          "en": {
+            "hint": "A page with symbols showing which notes to play.",
+            "vagueHint": "On the stand in front of you it shows what comes next."
+          }
+        },
+        {
+          "entryId": "is.ordinary.319.10",
+          "conceptId": "ordinary.common.recorder-instrument",
+          "word": "BLOKKFLAUTA",
+          "level": "medium",
+          "categoryIds": [
+            "legacy-536b6f6c61"
+          ],
+          "direct": "Hljóðfæri með götum sem þú lokar með fingrunum. Þú heldur því beint fyrir framan þig og blæst í endann efst.",
+          "vague": "Nýr tónn heyrist þegar þú lyftir fingri af rörinu.",
+          "sv": {
+            "hint": "Flöjt som du håller rakt framför dig och blåser in i upptill, medan fingrarna täcker hålen.",
+            "vagueHint": "En ny ton kommer när du lyfter ett finger från röret."
+          },
+          "en": {
+            "hint": "A flute held straight in front of you and played by blowing into the top while covering the holes.",
+            "vagueHint": "A new note sounds when you lift a finger from the pipe."
+          }
+        }
+      ],
+      "expectedCandidate": "Real typed bank and route lookup each exact ID/answer/level/language/both choices, shared UI and actual production commit. Fixture is not live proof."
+    }
+  },
+  "dependencies": [
+    "#794 revised 22/12 sequence, #795 draft b50bd738d121920df7692b32104f0e6bac3de155; no verified complete bootstrap PASS or F vocabulary policy.",
+    "Exact validated Swedish peers/reverse maps, independently accepted morphology and native clues, actual built-bank dedup.",
+    "No media synthesis/order without approved mapping, original privacy preserved; no external cost.",
+    "Normal mandatory QA/P1-P2, F supported policy, actual built history checkpoint and Cloudflare verification via central route only."
+  ],
+  "verification": {
+    "originalSourceTest": "11/11 pass; exact historical test and all six verified source fixtures.",
+    "preparedSourceTest": "12/12 pass (11 targeted plus existing global batch uniqueness test). Local source-only structural test, no active QA/CI, no full project build.",
+    "preparedLog": "✔ icelandic319 hidden source scope and report counts (3.875296ms)\n✔ is.ordinary.319.01 BÓKAMERKI morphology, clues and level (1.599434ms)\n✔ is.ordinary.319.02 TILRAUNAGLAS morphology, clues and level (0.506792ms)\n✔ is.ordinary.319.03 HNATTLÍKAN morphology, clues and level (0.346591ms)\n✔ is.ordinary.319.04 HITAMÆLIR morphology, clues and level (0.489526ms)\n✔ is.ordinary.319.05 MÆLIBAND morphology, clues and level (0.334734ms)\n✔ is.ordinary.319.06 TALNAGRIND morphology, clues and level (0.35301ms)\n✔ is.ordinary.319.07 FRÍMERKI morphology, clues and level (0.401995ms)\n✔ is.ordinary.319.08 UMSLAG morphology, clues and level (0.528474ms)\n✔ is.ordinary.319.09 NÓTNABLAÐ morphology, clues and level (0.566241ms)\n✔ is.ordinary.319.10 BLOKKFLAUTA morphology, clues and level (0.454784ms)\n✔ unique stable IDs, concepts, Icelandic answers and per-language clue texts in the entire batch (4.240685ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 274.483345\ne9f0077952549c3ac4548f6d5e4590a3f3bf8ba579983bda3e7748cdd1e63091  content/source/icelandic-319.json\n4bd42e1b118a99177cf1229ed0c7fb483014d3ad\n--- content/source/icelandic-319.json.original\t2026-12-22 16:20:59.683193604 +0100\n+++ content/source/icelandic-319.json\t2026-12-22 16:21:24.237609253 +0100\n@@ -53,7 +53,7 @@\n       \"level\": \"easy\",\n       \"levelReason\": \"Två tydliga ordled och ett igenkännbart föremål.\",\n       \"hint\": \"Lítil ræma sem sýnir hvar þú hættir að lesa í bók.\",\n-      \"vagueHint\": \"Með henni finnurðu strax aftur staðinn í sögunni.\",\n+      \"vagueHint\": \"Með því finnurðu strax aftur staðinn í sögunni.\",\n       \"hintTranslations\": {\n         \"sv\": {\n           \"hint\": \"Liten remsa som visar var du slutade läsa i en bok.\",\n@@ -226,15 +226,15 @@\n       ],\n       \"level\": \"hard\",\n       \"levelReason\": \"Förledets konsonantföljd och en särskild sammansättning.\",\n-      \"hint\": \"Hringlaga líkan af jörðinni sem sýnir höf og lönd.\",\n+      \"hint\": \"Kúla sem sýnir jörðina í smækkaðri mynd, með höfum og löndum.\",\n       \"vagueHint\": \"Þegar þú snýrð því getur önnur heimsálfa komið í ljós.\",\n       \"hintTranslations\": {\n         \"sv\": {\n-          \"hint\": \"Rund modell av jorden med hav och länder på ytan.\",\n+          \"hint\": \"Ett klot som visar jorden i liten skala, med hav och länder.\",\n           \"vagueHint\": \"När du vrider den kan nästa världsdel komma fram.\"\n         },\n         \"en\": {\n-          \"hint\": \"A round model of Earth that shows seas and countries.\",\n+          \"hint\": \"A ball-shaped model of Earth with seas and countries marked on it.\",\n           \"vagueHint\": \"Turn it to bring another continent into view.\"\n         },\n         \"sr\": {\n@@ -314,7 +314,7 @@\n       \"level\": \"medium\",\n       \"levelReason\": \"Två tydliga ordled och stavningen æ i andra ledet.\",\n       \"hint\": \"Tæki sem sýnir hve heitt eða kalt er.\",\n-      \"vagueHint\": \"Talan getur lækkað þegar þú ferð með það úr herberginu út í snjóinn.\",\n+      \"vagueHint\": \"Talan getur lækkað þegar þú ferð með hann úr herberginu út í snjóinn.\",\n       \"hintTranslations\": {\n         \"sv\": {\n           \"hint\": \"Instrument som visar hur varmt eller kallt det är.\",\n@@ -401,7 +401,7 @@\n       \"level\": \"medium\",\n       \"levelReason\": \"Stavningen æ och sammansättningen väger mot ett bekant verktyg.\",\n       \"hint\": \"Sveigjanleg ræma með strikum til að mæla lengd.\",\n-      \"vagueHint\": \"Hún getur fylgt bogadreginni brún þar sem stíf reglustika hentar illa.\",\n+      \"vagueHint\": \"Það getur fylgt bogadreginni brún þar sem stíf reglustika hentar illa.\",\n       \"hintTranslations\": {\n         \"sv\": {\n           \"hint\": \"Böjligt band med markeringar för att mäta längd.\",\n@@ -575,10 +575,10 @@\n       \"level\": \"easy\",\n       \"levelReason\": \"Konkret föremål med tydliga ordled och í i förstaledet.\",\n       \"hint\": \"Lítill pappírsmiði sem sýnir að búið er að borga sendingargjaldið.\",\n-      \"vagueHint\": \"Hann fer oft efst til hægri áður en bréfið er sent.\",\n+      \"vagueHint\": \"Það fer oft efst til hægri áður en bréfið er sent.\",\n       \"hintTranslations\": {\n         \"sv\": {\n-          \"hint\": \"Liten pappersbit som visar att portot är betalt.\",\n+          \"hint\": \"Liten pappersbit som visar att du har betalat för att skicka ett brev.\",\n           \"vagueHint\": \"Den hamnar ofta högst upp till höger innan brevet skickas.\"\n         },\n         \"en\": {\n@@ -677,7 +677,7 @@\n         },\n         \"en\": {\n           \"hint\": \"A paper cover you put a letter in to mail it.\",\n-          \"vagueHint\": \"The recipient’s name goes on the outside.\"\n+          \"vagueHint\": \"The name of the person getting the letter goes on the outside.\"\n         },\n         \"sr\": {\n           \"hint\": \"Папирни омот у који стављаш писмо за слање.\",\n@@ -849,7 +849,7 @@\n       ],\n       \"level\": \"medium\",\n       \"levelReason\": \"Instrumentet är konkret men sammansättningen har både kk och au.\",\n-      \"hint\": \"Flauta sem þú heldur beint fyrir framan þig og blæst í að ofan á meðan þú lokar götunum með fingrunum.\",\n+      \"hint\": \"Hljóðfæri með götum sem þú lokar með fingrunum. Þú heldur því beint fyrir framan þig og blæst í endann efst.\",\n       \"vagueHint\": \"Nýr tónn heyrist þegar þú lyftir fingri af rörinu.\",\n       \"hintTranslations\": {\n         \"sv\": {\n",
+    "hashesMeasured": true,
+    "sourceTestCommand": "node --test --test-name-pattern='icelandic319 hidden|is\\.ordinary\\.319\\.|unique stable IDs' scripts/icelandic-315-320.test.cjs",
+    "independentNativeAcceptance": false,
+    "externalBinRechecked": false,
+    "fullProjectBuild": false,
+    "mainChanged": false,
+    "liveVerified": false
+  },
+  "englishReconciliation": {
+    "ref": "drafts/clues/en/clue-en-clothing-23-20261222",
+    "head": "0379e8bbd6fd26ff66853b85c8ba10a5ed74d9c9",
+    "blob": "f6ff7db7a3b23039415522a2aaafd8c471346bff",
+    "sourceMainBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+    "sourceCandidateBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
+    "rows": [
+      {
+        "entryId": "legacy.en.0509",
+        "sourceMain": "Finer jacket over a shirt",
+        "sourceCandidate": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers.",
+        "mainVague": "For the meeting, a more formal top with folded lapels goes over the shirt.",
+        "candidateVague": "For the meeting, a more formal top with folded lapels goes over the shirt.",
+        "exact": true
+      },
+      {
+        "entryId": "legacy.en.0510",
+        "sourceMain": "Sleeveless garment over a shirt",
+        "sourceCandidate": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket.",
+        "mainVague": "The shirt sleeves remain fully visible despite an extra layer over the chest.",
+        "candidateVague": "The shirt sleeves remain fully visible despite an extra layer over the chest.",
+        "exact": true
+      },
+      {
+        "entryId": "legacy.en.0511",
+        "sourceMain": "Open shoes for summer.",
+        "sourceCandidate": "Open shoes held on the feet by straps, often worn in warm weather.",
+        "mainVague": "On the summer walk, toes see daylight between the straps.",
+        "candidateVague": "On the summer walk, toes see daylight between the straps.",
+        "exact": true
+      },
+      {
+        "entryId": "legacy.en.0515",
+        "sourceMain": "Soft garment worn at home after shower",
+        "sourceCandidate": "A loose, soft garment tied with a belt and often worn after a bath or shower.",
+        "mainVague": "After bathing, the guest ties a soft band around the body before breakfast.",
+        "candidateVague": "After bathing, the guest ties a soft band around the body before breakfast.",
+        "exact": true
+      }
+    ],
+    "decision": "Last exact checkpoint holds four prior direct changes; 15:16 journal confirms B23/B24 already saved, B25 recovered. Main unchanged. No duplicate or reauthorship."
+  },
+  "next": {
+    "even": [
+      {
+        "entryId": "is.ordinary.320.01",
+        "word": "TENINGAR",
+        "dependency": "is.ordinary.318.04"
+      },
+      {
+        "entryId": "is.ordinary.320.02",
+        "word": "UMSLÖG",
+        "dependency": "is.ordinary.319.08"
+      }
+    ],
+    "evenNote": "Prepare distinct grammar only with historical source and dependencies verified; hold activation while 318/319 not in main. If conditional prep blocked, #369 is.ordinary.321.01 after fresh dedup.",
+    "odd": [
+      "legacy.en.0541",
+      "legacy.en.0542"
+    ],
+    "oddSource": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7954808621"
+  }
+}
