@@ -1061,6 +1061,279 @@
       ],
       "scope": "In-memory reconstruction of existing TS source integrity conditions and draft expected values; not actual TypeScript execution, project QA, native speech, browser/device or live. Positional IDs are hypothetical only; no add schema or approved field mapping. All 44 phonemes are already present once in existing draft provenance, none newly authored. Do not copy into canonical source or create an active PR. Candidate PR filename screening: #796,793,788,772,759,755,739,732,553,412,409,408,405,391; four loader patches examined; no direct Serbian source file changes in those lists; full historical/PR/private media dedup remains unproven.",
       "activationApproved": false
+    },
+    "pictureNamingReview20261222_2046": {
+      "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+      "sourceFiles": [
+        {
+          "path": "src/content/soundPlay/sr.json",
+          "blob": "865456f3029b001d6cede7714f2d9846153c9565"
+        },
+        {
+          "path": "src/content/serbianOralChallenges.ts",
+          "blob": "255b6c1a08f3331645b7aa72a13d530627801155"
+        }
+      ],
+      "priorManifestHead": "ea5b35502e491fdd73cf39abd2ab1c81408f11dc",
+      "priorManifestBlob": "6a231665967c59c739eca22c303581a66db07190",
+      "reviewedNamedRefs": 13,
+      "reviewedDraftRows": 57,
+      "sourceMappingAssertions": 20,
+      "affectedProvisionalIds": [
+        "sr-odd-onset-027",
+        "sr-odd-onset-032",
+        "sr-odd-onset-037",
+        "sr-odd-onset-038",
+        "sr-odd-onset-041",
+        "sr-odd-onset-046",
+        "sr-odd-onset-047",
+        "sr-odd-onset-048",
+        "sr-odd-onset-050",
+        "sr-odd-onset-054",
+        "sr-odd-onset-056",
+        "sr-odd-onset-061"
+      ],
+      "findings": [
+        {
+          "word": "море",
+          "key": "🌊",
+          "meaning": "sea",
+          "alternate": "талас (wave, /t/)",
+          "reason": "In 032, a wave label starts like the intended odd word тигар /t/. In 027 it introduces a third onset. Verify a sea depiction rather than a single wave.",
+          "occurrences": [
+            {
+              "provisionalId": "sr-odd-onset-027",
+              "sourceRow": [
+                "мачка",
+                "море",
+                "зец",
+                "m",
+                "z"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1446",
+              "head": "ff195f8de0cd142cbe40e76099754302d82cbacc",
+              "blob": "d78ccf311e0d2548b0052c8f6d5205f929c45046"
+            },
+            {
+              "provisionalId": "sr-odd-onset-032",
+              "sourceRow": [
+                "мајмун",
+                "море",
+                "тигар",
+                "m",
+                "t"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1646",
+              "head": "6dc2923f78d9ea3ad475dfac5dca4d8ebcacbc47",
+              "blob": "35f4936a2f1cec44855d5eecb187ced7f2b204f2"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not actual visual/native acceptance; no new media order"
+        },
+        {
+          "word": "рука",
+          "key": "✋",
+          "meaning": "hand/arm",
+          "alternate": "шака (hand, /ʃ/) or длан (palm, /d/)",
+          "reason": "Raised palm may cue a more specific label with a different onset; 038 and 048 need an unambiguous supported spoken label.",
+          "occurrences": [
+            {
+              "provisionalId": "sr-odd-onset-038",
+              "sourceRow": [
+                "рука",
+                "ружа",
+                "пиле",
+                "r",
+                "p"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1846",
+              "head": "184515f9b3e0527bebb320bb44bf20f29b27b5ed",
+              "blob": "2594cf53de810959055a4f3f0eef58b978619dce"
+            },
+            {
+              "provisionalId": "sr-odd-onset-048",
+              "sourceRow": [
+                "рука",
+                "рак",
+                "сир",
+                "r",
+                "s"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2246",
+              "head": "9a1a3acdc60c0a4912c4b3453a1d8c6dc4536a24",
+              "blob": "eda26fbff74908e86758b265baa2444fd99ee547"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not actual visual/native acceptance; no new media order"
+        },
+        {
+          "word": "вода",
+          "key": "💧",
+          "meaning": "water",
+          "alternate": "кап (drop, /k/)",
+          "reason": "Single drop may be named кап instead of вода; 041 and 056 depend on /v/.",
+          "occurrences": [
+            {
+              "provisionalId": "sr-odd-onset-041",
+              "sourceRow": [
+                "вода",
+                "врата",
+                "трешња",
+                "v",
+                "t"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1846",
+              "head": "184515f9b3e0527bebb320bb44bf20f29b27b5ed",
+              "blob": "2594cf53de810959055a4f3f0eef58b978619dce"
+            },
+            {
+              "provisionalId": "sr-odd-onset-056",
+              "sourceRow": [
+                "вода",
+                "во",
+                "мачка",
+                "v",
+                "m"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0246",
+              "head": "c8d26b298606236654daa473999f02355ff7ce41",
+              "blob": "7c043e02fa68f4de0cf88442918e636480a307e8"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not actual visual/native acceptance; no new media order"
+        },
+        {
+          "word": "коса",
+          "key": "💇",
+          "meaning": "hair",
+          "alternate": "шишање (haircut, /ʃ/) or фризер (hairdresser, /f/)",
+          "reason": "Haircut activity rather than hair itself can make 050 contain three different onsets. Prefer a verified hair depiction if one already exists.",
+          "occurrences": [
+            {
+              "provisionalId": "sr-odd-onset-050",
+              "sourceRow": [
+                "кућа",
+                "коса",
+                "слон",
+                "k",
+                "s"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2246",
+              "head": "9a1a3acdc60c0a4912c4b3453a1d8c6dc4536a24",
+              "blob": "eda26fbff74908e86758b265baa2444fd99ee547"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not actual visual/native acceptance; no new media order"
+        },
+        {
+          "word": "трава",
+          "key": "🌱",
+          "meaning": "grass",
+          "alternate": "биљка (plant, /b/) or клица (sprout, /k/)",
+          "reason": "Seedling glyph does not specifically depict grass; in 054 the intended /t/ pairing may be lost.",
+          "occurrences": [
+            {
+              "provisionalId": "sr-odd-onset-054",
+              "sourceRow": [
+                "телефон",
+                "трава",
+                "лав",
+                "t",
+                "l"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0046",
+              "head": "4a284233dd625d887f0d3249fd74a87591fd0c21",
+              "blob": "ab3f49922d9ea39a4c919bf764c6ce7990d72241"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not actual visual/native acceptance; no new media order"
+        },
+        {
+          "word": "нота",
+          "key": "🎵",
+          "meaning": "musical note",
+          "alternate": "музика (music, /m/)",
+          "reason": "In 061 the alternative label музика shares the intended odd answer мачка /m/, so the visual cue can reverse the grouping.",
+          "occurrences": [
+            {
+              "provisionalId": "sr-odd-onset-061",
+              "sourceRow": [
+                "нос",
+                "нота",
+                "мачка",
+                "n",
+                "m"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0446",
+              "head": "6f70cac59a988c2d45e61f1010e1a68bc65b825a",
+              "blob": "b84781b771ace9f2b33f56598592b0977736ddfc"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not actual visual/native acceptance; no new media order"
+        },
+        {
+          "word": "мама",
+          "key": "👩",
+          "meaning": "mother",
+          "alternate": "жена (woman, /ʒ/)",
+          "reason": "Identical generic woman glyph as жена in current source; in 037/047 intended /m/ depends on recognizing a mother rather than generic woman.",
+          "occurrences": [
+            {
+              "provisionalId": "sr-odd-onset-037",
+              "sourceRow": [
+                "мачка",
+                "мама",
+                "зуб",
+                "m",
+                "z"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1846",
+              "head": "184515f9b3e0527bebb320bb44bf20f29b27b5ed",
+              "blob": "2594cf53de810959055a4f3f0eef58b978619dce"
+            },
+            {
+              "provisionalId": "sr-odd-onset-047",
+              "sourceRow": [
+                "мама",
+                "мајмун",
+                "пуж",
+                "m",
+                "p"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2246",
+              "head": "9a1a3acdc60c0a4912c4b3453a1d8c6dc4536a24",
+              "blob": "eda26fbff74908e86758b265baa2444fd99ee547"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not actual visual/native acceptance; no new media order"
+        },
+        {
+          "word": "жена",
+          "key": "👩",
+          "meaning": "woman",
+          "alternate": "мама (mother, /m/)",
+          "reason": "Same glyph as мама; 046 intended /ʒ/ pairing with жирафа depends on recognizing woman. Verify context and reuse only if distinguishable.",
+          "occurrences": [
+            {
+              "provisionalId": "sr-odd-onset-046",
+              "sourceRow": [
+                "жена",
+                "жирафа",
+                "лимун",
+                "ʒ",
+                "l"
+              ],
+              "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2046",
+              "head": "6523b5d68308843d17212c7070f5c1d4d21ae903",
+              "blob": "0ec7f5f36db20cb6dfa4e7734dee2632b3a86e65"
+            }
+          ],
+          "status": "hold-editorial-picture-naming-risk; not actual visual/native acceptance; no new media order"
+        }
+      ],
+      "scope": "Editorial semantic naming risk assessment from exact existing glyph labels and stored source rows; no actual visual or audio test, no native approval, no claimed media gap, no new content delta, no new canonical field mapping. Preserve all earlier data and changes:[]; review existing Work assets/approved mapping before any media request. Candidate PR metadata 398, 31 targeted file lists screened in this pass; pagination of very large file lists and historical/private-media inventory not exhaustive.",
+      "next": "Work visual assessment against existing approved image assets; native sr-RS verification of target labels and spoken prompt. Existing 027–083 remain held until approved typed recipient and stable IDs; no 084 on positional guess.",
+      "activationApproved": false
     }
   },
   "counts": {
