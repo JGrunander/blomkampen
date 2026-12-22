@@ -64,5 +64,48 @@
     "exact current base/head QA and targeted tests required",
     "central registration/promotion contract and production proof"
   ],
-  "live": "unverified"
+  "live": "unverified",
+  "recovery20261222_1630": {
+    "entryId": "A17",
+    "field": "shared Asian keyboard action row",
+    "operation": "replace",
+    "previous": "New word/Undo rendered separately before CharacterInput",
+    "next": "Existing New word/Undo control in same row to the right of the layout selector, with shared main-keyboard-controls class when present",
+    "alsoMaps": [
+      "A25/#634"
+    ],
+    "checkedMain": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+    "sourcePr": 634,
+    "sourceRef": "manual/gemensam-nytt-ord-rad",
+    "sourceBase": "5f21ae504ac9bb2cb6cd19fcce8869d356d95127",
+    "sourceHead": "0d1a9e2d79e883b663408c36a3277bf174565111",
+    "activationApproved": false,
+    "status": "recovered exact existing alternative; conditional normal code PR only",
+    "files": [
+      {
+        "path": "src/components/CharacterInput.tsx",
+        "before": "b34822eca58e349f002e3f72356e909363556507",
+        "after": "7a117593ddb8d2951849b84a8cf3fbf889f023c5"
+      },
+      {
+        "path": "src/components/Keyboard.tsx",
+        "before": "7e2eebcdc83042c4b71706a5a4e566b87cf52fcb",
+        "after": "49e54e1db954a177eb952f0e27bdcca22e55cf4d"
+      }
+    ],
+    "delta": "Existing #634 two-file delta +4/-4; same Keyboard.tsx output as #641; CharacterInput uses React.ReactNode and additionally conditional main-keyboard-controls. Do not apply both PRs or duplicate the action. Original #641 evidence remains unchanged above.",
+    "dedup": "Nine drafts/design refs inspected; existing A17 manifest reused; #759 exact head 12be56300ddf5cf0fc7b574fe4f279eae19356ce retains both before blobs; #652/#649/#639 affect CSS/ThreeStepSign, #346 affects KeyboardLayoutToggle.css. Targeted relevant PR review, not exhaustive historical semantic audit.",
+    "checks": {
+      "sourceBaseBlobsEqualMain": "2/2",
+      "namedRefEqualsExactHead": "2/2",
+      "sharedKeyboardCandidateOutputIdentical": true,
+      "cssBlob": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+      "cssFinding": "main-keyboard-controls is used by existing landscape/tablet rules and adds padding under some conditions; cannot assume layout success. Conditional shared class in #634 is an exact historical alternative, not a proven correction for previous #641 mobile failures.",
+      "runtime": "not run",
+      "fullQA": "not run",
+      "live": "unverified"
+    },
+    "nextTask": "At correct #794 gate, Copilot chooses one compatible candidate only, verify actual no-overflow and control height on 320/390/430 portrait and iPad portrait/landscape, manual/auto zoom, toggle, new word/undo, page navigation, main and Dela routes, unchanged sv/en. Account for A10/A25 CSS and #346. Keep existing failed QA evidence; ordinary exact-base/head QA and genuine Joakim PR approval required.",
+    "gate": "#795 merged as dormant foundation, not B1 production proof; no active release PR, no new QA or automatic approval."
+  }
 }
