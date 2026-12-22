@@ -1685,5 +1685,330 @@
       }
     ],
     "qa": "18/18 isolated JavaScript assertions, not a browser, React, TypeScript or actual layout test. No new runtime or approval."
+  },
+  "domFixtureQA": {
+    "date": "2026-12-22",
+    "environment": "Local headless Chromium via Python Playwright, isolated HTML fixture at 1024x768; not game runtime",
+    "scope": "Four actual DOM boxes using current SwedishSoundPlay selector names, two nested uniform CSS scales, two middle rows translated, repeated geometry reading with previous offsets removed; simplified fixture solver uses known scale product, not automatic ancestor detection or full saved validation adapter. Picture/count cases differ only by data-answer-kind, not actual game layouts.",
+    "html": "<style>body{margin:0}.outer,.inner{transform-origin:top left}.section{width:280px;display:flex;flex-direction:column;align-items:center;gap:12px}.row{box-sizing:border-box;width:100%;border:1px solid #999;display:flex;align-items:center;justify-content:center}.flower{height:80px}.title{height:40px;margin:8px 0 0}.actions{height:50px;margin-top:18px}.answers{height:100px;margin-top:48px}button{height:44px}</style><div class=\"outer\"><div class=\"inner\"><section class=\"section\" data-sound-play data-answer-kind=\"pictures\"><div class=\"row flower\" data-testid=\"sound-play-focus\">flower</div><h2 class=\"row title sound-play-task\">Title</h2><div class=\"row actions sound-play-compact-actions\"><button onclick=\"this.dataset.clicked='yes'\">Hear</button></div><div class=\"row answers sound-play-answer-area\">answers</div></section></div></div>",
+    "js": "({outer,inner,mode,kind})=>{const s=document.querySelector('section'), rows=[s.querySelector('[data-testid=sound-play-focus]'),s.querySelector('.sound-play-task'),s.querySelector('.sound-play-compact-actions'),s.querySelector('.sound-play-answer-area')];document.querySelector('.outer').style.transform=`scale(${outer})`;document.querySelector('.inner').style.transform=`scale(${inner})`;s.dataset.answerKind=kind;\nconst rects=()=>rows.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,width:r.width,height:r.height}});\nconst gaps=r=>r.slice(1).map((v,i)=>v.top-r[i].bottom);\nconst measure=(previous=[0,0])=>{if(mode!=='auto')return null;const scale=outer*inner;const r=rects().map((v,i)=>({top:v.top/scale-[0,...previous,0][i],bottom:v.bottom/scale-[0,...previous,0][i]}));const [f,t,a,b]=r;const g=(b.top-f.bottom-(t.bottom-t.top)-(a.bottom-a.top))/3;return {titleOffset:f.bottom+g-t.top,actionsOffset:f.bottom+g+(t.bottom-t.top)+g-a.top};};\nconst before=rects(), p=measure();if(p){rows[1].style.translate=`0px ${p.titleOffset}px`;rows[2].style.translate=`0px ${p.actionsOffset}px`;}const after=rects(), again=measure(p?[p.titleOffset,p.actionsOffset]:[0,0]);const same=(a,b)=>Math.abs(a-b)<0.05;return {beforeGaps:gaps(before),afterGaps:gaps(after),anchors:same(before[0].top,after[0].top)&&same(before[0].bottom,after[0].bottom)&&same(before[3].top,after[3].top)&&same(before[3].bottom,after[3].bottom),dimensions:before.every((r,i)=>same(r.width,after[i].width)&&same(r.height,after[i].height)),repeat:p?Math.abs(p.titleOffset-again.titleOffset)<0.05&&Math.abs(p.actionsOffset-again.actionsOffset)<0.05:again===null,equal:p?Math.max(...gaps(after))-Math.min(...gaps(after))<0.05:gaps(before).every((g,i)=>same(g,gaps(after)[i])),offset:p};}",
+    "procedure": "For each scale pair and each kind pictures/count, set fixture HTML on fresh page at 1024x768, evaluate js with mode:auto, outer/inner/kind. Playwright get_by_role('button',name='Hear').click(); assert data-clicked=yes. Assert anchors, dimensions, repeat and equal all true (0.05 viewport px tolerance). For manual case evaluate with mode:manual; assert null offset and unchanged gaps/anchors/dimensions; no click asserted.",
+    "results": [
+      {
+        "mode": "auto",
+        "kind": "pictures",
+        "scale": [
+          1,
+          1
+        ],
+        "beforeGaps": [
+          20,
+          30,
+          60
+        ],
+        "afterGaps": [
+          36.666664123535156,
+          36.66667175292969,
+          36.66667175292969
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "count",
+        "scale": [
+          1,
+          1
+        ],
+        "beforeGaps": [
+          20,
+          30,
+          60
+        ],
+        "afterGaps": [
+          36.666664123535156,
+          36.66667175292969,
+          36.66667175292969
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "pictures",
+        "scale": [
+          0.85,
+          1
+        ],
+        "beforeGaps": [
+          17,
+          25.5,
+          51
+        ],
+        "afterGaps": [
+          31.166664123535156,
+          31.166671752929688,
+          31.166671752929688
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "count",
+        "scale": [
+          0.85,
+          1
+        ],
+        "beforeGaps": [
+          17,
+          25.5,
+          51
+        ],
+        "afterGaps": [
+          31.166664123535156,
+          31.166671752929688,
+          31.166671752929688
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "pictures",
+        "scale": [
+          0.65,
+          1
+        ],
+        "beforeGaps": [
+          13,
+          19.49999237060547,
+          39
+        ],
+        "afterGaps": [
+          23.833328247070312,
+          23.833351135253906,
+          23.833328247070312
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "count",
+        "scale": [
+          0.65,
+          1
+        ],
+        "beforeGaps": [
+          13,
+          19.49999237060547,
+          39
+        ],
+        "afterGaps": [
+          23.833328247070312,
+          23.833351135253906,
+          23.833328247070312
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "pictures",
+        "scale": [
+          0.75,
+          0.8
+        ],
+        "beforeGaps": [
+          12,
+          18,
+          36
+        ],
+        "afterGaps": [
+          22,
+          22,
+          22
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "count",
+        "scale": [
+          0.75,
+          0.8
+        ],
+        "beforeGaps": [
+          12,
+          18,
+          36
+        ],
+        "afterGaps": [
+          22,
+          22,
+          22
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "pictures",
+        "scale": [
+          1.2,
+          1.25
+        ],
+        "beforeGaps": [
+          29.99999237060547,
+          45,
+          90.00003051757812
+        ],
+        "afterGaps": [
+          55.00000762939453,
+          54.99998474121094,
+          55
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "count",
+        "scale": [
+          1.2,
+          1.25
+        ],
+        "beforeGaps": [
+          29.99999237060547,
+          45,
+          90.00003051757812
+        ],
+        "afterGaps": [
+          55.00000762939453,
+          54.99998474121094,
+          55
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "pictures",
+        "scale": [
+          1,
+          0.42
+        ],
+        "beforeGaps": [
+          8.400001525878906,
+          12.60000228881836,
+          25.20000457763672
+        ],
+        "afterGaps": [
+          15.400001525878906,
+          15.400001525878906,
+          15.399993896484375
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "auto",
+        "kind": "count",
+        "scale": [
+          1,
+          0.42
+        ],
+        "beforeGaps": [
+          8.400001525878906,
+          12.60000228881836,
+          25.20000457763672
+        ],
+        "afterGaps": [
+          15.400001525878906,
+          15.400001525878906,
+          15.399993896484375
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "click": true,
+        "pass": true
+      },
+      {
+        "mode": "manual",
+        "scale": [
+          0.85,
+          1
+        ],
+        "kind": "pictures",
+        "beforeGaps": [
+          17,
+          25.5,
+          51
+        ],
+        "afterGaps": [
+          17,
+          25.5,
+          51
+        ],
+        "anchors": true,
+        "dimensions": true,
+        "repeat": true,
+        "equal": true,
+        "offset": null,
+        "click": null,
+        "pass": true
+      }
+    ],
+    "executed": "13/13 fixture cases; 12/12 real Playwright clicks on synthetic Hear button",
+    "remaining": "Actual DOM integration: detect complete ancestor matrix/preview transform rather than fixture-supplied scale, safe row selection and cleanup on real resize/round/feedback/hint/zoom changes, preserve focus and scroll, verify actual count/picture layouts, Beginner ordering separately, actual sv/en shared routes and exact required QA. No runtime source, media, activation or live change."
   }
 }
