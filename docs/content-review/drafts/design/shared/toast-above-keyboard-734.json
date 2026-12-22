@@ -56,5 +56,90 @@
     "exact current base/head QA and targeted tests required",
     "central registration/promotion contract and production proof"
   ],
-  "live": "unverified"
+  "live": "unverified",
+  "revalidation20261222AfterBootstrap": {
+    "date": "2026-12-22",
+    "role": ":30",
+    "entryId": "A16",
+    "field": "shared Sonner notification position",
+    "operation": "replace",
+    "previous": "default Sonner bottom-right (position prop absent)",
+    "next": "position=\"top-center\"",
+    "activationApproved": false,
+    "status": "existing code delta verified byte-for-byte, targeted test draft only",
+    "main": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+    "sourceRef": "fix/qa-toast-placement-20261213",
+    "sourceBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+    "sourceHead": "22f27587e393834cd263e94c2689c2e2bd063d0d",
+    "files": [
+      {
+        "path": "src/components/ui/sonner.tsx",
+        "before": "b7f198b5928a228fb55ef595e26d9d74ac0241f2",
+        "after": "6bdf3cc9a6c7a8bbc46360ad82a77508e964ca1c",
+        "exactBefore": "      theme={theme as ToasterProps[\"theme\"]}\n      className=\"toaster group\"",
+        "exactAfter": "      theme={theme as ToasterProps[\"theme\"]}\n      position=\"top-center\"\n      className=\"toaster group\""
+      }
+    ],
+    "checks": {
+      "mainUnchanged": true,
+      "archiveRefUnchanged": true,
+      "originalBaseEqualMain": true,
+      "originalPRHead": true,
+      "exactPatch": true,
+      "coordinated759Unchanged": true,
+      "appSharedHost": true,
+      "passiveNotice": true,
+      "beginnerCallsSpeech": true,
+      "testAnchor1": true,
+      "testAnchor2": true
+    },
+    "relatedSource": [
+      {
+        "path": "src/App.tsx",
+        "blob": "7cf8d1b803f933b793f3508bf78e4a06201a5437",
+        "finding": "Shared Sonner host used before routing, no override; separate Radix Toaster also mounted."
+      },
+      {
+        "path": "src/utils/speechHelper.ts",
+        "blob": "ac0fd27fc43b62f24915f139f8c6bf9ffe3f898c",
+        "finding": "Missing voice notice already has passive pointerEvents:none and stable speech-voice-unavailable ID; preserve. No synthetic paid voice or changed fallback."
+      },
+      {
+        "path": "src/pages/BeginnerSoundPlay.tsx",
+        "blob": "6e5bc56cbfd621420662a199e9a78778dfa95ca6",
+        "finding": "Existing Hear the clue callback invokes shared speakText and localized audio issue."
+      },
+      {
+        "path": "src/components/ui/toast.tsx",
+        "blob": "0699548f55d2b920820a3e19d8b6b4807df8b599",
+        "finding": "Separate Radix viewport uses desktop bottom/right; code search finds use in teacher editor, not in inspected gameplay; do not extend A16 to unrelated Radix UI without actual reproduced need."
+      }
+    ],
+    "testDraft": {
+      "path": "e2e/svBeginnerActivation.spec.ts",
+      "baseBlob": "c892213d8aee5500db02c266da427e1391493b66",
+      "edits": [
+        {
+          "before": "  test.setTimeout(60000);\n  await page.goto(route+\"?lang=en\");",
+          "after": "  test.setTimeout(60000);\n  await page.addInitScript(() => {\n   Object.defineProperty(window.speechSynthesis, \"getVoices\", { configurable: true, value: () => [] });\n  });\n  await page.goto(route+\"?lang=en\");"
+        },
+        {
+          "before": "  await game.getByRole(\"button\",{name:\"Hear the clue\"}).click();\n  for(const key of row.incorrectKeys){\n   const button=game.getByRole(\"button\",{name:key,exact:true});\n   await test.step(`ICE: click wrong key ${key} and verify it becomes disabled`, async () => {\n    await button.click({timeout:10000});",
+          "after": "  await game.getByRole(\"button\",{name:\"Hear the clue\"}).click();\n  const notice = page.locator(\"[data-sonner-toast]\").filter({hasText:\"No voice for this language is available.\"});\n  await expect(notice).toBeVisible();\n  await expect(notice).toHaveCSS(\"pointer-events\", \"none\");\n  const host = page.locator(\"[data-sonner-toaster]\").filter({has:notice});\n  await expect(host).toHaveAttribute(\"data-y-position\",\"top\");\n  await expect(host).toHaveAttribute(\"data-x-position\",\"center\");\n  for(const key of row.incorrectKeys){\n   const button=game.getByRole(\"button\",{name:key,exact:true});\n   await test.step(`ICE: click wrong key ${key} and verify it becomes disabled`, async () => {\n    await expect(notice).toBeVisible();\n    const noticeBox = await notice.boundingBox();\n    const buttonBox = await button.boundingBox();\n    expect(noticeBox).not.toBeNull();\n    expect(buttonBox).not.toBeNull();\n    expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(buttonBox!.y + 1);\n    await button.click({timeout:10000});"
+        }
+      ],
+      "note": "Both exact anchors occur once in existing ICE regression parameterized over / and /dela/spraklekar. Test-only missing-voice setup; proposed assertions for notice visibility, passive pointer events, top-center placement, geometry and genuine Q/Z clicks. Not executed; check actual Sonner data attributes and timing in installed runtime; if notice expires before clicks or voice mocking fails, test must fail, not silently skip. Revalidate exact anchors against future base and coordinate other changes."
+    },
+    "dedup": "Existing #734 and combined 5ddc37a745704370d19105ecabe282765e2a052f already contain same source output. No path change in #759; #728 speech helper and test are distinct, preserve A28 work. Existing A16 manifest reused; no additional package or PR.",
+    "acceptance": [
+      "Exact existing ICE/Q/Z regression in both routes; no forced click, verify notice remains visible while both wrong keys clicked and become disabled, correct letters complete round.",
+      "Test sv/en, main/Dela, narrow and short mobile and iPad portrait/landscape, top controls and safe area. Do not mask no-voice notice, keep aria and passive click behavior.",
+      "Ordinary full QA on exact base/head plus genuine Joakim PR approval at correct #794 gate; separately prove Cloudflare actual served SHA and gameplay."
+    ],
+    "gate": "B1 isolated #796 in progress; no integration or new QA from this pass. #793 archive, no #788 work.",
+    "media": "not needed",
+    "cost": "0 SEK new external cost",
+    "runtimeQA": "not run",
+    "live": "not verified"
+  }
 }
