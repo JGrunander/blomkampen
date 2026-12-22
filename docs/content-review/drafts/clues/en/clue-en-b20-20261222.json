@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-B20-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-15"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-15-20261217",
+      "head": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+      "base": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+      "path": "content/source/existing-review/en.json",
+      "blob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+      "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-19.json",
+          "blob": "0889466e849aca5a584d662ac06adf7c73f4286b",
+          "previousBlob": "e9f726eb687da53127491508e450716c8c265fb0",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "blob": "aae07edbe4dc4f271913e674752826663cd8dc9f",
+          "previousBlob": "4c2b60b410db42bb509ee31ca9fe603ed9394ee3",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "blob": "71a1b54b42c622d4f3aae515c5ae19136f9a1e43",
+          "previousBlob": "d3aeb1803bebe80cc30de919769f666b63c6cfbb",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "blob": "6afe79c813df4521a6a6879aee548422872de95b",
+          "previousBlob": "7d0b8eb62cabab6a88479925a93f58c4b83ffd6f",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+          "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
+          "verification": "exact four-field semantic diff"
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "blob": "af04be8ff0d74a034b5e8053d896dfd892e8d4a4",
+          "previousBlob": "b4fa2b7018fbd26be04c1bf5e3ae8e741b2b23fc",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "3afcbfa9b1bf7c306d36111460df3cd4e304ee06",
+          "previousBlob": "045fc4279798827751ddc291f741f0a45607da50",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping and independent bytehash verification pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0530:direct",
+    "legacy.en.0517:direct",
+    "legacy.en.0522:direct",
+    "legacy.en.0523:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 (semantic contract failures documented in #731/7931881782)",
+    "exact owner approval",
+    "original predecessors B17-B19 and coordinate #761",
+    "verify six companion source/review files' semantic mapping and successor signatures",
+    "global reservation/semantic dedup, full QA and central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "19/19 history; content build; workstream; 7/7 catalog tests; historical evidence only, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 7,
+    "originalManifestShaMatches": 7,
+    "liveVerified": false,
+    "dedupScope": "1235 returned #731 and 2500 #118 comments checked for exact entry IDs; only original journal matched; current machine queue checked, no exact IDs found; existing EN drafts listed and B20 absent; launch SV adapter contains no exact IDs. Global semantic/historical dedup remains before activation.",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0530:direct",
+      "entryId": "legacy.en.0530",
+      "conceptId": "subject.job.vet",
+      "displayWord": "VET",
+      "acceptedAnswers": [
+        "VET"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Doctor for animals.",
+      "next": "A trained professional who examines and treats sick or injured animals.",
+      "counterpartBefore": "The patients may have fur, feathers or scales instead of ordinary clothes.",
+      "counterpartAfter": "The patients may have fur, feathers or scales instead of ordinary clothes.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-15-20261217",
+        "head": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+        "base": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+        "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0517:direct",
+      "entryId": "legacy.en.0517",
+      "conceptId": "subject.job.firefighter",
+      "displayWord": "FIREFIGHTER",
+      "acceptedAnswers": [
+        "FIREFIGHTER"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Puts out fires and saves lives",
+      "next": "A trained responder who puts out fires and rescues people from dangerous situations.",
+      "counterpartBefore": "A helmet and a water hose may be needed when smoke fills a building.",
+      "counterpartAfter": "A helmet and a water hose may be needed when smoke fills a building.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-15-20261217",
+        "head": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+        "base": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+        "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0522:direct",
+      "entryId": "legacy.en.0522",
+      "conceptId": "subject.job.chef",
+      "displayWord": "CHEF",
+      "acceptedAnswers": [
+        "CHEF"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Cooks food in a restaurant.",
+      "next": "A professional cook who prepares meals in a restaurant or other kitchen.",
+      "counterpartBefore": "Tastes the sauce before plating the dish and sending it out to a guest.",
+      "counterpartAfter": "Tastes the sauce before plating the dish and sending it out to a guest.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-15-20261217",
+        "head": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+        "base": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+        "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0523:direct",
+      "entryId": "legacy.en.0523",
+      "conceptId": "subject.job.hairdresser",
+      "displayWord": "HAIRDRESSER",
+      "acceptedAnswers": [
+        "HAIRDRESSER"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Cuts and styles people’s hair.",
+      "next": "A person whose job is to cut, style and care for people’s hair.",
+      "counterpartBefore": "A comb, scissors and a mirror help a new hairstyle take shape.",
+      "counterpartAfter": "A comb, scissors and a mirror help a new hairstyle take shape.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-15-20261217",
+        "head": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+        "base": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+        "path": "content/source/existing-review/en.json",
+        "blob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58",
+        "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    }
+  ]
+}
