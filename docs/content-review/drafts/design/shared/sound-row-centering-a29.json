@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-SPRAKLEKAR-RESPONSIVE-CENTER-20261217",
+  "acceptanceId": "A29",
+  "type": "design",
+  "language": "shared",
+  "role": ":30",
+  "date": "2026-12-22",
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "activationApproved": false,
+  "status": "isolated geometry helper tested; not runtime or approval",
+  "sourceOrders": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7806282558",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7865800273",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802169232"
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/pages/SwedishSoundPlay.tsx",
+      "blob": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+      "mapping": [
+        "[data-testid=sound-play-focus] (flower/count hint/reveal anchor)",
+        ".sound-play-task",
+        ".sound-play-compact-actions",
+        ".sound-play-answer-area (picture or count anchor)"
+      ]
+    },
+    {
+      "path": "src/index.css",
+      "blob": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+      "mapping": "existing 2057–2071, 2131–2166 auto anchoring, separate count and fullscreen margins; do not overwrite existing sizes or auto anchors"
+    },
+    {
+      "path": "src/hooks/useGameScreenFit.ts",
+      "blob": "f897b88ae8d475b3a85e2c31adbabcff101ef888",
+      "mapping": "existing intrinsic measurement/scale; no new zoom motor"
+    },
+    {
+      "path": "src/components/HangmanGame.tsx",
+      "blob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+      "mapping": "data-game-mode, data-size-mode and scale transform; keep word path unchanged"
+    },
+    {
+      "path": "src/pages/BeginnerSoundPlay.tsx",
+      "blob": "6e5bc56cbfd621420662a199e9a78778dfa95ca6",
+      "mapping": "different row order: beginner hint includes title and hear before flower; do not blindly apply four-row solver; coordinate with #759/#749/#750"
+    }
+  ],
+  "before": "existing auto-fit leaves elastic margins at focus/count title/answer; no common rule guarantees three equal internal gaps; actual imbalance not measured in app this pass",
+  "after": "candidate pure helper equalizes measured three free edge gaps by moving only two middle rows, without changing anchors or row sizes; returns null when geometry invalid, overlapping, too tight or already balanced",
+  "helper": {
+    "language": "JavaScript (prototype; typed integration pending)",
+    "source": "function equalizeSoundRows(rows,minGap=0,tolerance=2){\n if(!Array.isArray(rows)||rows.length!==4||!Number.isFinite(minGap)||minGap<0||!Number.isFinite(tolerance)||tolerance<0)return null;\n if(rows.some(r=>!r||!Number.isFinite(r.top)||!Number.isFinite(r.bottom)||r.bottom<=r.top))return null;\n const [flower,title,actions,answers]=rows;\n const gaps=[title.top-flower.bottom,actions.top-title.bottom,answers.top-actions.bottom];\n if(gaps.some(g=>g<0))return null;\n const free=answers.top-flower.bottom-(title.bottom-title.top)-(actions.bottom-actions.top);\n const gap=free/3;\n if(gap<minGap||Math.max(...gaps)-Math.min(...gaps)<=tolerance)return null;\n const titleTop=flower.bottom+gap;\n const actionsTop=titleTop+(title.bottom-title.top)+gap;\n return {titleOffset:titleTop-title.top,actionsOffset:actionsTop-actions.top,gap};\n}",
+    "input": "exactly 4 natural, unshifted row rectangles in same logical coordinate system; actual computed base min gap; tolerance 2 logical px proposed, not new product setting",
+    "output": "null means clear any proposed offsets and retain existing safe flow; otherwise two vertical offsets in logical CSS units; never alter outer anchors",
+    "tests": [
+      {
+        "name": "asymmetric 10/20/60",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": 20,
+          "actionsOffset": 30,
+          "gap": 30
+        },
+        "actual": {
+          "titleOffset": 20,
+          "actionsOffset": 30,
+          "gap": 30
+        },
+        "pass": true
+      },
+      {
+        "name": "asymmetric 60/20/10",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 160,
+            "bottom": 190
+          },
+          {
+            "top": 210,
+            "bottom": 254
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": -30,
+          "actionsOffset": -20,
+          "gap": 30
+        },
+        "actual": {
+          "titleOffset": -30,
+          "actionsOffset": -20,
+          "gap": 30
+        },
+        "pass": true
+      },
+      {
+        "name": "middle gap too large",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 210,
+            "bottom": 254
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": 20,
+          "actionsOffset": -20,
+          "gap": 30
+        },
+        "actual": {
+          "titleOffset": 20,
+          "actionsOffset": -20,
+          "gap": 30
+        },
+        "pass": true
+      },
+      {
+        "name": "middle gap too small",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 140,
+            "bottom": 170
+          },
+          {
+            "top": 180,
+            "bottom": 224
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": -10,
+          "actionsOffset": 10,
+          "gap": 30
+        },
+        "actual": {
+          "titleOffset": -10,
+          "actionsOffset": 10,
+          "gap": 30
+        },
+        "pass": true
+      },
+      {
+        "name": "long title",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 105,
+            "bottom": 177
+          },
+          {
+            "top": 192,
+            "bottom": 240
+          },
+          {
+            "top": 280,
+            "bottom": 430
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": 15,
+          "actionsOffset": 20,
+          "gap": 20
+        },
+        "actual": {
+          "titleOffset": 15,
+          "actionsOffset": 20,
+          "gap": 20
+        },
+        "pass": true
+      },
+      {
+        "name": "two-row actions",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 135,
+            "bottom": 175
+          },
+          {
+            "top": 185,
+            "bottom": 281
+          },
+          {
+            "top": 296,
+            "bottom": 446
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": -15,
+          "actionsOffset": -5,
+          "gap": 20
+        },
+        "actual": {
+          "titleOffset": -15,
+          "actionsOffset": -5,
+          "gap": 20
+        },
+        "pass": true
+      },
+      {
+        "name": "fractional geometry",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 106.5,
+            "bottom": 136.5
+          },
+          {
+            "top": 146,
+            "bottom": 190
+          },
+          {
+            "top": 204,
+            "bottom": 344
+          }
+        ],
+        "minGap": 4,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": 3.5,
+          "actionsOffset": 4,
+          "gap": 10
+        },
+        "actual": {
+          "titleOffset": 3.5,
+          "actionsOffset": 4,
+          "gap": 10
+        },
+        "pass": true
+      },
+      {
+        "name": "translated origin",
+        "rows": [
+          {
+            "top": -100,
+            "bottom": 0
+          },
+          {
+            "top": 10,
+            "bottom": 40
+          },
+          {
+            "top": 60,
+            "bottom": 104
+          },
+          {
+            "top": 164,
+            "bottom": 304
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": 20,
+          "actionsOffset": 30,
+          "gap": 30
+        },
+        "actual": {
+          "titleOffset": 20,
+          "actionsOffset": 30,
+          "gap": 30
+        },
+        "pass": true
+      },
+      {
+        "name": "balanced",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 120,
+            "bottom": 150
+          },
+          {
+            "top": 170,
+            "bottom": 214
+          },
+          {
+            "top": 234,
+            "bottom": 374
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "within tolerance",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 119,
+            "bottom": 149
+          },
+          {
+            "top": 169,
+            "bottom": 213
+          },
+          {
+            "top": 234,
+            "bottom": 374
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "tight",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 101,
+            "bottom": 131
+          },
+          {
+            "top": 135,
+            "bottom": 179
+          },
+          {
+            "top": 186,
+            "bottom": 326
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "overlap first",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 99,
+            "bottom": 129
+          },
+          {
+            "top": 149,
+            "bottom": 193
+          },
+          {
+            "top": 253,
+            "bottom": 393
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "overlap last",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 203,
+            "bottom": 343
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "zero-height",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 110
+          },
+          {
+            "top": 130,
+            "bottom": 174
+          },
+          {
+            "top": 234,
+            "bottom": 374
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "missing row",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "invalid coordinate",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": null
+          },
+          {
+            "top": 150,
+            "bottom": 200
+          },
+          {
+            "top": 220,
+            "bottom": 300
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "negative min gap",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "minGap": -1,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "negative tolerance",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "minGap": 8,
+        "tolerance": -1,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "exact min gap",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 104,
+            "bottom": 134
+          },
+          {
+            "top": 142,
+            "bottom": 186
+          },
+          {
+            "top": 198,
+            "bottom": 338
+          }
+        ],
+        "minGap": 8,
+        "tolerance": 2,
+        "expected": {
+          "titleOffset": 4,
+          "actionsOffset": 4,
+          "gap": 8
+        },
+        "actual": {
+          "titleOffset": 4,
+          "actionsOffset": 4,
+          "gap": 8
+        },
+        "pass": true
+      },
+      {
+        "name": "no spare space",
+        "rows": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 100,
+            "bottom": 130
+          },
+          {
+            "top": 130,
+            "bottom": 174
+          },
+          {
+            "top": 174,
+            "bottom": 314
+          }
+        ],
+        "minGap": 0,
+        "tolerance": 2,
+        "expected": null,
+        "actual": null,
+        "pass": true
+      }
+    ],
+    "passed": 20
+  },
+  "integrationGuard": [
+    "Only apply for data-game-mode=sound and data-size-mode=auto, four real visible rows in same section. If a distinct visible intervening block would be crossed, do not apply. Explicitly exclude word game and manual zoom.",
+    "Measure without previous offsets (or subtract tracked offsets), in shared logical coordinates after existing auto scale. Do not mix viewport and CSS units; do not change gameContent intrinsic height or introduce measure-loop.",
+    "Apply only title/actions offsets without changing width/height/flow of anchors; clear on missing row, invalid scale, overlap, compact no-space, unmount or manual zoom. Check actual row/focus geometry, including count hint/reveal states and keyboard focus; do not hide any control.",
+    "Beginner uses distinct title/controls before flower, so requires separate integration assessment against actual accepted order; do not relocate state or keyboard in this draft.",
+    "Do not conflate A29 with #709 fit reset, #772 word tiles, A27 audio intro, A28 speed or #759. Preserve current text sizes, colors, buttons, answers, and same component across surfaces. No new media."
+  ],
+  "qa": {
+    "executed": "20 isolated arithmetic cases in JS, not browser/React/TypeScript/full QA",
+    "required": [
+      "Test normal/fullscreen before and after against baseline at actual measured scale; equal gaps tolerance and unchanged anchors/dimensions; no added scroll or clipped controls",
+      "Test all actual categories, languages, both count and picture grids, long labels, feedback, Next/Undo, hints/reveal, missing rows, manual auto reset, orientation, viewport and media load. 320x568,390x844,844x390,768x1024,1024x768,820x1180,1180x820,1366x768,1920x1080.",
+      "Verify all word-game geometry unchanged, and actual shared route/assignment behavior, P1/P2 + required QA and live SHA. No activation without exact approval."
+    ]
+  },
+  "dependencies": [
+    "#709/A23 existing saved reset draft",
+    "A26/#772",
+    "#759",
+    "A27 and A28",
+    "central Actions #731/#793"
+  ],
+  "media": {
+    "image": "ej behövs för kodförslag",
+    "azure": "ej behövs",
+    "elevenlabs": "ej behövs"
+  },
+  "targetRoutes": [
+    "/",
+    "/dela/spraklekar",
+    "/dela/svenska/engelska",
+    "specific shared exercises"
+  ],
+  "live": "unverified"
+}
