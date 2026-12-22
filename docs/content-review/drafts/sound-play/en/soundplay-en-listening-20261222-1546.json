@@ -1071,6 +1071,57 @@
       ],
       "actualRuntimeNotMeasured": true,
       "activationApproved": false
+    },
+    "targetedReview20261222_2146": {
+      "date": "2026-12-22",
+      "pass": "21:46",
+      "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+      "priorDraftHead": "7dc068c337420c0ff00c3f3df176b518d57fb3ca",
+      "priorDraftBlob": "383629be6e15d221bc66fb595f753981fa03de4a",
+      "sourceBlobMatches": 5,
+      "sourceAssertions": 73,
+      "editorialHoldsAnnotated": [
+        1264,
+        1266,
+        1272,
+        1280,
+        1282,
+        1283,
+        1284,
+        1288,
+        1293,
+        1295,
+        1299,
+        1300
+      ],
+      "namedEnglishDraftsRead": 18,
+      "checkedCandidateFileLists": [
+        250,
+        220,
+        219,
+        218,
+        217,
+        207,
+        225,
+        224,
+        223,
+        222,
+        221,
+        227,
+        788,
+        409,
+        397,
+        412
+      ],
+      "candidateLoaderPatchesRead": [
+        409,
+        397,
+        412
+      ],
+      "inventoryExhaustive": false,
+      "actualRuntimeNotMeasured": true,
+      "activationApproved": false,
+      "notes": "Existing held rows only. Generator source positions not stable entryId; no changes or media orders. No new PR, QA or runtime edits. Device rendering risks are hypotheses, not actual observed render failures."
     }
   },
   "proposedChanges": [
@@ -1361,7 +1412,8 @@
     {
       "id": "en/listening[1264]",
       "reason": "yen banknote/knot",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 💴 for \"yen banknote\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; Currency-specific image: a child may identify it as money or a banknote without recognising yen. This is the middle-position target, so the exact spoken word and rendered symbol must be accepted together. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1265]",
@@ -1371,7 +1423,8 @@
     {
       "id": "en/listening[1266]",
       "reason": "head shaking horizontally",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🙂‍↔️ for \"head shaking horizontally\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; Multi-codepoint joined glyph for a head shake may render as separate face/arrow symbols on some devices. This is a distractor, not the couch and lamp target. Verify actual iPad/mobile rendering and natural wording; no replacement assumed. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1267]",
@@ -1404,7 +1457,8 @@
     {
       "id": "en/listening[1272]",
       "reason": "light rail/rescue helmet",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🚈 for \"light rail\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; A child may reasonably identify this rail vehicle as a train or tram without distinguishing light rail. It is the target; require recognition of the actual illustration with spoken label before accepting. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1273]",
@@ -1444,7 +1498,8 @@
     {
       "id": "en/listening[1280]",
       "reason": "lacrosse/American football",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🥍 for \"lacrosse\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; The icon depicts a lacrosse stick and ball rather than a whole sport in action; the neighbouring American football is also sports equipment. The target needs age-appropriate label recognition, not automatic acceptance from distinct glyphs. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1281]",
@@ -1454,17 +1509,20 @@
     {
       "id": "en/listening[1282]",
       "reason": "family composite glyph",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🧑‍🧒 for \"family with an adult and a child\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; A joined family glyph may render as separate figures; the long distractor label also increases listening-memory load. Verify actual rendering and complete audio without changing the man dancing target. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1283]",
       "reason": "computer disk/pill",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 💽 for \"computer disk\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; The picture can be read as a MiniDisc or other legacy disk, not a generic computer disk. This is the target; assess familiar child-facing wording and exact picture before any change. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1284]",
       "reason": "woman kneeling/veil",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 👰‍♀️ for \"woman wearing a veil\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; The glyph commonly depicts a bride in a wedding veil, not every woman wearing a veil. It is a distractor alongside another female figure. Verify visual and spoken-label agreement without changing lizard as the target. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1285]",
@@ -1485,7 +1543,8 @@
     {
       "id": "en/listening[1288]",
       "reason": "phoenix composite glyph/confused face",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🐦‍🔥 for \"phoenix\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; Joined bird/fire glyph may split on an older device; phoenix is a mythological bird, not simply a bird or fire. Verify actual rendering and label comprehension; no replacement or media order is approved. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1289]",
@@ -1511,7 +1570,8 @@
     {
       "id": "en/listening[1293]",
       "reason": "pager/see-no-evil monkey",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 📟 for \"pager\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; Legacy electronic device can be mistaken for a phone, calculator or remote. It is the target and requires an actual recognisability check with the spoken word, not just distinct source glyphs. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1294]",
@@ -1522,7 +1582,8 @@
     {
       "id": "en/listening[1295]",
       "reason": "trolleybus",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🚎 for \"trolleybus\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; The vehicle may be named bus or tram unless its overhead electrical connection is recognisable. Target label must agree with the real rendered image and speech. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1296]",
@@ -1539,12 +1600,14 @@
     {
       "id": "en/listening[1299]",
       "reason": "clutch bag/roll of paper",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🧻 for \"roll of paper\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; The glyph depicts toilet paper specifically; the generic spoken label may be understood as any roll of paper. Verify the last-position target without renaming the global bank. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     },
     {
       "id": "en/listening[1300]",
       "reason": "man fairy/pushing hand",
-      "status": "pending-targeted-review"
+      "status": "pending-targeted-review",
+      "sourceEditorialEvidence": "Source glyph 🫷 for \"leftwards pushing hand\", exact picture blob 658193b306c0b690234961d9b123e5994ac80183; The direction/action may be interpreted as a stop gesture or open hand, and the glyph needs device support. It is a distractor; preserve bullet train as target and verify actual rendering before replacement. Editorial risk only; actual device/audio and canonical mapping remain unverified."
     }
   ],
   "mapping": {
