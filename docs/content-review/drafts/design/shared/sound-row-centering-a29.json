@@ -678,5 +678,1012 @@
     "/dela/svenska/engelska",
     "specific shared exercises"
   ],
-  "live": "unverified"
+  "live": "unverified",
+  "viewportAdapter": {
+    "date": "2026-12-22",
+    "status": "proposed isolated measurement adapter, not materialized or approved",
+    "source": "function normalizeMeasuredSoundRows({mode,sizeMode,rows,matrix,originTop=0,previousOffsets=[0,0],interveningVisible=false}){\n  if(mode!==\"sound\"||sizeMode!==\"auto\"||interveningVisible||!Array.isArray(rows)||rows.length!==4||!Array.isArray(previousOffsets)||previousOffsets.length!==2||!previousOffsets.every(Number.isFinite)||!Number.isFinite(originTop))return null;\n  if(!matrix||matrix.is2D!==true||![matrix.a,matrix.b,matrix.c,matrix.d].every(Number.isFinite)||matrix.a<=0||matrix.d<=0||Math.abs(matrix.b)>1e-8||Math.abs(matrix.c)>1e-8||Math.abs(matrix.a-matrix.d)>1e-8)return null;\n  const scale=matrix.d, offsets=[0,previousOffsets[0],previousOffsets[1],0];\n  if(rows.some(r=>!r||!Number.isFinite(r.top)||!Number.isFinite(r.bottom)||r.bottom<=r.top))return null;\n  const natural=rows.map((r,i)=>({top:(r.top-originTop)/scale-offsets[i],bottom:(r.bottom-originTop)/scale-offsets[i]}));\n  if(natural.some(r=>!Number.isFinite(r.top)||!Number.isFinite(r.bottom)||r.bottom<=r.top)||natural.some((r,i)=>i>0&&r.top<natural[i-1].bottom-1e-8))return null;\n  return natural;\n}",
+    "sourceMapping": {
+      "gameContent": "src/components/HangmanGame.tsx:1484–1499, actual .game-content CSS transform scale(var(--page-preview-scale, activeViewScale/100)); use computed DOMMatrix, not the slider value",
+      "rows": "src/pages/SwedishSoundPlay.tsx:637–751; direct visible focus/title/actions/answer rows; audioIssue paragraph is sr-only, not a visible intervening block. Confirm actual DOM and any future controls.",
+      "sourceBlobs": {
+        "mainSwedishSoundPlay": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "pr759SwedishSoundPlay": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "mainHangmanGame": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3"
+      }
+    },
+    "contract": "Use viewport-relative rects and a common origin, after existing uniform canvas scale. Previous offsets must be exactly the offsets actually applied to the two middle rows in logical CSS pixels. Reject unknown, rotated, nonuniform or 3D transforms, invalid geometry, other modes and visible intervening blocks. Do not mix with independent ancestor transforms; if the full ancestor scale cannot be verified, clear and leave natural layout. Pass returned natural rects to existing solver, not raw viewport values. Apply only delta to middle rows via a dedicated offset; never change anchors or row sizes. Repeated measurement must use actual prior offsets; cleanup on disable/round/unmount. Verify browser focus, actual scale/geometry, native zoom and screenshots; not executed here.",
+    "tests": [
+      {
+        "name": "normal",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ]
+        },
+        "expected": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "actual": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "scale .65",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 0.65,
+            "b": 0,
+            "c": 0,
+            "d": 0.65
+          },
+          "originTop": 17,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 17,
+              "bottom": 82
+            },
+            {
+              "top": 88.5,
+              "bottom": 108
+            },
+            {
+              "top": 121,
+              "bottom": 149.6
+            },
+            {
+              "top": 188.6,
+              "bottom": 279.6
+            }
+          ]
+        },
+        "expected": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "actual": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 203.99999999999997
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "scale .85",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 0.85,
+            "b": 0,
+            "c": 0,
+            "d": 0.85
+          },
+          "originTop": 43,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 43,
+              "bottom": 128
+            },
+            {
+              "top": 136.5,
+              "bottom": 162
+            },
+            {
+              "top": 179,
+              "bottom": 216.4
+            },
+            {
+              "top": 267.4,
+              "bottom": 386.4
+            }
+          ]
+        },
+        "expected": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "actual": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "scale 1.5",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1.5,
+            "b": 0,
+            "c": 0,
+            "d": 1.5
+          },
+          "originTop": 40,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 40,
+              "bottom": 190
+            },
+            {
+              "top": 205,
+              "bottom": 250
+            },
+            {
+              "top": 280,
+              "bottom": 346
+            },
+            {
+              "top": 436,
+              "bottom": 646
+            }
+          ]
+        },
+        "expected": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "actual": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "preview .42",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 0.42,
+            "b": 0,
+            "c": 0,
+            "d": 0.42
+          },
+          "originTop": -17,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": -17,
+              "bottom": 25
+            },
+            {
+              "top": 29.199999999999996,
+              "bottom": 41.8
+            },
+            {
+              "top": 50.2,
+              "bottom": 68.67999999999999
+            },
+            {
+              "top": 93.88,
+              "bottom": 152.68
+            }
+          ]
+        },
+        "expected": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "actual": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404.00000000000006
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "previous offsets",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1.25,
+            "b": 0,
+            "c": 0,
+            "d": 1.25
+          },
+          "originTop": 28,
+          "previousOffsets": [
+            20,
+            30
+          ],
+          "rows": [
+            {
+              "top": 28,
+              "bottom": 153
+            },
+            {
+              "top": 190.5,
+              "bottom": 228
+            },
+            {
+              "top": 265.5,
+              "bottom": 320.5
+            },
+            {
+              "top": 358,
+              "bottom": 533
+            }
+          ]
+        },
+        "expected": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "actual": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "negative offsets",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 0.75,
+            "b": 0,
+            "c": 0,
+            "d": 0.75
+          },
+          "originTop": 65,
+          "previousOffsets": [
+            -15,
+            -8
+          ],
+          "rows": [
+            {
+              "top": 65,
+              "bottom": 140
+            },
+            {
+              "top": 136.25,
+              "bottom": 158.75
+            },
+            {
+              "top": 179,
+              "bottom": 212
+            },
+            {
+              "top": 263,
+              "bottom": 368
+            }
+          ]
+        },
+        "expected": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "actual": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "repeat measurement",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 0.6,
+            "b": 0,
+            "c": 0,
+            "d": 0.6
+          },
+          "originTop": -34,
+          "previousOffsets": [
+            20,
+            30
+          ],
+          "rows": [
+            {
+              "top": -34,
+              "bottom": 26
+            },
+            {
+              "top": 44,
+              "bottom": 62
+            },
+            {
+              "top": 80,
+              "bottom": 106.4
+            },
+            {
+              "top": 124.4,
+              "bottom": 208.39999999999998
+            }
+          ]
+        },
+        "expected": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "actual": [
+          {
+            "top": 0,
+            "bottom": 100
+          },
+          {
+            "top": 110,
+            "bottom": 140
+          },
+          {
+            "top": 160,
+            "bottom": 204.00000000000003
+          },
+          {
+            "top": 264,
+            "bottom": 404
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "manual",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "manual",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "word",
+        "input": {
+          "mode": "word",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "intervening row",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ],
+          "interveningVisible": true
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "rotated",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0.1,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "nonuniform",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.9
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "zero scale",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "d": 0
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 0
+            },
+            {
+              "top": 0,
+              "bottom": 0
+            },
+            {
+              "top": 0,
+              "bottom": 0
+            },
+            {
+              "top": 0,
+              "bottom": 0
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "missing row",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "bad prior offsets",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            null,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "overlap",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": true,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 90,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "name": "3d",
+        "input": {
+          "mode": "sound",
+          "sizeMode": "auto",
+          "matrix": {
+            "is2D": false,
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1
+          },
+          "originTop": 0,
+          "previousOffsets": [
+            0,
+            0
+          ],
+          "rows": [
+            {
+              "top": 0,
+              "bottom": 100
+            },
+            {
+              "top": 110,
+              "bottom": 140
+            },
+            {
+              "top": 160,
+              "bottom": 204
+            },
+            {
+              "top": 264,
+              "bottom": 404
+            }
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      }
+    ],
+    "qa": "18/18 isolated JavaScript assertions, not a browser, React, TypeScript or actual layout test. No new runtime or approval."
+  }
 }
