@@ -1,0 +1,777 @@
+{
+  "date": "2026-12-11",
+  "batchId": "sv-rhyme-batch-004",
+  "sourceQueueBlob": "de846a0c987797b3f703c8e6aca10fed3025bf40",
+  "sourceRuntimeReviewedAt": "b4bdd10054f017d5c255cee56eb5a0d54c120415",
+  "selection": "48 never ordered IDs, plus two explicitly authorized brygga revisions (v2, preserve originals). Prioritize remaining cue/full pairs then picture replay. Swedish phoneme set per Microsoft Learn, short y and long g. Review revisions by listening before replacing.",
+  "voice": "sv-SE-SofieNeural",
+  "rate": "-10%",
+  "format": "audio-24khz-96kbitrate-mono-mp3",
+  "fullReplayPauseMs": 450,
+  "delivery": "MP3 ZIP + manifest, user private upload then approval before integration",
+  "costGate": {
+    "status": "authorized-trial-credit-budget",
+    "actualSku": null,
+    "actualBilledSEK": null,
+    "rawSsmlCodepoints": 8760,
+    "batchReservedSEK": 8.76,
+    "cumulativeReservedSEK": 38.143,
+    "remainingInternalSEK": 61.857,
+    "sttRequests": 0,
+    "creditEvidenceDate": "2026-12-11"
+  },
+  "entries": [
+    {
+      "id": "sv-rhyme-015-v2",
+      "replacesId": "sv-rhyme-015",
+      "text": "brygga",
+      "aliases": [
+        "brygga"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\"><phoneme alphabet=\"ipa\" ph=\"ˈbrygːa\">brygga</phoneme></prosody></voice></speak>",
+      "file": "sv-rhyme-015-v2.mp3",
+      "conservativeRawSsmlCodepoints": 214,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-215-v2",
+      "replacesId": "sv-rhyme-215",
+      "text": "Vad rimmar på? … brygga",
+      "aliases": [
+        "Vad rimmar på? … brygga"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/><phoneme alphabet=\"ipa\" ph=\"ˈbrygːa\">brygga</phoneme></prosody></voice></speak>",
+      "file": "sv-rhyme-215-v2.mp3",
+      "conservativeRawSsmlCodepoints": 249,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-192",
+      "text": "tant",
+      "aliases": [
+        "tant"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tant</prosody></voice></speak>",
+      "file": "sv-rhyme-192.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-284",
+      "text": "Vad rimmar på? … tant",
+      "aliases": [
+        "Vad rimmar på? … tant"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>tant</prosody></voice></speak>",
+      "file": "sv-rhyme-284.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-194",
+      "text": "telefon",
+      "aliases": [
+        "telefon"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">telefon</prosody></voice></speak>",
+      "file": "sv-rhyme-194.mp3",
+      "conservativeRawSsmlCodepoints": 168,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-285",
+      "text": "Vad rimmar på? … telefon",
+      "aliases": [
+        "Vad rimmar på? … telefon"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>telefon</prosody></voice></speak>",
+      "file": "sv-rhyme-285.mp3",
+      "conservativeRawSsmlCodepoints": 203,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-196",
+      "text": "toffla",
+      "aliases": [
+        "toffla"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">toffla</prosody></voice></speak>",
+      "file": "sv-rhyme-196.mp3",
+      "conservativeRawSsmlCodepoints": 167,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-286",
+      "text": "Vad rimmar på? … toffla",
+      "aliases": [
+        "Vad rimmar på? … toffla"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>toffla</prosody></voice></speak>",
+      "file": "sv-rhyme-286.mp3",
+      "conservativeRawSsmlCodepoints": 202,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-198",
+      "text": "troll",
+      "aliases": [
+        "troll"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">troll</prosody></voice></speak>",
+      "file": "sv-rhyme-198.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-287",
+      "text": "Vad rimmar på? … troll",
+      "aliases": [
+        "Vad rimmar på? … troll"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>troll</prosody></voice></speak>",
+      "file": "sv-rhyme-287.mp3",
+      "conservativeRawSsmlCodepoints": 201,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-201",
+      "text": "tunn",
+      "aliases": [
+        "tunn"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">tunn</prosody></voice></speak>",
+      "file": "sv-rhyme-201.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-288",
+      "text": "Vad rimmar på? … tunn",
+      "aliases": [
+        "Vad rimmar på? … tunn"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>tunn</prosody></voice></speak>",
+      "file": "sv-rhyme-288.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-207",
+      "text": "upp",
+      "aliases": [
+        "upp"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">upp</prosody></voice></speak>",
+      "file": "sv-rhyme-207.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-289",
+      "text": "Vad rimmar på? … upp",
+      "aliases": [
+        "Vad rimmar på? … upp"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>upp</prosody></voice></speak>",
+      "file": "sv-rhyme-289.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-296",
+      "text": "vass",
+      "aliases": [
+        "vass"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vass</prosody></voice></speak>",
+      "file": "sv-rhyme-296.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-290",
+      "text": "Vad rimmar på? … vass",
+      "aliases": [
+        "Vad rimmar på? … vass"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>vass</prosody></voice></speak>",
+      "file": "sv-rhyme-290.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-299",
+      "text": "vet",
+      "aliases": [
+        "vet"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vet</prosody></voice></speak>",
+      "file": "sv-rhyme-299.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-291",
+      "text": "Vad rimmar på? … vet",
+      "aliases": [
+        "Vad rimmar på? … vet"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>vet</prosody></voice></speak>",
+      "file": "sv-rhyme-291.mp3",
+      "conservativeRawSsmlCodepoints": 199,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-301",
+      "text": "vrål",
+      "aliases": [
+        "vrål"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vrål</prosody></voice></speak>",
+      "file": "sv-rhyme-301.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-292",
+      "text": "Vad rimmar på? … vrål",
+      "aliases": [
+        "Vad rimmar på? … vrål"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>vrål</prosody></voice></speak>",
+      "file": "sv-rhyme-292.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-303",
+      "text": "vägg",
+      "aliases": [
+        "vägg"
+      ],
+      "roles": [
+        "cue-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">vägg</prosody></voice></speak>",
+      "file": "sv-rhyme-303.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-293",
+      "text": "Vad rimmar på? … vägg",
+      "aliases": [
+        "Vad rimmar på? … vägg"
+      ],
+      "roles": [
+        "intro-and-full-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Vad rimmar på?<break time=\"450ms\"/>vägg</prosody></voice></speak>",
+      "file": "sv-rhyme-293.mp3",
+      "conservativeRawSsmlCodepoints": 200,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-001",
+      "text": "Anka",
+      "aliases": [
+        "Anka"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Anka</prosody></voice></speak>",
+      "file": "sv-rhyme-001.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 2,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-002",
+      "text": "Apa",
+      "aliases": [
+        "Apa"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Apa</prosody></voice></speak>",
+      "file": "sv-rhyme-002.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 2,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-003",
+      "text": "Apelsin",
+      "aliases": [
+        "Apelsin"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Apelsin</prosody></voice></speak>",
+      "file": "sv-rhyme-003.mp3",
+      "conservativeRawSsmlCodepoints": 168,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-006",
+      "text": "Banan",
+      "aliases": [
+        "Banan"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Banan</prosody></voice></speak>",
+      "file": "sv-rhyme-006.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 49,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-007",
+      "text": "Bi",
+      "aliases": [
+        "Bi"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Bi</prosody></voice></speak>",
+      "file": "sv-rhyme-007.mp3",
+      "conservativeRawSsmlCodepoints": 163,
+      "sourceOccurrences": 2,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-009",
+      "text": "Björn",
+      "aliases": [
+        "Björn"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Björn</prosody></voice></speak>",
+      "file": "sv-rhyme-009.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 49,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-012",
+      "text": "Bok",
+      "aliases": [
+        "Bok"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Bok</prosody></voice></speak>",
+      "file": "sv-rhyme-012.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 5,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-013",
+      "text": "Boll",
+      "aliases": [
+        "Boll"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Boll</prosody></voice></speak>",
+      "file": "sv-rhyme-013.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 52,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-017",
+      "text": "Bröd",
+      "aliases": [
+        "Bröd"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Bröd</prosody></voice></speak>",
+      "file": "sv-rhyme-017.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 49,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-018",
+      "text": "Buss",
+      "aliases": [
+        "Buss"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Buss</prosody></voice></speak>",
+      "file": "sv-rhyme-018.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-020",
+      "text": "Båt",
+      "aliases": [
+        "Båt"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Båt</prosody></voice></speak>",
+      "file": "sv-rhyme-020.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 2,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-022",
+      "text": "Bäver",
+      "aliases": [
+        "Bäver"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Bäver</prosody></voice></speak>",
+      "file": "sv-rhyme-022.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-023",
+      "text": "Böcker",
+      "aliases": [
+        "Böcker"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Böcker</prosody></voice></speak>",
+      "file": "sv-rhyme-023.mp3",
+      "conservativeRawSsmlCodepoints": 167,
+      "sourceOccurrences": 50,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-024",
+      "text": "Citron",
+      "aliases": [
+        "Citron"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Citron</prosody></voice></speak>",
+      "file": "sv-rhyme-024.mp3",
+      "conservativeRawSsmlCodepoints": 167,
+      "sourceOccurrences": 48,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-025",
+      "text": "Cykel",
+      "aliases": [
+        "Cykel"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Cykel</prosody></voice></speak>",
+      "file": "sv-rhyme-025.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 50,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-027",
+      "text": "Delfin",
+      "aliases": [
+        "Delfin"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Delfin</prosody></voice></speak>",
+      "file": "sv-rhyme-027.mp3",
+      "conservativeRawSsmlCodepoints": 167,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-029",
+      "text": "Duva",
+      "aliases": [
+        "Duva"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Duva</prosody></voice></speak>",
+      "file": "sv-rhyme-029.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-030",
+      "text": "Dörr",
+      "aliases": [
+        "Dörr"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Dörr</prosody></voice></speak>",
+      "file": "sv-rhyme-030.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-031",
+      "text": "Elefant",
+      "aliases": [
+        "Elefant"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Elefant</prosody></voice></speak>",
+      "file": "sv-rhyme-031.mp3",
+      "conservativeRawSsmlCodepoints": 168,
+      "sourceOccurrences": 54,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-033",
+      "text": "Fiol",
+      "aliases": [
+        "Fiol"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Fiol</prosody></voice></speak>",
+      "file": "sv-rhyme-033.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-034",
+      "text": "Fisk",
+      "aliases": [
+        "Fisk"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Fisk</prosody></voice></speak>",
+      "file": "sv-rhyme-034.mp3",
+      "conservativeRawSsmlCodepoints": 165,
+      "sourceOccurrences": 57,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-035",
+      "text": "Fjäril",
+      "aliases": [
+        "Fjäril"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Fjäril</prosody></voice></speak>",
+      "file": "sv-rhyme-035.mp3",
+      "conservativeRawSsmlCodepoints": 167,
+      "sourceOccurrences": 49,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-036",
+      "text": "Flaska",
+      "aliases": [
+        "Flaska"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Flaska</prosody></voice></speak>",
+      "file": "sv-rhyme-036.mp3",
+      "conservativeRawSsmlCodepoints": 167,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-037",
+      "text": "Fluga",
+      "aliases": [
+        "Fluga"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Fluga</prosody></voice></speak>",
+      "file": "sv-rhyme-037.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 1,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-038",
+      "text": "Flygplan",
+      "aliases": [
+        "Flygplan"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Flygplan</prosody></voice></speak>",
+      "file": "sv-rhyme-038.mp3",
+      "conservativeRawSsmlCodepoints": 169,
+      "sourceOccurrences": 49,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-039",
+      "text": "Flöjt",
+      "aliases": [
+        "Flöjt"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Flöjt</prosody></voice></speak>",
+      "file": "sv-rhyme-039.mp3",
+      "conservativeRawSsmlCodepoints": 166,
+      "sourceOccurrences": 2,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-040",
+      "text": "Fot",
+      "aliases": [
+        "Fot"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Fot</prosody></voice></speak>",
+      "file": "sv-rhyme-040.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 49,
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "sv-rhyme-043",
+      "text": "Får",
+      "aliases": [
+        "Får"
+      ],
+      "roles": [
+        "picture-replay"
+      ],
+      "ssml": "<speak version=\"1.0\" xml:lang=\"sv-SE\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"sv-SE-SofieNeural\"><prosody rate=\"-10%\">Får</prosody></voice></speak>",
+      "file": "sv-rhyme-043.mp3",
+      "conservativeRawSsmlCodepoints": 164,
+      "sourceOccurrences": 3,
+      "status": "planned-not-generated"
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "batchId": "en-gb-sonia-sentence-clear-v2-001",
+  "status": "user-authorized-articulation-test-reserved",
+  "runStartLocal": "2026-12-17 21-33",
+  "driveFolderId": "1jbYSJ3xinFXNHEWKmI-LTOAE7cjijsr3",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1jbYSJ3xinFXNHEWKmI-LTOAE7cjijsr3",
+  "language": "en",
+  "locale": "en-GB",
+  "voice": "en-GB-SoniaNeural",
+  "sourceInventoryBlob": "3fa8fae580fb2b652073b98942ea47fedbdafadd",
+  "sourceBlob": "687fdd900f262d31f368119ba7a7b5e02ea54189",
+  "previousManifestBlob": "e41a2d8d6ee76f5e9b5ca0a582dff320fb925d8f",
+  "operation": "new-version-private-ab-comparison-no-replacement",
+  "notes": "User ordered 20 test clips to compare with 20 previous; 120 ms boundary between two target words, original instruction and -10% rate preserved. Listening approval pending, no automatic publication.",
+  "entries": [
+    {
+      "id": "en-gb-sentence-001-cue-clear-v2",
+      "previousId": "en-gb-sentence-001-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-001-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Dogs<break time=\"120ms\"/>bark.</prosody></voice></speak>",
+      "chars": 191,
+      "text": "Dogs bark.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:1",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 191,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-001-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-001-full-clear-v2",
+      "previousId": "en-gb-sentence-001-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-001-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Dogs<break time=\"120ms\"/>bark.</prosody></voice></speak>",
+      "chars": 239,
+      "text": "How many words do you hear? … Dogs bark.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:1",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 239,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-001-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-002-cue-clear-v2",
+      "previousId": "en-gb-sentence-002-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-002-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Cats<break time=\"120ms\"/>sleep.</prosody></voice></speak>",
+      "chars": 192,
+      "text": "Cats sleep.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:2",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 192,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-002-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-002-full-clear-v2",
+      "previousId": "en-gb-sentence-002-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-002-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Cats<break time=\"120ms\"/>sleep.</prosody></voice></speak>",
+      "chars": 240,
+      "text": "How many words do you hear? … Cats sleep.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:2",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 240,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-002-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-003-cue-clear-v2",
+      "previousId": "en-gb-sentence-003-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-003-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Birds<break time=\"120ms\"/>sing.</prosody></voice></speak>",
+      "chars": 192,
+      "text": "Birds sing.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:3",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 192,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-003-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-003-full-clear-v2",
+      "previousId": "en-gb-sentence-003-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-003-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Birds<break time=\"120ms\"/>sing.</prosody></voice></speak>",
+      "chars": 240,
+      "text": "How many words do you hear? … Birds sing.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:3",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 240,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-003-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-004-cue-clear-v2",
+      "previousId": "en-gb-sentence-004-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-004-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Ducks<break time=\"120ms\"/>swim.</prosody></voice></speak>",
+      "chars": 192,
+      "text": "Ducks swim.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:4",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 192,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-004-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-004-full-clear-v2",
+      "previousId": "en-gb-sentence-004-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-004-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Ducks<break time=\"120ms\"/>swim.</prosody></voice></speak>",
+      "chars": 240,
+      "text": "How many words do you hear? … Ducks swim.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:4",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 240,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-004-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-005-cue-clear-v2",
+      "previousId": "en-gb-sentence-005-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-005-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Bees<break time=\"120ms\"/>buzz.</prosody></voice></speak>",
+      "chars": 191,
+      "text": "Bees buzz.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:5",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 191,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-005-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-005-full-clear-v2",
+      "previousId": "en-gb-sentence-005-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-005-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Bees<break time=\"120ms\"/>buzz.</prosody></voice></speak>",
+      "chars": 239,
+      "text": "How many words do you hear? … Bees buzz.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:5",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 239,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-005-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-006-cue-clear-v2",
+      "previousId": "en-gb-sentence-006-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-006-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Rain<break time=\"120ms\"/>falls.</prosody></voice></speak>",
+      "chars": 192,
+      "text": "Rain falls.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:6",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 192,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-006-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-006-full-clear-v2",
+      "previousId": "en-gb-sentence-006-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-006-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Rain<break time=\"120ms\"/>falls.</prosody></voice></speak>",
+      "chars": 240,
+      "text": "How many words do you hear? … Rain falls.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:6",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 240,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-006-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-007-cue-clear-v2",
+      "previousId": "en-gb-sentence-007-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-007-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Snow<break time=\"120ms\"/>melts.</prosody></voice></speak>",
+      "chars": 192,
+      "text": "Snow melts.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:7",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 192,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-007-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-007-full-clear-v2",
+      "previousId": "en-gb-sentence-007-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-007-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Snow<break time=\"120ms\"/>melts.</prosody></voice></speak>",
+      "chars": 240,
+      "text": "How many words do you hear? … Snow melts.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:7",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 240,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-007-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-008-cue-clear-v2",
+      "previousId": "en-gb-sentence-008-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-008-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Bells<break time=\"120ms\"/>ring.</prosody></voice></speak>",
+      "chars": 192,
+      "text": "Bells ring.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:8",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 192,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-008-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-008-full-clear-v2",
+      "previousId": "en-gb-sentence-008-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-008-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Bells<break time=\"120ms\"/>ring.</prosody></voice></speak>",
+      "chars": 240,
+      "text": "How many words do you hear? … Bells ring.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:8",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 240,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-008-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-009-cue-clear-v2",
+      "previousId": "en-gb-sentence-009-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-009-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Babies<break time=\"120ms\"/>smile.</prosody></voice></speak>",
+      "chars": 194,
+      "text": "Babies smile.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:9",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 194,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-009-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-009-full-clear-v2",
+      "previousId": "en-gb-sentence-009-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-009-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Babies<break time=\"120ms\"/>smile.</prosody></voice></speak>",
+      "chars": 242,
+      "text": "How many words do you hear? … Babies smile.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:9",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 242,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-009-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-010-cue-clear-v2",
+      "previousId": "en-gb-sentence-010-cue",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-010-cue-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">Children<break time=\"120ms\"/>laugh.</prosody></voice></speak>",
+      "chars": 196,
+      "text": "Children laugh.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:10",
+        "variant": "cue"
+      },
+      "conservativeRawSsmlCodepoints": 196,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-010-cue-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    },
+    {
+      "id": "en-gb-sentence-010-full-clear-v2",
+      "previousId": "en-gb-sentence-010-full",
+      "version": 2,
+      "path": "azure/en-GB/sentence/en-gb-sentence-010-full-clear-v2.mp3",
+      "ssml": "<speak version=\"1.0\" xml:lang=\"en-GB\" xmlns=\"http://www.w3.org/2001/10/synthesis\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-10%\">How many words do you hear?<break time=\"450ms\"/>Children<break time=\"120ms\"/>laugh.</prosody></voice></speak>",
+      "chars": 244,
+      "text": "How many words do you hear? … Children laugh.",
+      "source": {
+        "mode": "sentence",
+        "origin": "src/content/englishListeningPath.json#sentences:10",
+        "variant": "full"
+      },
+      "conservativeRawSsmlCodepoints": 244,
+      "delivery": {
+        "privateStagingPath": "azure/en-GB/sentence/en-gb-sentence-010-full-clear-v2.mp3",
+        "gameReplacementPath": null,
+        "automaticPublication": false,
+        "rollback": "Keep original candidate and browser TTS."
+      }
+    }
+  ]
+}

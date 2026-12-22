@@ -1,0 +1,54 @@
+name: Azure private handoff synthetic probe 20261217 0525
+on:
+  push:
+    branches: [ai/azure-sv-rhyme-queue]
+    paths: [.github/workflows/azure-private-handoff-probe-20261214.yml]
+permissions:
+  contents: read
+concurrency:
+  group: azure-sv-rhyme-production
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Test Azure private handoff 20261217 0525 synthetic ZIP only'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Seal synthetic fixture only (no secrets or API)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/recipient.cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDQzCCAiugAwIBAgIUf5MsehrKsVWs99sgwcr9BRpgxeQwDQYJKoZIhvcNAQEL
+          BQAwMTEvMC0GA1UEAwwmQXp1cmUgc3ludGhldGljIHJlY2VpdmVyIDIwMjYxMjE3
+          IDA1MjUwHhcNMjYxMjE3MDQzMDAxWhcNMjYxMjE4MDQzMDAxWjAxMS8wLQYDVQQD
+          DCZBenVyZSBzeW50aGV0aWMgcmVjZWl2ZXIgMjAyNjEyMTcgMDUyNTCCASIwDQYJ
+          KoZIhvcNAQEBBQADggEPADCCAQoCggEBAMWFqHLZJ00I0cxE7tkgGEQWJ0MKnddM
+          Q5TRKWxxmiiGj4gf+ZZ1rh33qlBVXjPsLe3yCDNQlY8QgCWPtH5FCrr3KjXyMS3/
+          RbGw7WpYWf9x+a1yGnpbUdkDLPIK7HsT28Jf5XQKdKMJHBNbI7vmYgg2l8HTZgp5
+          /8ae/kwLTj6h4CBUPfJJ7eItsd/2Jt4mDWV2n/YtykjP0vqeYQN9NbRA/Zo06JzQ
+          LHHaNY3ghjs1DndoHw6Y9hijkiijc5Y/DRobWlEypGtdAHPd402wHpNuPm5SPa9k
+          i+253HAubuauKzDc+B+21rlwKaBxyx3zP1bGOiuoN9ukkriJillp72sCAwEAAaNT
+          MFEwHQYDVR0OBBYEFKZQU91PehH97Usan4W6XczB9HrpMB8GA1UdIwQYMBaAFKZQ
+          U91PehH97Usan4W6XczB9HrpMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQEL
+          BQADggEBAB0UNOs9yDKYbI0lJQ5QiZGPm/3IH/qm1rMlr3q5+e2JcPxXwgEip/Ya
+          iN9Gb2bKNLdpFOKXMhupfdWu/v/XTPQMA563/1HKH4OKczetB6wcrrlAWVaAAgsr
+          jkwmr0eZbLs1dpu0EhipFR0gw9UeLxxEezPSfkdiqCXPtQTouzFE9URzrCITnyCS
+          6T0mC0XO0w9BF0pcX5Z+xLVVZRsfP6AnKI6o7JQ2bvmDym2zR/EiA/czdPGyRA9t
+          x93dSzAlXcMmvisz/TY9ut/63saSWJOyY0set16e1KfMhZOp7jm00eRQ8nXXlsBR
+          pnfoWgvLCDG615yycBQ89KcGRb6m+4w=
+          -----END CERTIFICATE-----
+          CERT
+          python3 -c 'import os,zipfile; z=zipfile.ZipFile("/tmp/fixture.zip","w"); z.writestr("SYNTHETIC-NOT-AUDIO.bin",os.urandom(5*1024*1024)); z.close()'
+          sha256sum /tmp/fixture.zip
+          openssl x509 -in /tmp/recipient.cert.pem -noout -fingerprint -sha256
+          mkdir sealed-delivery
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/fixture.zip -outform DER -out sealed-delivery/fixture.cms /tmp/recipient.cert.pem
+          sha256sum sealed-delivery/fixture.cms
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azure-handoff-probe-20261217-0525
+          path: sealed-delivery/fixture.cms
+          if-no-files-found: error
+          retention-days: 7
