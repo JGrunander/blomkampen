@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-B18-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-13"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-13-20261217",
+      "head": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+      "base": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+      "path": "content/source/existing-review/en.json",
+      "blob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+      "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-132.json",
+          "blob": "b470256a203bda26bfb4b3134dbcdb1b3b4bdee2",
+          "previousBlob": "8563598dbbff45646b2444ed9cc5193a1b09524b",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping/bytehash verification pending"
+        },
+        {
+          "path": "content/source/danish-19.json",
+          "blob": "634c53ea1ee519849826ab51bce0c63e1f47dbd7",
+          "previousBlob": "afdb4a28345b6dafbb7817731f11b49efb9fd921",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping/bytehash verification pending"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+          "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+          "verification": "exact four-field semantic diff"
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "blob": "33316bf26afedc151d601f25e424d4600575f510",
+          "previousBlob": "2a42661def26ec0bc497ffd96e369f5b27c56344",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping/bytehash verification pending"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "44105aaba1529f1f71ba9eb5d9af0ae638c5ab1d",
+          "previousBlob": "16d9be2aed77752998c58f123da5a6da638e0750",
+          "verification": "Both exact Git blobs fetched and JSON parsed; companion semantic mapping/bytehash verification pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0528:direct",
+    "legacy.en.0536:direct",
+    "legacy.en.0538:direct",
+    "legacy.en.0539:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 (candidate QA green but semantic contract failure documented in #731/7931881782)",
+    "exact owner approval",
+    "original predecessor B17 and coordinate #761",
+    "verify four companion source files' semantic mapping and successor signatures",
+    "global reservation/semantic dedup, full QA and central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "19/19 history; content build; workstream; 7/7 catalog tests; historical evidence only, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 5,
+    "originalManifestShaMatches": 5,
+    "liveVerified": false,
+    "dedupScope": "1224 returned #731 and 2500 #118 comments checked for exact entry IDs; only original journal matched, no B18 ref found. Global historical/semantic dedup remains before activation.",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0528:direct",
+      "entryId": "legacy.en.0528",
+      "conceptId": "subject.job.carpenter",
+      "displayWord": "CARPENTER",
+      "acceptedAnswers": [
+        "CARPENTER"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Builds things from wood",
+      "next": "A skilled worker who cuts, shapes and joins wood to build or repair things.",
+      "counterpartBefore": "Measures and saws boards before joining the pieces together.",
+      "counterpartAfter": "Measures and saws boards before joining the pieces together.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-13-20261217",
+        "head": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+        "base": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+        "path": "content/source/existing-review/en.json",
+        "blob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0536:direct",
+      "entryId": "legacy.en.0536",
+      "conceptId": "subject.job.electrician",
+      "displayWord": "ELECTRICIAN",
+      "acceptedAnswers": [
+        "ELECTRICIAN"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Works with electricity and cables",
+      "next": "A trained worker who installs and repairs electrical wiring and equipment.",
+      "counterpartBefore": "May fit a wall socket and check that its connections are safe.",
+      "counterpartAfter": "May fit a wall socket and check that its connections are safe.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-13-20261217",
+        "head": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+        "base": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+        "path": "content/source/existing-review/en.json",
+        "blob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0538:direct",
+      "entryId": "legacy.en.0538",
+      "conceptId": "subject.job.photographer",
+      "displayWord": "PHOTOGRAPHER",
+      "acceptedAnswers": [
+        "PHOTOGRAPHER"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Takes professional pictures",
+      "next": "A person who plans and takes pictures with a camera.",
+      "counterpartBefore": "Chooses framing, light and timing before the camera shutter is released.",
+      "counterpartAfter": "Chooses framing, light and timing before the camera shutter is released.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-13-20261217",
+        "head": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+        "base": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+        "path": "content/source/existing-review/en.json",
+        "blob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    },
+    {
+      "contentId": "legacy.en.0539:direct",
+      "entryId": "legacy.en.0539",
+      "conceptId": "subject.job.mechanic",
+      "displayWord": "MECHANIC",
+      "acceptedAnswers": [
+        "MECHANIC"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Repairs cars and machines",
+      "next": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+      "counterpartBefore": "Looks for the cause of an engine fault and may replace a worn part.",
+      "counterpartAfter": "Looks for the cause of an engine fault and may replace a worn part.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-13-20261217",
+        "head": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+        "base": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+        "path": "content/source/existing-review/en.json",
+        "blob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false,
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+    }
+  ]
+}
