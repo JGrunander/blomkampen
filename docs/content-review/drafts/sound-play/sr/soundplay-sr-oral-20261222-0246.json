@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "SOUNDPLAY-SR-ORAL-20261222-0246",
+  "category": "sound-play",
+  "language": "sr",
+  "locale": "sr-RS",
+  "rotation": "Alla språk",
+  "mode": "spraklekar",
+  "exerciseKind": "oddOnset",
+  "owner": ":46",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "contentIds": [
+    "sr-odd-onset-056",
+    "sr-odd-onset-057",
+    "sr-odd-onset-058",
+    "sr-odd-onset-059"
+  ],
+  "source": {
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "files": [
+      {
+        "path": "src/content/serbianOralChallenges.ts",
+        "blob": "255b6c1a08f3331645b7aa72a13d530627801155"
+      },
+      {
+        "path": "src/content/soundPlay/sr.json",
+        "blob": "865456f3029b001d6cede7714f2d9846153c9565"
+      },
+      {
+        "path": "src/content/playableSoundRounds.ts",
+        "blob": "0e9bc726055ed372cd884d88304465b395f0d2a8"
+      }
+    ],
+    "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7933525491"
+  },
+  "candidateTargetPaths": [
+    "src/content/serbianOralChallenges.ts"
+  ],
+  "mapping": "Append only after exact 027–055 are accepted and materialized, or one coordinated append after 26 original rows. Add only the three explicit missing phoneme keys after verification. Preserve indices; no activation without typed validation and approval.",
+  "entries": [
+    {
+      "runtimeId": "sr-odd-onset-056",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "вода",
+          "во",
+          "мачка",
+          "v",
+          "m"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "вода",
+          "во",
+          "мачка"
+        ],
+        "answer": "мачка",
+        "answerExplanation": "„вода“ и „во“ почињу гласом /v/. „мачка“ почиње гласом /m/.",
+        "spokenPrompt": "Слушај речи: вода … во … мачка. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "вода",
+            "key": "💧",
+            "status": "existing-source-key-not-visual-approved",
+            "note": "Water-drop glyph must be recognized as water."
+          },
+          {
+            "word": "во",
+            "key": "🐂",
+            "status": "existing-source-key-not-visual-approved",
+            "note": "Ox versus cow/bull requires visual and lexical child-readability review."
+          },
+          {
+            "word": "мачка",
+            "key": "🐈",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: вода … во … мачка. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-23T00:00:00+01:00"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 55,
+        "plannedRuntimeId": "sr-odd-onset-056"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-057",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "патка",
+          "пас",
+          "зец",
+          "p",
+          "z"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "патка",
+          "пас",
+          "зец"
+        ],
+        "answer": "зец",
+        "answerExplanation": "„патка“ и „пас“ почињу гласом /p/. „зец“ почиње гласом /z/.",
+        "spokenPrompt": "Слушај речи: патка … пас … зец. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "патка",
+            "key": "🦆",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "пас",
+            "key": "🐕",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "зец",
+            "key": "🐇",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: патка … пас … зец. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-23T00:00:00+01:00"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 56,
+        "plannedRuntimeId": "sr-odd-onset-057"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-058",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "пчела",
+          "пуж",
+          "риба",
+          "p",
+          "r"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "пчела",
+          "пуж",
+          "риба"
+        ],
+        "answer": "риба",
+        "answerExplanation": "„пчела“ и „пуж“ почињу гласом /p/. „риба“ почиње гласом /r/.",
+        "spokenPrompt": "Слушај речи: пчела … пуж … риба. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "пчела",
+            "key": "🐝",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "пуж",
+            "key": "🐌",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "риба",
+            "key": "🐟",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: пчела … пуж … риба. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-23T00:00:00+01:00"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 57,
+        "plannedRuntimeId": "sr-odd-onset-058"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-059",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "коњ",
+          "крава",
+          "пас",
+          "k",
+          "p"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "коњ",
+          "крава",
+          "пас"
+        ],
+        "answer": "пас",
+        "answerExplanation": "„коњ“ и „крава“ почињу гласом /k/. „пас“ почиње гласом /p/.",
+        "spokenPrompt": "Слушај речи: коњ … крава … пас. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "коњ",
+            "key": "🐎",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "крава",
+            "key": "🐄",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "пас",
+            "key": "🐕",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: коњ … крава … пас. Која реч почиње другим гласом?",
+          "status": "inventory-and-native-acceptance-required-before-order",
+          "handoffNotBefore": "2026-12-23T00:00:00+01:00"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 58,
+        "plannedRuntimeId": "sr-odd-onset-059"
+      },
+      "activationApproved": false
+    }
+  ],
+  "reference": [
+    {
+      "scope": "Serbian grapheme-phoneme correspondence, table 1",
+      "url": "https://rgf.bg.ac.rs/projekti/bil/sk/papers/syllables_serbian_2019_01_21_JM.pdf",
+      "note": "Editorial phoneme selection only; native review pending."
+    }
+  ],
+  "checks": {
+    "isolatedSourceAssertions": 90,
+    "existingOnsetRows": 26,
+    "previousDraftRows": 29,
+    "distinctCandidateIds": 4,
+    "historyScope": "Main + six named drafts re-read, 1228 #731/2500 #118 returned comments checked; targeted branch, commit and issue searches. Not exhaustive.",
+    "linguistic": "editorial phoneme design; native review pending",
+    "audio": "not run",
+    "visual": "not run",
+    "project": "not run",
+    "browser": "not run",
+    "physicalDevice": "not run"
+  },
+  "counts": {
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "authoredSourceDrafts": 4,
+    "newMedia": 0,
+    "costSEK": 0
+  },
+  "requiredChecks": [
+    "verify-exact-current-data-and-dedup",
+    "native-phonology-review",
+    "picture-mapping",
+    "real-audio-acceptance",
+    "history-validation",
+    "project-QA",
+    "exact-owner-approval",
+    "typed-central-registration",
+    "actual-activity-device-playback"
+  ],
+  "dependencies": [
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-1446",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1446",
+      "head": "ff195f8de0cd142cbe40e76099754302d82cbacc",
+      "blob": "d78ccf311e0d2548b0052c8f6d5205f929c45046",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-1446.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-1646",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1646",
+      "head": "6dc2923f78d9ea3ad475dfac5dca4d8ebcacbc47",
+      "blob": "35f4936a2f1cec44855d5eecb187ced7f2b204f2",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-1646.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-1846",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1846",
+      "head": "184515f9b3e0527bebb320bb44bf20f29b27b5ed",
+      "blob": "2594cf53de810959055a4f3f0eef58b978619dce",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-1846.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-2046",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2046",
+      "head": "6523b5d68308843d17212c7070f5c1d4d21ae903",
+      "blob": "0ec7f5f36db20cb6dfa4e7734dee2632b3a86e65",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-2046.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-2246",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2246",
+      "head": "9a1a3acdc60c0a4912c4b3453a1d8c6dc4536a24",
+      "blob": "eda26fbff74908e86758b265baa2444fd99ee547",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-2246.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-0046",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0046",
+      "head": "4a284233dd625d887f0d3249fd74a87591fd0c21",
+      "blob": "ab3f49922d9ea39a4c919bf764c6ce7990d72241",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-0046.json",
+      "requiredForRuntimeIdStability": true
+    }
+  ],
+  "counterScope": "Runtime totals not measured; inactive source-only drafts.",
+  "phonemeMappingDelta": [
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "symbol": "phonemes",
+      "word": "патка",
+      "before": null,
+      "after": "p",
+      "operation": "add",
+      "activationApproved": false
+    },
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "symbol": "phonemes",
+      "word": "пчела",
+      "before": null,
+      "after": "p",
+      "operation": "add",
+      "activationApproved": false
+    },
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "symbol": "phonemes",
+      "word": "коњ",
+      "before": null,
+      "after": "k",
+      "operation": "add",
+      "activationApproved": false
+    }
+  ]
+}
