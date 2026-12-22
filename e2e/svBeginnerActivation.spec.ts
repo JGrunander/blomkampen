@@ -21,13 +21,29 @@ for(const route of ["/","/dela/spraklekar"]){
    const row=manifest.rows.find(r=>r.id===id)!;
    expect(row.level).toBe(level);
    await game.getByRole("button",{name:"Hör ledtråden"}).click();
-   for(const key of row.incorrectKeys){
+   const shown = game.locator(".beginner-answer .word-letter-well--filled");
+   await expect(shown).toHaveText(level === "easy" ? [row.word[0]] : level === "medium" ? [row.word[2]] : []);
+   const keys = game.locator("[data-game-keyboard] button[aria-label]").filter({ hasText: /^[A-ZÅÄÖ]$/u });
+   const letters = await keys.allTextContents();
+   expect(letters).toHaveLength(5);
+   const layout = game.locator("[data-keyboard-layout]");
+   await layout.click();
+   await expect(layout).toHaveAttribute("data-keyboard-layout", "qwerty");
+   expect((await keys.allTextContents()).sort()).toEqual([...letters].sort());
+   await layout.click();
+   await expect(layout).toHaveAttribute("data-keyboard-layout", "alphabetical");
+   const distractors = letters.filter(key => !row.word.includes(key));
+   expect(new Set(distractors).size).toBe(2);
+   for(const key of distractors){
     const button=game.getByRole("button",{name:key,exact:true});
     await button.click();
     await expect(button).toBeDisabled();
    }
    await expect(game.locator('[aria-label*="fel av två möjliga"]')).toHaveCount(0);
-   for(const letter of row.word.slice(level==="easy"?1:0)) await game.getByRole("button",{name:letter,exact:true}).click();
+   const given = level === "easy" ? 0 : level === "medium" ? 2 : undefined;
+   for(const [index, letter] of [...row.word].entries()) {
+    if(index !== given) await game.getByRole("button",{name:letter,exact:true}).click();
+   }
    const result=page.getByRole("dialog",{name:/BRA JOBBAT!/});
    await expect(result.getByText(row.word,{exact:true})).toBeVisible();
    await result.getByRole("button",{name:"Nästa"}).click();

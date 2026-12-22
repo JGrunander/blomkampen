@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
-import {assertCandidate,beginnerVisibleKeys,countUniqueBeginnerTargets,firstLetterRevealed,makeBeginnerLevelBanks,type Candidate} from "../content/beginnerThreeLevelPolicy";
-import {activeBeginnerLevels,beginnerAdvance,beginnerCurrent,beginnerPreFilled,newBeginnerSession} from "../content/beginnerSession";
+import {assertCandidate,beginnerPrefilledIndex,beginnerRevealedPositions,beginnerRoundLetters,beginnerVisibleKeys,countUniqueBeginnerTargets,firstLetterRevealed,makeBeginnerLevelBanks,type Candidate} from "../content/beginnerThreeLevelPolicy";
+import {activeBeginnerLevels,beginnerAdvance,beginnerCurrent,newBeginnerSession} from "../content/beginnerSession";
 
 const alphabet="ABCDEFGHJKLMNPQRSTUV";
 function source(prefix:string):Candidate[] {
@@ -22,19 +22,19 @@ describe("Beginner three-level queue",()=>{
  it("requires exactly 50 unique targets per level with two distinct non-answer keys",()=>{
   expect(()=>assertCandidate({word:"SOL",clue:"The sun",incorrectKeys:["S","X"]})).toThrow();
   expect(()=>assertCandidate({word:"SOL",clue:"The sun",incorrectKeys:["K","K"]})).toThrow();
-  expect(()=>assertCandidate({word:"SSS",clue:"The sun",incorrectKeys:["K","X"]})).toThrow();
+  expect(()=>assertCandidate({word:"SSS",clue:"Repeated letters",incorrectKeys:["K","X"]})).not.toThrow();
   expect(()=>makeBeginnerLevelBanks([],[],[])).toThrow();
  });
- it("prefills only the first unit of easy; other levels start empty",()=>{
+ it("prefills first on easy, last on medium, and none on hard",()=>{
   const banks=mockBanks(true);
   let state=newBeginnerSession(banks,()=>0.2);
-  expect(beginnerPreFilled(state,banks).size).toBe(1);
+  expect(beginnerPrefilledIndex(state.level)).toBe(0);
   expect(firstLetterRevealed(beginnerCurrent(state,banks)).size).toBe(1);
   expect(beginnerVisibleKeys(beginnerCurrent(state,banks)).size).toBe(5);
   state=beginnerAdvance(state,banks,"medium",()=>0.2);
-  expect(beginnerPreFilled(state,banks).size).toBe(0);
+  expect(beginnerPrefilledIndex(state.level)).toBe(2);
   state=beginnerAdvance(state,banks,"hard",()=>0.2);
-  expect(beginnerPreFilled(state,banks).size).toBe(0);
+  expect(beginnerPrefilledIndex(state.level)).toBeUndefined();
  });
  it("does not repeat the previous target even when switching level",()=>{
   const banks=mockBanks(true);
@@ -118,7 +118,7 @@ describe("Partial reviewed beginner registration",()=>{
    const word=beginnerCurrent(state,banks).word;
    expect(seen.has(word)).toBe(false);
    seen.add(word);
-   expect(beginnerPreFilled(state,banks).size).toBe(1);
+   expect(beginnerPrefilledIndex(state.level)).toBe(0);
    const next=beginnerAdvance(state,banks,"easy",()=>0.17);
    expect(beginnerCurrent(next,banks).word).not.toBe(word);
    state=next;
@@ -138,11 +138,11 @@ describe("Partial reviewed beginner registration",()=>{
    state=beginnerAdvance(state,banks,"medium",()=>0.19);
    expect(state.bags.easy).toBe(easyBag);
    expect(beginnerCurrent(state,banks).word).not.toBe(previous);
-   expect(beginnerPreFilled(state,banks).size).toBe(0);
+   expect(beginnerPrefilledIndex(state.level)).toBe(2);
    const mediumBag=state.bags.medium;
    state=beginnerAdvance(state,banks,"easy",()=>0.19);
    expect(state.bags.medium).toBe(mediumBag);
-   expect(beginnerPreFilled(state,banks).size).toBe(1);
+   expect(beginnerPrefilledIndex(state.level)).toBe(0);
   }
   expect(()=>beginnerAdvance(state,banks,"hard")).toThrow(/Inactive beginner level/);
  });
@@ -154,4 +154,13 @@ describe("Partial reviewed beginner registration",()=>{
   expect(()=>newBeginnerSession({...full,medium:full.easy})).toThrow();
   expect(()=>newBeginnerSession({...full,medium:[{...full.medium[0],incorrectKeys:["X","X"]},...full.medium.slice(1)]})).toThrow();
  });
+});
+
+it("draws two Swedish distractors without replacement and preserves repeated answer letters", () => {
+  const tiles = beginnerRoundLetters("SÅS", "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ", () => 0.999);
+  expect(tiles).toEqual(["S", "Å", "S", "Ö", "Ä"]);
+  expect([...beginnerRevealedPositions("SÅS", [], beginnerPrefilledIndex("medium"))]).toEqual([2]);
+  expect([...beginnerRevealedPositions("SÅS", ["S"], beginnerPrefilledIndex("medium"))]).toEqual([2, 0]);
+  expect([...beginnerRevealedPositions("SÅS", ["S"], beginnerPrefilledIndex("hard"))]).toEqual([0]);
+  expect([...beginnerRevealedPositions("SÅS", ["S", "S", "Å"])]).toEqual([0, 2, 1]);
 });

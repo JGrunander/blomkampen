@@ -21,12 +21,12 @@ const copy: Record<ContentLanguage, MaskCopy> = {
 export const wordCharacterVisible = (character: string, guessed: Set<string>, gameOver: boolean) =>
   isWordSeparator(character) || guessed.has(character) || gameOver;
 
-export function wordMaskDescription(word: string, guessed: Set<string>, gameOver: boolean, language: ContentLanguage): string | undefined {
+export function wordMaskDescription(word: string, guessed: Set<string>, gameOver: boolean, language: ContentLanguage, revealedPositions?: ReadonlySet<number>): string | undefined {
   const characters = Array.from(word.normalize('NFC'));
   if (!characters.length) return undefined;
   const text = copy[language];
-  const positions = characters.map(character => {
-    if (!wordCharacterVisible(character, guessed, gameOver)) return text.hidden;
+  const positions = characters.map((character, index) => {
+    if (!revealedPositions?.has(index) && !wordCharacterVisible(character, guessed, gameOver)) return text.hidden;
     if (character === ' ') return text.space;
     if (character === '-') return text.hyphen;
     if (character === "'" || character === '’') return text.apostrophe;
