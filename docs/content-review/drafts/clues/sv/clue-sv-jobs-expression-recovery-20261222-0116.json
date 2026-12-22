@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-JOBS-EXPRESSION-RECOVERY-20261222-0116",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": {
+    "ref": "main",
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+  },
+  "checkpointRange": {
+    "legacyFirst": "legacy.sv.0516",
+    "legacyLast": "legacy.sv.0525",
+    "extraIds": [
+      "shared.expression.self-esteem.sv",
+      "shared.expression.heartbreak.sv",
+      "shared.expression.gardener.sv"
+    ]
+  },
+  "contentIds": [
+    "legacy.sv.0518:vague",
+    "legacy.sv.0520:vague",
+    "legacy.sv.0521:vague",
+    "legacy.sv.0524:direct",
+    "shared.expression.self-esteem.sv:direct",
+    "shared.expression.heartbreak.sv:direct",
+    "shared.expression.gardener.sv:vague"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+  },
+  "builtCatalog": [
+    {
+      "path": "src/content/catalog/entries-00.json",
+      "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+    },
+    {
+      "path": "src/content/catalog/entries-06.json",
+      "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+    }
+  ],
+  "existingAdapter": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+    "targetEntries": 0
+  },
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-sv-34-20261219",
+      "head": "c2f12cd18a31a2aa56d127d920db8d7d82790b19",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "30c32f0ffb1291215049e9f46b36433ab8f5fd81",
+      "result": "All 13 source pairs identical to main",
+      "matched": 13
+    },
+    {
+      "ref": "work/qa-auto-clues-sv-35-20261219",
+      "head": "1ad624966b356f8e9bc59b2d5db6b353c9981c53",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+      "result": "All 13 source pairs identical to main",
+      "matched": 13
+    },
+    {
+      "ref": "draft/launch-sv-ordinary-clues-20261212",
+      "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+      "result": "No entries in selected IDs",
+      "matched": 0
+    },
+    {
+      "ref": "draft/launch-sv-animal-clues-20261213",
+      "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+      "result": "No entries in selected IDs",
+      "matched": 0
+    },
+    {
+      "ref": "qa/delivery-snow-20261216",
+      "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "blob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+      "result": "No entries in selected IDs",
+      "matched": 0
+    },
+    {
+      "ref": "work/qa-auto-clues-sv-02-20261216",
+      "head": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+      "path": "content/source/existing-review/sv.json",
+      "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "result": "All 13 source pairs identical to main",
+      "matched": 13
+    }
+  ],
+  "dedup": {
+    "checkedJournalComments": 1220,
+    "history118Comments": 2500,
+    "history118Matched": [
+      7379091296
+    ],
+    "existingSwedishDraftRefs": [
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-b06-b07-20261221",
+        "head": "fb15dd26ed7f4c3088b48091c2ca3d4f53774bb4",
+        "blob": "92ee1cee88ff3441c3cd9038a5aadde7caa08755",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-b22-20261221",
+        "head": "10b65cf8951ffcacf7add5e696de468e6d678672",
+        "blob": "69c51b10e9f713641aa5f30abf55d629aa66e1ce",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+        "head": "72df634b3209f16d753c6d01ac7e7ec8b451a60f",
+        "blob": "85373051db5496550bad555613f11c663513a37f",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516",
+        "head": "10f18dd78596961e8cc05f10fdcba959078276a9",
+        "blob": "cb8ff19cf7ca5f290427e16bcc0a81f74ca79aa8",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-feelings-0546-0560-20261221-2316",
+        "head": "2f6e7a3ba8b571e0c50cb6983b1cc344cdaeeb20",
+        "blob": "cef85ad249a98511c52d66c3dc870f3393f4c715",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+        "head": "2bc5598e6133ec3123f2bfb597336c346d04f9f4",
+        "blob": "4864613df451a90bb2adbca9afc73ddd88a35828",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116",
+        "head": "f4658cb52bdd21b4641d160918e7faa78773d8b4",
+        "blob": "729a782316c640eaa2ea710b80060552c14b81e3",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-pre-38-20261221-1116",
+        "head": "630ce92f85f4f11a64b74c589d7510bc70138d8c",
+        "blob": "0c0bf47b04535f71ee2d110022f17c431d2e845f",
+        "overlapFields": 0
+      },
+      {
+        "ref": "refs/heads/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+        "head": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+        "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+        "overlapFields": 0
+      }
+    ],
+    "existingB22DirectIds": [
+      "legacy.sv.0516:direct",
+      "legacy.sv.0520:direct",
+      "legacy.sv.0521:direct",
+      "legacy.sv.0522:direct",
+      "legacy.sv.0525:direct"
+    ],
+    "targetOverlapFields": 0,
+    "reservedWIP": "#739/#757/#748, no new QA/PR",
+    "englishBlock": {
+      "packageId": "MAIN-CLUES-EN-20261217-23",
+      "ref": "work/qa-auto-clues-en-23-20261217",
+      "head": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+      "entries": [
+        {
+          "id": "legacy.en.0511",
+          "word": "SANDALS",
+          "before": "Open shoes for summer.",
+          "candidate": "Open shoes held on the feet by straps, often worn in warm weather."
+        },
+        {
+          "id": "legacy.en.0509",
+          "word": "BLAZER",
+          "before": "Finer jacket over a shirt",
+          "candidate": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers."
+        },
+        {
+          "id": "legacy.en.0510",
+          "word": "WAISTCOAT",
+          "before": "Sleeveless garment over a shirt",
+          "candidate": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket."
+        },
+        {
+          "id": "legacy.en.0515",
+          "word": "BATHROBE",
+          "before": "Soft garment worn at home after shower",
+          "candidate": "A loose, soft garment tied with a belt and often worn after a bath or shower."
+        }
+      ],
+      "note": "Already on stable candidate, not on main. VEST is current labelled WAISTCOAT for legacy.en.0510; do not duplicate."
+    }
+  },
+  "historicalEvidence": {
+    "sourceComments": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7928686962",
+      "https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7379091296"
+    ],
+    "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+    "originalManifestSha256": "98af3df15807f5e61bc182ecc2fc9e93a7a8c3edc476a53e6b7a538bb13b6013",
+    "pairDigests": [
+      {
+        "entryId": "legacy.sv.0516",
+        "before": "2cdecb748c05",
+        "proposedAfter": "e6cfdc457550",
+        "beforeSha256": "2cdecb748c055077e4b949949a4ef776cf534e79fd74caf8ebead2b94b36b2a7",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0517",
+        "before": "b357c3238288",
+        "proposedAfter": "b357c3238288",
+        "beforeSha256": "b357c3238288a6cce2b07dd1e1ae48c8427c70e995414b6dd72ee0371b2f73e8",
+        "machineManifestPresent": false,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0518",
+        "before": "89cbd7f730b3",
+        "proposedAfter": "73c96433f0e9",
+        "beforeSha256": "89cbd7f730b362828e78525ff4be2f3d3d1a9de5b1444a6372f0ac757b0b2b6b",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0519",
+        "before": "940372ca6b61",
+        "proposedAfter": "940372ca6b61",
+        "beforeSha256": "940372ca6b612c622b4965ed3ce78db3ac4828df14873f5a9fd80a092b693edd",
+        "machineManifestPresent": false,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0520",
+        "before": "92e9f93ac91d",
+        "proposedAfter": "851909d2a22e",
+        "beforeSha256": "92e9f93ac91d653670dbbddf0d4898a260d9192231c1c1ce5ae350dae63e32ce",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0521",
+        "before": "1881e7922da1",
+        "proposedAfter": "50c9cffb8dae",
+        "beforeSha256": "1881e7922da11d1bdd6c7654b5d9e58628ff752a4c6f173a8cbbe8ab631954ad",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0522",
+        "before": "c0b0930d5bee",
+        "proposedAfter": "363186f3c5d2",
+        "beforeSha256": "c0b0930d5beec3f3de9de498ac54550f8f27d420e819cd1a87821ca60b0d5784",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0523",
+        "before": "25cedef38936",
+        "proposedAfter": "25cedef38936",
+        "beforeSha256": "25cedef38936e6074a2bbc81113ffa8fae66f8f4f8f6d244d6dcb331e31752c5",
+        "machineManifestPresent": false,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0524",
+        "before": "34713b3525ea",
+        "proposedAfter": "2cbdaddbb5a0",
+        "beforeSha256": "34713b3525ea8421c0eda7761a989786fa10176bc91602f0826871694ac339da",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "legacy.sv.0525",
+        "before": "7576f7120551",
+        "proposedAfter": "b2e5e528a839",
+        "beforeSha256": "7576f7120551e449ea9dde8b0d643fdc65147d6b4f35ca851a6d37624ebd73c4",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "shared.expression.self-esteem.sv",
+        "before": "234e36119351",
+        "proposedAfter": "b57fb40017e0",
+        "beforeSha256": "234e36119351ae053b37eddbbb7c9fd044b267cb18b867f4872bda9e0ac73596",
+        "machineManifestPresent": false,
+        "verified": true
+      },
+      {
+        "entryId": "shared.expression.heartbreak.sv",
+        "before": "bba051cfcac5",
+        "proposedAfter": "cc660e9ef38d",
+        "beforeSha256": "bba051cfcac52760f17d31bb1dfda70d7b4f46eaa087d5aca3c225628edf8f5f",
+        "machineManifestPresent": true,
+        "verified": true
+      },
+      {
+        "entryId": "shared.expression.gardener.sv",
+        "before": "3ca0f14564ab",
+        "proposedAfter": "0bf1285ee2c9",
+        "beforeSha256": "3ca0f14564abf74605d7d1217a2502da754bdbb4f4237d26c3a6deede6b057c9",
+        "machineManifestPresent": false,
+        "verified": true
+      }
+    ],
+    "note": "13/12 original 35-pair manifest hash and 13 selected pair digests reproduced. Two Samordnas proposals were only in journal table, not in machine JSON; do not attribute old pretest to these. PRE36 later retained four target fields. B22 direct alternatives remain separate; no earlier wording overwritten."
+  },
+  "counts": {
+    "verifiedSourceCatalogPairs": 13,
+    "recoveredHistoricalAlternatives": 7,
+    "uniqueRecoveredFields": 7,
+    "heldForReconciliation": 6,
+    "awaitingExactApproval": 1,
+    "originalLocalPretestFields": 5,
+    "originalSamordnasFields": 2,
+    "newAuthoredFields": 0,
+    "newEntries": 0,
+    "activationApprovedFields": 0
+  },
+  "retainedEntryIds": [
+    "legacy.sv.0517",
+    "legacy.sv.0519",
+    "legacy.sv.0523"
+  ],
+  "parts": {
+    "text": "Existing answers and levels unchanged; seven recovered historical clues.",
+    "workImage": "Not required for clue-only change; no new image order.",
+    "azureSpeech": "No new voice production/asset order; verify existing in-game playback on exact approved integration, no handoff before 23/12 00:00 CET.",
+    "elevenLabsEffect": "Not required.",
+    "design": "Not required."
+  },
+  "intendedIntegration": {
+    "source": "Existing typed launch-sv-clue-revisions path or validated existing source mapping; no direct catalog edit.",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "conditions": [
+      "Reconcile four PRE36 retentions, two original dependencies and exact approval on each field; clarify PILOT cockpit terminology before activation.",
+      "Use main-game vocabulary only; no expression-practice bank changes.",
+      "Fresh base/head, source/build checks, historical checkpoint in overview-runs and current-workstream at materialization.",
+      "Obligatory validate-and-test and word-bank-qa; relevant playback and actual Cloudflare version.",
+      "Central Actions only; no direct main and no new intake route; verify both launch surfaces via existing shared bank."
+    ],
+    "intake": "#793 does not promote source JSON/history yet; source adapter after field-level approval and coordinated WIP slot."
+  },
+  "validation": {
+    "sourceCatalog": "13/13 stable unique IDs, word, concept, difficulty and both clues exact at base; all vocabulary entries; only seven exact previously unsaved fields selected.",
+    "previous": "7/7 previous values match current source and catalog. Five exact fields in verified original machine manifest; two exact table-only fields supported by independently verified short digests. All 13 before/after pair digests verified.",
+    "actualQa": "No build, validation or runtime/live test executed for storage-only draft.",
+    "history": "No runtime progress checkpoint incremented; draft preserves actual earlier editorial checkpoints. Existing history files untouched.",
+    "limitations": "Checked committed source and catalog (not freshly rebuilt), known reservation refs and #731/#118 comments returned; no new live probe or approval inference."
+  },
+  "entries": [
+    {
+      "contentId": "legacy.sv.0518:vague",
+      "entryId": "legacy.sv.0518",
+      "conceptId": "subject.job.police-officer",
+      "displayWord": "POLIS",
+      "acceptedAnswers": [
+        "POLIS"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Kan samla vittnesuppgifter och söka efter den som har begått ett brott.",
+      "next": "Efter ett inbrott kan den här personen fråga grannarna vad de såg.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [],
+      "alternatives": [
+        {
+          "next": "Efter ett inbrott kan den här personen fråga grannarna vad de såg.",
+          "reviewNote": "Gör det svåra ordet vittnesuppgifter till en fråga i en konkret situation.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "PRE36 (21/12) retained both current clues; no activation without explicit reconciliation.",
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "contentId": "legacy.sv.0520:vague",
+      "entryId": "legacy.sv.0520",
+      "conceptId": "subject.job.farmer",
+      "displayWord": "BONDE",
+      "acceptedAnswers": [
+        "BONDE"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Inför arbetet på fälten kan den här personen följa väderprognosen extra noga och planera när fröna ska i jorden.",
+      "next": "Före sådden tittar den här personen på vädret för att veta när fröna kan komma i jorden.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [
+        "legacy.sv.0520:direct (existing B22 draft)"
+      ],
+      "alternatives": [
+        {
+          "next": "Före sådden tittar den här personen på vädret för att veta när fröna kan komma i jorden.",
+          "reviewNote": "Ger välkända exempel i den direkta ledtråden och kortar exemplet om när frön ska sås.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "PRE36 retained vague and proposed broader direct wording already in B22. Current source refers to crop farming; reconcile together, preserve exact semantics.",
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "contentId": "legacy.sv.0521:vague",
+      "entryId": "legacy.sv.0521",
+      "conceptId": "subject.job.pilot",
+      "displayWord": "PILOT",
+      "acceptedAnswers": [
+        "PILOT"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "I en cockpit används instrument för att lyfta, navigera och landa säkert.",
+      "next": "I kabinen längst fram sitter någon framför många knappar och spakar. Den personen ser landningsbanan rakt fram.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [
+        "legacy.sv.0521:direct (existing B22 draft)"
+      ],
+      "alternatives": [
+        {
+          "next": "I kabinen längst fram sitter någon framför många knappar och spakar. Den personen ser landningsbanan rakt fram.",
+          "reviewNote": "Ersätter cockpit, instrument och navigera med saker som går att föreställa sig.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "PRE36 retained vague and proposed direct wording already in B22. Historical vague text says 'kabinen'; distinguish cockpit from passenger cabin before approval.",
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "contentId": "legacy.sv.0524:direct",
+      "entryId": "legacy.sv.0524",
+      "conceptId": "subject.job.dentist",
+      "displayWord": "TANDLÄKARE",
+      "acceptedAnswers": [
+        "TANDLÄKARE"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Tar hand om tänderna",
+      "next": "Undersöker och lagar människors tänder.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [],
+      "alternatives": [
+        {
+          "next": "Undersöker och lagar människors tänder.",
+          "reviewNote": "Skiljer yrket från andra som också tar hand om tänderna.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "PRE36 retained both current clues; no activation without explicit reconciliation.",
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "contentId": "shared.expression.self-esteem.sv:direct",
+      "entryId": "shared.expression.self-esteem.sv",
+      "conceptId": "shared.expression.self-esteem",
+      "displayWord": "SJÄLVKÄNSLA",
+      "acceptedAnswers": [
+        "SJÄLVKÄNSLA"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Hur man känner inför sitt eget värde som person; den kan vara hög eller låg.",
+      "next": "Hur mycket man tycker att man är värd som person, även när något går dåligt.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [
+        "legacy.en.0633"
+      ],
+      "alternatives": [
+        {
+          "next": "Hur mycket man tycker att man är värd som person, även när något går dåligt.",
+          "reviewNote": "Byter abstrakt meningsbyggnad och semikolon mot en kort förklaring utan att förväxla värde med prestation.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Samordnas"
+        }
+      ],
+      "laterReview": "Original marked Samordnas; dependent on legacy.en.0633. No new approval inferred.",
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    },
+    {
+      "contentId": "shared.expression.heartbreak.sv:direct",
+      "entryId": "shared.expression.heartbreak.sv",
+      "conceptId": "shared.expression.heartbreak",
+      "displayWord": "HJÄRTESORG",
+      "acceptedAnswers": [
+        "HJÄRTESORG"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Djup sorg som kan följa när kärlek tar slut eller inte besvaras.",
+      "next": "Stark sorg efter att en kärlek tagit slut eller när den andra personen inte känner likadant.",
+      "status": "draft-not-approved",
+      "activationApproved": false,
+      "dependencies": [],
+      "alternatives": [
+        {
+          "next": "Stark sorg efter att en kärlek tagit slut eller när den andra personen inte känner likadant.",
+          "reviewNote": "Förklarar vad inte besvaras betyder med vardagliga ord.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "laterReview": "Original locally pre-tested; no exact activation approval found. Main-game vocabulary only, shared expression practice membership untouched.",
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    },
+    {
+      "contentId": "shared.expression.gardener.sv:vague",
+      "entryId": "shared.expression.gardener.sv",
+      "conceptId": "shared.expression.gardener",
+      "displayWord": "TRÄDGÅRDSMÄSTARE",
+      "acceptedAnswers": [
+        "TRÄDGÅRDSMÄSTARE"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Kan beskära buskar, rensa ogräs och hjälpa rabatterna att blomma.",
+      "next": "När jorden är redo kan den här personen sätta små plantor i rabatten och klippa buskar som har vuxit för mycket.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "dependencies": [
+        "legacy.sv.0609"
+      ],
+      "alternatives": [
+        {
+          "next": "När jorden är redo kan den här personen sätta små plantor i rabatten och klippa buskar som har vuxit för mycket.",
+          "reviewNote": "Ersätter beskära med ett vardagsord utan att förenkla själva svaret.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Samordnas"
+        }
+      ],
+      "laterReview": "Original marked Samordnas; dependent on legacy.sv.0609. Main-game vocabulary only, shared expression practice membership untouched.",
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    }
+  ],
+  "provenance": {
+    "createdFor": "2026-12-22 01:16 CET",
+    "journal": "#731",
+    "scope": "storage only"
+  }
+}
