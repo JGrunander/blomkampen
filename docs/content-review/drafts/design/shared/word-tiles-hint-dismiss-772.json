@@ -107,5 +107,140 @@
     ],
     "qa": "2/2 unique exact static contexts; no runtime, browser or unit tests executed. Apply to existing candidate after central reservation becomes available; verify on rebased base/head.",
     "remaining": "Shrink-to-fit instead of horizontal scrolling for exceptionally wide whole words remains unresolved; no new runtime styling introduced."
+  },
+  "fontFitFollowup20261222": {
+    "date": "2026-12-22",
+    "role": ":30",
+    "type": "design",
+    "language": "shared",
+    "mapping": [
+      "A26"
+    ],
+    "sourceOrders": [
+      7805797681,
+      7866158303,
+      7805453863
+    ],
+    "checkedMain": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+    "sourceRef": "fix/sound-word-tiles-hint-dismiss-20261217",
+    "candidateHead": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+    "activationApproved": false,
+    "status": "partial-code-delta-prepared-isolated-fixture-tested-not-applicable-for-release-yet",
+    "scope": "Only sentence-answer whole-word tiles; not image labels, syllable segments or image resizing. Reuse existing candidate #772; do not make a competing PR. Preserve tile width/height on the text-shrink step; original candidate wrap geometry remains subject to 7805797681 and later 7866158303. Normal text retains preferred font, never enlarge beyond it.",
+    "patches": [
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "before": "  const revealedAnswer = solved ? countDetails : null;",
+        "after": "  const revealedAnswer = solved ? countDetails : null;\n  const wordTilesRef = useRef<HTMLDivElement>(null);\n  const wordTilesKey = revealedAnswer && countsWords ? JSON.stringify(revealedAnswer.parts) : null;\n  useLayoutEffect(() => {\n    const group = wordTilesRef.current;\n    if (!group || wordTilesKey === null) return;\n    let active = true;\n    let lastWidth = -1;\n    const fit = () => {\n      if (!active || group.clientWidth === 0) return;\n      lastWidth = group.clientWidth;\n      for (const tile of group.querySelectorAll<HTMLElement>('.sound-play-word-tile')) {\n        const label = tile.querySelector<HTMLElement>('.sound-play-word-tile-text');\n        if (!label) continue;\n        tile.style.removeProperty('width');\n        tile.style.removeProperty('min-height');\n        label.style.removeProperty('font-size');\n        const style = getComputedStyle(tile);\n        const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);\n        const available = tile.clientWidth - padding;\n        const natural = tile.scrollWidth - padding;\n        const preferred = parseFloat(getComputedStyle(label).fontSize);\n        if (available > 1 && natural > available && Number.isFinite(preferred)) {\n          tile.style.width = `${tile.offsetWidth}px`;\n          tile.style.minHeight = `${tile.offsetHeight}px`;\n          label.style.fontSize = `${preferred * (available - 1) / natural}px`;\n        }\n      }\n    };\n    fit();\n    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => {\n      if (group.clientWidth !== lastWidth) fit();\n    });\n    observer?.observe(group);\n    window.addEventListener('resize', fit);\n    void document.fonts?.ready.then(fit);\n    return () => {\n      active = false;\n      observer?.disconnect();\n      window.removeEventListener('resize', fit);\n    };\n  }, [wordTilesKey, language]);",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "before": "            ) : <div aria-hidden=\"true\" className=\"sound-play-word-tiles flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-2 p-2 text-[1.875rem] font-black leading-snug sm:text-[2.34375rem]\">",
+        "after": "            ) : <div ref={wordTilesRef} aria-hidden=\"true\" className=\"sound-play-word-tiles flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-2 p-2 text-[1.875rem] font-black leading-snug sm:text-[2.34375rem]\">",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "before": "                  <span className={\"sound-play-word-tile min-w-0 max-w-full overflow-x-auto whitespace-nowrap rounded-lg border border-purple-300 px-2 py-1 font-black \" + [\"bg-yellow-100 text-purple-950\", \"bg-sky-100 text-indigo-950\", \"bg-emerald-100 text-green-950\", \"bg-rose-100 text-fuchsia-950\"][partIndex%4]}>\n                    {part}",
+        "after": "                  <span className={\"sound-play-word-tile min-w-0 max-w-full whitespace-nowrap rounded-lg border border-purple-300 px-2 py-1 font-black \" + [\"bg-yellow-100 text-purple-950\", \"bg-sky-100 text-indigo-950\", \"bg-emerald-100 text-green-950\", \"bg-rose-100 text-fuchsia-950\"][partIndex%4]}>\n                    <span className=\"sound-play-word-tile-text\">{part}</span>",
+        "uniqueContextMatches": 1
+      },
+      {
+        "path": "e2e/svFiveSentenceActivation.spec.ts",
+        "blob": "63a02ca001daff00f31aee83b9fbd9fc336afeb2",
+        "before": "            const range = document.createRange();\n            range.selectNodeContents(node);\n            return style.whiteSpace === 'nowrap' && range.getClientRects().length === 1;",
+        "after": "            const label = node.querySelector('.sound-play-word-tile-text');\n            if (!label) return false;\n            const range = document.createRange();\n            range.selectNodeContents(label);\n            const text = range.getBoundingClientRect();\n            const tile = node.getBoundingClientRect();\n            return style.whiteSpace === 'nowrap' && range.getClientRects().length === 1\n              && node.scrollWidth <= node.clientWidth + 1\n              && text.left >= tile.left - 1 && text.right <= tile.right + 1;",
+        "uniqueContextMatches": 1
+      }
+    ],
+    "verifiedSourceBlobs": [
+      {
+        "path": "e2e/svFiveSentenceActivation.spec.ts",
+        "main": "6fe2fd2c95928a41f5309241999d096b93426a8f",
+        "candidate": "63a02ca001daff00f31aee83b9fbd9fc336afeb2"
+      },
+      {
+        "path": "src/index.css",
+        "main": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+        "candidate": "cadc5c564e1b0783e2f6ab40c8c767db05b41c7a"
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "main": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "candidate": "f6478f910b21871a98ff27d4ae310c890e062815"
+      },
+      {
+        "path": "src/test/soundTapAnswerReveal.test.tsx",
+        "main": "9e81c40ae98bd6d9003ce2c37be9f83567af5bbb",
+        "candidate": "f8aace889d1421a3d368d211c3f2d58219dbbda3"
+      }
+    ],
+    "isolatedChromiumEvidence": {
+      "total": 25,
+      "passed": 25,
+      "viewports": [
+        320,
+        390,
+        768,
+        1024,
+        1280
+      ],
+      "samples": [
+        [
+          "Krabban",
+          "gräver"
+        ],
+        [
+          "I",
+          "antidisestablishmentarianism"
+        ],
+        [
+          "Sjuksköterskeutbildningsprogrammet",
+          "fortsätter"
+        ],
+        [
+          "長い日本語の文章を一つの長い単語として表示する",
+          "한국어"
+        ],
+        [
+          "Donaudampfschifffahrtsgesellschaftskapitän",
+          "test"
+        ]
+      ],
+      "assertions": "Both word tiles per case: single text range, text within tile bounds, scrollWidth-clientWidth <=1 CSS px, pre/post offsetWidth and offsetHeight difference <=1 CSS px, font size never increases.",
+      "example": {
+        "width": 320,
+        "word": "antidisestablishmentarianism",
+        "beforeFontPx": 30,
+        "afterFontPx": 17.8986,
+        "beforeOverflowPx": 166,
+        "afterOverflowPx": 0,
+        "beforeTile": [
+          266,
+          51
+        ],
+        "afterTile": [
+          266,
+          51
+        ]
+      },
+      "limitations": "Isolated HTML/CSS simplified flex layout with Arial, 30/37.5px preferred size, not actual React app, Tailwind build, real corpus, font-loading/resize observer lifecycle or physical device. No actual image label tested. Geometry compared to each fixture's own pre-fit state, not actual main. The 25 cases remounted on viewport change; restoration in actual same element not proven."
+    },
+    "dedup": "Existing #772 manifest and prior Undo/close-target patches preserved. Related named drafts A27/A28/A29 concern the same page but no matching word-tile fit in read manifests. #759 does not change this page; CSS overlap needs reevaluation. #626 old sharpening already represented in actual main, not part of this package.",
+    "remaining": [
+      "Reconcile original #772 wrapper/image-label changes against exact latest orders before adopting; no merge of historical scrolling implementation.",
+      "Prepare compatible shrink-to-fit for SoundPictureLabel and verified syllable color boundaries, without changing actual card/image sizes or clipping.",
+      "Verify exact current base/head build and tests after the #794 gate; actual SV/EN and other locale corpus, all routes, viewport/zoom and font changes, no overflow or scroll, no changes to answer/undo/audio/close; real Cloudflare proof."
+    ],
+    "dependencies": [
+      "#794 appropriate gate and genuine Joakim approval of exact normal PR",
+      "No concurrent active code PR/QA under A–E; #796 owns implementation"
+    ],
+    "media": "none",
+    "nextTask": "Continue remaining image-label and geometry acceptance under existing A26 manifest; send only exact reviewed source delta to Copilot at appropriate gate; no active source change here."
   }
 }
