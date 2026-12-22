@@ -1,0 +1,1001 @@
+{
+  "schemaVersion": 1,
+  "recordType": "categorized-draft-canonical-delta-preparation",
+  "packageId": "ordinary-is-321-20261222-1816",
+  "category": "vocabulary",
+  "contentKinds": [
+    "vocabulary",
+    "clues"
+  ],
+  "language": "is",
+  "clueLocales": [
+    "sv",
+    "en",
+    "sr",
+    "de",
+    "es",
+    "zh-Hans",
+    "ja",
+    "ko",
+    "fr",
+    "fi",
+    "nb",
+    "da",
+    "is"
+  ],
+  "mode": "alla-ord",
+  "role": ":16",
+  "rotation": "Alla språk",
+  "scheduledLocal": "2026-12-22T18:16:00+01:00",
+  "status": "hold-not-receiver-ready",
+  "activationApproved": false,
+  "base": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+  "contentIds": [
+    "is.ordinary.321.04",
+    "is.ordinary.321.05",
+    "is.ordinary.321.06",
+    "is.ordinary.321.07",
+    "is.ordinary.321.09",
+    "is.ordinary.321.10"
+  ],
+  "eligibleContentIds": [],
+  "changes": [],
+  "changesHoldReason": "Exact six absent records require verified F vocabulary add-form and receiver. Source-relative replacements apply only to historical source rows; they are not main-field changes. No fabricated add operation or activation.",
+  "originalCandidates": [
+    {
+      "pr": 369,
+      "branch": "draft/ordinary-is-321-326-20261126-manual",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "base": "1d1ae674aea715ed3274577e439725d6cd81d87f",
+      "sourceBlob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c"
+    },
+    {
+      "pr": 383,
+      "branch": "integration/16-20261127-0016-is-321-332-338-342",
+      "ref": "effdc9c78cfb962330881ec8c1bf1361df97f5ae",
+      "base": "5b9095978b5225d987ddaa0276b5d30ebd79db35",
+      "sourceBlob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c"
+    }
+  ],
+  "sources": [
+    {
+      "path": "content/source/icelandic-321.json",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c",
+      "sha256": "e47c3600b63af525347ba886232e57613240fe2005221c9ab227e3e571c5a3ff"
+    },
+    {
+      "path": "content/source/icelandic-321.json",
+      "ref": "effdc9c78cfb962330881ec8c1bf1361df97f5ae",
+      "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c"
+    },
+    {
+      "path": "scripts/icelandic-321-326.test.cjs",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "a8e0837956bfc829a2400debda019d0ac7c16425",
+      "sha256": "a4e4347bd8d335e2de3660da77f805031a3b17957e61097d9bcb59faf630e678"
+    }
+  ],
+  "originalTestDependencies": [
+    {
+      "path": "content/source/icelandic-321.json",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c"
+    },
+    {
+      "path": "content/source/icelandic-322.json",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "bec0a7f34e8ca9f7b1b352511afe941397353009"
+    },
+    {
+      "path": "content/source/icelandic-323.json",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "2f53bde20021e2ffb0cd6809ffa885c3fe4fa2d2"
+    },
+    {
+      "path": "content/source/icelandic-324.json",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "c2e232d9a6a15cb7a7be9b88afaf88c651f20a98"
+    },
+    {
+      "path": "content/source/icelandic-325.json",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "0c32cdbad01870397cc24826202bf747985d092e"
+    },
+    {
+      "path": "content/source/icelandic-326.json",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "13ea83b763d881a57d05a348a76285a9ac6f9449"
+    },
+    {
+      "path": "scripts/icelandic-321-326.test.cjs",
+      "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+      "blob": "a8e0837956bfc829a2400debda019d0ac7c16425"
+    }
+  ],
+  "provenance": {
+    "history": "https://github.com/JGrunander/blomkampen/issues/118",
+    "license": "Existing repository source and BÍN morphology reference metadata preserved; no external copy or independently certified native acceptance."
+  },
+  "previousCheckpoint": {
+    "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7956612988",
+    "ref": "44a7949043763911bbb14d1e1209e718d1011163"
+  },
+  "latestOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7958629999",
+  "workstream": {
+    "current": "is",
+    "latestCheckpoint": "icelandicCoatRack20261209",
+    "noRuntimeCheckpoint": true,
+    "reason": "Inactive draft only. Do not edit canonical runtime/history until true typed receiver and verified runtime integration."
+  },
+  "counts": {
+    "sourceRowsRecovered": 6,
+    "sourceRowsExcludedAlreadyMain": 4,
+    "newAuthoredWords": 0,
+    "newDirectTextsProposed": 1,
+    "newVagueTextsProposed": 1,
+    "sourcePairs": 78,
+    "structurallyCheckedPairs": 78,
+    "semanticReviewLocales": [
+      "is",
+      "sv",
+      "en"
+    ],
+    "semanticPairsReviewed": 18,
+    "sourceLevels": {
+      "easy": 4,
+      "medium": 2,
+      "hard": 0
+    },
+    "newPublishedEntries": 0,
+    "liveVerifiedThisPass": 0,
+    "totalPublishedEntries": null
+  },
+  "currentMainEvidence": {
+    "main": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+    "sourcePath": "content/source/icelandic-reviewed-vocabulary-29-20261205.json",
+    "sourceBlob": "7c6b3ca7780f5f726244201da9ae9ea541980585",
+    "levelPath": "src/content/word-levels-icelandic-pilot-expansion.json",
+    "levelBlob": "699b1b2e952caaa5be980f6c3893cd60749be3ad",
+    "swedishLinksPath": "docs/content-review/icelandic-ordinary-swedish-links.json",
+    "swedishLinksBlob": "cb6519af5e7303a4dace680758d8aaa765e37306",
+    "excluded": [
+      {
+        "entryId": "is.ordinary.321.01",
+        "word": "RÓT",
+        "sourceRowExact": true,
+        "level": {
+          "word": "RÓT",
+          "level": "easy"
+        },
+        "approvedSwedishLink": {
+          "sourceConceptId": "ordinary.common.plant-root",
+          "targetEntryId": "beginner.sv.20261104.noun.33",
+          "targetConceptId": "beginner.sv.20261104.noun.33",
+          "targetPrimaryAnswer": "ROT",
+          "reviewReference": "docs/content-review/icelandic-reviewed-29-plus-2-20261205.md"
+        }
+      },
+      {
+        "entryId": "is.ordinary.321.02",
+        "word": "FRÆ",
+        "sourceRowExact": true,
+        "level": {
+          "word": "FRÆ",
+          "level": "easy"
+        },
+        "approvedSwedishLink": {
+          "sourceConceptId": "ordinary.common.plant-seed",
+          "targetEntryId": "beginner.sv.20261104.noun.32",
+          "targetConceptId": "beginner.sv.20261104.noun.32",
+          "targetPrimaryAnswer": "FRÖ",
+          "reviewReference": "docs/content-review/icelandic-reviewed-29-plus-2-20261205.md"
+        }
+      },
+      {
+        "entryId": "is.ordinary.321.03",
+        "word": "GREIN",
+        "sourceRowExact": true,
+        "level": {
+          "word": "GREIN",
+          "level": "easy"
+        },
+        "approvedSwedishLink": {
+          "sourceConceptId": "ordinary.common.tree-branch",
+          "targetEntryId": "beginner.sv.20261104.noun.35",
+          "targetConceptId": "beginner.sv.20261104.noun.35",
+          "targetPrimaryAnswer": "GREN",
+          "reviewReference": "docs/content-review/icelandic-reviewed-29-plus-2-20261205.md"
+        }
+      },
+      {
+        "entryId": "is.ordinary.321.08",
+        "word": "MÖL",
+        "sourceRowExact": true,
+        "level": {
+          "word": "MÖL",
+          "level": "easy"
+        },
+        "approvedSwedishLink": {
+          "sourceConceptId": "ordinary.common.gravel",
+          "targetEntryId": "vocabulary.easy.20261104.10.sv.02",
+          "targetConceptId": "vocabulary.easy.20261104.10.sv.02",
+          "targetPrimaryAnswer": "GRUS",
+          "reviewReference": "docs/content-review/icelandic-reviewed-29-plus-2-20261205.md"
+        }
+      }
+    ],
+    "rawCatalogEntries": 16321,
+    "sourceAndCatalogObjectsScanned": 104,
+    "swedishEnglishExactLabelMatches": 0,
+    "scope": "Source and catalog scan; no new compiled/live proof."
+  },
+  "candidateCollision": {
+    "openPRMetadataCount": 399,
+    "relevantFileLists": 75,
+    "filesListed": 532,
+    "relevantCandidateEntries": 172,
+    "distinctCandidateBlobs": 119,
+    "namedIsVocabularyDraftsRead": 15,
+    "decision": "Reused same original #369/#383 (byte identical). Four exact existing main rows excluded; no second matching prepared 321 draft. Existing 318/319 blockers not duplicated."
+  },
+  "entries": [
+    {
+      "entryId": "is.ordinary.321.04",
+      "conceptId": "ordinary.common.tree-bark",
+      "language": "is",
+      "displayWord": "BÖRKUR",
+      "acceptedAnswers": [
+        "BÖRKUR"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "nature"
+      ],
+      "level": "medium",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+          "path": "content/source/icelandic-321.json",
+          "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c",
+          "selector": {
+            "entryId": "is.ordinary.321.04"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-321.json",
+        "preparedSourceBlob": "3082747ad89710d1ccd07d3e5150d9dde1bb1fd5",
+        "selector": {
+          "entryId": "is.ordinary.321.04"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.321.04",
+            "field": "vagueHint",
+            "operation": "replace",
+            "previous": "Það getur verið hrjúft viðkomu.",
+            "next": "Yfirborðið getur verið hrjúft þegar þú strýkur trjábol.",
+            "reason": "Fristående barnvänlig, konkret beröringsledtråd utan neutrumpronomen för maskulint börkur."
+          }
+        ],
+        "level": {
+          "word": "BÖRKUR",
+          "level": "medium"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "börkur",
+        "attestedForm": "börkur",
+        "attestedGender": "kk",
+        "binId": 5694,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=5694",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "tree-bark",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Trädets skyddande ytskikt, inte hundskall. Medium: ämnesspecifikt ord och ö-ljud.",
+      "individualLevelReview": "Vokalbytet ö och ändelsen -ur skiljer formen från svenskan.",
+      "swAnchor": {
+        "meaningLabel": "BARK",
+        "approvedMapping": null,
+        "status": "No approved link for exact ID in current main link map; no exact label matches in measured raw 18 catalog shards. Actual built bank and all semantic synonyms not proven; do not fabricate mapping."
+      },
+      "media": {
+        "image": "Exact Work mapping and private asset unverified; no order until approved concept mapping.",
+        "azure": "Unverified approved speech mapping; no synthesis/paid work.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.321.05",
+      "conceptId": "ordinary.common.rose-flower",
+      "language": "is",
+      "displayWord": "RÓS",
+      "acceptedAnswers": [
+        "RÓS"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "nature"
+      ],
+      "level": "easy",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+          "path": "content/source/icelandic-321.json",
+          "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c",
+          "selector": {
+            "entryId": "is.ordinary.321.05"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-321.json",
+        "preparedSourceBlob": "3082747ad89710d1ccd07d3e5150d9dde1bb1fd5",
+        "selector": {
+          "entryId": "is.ordinary.321.05"
+        },
+        "exactFieldChanges": [],
+        "level": {
+          "word": "RÓS",
+          "level": "easy"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "rós",
+        "attestedForm": "rós",
+        "attestedGender": "kvk",
+        "binId": 10397,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=10397",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "rose-flower",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Rosblomma; taggar är vanliga men inte obligatoriska. Easy: vanlig igenkännbar blomma och kort ord.",
+      "individualLevelReview": "Tre bokstäver och en vanlig blomma.",
+      "swAnchor": {
+        "meaningLabel": "ROS",
+        "approvedMapping": null,
+        "status": "No approved link for exact ID in current main link map; no exact label matches in measured raw 18 catalog shards. Actual built bank and all semantic synonyms not proven; do not fabricate mapping."
+      },
+      "media": {
+        "image": "Exact Work mapping and private asset unverified; no order until approved concept mapping.",
+        "azure": "Unverified approved speech mapping; no synthesis/paid work.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.321.06",
+      "conceptId": "ordinary.common.tulip-flower",
+      "language": "is",
+      "displayWord": "TÚLÍPANI",
+      "acceptedAnswers": [
+        "TÚLÍPANI"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "nature"
+      ],
+      "level": "medium",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+          "path": "content/source/icelandic-321.json",
+          "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c",
+          "selector": {
+            "entryId": "is.ordinary.321.06"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-321.json",
+        "preparedSourceBlob": "3082747ad89710d1ccd07d3e5150d9dde1bb1fd5",
+        "selector": {
+          "entryId": "is.ordinary.321.06"
+        },
+        "exactFieldChanges": [],
+        "level": {
+          "word": "TÚLÍPANI",
+          "level": "medium"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "túlípani",
+        "attestedForm": "túlípani",
+        "attestedGender": "kk",
+        "binId": 476546,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=476546",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "tulip-flower",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Tulpanblomma; lök och kupform, inte annan vårblomma. Medium: längre ord med accent.",
+      "individualLevelReview": "Sju bokstäver och två accenttecken i ett blomnamn.",
+      "swAnchor": {
+        "meaningLabel": "TULPAN",
+        "approvedMapping": null,
+        "status": "No approved link for exact ID in current main link map; no exact label matches in measured raw 18 catalog shards. Actual built bank and all semantic synonyms not proven; do not fabricate mapping."
+      },
+      "media": {
+        "image": "Exact Work mapping and private asset unverified; no order until approved concept mapping.",
+        "azure": "Unverified approved speech mapping; no synthesis/paid work.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.321.07",
+      "conceptId": "ordinary.common.lily-flower",
+      "language": "is",
+      "displayWord": "LILJA",
+      "acceptedAnswers": [
+        "LILJA"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "nature"
+      ],
+      "level": "easy",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+          "path": "content/source/icelandic-321.json",
+          "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c",
+          "selector": {
+            "entryId": "is.ordinary.321.07"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-321.json",
+        "preparedSourceBlob": "3082747ad89710d1ccd07d3e5150d9dde1bb1fd5",
+        "selector": {
+          "entryId": "is.ordinary.321.07"
+        },
+        "exactFieldChanges": [],
+        "level": {
+          "word": "LILJA",
+          "level": "easy"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "lilja",
+        "attestedForm": "lilja",
+        "attestedGender": "kvk",
+        "binId": 14263,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=14263",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "lily-flower",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Liljeblomma, förenklade sex stora blomblad; pollen kan visa utstickande ståndare. Easy: välkänt konkret motiv.",
+      "individualLevelReview": "Konkret blomnamn med fyra bokstäver och konsonantföljden lj.",
+      "swAnchor": {
+        "meaningLabel": "LILJA",
+        "approvedMapping": null,
+        "status": "No approved link for exact ID in current main link map; no exact label matches in measured raw 18 catalog shards. Actual built bank and all semantic synonyms not proven; do not fabricate mapping."
+      },
+      "media": {
+        "image": "Exact Work mapping and private asset unverified; no order until approved concept mapping.",
+        "azure": "Unverified approved speech mapping; no synthesis/paid work.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.321.09",
+      "conceptId": "ordinary.common.grassy-tussock",
+      "language": "is",
+      "displayWord": "ÞÚFA",
+      "acceptedAnswers": [
+        "ÞÚFA"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "feminine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "nature"
+      ],
+      "level": "easy",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+          "path": "content/source/icelandic-321.json",
+          "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c",
+          "selector": {
+            "entryId": "is.ordinary.321.09"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-321.json",
+        "preparedSourceBlob": "3082747ad89710d1ccd07d3e5150d9dde1bb1fd5",
+        "selector": {
+          "entryId": "is.ordinary.321.09"
+        },
+        "exactFieldChanges": [
+          {
+            "entryId": "is.ordinary.321.09",
+            "field": "hint",
+            "operation": "replace",
+            "previous": "Lítil bunga í jörðinni með grasi ofan á.",
+            "next": "Lítil bunga á jörðinni með grasi ofan á.",
+            "reason": "Beskriver den lilla gräsbevuxna upphöjningen på markytan, inte inuti marken."
+          }
+        ],
+        "level": {
+          "word": "ÞÚFA",
+          "level": "easy"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "þúfa",
+        "attestedForm": "þúfa",
+        "attestedGender": "kvk",
+        "binId": 16680,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=16680",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "grassy-tussock",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Liten grästäckt jordupphöjning, inte generell kulle. Easy: kort konkret ord trots þ/ú.",
+      "individualLevelReview": "Fyra bokstäver och en konkret ojämnhet att kliva över.",
+      "swAnchor": {
+        "meaningLabel": "TUVA / GRÄSTUVA",
+        "approvedMapping": null,
+        "status": "No approved link for exact ID in current main link map; no exact label matches in measured raw 18 catalog shards. Actual built bank and all semantic synonyms not proven; do not fabricate mapping."
+      },
+      "media": {
+        "image": "Exact Work mapping and private asset unverified; no order until approved concept mapping.",
+        "azure": "Unverified approved speech mapping; no synthesis/paid work.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    },
+    {
+      "entryId": "is.ordinary.321.10",
+      "conceptId": "ordinary.common.garden-shrub",
+      "language": "is",
+      "displayWord": "RUNNI",
+      "acceptedAnswers": [
+        "RUNNI"
+      ],
+      "partOfSpeech": "noun",
+      "grammaticalGender": "masculine",
+      "grammaticalCase": "nominative",
+      "grammaticalNumber": "singular",
+      "definiteness": "indefinite",
+      "exerciseType": "vocabulary",
+      "categoryIds": [
+        "nature"
+      ],
+      "level": "easy",
+      "before": {
+        "onCheckedMain": null,
+        "originalSource": {
+          "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+          "path": "content/source/icelandic-321.json",
+          "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c",
+          "selector": {
+            "entryId": "is.ordinary.321.10"
+          }
+        }
+      },
+      "after": {
+        "sourceFile": "content/source/icelandic-321.json",
+        "preparedSourceBlob": "3082747ad89710d1ccd07d3e5150d9dde1bb1fd5",
+        "selector": {
+          "entryId": "is.ordinary.321.10"
+        },
+        "exactFieldChanges": [],
+        "level": {
+          "word": "RUNNI",
+          "level": "easy"
+        }
+      },
+      "usageEvidence": {
+        "attestedLemma": "runni",
+        "attestedForm": "runni",
+        "attestedGender": "kk",
+        "binId": 7519,
+        "inflectionTag": "NFET",
+        "sources": [
+          {
+            "url": "https://bin.arnastofnun.is/leit/?id=7519",
+            "role": "BÍN-lemma-gender-morphology"
+          }
+        ],
+        "editorialSense": "garden-shrub",
+        "independentNativeAcceptance": false
+      },
+      "semanticReview": "Vedartad trädgårdsbuske, flera stammar nära marken. Easy: kort konkret ord; behåller tidigare nivåbedömning.",
+      "individualLevelReview": "Fem bokstäver och dubbeltecknat n i ett vardagsord.",
+      "swAnchor": {
+        "meaningLabel": "BUSKE",
+        "approvedMapping": null,
+        "status": "No approved link for exact ID in current main link map; no exact label matches in measured raw 18 catalog shards. Actual built bank and all semantic synonyms not proven; do not fabricate mapping."
+      },
+      "media": {
+        "image": "Exact Work mapping and private asset unverified; no order until approved concept mapping.",
+        "azure": "Unverified approved speech mapping; no synthesis/paid work.",
+        "elevenLabs": "Not required for vocabulary source preparation.",
+        "design": "Not required; existing shared UI."
+      },
+      "status": "hold-no-verified-vocabulary-receiver-or-anchor",
+      "activationApproved": false
+    }
+  ],
+  "canonicalSourceDelta": {
+    "sourceFile": {
+      "targetPath": "content/source/icelandic-321.json",
+      "before": null,
+      "exactOriginal": {
+        "ref": "cdb9b79ade50870171a844de9772d60d88e85c46",
+        "blob": "6ec4a88c117dfedc517e28bd434ca4e8d47ebf3c"
+      },
+      "selection": {
+        "rows": [
+          "is.ordinary.321.04",
+          "is.ordinary.321.05",
+          "is.ordinary.321.06",
+          "is.ordinary.321.07",
+          "is.ordinary.321.09",
+          "is.ordinary.321.10"
+        ],
+        "excludeAlreadyMain": [
+          "is.ordinary.321.01",
+          "is.ordinary.321.02",
+          "is.ordinary.321.03",
+          "is.ordinary.321.08"
+        ]
+      },
+      "applyOnlyExactFieldChanges": [
+        {
+          "entryId": "is.ordinary.321.04",
+          "field": "vagueHint",
+          "operation": "replace",
+          "previous": "Það getur verið hrjúft viðkomu.",
+          "next": "Yfirborðið getur verið hrjúft þegar þú strýkur trjábol.",
+          "reason": "Fristående barnvänlig, konkret beröringsledtråd utan neutrumpronomen för maskulint börkur."
+        },
+        {
+          "entryId": "is.ordinary.321.09",
+          "field": "hint",
+          "operation": "replace",
+          "previous": "Lítil bunga í jörðinni með grasi ofan á.",
+          "next": "Lítil bunga á jörðinni með grasi ofan á.",
+          "reason": "Beskriver den lilla gräsbevuxna upphöjningen på markytan, inte inuti marken."
+        }
+      ],
+      "preparedBytes": {
+        "blob": "3082747ad89710d1ccd07d3e5150d9dde1bb1fd5",
+        "sha256": "aa484c66adc6226dabd4047c086f283083a5345cdaceb419bf968fd90680854d"
+      },
+      "preparedSourceContent": "{\n  \"id\": \"icelandic321\",\n  \"stage\": \"ordinary-source-candidate-not-runtime\",\n  \"title\": \"Trädgård\",\n  \"baseMain\": \"1d1ae674aea715ed3274577e439725d6cd81d87f\",\n  \"dependsOn\": [],\n  \"publishedEntries\": 0,\n  \"visibleInLanguageOptions\": false,\n  \"stagedEntries\": 6,\n  \"sourcePairs\": 78,\n  \"newNativePairs\": 6,\n  \"newAuthoredSupportPairs\": 72,\n  \"clueLocales\": [\n    \"sv\",\n    \"en\",\n    \"sr\",\n    \"de\",\n    \"es\",\n    \"zh-Hans\",\n    \"ja\",\n    \"ko\",\n    \"fr\",\n    \"fi\",\n    \"nb\",\n    \"da\",\n    \"is\"\n  ],\n  \"semanticPairReview\": {\n    \"modelAuthoredPairs\": 78,\n    \"individualSenseReview\": true,\n    \"answerLeakReview\": true,\n    \"independentNativeAcceptance\": false,\n    \"fullDictionarySenseAcceptance\": false\n  },\n  \"rows\": [\n    {\n      \"entryId\": \"is.ordinary.321.04\",\n      \"conceptId\": \"ordinary.common.tree-bark\",\n      \"language\": \"is\",\n      \"displayWord\": \"BÖRKUR\",\n      \"acceptedAnswers\": [\n        \"BÖRKUR\"\n      ],\n      \"partOfSpeech\": \"noun\",\n      \"grammaticalGender\": \"masculine\",\n      \"grammaticalCase\": \"nominative\",\n      \"grammaticalNumber\": \"singular\",\n      \"definiteness\": \"indefinite\",\n      \"exerciseType\": \"vocabulary\",\n      \"categoryIds\": [\n        \"nature\"\n      ],\n      \"level\": \"medium\",\n      \"levelReason\": \"Vokalbytet ö och ändelsen -ur skiljer formen från svenskan.\",\n      \"hint\": \"Ysta lagið sem ver trjábolinn.\",\n      \"vagueHint\": \"Yfirborðið getur verið hrjúft þegar þú strýkur trjábol.\",\n      \"hintTranslations\": {\n        \"sv\": {\n          \"hint\": \"Yttersta lagret som skyddar en trädstam.\",\n          \"vagueHint\": \"Det kan kännas skrovligt under fingrarna.\"\n        },\n        \"en\": {\n          \"hint\": \"The outer layer that protects a tree trunk.\",\n          \"vagueHint\": \"It can feel rough under your fingers.\"\n        },\n        \"sr\": {\n          \"hint\": \"Спољни слој који штити стабло дрвета.\",\n          \"vagueHint\": \"Под прстима може деловати храпаво.\"\n        },\n        \"de\": {\n          \"hint\": \"Äußerste Schicht, die den Baumstamm schützt.\",\n          \"vagueHint\": \"Unter deinen Fingern kann sie sich rau anfühlen.\"\n        },\n        \"es\": {\n          \"hint\": \"Capa exterior que protege el tronco del árbol.\",\n          \"vagueHint\": \"Puede sentirse áspera al tocarla.\"\n        },\n        \"zh-Hans\": {\n          \"hint\": \"保护树干的最外层。\",\n          \"vagueHint\": \"用手指摸起来可能粗粗的。\"\n        },\n        \"ja\": {\n          \"hint\": \"木の幹を守るいちばん外側の部分。\",\n          \"vagueHint\": \"指でさわるとざらざらすることがあるよ。\"\n        },\n        \"ko\": {\n          \"hint\": \"나무줄기를 보호하는 가장 바깥층.\",\n          \"vagueHint\": \"손가락으로 만지면 거칠기도 해.\"\n        },\n        \"fr\": {\n          \"hint\": \"Couche extérieure qui protège le tronc d’un arbre.\",\n          \"vagueHint\": \"Elle peut être rugueuse sous tes doigts.\"\n        },\n        \"fi\": {\n          \"hint\": \"Puun runkoa suojaava uloin kerros.\",\n          \"vagueHint\": \"Se voi tuntua sormissa karhealta.\"\n        },\n        \"nb\": {\n          \"hint\": \"Det ytterste laget som beskytter trestammen.\",\n          \"vagueHint\": \"Det kan kjennes ru under fingrene.\"\n        },\n        \"da\": {\n          \"hint\": \"Det yderste lag, der beskytter træstammen.\",\n          \"vagueHint\": \"Det kan føles ru under fingrene.\"\n        }\n      },\n      \"usageEvidence\": {\n        \"attestedLemma\": \"börkur\",\n        \"attestedForm\": \"börkur\",\n        \"attestedGender\": \"kk\",\n        \"binId\": 5694,\n        \"inflectionTag\": \"NFET\",\n        \"sources\": [\n          {\n            \"url\": \"https://bin.arnastofnun.is/leit/?id=5694\",\n            \"role\": \"BÍN-lemma-gender-morphology\"\n          }\n        ],\n        \"editorialSense\": \"tree-bark\",\n        \"independentNativeAcceptance\": false\n      }\n    },\n    {\n      \"entryId\": \"is.ordinary.321.05\",\n      \"conceptId\": \"ordinary.common.rose-flower\",\n      \"language\": \"is\",\n      \"displayWord\": \"RÓS\",\n      \"acceptedAnswers\": [\n        \"RÓS\"\n      ],\n      \"partOfSpeech\": \"noun\",\n      \"grammaticalGender\": \"feminine\",\n      \"grammaticalCase\": \"nominative\",\n      \"grammaticalNumber\": \"singular\",\n      \"definiteness\": \"indefinite\",\n      \"exerciseType\": \"vocabulary\",\n      \"categoryIds\": [\n        \"nature\"\n      ],\n      \"level\": \"easy\",\n      \"levelReason\": \"Tre bokstäver och en vanlig blomma.\",\n      \"hint\": \"Blóm með mörgum krónublöðum og oft þyrnóttum stöngli.\",\n      \"vagueHint\": \"Blómið getur ilmað vel en gættu að fingrunum.\",\n      \"hintTranslations\": {\n        \"sv\": {\n          \"hint\": \"Blomma med många kronblad och ofta taggig stjälk.\",\n          \"vagueHint\": \"Den kan dofta gott, men plocka den försiktigt.\"\n        },\n        \"en\": {\n          \"hint\": \"A flower with many petals and often a prickly stem.\",\n          \"vagueHint\": \"It can smell lovely, but pick it carefully.\"\n        },\n        \"sr\": {\n          \"hint\": \"Цвет с много латица и често трновитом стабљиком.\",\n          \"vagueHint\": \"Може лепо да мирише, али пажљиво га убери.\"\n        },\n        \"de\": {\n          \"hint\": \"Blume mit vielen Blütenblättern und oft stacheligem Stiel.\",\n          \"vagueHint\": \"Sie kann schön duften, aber pflück sie vorsichtig.\"\n        },\n        \"es\": {\n          \"hint\": \"Flor de muchos pétalos y tallo a menudo espinoso.\",\n          \"vagueHint\": \"Puede oler muy bien, pero recógela con cuidado.\"\n        },\n        \"zh-Hans\": {\n          \"hint\": \"花瓣多、茎上常有刺的花。\",\n          \"vagueHint\": \"它可能很香，采的时候可要小心。\"\n        },\n        \"ja\": {\n          \"hint\": \"花びらが多く、くきにとげがあることの多い花。\",\n          \"vagueHint\": \"いいにおいがしても、つむときは気をつけて。\"\n        },\n        \"ko\": {\n          \"hint\": \"꽃잎이 많고 줄기에 가시가 달리곤 하는 꽃.\",\n          \"vagueHint\": \"향기는 좋지만 꺾을 때는 조심해.\"\n        },\n        \"fr\": {\n          \"hint\": \"Fleur à nombreux pétales et à tige souvent épineuse.\",\n          \"vagueHint\": \"Elle peut sentir bon, mais cueille-la avec soin.\"\n        },\n        \"fi\": {\n          \"hint\": \"Kukka, jossa on monta terälehteä ja varressa usein piikkejä.\",\n          \"vagueHint\": \"Se voi tuoksua hyvältä, mutta poimi se varoen.\"\n        },\n        \"nb\": {\n          \"hint\": \"Blomst med mange kronblader og ofte en stilk med torner.\",\n          \"vagueHint\": \"Den kan lukte godt, men plukk den forsiktig.\"\n        },\n        \"da\": {\n          \"hint\": \"Blomst med mange kronblade og ofte en stilk med torne.\",\n          \"vagueHint\": \"Den kan dufte dejligt, men pluk den forsigtigt.\"\n        }\n      },\n      \"usageEvidence\": {\n        \"attestedLemma\": \"rós\",\n        \"attestedForm\": \"rós\",\n        \"attestedGender\": \"kvk\",\n        \"binId\": 10397,\n        \"inflectionTag\": \"NFET\",\n        \"sources\": [\n          {\n            \"url\": \"https://bin.arnastofnun.is/leit/?id=10397\",\n            \"role\": \"BÍN-lemma-gender-morphology\"\n          }\n        ],\n        \"editorialSense\": \"rose-flower\",\n        \"independentNativeAcceptance\": false\n      }\n    },\n    {\n      \"entryId\": \"is.ordinary.321.06\",\n      \"conceptId\": \"ordinary.common.tulip-flower\",\n      \"language\": \"is\",\n      \"displayWord\": \"TÚLÍPANI\",\n      \"acceptedAnswers\": [\n        \"TÚLÍPANI\"\n      ],\n      \"partOfSpeech\": \"noun\",\n      \"grammaticalGender\": \"masculine\",\n      \"grammaticalCase\": \"nominative\",\n      \"grammaticalNumber\": \"singular\",\n      \"definiteness\": \"indefinite\",\n      \"exerciseType\": \"vocabulary\",\n      \"categoryIds\": [\n        \"nature\"\n      ],\n      \"level\": \"medium\",\n      \"levelReason\": \"Sju bokstäver och två accenttecken i ett blomnamn.\",\n      \"hint\": \"Vorblóm sem vex af lauk og líkist bikar.\",\n      \"vagueHint\": \"Í beðinu standa oft litríkir bikarar á beinum stönglum.\",\n      \"hintTranslations\": {\n        \"sv\": {\n          \"hint\": \"Vårblomma som växer från en lök och liknar en bägare.\",\n          \"vagueHint\": \"I rabatten står ofta många färgade kupor på raka stjälkar.\"\n        },\n        \"en\": {\n          \"hint\": \"A spring flower that grows from a bulb and looks like a cup.\",\n          \"vagueHint\": \"Many colorful cups can stand on straight stems in a flower bed.\"\n        },\n        \"sr\": {\n          \"hint\": \"Пролећни цвет који расте из луковице и личи на чашу.\",\n          \"vagueHint\": \"У леји често стоји много шарених чаша на правим стабљикама.\"\n        },\n        \"de\": {\n          \"hint\": \"Frühlingsblume aus einer Zwiebel mit becherförmiger Blüte.\",\n          \"vagueHint\": \"Im Beet stehen oft viele bunte Becher auf geraden Stielen.\"\n        },\n        \"es\": {\n          \"hint\": \"Flor de primavera que nace de un bulbo y parece una copa.\",\n          \"vagueHint\": \"En el jardín se ven muchas copas de colores sobre tallos rectos.\"\n        },\n        \"zh-Hans\": {\n          \"hint\": \"从球茎长出、形状像杯子的春花。\",\n          \"vagueHint\": \"花坛里常有一排排立在直茎上的彩色小杯。\"\n        },\n        \"ja\": {\n          \"hint\": \"球根から育ち、カップの形にさく春の花。\",\n          \"vagueHint\": \"花だんに色とりどりのカップがまっすぐ立つよ。\"\n        },\n        \"ko\": {\n          \"hint\": \"알뿌리에서 자라고 잔처럼 생긴 봄꽃.\",\n          \"vagueHint\": \"화단에 곧은 줄기 위로 알록달록한 잔이 늘어서곤 해.\"\n        },\n        \"fr\": {\n          \"hint\": \"Fleur de printemps en coupe qui pousse à partir d’un bulbe.\",\n          \"vagueHint\": \"Dans le massif, des coupes colorées se dressent sur des tiges droites.\"\n        },\n        \"fi\": {\n          \"hint\": \"Sipulista kasvava kevätkukka, joka muistuttaa kuppia.\",\n          \"vagueHint\": \"Penkissä seisoo usein värikkäitä kuppeja suorien varsien päässä.\"\n        },\n        \"nb\": {\n          \"hint\": \"Vårblomst som vokser fra en løk og ligner et beger.\",\n          \"vagueHint\": \"Fargerike kopper på rette stilker kan fylle blomsterbedet.\"\n        },\n        \"da\": {\n          \"hint\": \"Forårsblomst, der vokser fra et løg og ligner et bæger.\",\n          \"vagueHint\": \"I bedet står der tit farvede kopper på lige stilke.\"\n        }\n      },\n      \"usageEvidence\": {\n        \"attestedLemma\": \"túlípani\",\n        \"attestedForm\": \"túlípani\",\n        \"attestedGender\": \"kk\",\n        \"binId\": 476546,\n        \"inflectionTag\": \"NFET\",\n        \"sources\": [\n          {\n            \"url\": \"https://bin.arnastofnun.is/leit/?id=476546\",\n            \"role\": \"BÍN-lemma-gender-morphology\"\n          }\n        ],\n        \"editorialSense\": \"tulip-flower\",\n        \"independentNativeAcceptance\": false\n      }\n    },\n    {\n      \"entryId\": \"is.ordinary.321.07\",\n      \"conceptId\": \"ordinary.common.lily-flower\",\n      \"language\": \"is\",\n      \"displayWord\": \"LILJA\",\n      \"acceptedAnswers\": [\n        \"LILJA\"\n      ],\n      \"partOfSpeech\": \"noun\",\n      \"grammaticalGender\": \"feminine\",\n      \"grammaticalCase\": \"nominative\",\n      \"grammaticalNumber\": \"singular\",\n      \"definiteness\": \"indefinite\",\n      \"exerciseType\": \"vocabulary\",\n      \"categoryIds\": [\n        \"nature\"\n      ],\n      \"level\": \"easy\",\n      \"levelReason\": \"Konkret blomnamn med fyra bokstäver och konsonantföljden lj.\",\n      \"hint\": \"Blóm með sex stórum blómblöðum, oft eins og stjarna eða lúður.\",\n      \"vagueHint\": \"Í miðjunni standa oft mjóir þræðir með frjódufti út.\",\n      \"hintTranslations\": {\n        \"sv\": {\n          \"hint\": \"Blomma med sex stora kronblad, ofta som en stjärna eller trumpet.\",\n          \"vagueHint\": \"I mitten syns ofta pollen på små stjälkar som sticker ut.\"\n        },\n        \"en\": {\n          \"hint\": \"A flower with six large petals, often like a star or trumpet.\",\n          \"vagueHint\": \"In the middle you often see pollen on little stalks that stick out.\"\n        },\n        \"sr\": {\n          \"hint\": \"Цвет са шест велики латица, често налик звезди или труби.\",\n          \"vagueHint\": \"У средини се често види полен на танким дршкама које вире.\"\n        },\n        \"de\": {\n          \"hint\": \"Blume mit sechs großen Blütenblättern, oft wie ein Stern oder eine Trompete.\",\n          \"vagueHint\": \"In der Mitte ragen oft kleine Stiele mit Pollen heraus.\"\n        },\n        \"es\": {\n          \"hint\": \"Flor de seis pétalos grandes, a menudo como estrella o trompeta.\",\n          \"vagueHint\": \"Del centro suelen salir palitos con polen.\"\n        },\n        \"zh-Hans\": {\n          \"hint\": \"有六片大花瓣、常像星星或喇叭的花。\",\n          \"vagueHint\": \"花心常伸出带花粉的细丝。\"\n        },\n        \"ja\": {\n          \"hint\": \"大きな花びらが六枚あり、星やラッパに似た花。\",\n          \"vagueHint\": \"真ん中から花粉のついた細い棒が出ていることが多いよ。\"\n        },\n        \"ko\": {\n          \"hint\": \"큰 꽃잎 여섯 장이 달리고 별이나 나팔을 닮은 꽃.\",\n          \"vagueHint\": \"가운데에서 꽃가루가 묻은 가느다란 줄기가 나오곤 해.\"\n        },\n        \"fr\": {\n          \"hint\": \"Fleur à six grands pétales, souvent en étoile ou en trompette.\",\n          \"vagueHint\": \"Au milieu dépassent souvent de petites tiges couvertes de pollen.\"\n        },\n        \"fi\": {\n          \"hint\": \"Kuusiterälehtinen kukka, joka muistuttaa usein tähteä tai torvea.\",\n          \"vagueHint\": \"Keskeltä työntyy usein esiin pieniä siitepölyn peittämiä varsia.\"\n        },\n        \"nb\": {\n          \"hint\": \"Blomst med seks store blomsterblader, ofte formet som en stjerne eller trompet.\",\n          \"vagueHint\": \"I midten stikker det ofte ut små stilker med pollen.\"\n        },\n        \"da\": {\n          \"hint\": \"Blomst med seks store kronblade, ofte som en stjerne eller trompet.\",\n          \"vagueHint\": \"I midten stikker der tit små stilke med pollen ud.\"\n        }\n      },\n      \"usageEvidence\": {\n        \"attestedLemma\": \"lilja\",\n        \"attestedForm\": \"lilja\",\n        \"attestedGender\": \"kvk\",\n        \"binId\": 14263,\n        \"inflectionTag\": \"NFET\",\n        \"sources\": [\n          {\n            \"url\": \"https://bin.arnastofnun.is/leit/?id=14263\",\n            \"role\": \"BÍN-lemma-gender-morphology\"\n          }\n        ],\n        \"editorialSense\": \"lily-flower\",\n        \"independentNativeAcceptance\": false\n      }\n    },\n    {\n      \"entryId\": \"is.ordinary.321.09\",\n      \"conceptId\": \"ordinary.common.grassy-tussock\",\n      \"language\": \"is\",\n      \"displayWord\": \"ÞÚFA\",\n      \"acceptedAnswers\": [\n        \"ÞÚFA\"\n      ],\n      \"partOfSpeech\": \"noun\",\n      \"grammaticalGender\": \"feminine\",\n      \"grammaticalCase\": \"nominative\",\n      \"grammaticalNumber\": \"singular\",\n      \"definiteness\": \"indefinite\",\n      \"exerciseType\": \"vocabulary\",\n      \"categoryIds\": [\n        \"nature\"\n      ],\n      \"level\": \"easy\",\n      \"levelReason\": \"Fyra bokstäver och en konkret ojämnhet att kliva över.\",\n      \"hint\": \"Lítil bunga á jörðinni með grasi ofan á.\",\n      \"vagueHint\": \"Þú getur stigið yfir hana á ósléttu landi.\",\n      \"hintTranslations\": {\n        \"sv\": {\n          \"hint\": \"En liten kulle av jord med gräs ovanpå.\",\n          \"vagueHint\": \"Du kan kliva över den när du går på ojämn mark.\"\n        },\n        \"en\": {\n          \"hint\": \"A small mound of earth with grass on top.\",\n          \"vagueHint\": \"You can step over it on uneven ground.\"\n        },\n        \"sr\": {\n          \"hint\": \"Мала хумка земље с травом на врху.\",\n          \"vagueHint\": \"Можеш је прекорачити на неравном терену.\"\n        },\n        \"de\": {\n          \"hint\": \"Kleiner Erdhügel mit Gras obenauf.\",\n          \"vagueHint\": \"Auf unebenem Boden kannst du darübersteigen.\"\n        },\n        \"es\": {\n          \"hint\": \"Montículo pequeño de tierra cubierto de hierba.\",\n          \"vagueHint\": \"Puedes pasar por encima al andar por terreno desigual.\"\n        },\n        \"zh-Hans\": {\n          \"hint\": \"上面长草的小土包。\",\n          \"vagueHint\": \"在不平的地上走时，可以从它上方跨过去。\"\n        },\n        \"ja\": {\n          \"hint\": \"上に草の生えた、小さな土の盛り上がり。\",\n          \"vagueHint\": \"でこぼこ道を歩くときにまたげるよ。\"\n        },\n        \"ko\": {\n          \"hint\": \"위에 풀이 난 작은 흙더미.\",\n          \"vagueHint\": \"울퉁불퉁한 땅을 걸을 때 훌쩍 넘을 수 있어.\"\n        },\n        \"fr\": {\n          \"hint\": \"Petit monticule de terre couvert d’herbe.\",\n          \"vagueHint\": \"Sur un terrain bosselé, tu peux l’enjamber.\"\n        },\n        \"fi\": {\n          \"hint\": \"Pieni maakumpare, jonka päällä kasvaa ruohoa.\",\n          \"vagueHint\": \"Epätasaisella maalla sen yli voi astua.\"\n        },\n        \"nb\": {\n          \"hint\": \"Liten jordhaug med gress på toppen.\",\n          \"vagueHint\": \"Du kan skritte over den på ujevnt underlag.\"\n        },\n        \"da\": {\n          \"hint\": \"Lille jordknold med græs ovenpå.\",\n          \"vagueHint\": \"Du kan træde over den på ujævn jord.\"\n        }\n      },\n      \"usageEvidence\": {\n        \"attestedLemma\": \"þúfa\",\n        \"attestedForm\": \"þúfa\",\n        \"attestedGender\": \"kvk\",\n        \"binId\": 16680,\n        \"inflectionTag\": \"NFET\",\n        \"sources\": [\n          {\n            \"url\": \"https://bin.arnastofnun.is/leit/?id=16680\",\n            \"role\": \"BÍN-lemma-gender-morphology\"\n          }\n        ],\n        \"editorialSense\": \"grassy-tussock\",\n        \"independentNativeAcceptance\": false\n      }\n    },\n    {\n      \"entryId\": \"is.ordinary.321.10\",\n      \"conceptId\": \"ordinary.common.garden-shrub\",\n      \"language\": \"is\",\n      \"displayWord\": \"RUNNI\",\n      \"acceptedAnswers\": [\n        \"RUNNI\"\n      ],\n      \"partOfSpeech\": \"noun\",\n      \"grammaticalGender\": \"masculine\",\n      \"grammaticalCase\": \"nominative\",\n      \"grammaticalNumber\": \"singular\",\n      \"definiteness\": \"indefinite\",\n      \"exerciseType\": \"vocabulary\",\n      \"categoryIds\": [\n        \"nature\"\n      ],\n      \"level\": \"easy\",\n      \"levelReason\": \"Fem bokstäver och dubbeltecknat n i ett vardagsord.\",\n      \"hint\": \"Trjákennd planta með marga stofna nálægt jörðu.\",\n      \"vagueHint\": \"Smáfugl getur falið sig neðarlega á milli greinanna.\",\n      \"hintTranslations\": {\n        \"sv\": {\n          \"hint\": \"Vedartad växt med flera stammar som växer nära marken.\",\n          \"vagueHint\": \"En liten fågel kan gömma sig lågt bland grenarna.\"\n        },\n        \"en\": {\n          \"hint\": \"A woody plant with several stems growing near the ground.\",\n          \"vagueHint\": \"A small bird can hide low among its branches.\"\n        },\n        \"sr\": {\n          \"hint\": \"Дрвенаста биљка с више стабљика које полазе близу земље.\",\n          \"vagueHint\": \"Мала птица може да се сакрије ниско међу гранама.\"\n        },\n        \"de\": {\n          \"hint\": \"Holzige Pflanze mit mehreren Stämmen nahe am Boden.\",\n          \"vagueHint\": \"Ein kleiner Vogel kann sich unten zwischen den Zweigen verstecken.\"\n        },\n        \"es\": {\n          \"hint\": \"Planta leñosa con varios tallos que nacen cerca del suelo.\",\n          \"vagueHint\": \"Un pajarito se puede esconder abajo entre sus ramas.\"\n        },\n        \"zh-Hans\": {\n          \"hint\": \"从贴近地面的地方长出多根木质茎的植物。\",\n          \"vagueHint\": \"小鸟可以藏在低矮的枝叶间。\"\n        },\n        \"ja\": {\n          \"hint\": \"地面の近くから何本もの木のくきが出る植物。\",\n          \"vagueHint\": \"小鳥が低い枝の間にかくれられるよ。\"\n        },\n        \"ko\": {\n          \"hint\": \"땅 가까이에서 단단한 줄기가 여러 갈래로 자라는 식물.\",\n          \"vagueHint\": \"작은 새가 낮은 가지 사이에 숨을 수 있어.\"\n        },\n        \"fr\": {\n          \"hint\": \"Plante ligneuse à plusieurs tiges qui partent près du sol.\",\n          \"vagueHint\": \"Un petit oiseau peut se cacher bas entre ses branches.\"\n        },\n        \"fi\": {\n          \"hint\": \"Puuvartinen kasvi, jonka monta vartta lähtevät läheltä maata.\",\n          \"vagueHint\": \"Pikkulintu voi piiloutua matalalle sen oksien väliin.\"\n        },\n        \"nb\": {\n          \"hint\": \"Vedplante med flere stammer nær bakken.\",\n          \"vagueHint\": \"En småfugl kan gjemme seg lavt mellom greinene.\"\n        },\n        \"da\": {\n          \"hint\": \"Træagtig plante med flere stammer nær jorden.\",\n          \"vagueHint\": \"En lille fugl kan gemme sig lavt mellem grenene.\"\n        }\n      },\n      \"usageEvidence\": {\n        \"attestedLemma\": \"runni\",\n        \"attestedForm\": \"runni\",\n        \"attestedGender\": \"kk\",\n        \"binId\": 7519,\n        \"inflectionTag\": \"NFET\",\n        \"sources\": [\n          {\n            \"url\": \"https://bin.arnastofnun.is/leit/?id=7519\",\n            \"role\": \"BÍN-lemma-gender-morphology\"\n          }\n        ],\n        \"editorialSense\": \"garden-shrub\",\n        \"independentNativeAcceptance\": false\n      }\n    }\n  ]\n}\n",
+      "note": "Exact hypothetical six-row source subset with recalculated counts, no actual source added. Reuse historical original; materialize only when verified typed F policy permits; no new duplicates."
+    },
+    "levelFile": {
+      "path": "src/content/word-levels-icelandic-pilot-expansion.json",
+      "ref": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+      "blob": "699b1b2e952caaa5be980f6c3893cd60749be3ad",
+      "status": "planned exact per-ID addition, verified absent; not receiver ready",
+      "changes": [
+        {
+          "pointer": "/is/is.ordinary.321.04",
+          "before": null,
+          "after": {
+            "word": "BÖRKUR",
+            "level": "medium"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.321.05",
+          "before": null,
+          "after": {
+            "word": "RÓS",
+            "level": "easy"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.321.06",
+          "before": null,
+          "after": {
+            "word": "TÚLÍPANI",
+            "level": "medium"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.321.07",
+          "before": null,
+          "after": {
+            "word": "LILJA",
+            "level": "easy"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.321.09",
+          "before": null,
+          "after": {
+            "word": "ÞÚFA",
+            "level": "easy"
+          }
+        },
+        {
+          "pointer": "/is/is.ordinary.321.10",
+          "before": null,
+          "after": {
+            "word": "RUNNI",
+            "level": "easy"
+          }
+        }
+      ]
+    },
+    "typedIntegration": {
+      "sourceAdapter": {
+        "path": "scripts/icelandic-ordinary-source-adapter.cjs",
+        "ref": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+        "blob": "fc0e341bc67180406571413c9792201751f8c077"
+      },
+      "runtime": {
+        "path": "scripts/icelandic-ordinary-pilot-runtime.cjs",
+        "ref": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+        "blob": "3ed50dd98a549f43ef374a300f1b214a660a986c"
+      },
+      "links": {
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "ref": "926a941c5dca7e6db64e20cd5622f6227baf073b",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      },
+      "status": "held; no link fabricated",
+      "requires": "Canonical typed runtime registration, verified/approved Swedish peers and reverse mapping, verified F policy and normal exact PR approval. No code change."
+    },
+    "testData": {
+      "status": "planned, not trusted/approved F data",
+      "route": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "mode": "alla-ord",
+      "answerLanguage": "is",
+      "clueLanguages": [
+        "is",
+        "sv",
+        "en"
+      ],
+      "entries": [
+        {
+          "entryId": "is.ordinary.321.04",
+          "conceptId": "ordinary.common.tree-bark",
+          "word": "BÖRKUR",
+          "level": "medium",
+          "categoryIds": [
+            "nature"
+          ],
+          "direct": "Ysta lagið sem ver trjábolinn.",
+          "vague": "Yfirborðið getur verið hrjúft þegar þú strýkur trjábol.",
+          "sv": {
+            "hint": "Yttersta lagret som skyddar en trädstam.",
+            "vagueHint": "Det kan kännas skrovligt under fingrarna."
+          },
+          "en": {
+            "hint": "The outer layer that protects a tree trunk.",
+            "vagueHint": "It can feel rough under your fingers."
+          }
+        },
+        {
+          "entryId": "is.ordinary.321.05",
+          "conceptId": "ordinary.common.rose-flower",
+          "word": "RÓS",
+          "level": "easy",
+          "categoryIds": [
+            "nature"
+          ],
+          "direct": "Blóm með mörgum krónublöðum og oft þyrnóttum stöngli.",
+          "vague": "Blómið getur ilmað vel en gættu að fingrunum.",
+          "sv": {
+            "hint": "Blomma med många kronblad och ofta taggig stjälk.",
+            "vagueHint": "Den kan dofta gott, men plocka den försiktigt."
+          },
+          "en": {
+            "hint": "A flower with many petals and often a prickly stem.",
+            "vagueHint": "It can smell lovely, but pick it carefully."
+          }
+        },
+        {
+          "entryId": "is.ordinary.321.06",
+          "conceptId": "ordinary.common.tulip-flower",
+          "word": "TÚLÍPANI",
+          "level": "medium",
+          "categoryIds": [
+            "nature"
+          ],
+          "direct": "Vorblóm sem vex af lauk og líkist bikar.",
+          "vague": "Í beðinu standa oft litríkir bikarar á beinum stönglum.",
+          "sv": {
+            "hint": "Vårblomma som växer från en lök och liknar en bägare.",
+            "vagueHint": "I rabatten står ofta många färgade kupor på raka stjälkar."
+          },
+          "en": {
+            "hint": "A spring flower that grows from a bulb and looks like a cup.",
+            "vagueHint": "Many colorful cups can stand on straight stems in a flower bed."
+          }
+        },
+        {
+          "entryId": "is.ordinary.321.07",
+          "conceptId": "ordinary.common.lily-flower",
+          "word": "LILJA",
+          "level": "easy",
+          "categoryIds": [
+            "nature"
+          ],
+          "direct": "Blóm með sex stórum blómblöðum, oft eins og stjarna eða lúður.",
+          "vague": "Í miðjunni standa oft mjóir þræðir með frjódufti út.",
+          "sv": {
+            "hint": "Blomma med sex stora kronblad, ofta som en stjärna eller trumpet.",
+            "vagueHint": "I mitten syns ofta pollen på små stjälkar som sticker ut."
+          },
+          "en": {
+            "hint": "A flower with six large petals, often like a star or trumpet.",
+            "vagueHint": "In the middle you often see pollen on little stalks that stick out."
+          }
+        },
+        {
+          "entryId": "is.ordinary.321.09",
+          "conceptId": "ordinary.common.grassy-tussock",
+          "word": "ÞÚFA",
+          "level": "easy",
+          "categoryIds": [
+            "nature"
+          ],
+          "direct": "Lítil bunga á jörðinni með grasi ofan á.",
+          "vague": "Þú getur stigið yfir hana á ósléttu landi.",
+          "sv": {
+            "hint": "En liten kulle av jord med gräs ovanpå.",
+            "vagueHint": "Du kan kliva över den när du går på ojämn mark."
+          },
+          "en": {
+            "hint": "A small mound of earth with grass on top.",
+            "vagueHint": "You can step over it on uneven ground."
+          }
+        },
+        {
+          "entryId": "is.ordinary.321.10",
+          "conceptId": "ordinary.common.garden-shrub",
+          "word": "RUNNI",
+          "level": "easy",
+          "categoryIds": [
+            "nature"
+          ],
+          "direct": "Trjákennd planta með marga stofna nálægt jörðu.",
+          "vague": "Smáfugl getur falið sig neðarlega á milli greinanna.",
+          "sv": {
+            "hint": "Vedartad växt med flera stammar som växer nära marken.",
+            "vagueHint": "En liten fågel kan gömma sig lågt bland grenarna."
+          },
+          "en": {
+            "hint": "A woody plant with several stems growing near the ground.",
+            "vagueHint": "A small bird can hide low among its branches."
+          }
+        }
+      ],
+      "expectedCandidate": "Verify actual typed bank, exact ID, answer, level, language and both clues; shared runtime and live commit. No fixture is live proof."
+    }
+  },
+  "grammarHold": {
+    "pr": 366,
+    "ref": "7ae81bc250b99ffa82833d55a4f79cc0ce0f1c50",
+    "sameArchiveRef": "effdc9c78cfb962330881ec8c1bf1361df97f5ae",
+    "path": "content/source/icelandic-320.json",
+    "blob": "08fdfd5b5824912f4f6f9f5f827c50bd44ada164",
+    "entries": [
+      {
+        "id": "is.ordinary.320.01",
+        "word": "TENINGAR",
+        "dependency": "is.ordinary.318.04",
+        "sentence": "Tveir ___ lágu á borðinu."
+      },
+      {
+        "id": "is.ordinary.320.02",
+        "word": "UMSLÖG",
+        "dependency": "is.ordinary.319.08",
+        "sentence": "Tvö ___ lágu á borðinu."
+      }
+    ],
+    "parentDraftRefs": [
+      "2303d49d35e721ce1358835d082504fc1ee20496",
+      "44a7949043763911bbb14d1e1209e718d1011163"
+    ],
+    "structurallyCheckedPairs": 26,
+    "reason": "Exact current runtime parents not enabled; preserve/hold original existing candidate, no duplicate; grammar plus parent approved dependency required."
+  },
+  "dependencies": [
+    "#795 merged dormant foundation, no supported F vocabulary policy or B1 approval verified from latest #794 at pass start.",
+    "Exact validated Swedish peers, reverse mappings and actual built-bank dedup; independent native review remains pending.",
+    "No approved media orders or synthesis; 0 kr. Preserve original media/privacy.",
+    "Normal P1/P2 QA and exact owner PR approval, verified Cloudflare runtime."
+  ],
+  "verification": {
+    "originalSourceTest": "60/60 PASS exact #369 original fixtures; local structural proof only",
+    "preparedSourceTest": "PASS 6 retained IDs, 4 exclusions, 2 field edits, 78 valid pairs and inactive metadata; no CI",
+    "grammarSourceTest": "PASS 2 existing grammar rows, exact historical parents and 26 structural pairs",
+    "independentNativeAcceptance": false,
+    "externalBinRechecked": false,
+    "fullProjectBuild": false,
+    "mainChanged": false,
+    "liveVerified": false
+  },
+  "next": {
+    "even": {
+      "entryId": "is.ordinary.322.01",
+      "word": "TJALD",
+      "sourcePr": 369
+    },
+    "odd": "Continue exact next English B27 according to 17:16 journal; re-read actual main and all candidate refs before production."
+  }
+}
