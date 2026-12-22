@@ -1,0 +1,4924 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-SV-FOOD-RECOVERY-20261222-0916",
+  "category": "clues",
+  "language": "sv",
+  "role": ":16",
+  "rotation": "Svenska/Engelska",
+  "mode": "alla-ord",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": {
+    "ref": "main",
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+  },
+  "contentIds": [
+    "legacy.sv.0087:vague",
+    "legacy.sv.0088:vague",
+    "legacy.sv.0091:direct",
+    "legacy.sv.0091:vague",
+    "legacy.sv.0092:direct",
+    "legacy.sv.0093:direct",
+    "legacy.sv.0094:direct",
+    "legacy.sv.0095:direct",
+    "legacy.sv.0097:direct",
+    "legacy.sv.0098:direct",
+    "legacy.sv.0098:vague",
+    "legacy.sv.0099:direct",
+    "legacy.sv.0100:direct",
+    "legacy.sv.0100:vague",
+    "legacy.sv.0101:direct",
+    "legacy.sv.0103:direct",
+    "legacy.sv.0104:direct",
+    "legacy.sv.0104:vague",
+    "legacy.sv.0105:vague",
+    "legacy.sv.0107:direct",
+    "legacy.sv.0108:direct",
+    "legacy.sv.0109:direct",
+    "legacy.sv.0112:vague",
+    "legacy.sv.0114:direct",
+    "legacy.sv.0116:direct",
+    "legacy.sv.0117:vague",
+    "legacy.sv.0118:direct",
+    "legacy.sv.0119:direct",
+    "legacy.sv.0121:direct",
+    "legacy.sv.0121:vague",
+    "legacy.sv.0122:direct",
+    "legacy.sv.0122:vague",
+    "legacy.sv.0125:vague",
+    "legacy.sv.0127:direct",
+    "shared.extra.blueberry.sv:vague"
+  ],
+  "eligibleDraftContentIds": [
+    "legacy.sv.0087:vague",
+    "legacy.sv.0088:vague",
+    "legacy.sv.0091:direct",
+    "legacy.sv.0091:vague",
+    "legacy.sv.0092:direct",
+    "legacy.sv.0093:direct",
+    "legacy.sv.0094:direct",
+    "legacy.sv.0095:direct",
+    "legacy.sv.0097:direct",
+    "legacy.sv.0098:direct",
+    "legacy.sv.0098:vague",
+    "legacy.sv.0099:direct",
+    "legacy.sv.0101:direct",
+    "legacy.sv.0103:direct",
+    "legacy.sv.0104:direct",
+    "legacy.sv.0104:vague",
+    "legacy.sv.0108:direct",
+    "legacy.sv.0109:direct",
+    "legacy.sv.0112:vague",
+    "legacy.sv.0114:direct",
+    "legacy.sv.0116:direct",
+    "legacy.sv.0117:vague",
+    "legacy.sv.0118:direct",
+    "legacy.sv.0119:direct",
+    "legacy.sv.0121:direct",
+    "legacy.sv.0121:vague",
+    "legacy.sv.0122:direct",
+    "legacy.sv.0122:vague",
+    "legacy.sv.0127:direct",
+    "shared.extra.blueberry.sv:vague"
+  ],
+  "heldContentIds": [
+    "legacy.sv.0100:direct",
+    "legacy.sv.0100:vague",
+    "legacy.sv.0105:vague",
+    "legacy.sv.0107:direct",
+    "legacy.sv.0125:vague"
+  ],
+  "previousOwnCheckpoints": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7939713146",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7941225012"
+  ],
+  "source": {
+    "path": "content/source/existing-review/sv.json",
+    "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+    "operation": "Reference existing source pairs; after exact approval materialize only via typed launch adapter with reviewed source and history tests; no edits to runtime/source in this storage ref."
+  },
+  "builtCatalog": {
+    "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "scope": "18 inchecked catalog shards, 16321 rows; not fresh full built runtime",
+    "files": [
+      {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "rows": 1000,
+        "targetEntries": 28
+      },
+      {
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "rows": 1000,
+        "targetEntries": 1
+      }
+    ]
+  },
+  "levelMapping": {
+    "path": "src/content/word-levels.json",
+    "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+    "implementation": {
+      "path": "src/utils/wordLevels.ts",
+      "blob": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+    },
+    "note": "Gameplay levels come from explicit exact answer decisions, distinct from legacy catalogue/header levels; no level changes."
+  },
+  "editorialEvidence": [
+    {
+      "path": "content/source/existing-review-decisions.json",
+      "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+    },
+    {
+      "path": "content/source/danish-123.json",
+      "blob": "c1c4f4ac439383bca6bc34fe04c55952fb50573a",
+      "note": "SMÖRGÅS maps to review123.open-bread-toppings and is held, not materialized."
+    }
+  ],
+  "existingAdapter": {
+    "path": "content/source/launch-sv-clue-revisions.json",
+    "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+    "selectedTargetEntries": 0,
+    "implementation": {
+      "path": "scripts/review-existing-content.cjs",
+      "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+    },
+    "exerciseLookup": {
+      "path": "src/content/exercises.ts",
+      "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+    }
+  },
+  "candidateEvidence": [
+    {
+      "path": "content/source/existing-review/sv.json",
+      "ref": "5b7ddbf5fa05866d3e37edd2482b04b885a27e07",
+      "name": "refs/heads/work/qa-auto-clues-sv-02-20261216",
+      "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "matchingSourcePairs": 29
+    },
+    {
+      "path": "content/source/existing-review/sv.json",
+      "ref": "c2f12cd18a31a2aa56d127d920db8d7d82790b19",
+      "name": "refs/heads/work/qa-auto-clues-sv-34-20261219",
+      "blob": "30c32f0ffb1291215049e9f46b36433ab8f5fd81",
+      "matchingSourcePairs": 29
+    },
+    {
+      "path": "content/source/existing-review/sv.json",
+      "ref": "1ad624966b356f8e9bc59b2d5db6b353c9981c53",
+      "name": "refs/heads/work/qa-auto-clues-sv-35-20261219",
+      "blob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+      "matchingSourcePairs": 29
+    },
+    {
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+      "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+      "selectedTargetEntries": 0
+    },
+    {
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+      "selectedTargetEntries": 0
+    },
+    {
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "ref": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+      "blob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+      "selectedTargetEntries": 0
+    },
+    {
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+      "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+      "selectedTargetEntries": 0
+    }
+  ],
+  "historicalEvidence": {
+    "sourceComments": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575"
+    ],
+    "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+    "originalCatalogBlobs": [
+      {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "35187aa6350705f4424e4453e0ce0a576117ca3b"
+      },
+      {
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+      }
+    ],
+    "originalManifestSha256": "4d3ab37f18bac5303f4e44cbae6be5a598e2f7eeee5b6ed3e40b5ebb8119457f",
+    "originalManifestSize": 70,
+    "pairDigests": [
+      {
+        "entryId": "legacy.sv.0087",
+        "beforeSha256": "8ec6d1128b29d04e65f30dbb2079e7c15bd190ebd1d32146979455e74becd072",
+        "afterSha256": "6f56f7b123a777175c67fecae0c58057540685dcff6a8fd2a85c1b62e90fc30e",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0088",
+        "beforeSha256": "1e5d437bbda318aae5a2200c495c3ab3e5c5a01a0a9b3a7e3d7e1ec7de3d9dca",
+        "afterSha256": "97f74f585194c6b0b5f5096a4fdd2b7a4d144617b0fb3a50b045025df08a773e",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0091",
+        "beforeSha256": "c6ce9f04c1bc5c7e414215c78d3f171d26c214073db62d0d6ea67f4baf6d03f2",
+        "afterSha256": "3023d7bab123313444a7dd6537df97ef44965a94a5b54369e16aa6da61d44277",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0092",
+        "beforeSha256": "d3beb0b02f19540c627f17bb1b53e5b41f612566a05e7ddcf247789ecde8b844",
+        "afterSha256": "714a6c8ca1127cff68a066c0efff54dced947af14fb6f987ff9371d04fe3dbb1",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0093",
+        "beforeSha256": "c9f67856850b851a2643d3c5fe96a69cea98c14e4363ead584b1e887120c0b36",
+        "afterSha256": "d9c8a70b20c5dda032bdcc22588d9f04b799675315e54bad3c953333bc7c7e9b",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0094",
+        "beforeSha256": "534380df4f2bb0a6be56e83d4a51b630097c6059cc5a829469b67c8d98a5fe80",
+        "afterSha256": "322627e134e9fb21bae03481b772825dff18ceef9c86f53810996352cc8a965f",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0095",
+        "beforeSha256": "a2d726f8fc6bcad825582f8d8d2a6fa2659098e85fb18875c68fb804165517df",
+        "afterSha256": "c636909c815021c179da0a2ed6e30b154dd5eab4e1400862da8ea2254792b3ff",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0097",
+        "beforeSha256": "e30631a8e51b800b5365b629cd696ef620e6221fe4925d3b710daaaa57bfb242",
+        "afterSha256": "bd058df4612ef4e632bc2510aca3ea8beb1343501e93bbfa70d809ea3e1939ea",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0098",
+        "beforeSha256": "5e0e759b154f2367a524dea76200a3816d97a075925c34567e0a5e124e273e41",
+        "afterSha256": "8e64dfbd47cf3d29955c2fb14e5e7b4678df0bcd534f3ad96ca26bdfe5e9ee50",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0099",
+        "beforeSha256": "2d724bbdf028c638e72d8b7cea7ddd4eca16b31da8690b1092e5f978b25de545",
+        "afterSha256": "0e1f7aeb786fb2eba9376ffb05ad60f32df66ae81bd113986bebdca8c0d285a8",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0100",
+        "beforeSha256": "77bcfeec4eed87ffe9704fd00f1d1266b508e3bdafd2d8719d31801697b325a6",
+        "afterSha256": "b4db7925a3c44d71fd5501d5a7402a4072ea3bca4e173d57e79cb6ca2f9a568c",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0101",
+        "beforeSha256": "be198df7763a227d9986de2c3d8c6258ccbbe084b23ba327fe3a08aa6887611a",
+        "afterSha256": "e88f9855212bc2896abbfe7fdcc2a27bddd5d2de01560881f094b3c62b055394",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0103",
+        "beforeSha256": "900c4f97ebcbcbd79cd2e896d8791e28369981b464f46c486a26f1a6d43f9b5c",
+        "afterSha256": "fff995491cd82569cb9cf0819c3a20f016611da889c09ab0469722ea7fd397ba",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0104",
+        "beforeSha256": "110327a0fd840c51a38e8caf4422bd871f29760d702b1c4b67a087d3a9e1ac9c",
+        "afterSha256": "e706de0daa785434a4203baa9c3ae8a86892fb85b2668b4a9e83caee6af9a255",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0105",
+        "beforeSha256": "5f0c44dfa8090b681367dbc2784bf69d1ec955151dc4238928992d9f161125ba",
+        "afterSha256": "9431d351deb6eda70b75deee93e5a727142115e54daace3a6e9ee8c79a0a8565",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0107",
+        "beforeSha256": "fc67717641b22518e65af1343d88d173c47d24d451ef038e642c0cbf9917784d",
+        "afterSha256": "bcde183bd09cae0a7a05cc9afffa96f32214a8fa6e754e280ddde93bb254c541",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0108",
+        "beforeSha256": "556f0f3c798330f257b5cb39a90fdc0be15b3cefd0b350da72d81f94bb83ec0c",
+        "afterSha256": "34ec3f12dbacd478f85a7226192eeec595edfaf8d06ee90f6be30abba6ccfe45",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0109",
+        "beforeSha256": "6f03dacd41694703a7e457938da946ec8c80958e9dc08864f8ecb8b3b4aa55a6",
+        "afterSha256": "db1f474fea061506cd196bde93ee7f2bec01baa51e8108b717dcac419c25780f",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0112",
+        "beforeSha256": "39c3f9ee8b4ad5653de4de41f44a705dd39dd5c90b09fa471e52c232629d26a0",
+        "afterSha256": "88b5753ba56bc7b7d412871a986e2da4441262c85ba3dc09b374ddc704b73269",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0114",
+        "beforeSha256": "bcb05208c9be5086b36bd930090a6943cd339891c42764c19466c620ab5a3fe0",
+        "afterSha256": "4958be44bdc393710699c42cdbf8a2cafadd5422b55134a70bf63af3f11e54e5",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0116",
+        "beforeSha256": "fb07a2949c5ad3366f4c5ecbbba0c3c5f78a4fe9c07a7150d546be0fa64d2377",
+        "afterSha256": "4a153be5a5c30069b6381faf1bdf61a30a1e27067a4a9c6a6ec1c2fa788fcc76",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0117",
+        "beforeSha256": "5bc5c56ee6b8305d6f8e60dfc5146e0d0664fd9b62eb1274fe7314096585d878",
+        "afterSha256": "dd7dfdafa116d88a55fbf7dc467e55967b7fc121251387fd53b013ebc031f206",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0118",
+        "beforeSha256": "a249edca65733c23ca237a8e9ca637a27644e0867611cdb1aa806b60945002dd",
+        "afterSha256": "4634f450a682f3a8e0e5d8a384b87a474a8a554c237983600f4c7c96bb758035",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0119",
+        "beforeSha256": "9c48c5296fe92d3b36980f1a27a8532d277a5cb7354e5e9e2ca3a941ff0e7b04",
+        "afterSha256": "f74e763563c1f0a2ae4639dc360d196fdcd607825c08e10de18139f1210b9241",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0121",
+        "beforeSha256": "850b17cd8ece939f08b339fab474145d8fbf75987f18aec3ddcfc5bc39402f4b",
+        "afterSha256": "563cac8c51bfbb4376f51e9d6a858b6e7c081609877e610b557139deab469d86",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0122",
+        "beforeSha256": "aad9e090aa9990d70c2af4e84bc282910e2f23374323ca56f46cf75302de27be",
+        "afterSha256": "4b40ac3ff4a0db9f986f11c4dc9762448054e7bf9873001a5ec3f49ce7320d0d",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0125",
+        "beforeSha256": "96f28057cd30892641d4ef3e41d0d030e9a9e29099b69dfd053113c493aeee2e",
+        "afterSha256": "6bd2900002e227fd304f5c8cdcacf49de884f77ebb31134f0983c5088d3a32f2",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "legacy.sv.0127",
+        "beforeSha256": "3eb9ba257a90e2d87236237f376e9fa921f3a40bf6eca83a7907d7e59d3306a7",
+        "afterSha256": "330b13d9132083ce840f6d05d814dc3bc21c79883b38f30fc6e6778cc3b7a7dd",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      },
+      {
+        "entryId": "shared.extra.blueberry.sv",
+        "beforeSha256": "7eacea452a5a0af42be6db7150ac9c8c09b65b027bf8e408f74281a1fcb88a3e",
+        "afterSha256": "5b3b8f7cbc5e45ec06e9f30a78a7c81945791ca88a97209ff2d7343d071bd072",
+        "originalManifestBeforeVerified": true,
+        "originalReportPrefixesVerified": true
+      }
+    ],
+    "historicalTest": "13 Dec local food pre-test 29 pairs, combined local production build and 25 voice checks, not current full QA."
+  },
+  "dedup": {
+    "journalComments": 1264,
+    "historicalComments118": 2500,
+    "openPRMetadata": 398,
+    "openPRNote": "Title/head inventory only; global semantic diff and historical archive not exhaustive.",
+    "matchingComments": [
+      7668871294,
+      7671183575,
+      7939713146,
+      7941225012,
+      7392482752,
+      7394940515,
+      7397103725,
+      7464287503,
+      7242986501,
+      7289508345,
+      7306608048,
+      7373637203,
+      7374214420,
+      7479193328,
+      7236591230,
+      7239931299,
+      7369068365,
+      7457162528,
+      7493487532,
+      7494907124
+    ],
+    "svDrafts": [
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-b06-b07-20261221",
+        "ref": "fb15dd26ed7f4c3088b48091c2ca3d4f53774bb4",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-b06-b07-20261221.json",
+        "blob": "92ee1cee88ff3441c3cd9038a5aadde7caa08755",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-b22-20261221",
+        "ref": "10b65cf8951ffcacf7add5e696de468e6d678672",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json",
+        "blob": "69c51b10e9f713641aa5f30abf55d629aa66e1ce",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+        "ref": "72df634b3209f16d753c6d01ac7e7ec8b451a60f",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716.json",
+        "blob": "85373051db5496550bad555613f11c663513a37f",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516",
+        "ref": "10f18dd78596961e8cc05f10fdcba959078276a9",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516.json",
+        "blob": "cb8ff19cf7ca5f290427e16bcc0a81f74ca79aa8",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-feelings-0546-0560-20261221-2316",
+        "ref": "2f6e7a3ba8b571e0c50cb6983b1cc344cdaeeb20",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-feelings-0546-0560-20261221-2316.json",
+        "blob": "cef85ad249a98511c52d66c3dc870f3393f4c715",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+        "ref": "2bc5598e6133ec3123f2bfb597336c346d04f9f4",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316.json",
+        "blob": "4864613df451a90bb2adbca9afc73ddd88a35828",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516",
+        "ref": "e0e1d75d5e0a46ba09a4845a31337e1d8f881999",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516.json",
+        "blob": "f02e8488fa27def5523d240df42c676bb77b2b0f",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-home-recovery-0563-0565-20261222-0316",
+        "ref": "2969b73c6a1d12d5f0648b031efb880a2fb85718",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-home-recovery-0563-0565-20261222-0316.json",
+        "blob": "7bd9d4cb92279ac0cc455a938f717f53aae52af6",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-jobs-expression-recovery-20261222-0116",
+        "ref": "da9ea477b3672bb2fd0d4d5d13d14f4b0b8a7b1f",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-jobs-expression-recovery-20261222-0116.json",
+        "blob": "9853b2f6fdcc48a6796fe6be664d8f2c02342c32",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116",
+        "ref": "f4658cb52bdd21b4641d160918e7faa78773d8b4",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116.json",
+        "blob": "729a782316c640eaa2ea710b80060552c14b81e3",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-pre-38-20261221-1116",
+        "ref": "630ce92f85f4f11a64b74c589d7510bc70138d8c",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-pre-38-20261221-1116.json",
+        "blob": "0c0bf47b04535f71ee2d110022f17c431d2e845f",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-school-recovery-20261222-0716",
+        "ref": "8846329d61ee2052334f5c24cf28e177a6f071ed",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-school-recovery-20261222-0716.json",
+        "blob": "3babd4918e9f0563299f2285db52770aa6b51529",
+        "exactTargetMatches": 0
+      },
+      {
+        "name": "refs/heads/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+        "ref": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json",
+        "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+        "exactTargetMatches": 0
+      }
+    ],
+    "queueRef": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7679677087",
+    "queueSelectedExactContentIds": []
+  },
+  "entries": [
+    {
+      "contentId": "legacy.sv.0087:vague",
+      "entryId": "legacy.sv.0087",
+      "conceptId": "core.apple",
+      "displayWord": "ÄPPLE",
+      "acceptedAnswers": [
+        "ÄPPLE"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Av denna frukt kan man göra mos eller fyllning till en paj.",
+      "next": "På hösten kan frukten hamna i en paj eller kokas till mos.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Tar bort ”av denna” och sätter moset och pajen i en bekant årstid.",
+      "sourceCluePair": {
+        "hint": "En rund frukt med kärnor, som växer på träd och kan vara röd, grön eller gul.",
+        "vagueHint": "Av denna frukt kan man göra mos eller fyllning till en paj."
+      },
+      "reviewedCluePair": {
+        "hint": "En rund frukt med kärnor, som växer på träd och kan vara röd, grön eller gul.",
+        "vagueHint": "På hösten kan frukten hamna i en paj eller kokas till mos."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0088:vague",
+      "entryId": "legacy.sv.0088",
+      "conceptId": "core.banana",
+      "displayWord": "BANAN",
+      "acceptedAnswers": [
+        "BANAN"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Efter mellanmålet ligger ett tomt, flikigt skal kvar bredvid servetten.",
+      "next": "Efter mellanmålet ligger skalet kvar bredvid servetten i långa remsor.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter det ovanliga ”flikigt” mot en form som går att se framför sig.",
+      "sourceCluePair": {
+        "hint": "En avlång, böjd frukt som ofta har gult skal när den är mogen.",
+        "vagueHint": "Efter mellanmålet ligger ett tomt, flikigt skal kvar bredvid servetten."
+      },
+      "reviewedCluePair": {
+        "hint": "En avlång, böjd frukt som ofta har gult skal när den är mogen.",
+        "vagueHint": "Efter mellanmålet ligger skalet kvar bredvid servetten i långa remsor."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0091:direct",
+      "entryId": "legacy.sv.0091",
+      "conceptId": "legacy.sv.0091",
+      "displayWord": "KORV",
+      "acceptedAnswers": [
+        "KORV"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Kryddad färs som fyllts i ett avlångt skinn.",
+      "next": "Köttfärs eller annan fyllning i ett långt, smalt skinn.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Förklarar vad som finns inuti och gör den vaga ledtråden till en grillscen utan att upprepa skinnet.",
+      "sourceCluePair": {
+        "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+        "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+      },
+      "reviewedCluePair": {
+        "hint": "Köttfärs eller annan fyllning i ett långt, smalt skinn.",
+        "vagueHint": "På grillen blir den brun. Sedan äter många den med senap."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0091:vague",
+      "entryId": "legacy.sv.0091",
+      "conceptId": "legacy.sv.0091",
+      "displayWord": "KORV",
+      "acceptedAnswers": [
+        "KORV"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen.",
+      "next": "På grillen blir den brun. Sedan äter många den med senap.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Förklarar vad som finns inuti och gör den vaga ledtråden till en grillscen utan att upprepa skinnet.",
+      "sourceCluePair": {
+        "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+        "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+      },
+      "reviewedCluePair": {
+        "hint": "Köttfärs eller annan fyllning i ett långt, smalt skinn.",
+        "vagueHint": "På grillen blir den brun. Sedan äter många den med senap."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0092:direct",
+      "entryId": "legacy.sv.0092",
+      "conceptId": "core.bread",
+      "displayWord": "BRÖD",
+      "acceptedAnswers": [
+        "BRÖD"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett livsmedel som görs av deg med mjöl och ofta bakas i ugn.",
+      "next": "Något som bakas av deg och kan bli en limpa eller en fralla.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”livsmedel” mot exempel som barn kan känna igen.",
+      "sourceCluePair": {
+        "hint": "Ett livsmedel som görs av deg med mjöl och ofta bakas i ugn.",
+        "vagueHint": "Det kan skäras i skivor och användas till smörgåsar."
+      },
+      "reviewedCluePair": {
+        "hint": "Något som bakas av deg och kan bli en limpa eller en fralla.",
+        "vagueHint": "Det kan skäras i skivor och användas till smörgåsar."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0093:direct",
+      "entryId": "legacy.sv.0093",
+      "conceptId": "core.cheese",
+      "displayWord": "OST",
+      "acceptedAnswers": [
+        "OST"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett livsmedel som görs av mjölk och finns i många sorter.",
+      "next": "Något som görs av mjölk och kan vara mjukt eller hårt. Många sorter går att hyvla.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Ger konsistens och en bekant kökshandling som skiljer svaret från andra mjölkprodukter.",
+      "sourceCluePair": {
+        "hint": "Ett livsmedel som görs av mjölk och finns i många sorter.",
+        "vagueHint": "Det kan läggas på smörgåsen eller smälta på en pizza."
+      },
+      "reviewedCluePair": {
+        "hint": "Något som görs av mjölk och kan vara mjukt eller hårt. Många sorter går att hyvla.",
+        "vagueHint": "Det kan läggas på smörgåsen eller smälta på en pizza."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0094:direct",
+      "entryId": "legacy.sv.0094",
+      "conceptId": "core.milk",
+      "displayWord": "MJÖLK",
+      "acceptedAnswers": [
+        "MJÖLK"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "medium",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En ljus vätska som däggdjur producerar för sina ungar och som också används som dryck.",
+      "next": "En ljus dryck från till exempel kor. Kalven dricker den när den är liten.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Förklarar var drycken kommer ifrån med ko och kalv.",
+      "sourceCluePair": {
+        "hint": "En ljus vätska som däggdjur producerar för sina ungar och som också används som dryck.",
+        "vagueHint": "Den kan hällas över frukostflingor eller användas när man gör ost."
+      },
+      "reviewedCluePair": {
+        "hint": "En ljus dryck från till exempel kor. Kalven dricker den när den är liten.",
+        "vagueHint": "Den kan hällas över frukostflingor eller användas när man gör ost."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0095:direct",
+      "entryId": "legacy.sv.0095",
+      "conceptId": "core.egg",
+      "displayWord": "ÄGG",
+      "acceptedAnswers": [
+        "ÄGG"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Något som en höna lägger, med skal och en gula och vita inuti.",
+      "next": "Det hönan lägger har ett skal. Inuti finns en gul del och en klar del som blir vit när den värms.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Förklarar förhållandet mellan den klara vitan och det vita barnet ser i stekpannan.",
+      "sourceCluePair": {
+        "hint": "Något som en höna lägger, med skal och en gula och vita inuti.",
+        "vagueHint": "Det kan kokas i sitt skal eller knäckas i en stekpanna."
+      },
+      "reviewedCluePair": {
+        "hint": "Det hönan lägger har ett skal. Inuti finns en gul del och en klar del som blir vit när den värms.",
+        "vagueHint": "Det kan kokas i sitt skal eller knäckas i en stekpanna."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0097:direct",
+      "entryId": "legacy.sv.0097",
+      "conceptId": "legacy.sv.0097",
+      "displayWord": "JUICE",
+      "acceptedAnswers": [
+        "JUICE"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "hard",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En dryck av vätskan från pressad frukt eller grönsaker.",
+      "next": "En dryck som görs genom att pressa frukt eller grönsaker.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Tar bort den omständliga formuleringen ”av vätskan från pressad”.",
+      "sourceCluePair": {
+        "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+        "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+      },
+      "reviewedCluePair": {
+        "hint": "En dryck som görs genom att pressa frukt eller grönsaker.",
+        "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0098:direct",
+      "entryId": "legacy.sv.0098",
+      "conceptId": "core.soup",
+      "displayWord": "SOPPA",
+      "acceptedAnswers": [
+        "SOPPA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+      "next": "En maträtt med mycket vätska som man ofta äter med sked.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”flytande” och ”serveras” mot enklare ord och kortar den vaga berättelsen.",
+      "sourceCluePair": {
+        "hint": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+        "vagueHint": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked."
+      },
+      "reviewedCluePair": {
+        "hint": "En maträtt med mycket vätska som man ofta äter med sked.",
+        "vagueHint": "I skålen flyter brödbiten upp. Barnet fångar den med skeden."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0098:vague",
+      "entryId": "legacy.sv.0098",
+      "conceptId": "core.soup",
+      "displayWord": "SOPPA",
+      "acceptedAnswers": [
+        "SOPPA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked.",
+      "next": "I skålen flyter brödbiten upp. Barnet fångar den med skeden.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”flytande” och ”serveras” mot enklare ord och kortar den vaga berättelsen.",
+      "sourceCluePair": {
+        "hint": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+        "vagueHint": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked."
+      },
+      "reviewedCluePair": {
+        "hint": "En maträtt med mycket vätska som man ofta äter med sked.",
+        "vagueHint": "I skålen flyter brödbiten upp. Barnet fångar den med skeden."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0099:direct",
+      "entryId": "legacy.sv.0099",
+      "conceptId": "core.rice",
+      "displayWord": "RIS",
+      "acceptedAnswers": [
+        "RIS"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Små korn från en sädessort som ofta kokas och äts till mat.",
+      "next": "Små korn från en växt. De kokas och äts ofta till en gryta.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”sädessort” mot ett enkelt ursprung och visar hur maten används.",
+      "sourceCluePair": {
+        "hint": "Små korn från en sädessort som ofta kokas och äts till mat.",
+        "vagueHint": "Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen."
+      },
+      "reviewedCluePair": {
+        "hint": "Små korn från en växt. De kokas och äts ofta till en gryta.",
+        "vagueHint": "Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0100:direct",
+      "entryId": "legacy.sv.0100",
+      "conceptId": "legacy.sv.0100",
+      "displayWord": "KAKA",
+      "acceptedAnswers": [
+        "KAKA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+      "next": "Ett sött bakverk som kan vara litet och knaprigt eller mjukt och bakat i en form.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "hold-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Direkttextens små knapriga kakor kan avse småkaka snarare än det delade CAKE-begreppet; även vag scen för ospecifik.",
+      "sourceCluePair": {
+        "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+        "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett sött bakverk som kan vara litet och knaprigt eller mjukt och bakat i en form.",
+        "vagueHint": "Till fikat står fatet framme. En bit går sönder i mjuka smulor när barnet tar den."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0100:vague",
+      "entryId": "legacy.sv.0100",
+      "conceptId": "legacy.sv.0100",
+      "displayWord": "KAKA",
+      "acceptedAnswers": [
+        "KAKA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "När sången är slut blåser födelsedagsbarnet ut ljusen på den.",
+      "next": "Till fikat står fatet framme. En bit går sönder i mjuka smulor när barnet tar den.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "hold-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Direkttextens små knapriga kakor kan avse småkaka snarare än det delade CAKE-begreppet; även vag scen för ospecifik.",
+      "sourceCluePair": {
+        "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+        "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett sött bakverk som kan vara litet och knaprigt eller mjukt och bakat i en form.",
+        "vagueHint": "Till fikat står fatet framme. En bit går sönder i mjuka smulor när barnet tar den."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0101:direct",
+      "entryId": "legacy.sv.0101",
+      "conceptId": "legacy.sv.0101",
+      "displayWord": "SMÖR",
+      "acceptedAnswers": [
+        "SMÖR"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+      "next": "Ett pålägg av grädde som kan bredas på bröd eller smältas i en stekpanna.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Ersätter ”mjölkfett som framställs genom att grädde kärnas” med en råvara och vardagliga användningar.",
+      "sourceCluePair": {
+        "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+        "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett pålägg av grädde som kan bredas på bröd eller smältas i en stekpanna.",
+        "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0103:direct",
+      "entryId": "legacy.sv.0103",
+      "conceptId": "legacy.sv.0103",
+      "displayWord": "KÖTT",
+      "acceptedAnswers": [
+        "KÖTT"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+      "next": "Delar av ett djur, till exempel musklerna, som människor äter.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Gör den direkta meningen kortare och behåller den tydliga sakuppgiften.",
+      "sourceCluePair": {
+        "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+        "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+      },
+      "reviewedCluePair": {
+        "hint": "Delar av ett djur, till exempel musklerna, som människor äter.",
+        "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0104:direct",
+      "entryId": "legacy.sv.0104",
+      "conceptId": "legacy.sv.0104",
+      "displayWord": "PASTA",
+      "acceptedAnswers": [
+        "PASTA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+      "next": "Mat som spaghetti och makaroner. Den kokas ofta i vatten.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Ger välbekanta exempel direkt och tar bort den långa inledningen i den vaga scenen.",
+      "sourceCluePair": {
+        "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+        "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+      },
+      "reviewedCluePair": {
+        "hint": "Mat som spaghetti och makaroner. Den kokas ofta i vatten.",
+        "vagueHint": "Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0104:vague",
+      "entryId": "legacy.sv.0104",
+      "conceptId": "legacy.sv.0104",
+      "displayWord": "PASTA",
+      "acceptedAnswers": [
+        "PASTA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås.",
+      "next": "Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Ger välbekanta exempel direkt och tar bort den långa inledningen i den vaga scenen.",
+      "sourceCluePair": {
+        "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+        "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+      },
+      "reviewedCluePair": {
+        "hint": "Mat som spaghetti och makaroner. Den kokas ofta i vatten.",
+        "vagueHint": "Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0105:vague",
+      "entryId": "legacy.sv.0105",
+      "conceptId": "legacy.sv.0105",
+      "displayWord": "PÄRON",
+      "acceptedAnswers": [
+        "PÄRON"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Den växer på träd och kan ätas färsk eller kokas till kompott.",
+      "next": "I fruktskålen står frukten stadigt på den breda nederdelen, med skaftet uppåt.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "hold-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Vaga förslaget återger samma breda nederdel och skaft som direktledtråden; behöver egen betydelseledtråd.",
+      "sourceCluePair": {
+        "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+        "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+      },
+      "reviewedCluePair": {
+        "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+        "vagueHint": "I fruktskålen står frukten stadigt på den breda nederdelen, med skaftet uppåt."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0107:direct",
+      "entryId": "legacy.sv.0107",
+      "conceptId": "legacy.sv.0107",
+      "displayWord": "CHOKLAD",
+      "acceptedAnswers": [
+        "CHOKLAD"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+      "next": "En sötsak som görs av kakao och ofta säljs som en platta med rutor.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "hold-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Direkt om platta med rutor duplicerar befintlig vag ruta/platta; avvakta en mer åtskild direkt/vag lösning.",
+      "sourceCluePair": {
+        "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+        "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+      },
+      "reviewedCluePair": {
+        "hint": "En sötsak som görs av kakao och ofta säljs som en platta med rutor.",
+        "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0108:direct",
+      "entryId": "legacy.sv.0108",
+      "conceptId": "legacy.sv.0108",
+      "displayWord": "HONUNG",
+      "acceptedAnswers": [
+        "HONUNG"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+      "next": "Något sött som bin gör och förvarar i små fack av vax.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Förklarar vad vaxkakor är utan att kräva att barnet känner till ordet.",
+      "sourceCluePair": {
+        "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+        "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+      },
+      "reviewedCluePair": {
+        "hint": "Något sött som bin gör och förvarar i små fack av vax.",
+        "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0109:direct",
+      "entryId": "legacy.sv.0109",
+      "conceptId": "legacy.sv.0109",
+      "displayWord": "KEX",
+      "acceptedAnswers": [
+        "KEX"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "medium",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Knaprigt och torrt bakverk",
+      "next": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Gör fragmentet till en naturlig mening med ett hörbart kännetecken.",
+      "sourceCluePair": {
+        "hint": "Knaprigt och torrt bakverk",
+        "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+        "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0112:vague",
+      "entryId": "legacy.sv.0112",
+      "conceptId": "legacy.sv.0112",
+      "displayWord": "SKINKA",
+      "acceptedAnswers": [
+        "SKINKA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "medium",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under.",
+      "next": "Under osten på smörgåsen ligger en tunn, rosa skiva.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Tar bort berättarramen och behåller ett konkret spår på smörgåsen.",
+      "sourceCluePair": {
+        "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+        "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+      },
+      "reviewedCluePair": {
+        "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+        "vagueHint": "Under osten på smörgåsen ligger en tunn, rosa skiva."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0114:direct",
+      "entryId": "legacy.sv.0114",
+      "conceptId": "legacy.sv.0114",
+      "displayWord": "YOGHURT",
+      "acceptedAnswers": [
+        "YOGHURT"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+      "next": "En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Förklarar vad jäsningen gör utan att använda ordet ”jäsning”.",
+      "sourceCluePair": {
+        "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+        "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+      },
+      "reviewedCluePair": {
+        "hint": "En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken.",
+        "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0116:direct",
+      "entryId": "legacy.sv.0116",
+      "conceptId": "legacy.sv.0116",
+      "displayWord": "MANDEL",
+      "acceptedAnswers": [
+        "MANDEL"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "medium",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Avlång ätlig kärna med brunt skal och ljus insida.",
+      "next": "En avlång kärna som går att äta. Den har brunt skal och ljus insida.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”ätlig” mot en vardaglig mening.",
+      "sourceCluePair": {
+        "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+        "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+      },
+      "reviewedCluePair": {
+        "hint": "En avlång kärna som går att äta. Den har brunt skal och ljus insida.",
+        "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0117:vague",
+      "entryId": "legacy.sv.0117",
+      "conceptId": "core.carrot",
+      "displayWord": "MOROT",
+      "acceptedAnswers": [
+        "MOROT"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Kan rivas till råkost eller skäras i slantar till en gryta.",
+      "next": "I rivjärnet blir den till tunna orange strimlor. I grytan kan den bli runda slantar.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Tar bort ”råkost” och ger ett synligt spår både kallt och varmt.",
+      "sourceCluePair": {
+        "hint": "En rotfrukt som ofta är orange och växer under jorden.",
+        "vagueHint": "Kan rivas till råkost eller skäras i slantar till en gryta."
+      },
+      "reviewedCluePair": {
+        "hint": "En rotfrukt som ofta är orange och växer under jorden.",
+        "vagueHint": "I rivjärnet blir den till tunna orange strimlor. I grytan kan den bli runda slantar."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0118:direct",
+      "entryId": "legacy.sv.0118",
+      "conceptId": "core.potato",
+      "displayWord": "POTATIS",
+      "acceptedAnswers": [
+        "POTATIS"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En ätlig knöl som växer under jord och kan kokas eller stekas.",
+      "next": "En knöl som växer under jorden. Man kan till exempel koka eller steka den.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”ätlig” mot konkreta sätt att laga den.",
+      "sourceCluePair": {
+        "hint": "En ätlig knöl som växer under jord och kan kokas eller stekas.",
+        "vagueHint": "Den används bland annat till mos och pommes frites."
+      },
+      "reviewedCluePair": {
+        "hint": "En knöl som växer under jorden. Man kan till exempel koka eller steka den.",
+        "vagueHint": "Den används bland annat till mos och pommes frites."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0119:direct",
+      "entryId": "legacy.sv.0119",
+      "conceptId": "legacy.sv.0119",
+      "displayWord": "GURKA",
+      "acceptedAnswers": [
+        "GURKA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Lång och grön grönsak",
+      "next": "En lång, grön grönsak med ljus insida och små mjuka frön.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Lägger till det barnet ser när grönsaken skärs upp.",
+      "sourceCluePair": {
+        "hint": "Lång och grön grönsak",
+        "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+      },
+      "reviewedCluePair": {
+        "hint": "En lång, grön grönsak med ljus insida och små mjuka frön.",
+        "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0121:direct",
+      "entryId": "legacy.sv.0121",
+      "conceptId": "legacy.sv.0121",
+      "displayWord": "BROCCOLI",
+      "acceptedAnswers": [
+        "BROCCOLI"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+      "next": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”täta buketter” och ”ångkokas” mot en förklaring av formen och en kort liknelse.",
+      "sourceCluePair": {
+        "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+        "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+      },
+      "reviewedCluePair": {
+        "hint": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
+        "vagueHint": "På tallriken ser bitarna ut som små gröna träd."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0121:vague",
+      "entryId": "legacy.sv.0121",
+      "conceptId": "legacy.sv.0121",
+      "displayWord": "BROCCOLI",
+      "acceptedAnswers": [
+        "BROCCOLI"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Delas ofta i små trädliknande bitar innan den ångkokas.",
+      "next": "På tallriken ser bitarna ut som små gröna träd.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byter ”täta buketter” och ”ångkokas” mot en förklaring av formen och en kort liknelse.",
+      "sourceCluePair": {
+        "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+        "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+      },
+      "reviewedCluePair": {
+        "hint": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
+        "vagueHint": "På tallriken ser bitarna ut som små gröna träd."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0122:direct",
+      "entryId": "legacy.sv.0122",
+      "conceptId": "legacy.sv.0122",
+      "displayWord": "SALLAD",
+      "acceptedAnswers": [
+        "SALLAD"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+      "next": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Gör uppgiftens valda betydelse tydlig eftersom ordet också kan betyda en maträtt. Den vaga ger en scen utan att namnge typen av grönsak.",
+      "sourceCluePair": {
+        "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+        "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+      },
+      "reviewedCluePair": {
+        "hint": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
+        "vagueHint": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0122:vague",
+      "entryId": "legacy.sv.0122",
+      "conceptId": "legacy.sv.0122",
+      "displayWord": "SALLAD",
+      "acceptedAnswers": [
+        "SALLAD"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare.",
+      "next": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Gör uppgiftens valda betydelse tydlig eftersom ordet också kan betyda en maträtt. Den vaga ger en scen utan att namnge typen av grönsak.",
+      "sourceCluePair": {
+        "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+        "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+      },
+      "reviewedCluePair": {
+        "hint": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
+        "vagueHint": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0125:vague",
+      "entryId": "legacy.sv.0125",
+      "conceptId": "legacy.sv.0125",
+      "displayWord": "SMÖRGÅS",
+      "acceptedAnswers": [
+        "SMÖRGÅS"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor.",
+      "next": "På utflykten öppnar barnet ett paket där osten ligger mellan två skivor.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "hold-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Byggkedjan danish-123 ändrar koncept till review123.open-bread-toppings; äldre förslag två brödskivor gäller annan betydelse. Behåll original och separat sakgranskning.",
+      "sourceCluePair": {
+        "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+        "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+      },
+      "reviewedCluePair": {
+        "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+        "vagueHint": "På utflykten öppnar barnet ett paket där osten ligger mellan två skivor."
+      }
+    },
+    {
+      "contentId": "legacy.sv.0127:direct",
+      "entryId": "legacy.sv.0127",
+      "conceptId": "legacy.sv.0127",
+      "displayWord": "HALLON",
+      "acceptedAnswers": [
+        "HALLON"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En liten frukt som ofta är röd och består av många små delar.",
+      "next": "Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Visar vad ”många små delar” betyder och behåller den vaga ledtråden om den ihåliga formen.",
+      "sourceCluePair": {
+        "hint": "En liten frukt som ofta är röd och består av många små delar.",
+        "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.",
+        "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+      }
+    },
+    {
+      "contentId": "shared.extra.blueberry.sv:vague",
+      "entryId": "shared.extra.blueberry.sv",
+      "conceptId": "shared.extra.blueberry",
+      "displayWord": "AMERIKANSKT BLÅBÄR",
+      "acceptedAnswers": [
+        "AMERIKANSKT BLÅBÄR"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter.",
+      "next": "På självplocket når de blå bären nästan upp till barnets axlar. När ett bär delas är det ljust inuti.",
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
+      "historicalStatus": "Lokalt förprov",
+      "status": "recovered-draft-not-approved",
+      "activationApproved": false,
+      "reviewNote": "Ersätter den stela ramen ”på självplockets bild” med en scen som visar höjd och insida.",
+      "sourceCluePair": {
+        "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+        "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+        "vagueHint": "På självplocket når de blå bären nästan upp till barnets axlar. När ett bär delas är det ljust inuti."
+      }
+    }
+  ],
+  "peerDependencies": [
+    {
+      "entryId": "legacy.sv.0087",
+      "conceptId": "core.apple",
+      "peers": [
+        {
+          "id": "legacy.en.0087",
+          "language": "en",
+          "word": "APPLE",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0087",
+          "language": "sr",
+          "word": "ЈАБУКА",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.apple.sv",
+          "language": "sv",
+          "word": "äpple",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.apple.en",
+          "language": "en",
+          "word": "apple",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.apple.sr",
+          "language": "sr",
+          "word": "јабука",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.apple.de",
+          "language": "de",
+          "word": "Apfel",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.apple.es",
+          "language": "es",
+          "word": "manzana",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.apple.zh-Hans",
+          "language": "zh-Hans",
+          "word": "苹果",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.apple.ja",
+          "language": "ja",
+          "word": "りんご",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.apple.ko",
+          "language": "ko",
+          "word": "사과",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.apple.fr",
+          "language": "fr",
+          "word": "pomme",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.apple",
+          "language": "fi",
+          "word": "OMENA",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0088",
+      "conceptId": "core.banana",
+      "peers": [
+        {
+          "id": "legacy.en.0088",
+          "language": "en",
+          "word": "BANANA",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0088",
+          "language": "sr",
+          "word": "БАНАНА",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.banana.sv",
+          "language": "sv",
+          "word": "banan",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.banana.en",
+          "language": "en",
+          "word": "banana",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.banana.sr",
+          "language": "sr",
+          "word": "банана",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.banana.de",
+          "language": "de",
+          "word": "Banane",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.banana.es",
+          "language": "es",
+          "word": "plátano",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.banana.zh-Hans",
+          "language": "zh-Hans",
+          "word": "香蕉",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.banana.ja",
+          "language": "ja",
+          "word": "バナナ",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.banana.ko",
+          "language": "ko",
+          "word": "바나나",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.banana.fr",
+          "language": "fr",
+          "word": "banane",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.banana",
+          "language": "fi",
+          "word": "BANAANI",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0091",
+      "conceptId": "legacy.sv.0091",
+      "peers": [
+        {
+          "id": "legacy.en.0091",
+          "language": "en",
+          "word": "SAUSAGE",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0091",
+          "language": "sr",
+          "word": "КОБАСИЦА",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0091",
+          "language": "fr",
+          "word": "saucisse",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0091.de",
+          "language": "de",
+          "word": "Wurst",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0091.es",
+          "language": "es",
+          "word": "salchicha",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0091.zh-Hans",
+          "language": "zh-Hans",
+          "word": "香肠",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0091.ja",
+          "language": "ja",
+          "word": "ソーセージ",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0091.ko",
+          "language": "ko",
+          "word": "소시지",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0091.fi",
+          "language": "fi",
+          "word": "MAKKARA",
+          "sv": {
+            "hint": "Kryddad färs som fyllts i ett avlångt skinn.",
+            "vagueHint": "Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0092",
+      "conceptId": "core.bread",
+      "peers": [
+        {
+          "id": "legacy.en.0092",
+          "language": "en",
+          "word": "BREAD",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0092",
+          "language": "sr",
+          "word": "ХЛЕБ",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.bread.sv",
+          "language": "sv",
+          "word": "bröd",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.bread.en",
+          "language": "en",
+          "word": "bread",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.bread.sr",
+          "language": "sr",
+          "word": "хлеб",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.bread.de",
+          "language": "de",
+          "word": "Brot",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.bread.es",
+          "language": "es",
+          "word": "pan",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.bread.zh-Hans",
+          "language": "zh-Hans",
+          "word": "面包",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.bread.ja",
+          "language": "ja",
+          "word": "パン",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.bread.ko",
+          "language": "ko",
+          "word": "빵",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.bread.fr",
+          "language": "fr",
+          "word": "pain",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.bread",
+          "language": "fi",
+          "word": "LEIPÄ",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0093",
+      "conceptId": "core.cheese",
+      "peers": [
+        {
+          "id": "legacy.en.0093",
+          "language": "en",
+          "word": "CHEESE",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0093",
+          "language": "sr",
+          "word": "СИР",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.cheese.sv",
+          "language": "sv",
+          "word": "ost",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.cheese.en",
+          "language": "en",
+          "word": "cheese",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.cheese.sr",
+          "language": "sr",
+          "word": "сир",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.cheese.de",
+          "language": "de",
+          "word": "Käse",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.cheese.es",
+          "language": "es",
+          "word": "queso",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.cheese.zh-Hans",
+          "language": "zh-Hans",
+          "word": "奶酪",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.cheese.ja",
+          "language": "ja",
+          "word": "チーズ",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.cheese.ko",
+          "language": "ko",
+          "word": "치즈",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.cheese.fr",
+          "language": "fr",
+          "word": "fromage",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.cheese",
+          "language": "fi",
+          "word": "JUUSTO",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0094",
+      "conceptId": "core.milk",
+      "peers": [
+        {
+          "id": "legacy.en.0094",
+          "language": "en",
+          "word": "MILK",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0094",
+          "language": "sr",
+          "word": "МЛЕКО",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.milk.sv",
+          "language": "sv",
+          "word": "mjölk",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.milk.en",
+          "language": "en",
+          "word": "milk",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.milk.sr",
+          "language": "sr",
+          "word": "млеко",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.milk.de",
+          "language": "de",
+          "word": "Milch",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.milk.es",
+          "language": "es",
+          "word": "leche",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.milk.zh-Hans",
+          "language": "zh-Hans",
+          "word": "牛奶",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.milk.ja",
+          "language": "ja",
+          "word": "牛乳",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.milk.ko",
+          "language": "ko",
+          "word": "우유",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.milk.fr",
+          "language": "fr",
+          "word": "lait",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.milk",
+          "language": "fi",
+          "word": "MAITO",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0095",
+      "conceptId": "core.egg",
+      "peers": [
+        {
+          "id": "legacy.en.0095",
+          "language": "en",
+          "word": "EGG",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0095",
+          "language": "sr",
+          "word": "ЈАЈЕ",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.egg.sv",
+          "language": "sv",
+          "word": "ägg",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.egg.en",
+          "language": "en",
+          "word": "egg",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.egg.sr",
+          "language": "sr",
+          "word": "јаје",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.egg.de",
+          "language": "de",
+          "word": "Ei",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.egg.es",
+          "language": "es",
+          "word": "huevo",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.egg.zh-Hans",
+          "language": "zh-Hans",
+          "word": "鸡蛋",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.egg.ja",
+          "language": "ja",
+          "word": "卵",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.egg.ko",
+          "language": "ko",
+          "word": "달걀",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.egg.fr",
+          "language": "fr",
+          "word": "œuf",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.egg",
+          "language": "fi",
+          "word": "MUNA",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0097",
+      "conceptId": "legacy.sv.0097",
+      "peers": [
+        {
+          "id": "legacy.en.0097",
+          "language": "en",
+          "word": "JUICE",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0097",
+          "language": "sr",
+          "word": "СОК",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0097",
+          "language": "fr",
+          "word": "jus",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0097.de",
+          "language": "de",
+          "word": "Saft",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0097.es",
+          "language": "es",
+          "word": "zumo",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0097.zh-Hans",
+          "language": "zh-Hans",
+          "word": "果汁",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0097.ja",
+          "language": "ja",
+          "word": "ジュース",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0097.ko",
+          "language": "ko",
+          "word": "주스",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0097.fi",
+          "language": "fi",
+          "word": "MEHU",
+          "sv": {
+            "hint": "En dryck av vätskan från pressad frukt eller grönsaker.",
+            "vagueHint": "Kartongen visar frukter, men innehållet går att hälla upp i ett glas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0098",
+      "conceptId": "core.soup",
+      "peers": [
+        {
+          "id": "legacy.en.0098",
+          "language": "en",
+          "word": "SOUP",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0098",
+          "language": "sr",
+          "word": "СУПА",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.soup.sv",
+          "language": "sv",
+          "word": "soppa",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.soup.en",
+          "language": "en",
+          "word": "soup",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.soup.sr",
+          "language": "sr",
+          "word": "супа",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.soup.de",
+          "language": "de",
+          "word": "Suppe",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.soup.es",
+          "language": "es",
+          "word": "sopa",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.soup.zh-Hans",
+          "language": "zh-Hans",
+          "word": "汤",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.soup.ja",
+          "language": "ja",
+          "word": "スープ",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.soup.ko",
+          "language": "ko",
+          "word": "수프",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.soup.fr",
+          "language": "fr",
+          "word": "soupe",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.soup",
+          "language": "fi",
+          "word": "KEITTO",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0099",
+      "conceptId": "core.rice",
+      "peers": [
+        {
+          "id": "legacy.en.0099",
+          "language": "en",
+          "word": "RICE",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0099",
+          "language": "sr",
+          "word": "ПИРИНАЧ",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.rice.sv",
+          "language": "sv",
+          "word": "ris",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.rice.en",
+          "language": "en",
+          "word": "rice",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.rice.sr",
+          "language": "sr",
+          "word": "пиринач",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.rice.de",
+          "language": "de",
+          "word": "Reis",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.rice.es",
+          "language": "es",
+          "word": "arroz",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.rice.zh-Hans",
+          "language": "zh-Hans",
+          "word": "大米",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.rice.ja",
+          "language": "ja",
+          "word": "こめ",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.rice.ko",
+          "language": "ko",
+          "word": "쌀",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.rice.fr",
+          "language": "fr",
+          "word": "riz",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.rice",
+          "language": "fi",
+          "word": "RIISI",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0100",
+      "conceptId": "legacy.sv.0100",
+      "peers": [
+        {
+          "id": "legacy.en.0100",
+          "language": "en",
+          "word": "CAKE",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0100",
+          "language": "sr",
+          "word": "КОЛАЧ",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0100",
+          "language": "fr",
+          "word": "gâteau",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0100.de",
+          "language": "de",
+          "word": "Kuchen",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0100.es",
+          "language": "es",
+          "word": "pastel",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0100.zh-Hans",
+          "language": "zh-Hans",
+          "word": "蛋糕",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.next.0100.ja",
+          "language": "ja",
+          "word": "ケーキ",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.next.0100.ko",
+          "language": "ko",
+          "word": "케이크",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0100.fi",
+          "language": "fi",
+          "word": "KAKKU",
+          "sv": {
+            "hint": "Ett sött bakverk som ofta görs av smet och gräddas i en form.",
+            "vagueHint": "När sången är slut blåser födelsedagsbarnet ut ljusen på den."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0101",
+      "conceptId": "legacy.sv.0101",
+      "peers": [
+        {
+          "id": "legacy.en.0101",
+          "language": "en",
+          "word": "BUTTER",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0101",
+          "language": "sr",
+          "word": "ПУТЕР",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0101",
+          "language": "fr",
+          "word": "beurre",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0101.de",
+          "language": "de",
+          "word": "Butter",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0101.es",
+          "language": "es",
+          "word": "mantequilla",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0101.zh-Hans",
+          "language": "zh-Hans",
+          "word": "黄油",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0101.ja",
+          "language": "ja",
+          "word": "バター",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0101.ko",
+          "language": "ko",
+          "word": "버터",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0101.fi",
+          "language": "fi",
+          "word": "VOI",
+          "sv": {
+            "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+            "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0103",
+      "conceptId": "legacy.sv.0103",
+      "peers": [
+        {
+          "id": "legacy.en.0103",
+          "language": "en",
+          "word": "MEAT",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0103",
+          "language": "sr",
+          "word": "МЕСО",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0103",
+          "language": "fr",
+          "word": "viande",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0103.de",
+          "language": "de",
+          "word": "Fleisch",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0103.es",
+          "language": "es",
+          "word": "carne",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0103.zh-Hans",
+          "language": "zh-Hans",
+          "word": "肉",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0103.ja",
+          "language": "ja",
+          "word": "にく",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0103.ko",
+          "language": "ko",
+          "word": "고기",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0103.fi",
+          "language": "fi",
+          "word": "LIHA",
+          "sv": {
+            "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+            "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0104",
+      "conceptId": "legacy.sv.0104",
+      "peers": [
+        {
+          "id": "legacy.en.0104",
+          "language": "en",
+          "word": "PASTA",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0104",
+          "language": "sr",
+          "word": "ТЕСТЕНИНА",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0104",
+          "language": "fr",
+          "word": "pâtes",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0104.de",
+          "language": "de",
+          "word": "Pasta",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0104.es",
+          "language": "es",
+          "word": "pasta",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0104.zh-Hans",
+          "language": "zh-Hans",
+          "word": "意大利面",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0104.ja",
+          "language": "ja",
+          "word": "パスタ",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0104.ko",
+          "language": "ko",
+          "word": "파스타",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0104.fi",
+          "language": "fi",
+          "word": "PASTA",
+          "sv": {
+            "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+            "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0105",
+      "conceptId": "legacy.sv.0105",
+      "peers": [
+        {
+          "id": "legacy.en.0105",
+          "language": "en",
+          "word": "PEAR",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0105",
+          "language": "sr",
+          "word": "КРУШКА",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0105",
+          "language": "fr",
+          "word": "poire",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0105.de",
+          "language": "de",
+          "word": "Birne",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0105.es",
+          "language": "es",
+          "word": "pera",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0105.zh-Hans",
+          "language": "zh-Hans",
+          "word": "梨",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0105.ja",
+          "language": "ja",
+          "word": "なし",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0105.ko",
+          "language": "ko",
+          "word": "배",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0105.fi",
+          "language": "fi",
+          "word": "PÄÄRYNÄ",
+          "sv": {
+            "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+            "vagueHint": "Den växer på träd och kan ätas färsk eller kokas till kompott."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0107",
+      "conceptId": "legacy.sv.0107",
+      "peers": [
+        {
+          "id": "legacy.en.0107",
+          "language": "en",
+          "word": "CHOCOLATE",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0107",
+          "language": "sr",
+          "word": "ЧОКОЛАДА",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0107",
+          "language": "fr",
+          "word": "chocolat",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0107.de",
+          "language": "de",
+          "word": "Schokolade",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0107.es",
+          "language": "es",
+          "word": "chocolate",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0107.zh-Hans",
+          "language": "zh-Hans",
+          "word": "巧克力",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0107.ja",
+          "language": "ja",
+          "word": "チョコレート",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0107.ko",
+          "language": "ko",
+          "word": "초콜릿",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0107.fi",
+          "language": "fi",
+          "word": "SUKLAA",
+          "sv": {
+            "hint": "En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.",
+            "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0108",
+      "conceptId": "legacy.sv.0108",
+      "peers": [
+        {
+          "id": "legacy.en.0108",
+          "language": "en",
+          "word": "HONEY",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0108",
+          "language": "sr",
+          "word": "МЕД",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0108",
+          "language": "fr",
+          "word": "miel",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0108.de",
+          "language": "de",
+          "word": "Honig",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0108.es",
+          "language": "es",
+          "word": "miel",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0108.zh-Hans",
+          "language": "zh-Hans",
+          "word": "蜂蜜",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0108.ja",
+          "language": "ja",
+          "word": "はちみつ",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0108.ko",
+          "language": "ko",
+          "word": "꿀",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0108.fi",
+          "language": "fi",
+          "word": "HUNAJA",
+          "sv": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0109",
+      "conceptId": "legacy.sv.0109",
+      "peers": [
+        {
+          "id": "legacy.en.0109",
+          "language": "en",
+          "word": "BISCUIT",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0109",
+          "language": "sr",
+          "word": "КЕКС",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0109",
+          "language": "fr",
+          "word": "biscuit",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0109.de",
+          "language": "de",
+          "word": "Keks",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0109.es",
+          "language": "es",
+          "word": "galleta",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0109.zh-Hans",
+          "language": "zh-Hans",
+          "word": "饼干",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.next.0109.ja",
+          "language": "ja",
+          "word": "ビスケット",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.next.0109.ko",
+          "language": "ko",
+          "word": "비스킷",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0109.fi",
+          "language": "fi",
+          "word": "KEKSI",
+          "sv": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0112",
+      "conceptId": "legacy.sv.0112",
+      "peers": [
+        {
+          "id": "legacy.en.0112",
+          "language": "en",
+          "word": "HAM",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0112",
+          "language": "sr",
+          "word": "ШУНКА",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0112",
+          "language": "fr",
+          "word": "jambon",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0112.de",
+          "language": "de",
+          "word": "Schinken",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0112.es",
+          "language": "es",
+          "word": "jamón",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0112.zh-Hans",
+          "language": "zh-Hans",
+          "word": "火腿",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0112.ja",
+          "language": "ja",
+          "word": "ハム",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0112.ko",
+          "language": "ko",
+          "word": "햄",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0112.fi",
+          "language": "fi",
+          "word": "KINKKU",
+          "sv": {
+            "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+            "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0114",
+      "conceptId": "legacy.sv.0114",
+      "peers": [
+        {
+          "id": "legacy.en.0114",
+          "language": "en",
+          "word": "YOGURT",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0114",
+          "language": "sr",
+          "word": "ЈОГУРТ",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0114",
+          "language": "fr",
+          "word": "yaourt",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0114.de",
+          "language": "de",
+          "word": "Joghurt",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0114.es",
+          "language": "es",
+          "word": "yogur",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0114.zh-Hans",
+          "language": "zh-Hans",
+          "word": "酸奶",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0114.ja",
+          "language": "ja",
+          "word": "ヨーグルト",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0114.ko",
+          "language": "ko",
+          "word": "요구르트",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0114.fi",
+          "language": "fi",
+          "word": "JOGURTTI",
+          "sv": {
+            "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+            "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0116",
+      "conceptId": "legacy.sv.0116",
+      "peers": [
+        {
+          "id": "legacy.en.0116",
+          "language": "en",
+          "word": "ALMOND",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0116",
+          "language": "sr",
+          "word": "БАДЕМ",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0116",
+          "language": "fr",
+          "word": "amande",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0116.de",
+          "language": "de",
+          "word": "Mandel",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0116.es",
+          "language": "es",
+          "word": "almendra",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0116.zh-Hans",
+          "language": "zh-Hans",
+          "word": "巴旦木",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0116.ja",
+          "language": "ja",
+          "word": "アーモンド",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0116.ko",
+          "language": "ko",
+          "word": "아몬드",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0116.fi",
+          "language": "fi",
+          "word": "MANTELI",
+          "sv": {
+            "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+            "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0117",
+      "conceptId": "core.carrot",
+      "peers": [
+        {
+          "id": "legacy.en.0117",
+          "language": "en",
+          "word": "CARROT",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0117",
+          "language": "sr",
+          "word": "ШАРГАРЕПА",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.carrot.sv",
+          "language": "sv",
+          "word": "morot",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.carrot.en",
+          "language": "en",
+          "word": "carrot",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.carrot.sr",
+          "language": "sr",
+          "word": "шаргарепа",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.carrot.de",
+          "language": "de",
+          "word": "Karotte",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.carrot.es",
+          "language": "es",
+          "word": "zanahoria",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.carrot.zh-Hans",
+          "language": "zh-Hans",
+          "word": "胡萝卜",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.carrot.ja",
+          "language": "ja",
+          "word": "にんじん",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.carrot.ko",
+          "language": "ko",
+          "word": "당근",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.carrot.fr",
+          "language": "fr",
+          "word": "carotte",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.carrot",
+          "language": "fi",
+          "word": "PORKKANA",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0118",
+      "conceptId": "core.potato",
+      "peers": [
+        {
+          "id": "legacy.en.0118",
+          "language": "en",
+          "word": "POTATO",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0118",
+          "language": "sr",
+          "word": "КРОМПИР",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.potato.sv",
+          "language": "sv",
+          "word": "potatis",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.potato.en",
+          "language": "en",
+          "word": "potato",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.potato.sr",
+          "language": "sr",
+          "word": "кромпир",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.potato.de",
+          "language": "de",
+          "word": "Kartoffel",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.potato.es",
+          "language": "es",
+          "word": "patata",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "core.potato.zh-Hans",
+          "language": "zh-Hans",
+          "word": "土豆",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "core.potato.ja",
+          "language": "ja",
+          "word": "じゃがいも",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "core.potato.ko",
+          "language": "ko",
+          "word": "감자",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "core.potato.fr",
+          "language": "fr",
+          "word": "pomme de terre",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "starter.fi.core.potato",
+          "language": "fi",
+          "word": "PERUNA",
+          "sv": null,
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0119",
+      "conceptId": "legacy.sv.0119",
+      "peers": [
+        {
+          "id": "legacy.en.0119",
+          "language": "en",
+          "word": "CUCUMBER",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0119",
+          "language": "sr",
+          "word": "КРАСТАВАЦ",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0119",
+          "language": "fr",
+          "word": "concombre",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0119.de",
+          "language": "de",
+          "word": "Gurke",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0119.es",
+          "language": "es",
+          "word": "pepino",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0119.zh-Hans",
+          "language": "zh-Hans",
+          "word": "黄瓜",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0119.ja",
+          "language": "ja",
+          "word": "きゅうり",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0119.ko",
+          "language": "ko",
+          "word": "오이",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0119.fi",
+          "language": "fi",
+          "word": "KURKKU",
+          "sv": {
+            "hint": "Lång och grön grönsak",
+            "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0121",
+      "conceptId": "legacy.sv.0121",
+      "peers": [
+        {
+          "id": "legacy.en.0121",
+          "language": "en",
+          "word": "BROCCOLI",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0121",
+          "language": "sr",
+          "word": "БРОКОЛА",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0121",
+          "language": "fr",
+          "word": "brocoli",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0121.de",
+          "language": "de",
+          "word": "Brokkoli",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0121.es",
+          "language": "es",
+          "word": "brócoli",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0121.zh-Hans",
+          "language": "zh-Hans",
+          "word": "西兰花",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0121.ja",
+          "language": "ja",
+          "word": "ブロッコリー",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0121.ko",
+          "language": "ko",
+          "word": "브로콜리",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0121.fi",
+          "language": "fi",
+          "word": "PARSAKAALI",
+          "sv": {
+            "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+            "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0122",
+      "conceptId": "legacy.sv.0122",
+      "peers": [
+        {
+          "id": "legacy.en.0122",
+          "language": "en",
+          "word": "LETTUCE",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0122",
+          "language": "sr",
+          "word": "ЗЕЛЕНА САЛАТА",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0122",
+          "language": "fr",
+          "word": "laitue",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0122.de",
+          "language": "de",
+          "word": "Blattsalat",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0122.es",
+          "language": "es",
+          "word": "lechuga",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.0122.zh-Hans",
+          "language": "zh-Hans",
+          "word": "生菜",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.next.0122.ja",
+          "language": "ja",
+          "word": "レタス",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.next.0122.ko",
+          "language": "ko",
+          "word": "상추",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0122.fi",
+          "language": "fi",
+          "word": "SALAATTI",
+          "sv": {
+            "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+            "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0125",
+      "conceptId": "legacy.sv.0125",
+      "peers": [
+        {
+          "id": "legacy.en.0125",
+          "language": "en",
+          "word": "SANDWICH",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0125",
+          "language": "sr",
+          "word": "СЕНДВИЧ",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0125",
+          "language": "fr",
+          "word": "sandwich",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0125.de",
+          "language": "de",
+          "word": "Sandwich",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0125.es",
+          "language": "es",
+          "word": "sándwich",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0125.zh-Hans",
+          "language": "zh-Hans",
+          "word": "三明治",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0125.ja",
+          "language": "ja",
+          "word": "サンドイッチ",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0125.ko",
+          "language": "ko",
+          "word": "샌드위치",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0125.fi",
+          "language": "fi",
+          "word": "VOILEIPÄ",
+          "sv": {
+            "hint": "En brödskiva med pålägg, till exempel ost eller skinka.",
+            "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "legacy.sv.0127",
+      "conceptId": "legacy.sv.0127",
+      "peers": [
+        {
+          "id": "legacy.en.0127",
+          "language": "en",
+          "word": "RASPBERRY",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0127",
+          "language": "sr",
+          "word": "МАЛИНА",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "extension.fr.sv.0127",
+          "language": "fr",
+          "word": "framboise",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0127.de",
+          "language": "de",
+          "word": "Himbeere",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0127.es",
+          "language": "es",
+          "word": "frambuesa",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0127.zh-Hans",
+          "language": "zh-Hans",
+          "word": "覆盆子",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.food.legacy.sv.0127.ja",
+          "language": "ja",
+          "word": "ラズベリー",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.food.legacy.sv.0127.ko",
+          "language": "ko",
+          "word": "라즈베리",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "legacy.sv.0127.fi",
+          "language": "fi",
+          "word": "VADELMA",
+          "sv": {
+            "hint": "En liten frukt som ofta är röd och består av många små delar.",
+            "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    },
+    {
+      "entryId": "shared.extra.blueberry.sv",
+      "conceptId": "shared.extra.blueberry",
+      "peers": [
+        {
+          "id": "legacy.en.0590",
+          "language": "en",
+          "word": "HIGHBUSH BLUEBERRY",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "legacy.sr.0589",
+          "language": "sr",
+          "word": "АМЕРИЧКА БОРОВНИЦА",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.extra.blueberry.fr",
+          "language": "fr",
+          "word": "myrtille américaine",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.blueberry.de",
+          "language": "de",
+          "word": "Kulturheidelbeere",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.blueberry.es",
+          "language": "es",
+          "word": "arándano azul americano",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        },
+        {
+          "id": "shared.next.blueberry.zh-Hans",
+          "language": "zh-Hans",
+          "word": "高丛蓝莓",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "character-vocabulary"
+        },
+        {
+          "id": "shared.next.blueberry.ja",
+          "language": "ja",
+          "word": "ハイブッシュブルーベリー",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "kana-reading"
+        },
+        {
+          "id": "shared.next.blueberry.ko",
+          "language": "ko",
+          "word": "하이부시 블루베리",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "hangul-vocabulary"
+        },
+        {
+          "id": "shared.extra.blueberry.fi",
+          "language": "fi",
+          "word": "PENSASMUSTIKKA",
+          "sv": {
+            "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+            "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+          },
+          "explicitSupport": null,
+          "exerciseType": "vocabulary"
+        }
+      ],
+      "operation": "No peer source edit; preserve published Swedish support clues via existing adapter; confirm built equivalents including explicit mappings and later language overlays."
+    }
+  ],
+  "verification": {
+    "scope": "Isolated real main adapter and real exerciseHint against projection of current inchecked catalogue, not full build/runtime",
+    "rows": 321,
+    "changedPairs": 25,
+    "changedFields": 30,
+    "otherPublishedSwedishHintPairsUnchanged": 266,
+    "inactiveRowsNotCountedAsPlayable": 30,
+    "identityChecks": 321,
+    "idempotent": true,
+    "duplicateRejected": true,
+    "staleRejected": true,
+    "originalPairsVerified": 29,
+    "originalFieldsRecovered": 35,
+    "heldPairs": 4,
+    "heldFields": 5,
+    "levelsExactAnswerDecisions": 29,
+    "sourcePairsMatched": 29,
+    "oldCatalogPairsMatched": 29,
+    "limitations": [
+      "Projection of raw catalog related entries, not complete content build, actual later language overrides or live bank.",
+      "First test incorrectly included inactive draft peers in published parity; core.apple.en is draft, discarded as playable metric and separately 30 inactive rows; final published parity verified.",
+      "No new mandatory Actions, no full history validator because unchanged workstream/history, no live or acoustic/tablet claims.",
+      "Exact owner approval missing; historical local QA is not approval."
+    ]
+  },
+  "acceptance": {
+    "activationApproved": false,
+    "required": [
+      "Exact approved candidate, type-aware existing launch-sv-clue-revisions adapter.",
+      "Rebuild complete published bank and verify actual IDs, levels, exact fields and all support languages; no direct generation-file edits.",
+      "Reconcile 4 holds independently; do not activate held fields.",
+      "Content/history checks both validators, required validate-and-test and word-bank-qa, P1/P2, central exclusive QA/merge and Cloudflare receipts on /, /dela/alla-ord and sv/en common route."
+    ],
+    "media": {
+      "text": "Recovered existing clues only",
+      "image": "No new image requirement established; preserve existing mappings; actual live display not measured.",
+      "azure": "No new synthesis or handoff before 23 Dec 00:00; verify existing speech/text mapping on activation, private media not inventoried.",
+      "elevenLabs": "Not needed for clue-only change.",
+      "design": "Not needed; shared surfaces unchanged."
+    }
+  },
+  "report": {
+    "newEntries": 0,
+    "newAuthoredClueFields": 0,
+    "recoveredCluePairs": 29,
+    "recoveredClueFields": 35,
+    "eligibleDraftPairs": 25,
+    "eligibleDraftFields": 30,
+    "heldPairs": 4,
+    "heldFields": 5,
+    "mainChanges": 0,
+    "liveVerifiedThisPass": 0,
+    "totalPublishedEntries": null,
+    "history": "Inactive working JSON only, do not claim new runtime rows; materialization requires true history checkpoint and both validators."
+  },
+  "next": {
+    "evenScheduled": [
+      "is.ordinary.316.01",
+      "is.ordinary.316.02",
+      "is.ordinary.316.03"
+    ],
+    "oddScheduled": [
+      "legacy.sv.0089:direct",
+      "legacy.sv.0124:vague",
+      "legacy.sv.0126:direct"
+    ],
+    "note": "Remaining original food coordinated rows require exact peer and built-bank mapping, not new authorship. Confirm next independent compatible ID with fresh refs and source."
+  }
+}
