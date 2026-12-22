@@ -1,0 +1,1496 @@
+{
+  "packageId": "MAIN-CLUES-EN-20261218-30",
+  "type": "clues",
+  "language": "en",
+  "role": ":16 Huvudspelet",
+  "rotation": "Alla språk – återhämtning (sv/en först, en enligt senaste ägarbeslut)",
+  "scheduledLocal": "2026-12-23T00:16:00+01:00",
+  "activationApproved": false,
+  "status": "hold-F-receiver",
+  "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+  "ref": "drafts/clues/en/clue-en-mixed-30-20261223",
+  "source": {
+    "ref": "work/qa-auto-clues-en-30-20261218",
+    "base": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+    "head": "4727a59ce6ce46b85514a41f7460fd0421f219f8",
+    "contentCommit": "a72ed38ce7b8de35155e613c03cfc9c954d9fcb3",
+    "tree": "6b8aca6ef85f72fa08c0be8abff3498ff8257e6a",
+    "baseTree": "db859655c61ee5fc89c3c374341a719ba87a8aa3",
+    "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7827038721",
+    "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7826726842",
+    "reservationCorrection": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7826736742",
+    "originalFilePairs": [
+      {
+        "path": "content/source/danish-28.json",
+        "ref": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+        "blob": "ecc7a8345bd9fd7e6f50fd5153d9e35cb90310df"
+      },
+      {
+        "path": "content/source/danish-28.json",
+        "ref": "4727a59ce6ce46b85514a41f7460fd0421f219f8",
+        "blob": "1f7f3db1453973417e7e837eaf323f0b0469e37f"
+      },
+      {
+        "path": "content/source/norwegian-bokmal-51.json",
+        "ref": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+        "blob": "acad7c514b59e03954b8f226948b9e5a95e75abf"
+      },
+      {
+        "path": "content/source/norwegian-bokmal-51.json",
+        "ref": "4727a59ce6ce46b85514a41f7460fd0421f219f8",
+        "blob": "8259318770e86de143e93ec814044c1e2af454a6"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "ref": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+        "blob": "6c52e43baddc5645376a61953d3c07ec33c0779c"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "ref": "4727a59ce6ce46b85514a41f7460fd0421f219f8",
+        "blob": "45537cf1a370b117bac168a783a09572f8a41775"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "ref": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+        "blob": "6cfa9e76c35950f14d3a3a511a95907cdd4b59b6"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "ref": "4727a59ce6ce46b85514a41f7460fd0421f219f8",
+        "blob": "b5de67142e030bb87d39e4d99cbcb9df9284f79c"
+      },
+      {
+        "path": "docs/content-review/current-workstream.json",
+        "ref": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+        "blob": "105e49847ad0b68999d294b8cd72d86bcd6cd4c1"
+      },
+      {
+        "path": "docs/content-review/current-workstream.json",
+        "ref": "4727a59ce6ce46b85514a41f7460fd0421f219f8",
+        "blob": "89fd7507b80a1d15db620c9c605f94da0e3da157"
+      },
+      {
+        "path": "docs/content-review/overview-runs.json",
+        "ref": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+        "blob": "22df06e5bd94a8e43a2b564591810d34003d0e6e"
+      },
+      {
+        "path": "docs/content-review/overview-runs.json",
+        "ref": "4727a59ce6ce46b85514a41f7460fd0421f219f8",
+        "blob": "d5a4aa94fe23f6900025090cd045538c42528b8e"
+      }
+    ],
+    "provenance": "Recovered B30's exact historical delta only (two already authored English direct clues). No new authorship. B31–33 inherit the target rows and are not separate versions of this delta. B29 remains independent; historical candidate is stacked, not a whole-branch cherry-pick."
+  },
+  "changes": [
+    {
+      "entryId": "legacy.en.0598",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Storm with lightning and loud booms",
+      "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+    },
+    {
+      "entryId": "legacy.en.0599",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Water falling from a cliff",
+      "next": "A place where a river or stream flows over a steep edge or cliff."
+    }
+  ],
+  "entries": [
+    {
+      "entryId": "legacy.en.0582",
+      "conceptId": "subject.home.garage",
+      "word": "GARAGE",
+      "acceptedAnswers": [
+        "GARAGE"
+      ],
+      "level": "easy",
+      "legacyDifficulty": "easy",
+      "previous": {
+        "hint": "A building or room where a car can be parked.",
+        "vagueHint": "The car stays sheltered here when snow falls outside."
+      },
+      "next": {
+        "hint": "A building or room where a car can be parked.",
+        "vagueHint": "The car stays sheltered here when snow falls outside."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/53/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "legacy-48656d6d61",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "ba599d1ca5ef80481f1995ce6820a876109c2a1d352f754aa453888a6964b55e",
+      "nextSignature": "ba599d1ca5ef80481f1995ce6820a876109c2a1d352f754aa453888a6964b55e"
+    },
+    {
+      "entryId": "legacy.en.0583",
+      "conceptId": "subject.home.laundry-room",
+      "word": "LAUNDRY ROOM",
+      "acceptedAnswers": [
+        "LAUNDRY ROOM"
+      ],
+      "level": "hard",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A room with equipment for washing clothes.",
+        "vagueHint": "You bring the basket of worn shirts here and return when the machine has finished."
+      },
+      "next": {
+        "hint": "A room with equipment for washing clothes.",
+        "vagueHint": "You bring the basket of worn shirts here and return when the machine has finished."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/117/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "legacy-48656d6d61",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "5a0577f572d73f8b10a36fa117d596392c04881a461d7ab67bd8b93146d601fa",
+      "nextSignature": "5a0577f572d73f8b10a36fa117d596392c04881a461d7ab67bd8b93146d601fa"
+    },
+    {
+      "entryId": "legacy.en.0584",
+      "conceptId": "subject.home.patio",
+      "word": "PATIO",
+      "acceptedAnswers": [
+        "PATIO"
+      ],
+      "level": "easy",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A flat paved place outside a house for sitting or eating.",
+        "vagueHint": "A garden table stands here on slabs instead of grass."
+      },
+      "next": {
+        "hint": "A flat paved place outside a house for sitting or eating.",
+        "vagueHint": "A garden table stands here on slabs instead of grass."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/121/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "legacy-48656d6d61",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "ed6de0e6ecefe7cf3646cf42509a545df8df7d27687a16d92709328212cc7243",
+      "nextSignature": "ed6de0e6ecefe7cf3646cf42509a545df8df7d27687a16d92709328212cc7243"
+    },
+    {
+      "entryId": "legacy.en.0585",
+      "conceptId": "subject.home.hallway",
+      "word": "HALLWAY",
+      "acceptedAnswers": [
+        "HALLWAY"
+      ],
+      "level": "easy",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A passage inside a building that connects rooms.",
+        "vagueHint": "You walk along it to go from one room to another."
+      },
+      "next": {
+        "hint": "A passage inside a building that connects rooms.",
+        "vagueHint": "You walk along it to go from one room to another."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/120/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "legacy-48656d6d61",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "00d4a1c3b42a70d50173fc7c03c6b181a59078f76f7f41e168ec00b24956684b",
+      "nextSignature": "00d4a1c3b42a70d50173fc7c03c6b181a59078f76f7f41e168ec00b24956684b"
+    },
+    {
+      "entryId": "legacy.en.0586",
+      "conceptId": "completed.animal.dragonfly",
+      "word": "DRAGONFLY",
+      "acceptedAnswers": [
+        "DRAGONFLY"
+      ],
+      "level": "hard",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "An insect with a long body and two pairs of wings, often near water.",
+        "vagueHint": "Above the pond, a slender little aircraft of wings may pause in the air."
+      },
+      "next": {
+        "hint": "An insect with a long body and two pairs of wings, often near water.",
+        "vagueHint": "Above the pond, a slender little aircraft of wings may pause in the air."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/733/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "animals",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "e69c5fddc2ce2d71c184eaa4dad6fdd1254b5182d50e2e58fddf0e1890661601",
+      "nextSignature": "e69c5fddc2ce2d71c184eaa4dad6fdd1254b5182d50e2e58fddf0e1890661601"
+    },
+    {
+      "entryId": "legacy.en.0587",
+      "conceptId": "completed.animal.grasshopper",
+      "word": "GRASSHOPPER",
+      "acceptedAnswers": [
+        "GRASSHOPPER"
+      ],
+      "level": "hard",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "An insect with long hind legs for jumping.",
+        "vagueHint": "A step in the grass may send a tiny green or brown figure shooting away."
+      },
+      "next": {
+        "hint": "An insect with long hind legs for jumping.",
+        "vagueHint": "A step in the grass may send a tiny green or brown figure shooting away."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/235/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "animals",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "d79afe4051841847f8ad868da34edc751e79694a8b656ba148dd0279c14a2079",
+      "nextSignature": "d79afe4051841847f8ad868da34edc751e79694a8b656ba148dd0279c14a2079"
+    },
+    {
+      "entryId": "legacy.en.0588",
+      "conceptId": "legacy.variant.legacy.en.0588",
+      "word": "PANCAKE",
+      "acceptedAnswers": [
+        "PANCAKE"
+      ],
+      "level": "easy",
+      "legacyDifficulty": "easy",
+      "previous": {
+        "hint": "A flat food made by cooking a thin mixture in a pan.",
+        "vagueHint": "A quick flick of the pan turns it over in the air."
+      },
+      "next": {
+        "hint": "A flat food made by cooking a thin mixture in a pan.",
+        "vagueHint": "A quick flick of the pan turns it over in the air."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/362/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "food",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "8a0edd3e4bffb09484857bfa38bdf8ec0297f6440d04e6349095a8dc13870854",
+      "nextSignature": "8a0edd3e4bffb09484857bfa38bdf8ec0297f6440d04e6349095a8dc13870854"
+    },
+    {
+      "entryId": "legacy.en.0589",
+      "conceptId": "legacy.variant.legacy.en.0589",
+      "word": "STRAWBERRY",
+      "acceptedAnswers": [
+        "STRAWBERRY"
+      ],
+      "level": "medium",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A fruit that is often red, with tiny seed-like dots on its surface.",
+        "vagueHint": "At the party, the red fruit gets a place on top of the white cream."
+      },
+      "next": {
+        "hint": "A fruit that is often red, with tiny seed-like dots on its surface.",
+        "vagueHint": "At the party, the red fruit gets a place on top of the white cream."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/363/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "food",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "5a2d257fffa0dc92b95835d74f0c2c6c3b1226b7f3beb55a7afcf24f698b5c6e",
+      "nextSignature": "5a2d257fffa0dc92b95835d74f0c2c6c3b1226b7f3beb55a7afcf24f698b5c6e"
+    },
+    {
+      "entryId": "legacy.en.0590",
+      "conceptId": "shared.extra.blueberry",
+      "word": "HIGHBUSH BLUEBERRY",
+      "acceptedAnswers": [
+        "HIGHBUSH BLUEBERRY"
+      ],
+      "level": "hard",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A cultivated blue berry, usually with pale flesh, from a shrub native to North America.",
+        "vagueHint": "In the pick-your-own farm photo, visitors walk in rows between tall bushes and pick blue fruit."
+      },
+      "next": {
+        "hint": "A cultivated blue berry, usually with pale flesh, from a shrub native to North America.",
+        "vagueHint": "In the pick-your-own farm photo, visitors walk in rows between tall bushes and pick blue fruit."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/361/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "food",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "6b19eb522c9d0f9676e651cec3beba1323ce36b0a813d522981caa52ca4bc75b",
+      "nextSignature": "6b19eb522c9d0f9676e651cec3beba1323ce36b0a813d522981caa52ca4bc75b",
+      "note": "Explicit replacementDisplayWord HIGHBUSH BLUEBERRY; retain original species-specific definition. Generic BLUEBERRY proposal rejected per reservation correction."
+    },
+    {
+      "entryId": "legacy.en.0591",
+      "conceptId": "legacy.variant.legacy.en.0591",
+      "word": "SANDWICH",
+      "acceptedAnswers": [
+        "SANDWICH"
+      ],
+      "level": "medium",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "Bread with a filling, such as cheese or ham, usually between two slices.",
+        "vagueHint": "It can be wrapped for a picnic and eaten by hand without a plate."
+      },
+      "next": {
+        "hint": "Bread with a filling, such as cheese or ham, usually between two slices.",
+        "vagueHint": "It can be wrapped for a picnic and eaten by hand without a plate."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/364/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "food",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "79281b482efcbada948ca84b4d4a1f84bf727a68e63c427f251461c728728a67",
+      "nextSignature": "79281b482efcbada948ca84b4d4a1f84bf727a68e63c427f251461c728728a67"
+    },
+    {
+      "entryId": "legacy.en.0592",
+      "conceptId": "legacy.variant.legacy.en.0592",
+      "word": "MEATBALL",
+      "acceptedAnswers": [
+        "MEATBALL"
+      ],
+      "level": "easy",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A small round ball of cooked meat.",
+        "vagueHint": "This part of dinner can roll away from your fork."
+      },
+      "next": {
+        "hint": "A small round ball of cooked meat.",
+        "vagueHint": "This part of dinner can roll away from your fork."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/365/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "food",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "47b4433328bf1af7e2136a787c36453749edf23c9ef5c0a4e0d5fe451dca112c",
+      "nextSignature": "47b4433328bf1af7e2136a787c36453749edf23c9ef5c0a4e0d5fe451dca112c"
+    },
+    {
+      "entryId": "legacy.en.0593",
+      "conceptId": "legacy.variant.legacy.en.0593",
+      "word": "WATERMELON",
+      "acceptedAnswers": [
+        "WATERMELON"
+      ],
+      "level": "medium",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A large fruit with a green rind and very juicy, usually red flesh.",
+        "vagueHint": "The child holds a large triangle and wipes sweet juice from their chin."
+      },
+      "next": {
+        "hint": "A large fruit with a green rind and very juicy, usually red flesh.",
+        "vagueHint": "The child holds a large triangle and wipes sweet juice from their chin."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/366/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "food",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "58cff09e654b1dbdfe65c64c18c6ab5307abd471553daf9d522ac75516e423a5",
+      "nextSignature": "58cff09e654b1dbdfe65c64c18c6ab5307abd471553daf9d522ac75516e423a5"
+    },
+    {
+      "entryId": "legacy.en.0594",
+      "conceptId": "shared.extra.hamburger",
+      "word": "HAMBURGER",
+      "acceptedAnswers": [
+        "HAMBURGER"
+      ],
+      "level": "easy",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A round bread roll with a cooked meat patty or similar filling inside.",
+        "vagueHint": "It may arrive in a small box beside a bag of fries."
+      },
+      "next": {
+        "hint": "A round bread roll with a cooked meat patty or similar filling inside.",
+        "vagueHint": "It may arrive in a small box beside a bag of fries."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/360/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "food",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "c7f6fb925a21d499f0fc182e5610f73683ac9539d57dc5687de1147b35a6217f",
+      "nextSignature": "c7f6fb925a21d499f0fc182e5610f73683ac9539d57dc5687de1147b35a6217f"
+    },
+    {
+      "entryId": "legacy.en.0595",
+      "conceptId": "shared.extra.sunshine",
+      "word": "SUNSHINE",
+      "acceptedAnswers": [
+        "SUNSHINE"
+      ],
+      "level": "medium",
+      "legacyDifficulty": "easy",
+      "previous": {
+        "hint": "Light reaching a place directly from our daytime star.",
+        "vagueHint": "It can stream through a window and make sharp shadows."
+      },
+      "next": {
+        "hint": "Light reaching a place directly from our daytime star.",
+        "vagueHint": "It can stream through a window and make sharp shadows."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/429/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "nature",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "afdfea71e58ad623cc6794a579a1747b3a4ac0d20eefdca044845cc0f5bc1794",
+      "nextSignature": "afdfea71e58ad623cc6794a579a1747b3a4ac0d20eefdca044845cc0f5bc1794"
+    },
+    {
+      "entryId": "legacy.en.0596",
+      "conceptId": "shared.extra.sunflower",
+      "word": "SUNFLOWER",
+      "acceptedAnswers": [
+        "SUNFLOWER"
+      ],
+      "level": "hard",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A tall plant with a large yellow flower head and edible seeds.",
+        "vagueHint": "Its large flower head can produce seeds that are pressed for cooking oil."
+      },
+      "next": {
+        "hint": "A tall plant with a large yellow flower head and edible seeds.",
+        "vagueHint": "Its large flower head can produce seeds that are pressed for cooking oil."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/430/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "nature",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "504c53b48697c38bf95822b30beab9edb5107a383569bbd6a6bfef9fb7d6b4c5",
+      "nextSignature": "504c53b48697c38bf95822b30beab9edb5107a383569bbd6a6bfef9fb7d6b4c5"
+    },
+    {
+      "entryId": "legacy.en.0597",
+      "conceptId": "shared.extra.earthquake",
+      "word": "EARTHQUAKE",
+      "acceptedAnswers": [
+        "EARTHQUAKE"
+      ],
+      "level": "hard",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "A sudden shaking of the ground caused by energy released within Earth.",
+        "vagueHint": "In the film, the lamp starts swinging and books fall from the shelf without anyone touching the furniture."
+      },
+      "next": {
+        "hint": "A sudden shaking of the ground caused by energy released within Earth.",
+        "vagueHint": "In the film, the lamp starts swinging and books fall from the shelf without anyone touching the furniture."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/431/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "nature",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "4130a62072d25dcd09cee922119860de4342455a76e076639a148e0beffde8bd",
+      "nextSignature": "4130a62072d25dcd09cee922119860de4342455a76e076639a148e0beffde8bd"
+    },
+    {
+      "entryId": "legacy.en.0598",
+      "conceptId": "shared.extra.thunderstorm",
+      "word": "THUNDERSTORM",
+      "acceptedAnswers": [
+        "THUNDERSTORM"
+      ],
+      "level": "hard",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "Storm with lightning and loud booms",
+        "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+      },
+      "next": {
+        "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+        "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/432/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "nature",
+      "disposition": "recovered-direct-clue",
+      "previousSignature": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+      "nextSignature": "4e551201f3010fd4d290230649bfee164eb573cce445f38c3b50cfad223e13f4"
+    },
+    {
+      "entryId": "legacy.en.0599",
+      "conceptId": "legacy.variant.legacy.en.0599",
+      "word": "WATERFALL",
+      "acceptedAnswers": [
+        "WATERFALL"
+      ],
+      "level": "medium",
+      "legacyDifficulty": "hard",
+      "previous": {
+        "hint": "Water falling from a cliff",
+        "vagueHint": "The walker hears a roar before the white curtain appears between the rocks."
+      },
+      "next": {
+        "hint": "A place where a river or stream flows over a steep edge or cliff.",
+        "vagueHint": "The walker hears a roar before the white curtain appears between the rocks."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/433/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "nature",
+      "disposition": "recovered-direct-clue",
+      "previousSignature": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+      "nextSignature": "e6fb03290bc096333cb613f5206fed055aec0bb26358f43a23a0199de3858830"
+    },
+    {
+      "entryId": "legacy.en.0600",
+      "conceptId": "shared.extra.playground",
+      "word": "PLAYGROUND",
+      "acceptedAnswers": [
+        "PLAYGROUND"
+      ],
+      "level": "easy",
+      "legacyDifficulty": "easy",
+      "previous": {
+        "hint": "A place outside where children play on swings, slides and other equipment.",
+        "vagueHint": "You wait for a turn on the swing here."
+      },
+      "next": {
+        "hint": "A place outside where children play on swings, slides and other equipment.",
+        "vagueHint": "You wait for a turn on the swing here."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/506/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "legacy-53616b6572",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "10bd73a6d0b8c187fea2848282b5fce4749e67f316dd2272531263e311b0870a",
+      "nextSignature": "10bd73a6d0b8c187fea2848282b5fce4749e67f316dd2272531263e311b0870a"
+    },
+    {
+      "entryId": "legacy.en.0601",
+      "conceptId": "shared.extra.bathtub",
+      "word": "BATHTUB",
+      "acceptedAnswers": [
+        "BATHTUB"
+      ],
+      "level": "easy",
+      "legacyDifficulty": "easy",
+      "previous": {
+        "hint": "Large container to bathe in.",
+        "vagueHint": "A plug holds the water while you sit or lie in it."
+      },
+      "next": {
+        "hint": "Large container to bathe in.",
+        "vagueHint": "A plug holds the water while you sit or lie in it."
+      },
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourcePointer": "/507/hint",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "catalogPath": "src/content/catalog/entries-01.json",
+      "catalogBlob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "categoryId": "legacy-53616b6572",
+      "disposition": "retained-reviewed-pair",
+      "previousSignature": "a164a7d559c1b9230f3184076e84c100db4306d70eaf58e53b84a3b0ed67963d",
+      "nextSignature": "a164a7d559c1b9230f3184076e84c100db4306d70eaf58e53b84a3b0ed67963d",
+      "note": "Preserve original BATHTUB clue; proposed change excluded in historical final handoff, two Finnish legacy variants require separate multilingual block."
+    }
+  ],
+  "canonicalPreparation": {
+    "sources": [
+      {
+        "path": "content/source/danish-28.json",
+        "before": {
+          "blob": "ecc7a8345bd9fd7e6f50fd5153d9e35cb90310df",
+          "sha256": "08f70446773a661f478a34d869bba8c570174dbf37d0abca673de676657fb71b"
+        },
+        "historicalBefore": "ecc7a8345bd9fd7e6f50fd5153d9e35cb90310df",
+        "historicalAfter": "1f7f3db1453973417e7e837eaf323f0b0469e37f",
+        "afterPrepared": {
+          "blob": "1f7f3db1453973417e7e837eaf323f0b0469e37f",
+          "sha256": "6b6c1862cb334d6aab3efddadaccfa430645b9ed6a33863e6e6e2c8bcdb4a1ca"
+        }
+      },
+      {
+        "path": "content/source/norwegian-bokmal-51.json",
+        "before": {
+          "blob": "acad7c514b59e03954b8f226948b9e5a95e75abf",
+          "sha256": "4d526cb0736f38edab72324f9d2fd025847d493225acff7671400f0ce884b86f"
+        },
+        "historicalBefore": "acad7c514b59e03954b8f226948b9e5a95e75abf",
+        "historicalAfter": "8259318770e86de143e93ec814044c1e2af454a6",
+        "afterPrepared": {
+          "blob": "8259318770e86de143e93ec814044c1e2af454a6",
+          "sha256": "abf2b3ad42f6bdbb028eb5f6d1d501614439775e58c08c28802af2b5484838e9"
+        }
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "before": {
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "sha256": "727df636d4af12263becf98f26b3f809030f0ca233683866a86701b97856218c"
+        },
+        "historicalBefore": "6c52e43baddc5645376a61953d3c07ec33c0779c",
+        "historicalAfter": "45537cf1a370b117bac168a783a09572f8a41775",
+        "afterPrepared": {
+          "blob": "9f196eb3e779484d8f58eda51651181d381c1237",
+          "sha256": "f8171815cbd6d011a8253baa04750ee1ba1100ebf4d9ee06d16ec0535fcff053"
+        }
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "before": {
+          "blob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "sha256": "a13dfc862f21cd0fdab822a777c984758eaff55126737da5b57d17f7cecfa11c"
+        },
+        "historicalBefore": "6cfa9e76c35950f14d3a3a511a95907cdd4b59b6",
+        "historicalAfter": "b5de67142e030bb87d39e4d99cbcb9df9284f79c",
+        "afterPrepared": {
+          "blob": "ccc308022717779b77b44ee671c928c98b650de4",
+          "sha256": "376751567675dcf553b4d471106e54cfae096a8025ed622a9d6e7fb5826b37a8"
+        }
+      }
+    ],
+    "exactMirrorFields": [
+      {
+        "path": "content/source/danish-28.json",
+        "entryId": "danish.nature.006",
+        "sourceEntryId": "legacy.en.0598",
+        "field": "pairs.en.hint",
+        "operation": "replace",
+        "previous": "Storm with lightning and loud booms.",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain.",
+        "sourcePointer": "/entries/5/pairs/en/hint",
+        "context": {
+          "conceptId": "shared.extra.thunderstorm",
+          "word": "TORDENVEJR",
+          "sourceLanguage": "en"
+        }
+      },
+      {
+        "path": "content/source/norwegian-bokmal-51.json",
+        "entryId": "legacy.en.0599",
+        "sourceEntryId": "legacy.en.0599",
+        "field": "expectedHint",
+        "operation": "replace",
+        "previous": "Water falling from a cliff",
+        "next": "A place where a river or stream flows over a steep edge or cliff.",
+        "sourcePointer": "/entries/4/expectedHint",
+        "context": {
+          "conceptId": "legacy.variant.legacy.en.0599",
+          "expectedAnswer": "WATERFALL",
+          "targetEntryId": "legacy.sv.0172.nb",
+          "targetAnswer": "VANNFALL"
+        }
+      }
+    ],
+    "successorAppend": [
+      {
+        "entryId": "legacy.en.0598",
+        "previous": {
+          "reviewedEntrySignatures": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+          "secondReviewSignatures": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c"
+        },
+        "current": "4e551201f3010fd4d290230649bfee164eb573cce445f38c3b50cfad223e13f4",
+        "historicalComparisonSignature": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+        "decision": "Ersätter meningsfragmentet med en fullständig barnvänlig direktdefinition av ett oväder med blixtar, höga knallar och ofta kraftigt regn; den separata picknickscenen behålls som vag ledtråd."
+      },
+      {
+        "entryId": "legacy.en.0599",
+        "previous": {
+          "reviewedEntrySignatures": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+          "secondReviewSignatures": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f"
+        },
+        "current": "e6fb03290bc096333cb613f5206fed055aec0bb26358f43a23a0199de3858830",
+        "historicalComparisonSignature": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+        "decision": "Ersätter meningsfragmentet med en fullständig direktdefinition av en plats där en flod eller bäck rinner över en brant kant eller klippa; den separata vandringsscenen behålls som vag ledtråd."
+      }
+    ],
+    "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "materializationReady": false,
+    "recipe": "Verify exact current base, source IDs, previous values and signatures; replace the two canonical hint fields and two exact English-only mirror fields, append the two exact successor records only if absent. Reproduce prepared blob hashes; no whole branch cherry-pick, no new words, grammar, levels, native Danish/Norwegian/Finnish texts, Språkleksbank, generated catalog or media changes. Actual main applyCorrections on 206 target/dependency peers projects 11 changed runtime fields (2 English hints + 9 English support fields on distinct language peers); include them in trusted targeted post-materialization tests. On changed base re-read values, dedup and regenerate hashes. Only approved F receiver can materialize and run trusted typed tests, deterministic full content build, audit, history and targeted runtime checks. Exact normal PR requires owner approval."
+  },
+  "review": {
+    "exactSourceFiles": 4,
+    "verifiedCurrentBlobHashes": 4,
+    "rawCatalogEntries": 16321,
+    "rawCatalogShards": 18,
+    "rawConceptAndVariantSupportPeers": 206,
+    "exactCurrentRows": 20,
+    "exactDirectChanges": 2,
+    "retainedDirect": 18,
+    "retainedVague": 20,
+    "verifiedSuccessorSignatures": 2,
+    "exactMirrorFields": 2,
+    "gameplayLevels": {
+      "easy": 8,
+      "medium": 5,
+      "hard": 7
+    },
+    "fullBuild": false,
+    "localScope": "Verified current sources and SHA256, exact historical field delta, previous values, 20 signed comparisons and gameplay levels, retained answers, category, vague cues, no whole-answer leak. Initial local identity assertion corrected to account for explicit HIGHBUSH BLUEBERRY replacementDisplayWord; corrected assertion passed without content edits. Actual main applyCorrections on 206 current raw peers with variant support closure yields 11 exact projected runtime fields, not native translation edits. No current full build or browser/device test.",
+    "proofSource": [
+      {
+        "path": "scripts/review-existing-content.cjs",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      {
+        "path": "scripts/audit-existing-content.cjs",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13"
+      },
+      {
+        "path": "scripts/build-content.cjs",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+      },
+      {
+        "path": "src/content/exercises.ts",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      {
+        "path": "content/source/existing-review-decisions.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+      },
+      {
+        "path": "src/content/word-levels.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      },
+      {
+        "path": "src/utils/wordLevels.ts",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+      }
+    ],
+    "catalogSource": [
+      {
+        "path": "src/content/catalog/entries-00.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      },
+      {
+        "path": "src/content/catalog/entries-01.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      {
+        "path": "src/content/catalog/entries-02.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe"
+      },
+      {
+        "path": "src/content/catalog/entries-03.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd"
+      },
+      {
+        "path": "src/content/catalog/entries-04.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+      },
+      {
+        "path": "src/content/catalog/entries-05.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+      },
+      {
+        "path": "src/content/catalog/entries-06.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      {
+        "path": "src/content/catalog/entries-07.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4"
+      },
+      {
+        "path": "src/content/catalog/entries-08.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "6eb51809d87362306b584d2cd2d90900297c9340"
+      },
+      {
+        "path": "src/content/catalog/entries-09.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      {
+        "path": "src/content/catalog/entries-10.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "eebe68d04fd94dbf109545846b6c536a8d66cf7f"
+      },
+      {
+        "path": "src/content/catalog/entries-11.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "b1787e4cf91c98dfc4791727bee9271216e7f608"
+      },
+      {
+        "path": "src/content/catalog/entries-12.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7"
+      },
+      {
+        "path": "src/content/catalog/entries-13.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "73db9aeae2c18e6eaca41c6e1ff56f43b3605410"
+      },
+      {
+        "path": "src/content/catalog/entries-14.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "208c45d046da3de39c2f71d26b4f5b4ed15255d5"
+      },
+      {
+        "path": "src/content/catalog/entries-15.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58"
+      },
+      {
+        "path": "src/content/catalog/entries-16.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      {
+        "path": "src/content/catalog/entries-17.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8"
+      },
+      {
+        "path": "src/content/catalog/meta.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "f11b6c3feb18faac8e1392b3d5c3089d3d8d87ed"
+      }
+    ],
+    "signatureEvidence": [
+      {
+        "entryId": "legacy.en.0582",
+        "previousSignature": "ba599d1ca5ef80481f1995ce6820a876109c2a1d352f754aa453888a6964b55e",
+        "nextSignature": "ba599d1ca5ef80481f1995ce6820a876109c2a1d352f754aa453888a6964b55e",
+        "retained": true,
+        "level": "easy",
+        "legacyDifficulty": "easy"
+      },
+      {
+        "entryId": "legacy.en.0583",
+        "previousSignature": "5a0577f572d73f8b10a36fa117d596392c04881a461d7ab67bd8b93146d601fa",
+        "nextSignature": "5a0577f572d73f8b10a36fa117d596392c04881a461d7ab67bd8b93146d601fa",
+        "retained": true,
+        "level": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0584",
+        "previousSignature": "ed6de0e6ecefe7cf3646cf42509a545df8df7d27687a16d92709328212cc7243",
+        "nextSignature": "ed6de0e6ecefe7cf3646cf42509a545df8df7d27687a16d92709328212cc7243",
+        "retained": true,
+        "level": "easy",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0585",
+        "previousSignature": "00d4a1c3b42a70d50173fc7c03c6b181a59078f76f7f41e168ec00b24956684b",
+        "nextSignature": "00d4a1c3b42a70d50173fc7c03c6b181a59078f76f7f41e168ec00b24956684b",
+        "retained": true,
+        "level": "easy",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0586",
+        "previousSignature": "e69c5fddc2ce2d71c184eaa4dad6fdd1254b5182d50e2e58fddf0e1890661601",
+        "nextSignature": "e69c5fddc2ce2d71c184eaa4dad6fdd1254b5182d50e2e58fddf0e1890661601",
+        "retained": true,
+        "level": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0587",
+        "previousSignature": "d79afe4051841847f8ad868da34edc751e79694a8b656ba148dd0279c14a2079",
+        "nextSignature": "d79afe4051841847f8ad868da34edc751e79694a8b656ba148dd0279c14a2079",
+        "retained": true,
+        "level": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0588",
+        "previousSignature": "8a0edd3e4bffb09484857bfa38bdf8ec0297f6440d04e6349095a8dc13870854",
+        "nextSignature": "8a0edd3e4bffb09484857bfa38bdf8ec0297f6440d04e6349095a8dc13870854",
+        "retained": true,
+        "level": "easy",
+        "legacyDifficulty": "easy"
+      },
+      {
+        "entryId": "legacy.en.0589",
+        "previousSignature": "5a2d257fffa0dc92b95835d74f0c2c6c3b1226b7f3beb55a7afcf24f698b5c6e",
+        "nextSignature": "5a2d257fffa0dc92b95835d74f0c2c6c3b1226b7f3beb55a7afcf24f698b5c6e",
+        "retained": true,
+        "level": "medium",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0590",
+        "previousSignature": "6b19eb522c9d0f9676e651cec3beba1323ce36b0a813d522981caa52ca4bc75b",
+        "nextSignature": "6b19eb522c9d0f9676e651cec3beba1323ce36b0a813d522981caa52ca4bc75b",
+        "retained": true,
+        "level": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0591",
+        "previousSignature": "79281b482efcbada948ca84b4d4a1f84bf727a68e63c427f251461c728728a67",
+        "nextSignature": "79281b482efcbada948ca84b4d4a1f84bf727a68e63c427f251461c728728a67",
+        "retained": true,
+        "level": "medium",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0592",
+        "previousSignature": "47b4433328bf1af7e2136a787c36453749edf23c9ef5c0a4e0d5fe451dca112c",
+        "nextSignature": "47b4433328bf1af7e2136a787c36453749edf23c9ef5c0a4e0d5fe451dca112c",
+        "retained": true,
+        "level": "easy",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0593",
+        "previousSignature": "58cff09e654b1dbdfe65c64c18c6ab5307abd471553daf9d522ac75516e423a5",
+        "nextSignature": "58cff09e654b1dbdfe65c64c18c6ab5307abd471553daf9d522ac75516e423a5",
+        "retained": true,
+        "level": "medium",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0594",
+        "previousSignature": "c7f6fb925a21d499f0fc182e5610f73683ac9539d57dc5687de1147b35a6217f",
+        "nextSignature": "c7f6fb925a21d499f0fc182e5610f73683ac9539d57dc5687de1147b35a6217f",
+        "retained": true,
+        "level": "easy",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0595",
+        "previousSignature": "afdfea71e58ad623cc6794a579a1747b3a4ac0d20eefdca044845cc0f5bc1794",
+        "nextSignature": "afdfea71e58ad623cc6794a579a1747b3a4ac0d20eefdca044845cc0f5bc1794",
+        "retained": true,
+        "level": "medium",
+        "legacyDifficulty": "easy"
+      },
+      {
+        "entryId": "legacy.en.0596",
+        "previousSignature": "504c53b48697c38bf95822b30beab9edb5107a383569bbd6a6bfef9fb7d6b4c5",
+        "nextSignature": "504c53b48697c38bf95822b30beab9edb5107a383569bbd6a6bfef9fb7d6b4c5",
+        "retained": true,
+        "level": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0597",
+        "previousSignature": "4130a62072d25dcd09cee922119860de4342455a76e076639a148e0beffde8bd",
+        "nextSignature": "4130a62072d25dcd09cee922119860de4342455a76e076639a148e0beffde8bd",
+        "retained": true,
+        "level": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0598",
+        "previousSignature": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+        "nextSignature": "4e551201f3010fd4d290230649bfee164eb573cce445f38c3b50cfad223e13f4",
+        "retained": false,
+        "level": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0599",
+        "previousSignature": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+        "nextSignature": "e6fb03290bc096333cb613f5206fed055aec0bb26358f43a23a0199de3858830",
+        "retained": false,
+        "level": "medium",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.en.0600",
+        "previousSignature": "10bd73a6d0b8c187fea2848282b5fce4749e67f316dd2272531263e311b0870a",
+        "nextSignature": "10bd73a6d0b8c187fea2848282b5fce4749e67f316dd2272531263e311b0870a",
+        "retained": true,
+        "level": "easy",
+        "legacyDifficulty": "easy"
+      },
+      {
+        "entryId": "legacy.en.0601",
+        "previousSignature": "a164a7d559c1b9230f3184076e84c100db4306d70eaf58e53b84a3b0ed67963d",
+        "nextSignature": "a164a7d559c1b9230f3184076e84c100db4306d70eaf58e53b84a3b0ed67963d",
+        "retained": true,
+        "level": "easy",
+        "legacyDifficulty": "easy"
+      }
+    ],
+    "projectedRuntimeFields": [
+      {
+        "entryId": "legacy.en.0598",
+        "field": "hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "legacy.en.0599",
+        "field": "hint",
+        "previous": "Water falling from a cliff",
+        "next": "A place where a river or stream flows over a steep edge or cliff."
+      },
+      {
+        "entryId": "legacy.sr.0596",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "extension.fr.en.0598",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.extra.thunderstorm.sv",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.de",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.es",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.zh-Hans",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.ja",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.ko",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.extra.thunderstorm.fi",
+        "field": "hintTranslations.en.hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      }
+    ],
+    "otherMirrorCheck": [
+      {
+        "path": "content/source/shared-home.psv",
+        "blob": "e8ea5ce29fac50ff131f1755ec6f066e782fc287",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/nb-da-clue-repairs.json",
+        "blob": "7adafd756c8820ff5b13a277d7c3f9b03c05bcd3",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/shared-next-topics.psv",
+        "blob": "82295d7c7621320ec42f0d9683c2aa41761e94bb",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/shared-next-peer-map.json",
+        "blob": "83a834c5536ccf7df91c1555579750651448d0d7",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/danish-75.json",
+        "blob": "dae594e17ad3325369edeec5c2672298f5270133",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/danish-76.json",
+        "blob": "f9b4924bf71c1add6404ac564fc76e3782eee035",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/danish-162.json",
+        "blob": "2f9bce03224ba20bdb370b5b64b40ec8544c4caf",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/finnish-vocabulary-clues-18-review.json",
+        "blob": "29cb1aa384a4d7387bc7427a086c5c87455dba94",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/finnish-vocabulary-clues-20-review.json",
+        "blob": "53bbeee0f5491339f2e055c560d60bfdf8a94ba8",
+        "matchingPrevious": [],
+        "matchingNext": []
+      },
+      {
+        "path": "content/source/finnish-french-semantic-links-01.json",
+        "blob": "4ccb8514e861fe495d3550b00878ae763a8ab9b9",
+        "matchingPrevious": [],
+        "matchingNext": []
+      }
+    ],
+    "dedup": {
+      "openPRMetadataScreened": 398,
+      "nonDependabotPRFileLists": 371,
+      "pathsRead": 3575,
+      "relevantFileRecords": 219,
+      "relevantUniqueBlobsRead": 148,
+      "readErrors": 0,
+      "matchingSourceCandidatePRConflicts": [],
+      "enSvClueNamedDraftsRead": 44,
+      "sharedClueOrEnSvSharedVocabularyRefs": 0,
+      "exactDesiredTripleInOtherCategorizedDrafts": 0,
+      "exactDesiredInScannedCandidateBlobs": 0,
+      "stackedHistoricalDescendants": [
+        {
+          "ref": "work/qa-auto-clues-en-31-20261218",
+          "blob": "a090a5914f636f669c1901e1126035792e704c1f"
+        },
+        {
+          "ref": "work/qa-auto-clues-en-32-20261218",
+          "blob": "73ece51fe0dc226d6cf39d4d55ffee5f1c02ae35"
+        },
+        {
+          "ref": "work/qa-auto-clues-en-33-20261218",
+          "blob": "b2b8e9ce3d6f4072fa6ac1db387dbd7692fb9a0e"
+        }
+      ],
+      "pilotB23": {
+        "ref": "drafts/clues/en/clue-en-clothing-23-20261222",
+        "currentValuesMatchAllPrevious": true,
+        "entries": [
+          {
+            "id": "legacy.en.0509",
+            "field": "hint",
+            "current": "Finer jacket over a shirt",
+            "previous": "Finer jacket over a shirt",
+            "next": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers."
+          },
+          {
+            "id": "legacy.en.0510",
+            "field": "hint",
+            "current": "Sleeveless garment over a shirt",
+            "previous": "Sleeveless garment over a shirt",
+            "next": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket."
+          },
+          {
+            "id": "legacy.en.0511",
+            "field": "hint",
+            "current": "Open shoes for summer.",
+            "previous": "Open shoes for summer.",
+            "next": "Open shoes held on the feet by straps, often worn in warm weather."
+          },
+          {
+            "id": "legacy.en.0515",
+            "field": "hint",
+            "current": "Soft garment worn at home after shower",
+            "previous": "Soft garment worn at home after shower",
+            "next": "A loose, soft garment tied with a belt and often worn after a bath or shower."
+          }
+        ],
+        "disposition": "already durable, no duplicated work"
+      },
+      "limitation": "No current complete built bank or live/device verification; exact raw catalog and targeted projection only.",
+      "finalReservationAndCandidateRecheck": {
+        "openPRHeadsAndBasesUnchanged": 398,
+        "clueDraftRefsUnchanged": 44,
+        "mainUnchanged": true,
+        "latestOwnerDecision": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7971323509",
+        "centralAcknowledgment": "https://github.com/JGrunander/blomkampen/issues/794#issuecomment-7971345150"
+      }
+    },
+    "actualNewWords": 0,
+    "actualNewAuthoredTexts": 0,
+    "recoveredDirect": 2,
+    "reconciledOriginalRows": 20,
+    "gitHubQA": "not started",
+    "live": "not verified"
+  },
+  "dependencies": {
+    "receiver": "F clues policy and real verified receiver after preceding gates per #794; #796 B1 merged advisory only, pilot A not yet verified, no activation",
+    "media": {
+      "image": "not required for this clue-only change; raw target entries have no requiredMediaId",
+      "azure": "no new media request/synthesis; existing playback and updated speech to be tested after integration; no audio acceptance or reuse claimed",
+      "effect": "not required",
+      "design": "not required"
+    },
+    "approval": "none; exact normal PR owner approval only",
+    "cost": "0 SEK",
+    "release": "no active PR or QA; no #793, no queue write, no main merge",
+    "policy": "https://github.com/JGrunander/blomkampen/issues/794",
+    "rotationDecision": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7971323509",
+    "mediaDecision": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7970897784",
+    "legacyP4": [
+      "https://github.com/JGrunander/blomkampen/issues/756#issuecomment-7823137872",
+      "https://github.com/JGrunander/blomkampen/issues/756#issuecomment-7827025523"
+    ]
+  },
+  "historyCheckpoint": {
+    "id": "englishLaunchMixedClues20261218",
+    "original": [
+      {
+        "id": "englishLaunchMixedClues20261218",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-18T01:26:24.000Z",
+        "complete": false,
+        "baseCommit": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+        "source": "content/source/existing-review/en.json samt synkroniserade engelska betydelsekopior i content/source/danish-28.json och content/source/norwegian-bokmal-51.json",
+        "newEntries": 0,
+        "reviewedPairs": 20,
+        "publishedEnglishEntries": 1757,
+        "stage": "branch-candidate-handoff",
+        "scope": "Tjugo engelska poster från GARAGE till BATHTUB granskades individuellt. THUNDERSTORM och WATERFALL fick fullständiga, barnvänliga direkta ledtrådar. Arton redan tydliga direkta ledtrådar och samtliga tjugo separata vaga ledtrådar behölls. HIGHBUSH BLUEBERRY behölls uttryckligen som den avgränsade odlade arten, inte blåbär i allmänhet. BATHTUB behölls eftersom en separat finsk stödvariant behöver ett eget flerspråkigt sakblock. Inga nya ord, nivåer eller Språkleksbanker.",
+        "next": "Central :00/Actions avgör integration och livekvitto. :16 fortsätter nästa deduplicerade engelska block från legacy.en.0602 utan att flytta den ordinarie isländska språkordningen."
+      },
+      {
+        "id": "englishLaunchMixedClues20261218",
+        "label": "Stora arbetslistan – xx:16",
+        "date": "2026-12-18T01:26:24.000Z",
+        "baseCommit": "dcdb08f8777edd8e4ee5fa8d2ed151682fa8ff49",
+        "complete": false,
+        "newEntries": 0,
+        "reviewedPairs": 20,
+        "publishedEnglishEntries": 1757,
+        "source": "content/source/existing-review/en.json samt synkroniserade engelska betydelsekopior i content/source/danish-28.json och content/source/norwegian-bokmal-51.json",
+        "scope": "Tjugo engelska poster från GARAGE till BATHTUB granskades individuellt. Två direkta ledtrådar ändrades, arton redan tydliga direkta ledtrådar behölls och samtliga tjugo vaga ledtrådar behölls. HIGHBUSH BLUEBERRY behölls uttryckligen avgränsad. BATHTUB:s föreslagna ändring isolerades eftersom finskt variantstöd kräver ett eget sakblock.",
+        "verification": {
+          "contentBuild": true,
+          "actualBrowser": false,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "main": false,
+          "cloudflare": false
+        },
+        "next": "Överlämna exakt gren/head/manifest till central :00/Actions och fortsätt därefter nästa deduplicerade engelska block från legacy.en.0602."
+      }
+    ],
+    "overviewOriginal": {
+      "id": "englishLaunchMixedClues20261218",
+      "label": "Stora arbetslistan – xx:16",
+      "date": "2026-12-18T01:26:24.000Z",
+      "language": "en",
+      "workstream": "clue-repair",
+      "outcome": "Tjugo engelska poster granskades och två svaga direkta ledtrådar ersattes i en isolerad kandidat.",
+      "newEntries": 0,
+      "reviewedPairs": 20,
+      "publishedEntries": 1757,
+      "summary": "THUNDERSTORM och WATERFALL fick fullständiga, tydligare barnvänliga direkta definitioner. Arton redan tydliga direkta ledtrådar och samtliga tjugo separata vaga ledtrådar behölls. HIGHBUSH BLUEBERRY behölls uttryckligen som odlad art. BATHTUB behölls i detta paket eftersom en separat finsk stödvariant kräver ett eget flerspråkigt sakblock. Synkroniserade engelska betydelsekopior följer samma text. Inga nya ord, nivåer eller Språkleksbanker tillkom; den publiceringsbyggda banken har uppmätt 1 757 engelska poster.",
+      "remaining": "Central :00/Actions avgör integration, main och livekvitto. :16 fortsätter nästa deduplicerade engelska block från legacy.en.0602; isländska förblir aktuell ordinarie språkordning."
+    },
+    "originalRef": "4727a59ce6ce46b85514a41f7460fd0421f219f8",
+    "mainHasCheckpoint": false,
+    "originalHistoryFiles": [
+      {
+        "path": "docs/content-review/current-workstream.json",
+        "blob": "89fd7507b80a1d15db620c9c605f94da0e3da157"
+      },
+      {
+        "path": "docs/content-review/overview-runs.json",
+        "blob": "d5a4aa94fe23f6900025090cd045538c42528b8e"
+      }
+    ],
+    "currentHistoryFiles": [
+      {
+        "path": "docs/content-review/current-workstream.json",
+        "blob": "733299b1c51721fcf7a239947bbd24a0606ddd9b"
+      },
+      {
+        "path": "docs/content-review/overview-runs.json",
+        "blob": "d02cc32c81c9ce099642556fbb8f7ea7b6a8fbc1"
+      }
+    ],
+    "historicalEvidenceOnly": {
+      "historicalContentBuildPublished": 19520,
+      "historicalEnglishPublished": 1757,
+      "historicalWorkstreamLookups": 149107,
+      "historicalHistoryRows": 367,
+      "historicalHistoryTests": "19/19",
+      "historicalCommitActivity": "4/4",
+      "historicalCatalogueTests": "7/7",
+      "historicalLevelEditorialTests": "2/2",
+      "notCurrentQA": true
+    },
+    "current": "Recovered and source-prepared, not integration. Do not edit history/runtime during A–E; receiver records verified checkpoint on approved materialized delta, no duplicate review/live credit."
+  },
+  "next": {
+    "odd": {
+      "entryId": "legacy.en.0602",
+      "word": "STROLLER",
+      "note": "Next B31: fresh main/ref/reservation, reconcile historical compatible material before further sv/en editorial completion.",
+      "historicalRef": "work/qa-auto-clues-en-31-20261218",
+      "historicalHead": "3352887f7c53feb9d82d86498223621c05d5ac51"
+    },
+    "even": {
+      "entryId": "legacy.en.0602",
+      "word": "STROLLER",
+      "note": "If not handled during odd pass, recover B31; otherwise next earliest independent existing sv/en package before other languages. No new authorship per owner 7971323509.",
+      "historicalHead": "3352887f7c53feb9d82d86498223621c05d5ac51"
+    },
+    "deferredOrdinary": {
+      "entryId": "is.ordinary.324.01",
+      "word": "SÆNG",
+      "note": "New-production checkpoint deferred by latest even recovery-only order.",
+      "checkpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7968287908"
+    },
+    "remainingByCategoryLanguage": "ej mätt"
+  }
+}
