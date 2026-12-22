@@ -69,5 +69,132 @@
   ],
   "dedup": [
     "Same two CSS hunks in corrected #759 candidate 8c4862b4b426e255cd01ae39ff0fd587581c7a9e; never publish both as duplicate. Do not copy entire historical #652 CSS or ThreeStepSign file; current main has newer zoom/crop."
-  ]
+  ],
+  "residual649_20261222": {
+    "id": "A25/#649",
+    "status": "conditional-source-delta-prepared-not-runtime",
+    "activationApproved": false,
+    "source": {
+      "pr": 649,
+      "ref": "2591e6a9a54140cce288182804f59a3e49f5981c",
+      "base": "b9c71b454b53440b6824aa510a9959cdb81927e7",
+      "blob": "4daf67a49a16d7fe57a4bb4cb48f3d55368c9e69",
+      "replaces": 639
+    },
+    "checked": [
+      {
+        "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+        "blob": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+        "path": "src/index.css"
+      },
+      {
+        "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+        "blob": "0b52b032115ade7b4bf9b68b2b34371a4b093d56",
+        "path": "src/index.css"
+      },
+      {
+        "ref": "2591e6a9a54140cce288182804f59a3e49f5981c",
+        "blob": "4daf67a49a16d7fe57a4bb4cb48f3d55368c9e69",
+        "path": "src/index.css"
+      },
+      {
+        "ref": "c60f9c6d727396b58065e487e198ab9d28639d79",
+        "blob": "06ca0da874118ec4256844b9e22b6f7a8893a1b3",
+        "path": "src/index.css"
+      }
+    ],
+    "changes": [
+      {
+        "entryId": "A25/#649",
+        "field": "portrait-flower-default",
+        "operation": "replace",
+        "previous": "  .word-game-shell[data-game-mode=\"word\"][data-size-mode=\"auto\"] .text-word-layout .flower-row.flower-row {\n    --portrait-flower-scale: .5;\n    min-height: 0;\n    padding-block: .375rem;\n  }",
+        "next": "  .word-game-shell[data-game-mode=\"word\"][data-size-mode=\"auto\"] .text-word-layout .flower-row.flower-row {\n    --portrait-flower-scale: .46;\n    min-height: 0;\n    padding-block: .125rem;\n  }"
+      },
+      {
+        "entryId": "A25/#649",
+        "field": "portrait-flower-maxheight-245",
+        "operation": "replace",
+        "previous": "  @container portrait-word-upper (max-height: 245px) {\n    .word-game-shell[data-game-mode=\"word\"][data-size-mode=\"auto\"] .text-word-layout .flower-row.flower-row {\n      --portrait-flower-scale: .42;\n    }\n  }",
+        "next": "  @container portrait-word-upper (max-height: 245px) {\n    .word-game-shell[data-game-mode=\"word\"][data-size-mode=\"auto\"] .text-word-layout .flower-row.flower-row {\n      --portrait-flower-scale: .43;\n    }\n  }"
+      },
+      {
+        "entryId": "A25/#649",
+        "field": "portrait-flower-maxheight-190",
+        "operation": "replace",
+        "previous": "  @container portrait-word-upper (max-height: 190px) {\n    .word-game-shell[data-game-mode=\"word\"][data-size-mode=\"auto\"] .text-word-layout .flower-row.flower-row {\n      --portrait-flower-scale: .35;\n    }\n  }",
+        "next": "  @container portrait-word-upper (max-height: 190px) {\n    .word-game-shell[data-game-mode=\"word\"][data-size-mode=\"auto\"] .text-word-layout .flower-row.flower-row {\n      --portrait-flower-scale: .39;\n    }\n  }"
+      }
+    ],
+    "dedup": "Keyboard sizing and controls padding already in exact #652 and #759 candidate; do not repeat or merge #639/#649 separately. Row gap zero already in main; leave historical menu margin change out because current title/menu placement is newer and visual need unmeasured.",
+    "condition": "Only for main word-mode portrait auto-fit, coordinate existing A10/#652/#759 and A29; apply exactly once only if measured browser layout warrants it and owner accepts exact normal PR. No effect on Språklekar, manual zoom, signs, or latest header rules. Not a new design order.",
+    "verification": {
+      "method": "exact unique prior/next string checks against four Git blobs",
+      "assertions": [
+        {
+          "field": "portrait-flower-default",
+          "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-default",
+          "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-default",
+          "ref": "c60f9c6d727396b58065e487e198ab9d28639d79",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-default",
+          "ref": "2591e6a9a54140cce288182804f59a3e49f5981c",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-maxheight-245",
+          "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-maxheight-245",
+          "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-maxheight-245",
+          "ref": "c60f9c6d727396b58065e487e198ab9d28639d79",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-maxheight-245",
+          "ref": "2591e6a9a54140cce288182804f59a3e49f5981c",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-maxheight-190",
+          "ref": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-maxheight-190",
+          "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-maxheight-190",
+          "ref": "c60f9c6d727396b58065e487e198ab9d28639d79",
+          "ok": true
+        },
+        {
+          "field": "portrait-flower-maxheight-190",
+          "ref": "2591e6a9a54140cce288182804f59a3e49f5981c",
+          "ok": true
+        }
+      ],
+      "passed": 12,
+      "executedBrowser": false
+    },
+    "next": "Copilot after #794 gates: normal code PR, measure 320x568,390x844,430x932 normal/fullscreen, short upper container 190/245px, sv/en main/Dela; preserve bottom keyboard, fully visible flower and hint, header and manual zoom. If not needed retain hold; no additional PR now."
+  }
 }
