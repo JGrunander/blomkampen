@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-CLOTHING-22-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-22"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721",
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812518107"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-22-20261217",
+      "head": "4a45c4503d8164c52222935a7bd97240730ead1a",
+      "base": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+      "path": "content/source/existing-review/en.json",
+      "blob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
+      "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-12.json",
+          "blob": "9beadf9a4211c018f726a5af91779d69c3f2eacc",
+          "baseRef": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "content/source/danish-14.json",
+          "blob": "24b5078f990556f4fe3b5f93591db7d9a137faaa",
+          "baseRef": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
+          "baseRef": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+          "verification": "753 unique original source rows compared; only four direct clue fields changed"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "0dcd316d49a40a5085574bd61f570693ed488ab4",
+          "baseRef": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "blob": "141b539c3f1c8622cb198a1d17d796350433b999",
+          "baseRef": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and successor/history validation pending; not approved for replay"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "blob": "d9024d4025767a4fc8549acbbdf4ed5ab6a2df65",
+          "baseRef": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+          "verification": "Original base/head read and JSON parsed; exact semantic delta and successor/history validation pending; not approved for replay"
+        }
+      ],
+      "originalTree": "af0a57b51cd6ff36085950c44ab832ddf73f525a",
+      "afterSignatures": [
+        "5dfe6f865234540aee84239f4054af66d68f92379212affff115695faad08293",
+        "c866e259be6118be83ac88dc9a4db77cabf90a6724ef10a4bc27e2b8f912a8ea",
+        "c5512b63b3a35751ff81be0e672ed47f87c6264a914ca86f47b3566982e54fb1",
+        "d64f94a563349916037c2244f1828afb88dc69155d1b60c03e45fdbeb5b88324"
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0500:direct",
+    "legacy.en.0501:direct",
+    "legacy.en.0503:direct",
+    "legacy.en.0507:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 and exact owner approval",
+    "original predecessor MAIN-CLUES-EN-20261217-21; reconcile five companion files and successor signatures/history against fresh main; no ancestor replay",
+    "global semantic/reservation dedup and full QA through central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "359 history rows / 134 sound-play rows; 19/19 history; 7/7 catalog tests; historical, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 6,
+    "liveVerified": false,
+    "dedupScope": "19 named English manifests checked without exact entry-ID overlap; 1275 returned #731 comments checked; only original reservation and original handoff; global semantic and #118 dedup pending",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0500:direct",
+      "entryId": "legacy.en.0500",
+      "conceptId": "subject.clothing.scarf",
+      "displayWord": "SCARF",
+      "acceptedAnswers": [
+        "SCARF"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Wrapped around the neck for warmth.",
+      "next": "A long piece of cloth worn around the neck to keep warm.",
+      "counterpartBefore": "Before a winter walk, a long soft strip rests below the chin.",
+      "counterpartAfter": "Before a winter walk, a long soft strip rests below the chin.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-22-20261217",
+        "head": "4a45c4503d8164c52222935a7bd97240730ead1a",
+        "base": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+        "path": "content/source/existing-review/en.json",
+        "blob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
+        "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0501:direct",
+      "entryId": "legacy.en.0501",
+      "conceptId": "subject.clothing.cap",
+      "displayWord": "CAP",
+      "acceptedAnswers": [
+        "CAP"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Protection from the sun on head.",
+      "next": "A soft hat with a brim at the front, often worn to shade the eyes from the sun.",
+      "counterpartBefore": "When the sun dazzles, the player tips the front brim farther down.",
+      "counterpartAfter": "When the sun dazzles, the player tips the front brim farther down.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-22-20261217",
+        "head": "4a45c4503d8164c52222935a7bd97240730ead1a",
+        "base": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+        "path": "content/source/existing-review/en.json",
+        "blob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
+        "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0503:direct",
+      "entryId": "legacy.en.0503",
+      "conceptId": "subject.clothing.pajamas",
+      "displayWord": "PAJAMAS",
+      "acceptedAnswers": [
+        "PAJAMAS"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Clothes you sleep in",
+      "next": "Soft clothes worn in bed or while getting ready to sleep.",
+      "counterpartBefore": "After brushing teeth at bedtime, daytime clothes give way to a soft night-time change.",
+      "counterpartAfter": "After brushing teeth at bedtime, daytime clothes give way to a soft night-time change.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-22-20261217",
+        "head": "4a45c4503d8164c52222935a7bd97240730ead1a",
+        "base": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+        "path": "content/source/existing-review/en.json",
+        "blob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
+        "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0507:direct",
+      "entryId": "legacy.en.0507",
+      "conceptId": "subject.clothing.necktie",
+      "displayWord": "NECKTIE",
+      "acceptedAnswers": [
+        "NECKTIE"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Tied around the neck with a suit",
+      "next": "A long strip of cloth tied in a knot below the collar, often worn with a suit.",
+      "counterpartBefore": "In front of the mirror, the guest adjusts a cloth knot below the collar.",
+      "counterpartAfter": "In front of the mirror, the guest adjusts a cloth knot below the collar.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-22-20261217",
+        "head": "4a45c4503d8164c52222935a7bd97240730ead1a",
+        "base": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+        "path": "content/source/existing-review/en.json",
+        "blob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
+        "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    }
+  ]
+}
