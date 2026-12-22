@@ -61,15 +61,19 @@ test('accepts two distinct text-only packages with the same unchanged policy', (
   assert.notDeepEqual(packageA, packageB);
 });
 
-test('keeps the bootstrapped strings byte-for-byte equal to the original component text', () => {
-  const original = require('node:child_process').execFileSync(
+test('keeps the post-bootstrap component wired to the exact text keys', () => {
+  const mainComponent = require('node:child_process').execFileSync(
     'git',
-    ['show', '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23:src/components/ShareCategories.tsx'],
+    ['show', '926a941c5dca7e6db64e20cd5622f6227baf073b:src/components/ShareCategories.tsx'],
     {cwd: path.resolve(__dirname, '..'), encoding: 'utf8'},
   );
   for (const [key, texts] of Object.entries(base.texts)) {
     for (const [language, value] of Object.entries(texts)) {
-      assert.ok(original.includes(value), `${key}.${language} should remain unchanged`);
+      assert.ok(
+        mainComponent.includes(`shareCategoryCopy.texts.${key}.${language}`),
+        `${key}.${language} should remain wired in the main component`,
+      );
+      assert.equal(typeof value, 'string');
     }
   }
 });
@@ -79,6 +83,10 @@ for (const [label, invalid] of [
   ['URL', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'https://example.com')],
   ['email address', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'help@example.com')],
   ['domain address', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'visit example.com now')],
+  ['password prompt', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'Ange ditt lösenord')],
+  ['password word', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'Password required')],
+  ['secret prompt', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'Write the secret here')],
+  ['token prompt', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'Enter your access token')],
   ['markup', textPackageA.replace('Tillåt ändring av svårighetsgrad', '<script>alert(1)</script>')],
   ['code braces', textPackageA.replace('Tillåt ändring av svårighetsgrad', '{window.location}')],
   ['script expression', textPackageA.replace('Tillåt ändring av svårighetsgrad', 'alert(1)')],
@@ -137,7 +145,7 @@ test('rejects missing, duplicate and extra diff entries', () => {
 
 test('rejects stale exact refs and non-ancestor base', () => {
   const root = path.resolve(__dirname, '..');
-  const baseSha = '7fafd11270142c790cbd1cd1bc2ba3e56b4dac23';
+  const baseSha = '926a941c5dca7e6db64e20cd5622f6227baf073b';
   const headSha = require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD'], {
     cwd: root,
     encoding: 'utf8',

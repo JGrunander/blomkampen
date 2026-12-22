@@ -38,6 +38,8 @@ function validatePlainText(value, label) {
       /[\w.+-]+@[\w.-]+\.[a-z]{2,}/iu.test(value) ||
       /\b(?:\d{1,3}\.){3}\d{1,3}\b/u.test(value) ||
       /\b(?:localhost|127\.0\.0\.1)(?::\d+)?\b/iu.test(value) ||
+      /\b(?:lösenord|password|passphrase|secret|api[-\s]?key|access[-\s]?token|credential|hemlighet)\b/iu.test(value) ||
+      /\b(?:ange|skriv|mata|inmatning av)\b.{0,20}\b(?:lösenord|password|passphrase|secret|hemlighet|token)\b/iu.test(value) ||
       /(?:^|\s)[\p{L}\d-]+(?:\.[\p{L}\d-]+)+(?:\/\S*)?(?=$|[\s,!?])/iu.test(value)) {
     fail(`${label} must be bounded plain display text`);
   }

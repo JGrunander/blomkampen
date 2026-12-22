@@ -355,11 +355,10 @@ async function runRoute(browser, preview, route, language, baseData, candidateDa
       const before = baseData.texts[key][language];
       const after = candidateData.texts[key][language];
       await assertVisibleValue(baseDialog, key, before, language, 'base');
-      if (before !== after) {
-        if (changes.some(item => item.key === key && item.language === language &&
-            (item.before !== before || item.after !== after))) {
-          throw new Error(`unbound base text delta for ${key}.${language}`);
-        }
+      const exactDelta = changes.find(item => item.key === key && item.language === language &&
+        item.before === before && item.after === after);
+      if (before !== after && !exactDelta) {
+        throw new Error(`unbound base text delta for ${key}.${language}`);
       }
     }
     await assertShareFunctionality(baseDialog, language, 'base');
@@ -371,7 +370,11 @@ async function runRoute(browser, preview, route, language, baseData, candidateDa
       const after = candidateData.texts[key][language];
       await assertVisibleValue(candidateDialog, key, after, language, 'candidate');
       const changed = changes.some(item => item.key === key && item.language === language);
-      if (changed && before === after) throw new Error(`unbound text delta for ${key}.${language}`);
+      if (changed) {
+        const exactDelta = changes.find(item => item.key === key && item.language === language &&
+          item.before === before && item.after === after);
+        if (!exactDelta) throw new Error(`unbound candidate text delta for ${key}.${language}`);
+      }
     }
     await assertShareFunctionality(candidateDialog, language, 'candidate');
   } finally {
