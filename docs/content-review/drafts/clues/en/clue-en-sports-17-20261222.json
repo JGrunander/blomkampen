@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "CLUE-EN-SPORTS-17-20261222",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "role": ":16",
+  "owner": ":16",
+  "recoveredBy": ":00",
+  "status": "held-for-typed-source-handoff",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+  },
+  "baselineCatalog": [
+    {
+      "path": "src/content/catalog/entries-01.json",
+      "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+    }
+  ],
+  "originalPackages": [
+    "MAIN-CLUES-EN-20261217-17"
+  ],
+  "originalJournal": [
+    "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7804437193"
+  ],
+  "candidateEvidence": [
+    {
+      "ref": "work/qa-auto-clues-en-17-20261217",
+      "head": "9da944665a6c60885749294b4625a478afbfd9d7",
+      "base": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+      "path": "content/source/existing-review/en.json",
+      "blob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+      "previousBlob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+      "originalFileManifest": [
+        {
+          "path": "content/source/danish-22.json",
+          "blob": "fe0e078f20a5e6ff279976cbcadb5b3adbb5cd23",
+          "verification": "Fetched exact original head and JSON parsed; independent byte hash and semantic companion validation pending"
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "blob": "eb7baa35036598cc66f3c2173e03cd6f520e9aee",
+          "verification": "Fetched exact original head and JSON parsed; independent byte hash and semantic companion validation pending"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "blob": "9326b6b095c6d39fc15b0affc6c4cf5d040b4b97",
+          "verification": "Fetched exact original head and JSON parsed; independent byte hash and semantic companion validation pending"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+          "verification": "Full 753-row source comparison: exactly four changed hint fields"
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "blob": "50605321167737e30802b08147653e9ff304ed0f",
+          "verification": "Fetched exact original head and JSON parsed; independent byte hash and semantic companion validation pending"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "d4e48888a67332512346d84a2e511215bb276fde",
+          "verification": "Fetched exact original head and JSON parsed; independent byte hash and semantic companion validation pending"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "blob": "86399239d7ecfe32658efb4634bc1268bdec5f69",
+          "verification": "Fetched exact original head and JSON parsed; independent byte hash and semantic companion validation pending"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "blob": "667bf0069110f612bfe867b91068db92350fe01a",
+          "verification": "Fetched exact original head and JSON parsed; independent byte hash and semantic companion validation pending"
+        }
+      ]
+    }
+  ],
+  "contentIds": [
+    "legacy.en.0473:direct",
+    "legacy.en.0474:direct",
+    "legacy.en.0475:direct",
+    "legacy.en.0477:direct"
+  ],
+  "targetSurfaces": [
+    "/",
+    "/dela/alla-ord",
+    "sv-en shared runtime"
+  ],
+  "dependencies": [
+    "typed source handoff #793 and exact owner approval",
+    "semantic validation of seven companion files and successor signatures against current main",
+    "do not replay historical overview/current-workstream files wholesale",
+    "global semantic/reservation dedup and full QA through central Actions"
+  ],
+  "verification": {
+    "historicalJournalReports": "354 history rows / 134 sound-play rows; 19/19 history; content build; 7/7 catalog tests; historical, not rerun",
+    "exactOriginalChangedFields": 4,
+    "baselineMatches": 4,
+    "originalHeadBlobsFetched": 8,
+    "liveVerified": false,
+    "dedupScope": "14 named English draft manifests read, no exact IDs; 1246 returned #731 and 2500 #118 comments exact-ID searched, only original #731 journal matched; 100 open PR search results and machine queue reviewed; full global semantic dedup pending",
+    "noRuntimeOrHistoryChanges": true
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0473:direct",
+      "entryId": "legacy.en.0473",
+      "conceptId": "legacy.sv.0473",
+      "displayWord": "HORSE RIDING",
+      "acceptedAnswers": [
+        "HORSE RIDING"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Sitting on a horse and steering",
+      "next": "A sport or activity in which a person sits on a horse and guides it.",
+      "counterpartBefore": "A saddle and reins can help the partnership between a person and a horse.",
+      "counterpartAfter": "A saddle and reins can help the partnership between a person and a horse.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-17-20261217",
+        "head": "9da944665a6c60885749294b4625a478afbfd9d7",
+        "base": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+        "path": "content/source/existing-review/en.json",
+        "blob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+        "previousBlob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7804437193"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0474:direct",
+      "entryId": "legacy.en.0474",
+      "conceptId": "shared.extra.baseball",
+      "displayWord": "BASEBALL",
+      "acceptedAnswers": [
+        "BASEBALL"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Hit the ball with a bat and run",
+      "next": "A team sport in which players hit a ball with a bat and run around four bases.",
+      "counterpartBefore": "After a hit, the player tries to round the bases; a glove helps catch the ball.",
+      "counterpartAfter": "After a hit, the player tries to round the bases; a glove helps catch the ball.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-17-20261217",
+        "head": "9da944665a6c60885749294b4625a478afbfd9d7",
+        "base": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+        "path": "content/source/existing-review/en.json",
+        "blob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+        "previousBlob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7804437193"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0475:direct",
+      "entryId": "legacy.en.0475",
+      "conceptId": "legacy.sv.0475",
+      "displayWord": "BOWLING",
+      "acceptedAnswers": [
+        "BOWLING"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Roll heavy ball at pins.",
+      "next": "A game in which players roll a heavy ball down a lane to knock over pins.",
+      "counterpartBefore": "After the roll comes a crash, and the player hopes not a single pin is left standing.",
+      "counterpartAfter": "After the roll comes a crash, and the player hopes not a single pin is left standing.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-17-20261217",
+        "head": "9da944665a6c60885749294b4625a478afbfd9d7",
+        "base": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+        "path": "content/source/existing-review/en.json",
+        "blob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+        "previousBlob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7804437193"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    },
+    {
+      "contentId": "legacy.en.0477:direct",
+      "entryId": "legacy.en.0477",
+      "conceptId": "legacy.sv.0477",
+      "displayWord": "FENCING",
+      "acceptedAnswers": [
+        "FENCING"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-53706f7274"
+      ],
+      "exerciseType": "vocabulary",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Combat with thin swords",
+      "next": "A sport in which two opponents use special swords to try to hit each other safely.",
+      "counterpartBefore": "A protective mask and a slender weapon are used as two opponents try to score touches.",
+      "counterpartAfter": "A protective mask and a slender weapon are used as two opponents try to score touches.",
+      "source": {
+        "ref": "work/qa-auto-clues-en-17-20261217",
+        "head": "9da944665a6c60885749294b4625a478afbfd9d7",
+        "base": "88bd2b49e8db8ec778a48533ac8c0bef5d28b6d7",
+        "path": "content/source/existing-review/en.json",
+        "blob": "f1d12c30e0616eaf2495ccb0557f5c850a4aaae0",
+        "previousBlob": "e7465e45e75d96a7d14bcfd9ae9e8e02446cd30c",
+        "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7804437193"
+      },
+      "status": "held-for-typed-source-handoff",
+      "activationApproved": false
+    }
+  ]
+}
