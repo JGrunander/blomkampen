@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "SOUNDPLAY-SR-ORAL-20261222-1446",
+  "category": "sound-play",
+  "language": "sr",
+  "locale": "sr-RS",
+  "rotation": "Alla språk",
+  "mode": "spraklekar",
+  "exerciseKind": "oddOnset",
+  "owner": ":46",
+  "status": "draft-not-approved",
+  "activationApproved": false,
+  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "contentIds": [
+    "sr-odd-onset-080",
+    "sr-odd-onset-081",
+    "sr-odd-onset-082",
+    "sr-odd-onset-083"
+  ],
+  "source": {
+    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "files": [
+      {
+        "path": "src/content/serbianOralChallenges.ts",
+        "blob": "255b6c1a08f3331645b7aa72a13d530627801155"
+      },
+      {
+        "path": "src/content/soundPlay/sr.json",
+        "blob": "865456f3029b001d6cede7714f2d9846153c9565"
+      },
+      {
+        "path": "src/content/playableSoundRounds.ts",
+        "blob": "0e9bc726055ed372cd884d88304465b395f0d2a8"
+      }
+    ],
+    "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7953415944"
+  },
+  "candidateTargetPaths": [
+    "src/content/serbianOralChallenges.ts"
+  ],
+  "mapping": "Provisional positional IDs. Main has 26 rows. Requires exact prior 027–079 resolution and approved append order; never activate directly.",
+  "entries": [
+    {
+      "runtimeId": "sr-odd-onset-080",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "слон",
+          "свећа",
+          "риба",
+          "s",
+          "r"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "слон",
+          "свећа",
+          "риба"
+        ],
+        "answer": "риба",
+        "answerExplanation": "„слон“ и „свећа“ почињу гласом /s/. „риба“ почиње гласом /r/.",
+        "spokenPrompt": "Слушај речи: слон … свећа … риба. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "слон",
+            "key": "🐘",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "свећа",
+            "key": "🕯",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "риба",
+            "key": "🐟",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: слон … свећа … риба. Која реч почиње другим гласом?",
+          "status": "inventory-only; no synthesis or order",
+          "additionalGate": "Explicit Joakim restart + F audio + private delivery + included quota + license + native approval"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 79,
+        "plannedRuntimeId": "sr-odd-onset-080"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-081",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "банана",
+          "балон",
+          "пас",
+          "b",
+          "p"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "банана",
+          "балон",
+          "пас"
+        ],
+        "answer": "пас",
+        "answerExplanation": "„банана“ и „балон“ почињу гласом /b/. „пас“ почиње гласом /p/.",
+        "spokenPrompt": "Слушај речи: банана … балон … пас. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "банана",
+            "key": "🍌",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "балон",
+            "key": "🎈",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "пас",
+            "key": "🐕",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: банана … балон … пас. Која реч почиње другим гласом?",
+          "status": "inventory-only; no synthesis or order",
+          "additionalGate": "Explicit Joakim restart + F audio + private delivery + included quota + license + native approval"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 80,
+        "plannedRuntimeId": "sr-odd-onset-081"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-082",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "лопата",
+          "лептир",
+          "мачка",
+          "l",
+          "m"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "лопата",
+          "лептир",
+          "мачка"
+        ],
+        "answer": "мачка",
+        "answerExplanation": "„лопата“ и „лептир“ почињу гласом /l/. „мачка“ почиње гласом /m/.",
+        "spokenPrompt": "Слушај речи: лопата … лептир … мачка. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "лопата",
+            "key": "🪏",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "лептир",
+            "key": "🦋",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "мачка",
+            "key": "🐈",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: лопата … лептир … мачка. Која реч почиње другим гласом?",
+          "status": "inventory-only; no synthesis or order",
+          "additionalGate": "Explicit Joakim restart + F audio + private delivery + included quota + license + native approval"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 81,
+        "plannedRuntimeId": "sr-odd-onset-082"
+      },
+      "activationApproved": false
+    },
+    {
+      "runtimeId": "sr-odd-onset-083",
+      "locale": "sr-RS",
+      "exerciseKind": "oddOnset",
+      "before": null,
+      "after": {
+        "sourceRow": [
+          "кофа",
+          "коњ",
+          "сунце",
+          "k",
+          "s"
+        ],
+        "prompt": "Која реч почиње другим гласом?",
+        "options": [
+          "кофа",
+          "коњ",
+          "сунце"
+        ],
+        "answer": "сунце",
+        "answerExplanation": "„кофа“ и „коњ“ почињу гласом /k/. „сунце“ почиње гласом /s/.",
+        "spokenPrompt": "Слушај речи: кофа … коњ … сунце. Која реч почиње другим гласом?"
+      },
+      "media": {
+        "pictureMappings": [
+          {
+            "word": "кофа",
+            "key": "🪣",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "коњ",
+            "key": "🐎",
+            "status": "existing-source-key-not-visual-approved"
+          },
+          {
+            "word": "сунце",
+            "key": "☀️",
+            "status": "existing-source-key-not-visual-approved"
+          }
+        ],
+        "azure": {
+          "locale": "sr-RS",
+          "text": "Слушај речи: кофа … коњ … сунце. Која реч почиње другим гласом?",
+          "status": "inventory-only; no synthesis or order",
+          "additionalGate": "Explicit Joakim restart + F audio + private delivery + included quota + license + native approval"
+        },
+        "elevenLabs": "not-needed",
+        "design": "not-needed"
+      },
+      "target": {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "onsetRows",
+        "indexZeroBased": 82,
+        "plannedRuntimeId": "sr-odd-onset-083"
+      },
+      "activationApproved": false
+    }
+  ],
+  "phonemeMappingDelta": [
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "symbol": "phonemes",
+      "operation": "add",
+      "word": "свећа",
+      "before": null,
+      "after": "s",
+      "activationApproved": false
+    },
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "symbol": "phonemes",
+      "operation": "add",
+      "word": "балон",
+      "before": null,
+      "after": "b",
+      "activationApproved": false
+    },
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "symbol": "phonemes",
+      "operation": "add",
+      "word": "лопата",
+      "before": null,
+      "after": "l",
+      "activationApproved": false
+    },
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "symbol": "phonemes",
+      "operation": "add",
+      "word": "лептир",
+      "before": null,
+      "after": "l",
+      "activationApproved": false
+    },
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "symbol": "phonemes",
+      "operation": "add",
+      "word": "кофа",
+      "before": null,
+      "after": "k",
+      "activationApproved": false
+    }
+  ],
+  "dependencies": [
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-1446",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1446",
+      "head": "ff195f8de0cd142cbe40e76099754302d82cbacc",
+      "blob": "d78ccf311e0d2548b0052c8f6d5205f929c45046",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-1446.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-1646",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1646",
+      "head": "6dc2923f78d9ea3ad475dfac5dca4d8ebcacbc47",
+      "blob": "35f4936a2f1cec44855d5eecb187ced7f2b204f2",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-1646.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-1846",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-1846",
+      "head": "184515f9b3e0527bebb320bb44bf20f29b27b5ed",
+      "blob": "2594cf53de810959055a4f3f0eef58b978619dce",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-1846.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-2046",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2046",
+      "head": "6523b5d68308843d17212c7070f5c1d4d21ae903",
+      "blob": "0ec7f5f36db20cb6dfa4e7734dee2632b3a86e65",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-2046.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261221-2246",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261221-2246",
+      "head": "9a1a3acdc60c0a4912c4b3453a1d8c6dc4536a24",
+      "blob": "eda26fbff74908e86758b265baa2444fd99ee547",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261221-2246.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-0046",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0046",
+      "head": "4a284233dd625d887f0d3249fd74a87591fd0c21",
+      "blob": "ab3f49922d9ea39a4c919bf764c6ce7990d72241",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-0046.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-0246",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0246",
+      "head": "c8d26b298606236654daa473999f02355ff7ce41",
+      "blob": "7c043e02fa68f4de0cf88442918e636480a307e8",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-0246.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-0446",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0446",
+      "head": "6f70cac59a988c2d45e61f1010e1a68bc65b825a",
+      "blob": "b84781b771ace9f2b33f56598592b0977736ddfc",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-0446.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-0646",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0646",
+      "head": "e4d40c70e3ae6bc1fae67da98c6ceb0f1b1cf089",
+      "blob": "5936561d7c8a6d367dfe0a471a712a756cd06450",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-0646.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-0846",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-0846",
+      "head": "f0fb7cc247d768287e07afdfbaefd1f68b18ccab",
+      "blob": "657a1498ea2b36d3709a23f95bb071ab80ef95de",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-0846.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-1046",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-1046",
+      "head": "42e4beaa6318c179689e9a60545fbc876a33ed10",
+      "blob": "703a60dfd979f4d7fd72bfe27c7f8baa806fd20c",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-1046.json",
+      "requiredForRuntimeIdStability": true
+    },
+    {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-1246",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-1246",
+      "head": "f57f4d540f29010f162043dde104ff1d2970c0e5",
+      "blob": "8dd2476e9274647be69c3a6a846b8df3bfef9e5b",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-1246.json",
+      "requiredForRuntimeIdStability": true
+    }
+  ],
+  "relatedPriorIdCorrection": {
+    "source": {
+      "packageId": "SOUNDPLAY-SR-ORAL-20261222-1246",
+      "ref": "drafts/sound-play/sr/soundplay-sr-oral-20261222-1246",
+      "head": "f57f4d540f29010f162043dde104ff1d2970c0e5",
+      "blob": "8dd2476e9274647be69c3a6a846b8df3bfef9e5b",
+      "path": "docs/content-review/drafts/sound-play/sr/soundplay-sr-oral-20261222-1246.json",
+      "requiredForRuntimeIdStability": true
+    },
+    "status": "verified source ID rule; correction for handoff, not new exercises or activation",
+    "rule": "String(index+1).padStart(3,\"0\")",
+    "operations": [
+      {
+        "before": "sr-odd-onset-76",
+        "after": "sr-odd-onset-076",
+        "position": 75,
+        "sourceRowUnchanged": true
+      },
+      {
+        "before": "sr-odd-onset-77",
+        "after": "sr-odd-onset-077",
+        "position": 76,
+        "sourceRowUnchanged": true
+      },
+      {
+        "before": "sr-odd-onset-78",
+        "after": "sr-odd-onset-078",
+        "position": 77,
+        "sourceRowUnchanged": true
+      },
+      {
+        "before": "sr-odd-onset-79",
+        "after": "sr-odd-onset-079",
+        "position": 78,
+        "sourceRowUnchanged": true
+      }
+    ],
+    "scope": "normalize contentIds, entries.runtimeId, target.plannedRuntimeId and proposedTargetedTestData.cases.id on 1246 handoff; preserve original bytes and source rows, no duplicate exercises"
+  },
+  "canonicalSourceDelta": {
+    "path": "src/content/serbianOralChallenges.ts",
+    "baseBlob": "255b6c1a08f3331645b7aa72a13d530627801155",
+    "operations": [
+      {
+        "symbol": "onsetRows",
+        "operation": "append-after-accepted-predecessors",
+        "before": null,
+        "after": [
+          [
+            "слон",
+            "свећа",
+            "риба",
+            "s",
+            "r"
+          ],
+          [
+            "банана",
+            "балон",
+            "пас",
+            "b",
+            "p"
+          ],
+          [
+            "лопата",
+            "лептир",
+            "мачка",
+            "l",
+            "m"
+          ],
+          [
+            "кофа",
+            "коњ",
+            "сунце",
+            "k",
+            "s"
+          ]
+        ],
+        "expectedPriorCount": 79
+      },
+      {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "phonemes",
+        "operation": "add",
+        "word": "свећа",
+        "before": null,
+        "after": "s",
+        "activationApproved": false
+      },
+      {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "phonemes",
+        "operation": "add",
+        "word": "балон",
+        "before": null,
+        "after": "b",
+        "activationApproved": false
+      },
+      {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "phonemes",
+        "operation": "add",
+        "word": "лопата",
+        "before": null,
+        "after": "l",
+        "activationApproved": false
+      },
+      {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "phonemes",
+        "operation": "add",
+        "word": "лептир",
+        "before": null,
+        "after": "l",
+        "activationApproved": false
+      },
+      {
+        "path": "src/content/serbianOralChallenges.ts",
+        "symbol": "phonemes",
+        "operation": "add",
+        "word": "кофа",
+        "before": null,
+        "after": "k",
+        "activationApproved": false
+      }
+    ],
+    "applyOnlyAfter": "explicitly approved F content policy, exact stable ID resolution, native/visual/audio QA, current base and dedup"
+  },
+  "proposedTargetedTestData": {
+    "status": "non-executable proposed data; not trusted policy or test execution",
+    "locale": "sr-RS",
+    "routes": [
+      "/",
+      "/dela/spraklekar"
+    ],
+    "cases": [
+      {
+        "id": "sr-odd-onset-080",
+        "stage": "oddOnset",
+        "expectedAnswer": "риба",
+        "expectedOptions": [
+          "слон",
+          "свећа",
+          "риба"
+        ],
+        "expectedPrompt": "Слушај речи: слон … свећа … риба. Која реч почиње другим гласом?",
+        "expectedExplanation": "„слон“ и „свећа“ почињу гласом /s/. „риба“ почиње гласом /r/.",
+        "expectedPictures": [
+          "🐘",
+          "🕯",
+          "🐟"
+        ]
+      },
+      {
+        "id": "sr-odd-onset-081",
+        "stage": "oddOnset",
+        "expectedAnswer": "пас",
+        "expectedOptions": [
+          "банана",
+          "балон",
+          "пас"
+        ],
+        "expectedPrompt": "Слушај речи: банана … балон … пас. Која реч почиње другим гласом?",
+        "expectedExplanation": "„банана“ и „балон“ почињу гласом /b/. „пас“ почиње гласом /p/.",
+        "expectedPictures": [
+          "🍌",
+          "🎈",
+          "🐕"
+        ]
+      },
+      {
+        "id": "sr-odd-onset-082",
+        "stage": "oddOnset",
+        "expectedAnswer": "мачка",
+        "expectedOptions": [
+          "лопата",
+          "лептир",
+          "мачка"
+        ],
+        "expectedPrompt": "Слушај речи: лопата … лептир … мачка. Која реч почиње другим гласом?",
+        "expectedExplanation": "„лопата“ и „лептир“ почињу гласом /l/. „мачка“ почиње гласом /m/.",
+        "expectedPictures": [
+          "🪏",
+          "🦋",
+          "🐈"
+        ]
+      },
+      {
+        "id": "sr-odd-onset-083",
+        "stage": "oddOnset",
+        "expectedAnswer": "сунце",
+        "expectedOptions": [
+          "кофа",
+          "коњ",
+          "сунце"
+        ],
+        "expectedPrompt": "Слушај речи: кофа … коњ … сунце. Која реч почиње другим гласом?",
+        "expectedExplanation": "„кофа“ и „коњ“ почињу гласом /k/. „сунце“ почиње гласом /s/.",
+        "expectedPictures": [
+          "🪣",
+          "🐎",
+          "☀️"
+        ]
+      }
+    ],
+    "negativeCases": [
+      "duplicate ID or pair",
+      "wrong initial sound",
+      "missing or duplicate picture",
+      "shifted positional ID",
+      "unpadded ID",
+      "stale base"
+    ]
+  },
+  "reference": [
+    {
+      "url": "https://eurphon.info/languages/html?lang_id=201",
+      "scope": "standard Ekavian inventory; editorial word-level analysis only"
+    }
+  ],
+  "checks": {
+    "isolatedSourceAssertions": 152,
+    "existingOnsetRows": 26,
+    "previousDraftRows": 53,
+    "historyScope": "12 named sr refs reread, 1302 #731 and 2500 #118 returned comments checked; first 100 open PR metadata searched; not exhaustive",
+    "linguistic": "editorial, native pending",
+    "visual": "existing keys only; shovel glyph 🪏 support and label recognizability require Work/device review",
+    "audio": "not run",
+    "project": "not run",
+    "browser": "not run",
+    "physicalDevice": "not run"
+  },
+  "counts": {
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "counterScope": "No measured playable runtime totals; only source drafts",
+    "authoredSourceDrafts": 4,
+    "priorIdCorrections": 4,
+    "newMedia": 0,
+    "costSEK": 0
+  },
+  "requiredChecks": [
+    "F approved typed content policy",
+    "native-sr-RS-review",
+    "visual-child-and-rights-review",
+    "private-audio-inventory-and-acceptance",
+    "stable-runtime-ID-mapping",
+    "central-required-QA",
+    "actual-browser-and-device",
+    "live-receipt"
+  ],
+  "handoff": {
+    "issue": 794,
+    "phase": "B1 QA completed, independent review pending; F content not approved",
+    "releasePR": false,
+    "qaDispatch": false,
+    "legacy793": "archived; never merge or develop"
+  }
+}
