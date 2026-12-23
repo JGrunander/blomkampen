@@ -13,9 +13,10 @@ interface WordDisplayProps {
   gameOver: boolean;
   language?: ContentLanguage;
   icelandicWord?: boolean;
+  stableTarget?: boolean;
 }
 
-const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false, language = 'sv', icelandicWord = false }: WordDisplayProps) => {
+const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false, language = 'sv', icelandicWord = false, stableTarget = false }: WordDisplayProps) => {
   const reduceMotion = useSystemReducedMotion();
   const description = wordMaskDescription(word, guessedLetters, gameOver, language);
   return (
@@ -38,7 +39,7 @@ const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false, lan
             className={`w-7 h-9 sm:w-10 sm:h-12 md:w-12 md:h-14 lg:w-14 lg:h-16 flex items-center justify-center ${
               isNonLetter ? "" : `word-letter-well ${showLetter ? "word-letter-well--filled" : "word-letter-well--empty"} border-b-[3px] sm:border-b-4 border-amber-400`
             }`}
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            initial={reduceMotion || stableTarget ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={reduceMotion ? { duration: 0 } : { delay: index * 0.08 }}
           >
