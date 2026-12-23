@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-typed-source-handoff",
+  "status": "conditional-subset-prepared-hold-release-gates",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -172,7 +172,7 @@
         "previousBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7795966662"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
     },
@@ -205,7 +205,7 @@
         "previousBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7795966662"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
     },
@@ -238,7 +238,7 @@
         "previousBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7795966662"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification.",
       "dedupNote": "Later block explicitly excluded FRIDGE because a successor already existed; this original B16 successor is preserved, not counted as another proposal.",
@@ -273,9 +273,949 @@
         "previousBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7795966662"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
     }
-  ]
+  ],
+  "recoveryCheckpoint20261223T2016": {
+    "scheduledLocal": "2026-12-23T20:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "en",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/en/clue-en-b16-20261222",
+      "head": "39d89e80a6704cbbb63b21634b1636f1846b062b",
+      "blob": "fb4063292dd9a0ee68fe856d0dfcaa9b1b5125be"
+    },
+    "checkedMain": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+    "journalReadThrough": 8005257652,
+    "priorPackageStatus": "held-for-typed-source-handoff",
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0219:direct",
+        "entryId": "legacy.en.0219",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Board with wheels.",
+        "next": "A narrow board with four small wheels that you ride standing up.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/500/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 870,
+          "language": "en",
+          "answer": "SKATEBOARD"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "hold-not-approved",
+        "rationale": "Direkt och vag ger båda fyra små hjul; otillräcklig skillnad, omgranskning krävs.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.en.0508:direct",
+        "entryId": "legacy.en.0508",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Keeps the pants up.",
+        "next": "A long strap worn around the waist and fastened with a buckle.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/50/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 159,
+          "language": "en",
+          "answer": "BELT"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "hold-not-approved",
+        "rationale": "Direkt och vag delar midja/spänne; otillräcklig skillnad, omgranskning krävs.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.en.0570:direct",
+        "entryId": "legacy.en.0570",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Keeps the food cold.",
+        "next": "A kitchen appliance that keeps food and drinks cold.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/104/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 221,
+          "language": "en",
+          "answer": "FRIDGE"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direkt definition identifierar apparat, vag beskriver mjölkens hållbarhet.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.en.0206:direct",
+        "entryId": "legacy.en.0206",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "You eat food from it.",
+        "next": "A flat dish used for serving or eating food.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/494/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 857,
+          "language": "en",
+          "answer": "PLATE"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direkt definition av fat, vag måltidssituation; separata ledtrådar.",
+        "exactPrevious": true
+      }
+    ],
+    "conditionalContentIds": [
+      "legacy.en.0570:direct",
+      "legacy.en.0206:direct"
+    ],
+    "holdContentIds": [
+      "legacy.en.0219:direct",
+      "legacy.en.0508:direct"
+    ],
+    "notRecheckedContentIds": [],
+    "dedup": {
+      "clueRefsRead": 50,
+      "vocabularyRefsRead": 18,
+      "openPRsRead": 401,
+      "nonDependabotPRFileListings": 374,
+      "filesListed": 3610,
+      "relatedPRJsonBlobsRead": 258,
+      "targetEntryIdOverlapOtherDrafts": 0,
+      "exactTargetNextOverlapCheckedPRs": 0,
+      "overlappingPRSourceRowComparisons": [
+        {
+          "pr": 761,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 761,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 412,
+          "path": "content/source/icelandic-19.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 412,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 411,
+          "path": "content/source/icelandic-19.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 411,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 410,
+          "path": "content/source/icelandic-19.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 410,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 404,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 396,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 389,
+          "path": "content/source/sync-review-successors.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review-decisions.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/en.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/sv.json",
+          "changedTargetIds": [],
+          "conflictIds": []
+        }
+      ],
+      "note": "Snapshot dedup, refresh by release owner before any integration."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 13,
+      "rawEntries": 291,
+      "correctionRows": 247,
+      "correctionFields": 0,
+      "lookups": 2910,
+      "svSelectedFields": 3,
+      "svDiff": [
+        [
+          "legacy.sv.0091",
+          "sv"
+        ],
+        [
+          "legacy.sv.0097",
+          "sv"
+        ]
+      ],
+      "enDiff": [
+        [
+          "legacy.sv.0206",
+          "en"
+        ],
+        [
+          "legacy.sv.0570",
+          "en"
+        ],
+        [
+          "legacy.en.0206",
+          "en"
+        ],
+        [
+          "legacy.en.0570",
+          "en"
+        ],
+        [
+          "legacy.sr.0206",
+          "en"
+        ],
+        [
+          "legacy.sr.0570",
+          "en"
+        ],
+        [
+          "subject.home.fridge.de",
+          "en"
+        ],
+        [
+          "subject.home.fridge.es",
+          "en"
+        ],
+        [
+          "subject.home.fridge.zh-Hans",
+          "en"
+        ],
+        [
+          "subject.home.fridge.ja",
+          "en"
+        ],
+        [
+          "subject.home.fridge.ko",
+          "en"
+        ],
+        [
+          "subject.home.fridge.fr",
+          "en"
+        ],
+        [
+          "extension.fr.sv.0206",
+          "en"
+        ],
+        [
+          "shared.next.0206.de",
+          "en"
+        ],
+        [
+          "shared.next.0206.es",
+          "en"
+        ],
+        [
+          "shared.next.0206.zh-Hans",
+          "en"
+        ],
+        [
+          "shared.next.0206.ja",
+          "en"
+        ],
+        [
+          "shared.next.0206.ko",
+          "en"
+        ],
+        [
+          "starter.fi.subject.home.fridge",
+          "en"
+        ],
+        [
+          "legacy.sv.0206.fi",
+          "en"
+        ]
+      ],
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "levelIdentityVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "scope": "Existing review-existing-content.cjs and exercises.ts on selected 291 raw catalog entries and 247 exact correction rows; not full repo build, no GitHub QA or live. EN checked effective primary correction only; companion file leaf deltas verified read-only, not full source build.",
+      "implementation": [
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+        },
+        {
+          "path": "src/content/exercises.ts",
+          "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+        }
+      ],
+      "levels": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      }
+    },
+    "handoff": {
+      "state": "conditional-prepared-only",
+      "nextReceiver": ":00 / sole release owner → Copilot after #731/#794 B1 and clue policy, exact reservation, WIP and approvals; no author-side runtime edits or new PR.",
+      "releaseGate": "#800 awaiting iPad-live; #799 separately reserved, #798 specific owner reservation; no competing active release. #793 archive only; not a receiver.",
+      "approval": "No owner acceptance or activation. Existing false flags preserved, none added.",
+      "media": "No new media required for these edits to existing text; original assets unchanged; not a new verification of retrieval."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/danish-07.json",
+        "baseBlob": "cbd93a66594dca6730e41c8f14a5616c5279ee1a",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/entries/22/pairs/en/hint",
+            "previous": "You eat food from it.",
+            "next": "A flat dish used for serving or eating food."
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "3a69b2950e31c4de92eb73e582f63ae7606197b7"
+      },
+      {
+        "path": "content/source/danish-13.json",
+        "baseBlob": "442e856f53cb4c9f8b983e50f2566e9d5c0cc1e7",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/entries/9/pairs/en/hint",
+            "previous": "Keeps the food cold.",
+            "next": "A kitchen appliance that keeps food and drinks cold."
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "c0220b7c6476f0228007f164f6238f117aac518c"
+      },
+      {
+        "path": "content/source/danish-75.json",
+        "baseBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/rows/136/sourceHint",
+            "previous": "Keeps the food cold.",
+            "next": "A kitchen appliance that keeps food and drinks cold."
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "096389e6acc4d9a0a73eb8a747b9c529fda2ed77"
+      },
+      {
+        "path": "content/source/danish-76.json",
+        "baseBlob": "f9b4924bf71c1add6404ac564fc76e3782eee035",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/rows/97/sourceHint",
+            "previous": "You eat food from it.",
+            "next": "A flat dish used for serving or eating food."
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "513e48dc6a4f9c7145a3ab9991e005823b786f63"
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "baseBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/existingEnglishClueEdits/124/hint",
+            "previous": "You eat food from it.",
+            "next": "A flat dish used for serving or eating food."
+          },
+          {
+            "pointer": "/existingEnglishClueEdits/211/hint",
+            "previous": "Keeps the food cold.",
+            "next": "A kitchen appliance that keeps food and drinks cold."
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "51f63e5bccecddc523dacb852d73453a4eccbde5"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/104/hint",
+            "previous": "Keeps the food cold.",
+            "next": "A kitchen appliance that keeps food and drinks cold."
+          },
+          {
+            "pointer": "/494/hint",
+            "previous": "You eat food from it.",
+            "next": "A flat dish used for serving or eating food."
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "efaf8c65857fd8224630a2500a7c60d4fdc64e2f"
+      },
+      {
+        "path": "content/source/icelandic-02.json",
+        "baseBlob": "df4584071d36376b2a8c90fd4cb221b5f2f44f77",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/rows/39/hintTranslations/en/hint",
+            "previous": "You eat food from it.",
+            "next": "A flat dish used for serving or eating food."
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "850dda018647f0e1fb5af6495f1ad7ecb3957cf0"
+      },
+      {
+        "path": "content/source/icelandic-09.json",
+        "baseBlob": "2874b6963d4ea0eb863da710f39539621d361dfc",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/rows/20/hintTranslations/en/hint",
+            "previous": "Keeps the food cold.",
+            "next": "A kitchen appliance that keeps food and drinks cold."
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "fb70012e7ee564874239300a9e5a8fe3ea46b457"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "pointer": "/entries/91",
+            "previous": null,
+            "next": {
+              "entryId": "legacy.en.0570",
+              "previous": {
+                "reviewedEntrySignatures": "478174e6b6bf8c4fc1f23ef268272a8e4d5639ec4d6761ebd6182d477af3cb03",
+                "secondReviewSignatures": "478174e6b6bf8c4fc1f23ef268272a8e4d5639ec4d6761ebd6182d477af3cb03"
+              },
+              "current": "4fc71828fd417f12f8318a598c0f99f2d7f41c7ce740686b98a6d618ce4caca4",
+              "historicalComparisonSignature": "478174e6b6bf8c4fc1f23ef268272a8e4d5639ec4d6761ebd6182d477af3cb03",
+              "decision": "Ersätter funktionsfragmentet med en fullständig direkt definition av köksapparaten som håller mat och dryck kall; mjölksituationen behålls som vag ledtråd."
+            }
+          },
+          {
+            "pointer": "/entries/92",
+            "previous": null,
+            "next": {
+              "entryId": "legacy.en.0206",
+              "previous": {
+                "reviewedEntrySignatures": "45d718e6ce0ccff2ea779a3f61ebe855c35902a33361cb31116e1a9b734d4427",
+                "secondReviewSignatures": "45d718e6ce0ccff2ea779a3f61ebe855c35902a33361cb31116e1a9b734d4427"
+              },
+              "current": "a2121454065d68bccdd65ff7930ebc0cd7686291d9276b7e6a29d9313b56dd1f",
+              "historicalComparisonSignature": "45d718e6ce0ccff2ea779a3f61ebe855c35902a33361cb31116e1a9b734d4427",
+              "decision": "Ersätter den generella ätfunktionen med en tydlig direkt definition av ett platt fat för servering eller måltid; gästens måltidssituation behålls som vag ledtråd."
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "7863b5fe9da4f0277a4f047332e9e6daaa3cb190"
+      }
+    ],
+    "historicalSourceEvidence": {
+      "originalBase": "44bc6321809f30ec73442d6d68e17cfb858ec783",
+      "originalHead": "da3fde675350a6fae41a00acc1163607d7808767",
+      "all14Files": [
+        {
+          "path": "content/source/danish-07.json",
+          "rows": [
+            {
+              "pointer": "/entries/22/pairs/en/hint",
+              "previous": "You eat food from it.",
+              "next": "A flat dish used for serving or eating food.",
+              "previousBlob": "1631dd74abbf7fce4ed61ab94a6618bb73b1232d",
+              "historicalNextBlob": "a0dec9116f84c553b7554b88bd94d09ef836ec22",
+              "currentBlob": "cbd93a66594dca6730e41c8f14a5616c5279ee1a",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/entries/34/pairs/en/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "1631dd74abbf7fce4ed61ab94a6618bb73b1232d",
+              "historicalNextBlob": "a0dec9116f84c553b7554b88bd94d09ef836ec22",
+              "currentBlob": "cbd93a66594dca6730e41c8f14a5616c5279ee1a",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/danish-12.json",
+          "rows": [
+            {
+              "pointer": "/entries/15/pairs/en/hint",
+              "previous": "Keeps the pants up.",
+              "next": "A long strap worn around the waist and fastened with a buckle.",
+              "previousBlob": "6a307007700c5fb6461bb314cc56b9799b335ef8",
+              "historicalNextBlob": "7b3d98957a9ea9ad10d5c431b7ef4d7c9ed386a6",
+              "currentBlob": "6a307007700c5fb6461bb314cc56b9799b335ef8",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/danish-13.json",
+          "rows": [
+            {
+              "pointer": "/entries/9/pairs/en/hint",
+              "previous": "Keeps the food cold.",
+              "next": "A kitchen appliance that keeps food and drinks cold.",
+              "previousBlob": "33dea7d61a0b68e9d734d0764300f86e17118b51",
+              "historicalNextBlob": "83f3871ac848771acacd40aa99bad1b2413c4355",
+              "currentBlob": "442e856f53cb4c9f8b983e50f2566e9d5c0cc1e7",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "rows": [
+            {
+              "pointer": "/rows/24/sourceHint",
+              "previous": "Keeps the pants up.",
+              "next": "A long strap worn around the waist and fastened with a buckle.",
+              "previousBlob": "bc883a4db2550c14f9f1b654dd7c59e689c4cb32",
+              "historicalNextBlob": "38472739169afc9acd91faab8538b75bed051d19",
+              "currentBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/rows/136/sourceHint",
+              "previous": "Keeps the food cold.",
+              "next": "A kitchen appliance that keeps food and drinks cold.",
+              "previousBlob": "bc883a4db2550c14f9f1b654dd7c59e689c4cb32",
+              "historicalNextBlob": "38472739169afc9acd91faab8538b75bed051d19",
+              "currentBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/danish-76.json",
+          "rows": [
+            {
+              "pointer": "/rows/97/sourceHint",
+              "previous": "You eat food from it.",
+              "next": "A flat dish used for serving or eating food.",
+              "previousBlob": "81f26659e9e15acec29b9d7ea8a41bcc527120cb",
+              "historicalNextBlob": "48de55f35e3a3eb51217ed97cab78af983a6489c",
+              "currentBlob": "f9b4924bf71c1add6404ac564fc76e3782eee035",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/rows/152/sourceHint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "81f26659e9e15acec29b9d7ea8a41bcc527120cb",
+              "historicalNextBlob": "48de55f35e3a3eb51217ed97cab78af983a6489c",
+              "currentBlob": "f9b4924bf71c1add6404ac564fc76e3782eee035",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/danish-85.json",
+          "rows": [
+            {
+              "pointer": "/rows/25/beforeBuildEntry/hintTranslations/en/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "780e093b23762af51f7946145df2dad72086399d",
+              "historicalNextBlob": "2d899165edb85973aca5d5da069f42c4cbd8ff55",
+              "currentBlob": "515b974e6e3ab1c7ea52ac123b6089954f725a8b",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/rows/25/afterBuildEntry/hintTranslations/en/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "780e093b23762af51f7946145df2dad72086399d",
+              "historicalNextBlob": "2d899165edb85973aca5d5da069f42c4cbd8ff55",
+              "currentBlob": "515b974e6e3ab1c7ea52ac123b6089954f725a8b",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "rows": [
+            {
+              "pointer": "/existingEnglishClueEdits/48/hint",
+              "previous": "Keeps the pants up.",
+              "next": "A long strap worn around the waist and fastened with a buckle.",
+              "previousBlob": "8d449bfdec63cd4b6be4cc6fa260f0b052153436",
+              "historicalNextBlob": "1d48d919fcb24ba132e7426addb68120bab8c2f2",
+              "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/existingEnglishClueEdits/124/hint",
+              "previous": "You eat food from it.",
+              "next": "A flat dish used for serving or eating food.",
+              "previousBlob": "8d449bfdec63cd4b6be4cc6fa260f0b052153436",
+              "historicalNextBlob": "1d48d919fcb24ba132e7426addb68120bab8c2f2",
+              "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/existingEnglishClueEdits/131/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "8d449bfdec63cd4b6be4cc6fa260f0b052153436",
+              "historicalNextBlob": "1d48d919fcb24ba132e7426addb68120bab8c2f2",
+              "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/existingEnglishClueEdits/211/hint",
+              "previous": "Keeps the food cold.",
+              "next": "A kitchen appliance that keeps food and drinks cold.",
+              "previousBlob": "8d449bfdec63cd4b6be4cc6fa260f0b052153436",
+              "historicalNextBlob": "1d48d919fcb24ba132e7426addb68120bab8c2f2",
+              "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "rows": [
+            {
+              "pointer": "/50/hint",
+              "previous": "Keeps the pants up.",
+              "next": "A long strap worn around the waist and fastened with a buckle.",
+              "previousBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
+              "historicalNextBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+              "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/104/hint",
+              "previous": "Keeps the food cold.",
+              "next": "A kitchen appliance that keeps food and drinks cold.",
+              "previousBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
+              "historicalNextBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+              "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/494/hint",
+              "previous": "You eat food from it.",
+              "next": "A flat dish used for serving or eating food.",
+              "previousBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
+              "historicalNextBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+              "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/500/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
+              "historicalNextBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+              "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/icelandic-02.json",
+          "rows": [
+            {
+              "pointer": "/rows/39/hintTranslations/en/hint",
+              "previous": "You eat food from it.",
+              "next": "A flat dish used for serving or eating food.",
+              "previousBlob": "dbb195908d3c243631e1a3da426572f8df83f127",
+              "historicalNextBlob": "d3fde9db64a0b206b3dbae3c783ac57532dfb4d9",
+              "currentBlob": "df4584071d36376b2a8c90fd4cb221b5f2f44f77",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/icelandic-09.json",
+          "rows": [
+            {
+              "pointer": "/rows/20/hintTranslations/en/hint",
+              "previous": "Keeps the food cold.",
+              "next": "A kitchen appliance that keeps food and drinks cold.",
+              "previousBlob": "087ca4e021b4a9b53cf0a6222515b845ae6f1730",
+              "historicalNextBlob": "2d88a24ce50175c0d17ba300df023a378a57d9b0",
+              "currentBlob": "2874b6963d4ea0eb863da710f39539621d361dfc",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/icelandic-19.json",
+          "rows": [
+            {
+              "pointer": "/rows/12/hintTranslations/en/hint",
+              "previous": "Keeps the pants up.",
+              "next": "A long strap worn around the waist and fastened with a buckle.",
+              "previousBlob": "ba0d6d81ca916d7d9b9a3cff52fed7ea5f7627ea",
+              "historicalNextBlob": "57e1cf424ec20a6df550884fe013d9661728e125",
+              "currentBlob": "a87f3adfd7a9a362cef282c6a5a97f17448d26f3",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/icelandic-22.json",
+          "rows": [
+            {
+              "pointer": "/rows/12/hintTranslations/en/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "38eccb5b54d639fe497c57c408a1a5f13300bae5",
+              "historicalNextBlob": "0172a625751bd51f6acf30c3f1673ae4318724b5",
+              "currentBlob": "1891ba048d7dcdbb0104002f4ebff63ff556af38",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "rows": [
+            {
+              "pointer": "/entries/89",
+              "previous": null,
+              "next": {
+                "entryId": "legacy.en.0219",
+                "previous": {
+                  "reviewedEntrySignatures": "d9a76c9ea7c1021c97db27140a5209dba5435e81cd9633176baadab33ec34532",
+                  "secondReviewSignatures": "d9a76c9ea7c1021c97db27140a5209dba5435e81cd9633176baadab33ec34532"
+                },
+                "current": "290eb237280b2ccb429b54ca2dcdbc830c9378720f2cb3e99bd69d13e0a2a76a",
+                "historicalComparisonSignature": "d9a76c9ea7c1021c97db27140a5209dba5435e81cd9633176baadab33ec34532",
+                "decision": "Ersätter den allmänna brädbeskrivningen med en särskiljande direktledtråd om en smal bräda med fyra hjul som åks stående; tricksituationen behålls som vag ledtråd."
+              },
+              "previousBlob": "e074b971ba256296575461737baf9a10e48be5df",
+              "historicalNextBlob": "11c156640a64d7342475cbe61a816485d85af225",
+              "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/entries/90",
+              "previous": null,
+              "next": {
+                "entryId": "legacy.en.0508",
+                "previous": {
+                  "reviewedEntrySignatures": "5ede761e6192f1d58e4acaea0a2c3d3459eff5338bd2fe16eb2113fa1d9b4613",
+                  "secondReviewSignatures": "5ede761e6192f1d58e4acaea0a2c3d3459eff5338bd2fe16eb2113fa1d9b4613"
+                },
+                "current": "7c0188ac90758ee66e3f5439bf5ccecd5972095bbd88459afe0a5531bcc695de",
+                "historicalComparisonSignature": "5ede761e6192f1d58e4acaea0a2c3d3459eff5338bd2fe16eb2113fa1d9b4613",
+                "decision": "Ersätter enbart användningsfunktionen med en tydlig direkt definition av en rem runt midjan som fästs med spänne; situationen med lös midja och hålrad behålls."
+              },
+              "previousBlob": "e074b971ba256296575461737baf9a10e48be5df",
+              "historicalNextBlob": "11c156640a64d7342475cbe61a816485d85af225",
+              "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/entries/91",
+              "previous": null,
+              "next": {
+                "entryId": "legacy.en.0570",
+                "previous": {
+                  "reviewedEntrySignatures": "478174e6b6bf8c4fc1f23ef268272a8e4d5639ec4d6761ebd6182d477af3cb03",
+                  "secondReviewSignatures": "478174e6b6bf8c4fc1f23ef268272a8e4d5639ec4d6761ebd6182d477af3cb03"
+                },
+                "current": "4fc71828fd417f12f8318a598c0f99f2d7f41c7ce740686b98a6d618ce4caca4",
+                "historicalComparisonSignature": "478174e6b6bf8c4fc1f23ef268272a8e4d5639ec4d6761ebd6182d477af3cb03",
+                "decision": "Ersätter funktionsfragmentet med en fullständig direkt definition av köksapparaten som håller mat och dryck kall; mjölksituationen behålls som vag ledtråd."
+              },
+              "previousBlob": "e074b971ba256296575461737baf9a10e48be5df",
+              "historicalNextBlob": "11c156640a64d7342475cbe61a816485d85af225",
+              "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/entries/92",
+              "previous": null,
+              "next": {
+                "entryId": "legacy.en.0206",
+                "previous": {
+                  "reviewedEntrySignatures": "45d718e6ce0ccff2ea779a3f61ebe855c35902a33361cb31116e1a9b734d4427",
+                  "secondReviewSignatures": "45d718e6ce0ccff2ea779a3f61ebe855c35902a33361cb31116e1a9b734d4427"
+                },
+                "current": "a2121454065d68bccdd65ff7930ebc0cd7686291d9276b7e6a29d9313b56dd1f",
+                "historicalComparisonSignature": "45d718e6ce0ccff2ea779a3f61ebe855c35902a33361cb31116e1a9b734d4427",
+                "decision": "Ersätter den generella ätfunktionen med en tydlig direkt definition av ett platt fat för servering eller måltid; gästens måltidssituation behålls som vag ledtråd."
+              },
+              "previousBlob": "e074b971ba256296575461737baf9a10e48be5df",
+              "historicalNextBlob": "11c156640a64d7342475cbe61a816485d85af225",
+              "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        },
+        {
+          "path": "src/content/reviews/finnish-continuation-04-2026-11-06.json",
+          "rows": [
+            {
+              "pointer": "/patches/extension.fr.sv.0610/changes/hintTranslations/en/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "bc0a10338456a2bf0ce1c0fcfebdf77c117de222",
+              "historicalNextBlob": "ef57f85a74a5d29f96eb77c753b1bcba447434bf",
+              "currentBlob": "144f006d02b909d9e2f67a14036d5c43d2e3f931",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/patches/legacy.sv.0610/changes/hintTranslations/en/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "bc0a10338456a2bf0ce1c0fcfebdf77c117de222",
+              "historicalNextBlob": "ef57f85a74a5d29f96eb77c753b1bcba447434bf",
+              "currentBlob": "144f006d02b909d9e2f67a14036d5c43d2e3f931",
+              "currentExact": true,
+              "wholeRowExact": true
+            },
+            {
+              "pointer": "/patches/legacy.sr.0606/changes/hintTranslations/en/hint",
+              "previous": "Board with wheels.",
+              "next": "A narrow board with four small wheels that you ride standing up.",
+              "previousBlob": "bc0a10338456a2bf0ce1c0fcfebdf77c117de222",
+              "historicalNextBlob": "ef57f85a74a5d29f96eb77c753b1bcba447434bf",
+              "currentBlob": "144f006d02b909d9e2f67a14036d5c43d2e3f931",
+              "currentExact": true,
+              "wholeRowExact": true
+            }
+          ]
+        }
+      ],
+      "successorNote": "Use append by entryId absent from actual register; original pointers are provenance only, append after current entries; exact historical signature check in existing decisions. danish-85 snapshots historical only; do not rewrite.",
+      "originalDependency": "B15/block 10 before B16; retain sequential order; coordinate #761."
+    },
+    "next": "Next existing B17 IDs .0016/.0226/.0569/.0580 after journal/reservation; no new content."
+  }
 }
