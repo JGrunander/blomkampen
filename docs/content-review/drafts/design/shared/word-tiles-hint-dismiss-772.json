@@ -754,5 +754,46 @@
     },
     "live": "unverified",
     "nextTask": "Run real combined A26 base/candidate geometry and all text-fit states in both routes incl. sv/en and full viewport set after correct gate; verify the actual game zoom and CSS cascade with #748 and A29 without reintroducing wrapping. No new active PR or QA now."
+  },
+  "compatibilityCheck20261223": {
+    "date": "2026-12-23",
+    "role": ":30",
+    "sourceOrder": 8009066337,
+    "sourcePr": 772,
+    "sourcePrHead": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "sourceManifestBlob": "e93edbf27f3c11fa0d99930757cc98c38489a590",
+    "status": "static-context-projection-verified-not-runtime-not-owner-approved",
+    "method": "Read actual main files; apply all 14 original #772 unified-diff hunks in memory by unique exact old context, then the 21 before/after blocks of six existing followups in recorded order. No runtime source commit. All 35 uniquely matched; no conflict markers or guessed context used. This is not a build, runtime, browser QA, or release.",
+    "checks": {
+      "originalPRHunks": 14,
+      "priorManifestBlocks": 21,
+      "uniqueMatches": 35,
+      "total": 35
+    },
+    "sourceBlobs": [
+      {
+        "path": "e2e/svFiveSentenceActivation.spec.ts",
+        "blob": "6fe2fd2c95928a41f5309241999d096b93426a8f"
+      },
+      {
+        "path": "src/index.css",
+        "blob": "4247528f084d288882c760665d13164a51a683e5"
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "8beb8dc49ce74068ea6384dce8faa696fc90d023"
+      },
+      {
+        "path": "src/test/soundTapAnswerReveal.test.tsx",
+        "blob": "9e81c40ae98bd6d9003ce2c37be9f83567af5bbb"
+      },
+      {
+        "path": "src/components/SoundPictureLabel.tsx",
+        "blob": "cd207a4d74503d4ecabf5be887c9cfdf5936594a"
+      }
+    ],
+    "acceptance": "Latest request: individual whole-word tile on exactly one line, horizontally and vertically centered, largest feasible font with automatic shrink, no clipping/ellipsis/scroll/intra-word break; Rälsen and glänser plus long words, all supported languages and versions. Preserve colors, existing geometry and image-label position; no global nowrap for instructions. Existing approved picture-label and segmented-answer followups remain separate. Keep hint close/undo behavior. Verify 320/390/768/1024/desktop, real shared routes and exact rendering. A29 and #657 separately coordinate layout, do not overwrite entire CSS.",
+    "next": "Reuse existing #772 only through authorized Copilot writer after reservation/WIP check, with fresh main and head; do not merge historical head or change test gates. 3D pot button remains first priority per 8009066337; this is independent preparation, not a release or activation."
   }
 }
