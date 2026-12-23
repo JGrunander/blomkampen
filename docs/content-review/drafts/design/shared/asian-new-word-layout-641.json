@@ -107,5 +107,76 @@
     },
     "nextTask": "At correct #794 gate, Copilot chooses one compatible candidate only, verify actual no-overflow and control height on 320/390/430 portrait and iPad portrait/landscape, manual/auto zoom, toggle, new word/undo, page navigation, main and Dela routes, unchanged sv/en. Account for A10/A25 CSS and #346. Keep existing failed QA evidence; ordinary exact-base/head QA and genuine Joakim PR approval required.",
     "gate": "#795 merged as dormant foundation, not B1 production proof; no active release PR, no new QA or automatic approval."
+  },
+  "a17ViewportProbe20261223_0230": {
+    "entryId": "A17",
+    "field": "shared Asian keyboard action row acceptance coverage",
+    "next": "Same-row left/right layout, no clipping or duplicates, real toggle/New word/Undo clicks on two full routes and five viewports",
+    "activationApproved": false,
+    "status": "exact proposed test delta only; not run; existing #634/#641 source delta reused, choose one only at correct gate",
+    "checkedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "sourceCandidates": [
+      {
+        "pr": 634,
+        "head": "0d1a9e2d79e883b663408c36a3277bf174565111",
+        "base": "5f21ae504ac9bb2cb6cd19fcce8869d356d95127"
+      },
+      {
+        "pr": 641,
+        "head": "0219bb1d8154b52aa3308d2c50f2349b3fd14d3b",
+        "base": "487862648b9bd030013bd66bc233a4d0f3b41855"
+      }
+    ],
+    "testDelta": {
+      "path": "e2e/shared-game.spec.ts",
+      "before": "test('German layout includes umlauts and sharp S, Spanish includes ñ and accents',async({page})=>{",
+      "after": "for(const route of ['/','/dela/alla-ord'])for(const viewport of [{width:320,height:568},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1024,height:768}])for(const l of languages.filter(x=>['zh-Hans','ja','ko'].includes(x.lang)))test('A17 action row stays aligned '+route+' '+l.lang+' '+viewport.width,async({page})=>{\n await page.setViewportSize(viewport);\n await page.goto(route+'?lang='+l.lang);\n const keyboard=page.getByTestId('character-input');\n await expect(page.locator('html')).toHaveAttribute('lang',l.lang);\n const toggle=keyboard.getByRole('button',{name:/↔/});\n const next=keyboard.getByRole('button',{name:l.next,exact:true});\n await expect(toggle).toBeVisible();\n await expect(next).toBeVisible();\n await expect(page.getByRole('button',{name:l.next,exact:true})).toHaveCount(1);\n const actions=keyboard.locator('.round-word-actions');\n const undo=actions.getByRole('button').nth(1);\n async function aligned(){\n  await expect.poll(async()=>{\n   const a=await toggle.boundingBox(),b=await actions.boundingBox(),k=await keyboard.boundingBox();\n   if(!a||!b||!k)return false;\n   return a.x>=k.x-1&&b.x>=a.x+a.width-1&&b.x+b.width<=k.x+k.width+1&&a.x>=-1&&b.x+b.width<=viewport.width+1&&Math.abs(a.y+a.height/2-b.y-b.height/2)<=2;\n  }).toBe(true);\n  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);\n }\n await aligned();\n await expect(toggle).toHaveAttribute('aria-pressed','false');\n await toggle.click();\n await expect(toggle).toHaveAttribute('aria-pressed','true');\n await aligned();\n await toggle.click();\n await expect(toggle).toHaveAttribute('aria-pressed','false');\n await next.click();\n await expect(undo).toBeEnabled({timeout:2000});\n await aligned();\n await undo.click();\n await expect(undo).toBeDisabled();\n await aligned();\n});\ntest('German layout includes umlauts and sharp S, Spanish includes ñ and accents',async({page})=>{",
+      "baseBlob": "0e194b68580341a7cde382380d5dcaa1a5f605c4",
+      "anchorChecks": [
+        {
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+          "blob": "0e194b68580341a7cde382380d5dcaa1a5f605c4",
+          "matches": 1
+        },
+        {
+          "ref": "0d1a9e2d79e883b663408c36a3277bf174565111",
+          "blob": "69a38600304b478d33cadf086b3555ae83cf332e",
+          "matches": 1
+        },
+        {
+          "ref": "0219bb1d8154b52aa3308d2c50f2349b3fd14d3b",
+          "blob": "69a38600304b478d33cadf086b3555ae83cf332e",
+          "matches": 1
+        },
+        {
+          "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+          "blob": "0e194b68580341a7cde382380d5dcaa1a5f605c4",
+          "matches": 1
+        }
+      ],
+      "plannedCases": 30,
+      "run": false,
+      "limitations": "Verify Dela language URL behavior, mode selection, new-word eligibility, undo timing and actual bounding-box tolerances before accepting test; no runtime/physical-device proof. The 2px center tolerance is proposed test precision, not a product setting. Existing sv/en and script key/pagination tests remain, and actual restored round state still needs dedicated verification."
+    },
+    "dedup": "399 open PRs listed at metadata level, 16 design manifests read; no identical proposed test title. Inspected #634/#641 exact patches, #652/#649/#639/#346/#759/#772/#734/#748/#739/#793/#788/#797 file lists; #748/#739 first 100 files only. #788 touches RoundWordActions, not for this stage. Existing #641 mobile failure retained; no proof it is fixed. Full semantic historical audit incomplete.",
+    "sourceEvidence": [
+      {
+        "path": "src/components/CharacterInput.tsx",
+        "blob": "b34822eca58e349f002e3f72356e909363556507"
+      },
+      {
+        "path": "src/components/Keyboard.tsx",
+        "blob": "7e2eebcdc83042c4b71706a5a4e566b87cf52fcb"
+      },
+      {
+        "path": "src/components/RoundWordActions.tsx",
+        "blob": "68c5b30c323e78644f63f94b6ccbf6b07934ac01"
+      },
+      {
+        "path": "src/components/RoundUndoButton.tsx",
+        "blob": "bb7a39147a89531e47a867213eaafe8889b59445"
+      }
+    ],
+    "nextTask": "When #794 allows ordinary design PR, choose one existing source alternative, apply exact context delta on fresh main and execute proposed cases with existing sv/en/script regressions, explicit restored-round check, mobilePortrait old failure comparison, real Cloudflare proof and Joakim exact PR approval. No new active QA or media."
   }
 }
