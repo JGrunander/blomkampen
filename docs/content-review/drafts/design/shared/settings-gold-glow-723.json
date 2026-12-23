@@ -81,5 +81,47 @@
     "Actual shared game and Dela/sv-en settings controls, mobile/iPad/desktop, reduced motion and open/closed behavior; no layout shift",
     "Central Actions only; verify served production SHA and actual interaction before clearing A15"
   ],
-  "handoff": "Existing #723/#759 only; no new PR, queue entry, merge, or QA dispatch."
+  "handoff": "Existing #723/#759 only; no new PR, queue entry, merge, or QA dispatch.",
+  "regressionPreparation20261223": {
+    "entryId": "A15/#723",
+    "field": "shared.settingsButton.goldGlow",
+    "nextValue": "6s soft gold pulse closed only; static shadow for reduced motion; no layout shift",
+    "status": "prepared-inactive",
+    "activationApproved": false,
+    "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "sourcePath": "src/components/HangmanGame.tsx",
+    "beforeBlob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+    "candidateHead": "f0f51834aeabbddaa9197c2cffda73e2cc08810d",
+    "candidateBlob": "6354b8d9d34a8627f576f396c90ded82ec142e96",
+    "combinedAlternative": {
+      "pr": 759,
+      "head": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+      "blob": "101660e3205f3070c2968da160e74e30f15d075b"
+    },
+    "testDelta": {
+      "path": "e2e/shared-game.spec.ts",
+      "baseBlob": "0e194b68580341a7cde382380d5dcaa1a5f605c4",
+      "operation": "replace unique trailing test block with itself followed by regression cases",
+      "before": "test('German verb filter selects a playable verb and supports Swedish clues',async({page})=>{\n await page.goto('/?lang=de&entry=core.cat.de');\n await page.getByRole('button',{name:/Kategorien:/}).click();\n await page.getByRole('button',{name:'Verb',exact:true}).click();\n await page.keyboard.press('Escape');\n await expect(page.getByText('(Verb)',{exact:true})).toBeVisible();\n await flag(page,'Hinweis auf:','Svenska');\n await expect(page.getByText('(Verb)',{exact:true})).toBeVisible();\n await expect(page.getByText('Översättning saknas',{exact:false})).toHaveCount(0);\n});\n",
+      "after": "test('German verb filter selects a playable verb and supports Swedish clues',async({page})=>{\n await page.goto('/?lang=de&entry=core.cat.de');\n await page.getByRole('button',{name:/Kategorien:/}).click();\n await page.getByRole('button',{name:'Verb',exact:true}).click();\n await page.keyboard.press('Escape');\n await expect(page.getByText('(Verb)',{exact:true})).toBeVisible();\n await flag(page,'Hinweis auf:','Svenska');\n await expect(page.getByText('(Verb)',{exact:true})).toBeVisible();\n await expect(page.getByText('Översättning saknas',{exact:false})).toHaveCount(0);\n});\n\nfor (const route of ['/', '/dela/alla-ord'])\n  for (const language of ['sv', 'en'])\n    for (const viewport of [{width:320,height:568},{width:390,height:844},{width:768,height:1024},{width:1024,height:768},{width:1920,height:1080}])\n      test('A15 gold glow '+route+' '+language+' '+viewport.width, async ({page}) => {\n        await page.setViewportSize(viewport);\n        await page.emulateMedia({reducedMotion:'no-preference'});\n        await page.goto(route+'?lang='+language);\n        const settings=page.getByRole('button',{name:language==='sv'?'Spelinställningar':'Game settings',exact:true});\n        await expect(settings).toHaveCount(1);\n        await expect(settings).toBeVisible();\n        await expect(settings).toHaveAttribute('aria-expanded','false');\n        await expect(settings).toHaveClass(/game-settings-gold-glow/);\n        const motion=()=>settings.evaluate(el=>{\n          const css=getComputedStyle(el);\n          return {name:css.animationName,duration:css.animationDuration,iterations:css.animationIterationCount,shadow:css.boxShadow};\n        });\n        await expect.poll(async()=>{const css=await motion();return [css.name,css.duration,css.iterations];}).toEqual(['game-settings-soft-gold','6s','infinite']);\n        await settings.click();\n        await expect(settings).toHaveAttribute('aria-expanded','true');\n        await expect(page.locator('[data-game-settings-overlay]')).toBeVisible();\n        await expect.poll(async()=>(await motion()).name).not.toContain('game-settings-soft-gold');\n        await settings.click();\n        await expect(settings).toHaveAttribute('aria-expanded','false');\n        await expect(page.locator('[data-game-settings-overlay]')).toBeHidden();\n        await expect.poll(async()=>(await motion()).name).toBe('game-settings-soft-gold');\n        // Compare geometry of the same closed button before/after changing only motion preference.\n        await expect(settings).toBeVisible();\n        const animated=await settings.boundingBox();\n        expect(animated).not.toBeNull();\n        await page.emulateMedia({reducedMotion:'reduce'});\n        await expect.poll(async()=>(await motion()).name).toBe('none');\n        await expect.poll(async()=>(await motion()).shadow).toContain('rgb');\n        const staticBox=await settings.boundingBox();\n        expect(staticBox).not.toBeNull();\n        for(const key of ['x','y','width','height'] as const)\n          expect(Math.abs(animated![key]-staticBox![key])).toBeLessThanOrEqual(1);\n        await settings.click();\n        await expect(settings).toHaveAttribute('aria-expanded','true');\n        await expect(page.locator('[data-game-settings-overlay]')).toBeVisible();\n        await expect.poll(async()=>(await motion()).name).not.toContain('game-settings-soft-gold');\n        await settings.click();\n        await expect(settings).toHaveAttribute('aria-expanded','false');\n        await expect.poll(async()=>(await motion()).name).toBe('none');\n      });\n",
+      "proposedCases": 20,
+      "motionStatesPerCase": 2,
+      "scope": [
+        "/",
+        "/dela/alla-ord",
+        "sv",
+        "en",
+        "five viewport sizes"
+      ],
+      "status": "authored-not-executed",
+      "notes": "Actual app/browser test not run. Verify route setup, computed static shadow against exact expected color rather than only presence, geometry tolerance and standalone launch routes during future QA; no test activation during B1."
+    },
+    "staticChecks": {
+      "passed": 14,
+      "total": 14,
+      "scope": "Exact source-hunk reconstruction/reversal, main absence, alternative presence, shared test blob/anchor and manifest/ref/approval guards; no browser test."
+    },
+    "candidateOverlap": "32 selected PR file inventories; 14 HangmanGame patches read. #759 contains glow. #788 adds data-game-settings-trigger to same button; F only; retain both independent deltas if applicable later. Other 12 inspected patches had no added gold selector. 399 open PR metadata, 16 design manifests; not exhaustive semantic inspection of older PRs.",
+    "next": "Reuse isolated delta OR #759; no duplicate. After B1 and applicable design gate, Copilot materializes the exact code/test delta on current main, runs full QA, then Joakim approves exact normal PR and central owner verifies production."
+  }
 }
