@@ -1,9 +1,5 @@
-# Svenska handalfabetet — separata spelbilder
+# Svenska handalfabetet — separata spelbilder (granskningskandidat)
 
-29 spelbilder, 512×512 pixlar, vit bakgrund. Bilderna innehåller handformen och tillhörande rörelsepilar, utan tryckt svarsbokstav. Filnamn a.png–z.png samt aa.png (Å), ae.png (Ä), oe.svg (Ö). manifest.json kopplar varje bokstav till dess bildväg.
+29 nytecknade bildkandidater med rasterunderlag 1254×1254 px, vit bakgrund och inga tryckta svarsbokstäver. Ö ligger liksom tidigare i oe.svg, här med inbäddat högupplöst PNG-original (inte vektorritning). Oförändrade filnamn och manifest; både normalbild och förstoringsdialog använder samma källa. Inga layout-, spel- eller zoomkodändringar.
 
-Exporterade från spelets befintliga foto-baserade SVG-rendering. Ö använder samma O-hand som O med en uppåtriktad pil enligt Stockholms universitets teckenspråkslexikon (tecken 11949). Y har en formad etikettmask för att skydda tummen; Ä-masken tar även bort bokstavens vänstra fot utan att rörelsepilen påverkas. Kontrollera utförande mot originalreferensen vid undervisning.
-
-Exempel: <img src="/sign-language/alphabet/aa.png" alt="Handform ur det svenska handalfabetet" />
-
-Visa inte filnamnet eller svarsbokstaven som bildtext i en gissningsövning. Bokstavsrubriker på referenssidan är separata från själva bildfilen.
+Bilderna är AI-genererade nya illustrationer av faktiska svenska handformer, inte SDR:s originalfiler. Rörelser och handformer ska kontrolleras mot [Svenskt teckenspråkslexikon](https://teckensprakslexikon.su.se/) och aktuell godkänd referens före elevpublicering. Särskilt: I lillfinger, L pekfinger, X fingerböjning; Y kort nedåtrörelse, Å cirkelrörelse, Ä höger, Ö upp. Bildkomposition/perspektiv kan avvika från äldre illustrationer. Fullständig pedagogisk granskning, användningsrättighetskontroll, enhets-/browser-QA, och central publicering enligt #731/#794 återstår. Detta är inte ett aktiveringsgodkännande.
