@@ -6,8 +6,8 @@
   "rotation": "Svenska/Engelska",
   "language": "sv",
   "scheduledLocal": "2026-12-22T13:16:00+01:00",
-  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
-  "status": "recovered-reviewed-inactive",
+  "base": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+  "status": "conditional-prepared-not-active-intake",
   "activationApproved": false,
   "contentIds": [
     "shared.expression.childbook.sv",
@@ -50,25 +50,36 @@
       "entryId": "shared.expression.childbook.sv",
       "conceptId": "shared.expression.childbook",
       "displayWord": "BARNBOK",
-      "previous": {
-        "hint": "Läsning som skrivits särskilt för unga läsare.",
-        "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
-      },
-      "reviewed": {
-        "hint": "En bok med berättelser, bilder eller fakta som är gjord för unga läsare.",
-        "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
-      },
-      "language": "sv",
-      "changedFields": [
-        "hint"
-      ],
-      "beforePairSha256": "6af7023705f4588706184cd9e173a23347941d6ff61aaa1e98aa64eee27f90ed",
-      "afterPairSha256": "bb1fb78e338c25afb4b6d868ae2e9445a1b879a29064627713fa10f22be58f8c",
-      "gameplayLevel": "easy",
-      "legacyDifficulty": "easy",
       "acceptedAnswers": [
         "BARNBOK"
       ],
+      "language": "sv",
+      "role": ":16",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Läsning som skrivits särskilt för unga läsare.",
+      "next": "En bok med berättelser, bilder eller fakta som är gjord för unga läsare.",
+      "counterpartBefore": "Kan bli en berättelse som en vuxen läser vid läggdags.",
+      "counterpartAfter": "Kan bli en berättelse som en vuxen läser vid läggdags.",
+      "gameplayLevel": "easy",
+      "legacyDifficulty": "easy",
+      "source": {
+        "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+        "head": "c86f3dc74f508a25bd490e47c7f26a0a2b5772ca",
+        "blob": "ab2d114eea0330701531728afc2d2fe4d980875c",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json",
+        "originalReviewComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "historicalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "canonicalPath": "content/source/launch-sv-clue-revisions.json",
+        "canonicalBaseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "editorialBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "catalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "index": 265
+        }
+      },
+      "status": "conditional-prepared-source-delta",
       "reason": "Byt abstrakt läsning mot ett tydligt föremål och innehåll för barn.",
       "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
       "relatedVariant": "legacy.sv.0591"
@@ -77,25 +88,36 @@
       "entryId": "shared.expression.schoolbag.sv",
       "conceptId": "shared.expression.schoolbag",
       "displayWord": "SKOLVÄSKA",
-      "previous": {
-        "hint": "Behållare som elever tar med läroböcker och pennor i.",
-        "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
-      },
-      "reviewed": {
-        "hint": "En väska som elever kan bära böcker, pennor och annat till lektionen i.",
-        "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
-      },
-      "language": "sv",
-      "changedFields": [
-        "hint"
-      ],
-      "beforePairSha256": "fcfb0aadc4a8c692032901b12a6262d8c029d00eb67a1731001bc5f262e730d4",
-      "afterPairSha256": "6e43c60949b76ec7b9b4731a94f317f8e19432497fe71e1b544707814d2f5c7e",
-      "gameplayLevel": "medium",
-      "legacyDifficulty": "hard",
       "acceptedAnswers": [
         "SKOLVÄSKA"
       ],
+      "language": "sv",
+      "role": ":16",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Behållare som elever tar med läroböcker och pennor i.",
+      "next": "En väska som elever kan bära böcker, pennor och annat till lektionen i.",
+      "counterpartBefore": "Den känns tyngre på vägen hem när du måste ta med flera böcker.",
+      "counterpartAfter": "Den känns tyngre på vägen hem när du måste ta med flera böcker.",
+      "gameplayLevel": "medium",
+      "legacyDifficulty": "hard",
+      "source": {
+        "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+        "head": "c86f3dc74f508a25bd490e47c7f26a0a2b5772ca",
+        "blob": "ab2d114eea0330701531728afc2d2fe4d980875c",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json",
+        "originalReviewComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "historicalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "canonicalPath": "content/source/launch-sv-clue-revisions.json",
+        "canonicalBaseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "editorialBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "catalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "index": 273
+        }
+      },
+      "status": "conditional-prepared-source-delta",
       "reason": "Byt behållare mot vardagligt föremål; bevara befintligt vagare vardagsexempel.",
       "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
       "relatedVariant": "legacy.sv.0599"
@@ -104,26 +126,37 @@
       "entryId": "shared.expression.notebook.sv",
       "conceptId": "shared.expression.notebook",
       "displayWord": "ANTECKNINGSBOK",
-      "previous": {
-        "hint": "Sammanbundna tomma sidor där man kan skriva.",
-        "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
-      },
-      "reviewed": {
-        "hint": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
-        "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
-      },
-      "language": "sv",
-      "changedFields": [
-        "hint"
-      ],
-      "beforePairSha256": "8e710ba4faf7c1616c4006bb45cda4133a036e17b4410d5d55d7f35094f9b074",
-      "afterPairSha256": "6a83f92db38cc3ea9701735960a59bbf1749a5c29fd708634ba9d24da54717f4",
-      "gameplayLevel": "hard",
-      "legacyDifficulty": "hard",
       "acceptedAnswers": [
         "ANTECKNINGSBOK"
       ],
-      "reason": "Beskriv sidor och användning med konkreta ord.",
+      "language": "sv",
+      "role": ":16",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Sammanbundna tomma sidor där man kan skriva.",
+      "next": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
+      "counterpartBefore": "Här skriver du ner egna tankar innan du glömmer dem.",
+      "counterpartAfter": "Här skriver du ner egna tankar innan du glömmer dem.",
+      "gameplayLevel": "hard",
+      "legacyDifficulty": "hard",
+      "source": {
+        "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+        "head": "c86f3dc74f508a25bd490e47c7f26a0a2b5772ca",
+        "blob": "ab2d114eea0330701531728afc2d2fe4d980875c",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json",
+        "originalReviewComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "historicalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "canonicalPath": "content/source/launch-sv-clue-revisions.json",
+        "canonicalBaseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "editorialBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "catalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "index": 489
+        }
+      },
+      "status": "hold-semantic-review",
+      "reason": "Direct clue and retained vague clue both explicitly prompt writing things down to remember; preserve exact historical pair and request independent distinction review before publication, no new writing now.",
       "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
       "relatedVariant": "legacy.en.0638"
     },
@@ -131,26 +164,74 @@
       "entryId": "shared.expression.tshirt.sv",
       "conceptId": "shared.expression.tshirt",
       "displayWord": "T-SHIRT",
-      "previous": {
-        "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
-        "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
-      },
-      "reviewed": {
-        "hint": "En tunn tröja med korta ärmar, utan knappar framtill.",
-        "vagueHint": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet."
-      },
-      "language": "sv",
-      "changedFields": [
-        "hint",
-        "vagueHint"
-      ],
-      "beforePairSha256": "886bb9bc97ad9477015187e58d342140048000a02c4fdfc3993a4c85cb6f2ddc",
-      "afterPairSha256": "a5c197acae470cf6f1dbbb6d589795347aedd3d9fdd0b68e54af695b9fc00a2c",
-      "gameplayLevel": "hard",
-      "legacyDifficulty": "hard",
       "acceptedAnswers": [
         "T-SHIRT"
       ],
+      "language": "sv",
+      "role": ":16",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+      "next": "En tunn tröja med korta ärmar, utan knappar framtill.",
+      "counterpartBefore": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen.",
+      "counterpartAfter": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet.",
+      "gameplayLevel": "hard",
+      "legacyDifficulty": "hard",
+      "source": {
+        "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+        "head": "c86f3dc74f508a25bd490e47c7f26a0a2b5772ca",
+        "blob": "ab2d114eea0330701531728afc2d2fe4d980875c",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json",
+        "originalReviewComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "historicalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "canonicalPath": "content/source/launch-sv-clue-revisions.json",
+        "canonicalBaseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "editorialBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "catalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "index": 551
+        }
+      },
+      "status": "conditional-prepared-source-delta",
+      "reason": "Beskriv synliga egenskaper direkt; vag separat sommarsituation.",
+      "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+      "relatedVariant": "legacy.en.0627"
+    },
+    {
+      "entryId": "shared.expression.tshirt.sv",
+      "conceptId": "shared.expression.tshirt",
+      "displayWord": "T-SHIRT",
+      "acceptedAnswers": [
+        "T-SHIRT"
+      ],
+      "language": "sv",
+      "role": ":16",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen.",
+      "next": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet.",
+      "counterpartBefore": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+      "counterpartAfter": "En tunn tröja med korta ärmar, utan knappar framtill.",
+      "gameplayLevel": "hard",
+      "legacyDifficulty": "hard",
+      "source": {
+        "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+        "head": "c86f3dc74f508a25bd490e47c7f26a0a2b5772ca",
+        "blob": "ab2d114eea0330701531728afc2d2fe4d980875c",
+        "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json",
+        "originalReviewComment": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "historicalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "canonicalPath": "content/source/launch-sv-clue-revisions.json",
+        "canonicalBaseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "editorialBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "catalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "index": 551
+        }
+      },
+      "status": "conditional-prepared-source-delta",
       "reason": "Beskriv synliga egenskaper direkt; vag separat sommarsituation.",
       "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
       "relatedVariant": "legacy.en.0627"
@@ -160,11 +241,11 @@
     "path": "content/source/launch-sv-clue-revisions.json",
     "operation": "append-exact-reviewed-native-pairs",
     "beforeSha256": "78dc7461b74160c39123a582de3a4901dd9c176a18815db8918f4a08def80bb3",
-    "afterSha256": "fe83804d4b70ea4d69a7938b28bfb3293acef36cfbcbdf67f6e97edc3808fb4c",
+    "afterSha256": "46c1e9af811c4309641606ba4a3bf628982f097527e44289b9705a1dbabb4cad",
     "beforeGitBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
-    "afterGitBlob": "8a560df4836557d8eda5c4bfad263d1dafc6e3a6",
+    "afterGitBlob": "844125b7f840254c3ad91019be0cf19bed7b4f95",
     "oldRows": 15,
-    "newRows": 19,
+    "newRows": 18,
     "rows": [
       {
         "entryId": "shared.expression.childbook.sv",
@@ -193,19 +274,6 @@
         }
       },
       {
-        "entryId": "shared.expression.notebook.sv",
-        "conceptId": "shared.expression.notebook",
-        "displayWord": "ANTECKNINGSBOK",
-        "previous": {
-          "hint": "Sammanbundna tomma sidor där man kan skriva.",
-          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
-        },
-        "reviewed": {
-          "hint": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
-          "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
-        }
-      },
-      {
         "entryId": "shared.expression.tshirt.sv",
         "conceptId": "shared.expression.tshirt",
         "displayWord": "T-SHIRT",
@@ -219,7 +287,10 @@
         }
       }
     ],
-    "materialization": "After F explicitly supports and approves this type and actual package: reread current canonical bytes; reject changed identity/before pair or existing target; append precisely these four rows only; local before/after hashes valid for this base only; preserve existing 15 rows. Do not edit generated catalog, historic corrections or add new engine."
+    "heldEntryIds": [
+      "shared.expression.notebook.sv"
+    ],
+    "materialization": "Conditional source preparation only; recipient :30/:00 sole release owner through #731/#794, only after current release, B1 and appropriate stage/reservation allow. Re-read current main/exact prior rows, materialize precise approved source delta in ordinary PR and run required QA/owner approval/live verification. No activation approval, #793 handoff, direct generated catalog edit, runtime change or new queue."
   },
   "mapping": {
     "game": "Huvudspelet / Alla ord",
@@ -326,7 +397,7 @@
     "testDataStatus": "proposed data only; F trusted schema, exact test execution, actual build/runtime/Cloudflare and relevant device tests not yet verified"
   },
   "dependencies": {
-    "F": "Not implemented. #794 B1, #795 draft. No activation/PR/QA dispatch until explicit verified supported F content policy and approval.",
+    "F": "Conditional source preparation only; recipient :30/:00 sole release owner through #731/#794, only after current release, B1 and appropriate stage/reservation allow. Re-read current main/exact prior rows, materialize precise approved source delta in ordinary PR and run required QA/owner approval/live verification. No activation approval, #793 handoff, direct generated catalog edit, runtime change or new queue.",
     "legacyPeers": [
       {
         "entryId": "legacy.sv.0591",
@@ -1118,8 +1189,8 @@
     "scope": "Exact targets and source/descriptor checks, not all PR diffs/hidden archives or fully built bank. B23 and en clothing 23 remain protected; no new copies."
   },
   "handoff": {
-    "recipient": ":00 / central Actions coordination only",
-    "stage": "await F explicit content-policy and exact approval",
+    "recipient": ":30/:00 sole release owner",
+    "stage": "conditional preparation, not active intake",
     "noActiveRelease": true,
     "qaDispatch": false,
     "mainWrite": false,
@@ -1133,5 +1204,383 @@
     "localTargetPairsTested": 4,
     "mainChanges": 0,
     "liveVerified": 0
+  },
+  "recoveryCheckpoint20261223T1816": {
+    "scheduled": "2026-12-23T18:16:00+01:00",
+    "scope": "Huvudspel :16, even hour recovery only, sv first then en; no new content",
+    "mainVerified": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+    "priorDraftHead": "c86f3dc74f508a25bd490e47c7f26a0a2b5772ca",
+    "priorDraftBlob": "ab2d114eea0330701531728afc2d2fe4d980875c",
+    "originalMainBaseline": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "priorManifestEvidence": {
+      "changes": [
+        {
+          "entryId": "shared.expression.childbook.sv",
+          "conceptId": "shared.expression.childbook",
+          "displayWord": "BARNBOK",
+          "previous": {
+            "hint": "Läsning som skrivits särskilt för unga läsare.",
+            "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+          },
+          "reviewed": {
+            "hint": "En bok med berättelser, bilder eller fakta som är gjord för unga läsare.",
+            "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+          },
+          "language": "sv",
+          "changedFields": [
+            "hint"
+          ],
+          "beforePairSha256": "6af7023705f4588706184cd9e173a23347941d6ff61aaa1e98aa64eee27f90ed",
+          "afterPairSha256": "bb1fb78e338c25afb4b6d868ae2e9445a1b879a29064627713fa10f22be58f8c",
+          "gameplayLevel": "easy",
+          "legacyDifficulty": "easy",
+          "acceptedAnswers": [
+            "BARNBOK"
+          ],
+          "reason": "Byt abstrakt läsning mot ett tydligt föremål och innehåll för barn.",
+          "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+          "relatedVariant": "legacy.sv.0591"
+        },
+        {
+          "entryId": "shared.expression.schoolbag.sv",
+          "conceptId": "shared.expression.schoolbag",
+          "displayWord": "SKOLVÄSKA",
+          "previous": {
+            "hint": "Behållare som elever tar med läroböcker och pennor i.",
+            "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+          },
+          "reviewed": {
+            "hint": "En väska som elever kan bära böcker, pennor och annat till lektionen i.",
+            "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+          },
+          "language": "sv",
+          "changedFields": [
+            "hint"
+          ],
+          "beforePairSha256": "fcfb0aadc4a8c692032901b12a6262d8c029d00eb67a1731001bc5f262e730d4",
+          "afterPairSha256": "6e43c60949b76ec7b9b4731a94f317f8e19432497fe71e1b544707814d2f5c7e",
+          "gameplayLevel": "medium",
+          "legacyDifficulty": "hard",
+          "acceptedAnswers": [
+            "SKOLVÄSKA"
+          ],
+          "reason": "Byt behållare mot vardagligt föremål; bevara befintligt vagare vardagsexempel.",
+          "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+          "relatedVariant": "legacy.sv.0599"
+        },
+        {
+          "entryId": "shared.expression.notebook.sv",
+          "conceptId": "shared.expression.notebook",
+          "displayWord": "ANTECKNINGSBOK",
+          "previous": {
+            "hint": "Sammanbundna tomma sidor där man kan skriva.",
+            "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+          },
+          "reviewed": {
+            "hint": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
+            "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+          },
+          "language": "sv",
+          "changedFields": [
+            "hint"
+          ],
+          "beforePairSha256": "8e710ba4faf7c1616c4006bb45cda4133a036e17b4410d5d55d7f35094f9b074",
+          "afterPairSha256": "6a83f92db38cc3ea9701735960a59bbf1749a5c29fd708634ba9d24da54717f4",
+          "gameplayLevel": "hard",
+          "legacyDifficulty": "hard",
+          "acceptedAnswers": [
+            "ANTECKNINGSBOK"
+          ],
+          "reason": "Beskriv sidor och användning med konkreta ord.",
+          "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+          "relatedVariant": "legacy.en.0638"
+        },
+        {
+          "entryId": "shared.expression.tshirt.sv",
+          "conceptId": "shared.expression.tshirt",
+          "displayWord": "T-SHIRT",
+          "previous": {
+            "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+            "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+          },
+          "reviewed": {
+            "hint": "En tunn tröja med korta ärmar, utan knappar framtill.",
+            "vagueHint": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet."
+          },
+          "language": "sv",
+          "changedFields": [
+            "hint",
+            "vagueHint"
+          ],
+          "beforePairSha256": "886bb9bc97ad9477015187e58d342140048000a02c4fdfc3993a4c85cb6f2ddc",
+          "afterPairSha256": "a5c197acae470cf6f1dbbb6d589795347aedd3d9fdd0b68e54af695b9fc00a2c",
+          "gameplayLevel": "hard",
+          "legacyDifficulty": "hard",
+          "acceptedAnswers": [
+            "T-SHIRT"
+          ],
+          "reason": "Beskriv synliga egenskaper direkt; vag separat sommarsituation.",
+          "originalStatus": "Samordnas; inte del av 70-parsmanifestet",
+          "relatedVariant": "legacy.en.0627"
+        }
+      ],
+      "canonicalSourceDelta": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "operation": "append-exact-reviewed-native-pairs",
+        "beforeSha256": "78dc7461b74160c39123a582de3a4901dd9c176a18815db8918f4a08def80bb3",
+        "afterSha256": "fe83804d4b70ea4d69a7938b28bfb3293acef36cfbcbdf67f6e97edc3808fb4c",
+        "beforeGitBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "afterGitBlob": "8a560df4836557d8eda5c4bfad263d1dafc6e3a6",
+        "oldRows": 15,
+        "newRows": 19,
+        "rows": [
+          {
+            "entryId": "shared.expression.childbook.sv",
+            "conceptId": "shared.expression.childbook",
+            "displayWord": "BARNBOK",
+            "previous": {
+              "hint": "Läsning som skrivits särskilt för unga läsare.",
+              "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+            },
+            "reviewed": {
+              "hint": "En bok med berättelser, bilder eller fakta som är gjord för unga läsare.",
+              "vagueHint": "Kan bli en berättelse som en vuxen läser vid läggdags."
+            }
+          },
+          {
+            "entryId": "shared.expression.schoolbag.sv",
+            "conceptId": "shared.expression.schoolbag",
+            "displayWord": "SKOLVÄSKA",
+            "previous": {
+              "hint": "Behållare som elever tar med läroböcker och pennor i.",
+              "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+            },
+            "reviewed": {
+              "hint": "En väska som elever kan bära böcker, pennor och annat till lektionen i.",
+              "vagueHint": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+            }
+          },
+          {
+            "entryId": "shared.expression.notebook.sv",
+            "conceptId": "shared.expression.notebook",
+            "displayWord": "ANTECKNINGSBOK",
+            "previous": {
+              "hint": "Sammanbundna tomma sidor där man kan skriva.",
+              "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+            },
+            "reviewed": {
+              "hint": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
+              "vagueHint": "Här skriver du ner egna tankar innan du glömmer dem."
+            }
+          },
+          {
+            "entryId": "shared.expression.tshirt.sv",
+            "conceptId": "shared.expression.tshirt",
+            "displayWord": "T-SHIRT",
+            "previous": {
+              "hint": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+              "vagueHint": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen."
+            },
+            "reviewed": {
+              "hint": "En tunn tröja med korta ärmar, utan knappar framtill.",
+              "vagueHint": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet."
+            }
+          }
+        ],
+        "materialization": "After F explicitly supports and approves this type and actual package: reread current canonical bytes; reject changed identity/before pair or existing target; append precisely these four rows only; local before/after hashes valid for this base only; preserve existing 15 rows. Do not edit generated catalog, historic corrections or add new engine."
+      },
+      "dependenciesF": "Not implemented. #794 B1, #795 draft. No activation/PR/QA dispatch until explicit verified supported F content policy and approval.",
+      "status": "recovered-reviewed-inactive",
+      "handoff": {
+        "recipient": ":00 / central Actions coordination only",
+        "stage": "await F explicit content-policy and exact approval",
+        "noActiveRelease": true,
+        "qaDispatch": false,
+        "mainWrite": false,
+        "liveVerified": false
+      }
+    },
+    "dedup": {
+      "namedClueRefs": 50,
+      "namedVocabularyRefs": 18,
+      "openPRs": 401,
+      "nonDependabotPRFileListings": 374,
+      "listedChangedFiles": 3610,
+      "uniqueRelevantJSONBlobs": 185,
+      "errors": 0,
+      "exactDuplicateFields": 0,
+      "pr46": "Actual per-target editorial rows and decision signatures unchanged between merge-base 294546f5 and head b09f9856 (older snapshot, not active target conflict).",
+      "pr410": "Actual target Icelandic rows is.ordinary.06.17 and is.ordinary.19.24 unchanged between merge-base 173dce405 and head cd3e3f2c.",
+      "otherPRs": "#730/#733 coverage/report and existing #761 launch adapter, #729/#679 level/workstream only for targets; no exact next text in 185 relevant blobs.",
+      "reservations": "#800 merge 9fe4bc31, release awaiting_live; latest journal 8001821453 DNS block on iPad live checks, only central release owner may continue. #798 reserved thereafter, #799 isolated draft and old exact-base proof stale; #797 dormant. No new PR/QA."
+    },
+    "validation": {
+      "result": "PASS",
+      "checkedFields": 9,
+      "rawEntries": 235,
+      "correctionRows": 213,
+      "correctionFields": 0,
+      "lookups": 2350,
+      "svSelectedFields": 4,
+      "svDiff": [
+        [
+          "shared.expression.childbook.sv",
+          "sv"
+        ],
+        [
+          "shared.expression.schoolbag.sv",
+          "sv"
+        ],
+        [
+          "shared.expression.tshirt.sv",
+          "sv"
+        ]
+      ],
+      "enDiff": [
+        [
+          "shared-game.umbrella.de",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.es",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.zh-Hans",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.ja",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.ko",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.de",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.es",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.zh-Hans",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.ja",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.ko",
+          "en"
+        ],
+        [
+          "subject.job.pilot.de",
+          "en"
+        ],
+        [
+          "subject.job.pilot.es",
+          "en"
+        ],
+        [
+          "subject.job.pilot.zh-Hans",
+          "en"
+        ],
+        [
+          "subject.job.pilot.ja",
+          "en"
+        ],
+        [
+          "subject.job.pilot.ko",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.fr",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.fr",
+          "en"
+        ],
+        [
+          "subject.job.pilot.fr",
+          "en"
+        ],
+        [
+          "legacy.en.0521",
+          "en"
+        ],
+        [
+          "legacy.en.0581",
+          "en"
+        ],
+        [
+          "legacy.sr.0212",
+          "en"
+        ],
+        [
+          "legacy.sr.0521",
+          "en"
+        ],
+        [
+          "legacy.sr.0581",
+          "en"
+        ],
+        [
+          "legacy.sv.0212",
+          "en"
+        ],
+        [
+          "legacy.sv.0521",
+          "en"
+        ],
+        [
+          "legacy.sv.0581",
+          "en"
+        ],
+        [
+          "legacy.en.0212",
+          "en"
+        ],
+        [
+          "extension.fr.en.0640",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.fi",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.fi",
+          "en"
+        ],
+        [
+          "subject.job.pilot.fi",
+          "en"
+        ]
+      ],
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "levelIdentityVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "scope": "235 actual raw catalog rows across all 18 shards, select concept/linked peers and existing 15 adapter targets; 213 actual current correction rows; source hashes verified, current/historical SV catalog and editorial blobs equal; 8/8 original pair hashes SHA-256 JSON array verified; normalized 5 changed scalar fields; 3 conditional native rows/4 fields; 2350 lookups. Hypothetical adapter only, no complete rebuilt bank, action/browser/device/live test. Preserve all independent SV support/other language clues and all non-clue fields."
+    },
+    "counts": {
+      "historicalPrimaryFieldsChecked": 5,
+      "normalizedFields": 5,
+      "conditionalFields": 4,
+      "holdFields": 1,
+      "newlyRecoveredUnsaved": 0,
+      "newText": 0,
+      "activeIntake": 0,
+      "main": 0,
+      "live": 0
+    },
+    "handoff": "Conditional source preparation only; recipient :30/:00 sole release owner through #731/#794, only after current release, B1 and appropriate stage/reservation allow. Re-read current main/exact prior rows, materialize precise approved source delta in ordinary PR and run required QA/owner approval/live verification. No activation approval, #793 handoff, direct generated catalog edit, runtime change or new queue.",
+    "next": "Notebook hold review after existing packages prioritized; do not generate or edit pair now."
   }
 }
