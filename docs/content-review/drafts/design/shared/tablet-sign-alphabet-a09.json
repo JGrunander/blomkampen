@@ -217,5 +217,110 @@
     ],
     "concreteHold": "Current #759 CSS uses clamp(96px,17vw,138px) / clamp(96px,13vw,138px); test compares target width to 80% of image width, not 75% of prior drop target. Original 4-file patch contexts are uniquely present (11/11), but no app/browser QA; coordinated implementation must be size-corrected and tested rather than blind merge.",
     "releaseScope": "Reuse only the unique layout deltas in existing #759 stream, not unrelated QR/sharing changes just because they share the PR; preserve all other existing work; no duplicate implementation or concurrent PR while #799/B1 is active."
+  },
+  "isolatedSourcePreparation20261223": {
+    "entryIds": [
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A15"
+    ],
+    "role": ":30",
+    "category": "design",
+    "language": "shared",
+    "sourceCommit": "58b620a98490bc19d39c76d28ab2bd20ff1b84af",
+    "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "sourcePrs": [
+      723,
+      759
+    ],
+    "status": "detached-source-delta; not active PR; not approval; full QA pending",
+    "activationApproved": false,
+    "files": [
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "94f8250e2861f5862d4b9e57ff4ef5b976bbaf08"
+      },
+      {
+        "path": "src/components/ToddlerDragDrop.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb98b441c9b6e4cb3b139ee6aa56b019547c663e"
+      },
+      {
+        "path": "src/index.css",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8a5f37e8109a54a017bebc35fd012dc1979091c"
+      },
+      {
+        "path": "e2e/handAlphabetTablet.spec.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71b97111aca28c86f3f662a2336b8fc61170e1fa"
+      },
+      {
+        "path": "e2e/shared-game.spec.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b6b2a46c47a7ddd22edb0403135e3e5d9c67380"
+      },
+      {
+        "path": "src/test/handAlphabetTabletTarget.test.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "800bf8c0083434525956baaa56cd6e5130c06099"
+      }
+    ],
+    "exactReadback": [
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "hash": true,
+        "bytes": true
+      },
+      {
+        "path": "src/components/ToddlerDragDrop.tsx",
+        "hash": true,
+        "bytes": true
+      },
+      {
+        "path": "src/index.css",
+        "hash": true,
+        "bytes": true
+      },
+      {
+        "path": "e2e/handAlphabetTablet.spec.ts",
+        "hash": true,
+        "bytes": true
+      },
+      {
+        "path": "e2e/shared-game.spec.ts",
+        "hash": true,
+        "bytes": true
+      },
+      {
+        "path": "src/test/handAlphabetTabletTarget.test.tsx",
+        "hash": true,
+        "bytes": true
+      }
+    ],
+    "geometry": {
+      "originalCssClasses": "w-10 h-12 sm:w-12 sm:h-14 md:w-14 md:h-16",
+      "assumedRootPixels": 16,
+      "originalNominalTabletSize": "56×64 px >=768px; 48×56 px 700–767px",
+      "newNominalTabletSize": "42×48 px >=768px; 36×42 px 700–767px",
+      "ratioWidthAndHeight": 0.75,
+      "actualRenderedGameMeasurement": "not yet measured"
+    },
+    "scope": "Reuses unmerged #759's real portal, drag state and placeholder, excludes sharing/QR and compact common-sign changes; retains A15's exact two source hunks. Correction of the tablet size and proposed exact ?/filled/geometric E2E assertions are prepublication review material only.",
+    "QA": {
+      "static": "six source and test files byte-identical readback; exact source scope checked",
+      "isolatedBrowser": "attempted; Chromium executable missing (/usr/lib/chromium/chromium), no actual browser tests completed",
+      "full": "not run; Copilot verify isolated proposal when #799/B1 reservation permits"
+    },
+    "release": "No new PR/branch, no production changes; Copilot to review proposed exact delta, coordinate #723/#759, required QA, Claude review, normal approval and Cloudflare verification."
   }
 }
