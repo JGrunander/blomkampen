@@ -99,7 +99,29 @@ test('all 29 hand alphabet mappings use the new atlas with the answer labels mas
  await expect(page.getByRole('heading',{name:'Svenska handalfabetet · A–Ö'})).toBeVisible();
  const letters=page.getByTestId('hand-alphabet-letter');await expect(letters).toHaveCount(29);
  expect(await letters.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-letter')).join(''))).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ');
- await expect.poll(()=>letters.evaluateAll(nodes=>nodes.every(n=>(n as HTMLImageElement).complete&&(n as HTMLImageElement).naturalWidth===512))).toBe(true);
+ const expectedSources=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'].map(letter=>{
+   const slug=letter==='Å'?'aa':letter==='Ä'?'ae':letter==='Ö'?'oe':letter.toLowerCase();
+   return '/sign-language/alphabet/'+slug+(letter==='Ö'?'.svg':'.png');
+ });
+ expect(await letters.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src')))).toEqual(expectedSources);
+ await expect.poll(()=>letters.evaluateAll(nodes=>nodes.every(n=>{
+   const image=n as HTMLImageElement;
+   return image.complete && image.naturalWidth>=1024 && image.naturalHeight>=1024 && image.naturalWidth===image.naturalHeight && getComputedStyle(image).objectFit==='contain';
+ }))).toBe(true);
+ // Sample both raster and embedded-SVG zoom paths without changing the source or aspect ratio.
+ for(const index of [26,28]){
+   await letters.nth(index).locator('..').click();
+   const zoom=page.getByTestId('sign-image-zoom');
+   const image=zoom.locator('img');
+   await expect(zoom).toBeVisible();
+   await expect(image).toHaveAttribute('src',expectedSources[index]);
+   await expect.poll(()=>image.evaluate(n=>{
+     const image=n as HTMLImageElement;
+     return image.complete && image.naturalWidth>=1024 && image.naturalHeight>=1024 && image.naturalWidth===image.naturalHeight && getComputedStyle(image).objectFit==='contain';
+   })).toBe(true);
+   await zoom.getByRole('button',{name:'Stäng förstoring'}).click();
+   await expect(zoom).toBeHidden();
+ }
  const response=await page.request.get('/sign-language/swedish-handalphabet-reference.png');expect(response.ok()).toBe(true);
  await page.screenshot({path:'test-results/hand-alphabet-all.png',fullPage:true});
 });

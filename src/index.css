@@ -2592,3 +2592,109 @@ button.round-graphite:hover { background: #373841; color: white; }
     width: var(--title-flower-size,44px); height: var(--title-flower-size,44px);
   }
 }
+
+/* iPad fingerspelling: keep the live answer/drop target on the image/flower
+   centerline and dedicate the freed lower area to larger touch keys. The
+   The target is 75% of the existing sm/md slot dimensions (48×56 / 56×64 at 16px rem). */
+.word-game-shell[data-sign-tablet-layout] .sign-flower-row.sign-flower-row {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  gap:clamp(10px,2.4vw,25px);
+  margin-block:auto;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-character.sign-character { margin-inline:0; }
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer {
+  --sign-answer-width:2.25rem;
+  --sign-answer-height:2.625rem;
+  position:relative;
+  flex:0 0 var(--sign-answer-width);
+  width:var(--sign-answer-width);
+  height:var(--sign-answer-height);
+  pointer-events:auto;
+  touch-action:none;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-label {
+  position:absolute;
+  bottom:calc(100% + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  color:hsl(var(--foreground));
+  border-bottom:2px solid currentColor;
+  font-size:clamp(16px,2.2vw,22px);
+  line-height:1.25;
+  white-space:nowrap;
+  font-weight:650;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host,
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] {
+  width:100%; height:100%; padding:0; display:grid; place-items:center;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] > .contents > div {
+  padding:0;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) {
+  width:var(--sign-answer-width); height:var(--sign-answer-height);
+  min-width:0; min-height:0; margin:0;
+  display:grid; place-items:center;
+  border:3px dashed #c49321;
+  border-radius:18px;
+  background:#fffaf0;
+  box-shadow:0 3px 8px #94641412;
+  overflow:visible;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well::before,
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well::after { content:none; }
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) > span {
+  font-size:1.75rem; line-height:1; font-weight:750;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well--empty > span,
+.word-game-shell[data-sign-tablet-layout] .sign-drop-placeholder {
+  color:#a16c08; -webkit-text-fill-color:#a16c08; -webkit-text-stroke:0;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well--filled,[data-filled="true"]) {
+  border-style:solid; border-color:#4ca477; background:#eaf8ed;
+}
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-highlighted="true"] { border-color:#147d89; background:#dff8f7; }
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-revealed="true"] { border-style:solid; }
+
+.word-game-shell[data-sign-tablet-layout] .game-area.game-area { margin-top:0; gap:4px; }
+.word-game-shell[data-sign-tablet-layout] .word-game-play-area { width:100%; max-width:100%; }
+.word-game-shell[data-sign-tablet-layout] :is([data-drag-keyboard],[data-game-keyboard]) { width:100%; max-width:100%; }
+.word-game-shell[data-sign-tablet-layout] :is([data-drag-keys],[data-game-keyboard] div:has(> [data-testid="letter-row"])) {
+  width:100% !important; max-width:100% !important; gap:8px;
+}
+.word-game-shell[data-sign-tablet-layout] :is([data-testid="letter-row"],[data-drag-keys] > div) { gap:8px !important; }
+.word-game-shell[data-sign-tablet-layout] [data-drag-keys] > div > div {
+  max-width:calc((100vw - 120px) / var(--row-length));
+}
+/* Keep manual keyboard size steps monotonic above the new tablet default. */
+.word-game-shell[data-sign-tablet-layout] :is([data-drag-keyboard],[data-game-keyboard]) { --sign-key-scale:1; }
+.word-game-shell[data-sign-tablet-layout] [data-letter-size="2"] { --sign-key-scale:1.08; }
+.word-game-shell[data-sign-tablet-layout] [data-letter-size="3"] { --sign-key-scale:1.16; }
+.word-game-shell[data-sign-tablet-layout] [data-letter-size="4"] { --sign-key-scale:1.24; }
+.word-game-shell[data-sign-tablet-layout] [data-letter-size="5"] { --sign-key-scale:1.32; }
+.word-game-shell[data-sign-tablet-layout] [data-drag-keyboard] [data-drag-keys] > div > div {
+  width:min(calc(8vw * var(--sign-key-scale)),calc((100vw - 120px) / var(--row-length)),82px) !important;
+}
+.word-game-shell[data-sign-tablet-layout] [data-game-keyboard] [data-testid="letter-row"]:not([style]) > div > button:first-child {
+  width:min(calc(7.6vw * var(--sign-key-scale)),calc((100vw - 120px) / 11),76px) !important;
+}
+.word-game-shell[data-sign-tablet-layout] [data-drag-keyboard] [data-drag-keys] > div > div,
+.word-game-shell[data-sign-tablet-layout] [data-game-keyboard] [data-testid="letter-row"] > div > button:first-child {
+  height:calc(clamp(58px,8dvh,86px) * var(--sign-key-scale)) !important;
+  font-size:calc(clamp(30px,4.4vw,42px) * var(--sign-key-scale)) !important;
+  font-weight:750 !important;
+  border-radius:14px !important;
+}
+@media (min-width:768px) {
+  .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer {
+    --sign-answer-width:2.625rem;
+    --sign-answer-height:3rem;
+  }
+}
+@media (orientation:landscape) {
+  .word-game-shell[data-sign-tablet-layout] [data-drag-keyboard] [data-drag-keys] > div > div,
+  .word-game-shell[data-sign-tablet-layout] [data-game-keyboard] [data-testid="letter-row"] > div > button:first-child { height:calc(clamp(52px,7.7dvh,72px) * var(--sign-key-scale)) !important; }
+}
