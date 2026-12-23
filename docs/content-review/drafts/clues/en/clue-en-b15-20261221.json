@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-typed-source-handoff",
+  "status": "partially-prepared-awaiting-verified-recipient",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -127,12 +127,10 @@
     "sv-en shared runtime"
   ],
   "dependencies": [
-    "typed source handoff #793",
-    "exact owner approval",
-    "coordinate #761 and sequential B08–B14 (original explicit dependency on block 09/B14)",
-    "semantic and reservation dedup against all older candidates",
-    "verify 13 companion source files' before/after semantic mapping and successor signatures",
-    "full QA and central Actions"
+    "#794 B1 and then verified clue receiver / sole release owner",
+    "exact base/head owner approval, ordinary QA and targeted production receipt",
+    "recheck earlier B08–B14 and #761 sequential reservation",
+    "apply selected source delta with typed companion/successor checks; hold PHONE; no broad JSON whitelist"
   ],
   "verification": {
     "historicalJournalReports": "19/19 history, content build, workstream, 7/7 catalog tests; historical evidence only, not current full QA",
@@ -173,9 +171,16 @@
         "previousBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7795020473"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "conditional-prepared-not-accepted",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification.",
+      "recoveryReview": "Konkret definition av utbildad person/yrke; separat viktlös stationssituation.",
+      "gameplayLevel": "medium",
+      "currentSource": {
+        "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+        "path": "content/source/existing-review/en.json",
+        "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+      }
     },
     {
       "contentId": "legacy.en.0177:direct",
@@ -206,9 +211,16 @@
         "previousBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7795020473"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "conditional-prepared-not-accepted",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification.",
+      "recoveryReview": "Naturdefinition med fysisk storlek; separat utforskarsituation.",
+      "gameplayLevel": "easy",
+      "currentSource": {
+        "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+        "path": "content/source/existing-review/en.json",
+        "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+      }
     },
     {
       "contentId": "legacy.en.0209:direct",
@@ -239,9 +251,16 @@
         "previousBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7795020473"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold-not-approved",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification.",
+      "recoveryReview": "HOLD: device + information over a distance omfattar även dator/radio; vag ledtråd upprepar samtal på avstånd. Bevarat original, ingen omskrivning.",
+      "gameplayLevel": "easy",
+      "currentSource": {
+        "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+        "path": "content/source/existing-review/en.json",
+        "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+      }
     },
     {
       "contentId": "legacy.en.0273:direct",
@@ -272,9 +291,859 @@
         "previousBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7795020473"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "conditional-prepared-not-accepted",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification.",
+      "recoveryReview": "Skolspecifik lektionspaus för vila/lek; separat bollsituation.",
+      "gameplayLevel": "medium",
+      "currentSource": {
+        "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+        "path": "content/source/existing-review/en.json",
+        "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+      }
     }
-  ]
+  ],
+  "recoveryCheckpoint20261223T1916": {
+    "scheduled": "2026-12-23T19:16:00+01:00",
+    "scope": "Huvudspel :16, endast återbruk av redan producerade svenska/engelska ledtrådar; inga nya ord eller formuleringar",
+    "mainVerified": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+    "previousOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8002078725",
+    "journalReadThrough": 8003327090,
+    "releaseContext": "#800 merged; release owner verified deployed SHA but iPad live-check DNS-blocked awaiting_live. #799 exclusively reserved original Copilot session, #798 reservation retained and media pause, #797 dormant; no active competing PR or QA. #794 B1 then verified clue receiver.",
+    "dedup": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPRs": 401,
+      "nonDependencyPRsWithFiles": 374,
+      "changedFileRecords": 3610,
+      "readRelevantPRJsonBlobs": 185,
+      "otherDraftExactDuplicates": 0,
+      "exactNextInRelevantPRBlobs": 0,
+      "pr46": "Actual merge-base 294546f5e1a821044200f9ff0585e424e2498b80 vs head b09f98569ebcaf12ab368604fafa179191285ae9; EN targeted rows unchanged/absent both; SV math and written-test unchanged, high-school row and decision changed (hold). Relevant decision signatures checked."
+    },
+    "test": {
+      "command": "node --experimental-strip-types test.cjs (isolated exact source functions; local scoped input, no QA dispatch)",
+      "result": "PASS",
+      "checkedFields": 7,
+      "rawEntries": 217,
+      "correctionRows": 199,
+      "lookups": 2170,
+      "svSelectedFields": 1,
+      "svLookupChanges": 1,
+      "enLookupChanges": 30,
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "levelIdentityVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "notLive": true,
+      "sourceFunctions": [
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+        },
+        {
+          "path": "src/content/exercises.ts",
+          "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+        }
+      ],
+      "negativeTests": "duplicate and stale SV refused; both paths idempotent"
+    },
+    "consumption": "No new media, design, spelling, answers, levels or game routes. Existing media untouched, not independently revalidated in this source-only pass. Shared Alla ord / Dela / sv/en; no live proof. Release owner rechecks current main, dependencies, exact PR, targeted tests and all production gates.",
+    "priorDraftHead": "6df86476ee152135bc03d3a666845908ebaefc94",
+    "priorDraftBlob": "a835ce65411f785a3d865586a7e99d42b7c57c04",
+    "originalMainBaseline": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "previousStatus": "held-for-typed-source-handoff",
+    "priorDependencies": [
+      "typed source handoff #793",
+      "exact owner approval",
+      "coordinate #761 and sequential B08–B14 (original explicit dependency on block 09/B14)",
+      "semantic and reservation dedup against all older candidates",
+      "verify 13 companion source files' before/after semantic mapping and successor signatures",
+      "full QA and central Actions"
+    ],
+    "canonicalSource": {
+      "path": "content/source/existing-review/en.json",
+      "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "currentSha256": "727df636d4af12263becf98f26b3f809030f0ca233683866a86701b97856218c",
+      "preparedSubsetBlob": "34776f66b4167aebe408cd689c20eb76d5e6d974",
+      "preparedSubsetSha256": "3dbeaa40e929ce8b79b7993d264cebf256df59cbbd5aa2bb501e93e9b9c6dd57",
+      "sourceEvidence": [
+        {
+          "pointer": "/28/hint",
+          "previous": "Hole in the rock.",
+          "next": "A natural hollow space in rock that is large enough to enter.",
+          "previousBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
+          "nextBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
+          "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "currentValue": "Hole in the rock.",
+          "currentExact": true,
+          "originalRow": {
+            "entryId": "legacy.en.0177",
+            "conceptId": "legacy.sv.0177",
+            "displayWord": "CAVE",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level.",
+              "Nature review 2026-10-28: meaning, category, noun form, spelling/reading/input, native word level and both clues assessed. Avoided universal claims about colour, season, cleanliness, habitat and danger. Stream variants remain linked to the small-watercourse concept."
+            ],
+            "hint": "Hole in the rock.",
+            "vagueHint": "The explorer switches on a headlamp as the path continues inside the rock.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second nature calibration: native meaning and form, category, local word level and independent direct/inferential clue routes assessed. Kept readings, answer units and all existing accepted answers; broad native terms and small-watercourse variants retain their actual meanings.",
+              "Local word level reassessed and retained; familiarity, spelling/input and specialist meaning considered separately from clue mode.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "historicalNextRow": {
+            "entryId": "legacy.en.0177",
+            "conceptId": "legacy.sv.0177",
+            "displayWord": "CAVE",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level.",
+              "Nature review 2026-10-28: meaning, category, noun form, spelling/reading/input, native word level and both clues assessed. Avoided universal claims about colour, season, cleanliness, habitat and danger. Stream variants remain linked to the small-watercourse concept."
+            ],
+            "hint": "A natural hollow space in rock that is large enough to enter.",
+            "vagueHint": "The explorer switches on a headlamp as the path continues inside the rock.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second nature calibration: native meaning and form, category, local word level and independent direct/inferential clue routes assessed. Kept readings, answer units and all existing accepted answers; broad native terms and small-watercourse variants retain their actual meanings.",
+              "Local word level reassessed and retained; familiarity, spelling/input and specialist meaning considered separately from clue mode.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "currentRow": {
+            "entryId": "legacy.en.0177",
+            "conceptId": "legacy.sv.0177",
+            "displayWord": "CAVE",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level.",
+              "Nature review 2026-10-28: meaning, category, noun form, spelling/reading/input, native word level and both clues assessed. Avoided universal claims about colour, season, cleanliness, habitat and danger. Stream variants remain linked to the small-watercourse concept."
+            ],
+            "hint": "Hole in the rock.",
+            "vagueHint": "The explorer switches on a headlamp as the path continues inside the rock.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second nature calibration: native meaning and form, category, local word level and independent direct/inferential clue routes assessed. Kept readings, answer units and all existing accepted answers; broad native terms and small-watercourse variants retain their actual meanings.",
+              "Local word level reassessed and retained; familiarity, spelling/input and specialist meaning considered separately from clue mode.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "wholeRowExact": true,
+          "entryId": "legacy.en.0177",
+          "catalog": {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+            "index": 828,
+            "reviewDifficulty": "easy",
+            "gameplayLevel": "easy"
+          },
+          "status": "conditional-prepared-not-accepted"
+        },
+        {
+          "pointer": "/29/hint",
+          "previous": "You call with it.",
+          "next": "A device used to talk, send messages or share information over a distance.",
+          "previousBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
+          "nextBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
+          "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "currentValue": "You call with it.",
+          "currentExact": true,
+          "originalRow": {
+            "entryId": "legacy.en.0209",
+            "conceptId": "legacy.sv.0209",
+            "displayWord": "PHONE",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level.",
+              "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+            ],
+            "hint": "You call with it.",
+            "vagueHint": "A signal can tell you someone far away wants to talk.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "historicalNextRow": {
+            "entryId": "legacy.en.0209",
+            "conceptId": "legacy.sv.0209",
+            "displayWord": "PHONE",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level.",
+              "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+            ],
+            "hint": "A device used to talk, send messages or share information over a distance.",
+            "vagueHint": "A signal can tell you someone far away wants to talk.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "currentRow": {
+            "entryId": "legacy.en.0209",
+            "conceptId": "legacy.sv.0209",
+            "displayWord": "PHONE",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level.",
+              "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+            ],
+            "hint": "You call with it.",
+            "vagueHint": "A signal can tell you someone far away wants to talk.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "wholeRowExact": true,
+          "entryId": "legacy.en.0209",
+          "catalog": {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+            "index": 860,
+            "reviewDifficulty": "easy",
+            "gameplayLevel": "easy"
+          },
+          "status": "hold-not-approved"
+        },
+        {
+          "pointer": "/288/hint",
+          "previous": "Travels to space",
+          "next": "A person trained to travel and work in space.",
+          "previousBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
+          "nextBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
+          "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "currentValue": "Travels to space",
+          "currentExact": true,
+          "originalRow": {
+            "entryId": "legacy.en.0531",
+            "conceptId": "subject.job.astronaut",
+            "displayWord": "ASTRONAUT",
+            "vagueHint": "May float in weightlessness while staying on a station in orbit.",
+            "hint": "Travels to space",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+            ]
+          },
+          "historicalNextRow": {
+            "entryId": "legacy.en.0531",
+            "conceptId": "subject.job.astronaut",
+            "displayWord": "ASTRONAUT",
+            "vagueHint": "May float in weightlessness while staying on a station in orbit.",
+            "hint": "A person trained to travel and work in space.",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+            ]
+          },
+          "currentRow": {
+            "entryId": "legacy.en.0531",
+            "conceptId": "subject.job.astronaut",
+            "displayWord": "ASTRONAUT",
+            "vagueHint": "May float in weightlessness while staying on a station in orbit.",
+            "hint": "Travels to space",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+            ]
+          },
+          "wholeRowExact": true,
+          "entryId": "legacy.en.0531",
+          "catalog": {
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+            "index": 182,
+            "reviewDifficulty": "hard",
+            "gameplayLevel": "medium"
+          },
+          "status": "conditional-prepared-not-accepted"
+        },
+        {
+          "pointer": "/739/hint",
+          "previous": "Break between classes",
+          "next": "A scheduled break from school lessons when children can rest or play.",
+          "previousBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
+          "nextBlob": "0157565d01be29cdde7cdc300957eb8cc5d6ba97",
+          "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "currentValue": "Break between classes",
+          "currentExact": true,
+          "originalRow": {
+            "entryId": "legacy.en.0273",
+            "conceptId": "legacy.sv.0273",
+            "displayWord": "RECESS",
+            "hint": "Break between classes",
+            "vagueHint": "The ball comes out when the books are put away for a while.",
+            "difficulty": "easy",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second school review: native meaning, spelling, actual accepted answer/input and category checked before independently assessing direct and indirect clues. Everyday situations distinguish the new indirect clues from definitions. Digit/number scope and the local school meaning of grade are preserved.",
+              "Existing native level reassessed and retained based on familiarity and local spelling/input, without a cross-language length threshold."
+            ]
+          },
+          "historicalNextRow": {
+            "entryId": "legacy.en.0273",
+            "conceptId": "legacy.sv.0273",
+            "displayWord": "RECESS",
+            "hint": "A scheduled break from school lessons when children can rest or play.",
+            "vagueHint": "The ball comes out when the books are put away for a while.",
+            "difficulty": "easy",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second school review: native meaning, spelling, actual accepted answer/input and category checked before independently assessing direct and indirect clues. Everyday situations distinguish the new indirect clues from definitions. Digit/number scope and the local school meaning of grade are preserved.",
+              "Existing native level reassessed and retained based on familiarity and local spelling/input, without a cross-language length threshold."
+            ]
+          },
+          "currentRow": {
+            "entryId": "legacy.en.0273",
+            "conceptId": "legacy.sv.0273",
+            "displayWord": "RECESS",
+            "hint": "Break between classes",
+            "vagueHint": "The ball comes out when the books are put away for a while.",
+            "difficulty": "easy",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second school review: native meaning, spelling, actual accepted answer/input and category checked before independently assessing direct and indirect clues. Everyday situations distinguish the new indirect clues from definitions. Digit/number scope and the local school meaning of grade are preserved.",
+              "Existing native level reassessed and retained based on familiarity and local spelling/input, without a cross-language length threshold."
+            ]
+          },
+          "wholeRowExact": true,
+          "entryId": "legacy.en.0273",
+          "catalog": {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+            "index": 924,
+            "reviewDifficulty": "easy",
+            "gameplayLevel": "medium"
+          },
+          "status": "conditional-prepared-not-accepted"
+        }
+      ],
+      "conditionalEntryIds": [
+        "legacy.en.0531",
+        "legacy.en.0177",
+        "legacy.en.0273"
+      ],
+      "heldEntryIds": [
+        "legacy.en.0209"
+      ]
+    },
+    "companionEvidence": [
+      {
+        "path": "content/source/danish-05.json",
+        "rows": [
+          {
+            "pointer": "/entries/33/pairs/en/hint",
+            "previous": "Hole in the rock.",
+            "next": "A natural hollow space in rock that is large enough to enter.",
+            "previousBlob": "5c1788b6acd98e8d6f508a6541c99244a0a531a8",
+            "nextBlob": "329c9c0954b10364a5ee1d5a5fb1baa2ab9e39b2",
+            "currentBlob": "5c1788b6acd98e8d6f508a6541c99244a0a531a8",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0177",
+            "entryId": "danish.vocabulary.0177",
+            "status": "conditional-prepared-not-accepted",
+            "originalRowIdentity": "danish.vocabulary.0177"
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-06.json",
+        "rows": [
+          {
+            "pointer": "/entries/6/pairs/en/hint",
+            "previous": "Break between classes.",
+            "next": "A scheduled break from school lessons when children can rest or play.",
+            "previousBlob": "a83b565ada647cbc2f1fa9330c0355387786f0be",
+            "nextBlob": "02019510e2b20877bb9db53d5201802e55e174be",
+            "currentBlob": "86f0a487f7f7b0cac0718a3f3e0f242433eca1a7",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0273",
+            "entryId": "danish.vocabulary.0273",
+            "status": "conditional-prepared-not-accepted",
+            "originalRowIdentity": "danish.vocabulary.0273"
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-07.json",
+        "rows": [
+          {
+            "pointer": "/entries/25/pairs/en/hint",
+            "previous": "You call with it.",
+            "next": "A device used to talk, send messages or share information over a distance.",
+            "previousBlob": "423ac93b4d369fac7e5089d839e6bb498f69eec8",
+            "nextBlob": "1631dd74abbf7fce4ed61ab94a6618bb73b1232d",
+            "currentBlob": "cbd93a66594dca6730e41c8f14a5616c5279ee1a",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0209",
+            "entryId": "danish.vocabulary.0209",
+            "status": "hold-not-approved",
+            "originalRowIdentity": "danish.vocabulary.0209"
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-19.json",
+        "rows": [
+          {
+            "pointer": "/entries/14/pairs/en/hint",
+            "previous": "Travels to space.",
+            "next": "A person trained to travel and work in space.",
+            "previousBlob": "79ecbbccfee12d85259b1cf6383127e740c1a24c",
+            "nextBlob": "afdb4a28345b6dafbb7817731f11b49efb9fd921",
+            "currentBlob": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0531",
+            "entryId": "danish.job.astronaut",
+            "status": "conditional-prepared-not-accepted",
+            "originalRowIdentity": "danish.job.astronaut"
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-75.json",
+        "rows": [
+          {
+            "pointer": "/rows/62/sourceHint",
+            "previous": "Hole in the rock.",
+            "next": "A natural hollow space in rock that is large enough to enter.",
+            "previousBlob": "dc1acab0d8181062f14bbf88456f854c4a1f78f8",
+            "nextBlob": "bc883a4db2550c14f9f1b654dd7c59e689c4cb32",
+            "currentBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0177",
+            "entryId": "legacy.en.0177",
+            "status": "conditional-prepared-not-accepted",
+            "originalRowIdentity": "legacy.en.0177"
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-76.json",
+        "rows": [
+          {
+            "pointer": "/rows/90/sourceHint",
+            "previous": "You call with it.",
+            "next": "A device used to talk, send messages or share information over a distance.",
+            "previousBlob": "6e03efd8b793c21c316ed894c815bca3713af391",
+            "nextBlob": "81f26659e9e15acec29b9d7ea8a41bcc527120cb",
+            "currentBlob": "f9b4924bf71c1add6404ac564fc76e3782eee035",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0209",
+            "entryId": "legacy.en.0209",
+            "status": "hold-not-approved",
+            "originalRowIdentity": "legacy.en.0209"
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-85.json",
+        "rows": [
+          {
+            "pointer": "/rows/14/beforeEntry/hintTranslations/en/hint",
+            "previous": "Break between classes.",
+            "next": "A scheduled break from school lessons when children can rest or play.",
+            "previousBlob": "631e9e7f5855874b012ff567d6a7da82ae4f42ec",
+            "nextBlob": "780e093b23762af51f7946145df2dad72086399d",
+            "currentBlob": "515b974e6e3ab1c7ea52ac123b6089954f725a8b",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0273",
+            "entryId": "danish.vocabulary.0273",
+            "status": "historical snapshot evidence only; receiver verifies necessary typed consistency without rewriting history",
+            "originalRowIdentity": "danish.vocabulary.0273"
+          },
+          {
+            "pointer": "/rows/14/beforeBuildEntry/hintTranslations/en/hint",
+            "previous": "Break between classes.",
+            "next": "A scheduled break from school lessons when children can rest or play.",
+            "previousBlob": "631e9e7f5855874b012ff567d6a7da82ae4f42ec",
+            "nextBlob": "780e093b23762af51f7946145df2dad72086399d",
+            "currentBlob": "515b974e6e3ab1c7ea52ac123b6089954f725a8b",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0273",
+            "entryId": "danish.vocabulary.0273",
+            "status": "historical snapshot evidence only; receiver verifies necessary typed consistency without rewriting history",
+            "originalRowIdentity": "danish.vocabulary.0273"
+          },
+          {
+            "pointer": "/rows/14/afterEntry/hintTranslations/en/hint",
+            "previous": "Break between classes.",
+            "next": "A scheduled break from school lessons when children can rest or play.",
+            "previousBlob": "631e9e7f5855874b012ff567d6a7da82ae4f42ec",
+            "nextBlob": "780e093b23762af51f7946145df2dad72086399d",
+            "currentBlob": "515b974e6e3ab1c7ea52ac123b6089954f725a8b",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0273",
+            "entryId": "danish.vocabulary.0273",
+            "status": "historical snapshot evidence only; receiver verifies necessary typed consistency without rewriting history",
+            "originalRowIdentity": "danish.vocabulary.0273"
+          },
+          {
+            "pointer": "/rows/14/afterBuildEntry/hintTranslations/en/hint",
+            "previous": "Break between classes.",
+            "next": "A scheduled break from school lessons when children can rest or play.",
+            "previousBlob": "631e9e7f5855874b012ff567d6a7da82ae4f42ec",
+            "nextBlob": "780e093b23762af51f7946145df2dad72086399d",
+            "currentBlob": "515b974e6e3ab1c7ea52ac123b6089954f725a8b",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0273",
+            "entryId": "danish.vocabulary.0273",
+            "status": "historical snapshot evidence only; receiver verifies necessary typed consistency without rewriting history",
+            "originalRowIdentity": "danish.vocabulary.0273"
+          }
+        ]
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "rows": [
+          {
+            "pointer": "/existingEnglishClueEdits/28/hint",
+            "previous": "Hole in the rock.",
+            "next": "A natural hollow space in rock that is large enough to enter.",
+            "previousBlob": "4814366886bed41d073f0df98a093db4977508d6",
+            "nextBlob": "8d449bfdec63cd4b6be4cc6fa260f0b052153436",
+            "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0177",
+            "entryId": "legacy.en.0177",
+            "status": "conditional-prepared-not-accepted",
+            "originalRowIdentity": "legacy.en.0177"
+          },
+          {
+            "pointer": "/existingEnglishClueEdits/126/hint",
+            "previous": "You call with it.",
+            "next": "A device used to talk, send messages or share information over a distance.",
+            "previousBlob": "4814366886bed41d073f0df98a093db4977508d6",
+            "nextBlob": "8d449bfdec63cd4b6be4cc6fa260f0b052153436",
+            "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0209",
+            "entryId": "legacy.en.0209",
+            "status": "hold-not-approved",
+            "originalRowIdentity": "legacy.en.0209"
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-02.json",
+        "rows": [
+          {
+            "pointer": "/rows/44/hintTranslations/en/hint",
+            "previous": "You call with it.",
+            "next": "A device used to talk, send messages or share information over a distance.",
+            "previousBlob": "52f7b777d8a1375a11e0f5ca5a274ac7b5f291dc",
+            "nextBlob": "dbb195908d3c243631e1a3da426572f8df83f127",
+            "currentBlob": "df4584071d36376b2a8c90fd4cb221b5f2f44f77",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0209",
+            "entryId": "is.ordinary.02.45",
+            "status": "hold-not-approved",
+            "originalRowIdentity": "is.ordinary.02.45"
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-06.json",
+        "rows": [
+          {
+            "pointer": "/rows/9/hintTranslations/en/hint",
+            "previous": "Hole in the rock.",
+            "next": "A natural hollow space in rock that is large enough to enter.",
+            "previousBlob": "7b8fd36c6c63c0da238b8efc2e4d3667c6632217",
+            "nextBlob": "784f315159dfb958dbd6acc4d66186b0399a29a9",
+            "currentBlob": "2a7009e050f967b49c4a15d4650bbc50c53ab8a0",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0177",
+            "entryId": "is.ordinary.06.10",
+            "status": "conditional-prepared-not-accepted",
+            "originalRowIdentity": "is.ordinary.06.10"
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-14.json",
+        "rows": [
+          {
+            "pointer": "/rows/26/hintTranslations/en/hint",
+            "previous": "Break between classes",
+            "next": "A scheduled break from school lessons when children can rest or play.",
+            "previousBlob": "4a6821587de1c58d963c7b5e63164ada297105d6",
+            "nextBlob": "b5a20e9dcba879c402dafc17ebfac61e107533dd",
+            "currentBlob": "b577d345fd03aaaafe0f8b18ba570229644d4441",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0273",
+            "entryId": "is.ordinary.14.27",
+            "status": "conditional-prepared-not-accepted",
+            "originalRowIdentity": "is.ordinary.14.27"
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "rows": [
+          {
+            "pointer": "/rows/31/hintTranslations/en/hint",
+            "previous": "Travels to space",
+            "next": "A person trained to travel and work in space.",
+            "previousBlob": "403ec6ff9828d3d3334ac418e7560b8b80e6f5cd",
+            "nextBlob": "2a42661def26ec0bc497ffd96e369f5b27c56344",
+            "currentBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+            "currentExact": true,
+            "wholeRowExact": true,
+            "primaryEntryId": "legacy.en.0531",
+            "entryId": "is.ordinary.15.32",
+            "status": "conditional-prepared-not-accepted",
+            "originalRowIdentity": "is.ordinary.15.32"
+          }
+        ]
+      }
+    ],
+    "successors": {
+      "path": "content/source/sync-review-successors.json",
+      "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "currentSha256": "a13dfc862f21cd0fdab822a777c984758eaff55126737da5b57d17f7cecfa11c",
+      "preparedSubsetBlob": "3d284cce106cea55c98cfd732f86f2f5fbe42cd7",
+      "preparedSubsetSha256": "f1752ed2e45503c98ee72a4c09dcef4952ebf7e36ae14e52efc1898ab8fbe43a",
+      "decisionsBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+      "allPreviousSignaturesMatch": true,
+      "noTargetAlreadyInCurrentRegister": true,
+      "entries": [
+        {
+          "pointer": "/entries/85",
+          "next": {
+            "entryId": "legacy.en.0531",
+            "previous": {
+              "reviewedEntrySignatures": "1b2b8d8fd18af29b33a7c4483f608375360adef326e292a28a06f6f8871331ee",
+              "secondReviewSignatures": "1b2b8d8fd18af29b33a7c4483f608375360adef326e292a28a06f6f8871331ee"
+            },
+            "current": "5de0802d397a420b27434939627620478a6ba8848b81c0a9156b1c3f30faf3aa",
+            "historicalComparisonSignature": "1b2b8d8fd18af29b33a7c4483f608375360adef326e292a28a06f6f8871331ee",
+            "decision": "Ersätter verbfragmentet med en fullständig yrkesdefinition av en person som är utbildad att resa och arbeta i rymden; den separata situationen på en rymdstation behålls som vag ledtråd."
+          },
+          "previousBlob": "a478a3822d640e1aaff9f4ab98413f9f10742901",
+          "nextBlob": "e074b971ba256296575461737baf9a10e48be5df",
+          "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "currentExact": true,
+          "historicalNextRow": {
+            "entryId": "legacy.en.0531",
+            "previous": {
+              "reviewedEntrySignatures": "1b2b8d8fd18af29b33a7c4483f608375360adef326e292a28a06f6f8871331ee",
+              "secondReviewSignatures": "1b2b8d8fd18af29b33a7c4483f608375360adef326e292a28a06f6f8871331ee"
+            },
+            "current": "5de0802d397a420b27434939627620478a6ba8848b81c0a9156b1c3f30faf3aa",
+            "historicalComparisonSignature": "1b2b8d8fd18af29b33a7c4483f608375360adef326e292a28a06f6f8871331ee",
+            "decision": "Ersätter verbfragmentet med en fullständig yrkesdefinition av en person som är utbildad att resa och arbeta i rymden; den separata situationen på en rymdstation behålls som vag ledtråd."
+          },
+          "wholeRowExact": true,
+          "status": "conditional-prepared-not-accepted"
+        },
+        {
+          "pointer": "/entries/86",
+          "next": {
+            "entryId": "legacy.en.0177",
+            "previous": {
+              "reviewedEntrySignatures": "dc0f91e57c4d685c0655a7078e5cd928d7156cca402fadb649ac994a4eaa1a5f",
+              "secondReviewSignatures": "dc0f91e57c4d685c0655a7078e5cd928d7156cca402fadb649ac994a4eaa1a5f"
+            },
+            "current": "b02bb92c33d5b8b707935310d7f153475efd862b55bd6ca7248ad4a99964c89d",
+            "historicalComparisonSignature": "dc0f91e57c4d685c0655a7078e5cd928d7156cca402fadb649ac994a4eaa1a5f",
+            "decision": "Ersätter den allmänna hålbeskrivningen med en tydlig naturdefinition av ett ihåligt utrymme i berg som är stort nog att gå in i; utforskarsituationen behålls som vag ledtråd."
+          },
+          "previousBlob": "a478a3822d640e1aaff9f4ab98413f9f10742901",
+          "nextBlob": "e074b971ba256296575461737baf9a10e48be5df",
+          "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "currentExact": true,
+          "historicalNextRow": {
+            "entryId": "legacy.en.0177",
+            "previous": {
+              "reviewedEntrySignatures": "dc0f91e57c4d685c0655a7078e5cd928d7156cca402fadb649ac994a4eaa1a5f",
+              "secondReviewSignatures": "dc0f91e57c4d685c0655a7078e5cd928d7156cca402fadb649ac994a4eaa1a5f"
+            },
+            "current": "b02bb92c33d5b8b707935310d7f153475efd862b55bd6ca7248ad4a99964c89d",
+            "historicalComparisonSignature": "dc0f91e57c4d685c0655a7078e5cd928d7156cca402fadb649ac994a4eaa1a5f",
+            "decision": "Ersätter den allmänna hålbeskrivningen med en tydlig naturdefinition av ett ihåligt utrymme i berg som är stort nog att gå in i; utforskarsituationen behålls som vag ledtråd."
+          },
+          "wholeRowExact": true,
+          "status": "conditional-prepared-not-accepted"
+        },
+        {
+          "pointer": "/entries/87",
+          "next": {
+            "entryId": "legacy.en.0209",
+            "previous": {
+              "reviewedEntrySignatures": "76cefc8c88a4a21a710acd41dd214294a2eba0ba66da533d0b96923ff1fd44fb",
+              "secondReviewSignatures": "76cefc8c88a4a21a710acd41dd214294a2eba0ba66da533d0b96923ff1fd44fb"
+            },
+            "current": "c85765b6ac5097295809c17493765f95c21ddcda2302dcf2d7f1cf05b3ce1691",
+            "historicalComparisonSignature": "76cefc8c88a4a21a710acd41dd214294a2eba0ba66da533d0b96923ff1fd44fb",
+            "decision": "Breddar direktledtråden från enbart samtal till en modern telefon som kan förmedla tal, meddelanden och information på avstånd; den separata ringsignalsituationen behålls."
+          },
+          "previousBlob": "a478a3822d640e1aaff9f4ab98413f9f10742901",
+          "nextBlob": "e074b971ba256296575461737baf9a10e48be5df",
+          "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "currentExact": true,
+          "historicalNextRow": {
+            "entryId": "legacy.en.0209",
+            "previous": {
+              "reviewedEntrySignatures": "76cefc8c88a4a21a710acd41dd214294a2eba0ba66da533d0b96923ff1fd44fb",
+              "secondReviewSignatures": "76cefc8c88a4a21a710acd41dd214294a2eba0ba66da533d0b96923ff1fd44fb"
+            },
+            "current": "c85765b6ac5097295809c17493765f95c21ddcda2302dcf2d7f1cf05b3ce1691",
+            "historicalComparisonSignature": "76cefc8c88a4a21a710acd41dd214294a2eba0ba66da533d0b96923ff1fd44fb",
+            "decision": "Breddar direktledtråden från enbart samtal till en modern telefon som kan förmedla tal, meddelanden och information på avstånd; den separata ringsignalsituationen behålls."
+          },
+          "wholeRowExact": true,
+          "status": "hold-not-approved"
+        },
+        {
+          "pointer": "/entries/88",
+          "next": {
+            "entryId": "legacy.en.0273",
+            "previous": {
+              "reviewedEntrySignatures": "3cf284a159df5f7ed2ff8e1fa1b42b1b483f34bb633082a35756fc6356d7d214",
+              "secondReviewSignatures": "3cf284a159df5f7ed2ff8e1fa1b42b1b483f34bb633082a35756fc6356d7d214"
+            },
+            "current": "eb8fcd0418985781807974dfc94f3222143830f0aaf3cb679998c4d6d6d71f31",
+            "historicalComparisonSignature": "3cf284a159df5f7ed2ff8e1fa1b42b1b483f34bb633082a35756fc6356d7d214",
+            "decision": "Ersätter frasen med en fullständig skolspecifik definition av en planerad lektionspaus för vila eller lek; bollsituationen behålls som vag ledtråd."
+          },
+          "previousBlob": "a478a3822d640e1aaff9f4ab98413f9f10742901",
+          "nextBlob": "e074b971ba256296575461737baf9a10e48be5df",
+          "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "currentExact": true,
+          "historicalNextRow": {
+            "entryId": "legacy.en.0273",
+            "previous": {
+              "reviewedEntrySignatures": "3cf284a159df5f7ed2ff8e1fa1b42b1b483f34bb633082a35756fc6356d7d214",
+              "secondReviewSignatures": "3cf284a159df5f7ed2ff8e1fa1b42b1b483f34bb633082a35756fc6356d7d214"
+            },
+            "current": "eb8fcd0418985781807974dfc94f3222143830f0aaf3cb679998c4d6d6d71f31",
+            "historicalComparisonSignature": "3cf284a159df5f7ed2ff8e1fa1b42b1b483f34bb633082a35756fc6356d7d214",
+            "decision": "Ersätter frasen med en fullständig skolspecifik definition av en planerad lektionspaus för vila eller lek; bollsituationen behålls som vag ledtråd."
+          },
+          "wholeRowExact": true,
+          "status": "conditional-prepared-not-accepted"
+        }
+      ],
+      "note": "Prepared hash appends only 3 selected original successor rows to current 49, not original numeric offsets; recipient verifies signature recomputation."
+    },
+    "prCompanionDedup": "#411 merge-base d7f2a2ce3703b608311368a235a622dcc59dd7a4 exact CAVE Icelandic target row unchanged; #411/#730/#733/#761 successor JSON no target IDs; no overlapping actual PR delta found. Historical 16 companion fields verified, only primary source and proposed append hash locally materialized; companion consistency still required."
+  }
 }
