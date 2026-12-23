@@ -12,7 +12,7 @@
   "activationApproved": false,
   "approvalNote": "Tidigare uttryckligt beställt sakkrav; ej ägarintyg för exakt kandidat. Endast referensunderlag, inte runtime, kö eller releasebeslut.",
   "base": "00dfe234889e108ae045ac6ae6a487a8874a63d4",
-  "observedMain": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "observedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
   "targetRoutes": [
     "/",
     "/dela",
@@ -231,7 +231,7 @@
     "after": "existing combined candidate canonical category compact guard, one-line answer with FEL, artwork/flower shared, max three clue lines; retain existing zoom and corrected iPad target geometry",
     "scope": "A11 within existing #759 only; not a new independent release"
   },
-  "status": "corrected combined candidate persisted, incomplete acceptance; no new runtime QA",
+  "status": "prepared-existing-candidate-with-exact-test-delta-HOLD-B1-and-P2",
   "qa": {
     "historicalRun": 50217725657,
     "historicalRunUrl": "https://github.com/JGrunander/blomkampen/actions/runs/50217725657",
@@ -254,11 +254,196 @@
   ],
   "blockers": [
     "Two known compact sign P2 geometry failures not resolved by iPad fix; no QA approval",
-    "WIP 3; central #793 promotion and exact candidate approval"
+    "B1/#794 sequenced gate; #797 reserved, no competing code PR or QA; #793 not used",
+    "ShareCategories.tsx now overlaps B1 bootstrap; preserve current data-only copy mechanism in coordinated #759"
   ],
   "dedup": [
     "Do not merge old #657 or replace entire HangmanGame/index.css. Original useSignFit pixel-crop implementation is not selected.",
     "A10/#652 isolated is alternative; same keyboard hunks in this candidate.",
     "Prior #759 manifest points to older candidate; these references preserve the corrected version, no independent release."
-  ]
+  ],
+  "revalidation20261223_0730": {
+    "order": 7971323509,
+    "sourceOrder": 7770964484,
+    "priorManifestHead": "b2a0371c46663ec40899917bc7d07870c4c9d089",
+    "priorManifestBlob": "adb486d80436daabee204a564e8edb68de62a4a4",
+    "actualMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "existingCandidateBase": "00dfe234889e108ae045ac6ae6a487a8874a63d4",
+    "existingCandidateHead": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+    "sourceEvidence": [
+      {
+        "path": "src/index.css",
+        "before": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+        "after": "053fc815199cde81233de7ee7e817930a9c8cb0f"
+      },
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "before": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+        "after": "101660e3205f3070c2968da160e74e30f15d075b"
+      },
+      {
+        "path": "src/hooks/useCompactSignClue.ts",
+        "before": null,
+        "after": "49c6855bdd1e08823d536f26c45a6adc43ea7b21"
+      },
+      {
+        "path": "e2e/hand-alphabet-menu.spec.ts",
+        "before": "9b75339c0bd43e7b9d9b4739519e0d7fbf818887",
+        "after": "f9b791af63bae5862a75f847c0d0d067d97a248c"
+      },
+      {
+        "path": "src/components/WordDisplay.tsx",
+        "ref": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+        "blob": "802db5dce0ee927ea06859930eb8ce4c9a74c496"
+      }
+    ],
+    "newPreparedDelta": {
+      "path": "e2e/hand-alphabet-menu.spec.ts",
+      "sourceHead": "8c4862b4b426e255cd01ae39ff0fd587581c7a9e",
+      "sourceBlob": "f9b791af63bae5862a75f847c0d0d067d97a248c",
+      "operation": "replace exactly once",
+      "before": "        await expect.poll(() => picture.evaluate(el => getComputedStyle(el).objectFit)).toBe('contain');",
+      "after": "        // #657: verify the existing one-line answer and visible mistake counter too.\n        const answer = shell.locator('.compact-sign-answer.answer-fit-row');\n        const wells = answer.locator('.answer-fit-letters .word-letter-well');\n        const mistakes = answer.getByRole('img', { name: /^Fel:/ });\n        await expect(wells).toHaveCount(7);\n        await expect(mistakes).toBeVisible();\n        await expect.poll(() => answer.evaluate(el => {\n          const cells = Array.from(el.querySelectorAll('.answer-fit-letters .word-letter-well'), cell => cell.getBoundingClientRect());\n          const fel = el.querySelector(':scope > [role=\"img\"]')?.getBoundingClientRect();\n          if (cells.length !== 7 || !fel) return {pass:false, reason:'missing cells or FEL'};\n          const tops = cells.map(cell => cell.top);\n          const checks = {\n            positiveCells: cells.every(cell => cell.width > 0 && cell.height > 0),\n            oneLine: Math.max(...tops) - Math.min(...tops) <= 2,\n            cellsInViewport: cells.every(cell => cell.left >= -1 && cell.right <= window.innerWidth + 2),\n            cellsDoNotOverlap: cells.every((cell, index) => index === 0 || cells[index - 1].right <= cell.left + 2),\n            beforeFel: Math.max(...cells.map(cell => cell.right)) <= fel.left + 2,\n            felInViewport: fel.width > 0 && fel.height > 0 && fel.left >= -1 && fel.right <= window.innerWidth + 2,\n          };\n          return Object.values(checks).every(Boolean) ? {pass:true} : {pass:false, checks, cells:cells.map(r=>r.toJSON()), fel:fel.toJSON(), viewport:window.innerWidth};\n        })).toEqual({pass:true});\n        await expect.poll(() => picture.evaluate(el => getComputedStyle(el).objectFit)).toBe('contain');",
+      "reason": "Existing 6 compact Swedish cases verify image/flower/keyboard/clue but not actual single-line word cells or FEL; close the acceptance gap without weakening original geometry. Proposed test only; no runtime source changed.",
+      "targetRoutes": [
+        "/",
+        "/dela/teckensprak/vanliga-tecken"
+      ],
+      "viewports": [
+        "320x568",
+        "390x844",
+        "844x390"
+      ],
+      "language": "sv (existing fixtures); English UI equivalent Wrong required at integration, verify route/entry mapping rather than assume translated sign ID"
+    },
+    "sourceChecks": [
+      [
+        "main css unchanged from candidate base",
+        true
+      ],
+      [
+        "main HangmanGame unchanged from candidate base",
+        true
+      ],
+      [
+        "main existing e2e unchanged from candidate base",
+        true
+      ],
+      [
+        "candidate CSS exact manifest",
+        true
+      ],
+      [
+        "candidate game exact manifest",
+        true
+      ],
+      [
+        "candidate e2e exact manifest",
+        true
+      ],
+      [
+        "candidate clue hook exact manifest",
+        true
+      ],
+      [
+        "unique insertion anchor",
+        true
+      ],
+      [
+        "target compact row present",
+        true
+      ],
+      [
+        "keepTogether guard present",
+        true
+      ],
+      [
+        "WordDisplay well selector exists",
+        true
+      ],
+      [
+        "FEL role and accessible name exists",
+        true
+      ],
+      [
+        "no-mistake default false",
+        true
+      ],
+      [
+        "test has expected word identity",
+        true
+      ],
+      [
+        "insert reversible",
+        true
+      ],
+      [
+        "prior test not duplicated",
+        true
+      ]
+    ],
+    "syntheticGeometryChecks": [
+      {
+        "name": "valid",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "wrap",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "overlap cells",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "overlap FEL",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "FEL clipped",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "cell clipped",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "zero width",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "missing FEL",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "missing cell",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "tolerance 2",
+        "expected": true,
+        "actual": true
+      }
+    ],
+    "qa": "16 static source checks and 10 isolated synthetic geometry predicates executed in JS; not Playwright, build, TypeScript, actual DOM or full QA. Prior P2 on 320x568 in both routes remains open; run existing bbox diagnostic first, no speculative CSS fix.",
+    "overlap": {
+      "currentMainInterveningPaths": 17,
+      "candidatePaths": 26,
+      "intersection": [
+        "src/components/ShareCategories.tsx"
+      ],
+      "finding": "New #795/#796 UI-copy bootstrap changed ShareCategories.tsx since previous A11 checkpoint; prior no-overlap claim is stale. Never transplant the 26-file tree or overwrite current shareCategoryCopy.json integration; rebase individual A11 hunks in ordinary code PR, coordinate #759 and B1 pilot #757."
+    },
+    "dedup": "399 open PR metadata inventoried; 9 currently enumerated canonical drafts/design refs + pinned previous #759 manifest read; 10 targeted candidate file lists and 5 patches for #657/#759. Full semantic inventory not proven. A11 remains same ID, no separate PR or new branch.",
+    "next": "After B1 and correct gate, materialize only unique A11 delta and proposed test in existing coordinated code PR; verify two outstanding mobile P2 with exact bounding boxes; run sv/en full/shared and #771 zoom checks; exact owner approval, QA, main, Cloudflare."
+  }
 }
