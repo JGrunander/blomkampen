@@ -109,5 +109,117 @@
     "main": false,
     "cloudflareVerified": false
   },
-  "handoff": "Central Actions ensam ägare; inget nytt QA-jobb vid fullt WIP. Samordna befintliga kandidat-ID och materialisera endast exakt godkänt delta. Ingen ny kö, runtime eller release."
+  "handoff": "Central Actions ensam ägare; inget nytt QA-jobb vid fullt WIP. Samordna befintliga kandidat-ID och materialisera endast exakt godkänt delta. Ingen ny kö, runtime eller release.",
+  "revalidation20261223_0430": {
+    "entryId": "A12/#704",
+    "field": "centeredLetterHint",
+    "next": "compactThreeStep && usesThreeStepSign(currentWord.word, currentWord.category) && !toddlerMode && !soundPlay && hintOfferType === \"revealLetter\" && letterHintVisible",
+    "observedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "existingCandidate": "f047939a1a9c4abcfd1290819898721ccd9dcfb3",
+    "originalCandidateBase": "00dfe234889e108ae045ac6ae6a487a8874a63d4",
+    "compare": {
+      "ahead": 1,
+      "behind": 19,
+      "files": 3,
+      "additions": 34,
+      "deletions": 6
+    },
+    "sharedPr": {
+      "number": 759,
+      "base": "06376e9397229d4f6ed9d0c23382ba3c6b696ecc",
+      "head": "12be56300ddf5cf0fc7b574fe4f279eae19356ce"
+    },
+    "files": [
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "mainBlob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+        "candidateBlob": "77513cefae8a84949da37751d97edd478026f6b9",
+        "pr759Blob": "101660e3205f3070c2968da160e74e30f15d075b"
+      },
+      {
+        "path": "src/components/ThreeStepSign.tsx",
+        "mainBlob": "f64f417dd2fd13db4d127990e745046498ced678",
+        "candidateBlob": "0c93f0f96497740a19806c340c91203ffd8aafd8",
+        "pr759Blob": "0c93f0f96497740a19806c340c91203ffd8aafd8"
+      },
+      {
+        "path": "src/components/ThreeStepSign.test.tsx",
+        "mainBlob": "20185c2809e54553e4de4001d8d4fb4948c34de3",
+        "candidateBlob": "4fe70402f2f422f57b4de0c53620544d3c5dbc7e",
+        "pr759Blob": "4fe70402f2f422f57b4de0c53620544d3c5dbc7e"
+      }
+    ],
+    "exactBeforePredicate": "const centeredLetterHint = isNarrowScreen && !toddlerMode && !soundPlay\n    && hintOfferType === \"revealLetter\" && letterHintVisible;",
+    "exactAfterPredicate": "const centeredLetterHint = compactThreeStep && usesThreeStepSign(currentWord.word, currentWord.category)\n    && !toddlerMode && !soundPlay\n    && hintOfferType === \"revealLetter\" && letterHintVisible;",
+    "staticEvidence": [
+      "3/3 main blobs equal candidate's original before blobs",
+      "3/3 candidate after blobs equal existing manifest",
+      "2/2 ThreeStepSign source/test blobs identical to actual #759 head",
+      "HangmanGame centeredLetterHint predicate identical to actual #759 head; other #759 changes not assessed as part of A12"
+    ],
+    "reviewedPrs": [
+      704,
+      759,
+      748,
+      658,
+      657,
+      611,
+      590,
+      644,
+      558,
+      652,
+      772,
+      797
+    ],
+    "relatedDrafts": [
+      "drafts/design/shared/common-sign-compact-657",
+      "drafts/design/shared/mobile-keyboard-652",
+      "delivery/design-evidence-20261221:word-tiles-hint-dismiss-772.json"
+    ],
+    "risk": "Existing 14 unit cases test the helper using stubbed matchMedia; not the real HangmanGame dialog. Current candidate preserves fixed viewport-centered portal; cannot certify physical placement above picture from predicate. #590 historical BLÄCKFISK two-step candidate must not replace the currently selected three-step mapping silently. #771 published zoom stays intact.",
+    "preparedBrowserAcceptance": {
+      "routes": [
+        "/",
+        "/dela/teckensprak/vanliga-tecken"
+      ],
+      "languages": [
+        "sv",
+        "en"
+      ],
+      "viewportCases": [
+        {
+          "width": 390,
+          "height": 844,
+          "pointer": "coarse",
+          "compact": true
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "pointer": "coarse",
+          "compact": true
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "pointer": "coarse",
+          "compact": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "pointer": "coarse",
+          "compact": false
+        }
+      ],
+      "scenario": "Use actual deterministic entry and normal game interactions: enable easy visible clue, trigger letter offer with two remaining guesses and >2 empty letter fields; prove correct entry and offer before asserting.",
+      "positive": "For BLÄCKFISK/SJÖSTJÄRNA/DELFIN compact, expect exactly one [data-letter-hint-dialog]; inspect bounding boxes and verify intended above-image placement with no clipping/covering controls. Candidate uses fixed center, so this geometry is a HOLD until measured.",
+      "negative": "For HAV/TACK, alphabet A and ordinary Djur DELFIN, and for broad view, require ordinary visible offer and no [data-letter-hint-dialog] when same preconditions met; no false pass if offer never shown.",
+      "interaction": "Close via localized Stäng ledtråden/Close hint; ensure no repeated offer for same round, keyboard remains interactive, no state loss after orientation switch; accept once and verify exactly one intended letter reveal; preserve three-step paging and #771 zoom; test fullscreen portal when supported.",
+      "status": "test specification only; not executed"
+    },
+    "gate": "HOLD #794 B1: #797 startup_failure, zero jobs per 7972553206. Exact owner approval and fresh normal PR QA needed. Select shared #759 OR isolated #704; never both. Do not materialize until eligible; candidate behind main, three relevant blobs unchanged, not fresh QA.",
+    "limitations": "100 open PR results returned by broad search; targeted searches and 12 named PRs checked, not exhaustive historical diff coverage; #590 fetch had empty diff; no new browser or Cloudflare evidence.",
+    "activationApproved": false
+  }
 }
