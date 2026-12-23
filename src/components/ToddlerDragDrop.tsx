@@ -13,6 +13,7 @@ import type { LetterSize, RowCount, KeyboardLayout } from "./Keyboard";
 interface ToddlerDragDropProps {
   newWordControl?: ReactNode;
   alphabetRound?: boolean;
+  answerTarget?: HTMLElement | null;
   word: string;
   guessedLetters: Set<string>;
   onGuess: (letter: string) => void;
@@ -59,7 +60,7 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
@@ -220,17 +221,21 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
 
   let cumulativeIndex = 0;
 
-  return (
-    <div data-drag-keyboard="" className={`flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
-         style={dragState ? { cursor: 'none' } : undefined}>
-      {/* Word Slots */}
+  // Render the actual pointer-hit-tested slot in the tablet answer host.
+  // Never clone a second target: the same DOM refs drive drag and release.
+  const wordSlots=(
       <div data-sign-round-answer="" className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
         {word.split("").map((letter, index) => {
           const isFilled = filledSlots.has(index);
           const isHighlighted = !!dragState && !isFilled && (alphabetRound || dragState.letter === letter);
+          const isRevealed = !!answerTarget && gameOver && !isFilled;
           return (
             <motion.div
               key={index}
+              data-sign-drop-slot={alphabetRound || undefined}
+              data-filled={isFilled || undefined}
+              data-highlighted={isHighlighted || undefined}
+              data-revealed={isRevealed || undefined}
               ref={(el) => { if (el) slotRefs.current.set(index, el); else slotRefs.current.delete(index); }}
               className={`
                 w-10 h-12 sm:w-12 sm:h-14 md:w-14 md:h-16
@@ -244,15 +249,15 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
                     : "bg-white/80 border-primary/30 shadow-md"
                 }
               `}
-              initial={{ opacity: 0, y: 20 }}
+              initial={answerTarget ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.08 }}
             >
               <AnimatePresence mode="wait">
-                {isFilled && (
+                {(isFilled || isRevealed) && (
                   <motion.span
                     key={`filled-${index}`}
-                    className="text-xl sm:text-2xl md:text-3xl font-bold text-success"
+                    className={`text-xl sm:text-2xl md:text-3xl font-bold ${isRevealed ? 'text-destructive' : 'text-success'}`}
                     initial={{ scale: 0, rotate: -20 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 12 }}
@@ -261,12 +266,16 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
                   </motion.span>
                 )}
               </AnimatePresence>
+              {answerTarget && !isFilled && !isRevealed && <span aria-hidden="true" className="sign-drop-placeholder">?</span>}
             </motion.div>
           );
         })}
       </div>
-
-
+  );
+  return (
+    <div data-drag-keyboard="" data-letter-size={letterSize} className={`relative flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
+         style={dragState ? { cursor: 'none' } : undefined}>
+      {answerTarget ? createPortal(wordSlots,answerTarget) : wordSlots}
 
       {/* Keyboard - identical layout to Keyboard.tsx */}
       {(!allSlotsFilled || newWordControl) && (
@@ -309,11 +318,12 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
               )}
             </div>
 
-            {!allSlotsFilled && (
+            {(!allSlotsFilled || answerTarget) && (
               <div
                 ref={keyboardRef}
+                aria-hidden={allSlotsFilled || undefined}
                 data-drag-keys="" style={{ "--row-length": Math.max(1, ...rows.map(row => row.length)) } as React.CSSProperties}
-                className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${alphabetRound ? "!pt-4 sm:!pt-6 " : ""}${
+                className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${allSlotsFilled ? "invisible pointer-events-none " : ""}${alphabetRound ? "!pt-4 sm:!pt-6 " : ""}${
                   isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
                 }`}
               >
@@ -358,7 +368,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL
 
       {/* Celebration */}
       {allSlotsFilled && !gameOver && (
-        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="text-center">
+        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className={answerTarget ? "absolute top-1/2 text-center pointer-events-none" : "text-center"}>
           <span className="text-4xl">🎉</span>
           <p className="text-lg font-bold text-success mt-1">
             {gameText(language, "Bra jobbat!", "Well done!", "Браво!")}
