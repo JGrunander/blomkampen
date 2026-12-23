@@ -127,10 +127,11 @@
         "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "conditional-compatible-prepared",
       "activationApproved": false,
-      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
-      "relatedJournal": []
+      "baselineVerification": "Current main da86fb47a1c6c490580b528ff2522c2e229febfd: exact previous and full editorial row match historical base, canonical raw catalog identity verified.",
+      "relatedJournal": [],
+      "recoveryNote": "Original reviewed hard-level direct definition and distinct vague nut-caching scenario; exact main row unchanged; no competing named clue candidate or changed PR field."
     },
     {
       "contentId": "legacy.en.0078:direct",
@@ -140,7 +141,7 @@
       "acceptedAnswers": [
         "VIOLET"
       ],
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-46c3a472676572"
       ],
@@ -161,10 +162,11 @@
         "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold",
       "activationApproved": false,
-      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
-      "relatedJournal": []
+      "baselineVerification": "Current main da86fb47a1c6c490580b528ff2522c2e229febfd: exact previous and full editorial row match historical base, canonical raw catalog identity verified.",
+      "relatedJournal": [],
+      "recoveryNote": "Open #46 has competing vagueHint 'A colour at the end of the rainbow opposite red.' Current vague is also rainbow-edge; proposed direct adds advanced 'blue-leaning purple hue', individual level medium (historical difficulty hard). Pair needs reconciliation, not new text."
     },
     {
       "contentId": "legacy.en.0520:direct",
@@ -195,10 +197,11 @@
         "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold",
       "activationApproved": false,
-      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
-      "relatedJournal": []
+      "baselineVerification": "Current main da86fb47a1c6c490580b528ff2522c2e229febfd: exact previous and full editorial row match historical base, canonical raw catalog identity verified.",
+      "relatedJournal": [],
+      "recoveryNote": "Open #46 editorial vagueHint 'Sowing and harvesting fields are parts of the working year.' Whole pair and four historically linked EN support fields held pending reconciliation of old PR and current source. No native language changes."
     },
     {
       "contentId": "legacy.en.0520:vague",
@@ -229,10 +232,11 @@
         "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold",
       "activationApproved": false,
-      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
-      "relatedJournal": []
+      "baselineVerification": "Current main da86fb47a1c6c490580b528ff2522c2e229febfd: exact previous and full editorial row match historical base, canonical raw catalog identity verified.",
+      "relatedJournal": [],
+      "recoveryNote": "Open #46 editorial vagueHint 'Sowing and harvesting fields are parts of the working year.' Whole pair and four historically linked EN support fields held pending reconciliation of old PR and current source. No native language changes."
     },
     {
       "contentId": "legacy.en.0612:direct",
@@ -263,13 +267,642 @@
         "previousBlob": "7be9c2a421e279da045152b3c416ac48fa4830e0",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold",
       "activationApproved": false,
-      "baselineVerification": "Historical exact before/after and current source/catalog identity and values verified.",
+      "baselineVerification": "Current main da86fb47a1c6c490580b528ff2522c2e229febfd: exact previous and full editorial row match historical base, canonical raw catalog identity verified.",
       "relatedJournal": [
         7827980233,
         7828262484
-      ]
+      ],
+      "recoveryNote": "Proposed direct and preserved vague both describe tiny fingertip ridges leaving a pattern on a surface; insufficiently independent direct/vague clue pair despite historical technical QA. Later journals explicitly skip same successor. Hold existing Icelandic support field with pair."
     }
-  ]
+  ],
+  "type": "clues",
+  "recoveryCheckpoint20261223T1516": {
+    "scheduledLocal": "2026-12-23T15:16:00+01:00",
+    "role": ":16",
+    "rotation": "Svenska/Engelska – endast redan framtaget underlag enligt senaste överordnade order",
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "sourceEvidence": {
+      "editorialSV": {
+        "path": "content/source/existing-review/sv.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      },
+      "editorialEN": {
+        "path": "content/source/existing-review/en.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+      },
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "targetSV": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+      },
+      "individualLevels": {
+        "path": "src/content/word-levels.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      },
+      "lookup": {
+        "path": "src/content/exercises.ts",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "successor": {
+        "path": "content/source/sync-review-successors.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "8cd9426c141ac8ed02cad88791456fd302851b06"
+      },
+      "catalog": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+        },
+        {
+          "path": "src/content/catalog/entries-01.json",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+        }
+      ]
+    },
+    "inventory": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPRs": 402,
+      "nonDependabotPRFileLists": 375,
+      "paths": 3617,
+      "relevantNonMediaJSONBlobsRead": 183,
+      "errors": 0,
+      "scope": "Scoped stable-ID + field + next dedup across all named manifest files, relevant open PR snapshots. Obvious media-only manifests excluded; archived journals checked for scoped IDs; not exhaustive all historical refs."
+    },
+    "test": {
+      "result": "PASS",
+      "checkedFields": 10,
+      "rawEntries": 80,
+      "correctionRows": 72,
+      "lookupCount": 800,
+      "changedLookupCount": 10,
+      "changedLanguageOnly": "en",
+      "nonCluePropertiesUnchanged": true,
+      "idempotent": true,
+      "sourceHashesVerified": true,
+      "fullQA": false,
+      "productionReceipt": false,
+      "method": "In-memory actual main applyCorrections/exerciseHint on concept peers, exact source/current/historical field comparison, no runtime write."
+    },
+    "releaseGuard": "Conditional prepared data only. #800 design priority, #799 isolated, WIP3/actual release owner, B1/F and owner/QA/live gates; no new PR or queue. Reverify main, exact source previous and current history before materialization.",
+    "noNewText": true,
+    "priorDraft": {
+      "ref": "drafts/clues/en/clue-en-b10-20261221",
+      "head": "2caa7a63ee7cf990ce87f45b5ac998f503ffd5a7",
+      "blob": "878f545c12d8abd9a7615aec79efa86281724fcd"
+    },
+    "scope": {
+      "checkedFields": 5,
+      "checkedEntryIds": [
+        "legacy.en.0051",
+        "legacy.en.0078",
+        "legacy.en.0520",
+        "legacy.en.0612"
+      ],
+      "preparedContentIds": [
+        "legacy.en.0051:hint"
+      ],
+      "heldContentIds": [
+        "legacy.en.0078:hint",
+        "legacy.en.0520:hint",
+        "legacy.en.0520:vagueHint",
+        "legacy.en.0612:hint"
+      ]
+    },
+    "rows": [
+      {
+        "entryId": "legacy.en.0051",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Collects nuts in the trees",
+        "next": "A small tree-climbing rodent with a bushy tail.",
+        "language": "en",
+        "conceptId": "subject.animal.squirrel",
+        "displayWord": "SQUIRREL",
+        "acceptedAnswers": [
+          "SQUIRREL"
+        ],
+        "level": "hard",
+        "legacyDifficulty": "hard",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Collects nuts in the trees",
+          "vagueHint": "A forgotten nut underground may accidentally become the start of a new tree."
+        },
+        "targetPath": "content/source/existing-review/en.json",
+        "sourcePath": "content/source/existing-review/en.json",
+        "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572",
+        "sourceVerified": true,
+        "status": "conditional-compatible-prepared",
+        "reason": "Original reviewed hard-level direct definition and distinct vague nut-caching scenario; exact main row unchanged; no competing named clue candidate or changed PR field."
+      },
+      {
+        "entryId": "legacy.en.0078",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Deep purple like a flower",
+        "next": "A blue-leaning purple hue at the rainbow's opposite edge from red.",
+        "language": "en",
+        "conceptId": "legacy.sv.0078",
+        "displayWord": "VIOLET",
+        "acceptedAnswers": [
+          "VIOLET"
+        ],
+        "level": "medium",
+        "legacyDifficulty": "hard",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Deep purple like a flower",
+          "vagueHint": "Your eyes follow the rainbow all the way from its red edge to the far end."
+        },
+        "targetPath": "content/source/existing-review/en.json",
+        "sourcePath": "content/source/existing-review/en.json",
+        "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Open #46 has competing vagueHint 'A colour at the end of the rainbow opposite red.' Current vague is also rainbow-edge; proposed direct adds advanced 'blue-leaning purple hue', individual level medium (historical difficulty hard). Pair needs reconciliation, not new text."
+      },
+      {
+        "entryId": "legacy.en.0520",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Grows crops on fields as a job.",
+        "next": "A person whose job involves growing crops or keeping farm animals.",
+        "language": "en",
+        "conceptId": "subject.job.farmer",
+        "displayWord": "FARMER",
+        "acceptedAnswers": [
+          "FARMER"
+        ],
+        "level": "easy",
+        "legacyDifficulty": "easy",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Grows crops on fields as a job.",
+          "vagueHint": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil."
+        },
+        "targetPath": "content/source/existing-review/en.json",
+        "sourcePath": "content/source/existing-review/en.json",
+        "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Open #46 editorial vagueHint 'Sowing and harvesting fields are parts of the working year.' Whole pair and four historically linked EN support fields held pending reconciliation of old PR and current source. No native language changes."
+      },
+      {
+        "entryId": "legacy.en.0520",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil.",
+        "next": "The workplace may have fields, a tractor and a barn.",
+        "language": "en",
+        "conceptId": "subject.job.farmer",
+        "displayWord": "FARMER",
+        "acceptedAnswers": [
+          "FARMER"
+        ],
+        "level": "easy",
+        "legacyDifficulty": "easy",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Grows crops on fields as a job.",
+          "vagueHint": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil."
+        },
+        "targetPath": "content/source/existing-review/en.json",
+        "sourcePath": "content/source/existing-review/en.json",
+        "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Open #46 editorial vagueHint 'Sowing and harvesting fields are parts of the working year.' Whole pair and four historically linked EN support fields held pending reconciliation of old PR and current source. No native language changes."
+      },
+      {
+        "entryId": "legacy.en.0612",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Unique mark on your finger",
+        "next": "A mark left on a surface by the tiny ridges on the skin of a fingertip.",
+        "language": "en",
+        "conceptId": "shared.extra.fingerprint",
+        "displayWord": "FINGERPRINT",
+        "acceptedAnswers": [
+          "FINGERPRINT"
+        ],
+        "level": "hard",
+        "legacyDifficulty": "hard",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Unique mark on your finger",
+          "vagueHint": "Tiny ridges on a fingertip can leave a pattern when you touch a surface."
+        },
+        "targetPath": "content/source/existing-review/en.json",
+        "sourcePath": "content/source/existing-review/en.json",
+        "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7790412572",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Proposed direct and preserved vague both describe tiny fingertip ridges leaving a pattern on a surface; insufficiently independent direct/vague clue pair despite historical technical QA. Later journals explicitly skip same successor. Hold existing Icelandic support field with pair."
+      }
+    ],
+    "originalCompare": {
+      "ref": "work/qa-auto-clues-en-05-20261217",
+      "base": "dc7af5c2c5da9aa798f8c2aa0a2f00a9f374c7e3",
+      "head": "47f79b6375aeeeb90145d5c725c0db04e10a9cdc",
+      "files": [
+        "content/source/danish-75.json",
+        "content/source/existing-review/en.json",
+        "content/source/icelandic-15.json",
+        "content/source/icelandic-22.json",
+        "content/source/sync-review-successors.json"
+      ],
+      "sequentialCommits": 6
+    },
+    "completeSourceRows": [
+      {
+        "entryId": "legacy.en.0078",
+        "old": {
+          "entryId": "legacy.en.0078",
+          "conceptId": "legacy.sv.0078",
+          "displayWord": "VIOLET",
+          "vagueHint": "Your eyes follow the rainbow all the way from its red edge to the far end.",
+          "reasons": [
+            "Second native clue-pair pass 2026-10-29: distinguish direct colour meaning from an inferential scene, avoid duplicating the same definition, consider partial letters and language-specific colour terms. Native form and level reassessed and retained; local distinctions such as shade versus brightness preserved."
+          ],
+          "hint": "Deep purple like a flower",
+          "difficulty": "hard"
+        },
+        "next": {
+          "entryId": "legacy.en.0078",
+          "conceptId": "legacy.sv.0078",
+          "displayWord": "VIOLET",
+          "vagueHint": "Your eyes follow the rainbow all the way from its red edge to the far end.",
+          "reasons": [
+            "Second native clue-pair pass 2026-10-29: distinguish direct colour meaning from an inferential scene, avoid duplicating the same definition, consider partial letters and language-specific colour terms. Native form and level reassessed and retained; local distinctions such as shade versus brightness preserved."
+          ],
+          "hint": "A blue-leaning purple hue at the rainbow's opposite edge from red.",
+          "difficulty": "hard"
+        },
+        "current": {
+          "entryId": "legacy.en.0078",
+          "conceptId": "legacy.sv.0078",
+          "displayWord": "VIOLET",
+          "vagueHint": "Your eyes follow the rainbow all the way from its red edge to the far end.",
+          "reasons": [
+            "Second native clue-pair pass 2026-10-29: distinguish direct colour meaning from an inferential scene, avoid duplicating the same definition, consider partial letters and language-specific colour terms. Native form and level reassessed and retained; local distinctions such as shade versus brightness preserved."
+          ],
+          "hint": "Deep purple like a flower",
+          "difficulty": "hard"
+        }
+      },
+      {
+        "entryId": "legacy.en.0520",
+        "old": {
+          "entryId": "legacy.en.0520",
+          "conceptId": "subject.job.farmer",
+          "displayWord": "FARMER",
+          "vagueHint": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil.",
+          "hint": "Grows crops on fields as a job.",
+          "difficulty": "easy",
+          "reviewedFields": [
+            "meaning",
+            "spelling",
+            "category",
+            "difficulty",
+            "hint",
+            "vagueHint"
+          ],
+          "reviewNotes": [
+            "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+            "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+          ]
+        },
+        "next": {
+          "entryId": "legacy.en.0520",
+          "conceptId": "subject.job.farmer",
+          "displayWord": "FARMER",
+          "vagueHint": "The workplace may have fields, a tractor and a barn.",
+          "hint": "A person whose job involves growing crops or keeping farm animals.",
+          "difficulty": "easy",
+          "reviewedFields": [
+            "meaning",
+            "spelling",
+            "category",
+            "difficulty",
+            "hint",
+            "vagueHint"
+          ],
+          "reviewNotes": [
+            "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+            "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+          ]
+        },
+        "current": {
+          "entryId": "legacy.en.0520",
+          "conceptId": "subject.job.farmer",
+          "displayWord": "FARMER",
+          "vagueHint": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil.",
+          "hint": "Grows crops on fields as a job.",
+          "difficulty": "easy",
+          "reviewedFields": [
+            "meaning",
+            "spelling",
+            "category",
+            "difficulty",
+            "hint",
+            "vagueHint"
+          ],
+          "reviewNotes": [
+            "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+            "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+          ]
+        }
+      },
+      {
+        "entryId": "legacy.en.0612",
+        "old": {
+          "entryId": "legacy.en.0612",
+          "conceptId": "shared.extra.fingerprint",
+          "displayWord": "FINGERPRINT",
+          "hint": "Unique mark on your finger",
+          "vagueHint": "Tiny ridges on a fingertip can leave a pattern when you touch a surface.",
+          "difficulty": "hard",
+          "reasons": [
+            "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+          ],
+          "reviewedFields": [
+            "meaning",
+            "spelling",
+            "category",
+            "difficulty",
+            "hint",
+            "vagueHint"
+          ],
+          "reviewNotes": [
+            "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+            "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+          ]
+        },
+        "next": {
+          "entryId": "legacy.en.0612",
+          "conceptId": "shared.extra.fingerprint",
+          "displayWord": "FINGERPRINT",
+          "hint": "A mark left on a surface by the tiny ridges on the skin of a fingertip.",
+          "vagueHint": "Tiny ridges on a fingertip can leave a pattern when you touch a surface.",
+          "difficulty": "hard",
+          "reasons": [
+            "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+          ],
+          "reviewedFields": [
+            "meaning",
+            "spelling",
+            "category",
+            "difficulty",
+            "hint",
+            "vagueHint"
+          ],
+          "reviewNotes": [
+            "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+            "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+          ]
+        },
+        "current": {
+          "entryId": "legacy.en.0612",
+          "conceptId": "shared.extra.fingerprint",
+          "displayWord": "FINGERPRINT",
+          "hint": "Unique mark on your finger",
+          "vagueHint": "Tiny ridges on a fingertip can leave a pattern when you touch a surface.",
+          "difficulty": "hard",
+          "reasons": [
+            "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+          ],
+          "reviewedFields": [
+            "meaning",
+            "spelling",
+            "category",
+            "difficulty",
+            "hint",
+            "vagueHint"
+          ],
+          "reviewNotes": [
+            "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+            "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+          ]
+        }
+      },
+      {
+        "entryId": "legacy.en.0051",
+        "old": {
+          "entryId": "legacy.en.0051",
+          "conceptId": "subject.animal.squirrel",
+          "displayWord": "SQUIRREL",
+          "hint": "Collects nuts in the trees",
+          "vagueHint": "A forgotten nut underground may accidentally become the start of a new tree.",
+          "difficulty": "hard",
+          "reasons": [
+            "Second native clue-pair pass 2026-10-29: meaning/category, word form and native level considered again. Indirect clue uses a distinguishing plausible situation rather than restating the physical definition. Behavioural scenes are possibilities, not universal zoological claims. Answers, local names and input units preserved."
+          ]
+        },
+        "next": {
+          "entryId": "legacy.en.0051",
+          "conceptId": "subject.animal.squirrel",
+          "displayWord": "SQUIRREL",
+          "hint": "A small tree-climbing rodent with a bushy tail.",
+          "vagueHint": "A forgotten nut underground may accidentally become the start of a new tree.",
+          "difficulty": "hard",
+          "reasons": [
+            "Second native clue-pair pass 2026-10-29: meaning/category, word form and native level considered again. Indirect clue uses a distinguishing plausible situation rather than restating the physical definition. Behavioural scenes are possibilities, not universal zoological claims. Answers, local names and input units preserved."
+          ]
+        },
+        "current": {
+          "entryId": "legacy.en.0051",
+          "conceptId": "subject.animal.squirrel",
+          "displayWord": "SQUIRREL",
+          "hint": "Collects nuts in the trees",
+          "vagueHint": "A forgotten nut underground may accidentally become the start of a new tree.",
+          "difficulty": "hard",
+          "reasons": [
+            "Second native clue-pair pass 2026-10-29: meaning/category, word form and native level considered again. Indirect clue uses a distinguishing plausible situation rather than restating the physical definition. Behavioural scenes are possibilities, not universal zoological claims. Answers, local names and input units preserved."
+          ]
+        }
+      }
+    ],
+    "originalSuccessorRows": [
+      {
+        "entryId": "legacy.en.0051",
+        "previous": {
+          "reviewedEntrySignatures": "10e53560edf283e42ced5fe216b6f9f0b4bef6a7079068c0e73cc409dc75a93c",
+          "secondReviewSignatures": "10e53560edf283e42ced5fe216b6f9f0b4bef6a7079068c0e73cc409dc75a93c"
+        },
+        "current": "71c0ac70b15c1dd08faec09ee3629dd68393f0a89e9b9b9e6775f0238f9e15b6",
+        "historicalComparisonSignature": "10e53560edf283e42ced5fe216b6f9f0b4bef6a7079068c0e73cc409dc75a93c",
+        "decision": "Ersätter ett kort beteendefragment med en fullständig direktledtråd om ett litet trädklättrande gnagardjur med yvig svans; den meningsfulla nötsituationen behålls som vag ledtråd.",
+        "status": "conditional-prepared-revalidate-current-history"
+      },
+      {
+        "entryId": "legacy.en.0078",
+        "previous": {
+          "reviewedEntrySignatures": "4f52400c1f5ebdf4d1d14bbf4525d2724ceacb1efd48792e381cc2b09cf1302c",
+          "secondReviewSignatures": "4f52400c1f5ebdf4d1d14bbf4525d2724ceacb1efd48792e381cc2b09cf1302c"
+        },
+        "current": "99a712e7fc66e065788983da89eea9221cbc9ed3f4facd58ada06c1e384ff13b",
+        "historicalComparisonSignature": "4f52400c1f5ebdf4d1d14bbf4525d2724ceacb1efd48792e381cc2b09cf1302c",
+        "decision": "Ersätter den blomliknande färgbeskrivningen med en tydligare direkt definition av violett som en blåtonad lila nyans vid regnbågens motsatta kant från rött.",
+        "status": "hold"
+      },
+      {
+        "entryId": "legacy.en.0520",
+        "previous": {
+          "reviewedEntrySignatures": "408daa5981ee0c5a143a169be397064043536acdaf4ebbfd58289244d10a31ab",
+          "secondReviewSignatures": "408daa5981ee0c5a143a169be397064043536acdaf4ebbfd58289244d10a31ab"
+        },
+        "current": "eed806a0af9e7d984f6bd5512c1f387a632f67f4088d8a5316c4d559c97afe72",
+        "historicalComparisonSignature": "408daa5981ee0c5a143a169be397064043536acdaf4ebbfd58289244d10a31ab",
+        "decision": "Breddar direktledtråden från enbart odling till yrkets godkända betydelse med grödor eller lantbruksdjur och skiljer den tydligare från den vaga arbetsplatsbilden.",
+        "status": "hold"
+      },
+      {
+        "entryId": "legacy.en.0612",
+        "previous": {
+          "reviewedEntrySignatures": "7ce824a65e94e9b13c1825337f5b30f8ddabb5125968925c9b4bd36bf62a62a5",
+          "secondReviewSignatures": "7ce824a65e94e9b13c1825337f5b30f8ddabb5125968925c9b4bd36bf62a62a5"
+        },
+        "current": "d9926b39bbec35739d90123c51445c913f9490d9f99c09807c84997fe9a0f667",
+        "historicalComparisonSignature": "7ce824a65e94e9b13c1825337f5b30f8ddabb5125968925c9b4bd36bf62a62a5",
+        "decision": "Ersätter den oprecisa formuleringen med en konkret direktledtråd om märket som fingertoppens hudåsar lämnar på en yta; den indirekta beröringssituationen behålls.",
+        "status": "hold"
+      }
+    ],
+    "companionChanges": [
+      {
+        "path": "content/source/danish-75.json",
+        "entryId": "danish.job.farmer",
+        "sourceEntryId": "legacy.en.0520",
+        "field": "sourceHint",
+        "operation": "replace",
+        "previous": "Grows crops on fields as a job.",
+        "next": "A person whose job involves growing crops or keeping farm animals.",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "dae594e17ad3325369edeec5c2672298f5270133",
+        "originalAfterBlob": "64d80db46067ae257c65ce1ba95a3a2257578e64",
+        "status": "hold-with-parent"
+      },
+      {
+        "path": "content/source/danish-75.json",
+        "entryId": "danish.job.farmer",
+        "sourceEntryId": "legacy.en.0520",
+        "field": "sourceVagueHint",
+        "operation": "replace",
+        "previous": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil.",
+        "next": "The workplace may have fields, a tractor and a barn.",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "dae594e17ad3325369edeec5c2672298f5270133",
+        "originalAfterBlob": "64d80db46067ae257c65ce1ba95a3a2257578e64",
+        "status": "hold-with-parent"
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "entryId": "is.ordinary.15.21",
+        "sourceEntryId": "legacy.en.0520",
+        "field": "hintTranslations.en.hint",
+        "operation": "replace",
+        "previous": "Grows crops on fields as a job.",
+        "next": "A person whose job involves growing crops or keeping farm animals.",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "originalAfterBlob": "dd5cca69dfab1c0ab3e7c62729725cefd2933c97",
+        "status": "hold-with-parent"
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "entryId": "is.ordinary.15.21",
+        "sourceEntryId": "legacy.en.0520",
+        "field": "hintTranslations.en.vagueHint",
+        "operation": "replace",
+        "previous": "Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil.",
+        "next": "The workplace may have fields, a tractor and a barn.",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "originalAfterBlob": "dd5cca69dfab1c0ab3e7c62729725cefd2933c97",
+        "status": "hold-with-parent"
+      },
+      {
+        "path": "content/source/icelandic-22.json",
+        "entryId": "is.ordinary.22.22",
+        "sourceEntryId": "legacy.en.0612",
+        "field": "hintTranslations.en.hint",
+        "operation": "replace",
+        "previous": "Unique mark on your finger",
+        "next": "A mark left on a surface by the tiny ridges on the skin of a fingertip.",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "1891ba048d7dcdbb0104002f4ebff63ff556af38",
+        "originalAfterBlob": "a8d93c07e1b075e062988630531d4db7e63530b9",
+        "status": "hold-with-parent"
+      }
+    ],
+    "prEvidence": [
+      {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sha": "01e11421b797f54e0263889199772f11da17913a",
+        "path": "content/source/existing-review/en.json",
+        "rows": [
+          {
+            "entryId": "legacy.en.0078",
+            "conceptId": "legacy.sv.0078",
+            "displayWord": "VIOLET",
+            "vagueHint": "A colour at the end of the rainbow opposite red.",
+            "reasons": [
+              "Colour category: replace vague mood descriptions with useful indirect clues."
+            ]
+          },
+          {
+            "entryId": "legacy.en.0520",
+            "conceptId": "subject.job.farmer",
+            "displayWord": "FARMER",
+            "vagueHint": "Sowing and harvesting fields are parts of the working year."
+          },
+          {
+            "entryId": "legacy.en.0612",
+            "conceptId": "shared.extra.fingerprint",
+            "displayWord": "FINGERPRINT",
+            "hint": "Unique mark on your finger",
+            "vagueHint": "Tiny ridges on a fingertip can leave a pattern when you touch a surface.",
+            "difficulty": "hard",
+            "reasons": [
+              "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+            ]
+          }
+        ]
+      }
+    ],
+    "nextTask": "Existing EN B11, legacy.en.0161,0202,0358,0571. Reconcile held exact pairs before release; do not generate new text."
+  }
 }
