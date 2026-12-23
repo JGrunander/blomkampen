@@ -144,3 +144,19 @@ for (const route of ['/', '/dela/alla-ord'])
         await expect(settings).toHaveAttribute('aria-expanded','false');
         await expect.poll(async()=>(await motion()).name).toBe('none');
       });
+
+for (const route of ['/', '/dela/alla-ord'])
+  for (const reducedMotion of ['reduce', 'no-preference'] as const)
+    test(`hidden size reminder keeps zoom accessible ${route} ${reducedMotion}`, async ({page}) => {
+      await page.setViewportSize({width:768,height:1024});
+      await page.emulateMedia({reducedMotion});
+      await page.addInitScript(()=>localStorage.setItem('blomkampen.hideSizeText','1'));
+      await page.goto(route+'?lang=sv');
+      const settings=page.getByRole('button',{name:'Spelinställningar',exact:true});
+      await expect(settings).toBeVisible();
+      await settings.click();
+      await page.getByRole('button',{name:'Zooma spelet',exact:true}).click();
+      await page.getByRole('region',{name:'Zooma spelet',exact:true}).getByRole('button',{name:'Zooma spelet',exact:true}).click();
+      await expect(page.locator('.size-panel').getByRole('button',{name:'Anpassa till skärmen',exact:true})).toBeVisible();
+      expect(await page.evaluate(()=>localStorage.getItem('blomkampen.hideSizeText'))).toBe('1');
+    });

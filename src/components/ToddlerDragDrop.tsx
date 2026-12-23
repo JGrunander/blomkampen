@@ -249,7 +249,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
                     : "bg-white/80 border-primary/30 shadow-md"
                 }
               `}
-              initial={{ opacity: 0, y: 20 }}
+              initial={answerTarget ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.08 }}
             >
@@ -273,7 +273,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
       </div>
   );
   return (
-    <div data-drag-keyboard="" data-letter-size={letterSize} className={`flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
+    <div data-drag-keyboard="" data-letter-size={letterSize} className={`relative flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
          style={dragState ? { cursor: 'none' } : undefined}>
       {answerTarget ? createPortal(wordSlots,answerTarget) : wordSlots}
 
@@ -318,11 +318,12 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
               )}
             </div>
 
-            {!allSlotsFilled && (
+            {(!allSlotsFilled || answerTarget) && (
               <div
                 ref={keyboardRef}
+                aria-hidden={allSlotsFilled || undefined}
                 data-drag-keys="" style={{ "--row-length": Math.max(1, ...rows.map(row => row.length)) } as React.CSSProperties}
-                className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${alphabetRound ? "!pt-4 sm:!pt-6 " : ""}${
+                className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${allSlotsFilled ? "invisible pointer-events-none " : ""}${alphabetRound ? "!pt-4 sm:!pt-6 " : ""}${
                   isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
                 }`}
               >
@@ -367,7 +368,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
 
       {/* Celebration */}
       {allSlotsFilled && !gameOver && (
-        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="text-center">
+        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className={answerTarget ? "absolute top-1/2 text-center pointer-events-none" : "text-center"}>
           <span className="text-4xl">🎉</span>
           <p className="text-lg font-bold text-success mt-1">
             {gameText(language, "Bra jobbat!", "Well done!", "Браво!")}

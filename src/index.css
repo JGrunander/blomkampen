@@ -2631,6 +2631,9 @@ button.round-graphite:hover { background: #373841; color: white; }
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] {
   width:100%; height:100%; padding:0; display:grid; place-items:center;
 }
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] > .contents > div {
+  padding:0;
+}
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) {
   width:var(--sign-answer-width); height:var(--sign-answer-height);
   min-width:0; min-height:0; margin:0;
