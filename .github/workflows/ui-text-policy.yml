@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ui-text-policy-${{ inputs.pull_request_number }}
@@ -31,6 +32,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
+      pull-requests: read
     steps:
       - name: Check out trusted main
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -49,6 +51,7 @@ jobs:
           PR_NUMBER: ${{ inputs.pull_request_number }}
           BASE_SHA: ${{ inputs.base_sha }}
           HEAD_SHA: ${{ inputs.head_sha }}
+          UI_TEXT_API_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
@@ -107,8 +110,7 @@ jobs:
         env:
           BASE_SHA: ${{ inputs.base_sha }}
           HEAD_SHA: ${{ inputs.head_sha }}
-          GITHUB_EVENT_PATH: ${{ runner.temp }}/verified-pr-event.json
-        run: node scripts/ui-text-probe.cjs "$BASE_SHA" "$HEAD_SHA" "$BASE_SHA" "$HEAD_SHA"
+        run: GITHUB_EVENT_PATH="$RUNNER_TEMP/verified-pr-event.json" node scripts/ui-text-probe.cjs "$BASE_SHA" "$HEAD_SHA" "$BASE_SHA" "$HEAD_SHA"
 
       - name: Explain non-text classification and trust boundary
         if: steps.classify.outputs.classification == 'not-text-package'
@@ -129,6 +131,7 @@ jobs:
           PR_NUMBER: ${{ inputs.pull_request_number }}
           BASE_SHA: ${{ inputs.base_sha }}
           HEAD_SHA: ${{ inputs.head_sha }}
+          UI_TEXT_API_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/main

@@ -9,6 +9,8 @@ const test = require('node:test');
 const policy = require('./ui-text-policy.cjs');
 const {assertBoundTextDelta} = require('./ui-text-probe.cjs');
 
+const fixtureCoauthor = 'Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>';
+
 const initial = fs.readFileSync(
   path.join(__dirname, '../src/content/shareCategoryCopy.json'),
   'utf8',
@@ -147,8 +149,47 @@ test('runs the trusted workflow only for the classifier’s text-package output'
   assert.match(workflow, /Reconfirm exact PR identity and refs after checks/u);
   assert.match(workflow, /if: always\(\)/u);
   assert.equal((workflow.match(/--verify-dispatch/gu) || []).length, 2);
+  assert.equal((workflow.match(/UI_TEXT_API_TOKEN: \$\{\{ github\.token \}\}/gu) || []).length, 2);
+  for (const name of ['Verify trusted dispatch and exact PR refs', 'Reconfirm exact PR identity and refs after checks']) {
+    const step = workflow.split(`- name: ${name}\n`)[1]?.split('\n      - name:')[0];
+    assert.match(step || '', /UI_TEXT_API_TOKEN: \$\{\{ github\.token \}\}/u);
+    assert.match(step || '', /--verify-dispatch/u);
+  }
+  assert.doesNotMatch(workflow, /^\s*["']?GITHUB_[\w]+["']?\s*:/mu);
+  assert.doesNotMatch(workflow, /^\s*env:\s*\{/mu);
+  assert.match(workflow, /run: GITHUB_EVENT_PATH="\$RUNNER_TEMP\/verified-pr-event\.json" node scripts\/ui-text-probe\.cjs/u);
   assert.doesNotMatch(workflow, /(?:contents|pull-requests|checks|actions):\s*write/u);
   assert.doesNotMatch(workflow, /\$\{\{\s*secrets\./u);
+});
+
+test('requires a scoped API token and never exposes it in fetch failures', async () => {
+  const previousToken = process.env.UI_TEXT_API_TOKEN;
+  const previousFetch = global.fetch;
+  const token = 'test-token-not-a-credential';
+  const args = ['.', '42', 'a'.repeat(40), 'b'.repeat(40), 'JGrunander/blomkampen'];
+  let request;
+  try {
+    delete process.env.UI_TEXT_API_TOKEN;
+    await assert.rejects(policy.createDispatchEvent(...args), /missing dispatch API token/u);
+    process.env.UI_TEXT_API_TOKEN = token;
+    global.fetch = async (url, options) => {
+      request = {url, authorization: options.headers.Authorization, redirect: options.redirect};
+      throw new Error(token);
+    };
+    await assert.rejects(policy.createDispatchEvent(...args), error =>
+      error.message === 'could not verify dispatch PR' && !error.message.includes(token));
+    assert.deepEqual(request, {
+      url: 'https://api.github.com/repos/JGrunander/blomkampen/pulls/42',
+      authorization: `Bearer ${token}`,
+      redirect: 'error',
+    });
+    global.fetch = async () => ({ok: false, status: 401});
+    await assert.rejects(policy.createDispatchEvent(...args), /could not verify dispatch PR \(HTTP 401\)/u);
+  } finally {
+    global.fetch = previousFetch;
+    if (previousToken === undefined) delete process.env.UI_TEXT_API_TOKEN;
+    else process.env.UI_TEXT_API_TOKEN = previousToken;
+  }
 });
 
 test('accepts dispatch metadata only for the exact open same-repository main PR', () => {
@@ -333,7 +374,7 @@ test('rejects stale exact refs and non-ancestor base', () => {
     fs.mkdirSync(path.join(root, 'src/content'), {recursive: true});
     fs.writeFileSync(path.join(root, policy.DATA_PATH), '{"schemaVersion":1}\n');
     git('add', '.');
-    git('commit', '--quiet', '-m', 'base');
+    git('commit', '--quiet', '-m', 'base', '-m', fixtureCoauthor);
     const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], {
       cwd: root,
       encoding: 'utf8',
@@ -341,7 +382,7 @@ test('rejects stale exact refs and non-ancestor base', () => {
     git('checkout', '--quiet', '--orphan', 'unrelated');
     fs.writeFileSync(path.join(root, policy.DATA_PATH), '{"schemaVersion":2}\n');
     git('add', '.');
-    git('commit', '--quiet', '-m', 'unrelated');
+    git('commit', '--quiet', '-m', 'unrelated', '-m', fixtureCoauthor);
     const headSha = execFileSync('git', ['rev-parse', 'HEAD'], {
       cwd: root,
       encoding: 'utf8',
@@ -377,12 +418,12 @@ test('binds a real git text-only candidate to exact refs and trusted base tools'
   git('config', 'user.name', 'Policy test');
   git('config', 'user.email', 'policy-test@example.invalid');
   git('add', '.');
-  git('commit', '--quiet', '-m', 'trusted base');
+  git('commit', '--quiet', '-m', 'trusted base', '-m', fixtureCoauthor);
   const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
 
   fs.writeFileSync(path.join(root, policy.DATA_PATH), textPackageA);
   git('add', '.');
-  git('commit', '--quiet', '-m', 'text-only candidate');
+  git('commit', '--quiet', '-m', 'text-only candidate', '-m', fixtureCoauthor);
   const headSha = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
   const result = policy.runDataPolicy(root, baseSha, headSha, baseSha, headSha);
   assert.equal(result.changes.length, 4);
@@ -401,7 +442,7 @@ test('binds a real git text-only candidate to exact refs and trusted base tools'
 
   fs.writeFileSync(path.join(root, 'src/content/other.json'), '{}\n');
   git('add', '.');
-  git('commit', '--quiet', '-m', 'unrelated candidate file');
+  git('commit', '--quiet', '-m', 'unrelated candidate file', '-m', fixtureCoauthor);
   const unsafeHead = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
   assert.throws(
     () => policy.runDataPolicy(root, baseSha, unsafeHead, baseSha, unsafeHead),
@@ -419,7 +460,7 @@ test('binds a real git text-only candidate to exact refs and trusted base tools'
   fs.rmSync(path.join(root, 'src/content/other.json'));
   fs.writeFileSync(path.join(root, 'src/content/extra.json'), '{}\n');
   git('add', '.');
-  git('commit', '--quiet', '-m', 'added unrelated file');
+  git('commit', '--quiet', '-m', 'added unrelated file', '-m', fixtureCoauthor);
   const addedHead = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
   assert.equal(
     policy.classifyDiff(root, baseSha, addedHead, baseSha, addedHead).classification,
@@ -429,7 +470,7 @@ test('binds a real git text-only candidate to exact refs and trusted base tools'
   fs.rmSync(path.join(root, 'src/content/extra.json'));
   fs.chmodSync(path.join(root, policy.DATA_PATH), 0o755);
   git('add', '.');
-  git('commit', '--quiet', '-m', 'executable text file');
+  git('commit', '--quiet', '-m', 'executable text file', '-m', fixtureCoauthor);
   const executableHead = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
   assert.throws(
     () => policy.runDataPolicy(root, baseSha, executableHead, baseSha, executableHead),

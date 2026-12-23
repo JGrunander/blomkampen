@@ -251,25 +251,30 @@ async function createDispatchEvent(root, numberInput, base, head, repository) {
   }
   const number = Number(numberInput);
   if (!Number.isSafeInteger(number)) fail('invalid pull request number');
+  const token = process.env.UI_TEXT_API_TOKEN;
+  if (!token) fail('missing dispatch API token');
   const url = `https://api.github.com/repos/${TRUSTED_REPOSITORY}/pulls/${number}`;
   let response;
   try {
     response = await fetch(url, {
       headers: {
         Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
         'User-Agent': 'blomkampen-b1-text-policy',
         'X-GitHub-Api-Version': '2022-11-28',
       },
+      redirect: 'error',
       signal: AbortSignal.timeout(10_000),
     });
-  } catch (error) {
-    throw new Error(`could not verify dispatch PR (${error.message})`, {cause: error});
+  } catch {
+    fail('could not verify dispatch PR');
   }
   if (!response.ok) fail(`could not verify dispatch PR (HTTP ${response.status})`);
   const pull = validateDispatchPull(await response.json(), {number, repository, base, head});
+  const {UI_TEXT_API_TOKEN: unusedToken, ...gitEnv} = process.env;
   const output = runGit(root, [
     'ls-remote', 'origin', 'refs/heads/main', `refs/pull/${number}/head`,
-  ]);
+  ], {env: gitEnv});
   validateDispatchRefs(output, number, base, head);
   return {pull_request: pull};
 }
