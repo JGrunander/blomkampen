@@ -73,5 +73,105 @@
     "#793 central exact handoff/promotion; existing WIP reservations"
   ],
   "status": "durable-exact-patch-prepared-not-qa-approved",
-  "live": "unverified"
+  "live": "unverified",
+  "rapidHearFollowup20261223": {
+    "date": "2026-12-23",
+    "status": "prepared-test-delta-static-context-checked-not-executed",
+    "entryId": "A27",
+    "field": "soundRoundAutoplay.rapidHearDuringIntroduction",
+    "type": "design",
+    "language": "shared",
+    "role": ":30",
+    "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "previousDraftHead": "20a6848903dc121a2458a7f7ae85a19fb9c79e57",
+    "sourceOrders": [
+      7805885415,
+      7805938724,
+      7971323509
+    ],
+    "activationApproved": false,
+    "applyAfterOriginalEdits": true,
+    "edits": [
+      {
+        "entryId": "A27",
+        "field": "soundRoundAutoplay.rapidHearDuringIntroduction",
+        "path": "src/test/soundRoundAutoplay.test.tsx",
+        "previous": "it('does not repeat a recorded-sound instruction or start an old clip after quick Next',async()=>{",
+        "next": "for(const language of (['sv','en'] as const))for(const lateResult of (['spoken','error'] as const))it(`${language}: ignores superseded introduction on rapid Hör (${lateResult})`,async()=>{\n let finishOld:(result:'spoken'|'error')=>void=()=>{};\n let finishCurrent:(result:'spoken')=>void=()=>{};\n vi.mocked(speakText).mockImplementationOnce(()=>new Promise(resolve=>{finishOld=resolve;}));\n vi.mocked(speakText).mockImplementationOnce(()=>new Promise(resolve=>{finishCurrent=resolve;}));\n const round=playableSoundRounds(language,'listen')[0];\n render(<SwedishSoundPlay language={language} trainingMode=\"listen\"/>);\n await waitFor(()=>expect(speakText).toHaveBeenCalledTimes(1));\n const instruction=vi.mocked(speakText).mock.calls[0];\n const hear=()=>fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound(language,round,'listen')}));\n expect(clips).toHaveLength(0);\n hear();\n await waitFor(()=>expect(speakText).toHaveBeenCalledTimes(2));\n expect(vi.mocked(speakText).mock.calls[1]).toEqual(instruction);\n await act(async()=>finishOld(lateResult));\n expect(clips).toHaveLength(0);\n expect(speakText).toHaveBeenCalledTimes(2);\n await act(async()=>finishCurrent('spoken'));\n await waitFor(()=>expect(clips).toHaveLength(1));\n hear();\n await waitFor(()=>expect(clips).toHaveLength(2));\n expect(clips[1]).toBe(clips[0]);\n expect(speakText).toHaveBeenCalledTimes(2);\n});\nit('does not repeat a recorded-sound instruction or start an old clip after quick Next',async()=>{",
+        "operation": "replace-exact-context"
+      }
+    ],
+    "sourceVerification": [
+      {
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "component": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "autoplay": "b9c96771a55e44d925528618acf4f4db5efc98de",
+        "runtime": "5a14ff32c06c978f524c5fc7388d5120b360441c",
+        "originalHunks": 8
+      },
+      {
+        "ref": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+        "component": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "autoplay": "b9c96771a55e44d925528618acf4f4db5efc98de",
+        "runtime": "5a14ff32c06c978f524c5fc7388d5120b360441c",
+        "originalHunks": 8
+      },
+      {
+        "ref": "cc98710fcb0c9b88f2fe049c9c43836f1ecab9a1",
+        "component": "f6478f910b21871a98ff27d4ae310c890e062815",
+        "autoplay": "b9c96771a55e44d925528618acf4f4db5efc98de",
+        "runtime": "5a14ff32c06c978f524c5fc7388d5120b360441c",
+        "originalHunks": 8
+      },
+      {
+        "ref": "32e21b892c332425760b08494e1b13796ee5b81a",
+        "component": "5250620022754cae5506f71241071f98667b4fe2",
+        "autoplay": "b9c96771a55e44d925528618acf4f4db5efc98de",
+        "runtime": "5a14ff32c06c978f524c5fc7388d5120b360441c",
+        "originalHunks": 8
+      }
+    ],
+    "afterTestSource": {
+      "ref": "54a525270f90ba47cd291f261b74648b8b08b794",
+      "path": "src/test/soundRoundAutoplay.test.tsx",
+      "blob": "a5b1d27fe0db709b743a073e30c0267ccf9fc933"
+    },
+    "verification": {
+      "originalExactHunks": 32,
+      "additionalUniqueContext": 1,
+      "originalHistoricalAfterFilesReconstructed": 3,
+      "authoredTestCases": 4,
+      "testsExecuted": false,
+      "notes": "Original eight hunks checked uniquely on fresh main, actual #759 and #772 heads and original parent. All four produce the same exact historical autoplay test bytes, in which the new test insertion is unique. No Vitest or browser run. Recorded effect playback is mocked in authored test only; no synthesis."
+    },
+    "dedup": {
+      "openPRMetadataCount": 399,
+      "designManifestsRead": 16,
+      "relatedPRFileLists": [
+        772,
+        759,
+        788,
+        749,
+        750,
+        748,
+        739,
+        793,
+        797
+      ],
+      "relatedPRPatches": [
+        772,
+        788,
+        748,
+        739
+      ],
+      "note": "#772 original component patch is layout-only in relevant playback region; #759 actual three blobs identical to main; #748/#739 shared historical SwedishSoundPlay patch does not change A27 playback gate. #788 has explicit speech args and splits Hör button while retaining fullReplay; F-only, must rebase/retain A27 and adjust tests to its verified speech contract if that later phase proceeds. No duplicate test found in exact current and historical candidate files or inspected relevant manifests; complete semantic dedup of all older PR diffs is not proven. #752 file list endpoint returned 404, no assumption of overlap-free status."
+    },
+    "dependencies": [
+      "#772 merge stop and A26 compatibility, preserve only unique source hunks",
+      "B1/#794 #797 documentation probe remains reserved; no new active code PR or QA",
+      "A28 and #788 later F integration must preserve short replay, speech arguments and effect speed; do not activate now"
+    ],
+    "next": "When authorized by #794, apply original eight hunks plus exact test delta to fresh normal code PR; verify sv/en rapid repeated Hör, stale spoken/error result, genuine retry, effects, category changes, Next/Undo/mute; broader 12-language QA, unchanged Alla ord and Nybörjare, owner approval, production proof. No source materialized now.",
+    "cost": 0
+  }
 }
