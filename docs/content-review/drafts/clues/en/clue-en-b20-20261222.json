@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-typed-source-handoff",
+  "status": "conditional-subset-prepared-hold-release-gates",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -140,9 +140,11 @@
         "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "language": "en",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0517:direct",
@@ -173,9 +175,11 @@
         "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "language": "en",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0522:direct",
@@ -206,9 +210,11 @@
         "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "language": "en",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0523:direct",
@@ -239,9 +245,1211 @@
         "previousBlob": "80dfa634a12cabab33e012355af36ca14b049305",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7801280978"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "language": "en",
+      "clueLanguage": "en"
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T0016": {
+    "scheduledLocal": "2026-12-24T00:16:00+01:00",
+    "role": 16,
+    "type": "clues",
+    "language": "en",
+    "rotation": "Alla språk – återhämtning sv/en först",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/en/clue-en-b20-20261222",
+      "head": "f7a1965e224fca0cbc8fedcba8962e2d4fc18ed1",
+      "blob": "2972722d28649069e96f73b4417bb31577a03cb6"
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8012502468,
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0530:direct",
+        "entryId": "legacy.en.0530",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Doctor for animals.",
+        "next": "A trained professional who examines and treats sick or injured animals.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/211/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/181",
+          "entryId": "legacy.en.0530",
+          "language": "en",
+          "answer": "VET",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "VET",
+          "level": "easy"
+        },
+        "counterpartBefore": {
+          "hint": "Doctor for animals.",
+          "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+        },
+        "counterpartAfter": {
+          "hint": "A trained professional who examines and treats sick or injured animals.",
+          "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historiskt sakgranskad exakt text, nu sak- och källkontrollerad utan ny formulering. Direkt ledtråd är saklig, vag ledtråd ger separat, konkret association; inget facit eller språk-/nivåbyte. Villkorad beredning, ej ägargodkännande.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/211",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "The patients may have fur, feathers or scales instead of ordinary clothes.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "4d09f9f9d10fb8ed2eb4e4d118ddc5bc8e5b451f09f86f5051c6717c8bc21479",
+          "secondSignature": null,
+          "currentReviewedSignature": "f1ae03a8a3837167a6931277ab7358cfdabb0d6b9806cf86d9bcf599a16da46a",
+          "currentSecondSignature": "f1ae03a8a3837167a6931277ab7358cfdabb0d6b9806cf86d9bcf599a16da46a"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0530|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "legacy.en.0530|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "legacy.sr.0530|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "subject.job.vet.de|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "subject.job.vet.es|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "subject.job.vet.zh-Hans|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "subject.job.vet.ja|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "subject.job.vet.ko|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "subject.job.vet.fr|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "key": "subject.job.vet.fi|en",
+            "before": {
+              "hint": "Doctor for animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            },
+            "after": {
+              "hint": "A trained professional who examines and treats sick or injured animals.",
+              "vagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0517:direct",
+        "entryId": "legacy.en.0517",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Puts out fires and saves lives",
+        "next": "A trained responder who puts out fires and rescues people from dangerous situations.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/277/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/168",
+          "entryId": "legacy.en.0517",
+          "language": "en",
+          "answer": "FIREFIGHTER",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "FIREFIGHTER",
+          "level": "hard"
+        },
+        "counterpartBefore": {
+          "hint": "Puts out fires and saves lives",
+          "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+        },
+        "counterpartAfter": {
+          "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+          "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historiskt sakgranskad exakt text, nu sak- och källkontrollerad utan ny formulering. Direkt ledtråd är saklig, vag ledtråd ger separat, konkret association; inget facit eller språk-/nivåbyte. Villkorad beredning, ej ägargodkännande.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/277",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "A helmet and a water hose may be needed when smoke fills a building.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "a87ca72fe151493144b0c637168cdf58790c5b0caea4038371f1f74643eb0e21",
+          "secondSignature": null,
+          "currentReviewedSignature": "a87ca72fe151493144b0c637168cdf58790c5b0caea4038371f1f74643eb0e21",
+          "currentSecondSignature": "a87ca72fe151493144b0c637168cdf58790c5b0caea4038371f1f74643eb0e21"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0517|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "legacy.en.0517|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "legacy.sr.0517|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "subject.job.firefighter.de|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "subject.job.firefighter.es|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "subject.job.firefighter.zh-Hans|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "subject.job.firefighter.ja|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "subject.job.firefighter.ko|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "subject.job.firefighter.fr|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          },
+          {
+            "key": "subject.job.firefighter.fi|en",
+            "before": {
+              "hint": "Puts out fires and saves lives",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            },
+            "after": {
+              "hint": "A trained responder who puts out fires and rescues people from dangerous situations.",
+              "vagueHint": "A helmet and a water hose may be needed when smoke fills a building."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0522:direct",
+        "entryId": "legacy.en.0522",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Cooks food in a restaurant.",
+        "next": "A professional cook who prepares meals in a restaurant or other kitchen.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/282/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/173",
+          "entryId": "legacy.en.0522",
+          "language": "en",
+          "answer": "CHEF",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "CHEF",
+          "level": "easy"
+        },
+        "counterpartBefore": {
+          "hint": "Cooks food in a restaurant.",
+          "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+        },
+        "counterpartAfter": {
+          "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+          "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historiskt sakgranskad exakt text, nu sak- och källkontrollerad utan ny formulering. Direkt ledtråd är saklig, vag ledtråd ger separat, konkret association; inget facit eller språk-/nivåbyte. Villkorad beredning, ej ägargodkännande.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/282",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "Tastes the sauce before plating the dish and sending it out to a guest.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "56485b61d93975805c698ba9e37e7a856ad209650a4d17b910e34718fcc8b57e",
+          "secondSignature": null,
+          "currentReviewedSignature": "f2bb3aaade367c1e5fffc321f18d9db758766db9718cf48d3afe2afea31b2143",
+          "currentSecondSignature": "f2bb3aaade367c1e5fffc321f18d9db758766db9718cf48d3afe2afea31b2143"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0522|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "legacy.en.0522|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "legacy.sr.0522|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "subject.job.chef.de|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "subject.job.chef.es|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "subject.job.chef.zh-Hans|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "subject.job.chef.ja|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "subject.job.chef.ko|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "subject.job.chef.fr|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          },
+          {
+            "key": "subject.job.chef.fi|en",
+            "before": {
+              "hint": "Cooks food in a restaurant.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            },
+            "after": {
+              "hint": "A professional cook who prepares meals in a restaurant or other kitchen.",
+              "vagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0523:direct",
+        "entryId": "legacy.en.0523",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Cuts and styles people’s hair.",
+        "next": "A person whose job is to cut, style and care for people’s hair.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/283/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/174",
+          "entryId": "legacy.en.0523",
+          "language": "en",
+          "answer": "HAIRDRESSER",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "HAIRDRESSER",
+          "level": "hard"
+        },
+        "counterpartBefore": {
+          "hint": "Cuts and styles people’s hair.",
+          "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+        },
+        "counterpartAfter": {
+          "hint": "A person whose job is to cut, style and care for people’s hair.",
+          "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historiskt sakgranskad exakt text, nu sak- och källkontrollerad utan ny formulering. Direkt ledtråd är saklig, vag ledtråd ger separat, konkret association; inget facit eller språk-/nivåbyte. Villkorad beredning, ej ägargodkännande.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/283",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "A comb, scissors and a mirror help a new hairstyle take shape.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "66fea19b653f392fc7a419aceec7766c0e7119c046c567b82337edb901f01fa2",
+          "secondSignature": null,
+          "currentReviewedSignature": "66fea19b653f392fc7a419aceec7766c0e7119c046c567b82337edb901f01fa2",
+          "currentSecondSignature": "66fea19b653f392fc7a419aceec7766c0e7119c046c567b82337edb901f01fa2"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0523|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "legacy.en.0523|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "legacy.sr.0523|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "subject.job.hairdresser.de|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "subject.job.hairdresser.es|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "subject.job.hairdresser.zh-Hans|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "subject.job.hairdresser.ja|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "subject.job.hairdresser.ko|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "subject.job.hairdresser.fr|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          },
+          {
+            "key": "subject.job.hairdresser.fi|en",
+            "before": {
+              "hint": "Cuts and styles people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            },
+            "after": {
+              "hint": "A person whose job is to cut, style and care for people’s hair.",
+              "vagueHint": "A comb, scissors and a mirror help a new hairstyle take shape."
+            }
+          }
+        ]
+      }
+    ],
+    "selectedIds": [
+      "legacy.en.0530:direct",
+      "legacy.en.0517:direct",
+      "legacy.en.0522:direct",
+      "legacy.en.0523:direct"
+    ],
+    "heldIds": [],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 729,
+      "uniqueRelevantJsonBlobsRead": 479,
+      "exactTargetNextDuplicates": 0,
+      "oldPR46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "scope": "Exact stable entryId + field + desired value; #46 earlier rows/signatures preserved; do not adopt whole older correction rows, recheck reservations/signatures before materializing."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 8,
+      "rawEntries": 73,
+      "correctionRows": 63,
+      "lookupCount": 700,
+      "selectedTogether": {
+        "result": "PASS",
+        "changedLookups": 43,
+        "sv": 3,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "selected": [
+          "legacy.en.0530",
+          "legacy.en.0517",
+          "legacy.en.0522",
+          "legacy.en.0523",
+          "legacy.sv.0118",
+          "legacy.sv.0119",
+          "legacy.sv.0121",
+          "legacy.sv.0121"
+        ]
+      },
+      "individualLookupChanges": [
+        {
+          "id": "legacy.en.0530",
+          "field": "hint",
+          "count": 10,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0517",
+          "field": "hint",
+          "count": 10,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0522",
+          "field": "hint",
+          "count": 10,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0523",
+          "field": "hint",
+          "count": 10,
+          "language": "en"
+        }
+      ],
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "exactBaseBytesVerified": true,
+      "fullQA": false,
+      "liveVerified": false,
+      "limitations": "Scoped local adapter/lookup on current catalog projection, not full build or QA. 43 changed published lookups, 657 other published lookups unchanged. EN historical companion source deltas and successor signatures are exact; full recipient build/history and runtime mapping proof still required."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/danish-19.json",
+        "baseBlob": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+        "preparedBlob": "929ed5de1beaf3710c5396f21aab6f2a967263ec",
+        "changes": [
+          {
+            "p": "/entries/1/pairs/en/hint",
+            "a": "Puts out fires and saves lives.",
+            "b": "A trained responder who puts out fires and rescues people from dangerous situations.",
+            "previousMatch": true,
+            "identity": {
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0517",
+              "expectedSourceAnswer": "FIREFIGHTER",
+              "conceptId": "subject.job.firefighter",
+              "categoryIds": [
+                "legacy-59726b656e"
+              ],
+              "entryId": "danish.job.firefighter",
+              "word": "BRANDMAND",
+              "level": "hard"
+            }
+          },
+          {
+            "p": "/entries/6/pairs/en/hint",
+            "a": "Cooks food in a restaurant.",
+            "b": "A professional cook who prepares meals in a restaurant or other kitchen.",
+            "previousMatch": true,
+            "identity": {
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0522",
+              "expectedSourceAnswer": "CHEF",
+              "conceptId": "subject.job.chef",
+              "categoryIds": [
+                "legacy-59726b656e"
+              ],
+              "entryId": "danish.job.chef",
+              "word": "KOK",
+              "level": "easy"
+            }
+          },
+          {
+            "p": "/entries/7/pairs/en/hint",
+            "a": "Cuts and styles people’s hair.",
+            "b": "A person whose job is to cut, style and care for people’s hair.",
+            "previousMatch": true,
+            "identity": {
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0523",
+              "expectedSourceAnswer": "HAIRDRESSER",
+              "conceptId": "subject.job.hairdresser",
+              "categoryIds": [
+                "legacy-59726b656e"
+              ],
+              "entryId": "danish.job.hairdresser",
+              "word": "FRISØR",
+              "level": "medium"
+            }
+          },
+          {
+            "p": "/entries/13/pairs/en/hint",
+            "a": "Doctor for animals.",
+            "b": "A trained professional who examines and treats sick or injured animals.",
+            "previousMatch": true,
+            "identity": {
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0530",
+              "expectedSourceAnswer": "VET",
+              "conceptId": "subject.job.vet",
+              "categoryIds": [
+                "legacy-59726b656e"
+              ],
+              "entryId": "danish.job.vet",
+              "word": "DYRLÆGE",
+              "level": "medium"
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "e9f726eb687da53127491508e450716c8c265fb0",
+        "originalHistoricalHeadBlob": "0889466e849aca5a584d662ac06adf7c73f4286b"
+      },
+      {
+        "path": "content/source/danish-75.json",
+        "baseBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+        "preparedBlob": "3ba85664ebcff20b48de6d9437b601da40f657b6",
+        "changes": [
+          {
+            "p": "/rows/66/sourceHint",
+            "a": "Cooks food in a restaurant.",
+            "b": "A professional cook who prepares meals in a restaurant or other kitchen.",
+            "previousMatch": true,
+            "identity": {
+              "index": 67,
+              "sourceAnswer": "CHEF",
+              "sourceEntryId": "legacy.en.0522",
+              "sourceHint": "Cooks food in a restaurant.",
+              "sourceVagueHint": "Tastes the sauce before plating the dish and sending it out to a guest.",
+              "sourceCategories": [
+                "legacy-59726b656e"
+              ],
+              "targetEntryId": "danish.job.chef",
+              "targetWord": "KOK"
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "4c2b60b410db42bb509ee31ca9fe603ed9394ee3",
+        "originalHistoricalHeadBlob": "aae07edbe4dc4f271913e674752826663cd8dc9f"
+      },
+      {
+        "path": "content/source/danish-77.json",
+        "baseBlob": "3b30190c32af4f105caa0a98baae01eb1a13f549",
+        "preparedBlob": "9daedb30bd90bf6b86d4a21becfa4c9f76aef3c6",
+        "changes": [
+          {
+            "p": "/rows/57/sourceHint",
+            "a": "Doctor for animals.",
+            "b": "A trained professional who examines and treats sick or injured animals.",
+            "previousMatch": true,
+            "identity": {
+              "index": 218,
+              "sourceEntryId": "legacy.en.0530",
+              "sourceAnswer": "VET",
+              "sourceHint": "Doctor for animals.",
+              "sourceVagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes.",
+              "targetEntryId": "danish.job.vet",
+              "targetWord": "DYRLÆGE",
+              "targetHint": "En person, som undersøger og behandler syge eller tilskadekomne dyr."
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "d3aeb1803bebe80cc30de919769f666b63c6cfbb",
+        "originalHistoricalHeadBlob": "71a1b54b42c622d4f3aae515c5ae19136f9a1e43"
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "baseBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "preparedBlob": "bd1064b963f16ff1053928a0a7f8efda2a70aa2d",
+        "changes": [
+          {
+            "p": "/existingEnglishClueEdits/49/hint",
+            "a": "Doctor for animals.",
+            "b": "A trained professional who examines and treats sick or injured animals.",
+            "previousMatch": true,
+            "identity": {
+              "entryId": "legacy.en.0530",
+              "word": "VET",
+              "previousHint": "Doctor for animals",
+              "previousVagueHint": "The patients may have fur, feathers or scales instead of ordinary clothes."
+            }
+          },
+          {
+            "p": "/existingEnglishClueEdits/193/hint",
+            "a": "Cooks food in a restaurant.",
+            "b": "A professional cook who prepares meals in a restaurant or other kitchen.",
+            "previousMatch": true,
+            "identity": {
+              "entryId": "legacy.en.0522",
+              "word": "CHEF",
+              "previousHint": "Cooks food in a restaurant",
+              "previousVagueHint": "Tastes the sauce before plating the dish and sending it out to a guest."
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "7d0b8eb62cabab6a88479925a93f58c4b83ffd6f",
+        "originalHistoricalHeadBlob": "6afe79c813df4521a6a6879aee548422872de95b"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "preparedBlob": "0f8aa05c3255deaba051c8dc5a09cacbe6b87c4a",
+        "changes": [
+          {
+            "p": "/211/hint",
+            "a": "Doctor for animals.",
+            "b": "A trained professional who examines and treats sick or injured animals.",
+            "previousMatch": true
+          },
+          {
+            "p": "/277/hint",
+            "a": "Puts out fires and saves lives",
+            "b": "A trained responder who puts out fires and rescues people from dangerous situations.",
+            "previousMatch": true
+          },
+          {
+            "p": "/282/hint",
+            "a": "Cooks food in a restaurant.",
+            "b": "A professional cook who prepares meals in a restaurant or other kitchen.",
+            "previousMatch": true
+          },
+          {
+            "p": "/283/hint",
+            "a": "Cuts and styles people’s hair.",
+            "b": "A person whose job is to cut, style and care for people’s hair.",
+            "previousMatch": true
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "80dfa634a12cabab33e012355af36ca14b049305",
+        "originalHistoricalHeadBlob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58"
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "baseBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "preparedBlob": "56ea1b1d72f4748da19fe4d6811829875c3175b9",
+        "changes": [
+          {
+            "p": "/rows/17/hintTranslations/en/hint",
+            "a": "Puts out fires and saves lives",
+            "b": "A trained responder who puts out fires and rescues people from dangerous situations.",
+            "previousMatch": true,
+            "identity": {
+              "entryId": "is.ordinary.15.18",
+              "conceptId": "subject.job.firefighter",
+              "language": "is",
+              "displayWord": "SLÖKKVILIÐSMAÐUR",
+              "acceptedAnswers": [
+                "SLÖKKVILIÐSMAÐUR"
+              ],
+              "partOfSpeech": "noun",
+              "grammaticalGender": "masculine",
+              "grammaticalNumber": "singular"
+            }
+          },
+          {
+            "p": "/rows/22/hintTranslations/en/hint",
+            "a": "Cooks food in a restaurant.",
+            "b": "A professional cook who prepares meals in a restaurant or other kitchen.",
+            "previousMatch": true,
+            "identity": {
+              "entryId": "is.ordinary.15.23",
+              "conceptId": "subject.job.chef",
+              "language": "is",
+              "displayWord": "MATREIÐSLUMAÐUR",
+              "acceptedAnswers": [
+                "MATREIÐSLUMAÐUR"
+              ],
+              "partOfSpeech": "noun",
+              "grammaticalGender": "masculine",
+              "grammaticalNumber": "singular"
+            }
+          },
+          {
+            "p": "/rows/23/hintTranslations/en/hint",
+            "a": "Cuts and styles people’s hair.",
+            "b": "A person whose job is to cut, style and care for people’s hair.",
+            "previousMatch": true,
+            "identity": {
+              "entryId": "is.ordinary.15.24",
+              "conceptId": "subject.job.hairdresser",
+              "language": "is",
+              "displayWord": "HÁRGREIÐSLUMAÐUR",
+              "acceptedAnswers": [
+                "HÁRGREIÐSLUMAÐUR"
+              ],
+              "partOfSpeech": "noun",
+              "grammaticalGender": "masculine",
+              "grammaticalNumber": "singular"
+            }
+          },
+          {
+            "p": "/rows/30/hintTranslations/en/hint",
+            "a": "Doctor for animals.",
+            "b": "A trained professional who examines and treats sick or injured animals.",
+            "previousMatch": true,
+            "identity": {
+              "entryId": "is.ordinary.15.31",
+              "conceptId": "subject.job.vet",
+              "language": "is",
+              "displayWord": "DÝRALÆKNIR",
+              "acceptedAnswers": [
+                "DÝRALÆKNIR"
+              ],
+              "partOfSpeech": "noun",
+              "grammaticalGender": "masculine",
+              "grammaticalNumber": "singular"
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "b4fa2b7018fbd26be04c1bf5e3ae8e741b2b23fc",
+        "originalHistoricalHeadBlob": "af04be8ff0d74a034b5e8053d896dfd892e8d4a4"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "6c06bc35c11bb61c49c9c350942b8bc6fb301660",
+        "changes": [
+          {
+            "p": "/entries/49",
+            "b": {
+              "entryId": "legacy.en.0517",
+              "previous": {
+                "reviewedEntrySignatures": "a87ca72fe151493144b0c637168cdf58790c5b0caea4038371f1f74643eb0e21",
+                "secondReviewSignatures": "a87ca72fe151493144b0c637168cdf58790c5b0caea4038371f1f74643eb0e21"
+              },
+              "current": "008699d7fae9460d75988959388339f1a4a59726fe69c591d3c1de3f05f479f5",
+              "historicalComparisonSignature": "a87ca72fe151493144b0c637168cdf58790c5b0caea4038371f1f74643eb0e21",
+              "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av en utbildad insatsperson som släcker bränder och räddar människor ur farliga situationer; den separata rök- och slangscenen behålls som vag ledtråd."
+            },
+            "previousMatch": true,
+            "historicalPath": "/entries/105"
+          },
+          {
+            "p": "/entries/50",
+            "b": {
+              "entryId": "legacy.en.0522",
+              "previous": {
+                "reviewedEntrySignatures": "f2bb3aaade367c1e5fffc321f18d9db758766db9718cf48d3afe2afea31b2143",
+                "secondReviewSignatures": "f2bb3aaade367c1e5fffc321f18d9db758766db9718cf48d3afe2afea31b2143"
+              },
+              "current": "e61cbf832e54b610a3f155773c26ef005d35e299fd2760379a16f02f768b7b52",
+              "historicalComparisonSignature": "f2bb3aaade367c1e5fffc321f18d9db758766db9718cf48d3afe2afea31b2143",
+              "decision": "Ersätter det korta verbfragmentet med en fullständig direktdefinition av en professionell kock som tillagar måltider i restaurang eller annat kök; sås- och uppläggningssituationen behålls."
+            },
+            "previousMatch": true,
+            "historicalPath": "/entries/106"
+          },
+          {
+            "p": "/entries/51",
+            "b": {
+              "entryId": "legacy.en.0523",
+              "previous": {
+                "reviewedEntrySignatures": "66fea19b653f392fc7a419aceec7766c0e7119c046c567b82337edb901f01fa2",
+                "secondReviewSignatures": "66fea19b653f392fc7a419aceec7766c0e7119c046c567b82337edb901f01fa2"
+              },
+              "current": "8c6957609960b42ed6c26920dab1cf058e212f42a64675bbd0d3f9eeb8876c6a",
+              "historicalComparisonSignature": "66fea19b653f392fc7a419aceec7766c0e7119c046c567b82337edb901f01fa2",
+              "decision": "Ersätter verbfragmentet med en fullständig yrkesdefinition av en person som klipper, formar och vårdar människors hår; situationen med kam, sax och spegel behålls som vag ledtråd."
+            },
+            "previousMatch": true,
+            "historicalPath": "/entries/107"
+          },
+          {
+            "p": "/entries/52",
+            "b": {
+              "entryId": "legacy.en.0530",
+              "previous": {
+                "reviewedEntrySignatures": "f1ae03a8a3837167a6931277ab7358cfdabb0d6b9806cf86d9bcf599a16da46a",
+                "secondReviewSignatures": "f1ae03a8a3837167a6931277ab7358cfdabb0d6b9806cf86d9bcf599a16da46a"
+              },
+              "current": "64967b3f4e0a559c4c6e065a382e7ee736f048c98977eaedd4a4b2f3a5240f36",
+              "historicalComparisonSignature": "f1ae03a8a3837167a6931277ab7358cfdabb0d6b9806cf86d9bcf599a16da46a",
+              "decision": "Ersätter den mycket korta djurläkarfrasen med en fullständig direktdefinition av en utbildad yrkesperson som undersöker och behandlar sjuka eller skadade djur; den separata patientsituationen behålls."
+            },
+            "previousMatch": true,
+            "historicalPath": "/entries/108"
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "045fc4279798827751ddc291f741f0a45607da50",
+        "originalHistoricalHeadBlob": "3afcbfa9b1bf7c306d36111460df3cd4e304ee06"
+      }
+    ],
+    "historicalSourceEvidence": {
+      "journal": [
+        7801280978
+      ],
+      "base": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+      "head": "c8a523ebac31e977ae8ceb13ae2ade2e7cc6be58",
+      "originalFiles": [
+        {
+          "path": "content/source/danish-19.json",
+          "baseBlob": "e9f726eb687da53127491508e450716c8c265fb0",
+          "headBlob": "0889466e849aca5a584d662ac06adf7c73f4286b"
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "baseBlob": "4c2b60b410db42bb509ee31ca9fe603ed9394ee3",
+          "headBlob": "aae07edbe4dc4f271913e674752826663cd8dc9f"
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "baseBlob": "d3aeb1803bebe80cc30de919769f666b63c6cfbb",
+          "headBlob": "71a1b54b42c622d4f3aae515c5ae19136f9a1e43"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "baseBlob": "7d0b8eb62cabab6a88479925a93f58c4b83ffd6f",
+          "headBlob": "6afe79c813df4521a6a6879aee548422872de95b"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "80dfa634a12cabab33e012355af36ca14b049305",
+          "headBlob": "8fac6caa372bc53bcf1037943b41e28ad96e9b58"
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "baseBlob": "b4fa2b7018fbd26be04c1bf5e3ae8e741b2b23fc",
+          "headBlob": "af04be8ff0d74a034b5e8053d896dfd892e8d4a4"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "045fc4279798827751ddc291f741f0a45607da50",
+          "headBlob": "3afcbfa9b1bf7c306d36111460df3cd4e304ee06"
+        }
+      ],
+      "successorPreviousMatchesCurrent": true,
+      "companionScope": "Only existing English main-game clue fields, including EN support translations for Danish/Icelandic and existingEnglishClueEdits mirrors; no new native-language text or Nybörjare entries."
+    },
+    "handoff": "Existing sole release owner :00, #731/#794. B1 A/B closed without merge, C #803 exact head 4ddf9a9ca051db83291c44eb71beee28cd1a0dd6 trusted policy/browser PASS, ordinary QA 51459642004 ongoing. #798 separate reserved QA 51453815998. Not approved for activation/intake, do not start PR/QA or merge. #793 archive, not receiver. Recheck B1/C production, trigger rollout and relevant policy, predecessor packages, #761/#46 metadata and exact current refs before canonical materialization. Explicit approval, full QA and Cloudflare retrieval required.",
+    "media": {
+      "text": "Existing reviewed clue; no new text",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration, existing voice mapping must be verified by recipient",
+      "elevenLabs": "Not required for clue-only change",
+      "design": "Not required; shared routes unchanged"
+    },
+    "next": "drafts/clues/en/clue-en-clothing-21-20261222 @ 1819e99ba8a707122da38658094ec42e8d42a2fd: legacy.en.0491 TROUSERS, .0492 SWEATER, .0497 SHOES, .0499 SHORTS",
+    "counts": {
+      "checked": 4,
+      "conditional": 4,
+      "hold": 0,
+      "allPackageConditional": 4,
+      "allPackageHeld": 0,
+      "allPackageUnchecked": 0,
+      "addedNewContent": 0,
+      "intake": 0,
+      "live": 0
+    }
+  }
 }
