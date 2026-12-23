@@ -387,5 +387,142 @@
     ],
     "acceptance": "Test both keyboard and actual drag with real click/drop refs; one target, ? before answer and same filled position, equal edge gaps, stable after wrong/correct/next, 75% of approved prior target dimensions; preserve 29 keys, normal/zoom/fullscreen and common sign layout; main, Dela and sv-en; actual breakpoint selected by fit, desktop threshold not yet approved/validated. No change to small mobile screenshots.",
     "handoff": "Do not reopen #800; coordinate unique delta against existing #652/#801 and #759. Copilot sole authorized author, exact new head/base QA and Claude/owner approval, exclusive release, live proof."
+  },
+  "desktopSourcePreparation20261224": {
+    "status": "exact in-memory source proposal, not implementation, not runtime QA, not approval",
+    "activationApproved": false,
+    "sourceOrders": [
+      8011010097,
+      8010911292
+    ],
+    "verifiedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "files": [
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "3c8bf998bf5f30dd4d99bec67434215ef1e8ccfa",
+        "changes": [
+          {
+            "before": "  const tabletSignLayout=tabletViewport && isSignAlphabet && !!toddlerInputMode && !soundPlay;",
+            "after": "  const tabletSignLayout=tabletViewport && isSignAlphabet && !!toddlerInputMode && !soundPlay;\n  const wideSignQuery = '(min-width: 700px) and (min-height: 650px), (min-width: 1024px)';\n  const [wideSignViewport,setWideSignViewport] = useState(()=>window.matchMedia?.(wideSignQuery).matches ?? false);\n  useEffect(()=>{\n    const query=window.matchMedia?.(wideSignQuery);\n    if (!query) return;\n    const update=()=>setWideSignViewport(query.matches);\n    update();\n    query.addEventListener?.('change',update);\n    return ()=>query.removeEventListener?.('change',update);\n  },[wideSignQuery]);\n  const centeredSignLayout=(tabletViewport || wideSignViewport) && isSignAlphabet && !!toddlerInputMode && !soundPlay;"
+          },
+          {
+            "before": "${tabletSignLayout ? \"tablet:\" : \"\"}",
+            "after": "${tabletSignLayout ? \"tablet:\" : centeredSignLayout ? \"desktop:\" : \"\"}"
+          },
+          {
+            "before": "data-sign-tablet-layout={tabletSignLayout || undefined}",
+            "after": "data-sign-tablet-layout={tabletSignLayout || undefined} data-sign-centered-layout={centeredSignLayout || undefined}"
+          },
+          {
+            "before": "(!gameOver || tabletSignLayout)",
+            "after": "(!gameOver || centeredSignLayout)"
+          },
+          {
+            "before": "{tabletSignLayout && <div className=\"sign-tablet-answer\">",
+            "after": "{centeredSignLayout && <div className=\"sign-tablet-answer\">"
+          },
+          {
+            "before": "!soundPlay && !tabletSignLayout &&",
+            "after": "!soundPlay && !centeredSignLayout &&"
+          },
+          {
+            "before": "answerTarget={tabletSignLayout ? signAnswerTarget : null}",
+            "after": "answerTarget={centeredSignLayout ? signAnswerTarget : null}"
+          },
+          {
+            "before": "{tabletSignLayout && signAnswerTarget",
+            "after": "{centeredSignLayout && signAnswerTarget"
+          }
+        ],
+        "uniqueAnchors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "path": "src/index.css",
+        "blob": "4247528f084d288882c760665d13164a51a683e5",
+        "changes": [
+          {
+            "before": ".word-game-shell[data-sign-tablet-layout] .sign-flower-row.sign-flower-row {\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:100%;\n  gap:clamp(10px,2.4vw,25px);\n  margin-block:auto;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-character.sign-character { margin-inline:0; }\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer {\n  --sign-answer-width:2.25rem;\n  --sign-answer-height:2.625rem;\n  position:relative;\n  flex:0 0 var(--sign-answer-width);\n  width:var(--sign-answer-width);\n  height:var(--sign-answer-height);\n  pointer-events:auto;\n  touch-action:none;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-label {\n  position:absolute;\n  bottom:calc(100% + 6px);\n  left:50%;\n  transform:translateX(-50%);\n  color:hsl(var(--foreground));\n  border-bottom:2px solid currentColor;\n  font-size:clamp(16px,2.2vw,22px);\n  line-height:1.25;\n  white-space:nowrap;\n  font-weight:650;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host,\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] {\n  width:100%; height:100%; padding:0; display:grid; place-items:center;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] > .contents > div {\n  padding:0;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) {\n  width:var(--sign-answer-width); height:var(--sign-answer-height);\n  min-width:0; min-height:0; margin:0;\n  display:grid; place-items:center;\n  border:3px dashed #c49321;\n  border-radius:18px;\n  background:#fffaf0;\n  box-shadow:0 3px 8px #94641412;\n  overflow:visible;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well::before,\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well::after { content:none; }\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) > span {\n  font-size:1.75rem; line-height:1; font-weight:750;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well--empty > span,\n.word-game-shell[data-sign-tablet-layout] .sign-drop-placeholder {\n  color:#a16c08; -webkit-text-fill-color:#a16c08; -webkit-text-stroke:0;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well--filled,[data-filled=\"true\"]) {\n  border-style:solid; border-color:#4ca477; background:#eaf8ed;\n}\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-highlighted=\"true\"] { border-color:#147d89; background:#dff8f7; }\n.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-revealed=\"true\"] { border-style:solid; }\n\n",
+            "after": ".word-game-shell[data-sign-centered-layout] .sign-flower-row.sign-flower-row {\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:100%;\n  gap:clamp(10px,2.4vw,25px);\n  margin-block:auto;\n}\n.word-game-shell[data-sign-centered-layout] .sign-character.sign-character { margin-inline:0; }\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer {\n  --sign-answer-width:2.25rem;\n  --sign-answer-height:2.625rem;\n  position:relative;\n  flex:0 0 var(--sign-answer-width);\n  width:var(--sign-answer-width);\n  height:var(--sign-answer-height);\n  pointer-events:auto;\n  touch-action:none;\n}\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-label {\n  position:absolute;\n  bottom:calc(100% + 6px);\n  left:50%;\n  transform:translateX(-50%);\n  color:hsl(var(--foreground));\n  border-bottom:2px solid currentColor;\n  font-size:clamp(16px,2.2vw,22px);\n  line-height:1.25;\n  white-space:nowrap;\n  font-weight:650;\n}\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host,\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host [data-sign-round-answer] {\n  width:100%; height:100%; padding:0; display:grid; place-items:center;\n}\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host [data-sign-round-answer] > .contents > div {\n  padding:0;\n}\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) {\n  width:var(--sign-answer-width); height:var(--sign-answer-height);\n  min-width:0; min-height:0; margin:0;\n  display:grid; place-items:center;\n  border:3px dashed #c49321;\n  border-radius:18px;\n  background:#fffaf0;\n  box-shadow:0 3px 8px #94641412;\n  overflow:visible;\n}\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host .word-letter-well::before,\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host .word-letter-well::after { content:none; }\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) > span {\n  font-size:1.75rem; line-height:1; font-weight:750;\n}\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host .word-letter-well--empty > span,\n.word-game-shell[data-sign-centered-layout] .sign-drop-placeholder {\n  color:#a16c08; -webkit-text-fill-color:#a16c08; -webkit-text-stroke:0;\n}\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host :is(.word-letter-well--filled,[data-filled=\"true\"]) {\n  border-style:solid; border-color:#4ca477; background:#eaf8ed;\n}\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host [data-highlighted=\"true\"] { border-color:#147d89; background:#dff8f7; }\n.word-game-shell[data-sign-centered-layout] .sign-tablet-answer-host [data-revealed=\"true\"] { border-style:solid; }\n\n"
+          },
+          {
+            "before": "  .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer {\n    --sign-answer-width:2.625rem;\n    --sign-answer-height:3rem;\n  }",
+            "after": "  .word-game-shell[data-sign-centered-layout] .sign-tablet-answer {\n    --sign-answer-width:2.625rem;\n    --sign-answer-height:3rem;\n  }"
+          }
+        ],
+        "geometrySelectorOccurrences": 16,
+        "dimensionSelectorOccurrences": 1,
+        "tabletSpecificSelectorsPreserved": 17
+      }
+    ],
+    "staticMediaQueryTruthTable": [
+      {
+        "w": 390,
+        "h": 844,
+        "p": "coarse",
+        "expected": false,
+        "tablet": false,
+        "centered": false
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "p": "coarse",
+        "expected": false,
+        "tablet": false,
+        "centered": false
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "p": "coarse",
+        "expected": false,
+        "tablet": false,
+        "centered": false
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "p": "coarse",
+        "expected": true,
+        "tablet": true,
+        "centered": true
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "p": "coarse",
+        "expected": true,
+        "tablet": true,
+        "centered": true
+      },
+      {
+        "w": 1280,
+        "h": 800,
+        "p": "fine",
+        "expected": true,
+        "tablet": false,
+        "centered": true
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "p": "fine",
+        "expected": true,
+        "tablet": false,
+        "centered": true
+      }
+    ],
+    "proposedBreakpointNotValidated": "Candidate only: 700×650 or ≥1024 width, independent of pointer; verify fit, small portrait and landscape mobile, narrower desktop window and iPad both orientations before acceptance. Keep existing tablet media query and keyboard scaling unchanged.",
+    "qa": "Eight unique TS replacements and two unique CSS replacements applied in memory; seven media truth-table cases checked as Boolean arithmetic, NOT browser CSS/rendering. Extend existing e2e/handAlphabetTablet.spec.ts (23fe3ecd42fa158dc0f5ade32ff1bc6141748ecc) with desktop mouse 1280×800 /1920×1080 both modes; check 42×48 nominal target, equal edge gaps ±2px, same filled target after error/correct/next, preserve tablet keyboard size and unchanged mobile normal/landscape snapshots; routes main/Dela/sv-en, full/zoom. Copilot must validate and adapt, run ordinary QA, Claude/owner decision.",
+    "handoff": "No runtime code file or PR updated. Only existing evidence manifest; #798 first manual release and #803 B1 separate. Authorized Copilot alone implements."
   }
 }
