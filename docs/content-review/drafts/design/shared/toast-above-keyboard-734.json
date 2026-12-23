@@ -141,5 +141,65 @@
     "cost": "0 SEK new external cost",
     "runtimeQA": "not run",
     "live": "not verified"
+  },
+  "revalidation20261223UpperControls": {
+    "date": "2026-12-23",
+    "role": ":30",
+    "entryId": "A16",
+    "field": "browser acceptance: top controls hit targets while missing voice toast visible",
+    "previous": "Existing prepared ICE Q/Z probe only; #734 historical 390×844 mobile top-control click interception unresolved.",
+    "next": "Existing #734 exact source delta plus strengthened ICE probe with center-point hit ownership of fullscreen and settings controls while notice visible; conditional language button check explicitly not credited if absent.",
+    "activationApproved": false,
+    "status": "HOLD; existing source delta reconstructed, test patch prepared; no new runtime QA",
+    "observedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "sourceBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+    "sourceHead": "22f27587e393834cd263e94c2689c2e2bd063d0d",
+    "sourceRef": "fix/qa-toast-placement-20261213",
+    "sourceBlobBefore": "b7f198b5928a228fb55ef595e26d9d74ac0241f2",
+    "sourceBlobAfter": "6bdf3cc9a6c7a8bbc46360ad82a77508e964ca1c",
+    "sourcePath": "src/components/ui/sonner.tsx",
+    "priorArchiveHead": "3c5052535b1142118e8b50b3c8534b84f562c453",
+    "priorArchiveBlob": "e63a6fecfa56f58c39f1de419ffd27fec835c77f",
+    "originalFailure": "https://github.com/JGrunander/blomkampen/pull/734#issuecomment-7673118507",
+    "testDraft": {
+      "path": "e2e/svBeginnerActivation.spec.ts",
+      "baseBlob": "c892213d8aee5500db02c266da427e1391493b66",
+      "replacePriorTestDraft": true,
+      "edits": [
+        {
+          "before": "  test.setTimeout(60000);\n  await page.goto(route+\"?lang=en\");",
+          "after": "  test.setTimeout(60000);\n  await page.addInitScript(() => {\n   Object.defineProperty(window.speechSynthesis, \"getVoices\", { configurable: true, value: () => [] });\n  });\n  await page.goto(route+\"?lang=en\");"
+        },
+        {
+          "before": "  await game.getByRole(\"button\",{name:\"Hear the clue\"}).click();\n  for(const key of row.incorrectKeys){\n   const button=game.getByRole(\"button\",{name:key,exact:true});\n   await test.step(`ICE: click wrong key ${key} and verify it becomes disabled`, async () => {\n    await button.click({timeout:10000});",
+          "after": "  await game.getByRole(\"button\",{name:\"Hear the clue\"}).click();\n  const notice = page.locator(\"[data-sonner-toast]\").filter({hasText:\"No voice for this language is available.\"});\n  await expect(notice).toBeVisible();\n  await expect(notice).toHaveCSS(\"pointer-events\", \"none\");\n  const host = page.locator(\"[data-sonner-toaster]\").filter({has:notice});\n  await expect(host).toHaveAttribute(\"data-y-position\",\"top\");\n  await expect(host).toHaveAttribute(\"data-x-position\",\"center\");\n  // A16: a passive toast can still have an intercepting ancestor. Check real hit targets\n  // before the notice expires; do not use force, trial clicks or a skipped assertion.\n  for (const name of [\"Fullscreen\", \"Game settings\"]) {\n   const control = page.getByRole(\"button\", {name, exact:true});\n   await expect(control).toBeVisible();\n   await expect(notice).toBeVisible();\n   const hit = await control.evaluate(el => {\n    const rect = el.getBoundingClientRect();\n    const target = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);\n    return {owned: !!target && (target === el || el.contains(target)), interceptedByToast: !!target?.closest(\"[data-sonner-toast], [data-sonner-toaster]\"), targetTag: target?.tagName ?? null};\n   });\n   expect(hit, name + \" while missing-voice notice is visible\").toMatchObject({owned:true, interceptedByToast:false});\n   await expect(notice).toBeVisible();\n  }\n  // The language control is conditional by route/mode. Where it exists, test the\n  // same center-point ownership, but do not claim coverage where it is absent.\n  const languageControl = page.getByRole(\"button\", {name:\"Word in: English\", exact:true});\n  if (await languageControl.isVisible()) {\n   await expect(notice).toBeVisible();\n   expect(await languageControl.evaluate(el => {\n    const r = el.getBoundingClientRect();\n    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);\n    return !!hit && (hit === el || el.contains(hit));\n   }), \"visible language control center\").toBe(true);\n   await expect(notice).toBeVisible();\n  }\n  for(const key of row.incorrectKeys){\n   const button=game.getByRole(\"button\",{name:key,exact:true});\n   await test.step(`ICE: click wrong key ${key} and verify it becomes disabled`, async () => {\n    await expect(notice).toBeVisible();\n    const noticeBox = await notice.boundingBox();\n    const buttonBox = await button.boundingBox();\n    expect(noticeBox).not.toBeNull();\n    expect(buttonBox).not.toBeNull();\n    expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(buttonBox!.y + 1);\n    await button.click({timeout:10000});"
+        }
+      ],
+      "note": "Use these edits INSTEAD of applying both earlier and later drafts. Static text application verified; not compiled or executed. Run existing parameterized ICE routes at 390×844 plus 320×568, iPad and desktop; verify actual clicks on all displayed upper controls separately without force. Do not interpret conditional language control absence as pass. If #728/#679 introduces inline notice instead, reconcile actual source before testing; do not suppress missing-voice feedback. Retain all original wrong-key and correct-answer checks."
+    },
+    "checks": {
+      "mainBlobMatches": true,
+      "headBlobMatches": true,
+      "sourceDeltaReconstructs": true,
+      "testBaseMatches": true,
+      "originalAnchorsUnique": true,
+      "extensionAnchorUnique": true,
+      "approvalFalse": true,
+      "mainPinned": true,
+      "originalQZPreserved": true,
+      "hitTestInsertedOnce": true
+    },
+    "dependencies": [
+      "#734 old mobile failure remains hold; #728/#679 alternate inline notice path can overlap speechHelper/BeginnerSoundPlay/test; #748 also touches speechHelper and e2e; #759 touches BeginnerSoundPlay; reconcile exact current candidate before integration.",
+      "B1 #797 draft startup_failure; only ordinary code PR in authorized stage, not text JSON intake. No new active QA."
+    ],
+    "targetRoutes": [
+      "/",
+      "/dela/spraklekar"
+    ],
+    "dedup": "Same A16 manifest and #734 source, no new branch, no new runtime code or repeated source diff; test extension replaces prior prepared test edits. Targeted PR/path checks, not exhaustive historical semantic dedup.",
+    "qa": "Static source equality/anchor checks only; historical #734 mobile P2 not resolved.",
+    "live": "not verified",
+    "nextTask": "At proper stage run exact browser acceptance, resolve any real hit-target obstruction without blocking interactive toast actions; full QA and genuine owner approval before normal PR merge; verify live."
   }
 }
