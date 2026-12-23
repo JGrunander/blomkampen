@@ -7,11 +7,11 @@
   "mode": "alla-ord",
   "role": ":16",
   "rotation": "Svenska/Engelska",
-  "status": "draft-not-approved",
+  "status": "hold",
   "activationApproved": false,
   "base": {
     "ref": "main",
-    "commit": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e"
+    "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
   },
   "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
   "contentIds": [
@@ -35,7 +35,8 @@
   ],
   "source": {
     "path": "content/source/existing-review/sv.json",
-    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+    "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+    "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
   },
   "builtCatalog": {
     "path": "src/content/catalog/entries-00.json",
@@ -105,7 +106,9 @@
     "competingNewerAuthoredAlternativesFound": 0,
     "projectQaRun": false
   },
-  "entries": [
+  "entries": [],
+  "type": "clues",
+  "changes": [
     {
       "entryId": "legacy.sv.0566",
       "conceptId": "subject.home.window",
@@ -117,7 +120,41 @@
       "previous": "Släpper in dagsljus men kan hålla regnet ute när det är stängt.",
       "next": "Från rummet kan du titta ut och se vad som händer på gatan.",
       "reviewNote": "Mer konkret vardagssituation utan att nämna svaret.",
-      "status": "authored-recovered"
+      "status": "hold-F-receiver-exact-approval-and-QA",
+      "contentId": "legacy.sv.0566:vague",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "FÖNSTER"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "3111c89c244549e67eab220ac2f694935d26c70d7f873a4e201ac249e00ee08d",
+        "originalPairNext": {
+          "hint": "En öppning med glas i en vägg som släpper in ljus.",
+          "vagueHint": "Från rummet kan du titta ut och se vad som händer på gatan."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Exact original reviewed single-field pair, current previous matches both raw bank and editorial overlay, no other proposed next found; scoped actual adapter preserves all non-native lookups. Still held from active intake until F/gates, exclusive release owner and exact approval."
     },
     {
       "entryId": "legacy.sv.0567",
@@ -130,7 +167,53 @@
       "previous": "Den översta delen av huset som täcker det och skyddar mot regn.",
       "next": "Den del högst upp på huset som skyddar rummen mot regn och snö.",
       "reviewNote": "Tydligare funktion och naturligare svenska.",
-      "status": "authored-recovered"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0567:direct",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "TAK"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "d992b4cfe32fc78cac5e4f6bec06bc4ef78291e71c7354722fd297a944b9a610",
+        "originalPairNext": {
+          "hint": "Den del högst upp på huset som skyddar rummen mot regn och snö.",
+          "vagueHint": "Om det läcker här kan det droppa ned i ett rum fast alla fönster är stängda."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Original historically tested pair also changes vagueHint; open PR #46 has an alternative vague text. Preserve paired proposal pending reconciliation; do not silently mix old signatures.",
+      "competingCandidate": {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "alternatives": [
+          {
+            "field": "vagueHint",
+            "next": "Husets översta skydd mot regn, ofta täckt med pannor eller plåt."
+          }
+        ]
+      }
     },
     {
       "entryId": "legacy.sv.0567",
@@ -143,20 +226,100 @@
       "previous": "Om det börjar läcka här kan regndroppar nå vinden trots att alla fönster är stängda.",
       "next": "Om det läcker här kan det droppa ned i ett rum fast alla fönster är stängda.",
       "reviewNote": "Barnnära följd av läckage och mindre ovanligt ordval.",
-      "status": "authored-recovered"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0567:vague",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "TAK"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "d992b4cfe32fc78cac5e4f6bec06bc4ef78291e71c7354722fd297a944b9a610",
+        "originalPairNext": {
+          "hint": "Den del högst upp på huset som skyddar rummen mot regn och snö.",
+          "vagueHint": "Om det läcker här kan det droppa ned i ett rum fast alla fönster är stängda."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Open PR #46 has a distinct vague text on the same entry; preserve both and reconcile before selecting.",
+      "competingCandidate": {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "alternatives": [
+          {
+            "field": "vagueHint",
+            "next": "Husets översta skydd mot regn, ofta täckt med pannor eller plåt."
+          }
+        ]
+      }
     },
     {
       "entryId": "legacy.sv.0570",
       "conceptId": "subject.home.fridge",
       "displayWord": "KYLSKÅP",
-      "level": "easy",
+      "level": "medium",
       "clueType": "direct",
       "field": "hint",
       "operation": "replace",
       "previous": "Håller maten kall",
       "next": "Ett kallt skåp där mat förvaras så att den håller längre.",
       "reviewNote": "Hel mening som förklarar både plats och funktion.",
-      "status": "authored-recovered"
+      "status": "hold-F-receiver-exact-approval-and-QA",
+      "contentId": "legacy.sv.0570:direct",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "KYLSKÅP"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "be09c0d3292daa463072ed0ee6ef74b4d67df283cca8a56ba69f007fbe8f36c7",
+        "originalPairNext": {
+          "hint": "Ett kallt skåp där mat förvaras så att den håller längre.",
+          "vagueHint": "Här ställer man ofta in mjölken för att den ska hålla sig längre."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Exact original reviewed single-field pair, current previous matches both raw bank and editorial overlay, no other proposed next found; scoped actual adapter preserves all non-native lookups. Still held from active intake until F/gates, exclusive release owner and exact approval."
     },
     {
       "entryId": "legacy.sv.0571",
@@ -169,33 +332,159 @@
       "previous": "Man lagar mat på den",
       "next": "Något i köket med plattor som värmer kastruller och stekpannor.",
       "reviewNote": "Mer konkret utan att säga ordet.",
-      "status": "authored-recovered"
+      "status": "hold-F-receiver-exact-approval-and-QA",
+      "contentId": "legacy.sv.0571:direct",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "SPIS"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "8a62d617f09af8ddbd3a0496defb21adcc249f41e3e4da8fb7b3dad124c7cf67",
+        "originalPairNext": {
+          "hint": "Något i köket med plattor som värmer kastruller och stekpannor.",
+          "vagueHint": "På den kan flera kastruller puttra samtidigt medan du rör om i såsen."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Exact original reviewed single-field pair, current previous matches both raw bank and editorial overlay, no other proposed next found; scoped actual adapter preserves all non-native lookups. Still held from active intake until F/gates, exclusive release owner and exact approval."
     },
     {
       "entryId": "legacy.sv.0572",
       "conceptId": "subject.home.kitchen-sink",
       "displayWord": "DISKHO",
-      "level": "easy",
+      "level": "medium",
       "clueType": "direct",
       "field": "hint",
       "operation": "replace",
       "previous": "Ho i köket där man sköljer och diskar.",
       "next": "En skål av metall eller annat hårt material som sitter i köksbänken. Där kan man diska.",
       "reviewNote": "Förklarar föremålet med bekanta ord.",
-      "status": "authored-recovered"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0572:direct",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "DISKHO"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "a903e2acc618c3a145c445dddd87b68f33090a947b2ac22808b00a59a18da291",
+        "originalPairNext": {
+          "hint": "En skål av metall eller annat hårt material som sitter i köksbänken. Där kan man diska.",
+          "vagueHint": "Efter maten hamnar glasen här och vattnet rinner ned genom hålet i botten."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Original historically tested pair also changes vagueHint; open PR #46 has an alternative vague text. Preserve paired proposal pending reconciliation; do not silently mix old signatures.",
+      "competingCandidate": {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "alternatives": [
+          {
+            "field": "vagueHint",
+            "next": "Här kan smutsiga tallrikar sköljas innan de torkas."
+          }
+        ]
+      }
     },
     {
       "entryId": "legacy.sv.0572",
       "conceptId": "subject.home.kitchen-sink",
       "displayWord": "DISKHO",
-      "level": "easy",
+      "level": "medium",
       "clueType": "vague",
       "field": "vagueHint",
       "operation": "replace",
       "previous": "Efter maten hamnar glasen ofta här och vattnet försvinner genom ett silförsett hål.",
       "next": "Efter maten hamnar glasen här och vattnet rinner ned genom hålet i botten.",
       "reviewNote": "Tar bort det svåra ordet silförsett men behåller vagheten.",
-      "status": "authored-recovered"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0572:vague",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "DISKHO"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "a903e2acc618c3a145c445dddd87b68f33090a947b2ac22808b00a59a18da291",
+        "originalPairNext": {
+          "hint": "En skål av metall eller annat hårt material som sitter i köksbänken. Där kan man diska.",
+          "vagueHint": "Efter maten hamnar glasen här och vattnet rinner ned genom hålet i botten."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Open PR #46 has a distinct vague text on the same entry; preserve both and reconcile before selecting.",
+      "competingCandidate": {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "alternatives": [
+          {
+            "field": "vagueHint",
+            "next": "Här kan smutsiga tallrikar sköljas innan de torkas."
+          }
+        ]
+      }
     },
     {
       "entryId": "legacy.sv.0574",
@@ -208,7 +497,41 @@
       "previous": "Vävd eller knuten textil som läggs på golvet.",
       "next": "Ett stycke tyg eller annat mjukt material som läggs på golvet.",
       "reviewNote": "Barnvänligare ordval.",
-      "status": "authored-recovered"
+      "status": "hold-F-receiver-exact-approval-and-QA",
+      "contentId": "legacy.sv.0574:direct",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "MATTA"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "7ca6685a88323f26bf02608a7cb5ed026ed5c7e398d773cac500683914851fd0",
+        "originalPairNext": {
+          "hint": "Ett stycke tyg eller annat mjukt material som läggs på golvet.",
+          "vagueHint": "Ett mjukt lager som kan göra ett kallt golv skönare att gå på."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Exact original reviewed single-field pair, current previous matches both raw bank and editorial overlay, no other proposed next found; scoped actual adapter preserves all non-native lookups. Still held from active intake until F/gates, exclusive release owner and exact approval."
     },
     {
       "entryId": "legacy.sv.0575",
@@ -221,33 +544,171 @@
       "previous": "För att hitta nästa berättelse låter du blicken vandra längs ryggarna som står tätt tillsammans.",
       "next": "För att hitta nästa berättelse läser du titlarna på en rad böcker som står sida vid sida.",
       "reviewNote": "Tydligare situation utan att avslöja svaret.",
-      "status": "authored-recovered"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0575:vague",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "BOKHYLLA"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "94ac19d87b9fa802e92735d6df4512adf53ff6c45c0cbfec7294db5b598087c9",
+        "originalPairNext": {
+          "hint": "Möbel för att ställa böcker i",
+          "vagueHint": "För att hitta nästa berättelse läser du titlarna på en rad böcker som står sida vid sida."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Open PR #46 has a distinct vague text on the same entry; preserve both and reconcile before selecting.",
+      "competingCandidate": {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "alternatives": [
+          {
+            "field": "vagueHint",
+            "next": "På dess hyllplan kan berättelser och faktaböcker stå i rader."
+          }
+        ]
+      }
     },
     {
       "entryId": "legacy.sv.0576",
       "conceptId": "subject.home.balcony",
       "displayWord": "BALKONG",
-      "level": "hard",
+      "level": "easy",
       "clueType": "direct",
       "field": "hint",
       "operation": "replace",
       "previous": "En plattform med räcke utanför en byggnad, vanligen på en övre våning.",
       "next": "En liten yta utanför en övre våning där man kan stå. Ett räcke hindrar en från att falla.",
       "reviewNote": "Konkret beskrivning med enklare ord.",
-      "status": "authored-recovered"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0576:direct",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "originalRecordedLevel": "hard",
+      "acceptedAnswers": [
+        "BALKONG"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "ad92d375d3af7bfbd745ffac063596c08ad476343030fec9bbe137e5b492e1b6",
+        "originalPairNext": {
+          "hint": "En liten yta utanför en övre våning där man kan stå. Ett räcke hindrar en från att falla.",
+          "vagueHint": "Här kan du se gatan långt nedanför utan att gå ut genom porten."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Original historically tested pair also changes vagueHint; open PR #46 has an alternative vague text. Preserve paired proposal pending reconciliation; do not silently mix old signatures.",
+      "competingCandidate": {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "alternatives": [
+          {
+            "field": "vagueHint",
+            "next": "Här kan man stå utomhus på en övre våning, bakom ett räcke."
+          }
+        ]
+      }
     },
     {
       "entryId": "legacy.sv.0576",
       "conceptId": "subject.home.balcony",
       "displayWord": "BALKONG",
-      "level": "hard",
+      "level": "easy",
       "clueType": "vague",
       "field": "vagueHint",
       "operation": "replace",
       "previous": "Du kan se gatan nedanför utan att lämna din våning, men räcket får du hålla dig innanför.",
       "next": "Här kan du se gatan långt nedanför utan att gå ut genom porten.",
       "reviewNote": "Naturligare och fortsatt indirekt.",
-      "status": "authored-recovered"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0576:vague",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "originalRecordedLevel": "hard",
+      "acceptedAnswers": [
+        "BALKONG"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "ad92d375d3af7bfbd745ffac063596c08ad476343030fec9bbe137e5b492e1b6",
+        "originalPairNext": {
+          "hint": "En liten yta utanför en övre våning där man kan stå. Ett räcke hindrar en från att falla.",
+          "vagueHint": "Här kan du se gatan långt nedanför utan att gå ut genom porten."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Open PR #46 has a distinct vague text on the same entry; preserve both and reconcile before selecting.",
+      "competingCandidate": {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "alternatives": [
+          {
+            "field": "vagueHint",
+            "next": "Här kan man stå utomhus på en övre våning, bakom ett räcke."
+          }
+        ]
+      }
     },
     {
       "entryId": "legacy.sv.0577",
@@ -260,59 +721,229 @@
       "previous": "Rum under marknivå i huset",
       "next": "Ett rum eller en våning som ligger helt eller delvis under marken.",
       "reviewNote": "Korrekt och fullständig definition.",
-      "status": "authored-recovered"
+      "status": "hold-F-receiver-exact-approval-and-QA",
+      "contentId": "legacy.sv.0577:direct",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "KÄLLARE"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "201658bfabd5f026e5ad2895aff1f367f3a758638a5c224987bbb99868864a7c",
+        "originalPairNext": {
+          "hint": "Ett rum eller en våning som ligger helt eller delvis under marken.",
+          "vagueHint": "På vägen ned till förrådet hamnar du lägre än gräsmattan utanför huset."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Exact original reviewed single-field pair, current previous matches both raw bank and editorial overlay, no other proposed next found; scoped actual adapter preserves all non-native lookups. Still held from active intake until F/gates, exclusive release owner and exact approval."
     },
     {
       "entryId": "legacy.sv.0579",
       "conceptId": "subject.home.veranda",
       "displayWord": "VERANDA",
-      "level": "hard",
+      "level": "medium",
       "clueType": "direct",
       "field": "hint",
       "operation": "replace",
       "previous": "Uteplats med tak längs husets vägg.",
       "next": "En uteplats intill husets vägg som har tak.",
       "reviewNote": "Naturligare formulering.",
-      "status": "authored-recovered"
+      "status": "hold-F-receiver-exact-approval-and-QA",
+      "contentId": "legacy.sv.0579:direct",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "originalRecordedLevel": "hard",
+      "acceptedAnswers": [
+        "VERANDA"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "95064dd0f7f18455dee9ebb9dd15508a34586017118c7e3702fff94d81821e4d",
+        "originalPairNext": {
+          "hint": "En uteplats intill husets vägg som har tak.",
+          "vagueHint": "Regnet faller i trädgården, men vid husväggen kan du sitta kvar under ett skyddande tak."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Exact original reviewed single-field pair, current previous matches both raw bank and editorial overlay, no other proposed next found; scoped actual adapter preserves all non-native lookups. Still held from active intake until F/gates, exclusive release owner and exact approval."
     },
     {
       "entryId": "legacy.sv.0580",
       "conceptId": "subject.home.chimney",
       "displayWord": "SKORSTEN",
-      "level": "hard",
+      "level": "medium",
       "clueType": "direct",
       "field": "hint",
       "operation": "replace",
       "previous": "Rök går ut genom den",
       "next": "Ett rör eller en kanal där rök från en eldstad kan gå ut ovanför huset.",
       "reviewNote": "Förklarar form, funktion och placering.",
-      "status": "authored-recovered"
+      "status": "hold-F-receiver-exact-approval-and-QA",
+      "contentId": "legacy.sv.0580:direct",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "originalRecordedLevel": "hard",
+      "acceptedAnswers": [
+        "SKORSTEN"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "a9ded60158fa00e9f41598af6abb94cafe9bbe51c5c8b563e4d398ef0df78fa9",
+        "originalPairNext": {
+          "hint": "Ett rör eller en kanal där rök från en eldstad kan gå ut ovanför huset.",
+          "vagueHint": "Sotaren gör rent inuti den ovanför eldstaden."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Exact original reviewed single-field pair, current previous matches both raw bank and editorial overlay, no other proposed next found; scoped actual adapter preserves all non-native lookups. Still held from active intake until F/gates, exclusive release owner and exact approval."
     },
     {
       "entryId": "legacy.sv.0581",
       "conceptId": "subject.home.mailbox",
       "displayWord": "BREVLÅDA",
-      "level": "hard",
+      "level": "medium",
       "clueType": "direct",
       "field": "hint",
       "operation": "replace",
       "previous": "Där posten landar",
       "next": "En låda med en öppning där någon kan lämna post till den som bor i huset.",
       "reviewNote": "Konkret funktion; kräver samordning med registrerade engelska/franska motsvarigheter.",
-      "status": "coordination-required"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0581:direct",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "originalRecordedLevel": "hard",
+      "acceptedAnswers": [
+        "BREVLÅDA"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": null,
+        "originalPairBeforeSha256": null,
+        "originalPairNext": null,
+        "tableOnly": true
+      },
+      "dependencies": [
+        "legacy.en.0640",
+        "extension.fr.en.0640"
+      ],
+      "activationApproved": false,
+      "preparationNote": "Original table explicitly Samordnas, excluded from original 70-pair machine pretest; explicit support variant coordination and exact pair review required."
     },
     {
       "entryId": "legacy.sv.0583",
       "conceptId": "subject.home.laundry-room",
       "displayWord": "TVÄTTSTUGA",
-      "level": "hard",
+      "level": "medium",
       "clueType": "direct",
       "field": "hint",
       "operation": "replace",
       "previous": "Rum med utrustning för att tvätta kläder.",
       "next": "Ett rum med maskiner där man tvättar kläder.",
       "reviewNote": "Enklare och mer konkret; kräver samordning med registrerad svensk/fransk motsvarighet.",
-      "status": "coordination-required"
+      "status": "hold-reconciliation",
+      "contentId": "legacy.sv.0583:direct",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "originalRecordedLevel": "hard",
+      "acceptedAnswers": [
+        "TVÄTTSTUGA"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": null,
+        "originalPairBeforeSha256": null,
+        "originalPairNext": null,
+        "tableOnly": true
+      },
+      "dependencies": [
+        "legacy.sv.0603",
+        "extension.fr.sv.0603"
+      ],
+      "activationApproved": false,
+      "preparationNote": "Original table explicitly Samordnas, excluded from original 70-pair machine pretest; explicit support variant coordination and exact pair review required."
     },
     {
       "entryId": "legacy.sv.0584",
@@ -325,7 +956,687 @@
       "previous": "Öppen plattform av trä intill huset.",
       "next": "En uteplats av trä som ligger intill huset och ofta är lite upphöjd.",
       "reviewNote": "Barnvänligare beskrivning med särskiljande egenskap.",
-      "status": "authored-recovered"
+      "status": "hold-F-receiver-exact-approval-and-QA",
+      "contentId": "legacy.sv.0584:direct",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "originalRecordedLevel": "easy",
+      "acceptedAnswers": [
+        "ALTAN"
+      ],
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "historicalProof": {
+        "table": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+        "machineManifest": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+        "originalPairBeforeSha256": "45a76975f6f87201e623036b66116b5818385ea1734fe49c85e172edf08f5fc0",
+        "originalPairNext": {
+          "hint": "En uteplats av trä som ligger intill huset och ofta är lite upphöjd.",
+          "vagueHint": "Utanför huset ställer du stolen på brädorna; små springor syns mellan dem."
+        },
+        "tableOnly": false
+      },
+      "dependencies": [],
+      "activationApproved": false,
+      "preparationNote": "Exact original reviewed single-field pair, current previous matches both raw bank and editorial overlay, no other proposed next found; scoped actual adapter preserves all non-native lookups. Still held from active intake until F/gates, exclusive release owner and exact approval."
     }
-  ]
+  ],
+  "recoveryCheckpoint20261223T1216": {
+    "scheduledLocal": "2026-12-23T12:16:00+01:00",
+    "role": ":16",
+    "rotation": "Jämn timme – endast återhämtning/färdigställande, sv först",
+    "language": "sv",
+    "type": "clues",
+    "status": "hold",
+    "activationApproved": false,
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "priorDraft": {
+      "ref": "drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+      "head": "2bc5598e6133ec3123f2bfb597336c346d04f9f4",
+      "blob": "4864613df451a90bb2adbca9afc73ddd88a35828",
+      "base": {
+        "ref": "main",
+        "commit": "593de7245cd8622d0fe7d5dc69cbfbf81c0db59e"
+      },
+      "intendedIntegration": {
+        "adapter": "launch-clue-revisions",
+        "sourcePath": "content/source/launch-sv-clue-revisions.json",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "requirements": [
+          "Exact current-before values must still match.",
+          "Resolve recorded dependency coordination for legacy.sv.0581 and legacy.sv.0583.",
+          "Run truthful history validation.",
+          "Obtain exact owner activation approval.",
+          "Run required content QA and central registration.",
+          "Verify both routes in the browser on the served Cloudflare version."
+        ]
+      },
+      "priorSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      }
+    },
+    "latestOwnerOrder": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7990403417",
+    "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7990434641 (#800 sole priority design; #799 paused; no clue release exception)",
+    "exactSources": {
+      "editorial": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "rawFiles": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-02.json",
+          "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-03.json",
+          "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-04.json",
+          "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-05.json",
+          "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-07.json",
+          "blob": "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-08.json",
+          "blob": "6eb51809d87362306b584d2cd2d90900297c9340",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-09.json",
+          "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-10.json",
+          "blob": "eebe68d04fd94dbf109545846b6c536a8d66cf7f",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-11.json",
+          "blob": "b1787e4cf91c98dfc4791727bee9271216e7f608",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-12.json",
+          "blob": "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-13.json",
+          "blob": "73db9aeae2c18e6eaca41c6e1ff56f43b3605410",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-14.json",
+          "blob": "208c45d046da3de39c2f71d26b4f5b4ed15255d5",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-15.json",
+          "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-16.json",
+          "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-17.json",
+          "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        }
+      ],
+      "correctionFiles": [
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/sr.json",
+          "blob": "7b0a71ec4df9f4c8d6dcc2f55e01101b33b1097e",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/de.json",
+          "blob": "c9e6375bce66f7909bb2c39e78a6987384d040dc",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/es.json",
+          "blob": "2a776ee2f0351b44a96e71e1d850a8857a2ac5d2",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/zh-Hans.json",
+          "blob": "470293794a11ae17f6407290a2b01170d13ba9de",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/ja.json",
+          "blob": "860aa2a06499987fa89d6f221c5ac4e2220edf2a",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/ko.json",
+          "blob": "f8f898b4f402a3deaceab781ac7c2123f5d3395f",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/fr.json",
+          "blob": "408d442846de89150d128cda5469db5860e5e328",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/grammar.json",
+          "blob": "03c13a03ee9021b7cd998c65c02696b9afe60722",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        }
+      ],
+      "adapterTarget": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "adapterImplementation": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "build": {
+        "path": "scripts/build-content.cjs",
+        "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "exerciseLookup": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "levelDecisions": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "levelMapping": {
+        "path": "src/utils/wordLevels.ts",
+        "blob": "f5fab793f54800a8074f7651db3370b844c7a9ed",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "catalogMeta": {
+        "path": "src/content/catalog/meta.json",
+        "blob": "f11b6c3feb18faac8e1392b3d5c3089d3d8d87ed",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "correctionManifest": {
+        "path": "content/source/existing-hint-corrections.json",
+        "blob": "dae2c8271e4763bce70d7844f2910a5dc2db7fb8",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      }
+    },
+    "historicalEvidence": {
+      "originalTable": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
+      "machine": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+      "priorRecovery": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7911880524",
+      "laterPRE38": null,
+      "oldRefAlternatives": [
+        {
+          "id": "legacy.sv.0567",
+          "field": "vagueHint",
+          "match": false,
+          "value": "Husets översta skydd mot regn, ofta täckt med pannor eller plåt.",
+          "sources": [
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+              "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "cb156c5bb66ecdb05639357fb0c63e0922fe63da",
+              "blob": "4741b5bd1bddcb684cb19794373e32b263efd1cd"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "b0d002f2553cf111f2e8e4f523384a9bbeb843fa",
+              "blob": "b0bbb560a5e328df800c6ff4fcf6101352296244"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "33df29264aa0e8f524911dfb92ff71e52240d956",
+              "blob": "55e29b6446cf92f39dee241708a70b39574d11da"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "7231458835bf92817fc8106ba2582a51daa99587",
+              "blob": "1e53bf908445f105b623794bbf0b7f5f6f60ff28"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "21f02809b3fe336c89de7479e3c15e5fe579aa6b",
+              "blob": "9661bcc6ee5ace3b36597d583d78f919d619d5ad"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "c7e1e059969b213ce17c9d668a563f1547b62710",
+              "blob": "9ae3e2f0a1e0ef3438e46abda83987fb67d1f167"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0572",
+          "field": "vagueHint",
+          "match": false,
+          "value": "Här kan smutsiga tallrikar sköljas innan de torkas.",
+          "sources": [
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+              "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "cb156c5bb66ecdb05639357fb0c63e0922fe63da",
+              "blob": "4741b5bd1bddcb684cb19794373e32b263efd1cd"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "b0d002f2553cf111f2e8e4f523384a9bbeb843fa",
+              "blob": "b0bbb560a5e328df800c6ff4fcf6101352296244"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "33df29264aa0e8f524911dfb92ff71e52240d956",
+              "blob": "55e29b6446cf92f39dee241708a70b39574d11da"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "7231458835bf92817fc8106ba2582a51daa99587",
+              "blob": "1e53bf908445f105b623794bbf0b7f5f6f60ff28"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "21f02809b3fe336c89de7479e3c15e5fe579aa6b",
+              "blob": "9661bcc6ee5ace3b36597d583d78f919d619d5ad"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "c7e1e059969b213ce17c9d668a563f1547b62710",
+              "blob": "9ae3e2f0a1e0ef3438e46abda83987fb67d1f167"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0575",
+          "field": "vagueHint",
+          "match": false,
+          "value": "På dess hyllplan kan berättelser och faktaböcker stå i rader.",
+          "sources": [
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+              "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "cb156c5bb66ecdb05639357fb0c63e0922fe63da",
+              "blob": "4741b5bd1bddcb684cb19794373e32b263efd1cd"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "b0d002f2553cf111f2e8e4f523384a9bbeb843fa",
+              "blob": "b0bbb560a5e328df800c6ff4fcf6101352296244"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "33df29264aa0e8f524911dfb92ff71e52240d956",
+              "blob": "55e29b6446cf92f39dee241708a70b39574d11da"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "7231458835bf92817fc8106ba2582a51daa99587",
+              "blob": "1e53bf908445f105b623794bbf0b7f5f6f60ff28"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "21f02809b3fe336c89de7479e3c15e5fe579aa6b",
+              "blob": "9661bcc6ee5ace3b36597d583d78f919d619d5ad"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "c7e1e059969b213ce17c9d668a563f1547b62710",
+              "blob": "9ae3e2f0a1e0ef3438e46abda83987fb67d1f167"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0576",
+          "field": "vagueHint",
+          "match": false,
+          "value": "Här kan man stå utomhus på en övre våning, bakom ett räcke.",
+          "sources": [
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+              "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "cb156c5bb66ecdb05639357fb0c63e0922fe63da",
+              "blob": "4741b5bd1bddcb684cb19794373e32b263efd1cd"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "b0d002f2553cf111f2e8e4f523384a9bbeb843fa",
+              "blob": "b0bbb560a5e328df800c6ff4fcf6101352296244"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "33df29264aa0e8f524911dfb92ff71e52240d956",
+              "blob": "55e29b6446cf92f39dee241708a70b39574d11da"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "7231458835bf92817fc8106ba2582a51daa99587",
+              "blob": "1e53bf908445f105b623794bbf0b7f5f6f60ff28"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "21f02809b3fe336c89de7479e3c15e5fe579aa6b",
+              "blob": "9661bcc6ee5ace3b36597d583d78f919d619d5ad"
+            },
+            {
+              "path": "content/source/existing-review/sv.json",
+              "ref": "c7e1e059969b213ce17c9d668a563f1547b62710",
+              "blob": "9ae3e2f0a1e0ef3438e46abda83987fb67d1f167"
+            }
+          ]
+        }
+      ],
+      "note": "15 fields covered by historical machine manifest; two table-only coordination fields. Selected eight independent single-field original pairs; conflicting older #46 alternatives and bound paired rows held separately."
+    },
+    "dedup": {
+      "openPrMetadata": 402,
+      "nonDependabotPrFullFileLists": 375,
+      "paths": 3615,
+      "relevantJsonFileRecords": 359,
+      "uniqueRelevantBlobs": 249,
+      "clueDraftRefs": 50,
+      "vocabularyDraftRefs": 18,
+      "oldRefFilesRead": 45,
+      "outsideExactDuplicateChangeRows": 0,
+      "openAlternativePR": 46,
+      "latestDesignPR": 800,
+      "note": "Read pinned relevant sources for all prior open PRs and draft refs; new #800 six paths verified design-only. #46 old alternative does not establish approval; no competing release."
+    },
+    "preparedCanonicalDelta": {
+      "target": "content/source/launch-sv-clue-revisions.json",
+      "targetBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+      "operation": "Conditional append to existing typed launch clue-revisions array, only after receiving type allowed and exact approval; no actual file write; preserve all other records.",
+      "adapterRecords": [
+        {
+          "entryId": "legacy.sv.0566",
+          "conceptId": "subject.home.window",
+          "displayWord": "FÖNSTER",
+          "previous": {
+            "hint": "En öppning med glas i en vägg som släpper in ljus.",
+            "vagueHint": "Släpper in dagsljus men kan hålla regnet ute när det är stängt."
+          },
+          "reviewed": {
+            "hint": "En öppning med glas i en vägg som släpper in ljus.",
+            "vagueHint": "Från rummet kan du titta ut och se vad som händer på gatan."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0570",
+          "conceptId": "subject.home.fridge",
+          "displayWord": "KYLSKÅP",
+          "previous": {
+            "hint": "Håller maten kall",
+            "vagueHint": "Här ställer man ofta in mjölken för att den ska hålla sig längre."
+          },
+          "reviewed": {
+            "hint": "Ett kallt skåp där mat förvaras så att den håller längre.",
+            "vagueHint": "Här ställer man ofta in mjölken för att den ska hålla sig längre."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0571",
+          "conceptId": "subject.home.stove",
+          "displayWord": "SPIS",
+          "previous": {
+            "hint": "Man lagar mat på den",
+            "vagueHint": "På den kan flera kastruller puttra samtidigt medan du rör om i såsen."
+          },
+          "reviewed": {
+            "hint": "Något i köket med plattor som värmer kastruller och stekpannor.",
+            "vagueHint": "På den kan flera kastruller puttra samtidigt medan du rör om i såsen."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0574",
+          "conceptId": "subject.home.rug",
+          "displayWord": "MATTA",
+          "previous": {
+            "hint": "Vävd eller knuten textil som läggs på golvet.",
+            "vagueHint": "Ett mjukt lager som kan göra ett kallt golv skönare att gå på."
+          },
+          "reviewed": {
+            "hint": "Ett stycke tyg eller annat mjukt material som läggs på golvet.",
+            "vagueHint": "Ett mjukt lager som kan göra ett kallt golv skönare att gå på."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0577",
+          "conceptId": "subject.home.basement",
+          "displayWord": "KÄLLARE",
+          "previous": {
+            "hint": "Rum under marknivå i huset",
+            "vagueHint": "På vägen ned till förrådet hamnar du lägre än gräsmattan utanför huset."
+          },
+          "reviewed": {
+            "hint": "Ett rum eller en våning som ligger helt eller delvis under marken.",
+            "vagueHint": "På vägen ned till förrådet hamnar du lägre än gräsmattan utanför huset."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0579",
+          "conceptId": "subject.home.veranda",
+          "displayWord": "VERANDA",
+          "previous": {
+            "hint": "Uteplats med tak längs husets vägg.",
+            "vagueHint": "Regnet faller i trädgården, men vid husväggen kan du sitta kvar under ett skyddande tak."
+          },
+          "reviewed": {
+            "hint": "En uteplats intill husets vägg som har tak.",
+            "vagueHint": "Regnet faller i trädgården, men vid husväggen kan du sitta kvar under ett skyddande tak."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0580",
+          "conceptId": "subject.home.chimney",
+          "displayWord": "SKORSTEN",
+          "previous": {
+            "hint": "Rök går ut genom den",
+            "vagueHint": "Sotaren gör rent inuti den ovanför eldstaden."
+          },
+          "reviewed": {
+            "hint": "Ett rör eller en kanal där rök från en eldstad kan gå ut ovanför huset.",
+            "vagueHint": "Sotaren gör rent inuti den ovanför eldstaden."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0584",
+          "conceptId": "subject.home.deck",
+          "displayWord": "ALTAN",
+          "previous": {
+            "hint": "Öppen plattform av trä intill huset.",
+            "vagueHint": "Utanför huset ställer du stolen på brädorna; små springor syns mellan dem."
+          },
+          "reviewed": {
+            "hint": "En uteplats av trä som ligger intill huset och ofta är lite upphöjd.",
+            "vagueHint": "Utanför huset ställer du stolen på brädorna; små springor syns mellan dem."
+          }
+        }
+      ],
+      "heldNoRecords": [
+        {
+          "entryId": "legacy.sv.0567",
+          "field": "hint",
+          "reason": "Original historically tested pair also changes vagueHint; open PR #46 has an alternative vague text. Preserve paired proposal pending reconciliation; do not silently mix old signatures."
+        },
+        {
+          "entryId": "legacy.sv.0567",
+          "field": "vagueHint",
+          "reason": "Open PR #46 has a distinct vague text on the same entry; preserve both and reconcile before selecting."
+        },
+        {
+          "entryId": "legacy.sv.0572",
+          "field": "hint",
+          "reason": "Original historically tested pair also changes vagueHint; open PR #46 has an alternative vague text. Preserve paired proposal pending reconciliation; do not silently mix old signatures."
+        },
+        {
+          "entryId": "legacy.sv.0572",
+          "field": "vagueHint",
+          "reason": "Open PR #46 has a distinct vague text on the same entry; preserve both and reconcile before selecting."
+        },
+        {
+          "entryId": "legacy.sv.0575",
+          "field": "vagueHint",
+          "reason": "Open PR #46 has a distinct vague text on the same entry; preserve both and reconcile before selecting."
+        },
+        {
+          "entryId": "legacy.sv.0576",
+          "field": "hint",
+          "reason": "Original historically tested pair also changes vagueHint; open PR #46 has an alternative vague text. Preserve paired proposal pending reconciliation; do not silently mix old signatures."
+        },
+        {
+          "entryId": "legacy.sv.0576",
+          "field": "vagueHint",
+          "reason": "Open PR #46 has a distinct vague text on the same entry; preserve both and reconcile before selecting."
+        },
+        {
+          "entryId": "legacy.sv.0581",
+          "field": "hint",
+          "reason": "Original table explicitly Samordnas, excluded from original 70-pair machine pretest; explicit support variant coordination and exact pair review required."
+        },
+        {
+          "entryId": "legacy.sv.0583",
+          "field": "hint",
+          "reason": "Original table explicitly Samordnas, excluded from original 70-pair machine pretest; explicit support variant coordination and exact pair review required."
+        }
+      ],
+      "prerequisites": [
+        "Recheck fresh exact main, full post-overlay build, history validation, F policy/verified receiver and all reservations; exact current pair values.",
+        "Ordinary manually prepared PR when allowed; trusted QA and exact owner approval; central release and actual Cloudflare sv/en level device/Hör retrieval test."
+      ]
+    },
+    "testEvidence": {
+      "result": "PASS",
+      "rawEntries": 176,
+      "correctionRows": 159,
+      "correctionFieldsApplied": 0,
+      "exactPreviousFields": 21,
+      "originalTableExactFields": 21,
+      "authenticatedOldMachineManifestFields": 17,
+      "tableOnlyFields": 4,
+      "lookups": 1760,
+      "simulatedChangedLookups": 8,
+      "simulatedUnchangedLookups": 1752,
+      "changed": [
+        "legacy.sv.0566",
+        "legacy.sv.0570",
+        "legacy.sv.0571",
+        "legacy.sv.0574",
+        "legacy.sv.0577",
+        "legacy.sv.0579",
+        "legacy.sv.0580",
+        "legacy.sv.0584"
+      ],
+      "stalePairRejected": true,
+      "idempotent": true,
+      "sourceHashesVerified": true,
+      "levelIdentityVerified": true,
+      "untouchedFieldsVerified": true,
+      "packageExactPrevious": 17,
+      "packageExactMachineFields": 15,
+      "packageTableOnlyFields": 2,
+      "packageConditionalRows": 8,
+      "kind": "Local in-memory actual pinned applyCorrections, applyPublishedClueRevisions, exerciseHint and equivalentEntry over both existing home manifests and all concept/support peers. No source edit.",
+      "limitations": "Combined scoped test totals across two existing manifests, not per-package totals; not full post-overlay build, GitHub QA, live, physical device, browser, listening or publication approval. Held pair alternatives not applied."
+    },
+    "parts": {
+      "text": "Eight conditionally prepared existing direct/vague fields; nine reconciliation holds",
+      "answer": "unchanged",
+      "workImage": "not required",
+      "azureSpeech": "all integration and production paused; verify actual existing retrieval only after gate/approved change",
+      "effect": "not required",
+      "design": "not required"
+    },
+    "counts": {
+      "newWords": 0,
+      "newTexts": 0,
+      "newlyRecoveredTexts": 0,
+      "revalidatedExistingFieldRows": 17,
+      "typedRowsRecoveredFromEntries": 17,
+      "conditionallySourcePrepared": 8,
+      "scopedReconciliationHolds": 9,
+      "activeIntakeReady": 0,
+      "liveVerified": 0
+    },
+    "next": "Next existing package drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516; read its actual first entry, dedup and exact source; no new content."
+  }
 }
