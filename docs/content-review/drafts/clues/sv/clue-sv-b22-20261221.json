@@ -699,14 +699,19 @@
       "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "legacyDifficulty": "hard",
+      "gameplayLevelSource": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      }
     },
     {
       "contentId": "legacy.sv.0487:direct",
       "entryId": "legacy.sv.0487",
       "conceptId": "legacy.sv.0487",
       "displayWord": "VATTENPOLO",
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -722,14 +727,19 @@
       "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "legacyDifficulty": "hard",
+      "gameplayLevelSource": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      }
     },
     {
       "contentId": "legacy.sv.0489:direct",
       "entryId": "legacy.sv.0489",
       "conceptId": "legacy.sv.0489",
       "displayWord": "SKYTTE",
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -745,14 +755,19 @@
       "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "legacyDifficulty": "hard",
+      "gameplayLevelSource": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      }
     },
     {
       "contentId": "legacy.sv.0489:vague",
       "entryId": "legacy.sv.0489",
       "conceptId": "legacy.sv.0489",
       "displayWord": "SKYTTE",
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -768,7 +783,12 @@
       "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "legacyDifficulty": "hard",
+      "gameplayLevelSource": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      }
     },
     {
       "contentId": "legacy.sv.0490:direct",
@@ -806,7 +826,12 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "legacyDifficulty": "hard",
+      "gameplayLevelSource": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      }
     },
     {
       "contentId": "legacy.sv.0491:direct",
@@ -1473,5 +1498,302 @@
         "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
       ]
     }
-  ]
+  ],
+  "type": "clues",
+  "role": ":16",
+  "recoveryCheckpoint20261223T0616": {
+    "scheduledLocal": "2026-12-23T06:16:00+01:00",
+    "rotation": "Återhämtning enbart – Svenska/Engelska först (sv)",
+    "role": ":16",
+    "status": "hold",
+    "activationApproved": false,
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "priorDraft": {
+      "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+      "head": "10b65cf8951ffcacf7add5e696de468e6d678672",
+      "blob": "69c51b10e9f713641aa5f30abf55d629aa66e1ce"
+    },
+    "scope": {
+      "first": "legacy.sv.0486",
+      "last": "legacy.sv.0490",
+      "checkedEntryIds": [
+        "legacy.sv.0486",
+        "legacy.sv.0487",
+        "legacy.sv.0488",
+        "legacy.sv.0489",
+        "legacy.sv.0490"
+      ],
+      "checkedContentIds": [
+        "legacy.sv.0486:direct",
+        "legacy.sv.0487:direct",
+        "legacy.sv.0489:direct",
+        "legacy.sv.0489:vague",
+        "legacy.sv.0490:direct"
+      ],
+      "preparedContentIds": [
+        "legacy.sv.0486:direct",
+        "legacy.sv.0487:direct",
+        "legacy.sv.0489:direct",
+        "legacy.sv.0489:vague"
+      ],
+      "retainedEntryIds": [
+        "legacy.sv.0488"
+      ],
+      "heldContentIds": [
+        "legacy.sv.0490:direct"
+      ],
+      "untouchedOtherChangeRows": 40
+    },
+    "exactSources": {
+      "editorial": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      },
+      "rawCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      },
+      "adapterTarget": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+      },
+      "adapterImplementation": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "build": {
+        "path": "scripts/build-content.cjs",
+        "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+      },
+      "exerciseLookup": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "levelDecisions": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      },
+      "levelMapping": {
+        "path": "src/utils/wordLevels.ts",
+        "blob": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+      },
+      "successors": {
+        "path": "content/source/sync-review-successors.json",
+        "blob": "8cd9426c141ac8ed02cad88791456fd302851b06"
+      }
+    },
+    "levelEvidence": [
+      {
+        "entryId": "legacy.sv.0486",
+        "word": "CURLING",
+        "gameplayLevel": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0487",
+        "word": "VATTENPOLO",
+        "gameplayLevel": "medium",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0489",
+        "word": "SKYTTE",
+        "gameplayLevel": "medium",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0490",
+        "word": "LANDHOCKEY",
+        "gameplayLevel": "hard",
+        "legacyDifficulty": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0488",
+        "word": "RODD",
+        "gameplayLevel": "medium",
+        "legacyDifficulty": "easy"
+      }
+    ],
+    "preparedCanonicalDelta": {
+      "target": "content/source/launch-sv-clue-revisions.json",
+      "operation": "append exact existing adapter records after approval and current base verification",
+      "adapterRecords": [
+        {
+          "entryId": "legacy.sv.0486",
+          "conceptId": "legacy.sv.0486",
+          "displayWord": "CURLING",
+          "previous": {
+            "hint": "Skjuta stenar på is mot mål",
+            "vagueHint": "Lagkamrater sopar framför en glidande sten på den frusna banan."
+          },
+          "reviewed": {
+            "hint": "En lagsport på is där spelarna låter tunga stenar glida mot ett markerat mål.",
+            "vagueHint": "Lagkamrater sopar framför en glidande sten på den frusna banan."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0487",
+          "conceptId": "legacy.sv.0487",
+          "displayWord": "VATTENPOLO",
+          "previous": {
+            "hint": "Bollspel i vatten med mål",
+            "vagueHint": "Lagkamrater passar och skjuter mot mål medan de håller sig flytande."
+          },
+          "reviewed": {
+            "hint": "Ett bollspel där två lag simmar och försöker kasta bollen i motståndarnas mål.",
+            "vagueHint": "Lagkamrater passar och skjuter mot mål medan de håller sig flytande."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0489",
+          "conceptId": "legacy.sv.0489",
+          "displayWord": "SKYTTE",
+          "previous": {
+            "hint": "Skjuta mot en måltavla",
+            "vagueHint": "Precision mot en måltavla avgör resultatet i denna sport med tävlingsvapen."
+          },
+          "reviewed": {
+            "hint": "En sport där man försöker träffa en måltavla så noggrant som möjligt.",
+            "vagueHint": "Ett lugnt andetag och en stadig hand kan avgöra om träffen hamnar nära mitten."
+          }
+        }
+      ],
+      "scope": "Swedish native answer + Swedish clue only; existing other-language support clues must be preserved. Not a source file, PR or activation.",
+      "prerequisites": [
+        "No conflicting reservation or latest source drift",
+        "Actual verified receiving policy for this content type per #794/F",
+        "Exact normal source PR and Joakim's explicit approval",
+        "Full existing source build, trusted targeted/mandatory GitHub QA, history validation and Cloudflare retrieval on / and /dela/alla-ord"
+      ]
+    },
+    "held": {
+      "contentId": "legacy.sv.0490:direct",
+      "reason": "Different existing candidate in #730/#733; retain both alternatives and do not materialize until reconciled by owner/receiver.",
+      "candidateRefs": [
+        {
+          "ref": "draft/launch-sv-ordinary-clues-20261212",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "En lagsport där spelarna för en boll längs marken med klubbor."
+        },
+        {
+          "ref": "draft/launch-sv-animal-clues-20261213",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "value": "En lagsport där spelarna för en boll längs marken med klubbor."
+        }
+      ]
+    },
+    "existingDuplicateRange": {
+      "ref": "refs/heads/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+      "head": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+      "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+      "exactDuplicateFields": 18,
+      "range": "legacy.sv.0470–0485",
+      "note": "18 exact entryId+field+next and previous matches in existing separate sports draft; historical B22 entries preserved, never intake both. Not modified or counted this pass."
+    },
+    "dedup": {
+      "openPrMetadata": 399,
+      "nonDependabotPrFullFileLists": 372,
+      "paths": 3576,
+      "relevantJsonFileRecords": 394,
+      "uniqueRelevantBlobs": 255,
+      "clueDraftRefs": 50,
+      "vocabularyDraftRefs": 18,
+      "svEnSharedVocabularyRefs": 0,
+      "matchingExactNextOutsideB22ForScopedRows": 0,
+      "conflictingFieldAlternatives": 1,
+      "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "orientation": "Scope only; 40 historical B22 rows not revalidated."
+    },
+    "testEvidence": {
+      "kind": "isolated local source-layer test using actual pinned applyCorrections/applyPublishedClueRevisions and equivalentEntry/exerciseHint",
+      "result": "PASS",
+      "scopedSourceEntries": 50,
+      "sourceCorrectionRows": 45,
+      "previousFieldsMatched": 5,
+      "preparedFields": 4,
+      "nativePairs": 3,
+      "hintComparisons": 500,
+      "unchangedHintComparisons": 497,
+      "identityAnswerLevelUnchanged": true,
+      "stalePreviousRejected": true,
+      "idempotent": true,
+      "rawCatalogTotal": 16321,
+      "rawCatalogShards": 18,
+      "limitations": "Not a full build, actual post-overlay built bank, GitHub QA, browser, physical devices, audio or live verification. Actual published generated catalog not fetched; do not infer acceptance."
+    },
+    "relatedSupportSource": {
+      "path": "content/source/danish-22.json",
+      "blob": "87d130e7d371f4b3ac6fbd25deb501ee17e0efd2",
+      "entries": [
+        {
+          "entryId": "danish.sports.25",
+          "sourceEntryId": "legacy.en.0486",
+          "conceptId": "legacy.sv.0486",
+          "explicitSwedishPair": {
+            "hint": "Skjuta stenar på is mot mål.",
+            "vagueHint": "Lagkamrater sopar framför en glidande sten på den frusna banan."
+          }
+        },
+        {
+          "entryId": "danish.sports.26",
+          "sourceEntryId": "legacy.en.0487",
+          "conceptId": "legacy.sv.0487",
+          "explicitSwedishPair": {
+            "hint": "Bollspel i vatten med mål.",
+            "vagueHint": "Lagkamrater passar och skjuter mot mål medan de håller sig flytande."
+          }
+        },
+        {
+          "entryId": "danish.sports.31",
+          "sourceEntryId": "shared.next.0489.en",
+          "conceptId": "legacy.sv.0489",
+          "explicitSwedishPair": {
+            "hint": "Skjuta mot en måltavla.",
+            "vagueHint": "Precision mot en måltavla avgör resultatet i denna sport med tävlingsvapen."
+          }
+        },
+        {
+          "entryId": "danish.sports.32",
+          "sourceEntryId": "shared.next.0490.en",
+          "conceptId": "legacy.sv.0490",
+          "explicitSwedishPair": {
+            "hint": "Hockey på gräs med klubba och boll.",
+            "vagueHint": "En böjd klubba för en liten boll över planen, utan skridskor eller puck."
+          }
+        }
+      ],
+      "note": "Explicit Danish-entry Swedish support pairs are distinct (punctuation), not proposed changes. Runtime adapter preserves preexisting explicit support. Full built mapping/lookup required after integration. icelandic-15.json read; no scoped concept matches."
+    },
+    "parts": {
+      "textAndClue": "Four existing replacements prepared; one conflict hold",
+      "answer": "unchanged",
+      "workImage": "not required for this clue-only change",
+      "azureSpeech": "no new production; verify existing Hör runtime after integration",
+      "elevenLabsEffect": "not required",
+      "design": "not required"
+    },
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "approval": "No approved normal PR/receiver. activationApproved=false. B1 #797 A startup_failure with zero jobs; F hold.",
+    "counts": {
+      "newTexts": 0,
+      "newRecoveredTexts": 0,
+      "existingFieldsRevalidated": 5,
+      "fieldsPrepared": 4,
+      "fieldLevelLabelsCorrected": 3,
+      "conflictFieldsHeld": 1,
+      "activeIntakeReady": 0,
+      "liveVerified": 0
+    },
+    "next": "Check reservation of legacy.sv.0491–0515 (historical #733); do not change if still reserved. Next independent recovery candidate to inventory is legacy.sv.0516, LÄKARE, with existing historical alternative; if reserved or ambiguous, retain hold."
+  }
 }
