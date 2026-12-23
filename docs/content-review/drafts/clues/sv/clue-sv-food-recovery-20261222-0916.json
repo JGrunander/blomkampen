@@ -61,7 +61,11 @@
     "legacy.sv.0109:direct",
     "legacy.sv.0114:direct",
     "legacy.sv.0116:direct",
-    "legacy.sv.0117:vague"
+    "legacy.sv.0117:vague",
+    "legacy.sv.0118:direct",
+    "legacy.sv.0119:direct",
+    "legacy.sv.0121:direct",
+    "legacy.sv.0121:vague"
   ],
   "heldContentIds": [
     "legacy.sv.0100:direct",
@@ -3638,7 +3642,7 @@
     "totalPublishedEntries": null,
     "history": "Inactive working JSON only, do not claim new runtime rows; materialization requires true history checkpoint and both validators."
   },
-  "next": "legacy.sv.0118 POTATIS / .0119 GURKA / .0121 BROCCOLI; exact prior fields, #46 and dedup.",
+  "next": "legacy.sv.0122 SALLAD (hint/vagueHint), legacy.sv.0127 HALLON, shared.extra.blueberry.sv AMERIKANSKT BLÅBÄR; läs exact previous, #46 och dedup före nästa märkning.",
   "changes": [
     {
       "contentId": "legacy.sv.0087:vague",
@@ -4600,7 +4604,7 @@
       "next": "En knöl som växer under jorden. Man kan till exempel koka eller steka den.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Byter ”ätlig” mot konkreta sätt att laga den.",
       "sourceCluePair": {
@@ -4636,7 +4640,7 @@
       "next": "En lång, grön grönsak med ljus insida och små mjuka frön.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Lägger till det barnet ser när grönsaken skärs upp.",
       "sourceCluePair": {
@@ -4672,7 +4676,7 @@
       "next": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Byter ”täta buketter” och ”ångkokas” mot en förklaring av formen och en kort liknelse.",
       "sourceCluePair": {
@@ -4708,7 +4712,7 @@
       "next": "På tallriken ser bitarna ut som små gröna träd.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Byter ”täta buketter” och ”ångkokas” mot en förklaring av formen och en kort liknelse.",
       "sourceCluePair": {
@@ -8655,6 +8659,482 @@
       "allPackageConditional": 11,
       "allPackageHeld": 16,
       "allPackageUnchecked": 8,
+      "addedNewContent": 0,
+      "intake": 0,
+      "live": 0
+    }
+  },
+  "recoveryCheckpoint20261224T0016": {
+    "scheduledLocal": "2026-12-24T00:16:00+01:00",
+    "role": 16,
+    "type": "clues",
+    "language": "sv",
+    "rotation": "Alla språk – återhämtning sv/en först",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-food-recovery-20261222-0916",
+      "head": "14471874252b09bd045497d2b40718e463fe6c7e",
+      "blob": "561a4d09fe112a4e5cc4a6ed3e3ab49611871117"
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8012502468,
+    "checkedFields": [
+      {
+        "contentId": "legacy.sv.0118:direct",
+        "entryId": "legacy.sv.0118",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En ätlig knöl som växer under jord och kan kokas eller stekas.",
+        "next": "En knöl som växer under jorden. Man kan till exempel koka eller steka den.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/2/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "pointer": "/118",
+          "entryId": "legacy.sv.0118",
+          "language": "sv",
+          "answer": "POTATIS",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "POTATIS",
+          "level": "easy"
+        },
+        "counterpartBefore": {
+          "hint": "En ätlig knöl som växer under jord och kan kokas eller stekas.",
+          "vagueHint": "Den används bland annat till mos och pommes frites."
+        },
+        "counterpartAfter": {
+          "hint": "En knöl som växer under jorden. Man kan till exempel koka eller steka den.",
+          "vagueHint": "Den används bland annat till mos och pommes frites."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historiskt sakgranskad exakt text, nu sak- och källkontrollerad utan ny formulering. Direkt ledtråd är saklig, vag ledtråd ger separat, konkret association; inget facit eller språk-/nivåbyte. Villkorad beredning, ej ägargodkännande.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/2",
+          "targetFieldPresent": true,
+          "targetField": "En ätlig knöl som växer under jord och kan kokas eller stekas.",
+          "companion": "Den används bland annat till mos och pommes frites.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "1c6b0f23e2c80f2b8f31eb30d60be9445b6de0612b41847618cb63b91432ac5a",
+          "secondSignature": null,
+          "currentReviewedSignature": "1c6b0f23e2c80f2b8f31eb30d60be9445b6de0612b41847618cb63b91432ac5a",
+          "currentSecondSignature": "1c6b0f23e2c80f2b8f31eb30d60be9445b6de0612b41847618cb63b91432ac5a"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0118|sv",
+            "before": {
+              "hint": "En ätlig knöl som växer under jord och kan kokas eller stekas.",
+              "vagueHint": "Den används bland annat till mos och pommes frites."
+            },
+            "after": {
+              "hint": "En knöl som växer under jorden. Man kan till exempel koka eller steka den.",
+              "vagueHint": "Den används bland annat till mos och pommes frites."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.sv.0119:direct",
+        "entryId": "legacy.sv.0119",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Lång och grön grönsak",
+        "next": "En lång, grön grönsak med ljus insida och små mjuka frön.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/17/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "pointer": "/119",
+          "entryId": "legacy.sv.0119",
+          "language": "sv",
+          "answer": "GURKA",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "GURKA",
+          "level": "easy"
+        },
+        "counterpartBefore": {
+          "hint": "Lång och grön grönsak",
+          "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+        },
+        "counterpartAfter": {
+          "hint": "En lång, grön grönsak med ljus insida och små mjuka frön.",
+          "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historiskt sakgranskad exakt text, nu sak- och källkontrollerad utan ny formulering. Direkt ledtråd är saklig, vag ledtråd ger separat, konkret association; inget facit eller språk-/nivåbyte. Villkorad beredning, ej ägargodkännande.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/17",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "360bfb3c854459871155c5fe5e8c81fc50fc5cb64f6d5dd691efdc219e6722a5",
+          "secondSignature": null,
+          "currentReviewedSignature": "360bfb3c854459871155c5fe5e8c81fc50fc5cb64f6d5dd691efdc219e6722a5",
+          "currentSecondSignature": "360bfb3c854459871155c5fe5e8c81fc50fc5cb64f6d5dd691efdc219e6722a5"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0119|sv",
+            "before": {
+              "hint": "Lång och grön grönsak",
+              "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+            },
+            "after": {
+              "hint": "En lång, grön grönsak med ljus insida och små mjuka frön.",
+              "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.sv.0121:direct",
+        "entryId": "legacy.sv.0121",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+        "next": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/361/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "pointer": "/121",
+          "entryId": "legacy.sv.0121",
+          "language": "sv",
+          "answer": "BROCCOLI",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "BROCCOLI",
+          "level": "hard"
+        },
+        "counterpartBefore": {
+          "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+          "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+        },
+        "counterpartAfter": {
+          "hint": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
+          "vagueHint": "På tallriken ser bitarna ut som små gröna träd."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historiskt sakgranskad exakt text, nu sak- och källkontrollerad utan ny formulering. Direkt ledtråd är saklig, vag ledtråd ger separat, konkret association; inget facit eller språk-/nivåbyte. Villkorad beredning, ej ägargodkännande.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/361",
+          "targetFieldPresent": true,
+          "targetField": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+          "companion": "Delas ofta i små trädliknande bitar innan den ångkokas.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608",
+          "secondSignature": null,
+          "currentReviewedSignature": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608",
+          "currentSecondSignature": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0121|sv",
+            "before": {
+              "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+              "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+            },
+            "after": {
+              "hint": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
+              "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.sv.0121:vague",
+        "entryId": "legacy.sv.0121",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "Delas ofta i små trädliknande bitar innan den ångkokas.",
+        "next": "På tallriken ser bitarna ut som små gröna träd.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/361/vagueHint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "pointer": "/121",
+          "entryId": "legacy.sv.0121",
+          "language": "sv",
+          "answer": "BROCCOLI",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "BROCCOLI",
+          "level": "hard"
+        },
+        "counterpartBefore": {
+          "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+          "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+        },
+        "counterpartAfter": {
+          "hint": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
+          "vagueHint": "På tallriken ser bitarna ut som små gröna träd."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historiskt sakgranskad exakt text, nu sak- och källkontrollerad utan ny formulering. Direkt ledtråd är saklig, vag ledtråd ger separat, konkret association; inget facit eller språk-/nivåbyte. Villkorad beredning, ej ägargodkännande.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/361",
+          "targetFieldPresent": true,
+          "targetField": "Delas ofta i små trädliknande bitar innan den ångkokas.",
+          "companion": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608",
+          "secondSignature": null,
+          "currentReviewedSignature": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608",
+          "currentSecondSignature": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0121|sv",
+            "before": {
+              "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+              "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+            },
+            "after": {
+              "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+              "vagueHint": "På tallriken ser bitarna ut som små gröna träd."
+            }
+          }
+        ]
+      }
+    ],
+    "selectedIds": [
+      "legacy.sv.0118:direct",
+      "legacy.sv.0119:direct",
+      "legacy.sv.0121:direct",
+      "legacy.sv.0121:vague"
+    ],
+    "heldIds": [],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 729,
+      "uniqueRelevantJsonBlobsRead": 479,
+      "exactTargetNextDuplicates": 0,
+      "oldPR46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "scope": "Exact stable entryId + field + desired value; #46 earlier rows/signatures preserved; do not adopt whole older correction rows, recheck reservations/signatures before materializing."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 8,
+      "rawEntries": 73,
+      "correctionRows": 63,
+      "lookupCount": 700,
+      "selectedTogether": {
+        "result": "PASS",
+        "changedLookups": 43,
+        "sv": 3,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "selected": [
+          "legacy.en.0530",
+          "legacy.en.0517",
+          "legacy.en.0522",
+          "legacy.en.0523",
+          "legacy.sv.0118",
+          "legacy.sv.0119",
+          "legacy.sv.0121",
+          "legacy.sv.0121"
+        ]
+      },
+      "individualLookupChanges": [
+        {
+          "id": "legacy.sv.0118",
+          "field": "hint",
+          "count": 1,
+          "language": "sv"
+        },
+        {
+          "id": "legacy.sv.0119",
+          "field": "hint",
+          "count": 1,
+          "language": "sv"
+        },
+        {
+          "id": "legacy.sv.0121",
+          "field": "hint",
+          "count": 1,
+          "language": "sv"
+        },
+        {
+          "id": "legacy.sv.0121",
+          "field": "vagueHint",
+          "count": 1,
+          "language": "sv"
+        }
+      ],
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "exactBaseBytesVerified": true,
+      "fullQA": false,
+      "liveVerified": false,
+      "limitations": "Scoped local adapter/lookup on current catalog projection, not full build or QA. 43 changed published lookups, 657 other published lookups unchanged. EN historical companion source deltas and successor signatures are exact; full recipient build/history and runtime mapping proof still required."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "preparedBlob": "5569cae7329602a85ea1807b54ffad7fab87d0f1",
+        "baseBytesVerified": true,
+        "operation": "Append 3 exact stable-ID rows (4 fields) only; merge with previously prepared subsets by ID, never apply prepared blob over changed base",
+        "delta": [
+          {
+            "entryId": "legacy.sv.0118",
+            "conceptId": "core.potato",
+            "displayWord": "POTATIS",
+            "previous": {
+              "hint": "En ätlig knöl som växer under jord och kan kokas eller stekas.",
+              "vagueHint": "Den används bland annat till mos och pommes frites."
+            },
+            "reviewed": {
+              "hint": "En knöl som växer under jorden. Man kan till exempel koka eller steka den.",
+              "vagueHint": "Den används bland annat till mos och pommes frites."
+            }
+          },
+          {
+            "entryId": "legacy.sv.0119",
+            "conceptId": "legacy.sv.0119",
+            "displayWord": "GURKA",
+            "previous": {
+              "hint": "Lång och grön grönsak",
+              "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+            },
+            "reviewed": {
+              "hint": "En lång, grön grönsak med ljus insida och små mjuka frön.",
+              "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+            }
+          },
+          {
+            "entryId": "legacy.sv.0121",
+            "conceptId": "legacy.sv.0121",
+            "displayWord": "BROCCOLI",
+            "previous": {
+              "hint": "En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.",
+              "vagueHint": "Delas ofta i små trädliknande bitar innan den ångkokas."
+            },
+            "reviewed": {
+              "hint": "En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.",
+              "vagueHint": "På tallriken ser bitarna ut som små gröna träd."
+            }
+          }
+        ]
+      }
+    ],
+    "historicalSourceEvidence": {
+      "journal": [
+        7668871294,
+        7671183575
+      ],
+      "originalCatalogBlob": "35187aa6350705f4424e4453e0ce0a576117ca3b",
+      "originalManifestRows": 70,
+      "originalManifestRawSha256": "0c3e112e321aa08b91a40a0bfc2a4a3696eefd99143b905300f139fa58a76b6c",
+      "pairDigests": [
+        {
+          "entryId": "legacy.sv.0118",
+          "sourcePairSha256": "a249edca65733c23ca237a8e9ca637a27644e0867611cdb1aa806b60945002dd",
+          "nextPairSha256": "4634f450a682f3a8e0e5d8a384b87a474a8a554c237983600f4c7c96bb758035"
+        },
+        {
+          "entryId": "legacy.sv.0119",
+          "sourcePairSha256": "9c48c5296fe92d3b36980f1a27a8532d277a5cb7354e5e9e2ca3a941ff0e7b04",
+          "nextPairSha256": "f74e763563c1f0a2ae4639dc360d196fdcd607825c08e10de18139f1210b9241"
+        },
+        {
+          "entryId": "legacy.sv.0121",
+          "sourcePairSha256": "850b17cd8ece939f08b339fab474145d8fbf75987f18aec3ddcfc5bc39402f4b",
+          "nextPairSha256": "563cac8c51bfbb4376f51e9d6a858b6e7c081609877e610b557139deab469d86"
+        }
+      ]
+    },
+    "handoff": "Existing sole release owner :00, #731/#794. B1 A/B closed without merge, C #803 exact head 4ddf9a9ca051db83291c44eb71beee28cd1a0dd6 trusted policy/browser PASS, ordinary QA 51459642004 ongoing. #798 separate reserved QA 51453815998. Not approved for activation/intake, do not start PR/QA or merge. #793 archive, not receiver. Recheck B1/C production, trigger rollout and relevant policy, predecessor packages, #761/#46 metadata and exact current refs before canonical materialization. Explicit approval, full QA and Cloudflare retrieval required.",
+    "media": {
+      "text": "Existing reviewed clue; no new text",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration, existing voice mapping must be verified by recipient",
+      "elevenLabs": "Not required for clue-only change",
+      "design": "Not required; shared routes unchanged"
+    },
+    "next": "legacy.sv.0122 SALLAD (hint/vagueHint), legacy.sv.0127 HALLON, shared.extra.blueberry.sv AMERIKANSKT BLÅBÄR",
+    "counts": {
+      "checked": 4,
+      "conditional": 4,
+      "hold": 0,
+      "allPackageConditional": 15,
+      "allPackageHeld": 16,
+      "allPackageUnchecked": 4,
       "addedNewContent": 0,
       "intake": 0,
       "live": 0
