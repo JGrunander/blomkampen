@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-typed-source-handoff",
+  "status": "conditional-subset-prepared-hold-release-gates",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -107,7 +107,7 @@
       "acceptedAnswers": [
         "CARPENTER"
       ],
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-59726b656e"
       ],
@@ -128,9 +128,10 @@
         "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold-not-approved",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "legacyCatalogDifficulty": "easy"
     },
     {
       "contentId": "legacy.en.0536:direct",
@@ -161,7 +162,7 @@
         "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
     },
@@ -194,7 +195,7 @@
         "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
     },
@@ -227,9 +228,1996 @@
         "previousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7798445565"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
     }
-  ]
+  ],
+  "recoveryCheckpoint20261223T2216": {
+    "scheduledLocal": "2026-12-23T22:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "en",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/en/clue-en-b18-20261222",
+      "head": "c0612d0a5285873f03cb33e61a730d762bcd5862",
+      "blob": "b06bda9b2d039af253bbdb371808b72cbf7e8cb2"
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8009066337,
+    "priorPackageStatus": "held-for-typed-source-handoff",
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0528:direct",
+        "entryId": "legacy.en.0528",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Builds things from wood",
+        "next": "A skilled worker who cuts, shapes and joins wood to build or repair things.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/286/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 179,
+          "language": "en",
+          "answer": "CARPENTER"
+        },
+        "gameplayLevel": "medium",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "hold-not-approved",
+        "rationale": "HOLD: både direkt och vag bygger på skär/såga trä och fogning; otillräckligt olika tanke­vägar. Ordets faktiska nivå medium, gammal katalogdifficulty easy.",
+        "exactPrevious": true,
+        "oldPR46": {
+          "entryId": "legacy.en.0528",
+          "field": "hint",
+          "mainPrevious": "Builds things from wood",
+          "desired": "A skilled worker who cuts, shapes and joins wood to build or repair things.",
+          "oldPrHasField": false,
+          "oldPrField": null,
+          "oldPrOtherField": "Measures and saws boards before joining the pieces together.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "01e11421b797f54e0263889199772f11da17913a"
+        }
+      },
+      {
+        "contentId": "legacy.en.0536:direct",
+        "entryId": "legacy.en.0536",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Works with electricity and cables",
+        "next": "A trained worker who installs and repairs electrical wiring and equipment.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/292/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 187,
+          "language": "en",
+          "answer": "ELECTRICIAN"
+        },
+        "gameplayLevel": "hard",
+        "oldLevel": "hard",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direkt beskriver yrke och elinstallation/reparation; vag situationsledtråd om vägguttag och säkra anslutningar.",
+        "exactPrevious": true,
+        "oldPR46": {
+          "entryId": "legacy.en.0536",
+          "field": "hint",
+          "mainPrevious": "Works with electricity and cables",
+          "desired": "A trained worker who installs and repairs electrical wiring and equipment.",
+          "oldPrHasField": false,
+          "oldPrField": null,
+          "oldPrOtherField": "May fit a wall socket and check that its connections are safe.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "01e11421b797f54e0263889199772f11da17913a"
+        }
+      },
+      {
+        "contentId": "legacy.en.0538:direct",
+        "entryId": "legacy.en.0538",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Takes professional pictures",
+        "next": "A person who plans and takes pictures with a camera.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/294/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 189,
+          "language": "en",
+          "answer": "PHOTOGRAPHER"
+        },
+        "gameplayLevel": "hard",
+        "oldLevel": "hard",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direkt yrkesdefinition, vag konkret komposition/ljus/timing före bildtagning.",
+        "exactPrevious": true,
+        "oldPR46": {
+          "entryId": "legacy.en.0538",
+          "field": "hint",
+          "mainPrevious": "Takes professional pictures",
+          "desired": "A person who plans and takes pictures with a camera.",
+          "oldPrHasField": false,
+          "oldPrField": null,
+          "oldPrOtherField": "Chooses framing, light and timing before the camera shutter is released.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "01e11421b797f54e0263889199772f11da17913a"
+        }
+      },
+      {
+        "contentId": "legacy.en.0539:direct",
+        "entryId": "legacy.en.0539",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Repairs cars and machines",
+        "next": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/295/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 190,
+          "language": "en",
+          "answer": "MECHANIC"
+        },
+        "gameplayLevel": "hard",
+        "oldLevel": "hard",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direkt yrkesdefinition med reparation/felsökning; vag separat motorfelssituation med sliten del; hard word.",
+        "exactPrevious": true,
+        "oldPR46": {
+          "entryId": "legacy.en.0539",
+          "field": "hint",
+          "mainPrevious": "Repairs cars and machines",
+          "desired": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+          "oldPrHasField": false,
+          "oldPrField": null,
+          "oldPrOtherField": "Looks for the cause of an engine fault and may replace a worn part.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "01e11421b797f54e0263889199772f11da17913a"
+        }
+      }
+    ],
+    "conditionalContentIds": [
+      "legacy.en.0536:direct",
+      "legacy.en.0538:direct",
+      "legacy.en.0539:direct"
+    ],
+    "holdContentIds": [
+      "legacy.en.0528:direct"
+    ],
+    "notRecheckedContentIds": [],
+    "dedup": {
+      "clueRefsRead": 50,
+      "vocabularyRefsRead": 18,
+      "openPRsRead": 400,
+      "nonDependabotPRFileListings": 373,
+      "filesListed": 3607,
+      "relatedPRJsonBlobsRead": 469,
+      "targetEntryIdOverlapOtherDrafts": 0,
+      "exactTargetNextOverlapCheckedPRs": 0,
+      "overlappingPRSourceRowComparisons": [
+        {
+          "pr": 761,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "607446371f7b023125ee811de910e0c1f5b5f796",
+          "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+          "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+          "headBlob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 761,
+          "path": "content/source/sync-review-successors.json",
+          "base": "607446371f7b023125ee811de910e0c1f5b5f796",
+          "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "headBlob": "0ad9a2c3b5af7b3df49a45562145cfb49230be0d",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "headBlob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/sync-review-successors.json",
+          "base": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "headBlob": "206333ddb9fbd94b3a555349a928fa18e6fc30c2",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "headBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": "5c8197b88adeab7de20d1df4d61eb3d2df2a6aa2",
+          "headBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 729,
+          "path": "src/content/word-levels.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab",
+          "baseBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "headBlob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "headTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ]
+        },
+        {
+          "pr": 679,
+          "path": "src/content/word-levels.json",
+          "base": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251",
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+          "baseBlob": "1624be419c4a2f4b67d3baf91a0dca1ea6ae6a2e",
+          "headBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "headTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ]
+        },
+        {
+          "pr": 412,
+          "path": "content/source/sync-review-successors.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "365b197739997c11b8da3ae4afaa5f222091cfae",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 411,
+          "path": "content/source/sync-review-successors.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 410,
+          "path": "content/source/sync-review-successors.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 404,
+          "path": "content/source/sync-review-successors.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "e77058efaf66108d878ef8d9bbbf7ebdd18b4ab4",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 396,
+          "path": "content/source/sync-review-successors.json",
+          "base": "0cd3d99158ec3fbef209a60485ef21adb18d140a",
+          "head": "7ed7dbad925c82a2555605ecd86eb107fa555952",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 389,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c677132b040bd18187c05be51280b25e15facd1e",
+          "head": "c038a4367598ef40316d3e6724d2b5ba55bf9ca8",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review-decisions.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+          "headBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "status": "ok",
+          "targetChanges": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "baseTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "headTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "currentMainBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+          "headVsCurrentDifferences": [
+            {
+              "id": "legacy.sv.0108",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.sv.0109",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.sv.0112",
+              "fields": [
+                "reviewedEntrySignatures",
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.en.0528",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.en.0536",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.en.0538",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.en.0539",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/de.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "c9e6375bce66f7909bb2c39e78a6987384d040dc",
+          "headBlob": "266293fcdeb2c80485908c7aa79b0df90577f742",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.de",
+            "subject.job.electrician.de",
+            "subject.job.photographer.de",
+            "subject.job.mechanic.de",
+            "shared.food.legacy.sv.0108.de",
+            "shared.next.0109.de",
+            "shared.food.legacy.sv.0112.de"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.de",
+            "subject.job.electrician.de",
+            "subject.job.photographer.de",
+            "subject.job.mechanic.de",
+            "shared.food.legacy.sv.0108.de",
+            "shared.next.0109.de",
+            "shared.food.legacy.sv.0112.de"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.de",
+            "subject.job.electrician.de",
+            "subject.job.photographer.de",
+            "subject.job.mechanic.de",
+            "shared.food.legacy.sv.0108.de",
+            "shared.next.0109.de",
+            "shared.food.legacy.sv.0112.de"
+          ],
+          "currentMainBlob": "c9e6375bce66f7909bb2c39e78a6987384d040dc",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.de",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.de",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.de",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.de",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.de",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.de",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.de",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/en.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "headBlob": "01e11421b797f54e0263889199772f11da17913a",
+          "status": "ok",
+          "targetChanges": [
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539",
+            "legacy.en.0108",
+            "legacy.en.0109",
+            "legacy.en.0112"
+          ],
+          "baseTargetIds": [
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539",
+            "legacy.en.0108",
+            "legacy.en.0109",
+            "legacy.en.0112"
+          ],
+          "headTargetIds": [
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539",
+            "legacy.en.0108",
+            "legacy.en.0109",
+            "legacy.en.0112"
+          ],
+          "currentMainBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "headVsCurrentDifferences": [
+            {
+              "id": "legacy.en.0528",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0536",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0538",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0539",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0108",
+              "keys": [
+                "hint",
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0109",
+              "keys": [
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0112",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/es.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "2a776ee2f0351b44a96e71e1d850a8857a2ac5d2",
+          "headBlob": "bcaa46c64f5bc62404d3764230c7f458feaa9d82",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.es",
+            "subject.job.electrician.es",
+            "subject.job.photographer.es",
+            "subject.job.mechanic.es",
+            "shared.food.legacy.sv.0108.es",
+            "shared.next.0109.es",
+            "shared.food.legacy.sv.0112.es"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.es",
+            "subject.job.electrician.es",
+            "subject.job.photographer.es",
+            "subject.job.mechanic.es",
+            "shared.food.legacy.sv.0108.es",
+            "shared.next.0109.es",
+            "shared.food.legacy.sv.0112.es"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.es",
+            "subject.job.electrician.es",
+            "subject.job.photographer.es",
+            "subject.job.mechanic.es",
+            "shared.food.legacy.sv.0108.es",
+            "shared.next.0109.es",
+            "shared.food.legacy.sv.0112.es"
+          ],
+          "currentMainBlob": "2a776ee2f0351b44a96e71e1d850a8857a2ac5d2",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.es",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.es",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.es",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.es",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.es",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.es",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.es",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/fr.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "408d442846de89150d128cda5469db5860e5e328",
+          "headBlob": "ab31e66ce9d0c985e7232235b9f4f9f56ba029f2",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.fr",
+            "subject.job.electrician.fr",
+            "subject.job.photographer.fr",
+            "subject.job.mechanic.fr",
+            "extension.fr.sv.0108",
+            "extension.fr.sv.0109",
+            "extension.fr.sv.0112"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.fr",
+            "subject.job.electrician.fr",
+            "subject.job.photographer.fr",
+            "subject.job.mechanic.fr",
+            "extension.fr.sv.0108",
+            "extension.fr.sv.0109",
+            "extension.fr.sv.0112"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.fr",
+            "subject.job.electrician.fr",
+            "subject.job.photographer.fr",
+            "subject.job.mechanic.fr",
+            "extension.fr.sv.0108",
+            "extension.fr.sv.0109",
+            "extension.fr.sv.0112"
+          ],
+          "currentMainBlob": "408d442846de89150d128cda5469db5860e5e328",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.fr",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.fr",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.fr",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.fr",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "extension.fr.sv.0108",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "extension.fr.sv.0109",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "extension.fr.sv.0112",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/ja.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "860aa2a06499987fa89d6f221c5ac4e2220edf2a",
+          "headBlob": "f8858caa2b777d431ecfdcfa755efde3b8b1c5ca",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.ja",
+            "subject.job.electrician.ja",
+            "subject.job.photographer.ja",
+            "subject.job.mechanic.ja",
+            "shared.food.legacy.sv.0108.ja",
+            "shared.next.0109.ja",
+            "shared.food.legacy.sv.0112.ja"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.ja",
+            "subject.job.electrician.ja",
+            "subject.job.photographer.ja",
+            "subject.job.mechanic.ja",
+            "shared.food.legacy.sv.0108.ja",
+            "shared.next.0109.ja",
+            "shared.food.legacy.sv.0112.ja"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.ja",
+            "subject.job.electrician.ja",
+            "subject.job.photographer.ja",
+            "subject.job.mechanic.ja",
+            "shared.food.legacy.sv.0108.ja",
+            "shared.next.0109.ja",
+            "shared.food.legacy.sv.0112.ja"
+          ],
+          "currentMainBlob": "860aa2a06499987fa89d6f221c5ac4e2220edf2a",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.ja",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.ja",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.ja",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.ja",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.ja",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.ja",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.ja",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/ko.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "f8f898b4f402a3deaceab781ac7c2123f5d3395f",
+          "headBlob": "df94f5f816e861cba69a389e09ee5b6d51ffa5fa",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.ko",
+            "subject.job.electrician.ko",
+            "subject.job.photographer.ko",
+            "subject.job.mechanic.ko",
+            "shared.food.legacy.sv.0108.ko",
+            "shared.next.0109.ko",
+            "shared.food.legacy.sv.0112.ko"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.ko",
+            "subject.job.electrician.ko",
+            "subject.job.photographer.ko",
+            "subject.job.mechanic.ko",
+            "shared.food.legacy.sv.0108.ko",
+            "shared.next.0109.ko",
+            "shared.food.legacy.sv.0112.ko"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.ko",
+            "subject.job.electrician.ko",
+            "subject.job.photographer.ko",
+            "subject.job.mechanic.ko",
+            "shared.food.legacy.sv.0108.ko",
+            "shared.next.0109.ko",
+            "shared.food.legacy.sv.0112.ko"
+          ],
+          "currentMainBlob": "f8f898b4f402a3deaceab781ac7c2123f5d3395f",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.ko",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.ko",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.ko",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.ko",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.ko",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.ko",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.ko",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/sr.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "7b0a71ec4df9f4c8d6dcc2f55e01101b33b1097e",
+          "headBlob": "53d4a9f356e5b66cf2c7c33895e82fea25a5f9e1",
+          "status": "ok",
+          "targetChanges": [
+            "legacy.sr.0528",
+            "legacy.sr.0536",
+            "legacy.sr.0538",
+            "legacy.sr.0539",
+            "legacy.sr.0108",
+            "legacy.sr.0109",
+            "legacy.sr.0112"
+          ],
+          "baseTargetIds": [
+            "legacy.sr.0528",
+            "legacy.sr.0536",
+            "legacy.sr.0538",
+            "legacy.sr.0539",
+            "legacy.sr.0108",
+            "legacy.sr.0109",
+            "legacy.sr.0112"
+          ],
+          "headTargetIds": [
+            "legacy.sr.0528",
+            "legacy.sr.0536",
+            "legacy.sr.0538",
+            "legacy.sr.0539",
+            "legacy.sr.0108",
+            "legacy.sr.0109",
+            "legacy.sr.0112"
+          ],
+          "currentMainBlob": "7b0a71ec4df9f4c8d6dcc2f55e01101b33b1097e",
+          "headVsCurrentDifferences": [
+            {
+              "id": "legacy.sr.0528",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0536",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0538",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0539",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0108",
+              "keys": [
+                "hint",
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0109",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0112",
+              "keys": [
+                "hint",
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/sv.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "headBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "status": "ok",
+          "targetChanges": [
+            "legacy.sv.0528",
+            "legacy.sv.0536",
+            "legacy.sv.0538",
+            "legacy.sv.0539",
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112"
+          ],
+          "baseTargetIds": [
+            "legacy.sv.0528",
+            "legacy.sv.0536",
+            "legacy.sv.0538",
+            "legacy.sv.0539",
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112"
+          ],
+          "headTargetIds": [
+            "legacy.sv.0528",
+            "legacy.sv.0536",
+            "legacy.sv.0538",
+            "legacy.sv.0539",
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112"
+          ],
+          "currentMainBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "headVsCurrentDifferences": [
+            {
+              "id": "legacy.sv.0528",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0536",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0538",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0539",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0108",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0109",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0112",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/zh-Hans.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "470293794a11ae17f6407290a2b01170d13ba9de",
+          "headBlob": "83493c04d31e1701ed5545f95452e436ce0c5f9f",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.zh-Hans",
+            "subject.job.electrician.zh-Hans",
+            "subject.job.photographer.zh-Hans",
+            "subject.job.mechanic.zh-Hans",
+            "shared.food.legacy.sv.0108.zh-Hans",
+            "shared.next.0109.zh-Hans",
+            "shared.food.legacy.sv.0112.zh-Hans"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.zh-Hans",
+            "subject.job.electrician.zh-Hans",
+            "subject.job.photographer.zh-Hans",
+            "subject.job.mechanic.zh-Hans",
+            "shared.food.legacy.sv.0108.zh-Hans",
+            "shared.next.0109.zh-Hans",
+            "shared.food.legacy.sv.0112.zh-Hans"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.zh-Hans",
+            "subject.job.electrician.zh-Hans",
+            "subject.job.photographer.zh-Hans",
+            "subject.job.mechanic.zh-Hans",
+            "shared.food.legacy.sv.0108.zh-Hans",
+            "shared.next.0109.zh-Hans",
+            "shared.food.legacy.sv.0112.zh-Hans"
+          ],
+          "currentMainBlob": "470293794a11ae17f6407290a2b01170d13ba9de",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.zh-Hans",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.zh-Hans",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.zh-Hans",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.zh-Hans",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.zh-Hans",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.zh-Hans",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.zh-Hans",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        }
+      ],
+      "oldPR46FieldComparison": [
+        {
+          "entryId": "legacy.en.0528",
+          "field": "hint",
+          "mainPrevious": "Builds things from wood",
+          "desired": "A skilled worker who cuts, shapes and joins wood to build or repair things.",
+          "oldPrHasField": false,
+          "oldPrField": null,
+          "oldPrOtherField": "Measures and saws boards before joining the pieces together.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "01e11421b797f54e0263889199772f11da17913a"
+        },
+        {
+          "entryId": "legacy.en.0536",
+          "field": "hint",
+          "mainPrevious": "Works with electricity and cables",
+          "desired": "A trained worker who installs and repairs electrical wiring and equipment.",
+          "oldPrHasField": false,
+          "oldPrField": null,
+          "oldPrOtherField": "May fit a wall socket and check that its connections are safe.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "01e11421b797f54e0263889199772f11da17913a"
+        },
+        {
+          "entryId": "legacy.en.0538",
+          "field": "hint",
+          "mainPrevious": "Takes professional pictures",
+          "desired": "A person who plans and takes pictures with a camera.",
+          "oldPrHasField": false,
+          "oldPrField": null,
+          "oldPrOtherField": "Chooses framing, light and timing before the camera shutter is released.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "01e11421b797f54e0263889199772f11da17913a"
+        },
+        {
+          "entryId": "legacy.en.0539",
+          "field": "hint",
+          "mainPrevious": "Repairs cars and machines",
+          "desired": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+          "oldPrHasField": false,
+          "oldPrField": null,
+          "oldPrOtherField": "Looks for the cause of an engine fault and may replace a worn part.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "01e11421b797f54e0263889199772f11da17913a"
+        }
+      ],
+      "limitation": "Some old PR bases are unavailable; overlapping candidate head lacks target IDs on those paths. #46 older open draft has absent EN direct fields, identical retained vague fields and older review signatures; its old variant of SKINKA vague differs from both main and this draft (HOLD). No direct next duplicate; receiver must recheck exact main, active reservations and any competing old source/metadata before materialization. No whole-row adoption."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 7,
+      "rawEntries": 70,
+      "correctionRows": 63,
+      "lookups": 700,
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "levelIdentityVerified": true,
+      "lookupDiff": [
+        {
+          "id": "legacy.sv.0536",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "legacy.sv.0538",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "legacy.sv.0539",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "legacy.en.0536",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "legacy.en.0538",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "legacy.en.0539",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "legacy.sr.0536",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "legacy.sr.0538",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "legacy.sr.0539",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "subject.job.electrician.de",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "subject.job.electrician.es",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "subject.job.electrician.zh-Hans",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "subject.job.electrician.ja",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "subject.job.electrician.ko",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "subject.job.photographer.de",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "subject.job.photographer.es",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "subject.job.photographer.zh-Hans",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "subject.job.photographer.ja",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "subject.job.photographer.ko",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "subject.job.mechanic.de",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "subject.job.mechanic.es",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "subject.job.mechanic.zh-Hans",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "subject.job.mechanic.ja",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "subject.job.mechanic.ko",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "subject.job.electrician.fr",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "subject.job.photographer.fr",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "subject.job.mechanic.fr",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        },
+        {
+          "id": "subject.job.electrician.fi",
+          "lang": "en",
+          "previous": {
+            "hint": "Works with electricity and cables",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "next": {
+            "hint": "A trained worker who installs and repairs electrical wiring and equipment.",
+            "vagueHint": "May fit a wall socket and check that its connections are safe."
+          },
+          "equivalent": "legacy.en.0536"
+        },
+        {
+          "id": "subject.job.photographer.fi",
+          "lang": "en",
+          "previous": {
+            "hint": "Takes professional pictures",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "next": {
+            "hint": "A person who plans and takes pictures with a camera.",
+            "vagueHint": "Chooses framing, light and timing before the camera shutter is released."
+          },
+          "equivalent": "legacy.en.0538"
+        },
+        {
+          "id": "subject.job.mechanic.fi",
+          "lang": "en",
+          "previous": {
+            "hint": "Repairs cars and machines",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "next": {
+            "hint": "A skilled worker who diagnoses and repairs vehicles or machinery.",
+            "vagueHint": "Looks for the cause of an engine fault and may replace a worn part."
+          },
+          "equivalent": "legacy.en.0539"
+        }
+      ],
+      "scope": "Exact existing review adapter and exercises.ts on 70 related raw catalogue rows and 63 current review rows (all 10 raw catalogue language variants). SV pairs tested individually, selected 2 together, stale/duplicate guards and idempotence; EN selected 3, 30 EN lookups only, idempotence. Not full canonical build, GitHub QA or live."
+    },
+    "handoff": "Prepared only; existing release owner :00, current #731/#794 B1 sequential A/B/C and design priority per 8008484551/8008548091/8009066337. No new PR, source write, activation approval or release. Receiver validates exact current base, full build and QA, owner approval and live. B17 sequence must precede B18; use only selected exact original mirrors and successor signatures, recheck after B17. #46 is an old draft not a competing active reservation but cannot be adopted whole.",
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/danish-19.json",
+        "baseBlob": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+        "delta": [
+          {
+            "pointer": "/entries/19/pairs/en/hint",
+            "previous": "Works with electricity and cables.",
+            "next": "A trained worker who installs and repairs electrical wiring and equipment."
+          },
+          {
+            "pointer": "/entries/21/pairs/en/hint",
+            "previous": "Takes professional pictures.",
+            "next": "A person who plans and takes pictures with a camera."
+          },
+          {
+            "pointer": "/entries/22/pairs/en/hint",
+            "previous": "Repairs cars and machines.",
+            "next": "A skilled worker who diagnoses and repairs vehicles or machinery."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "2e657a59d3ee37b7d30adeb3017ff278ccdbe568",
+        "historicalPreviousBlob": "afdb4a28345b6dafbb7817731f11b49efb9fd921",
+        "historicalNextBlob": "634c53ea1ee519849826ab51bce0c63e1f47dbd7"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "delta": [
+          {
+            "pointer": "/292/hint",
+            "previous": "Works with electricity and cables",
+            "next": "A trained worker who installs and repairs electrical wiring and equipment."
+          },
+          {
+            "pointer": "/294/hint",
+            "previous": "Takes professional pictures",
+            "next": "A person who plans and takes pictures with a camera."
+          },
+          {
+            "pointer": "/295/hint",
+            "previous": "Repairs cars and machines",
+            "next": "A skilled worker who diagnoses and repairs vehicles or machinery."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "c4dc3e6e56cfc051a278896082211c9c92621ee2",
+        "historicalPreviousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+        "historicalNextBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "delta": [
+          {
+            "operation": "append-exact-historical-successor",
+            "entryId": "legacy.en.0536",
+            "previous": null,
+            "next": {
+              "entryId": "legacy.en.0536",
+              "previous": {
+                "reviewedEntrySignatures": "51303f542ec0c36492af94af6ee26faa25c0d3eae0a1bbfeb789aa8dcf14dc21",
+                "secondReviewSignatures": "51303f542ec0c36492af94af6ee26faa25c0d3eae0a1bbfeb789aa8dcf14dc21"
+              },
+              "current": "962cdc27f4fe23570592993fe6a3f2fbbe6204e30a11277fbae93ab0df789ee3",
+              "historicalComparisonSignature": "51303f542ec0c36492af94af6ee26faa25c0d3eae0a1bbfeb789aa8dcf14dc21",
+              "decision": "Ersätter det allmänna arbetsfragmentet med en tydlig direktdefinition av en utbildad yrkesperson som installerar och reparerar elledningar och utrustning; vägguttagssituationen behålls."
+            },
+            "historicalPointer": "/entries/98",
+            "verifiedPreviousSignatures": {
+              "path": "content/source/existing-review-decisions.json",
+              "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+              "reviewedEntrySignatures": "51303f542ec0c36492af94af6ee26faa25c0d3eae0a1bbfeb789aa8dcf14dc21",
+              "secondReviewSignatures": "51303f542ec0c36492af94af6ee26faa25c0d3eae0a1bbfeb789aa8dcf14dc21"
+            }
+          },
+          {
+            "operation": "append-exact-historical-successor",
+            "entryId": "legacy.en.0538",
+            "previous": null,
+            "next": {
+              "entryId": "legacy.en.0538",
+              "previous": {
+                "reviewedEntrySignatures": "f4b4c4d96573009ae61d5a05fafadf18a65c5cb09d4a2d9f922c7871180ad116",
+                "secondReviewSignatures": "f4b4c4d96573009ae61d5a05fafadf18a65c5cb09d4a2d9f922c7871180ad116"
+              },
+              "current": "1820e348d17516a1ad9e169a3347bc64d28a91b20ced14d642ff922d7a99240e",
+              "historicalComparisonSignature": "f4b4c4d96573009ae61d5a05fafadf18a65c5cb09d4a2d9f922c7871180ad116",
+              "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av en person som planerar och tar bilder med kamera; situationen med ljus, bildutsnitt och slutartid behålls som vag ledtråd."
+            },
+            "historicalPointer": "/entries/99",
+            "verifiedPreviousSignatures": {
+              "path": "content/source/existing-review-decisions.json",
+              "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+              "reviewedEntrySignatures": "f4b4c4d96573009ae61d5a05fafadf18a65c5cb09d4a2d9f922c7871180ad116",
+              "secondReviewSignatures": "f4b4c4d96573009ae61d5a05fafadf18a65c5cb09d4a2d9f922c7871180ad116"
+            }
+          },
+          {
+            "operation": "append-exact-historical-successor",
+            "entryId": "legacy.en.0539",
+            "previous": null,
+            "next": {
+              "entryId": "legacy.en.0539",
+              "previous": {
+                "reviewedEntrySignatures": "502566a04da3218c7394a8753e7a44648e1f1a507591398c90ea318c236f1a4c",
+                "secondReviewSignatures": "502566a04da3218c7394a8753e7a44648e1f1a507591398c90ea318c236f1a4c"
+              },
+              "current": "c12be6dc02f8fef90ec1a27dc400f5768657d41c9e2d95916c32199e11972631",
+              "historicalComparisonSignature": "502566a04da3218c7394a8753e7a44648e1f1a507591398c90ea318c236f1a4c",
+              "decision": "Ersätter det korta reparationsfragmentet med en fullständig yrkesdefinition av en yrkeskunnig person som felsöker och reparerar fordon eller maskiner; motorsituationen behålls som vag ledtråd."
+            },
+            "historicalPointer": "/entries/100",
+            "verifiedPreviousSignatures": {
+              "path": "content/source/existing-review-decisions.json",
+              "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+              "reviewedEntrySignatures": "502566a04da3218c7394a8753e7a44648e1f1a507591398c90ea318c236f1a4c",
+              "secondReviewSignatures": "502566a04da3218c7394a8753e7a44648e1f1a507591398c90ea318c236f1a4c"
+            }
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "c1e680b62c41b932ba2257b3f0558264867d40e3",
+        "historicalPreviousBlob": "16d9be2aed77752998c58f123da5a6da638e0750",
+        "historicalNextBlob": "44105aaba1529f1f71ba9eb5d9af0ae638c5ab1d"
+      }
+    ],
+    "historicalSourceEvidence": {
+      "originalBase": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+      "originalHead": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+      "journal": 7798445565,
+      "originalFiles": [
+        {
+          "path": "content/source/danish-132.json",
+          "originalPreviousBlob": "8563598dbbff45646b2444ed9cc5193a1b09524b",
+          "originalNextBlob": "b470256a203bda26bfb4b3134dbcdb1b3b4bdee2",
+          "semanticDeltaRows": 1,
+          "readbackMatches": true
+        },
+        {
+          "path": "content/source/danish-19.json",
+          "originalPreviousBlob": "afdb4a28345b6dafbb7817731f11b49efb9fd921",
+          "originalNextBlob": "634c53ea1ee519849826ab51bce0c63e1f47dbd7",
+          "semanticDeltaRows": 4,
+          "readbackMatches": true
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "originalPreviousBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c",
+          "originalNextBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+          "semanticDeltaRows": 4,
+          "readbackMatches": true
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "originalPreviousBlob": "2a42661def26ec0bc497ffd96e369f5b27c56344",
+          "originalNextBlob": "33316bf26afedc151d601f25e424d4600575f510",
+          "semanticDeltaRows": 1,
+          "readbackMatches": true
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "originalPreviousBlob": "16d9be2aed77752998c58f123da5a6da638e0750",
+          "originalNextBlob": "44105aaba1529f1f71ba9eb5d9af0ae638c5ab1d",
+          "semanticDeltaRows": 4,
+          "readbackMatches": true
+        }
+      ]
+    },
+    "next": "B19 .0519 BAKER / .0524 DENTIST / .0534 ARCHITECT / .0540 PROGRAMMER; B17 sequence precedes B18."
+  }
 }
