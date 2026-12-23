@@ -7,7 +7,7 @@
   "role": ":16",
   "rotation": "Svenska/Engelska",
   "mode": "alla-ord",
-  "status": "draft-not-approved",
+  "status": "partially-prepared-awaiting-verified-recipient",
   "activationApproved": false,
   "base": {
     "ref": "main",
@@ -426,7 +426,13 @@
     "newAuthoredTextFields": 0,
     "newEntries": 0,
     "changedRuntimeFields": 0,
-    "activatedFields": 0
+    "activatedFields": 0,
+    "recheckedFields": 3,
+    "properlyMappedFields": 3,
+    "conditionallyPreparedFields": 1,
+    "heldFields": 2,
+    "acceptedFields": 0,
+    "liveFields": 0
   },
   "parts": {
     "text": "3 previously authored Swedish direct hints, one recovered draft, two separate semantic holds. No new wording, answer, difficulty, grammar, category or other-language edits.",
@@ -448,7 +454,8 @@
       "Obligatory validate-and-test and word-bank-qa, full project build and appropriate regression. Actual gameplay, playback on relevant devices and Cloudflare commit receipt required.",
       "WIP 3, central :00/Actions only; no competing PR or QA dispatch."
     ],
-    "intake": "#793 draft, typed content contract unresolved as of 7931881782. Use existing adapter only after approval and coordinated gates."
+    "intake": "#793 draft, typed content contract unresolved as of 7931881782. Use existing adapter only after approval and coordinated gates.",
+    "current": "Existing typed launch SV adapter only after verified clue receipt, no #793, no source changes or competing PR here."
   },
   "validation": {
     "structuralChecks": [
@@ -527,7 +534,242 @@
     },
     "limitations": "No new built bank, exerciseHint lookup, native/child acceptance, project QA, browser, physical iPad, audio or live verification. Historical pretest not rerun without materialized candidate."
   },
-  "entries": [
+  "provenance": {
+    "createdFor": "2026-12-22 07:16 CET",
+    "journal": "#731",
+    "scope": "storage only; not approval, release queue or runtime source"
+  },
+  "next": "Exact #794 B1/clue receiver, sole release owner; conditionally hand off mathematics only with existing typed SV adapter and ordinary checks. Written-test and high-school held; no rewritten text.",
+  "recoveryCheckpoint20261223T1916": {
+    "scheduled": "2026-12-23T19:16:00+01:00",
+    "scope": "Huvudspel :16, endast återbruk av redan producerade svenska/engelska ledtrådar; inga nya ord eller formuleringar",
+    "mainVerified": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+    "previousOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8002078725",
+    "journalReadThrough": 8003327090,
+    "releaseContext": "#800 merged; release owner verified deployed SHA but iPad live-check DNS-blocked awaiting_live. #799 exclusively reserved original Copilot session, #798 reservation retained and media pause, #797 dormant; no active competing PR or QA. #794 B1 then verified clue receiver.",
+    "dedup": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPRs": 401,
+      "nonDependencyPRsWithFiles": 374,
+      "changedFileRecords": 3610,
+      "readRelevantPRJsonBlobs": 185,
+      "otherDraftExactDuplicates": 0,
+      "exactNextInRelevantPRBlobs": 0,
+      "pr46": "Actual merge-base 294546f5e1a821044200f9ff0585e424e2498b80 vs head b09f98569ebcaf12ab368604fafa179191285ae9; EN targeted rows unchanged/absent both; SV math and written-test unchanged, high-school row and decision changed (hold). Relevant decision signatures checked."
+    },
+    "test": {
+      "command": "node --experimental-strip-types test.cjs (isolated exact source functions; local scoped input, no QA dispatch)",
+      "result": "PASS",
+      "checkedFields": 7,
+      "rawEntries": 217,
+      "correctionRows": 199,
+      "lookups": 2170,
+      "svSelectedFields": 1,
+      "svLookupChanges": 1,
+      "enLookupChanges": 30,
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "levelIdentityVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "notLive": true,
+      "sourceFunctions": [
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+        },
+        {
+          "path": "src/content/exercises.ts",
+          "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+        }
+      ],
+      "negativeTests": "duplicate and stale SV refused; both paths idempotent"
+    },
+    "consumption": "No new media, design, spelling, answers, levels or game routes. Existing media untouched, not independently revalidated in this source-only pass. Shared Alla ord / Dela / sv/en; no live proof. Release owner rechecks current main, dependencies, exact PR, targeted tests and all production gates.",
+    "priorDraftHead": "8846329d61ee2052334f5c24cf28e177a6f071ed",
+    "priorDraftBlob": "3babd4918e9f0563299f2285db52770aa6b51529",
+    "originalMainBaseline": {
+      "ref": "main",
+      "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+    },
+    "previousStatus": "draft-not-approved",
+    "previousEntries": [
+      {
+        "entryId": "shared.school.mathematics.sv",
+        "status": "recovered-draft-not-approved",
+        "reviewNote": "Enklare direktdefinition med räkning och former; vag pizzascen oförändrad. Japanska さんすう har snävare skolstadium, endast sv-ledtrådsfält får ändras; kontrollera svensk uppslagning och behåll lokala betydelser."
+      },
+      {
+        "entryId": "shared.school.written-test.sv",
+        "status": "recovered-hold-not-approved",
+        "reviewNote": "Bevarat originalförslag, men även en vanlig arbetsuppgift kan beskrivas så här. Håll separat före aktivering tills prov/kunskapskontroll tydligt särskilts och godkänts. Ingen ny omskrivning."
+      },
+      {
+        "entryId": "shared.expression.high-school.sv",
+        "status": "recovered-hold-not-approved",
+        "reviewNote": "Bevarat originalförslag. Franska lycée avser senare skolstadium efter collège; engelska HIGH SCHOOL kan avse en snävare nivå. Håll separat före aktivering tills faktisk svensk ledtrådsuppslagning och redan fastlagda lokala betydelser är kontrollerade; inget nytt synonym- eller översättningsbeslut."
+      }
+    ],
+    "historicalDigestChecks": 3,
+    "canonicalSource": {
+      "path": "content/source/existing-review/sv.json",
+      "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+      "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "sourceEvidence": [
+        {
+          "entryId": "shared.school.mathematics.sv",
+          "catalog": {
+            "path": "src/content/catalog/entries-04.json",
+            "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+            "index": 607,
+            "reviewDifficulty": "hard",
+            "gameplayLevel": "medium"
+          },
+          "sourceRow": {
+            "entryId": "shared.school.mathematics.sv",
+            "conceptId": "shared.school.mathematics.sv",
+            "displayWord": "MATEMATIK",
+            "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas.",
+            "hint": "Skolämnet där man arbetar med tal, former och beräkningar.",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second school review completed: meaning, native spelling/input, category and independent word level reviewed before direct and indirect clue mode. Preserve narrower local senses and plural/singular forms. Situations replace repeated definitions; compass, protractor, childbook, notebook and secondary-school pairs retained where already meaningful.",
+              "Existing native level retained after assessing familiarity, actual spelling/input and specialist vocabulary, without a uniform cross-language length rule."
+            ]
+          },
+          "previous": {
+            "hint": "Skolämnet där man arbetar med tal, former och beräkningar.",
+            "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+          },
+          "reviewed": {
+            "hint": "Skolämnet där man räknar och lär sig om olika former.",
+            "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+          },
+          "status": "conditional-prepared-not-accepted"
+        },
+        {
+          "entryId": "shared.school.written-test.sv",
+          "catalog": {
+            "path": "src/content/catalog/entries-04.json",
+            "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+            "index": 620,
+            "reviewDifficulty": "hard",
+            "gameplayLevel": "hard"
+          },
+          "sourceRow": {
+            "entryId": "shared.school.written-test.sv",
+            "conceptId": "shared.school.written-test.sv",
+            "displayWord": "SKRIFTLIGT PROV",
+            "vagueHint": "Det är tyst i rummet medan pennorna rör sig; läraren samlar in bladen efteråt.",
+            "hint": "En kunskapskontroll där man skriver sina svar.",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second school review completed: meaning, native spelling/input, category and independent word level reviewed before direct and indirect clue mode. Preserve narrower local senses and plural/singular forms. Situations replace repeated definitions; compass, protractor, childbook, notebook and secondary-school pairs retained where already meaningful.",
+              "Existing native level retained after assessing familiarity, actual spelling/input and specialist vocabulary, without a uniform cross-language length rule."
+            ]
+          },
+          "previous": {
+            "hint": "En kunskapskontroll där man skriver sina svar.",
+            "vagueHint": "Det är tyst i rummet medan pennorna rör sig; läraren samlar in bladen efteråt."
+          },
+          "reviewed": {
+            "hint": "En skoluppgift där man visar vad man kan genom att skriva svar på frågor.",
+            "vagueHint": "Det är tyst i rummet medan pennorna rör sig; läraren samlar in bladen efteråt."
+          },
+          "status": "hold-not-approved"
+        },
+        {
+          "entryId": "shared.expression.high-school.sv",
+          "catalog": {
+            "path": "src/content/catalog/entries-06.json",
+            "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+            "index": 377,
+            "reviewDifficulty": "hard",
+            "gameplayLevel": "hard"
+          },
+          "sourceRow": {
+            "entryId": "shared.expression.high-school.sv",
+            "conceptId": "shared.expression.high-school",
+            "displayWord": "SEKUNDÄRSKOLA",
+            "categoryIds": [
+              "legacy-536b6f6c61",
+              "french-expressions"
+            ],
+            "reasons": [
+              "First editorial pass 2026-10-29: meaning-specific expression, native spelling/form/input and existing difficulty assessed in this language. Replace generic context instruction with a concrete inference or meaningful completion. Preserve existing exercise/meaning mappings."
+            ],
+            "vagueHint": "När eleverna blir äldre får de ofta fler ämneslärare och börjar fundera på utbildning och yrken.",
+            "hint": "En skola på utbildningsnivån efter den första skolutbildningen; åldrarna varierar mellan länder.",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second school review completed: meaning, native spelling/input, category and independent word level reviewed before direct and indirect clue mode. Preserve narrower local senses and plural/singular forms. Situations replace repeated definitions; compass, protractor, childbook, notebook and secondary-school pairs retained where already meaningful.",
+              "Existing native level retained after assessing familiarity, actual spelling/input and specialist vocabulary, without a uniform cross-language length rule."
+            ]
+          },
+          "previous": {
+            "hint": "En skola på utbildningsnivån efter den första skolutbildningen; åldrarna varierar mellan länder.",
+            "vagueHint": "När eleverna blir äldre får de ofta fler ämneslärare och börjar fundera på utbildning och yrken."
+          },
+          "reviewed": {
+            "hint": "En skola för äldre elever som kommer efter de första skolåren. När den börjar kan skilja sig mellan länder.",
+            "vagueHint": "När eleverna blir äldre får de ofta fler ämneslärare och börjar fundera på utbildning och yrken."
+          },
+          "status": "hold-not-approved"
+        }
+      ]
+    },
+    "existingLaunchAdapter": {
+      "path": "content/source/launch-sv-clue-revisions.json",
+      "currentBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+      "currentSha256": "78dc7461b74160c39123a582de3a4901dd9c176a18815db8918f4a08def80bb3",
+      "preparedSubsetBlob": "4b113c04009b893d6a4dd5467db95d53186c6adc",
+      "preparedSubsetSha256": "0835b1b5030667f9399c5495ff0bcdd2c0bae8c8f7f140d4ea57ce35b874f11b",
+      "existingRows": 15,
+      "preparedRows": 16,
+      "append": [
+        {
+          "entryId": "shared.school.mathematics.sv",
+          "conceptId": "shared.school.mathematics.sv",
+          "displayWord": "MATEMATIK",
+          "previous": {
+            "hint": "Skolämnet där man arbetar med tal, former och beräkningar.",
+            "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+          },
+          "reviewed": {
+            "hint": "Skolämnet där man räknar och lär sig om olika former.",
+            "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+          }
+        }
+      ],
+      "note": "Source correction and legacy pair retained, actual current adapter applies exactly selected SV lookup; native peer and all other language fields not changed."
+    }
+  },
+  "changes": [
     {
       "contentId": "shared.school.mathematics.sv:direct",
       "entryId": "shared.school.mathematics.sv",
@@ -553,7 +795,7 @@
       "originalSourceDisplayWord": "MATEMATIK",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "conditional-prepared-not-accepted",
       "activationApproved": false,
       "reviewNote": "Enklare direktdefinition med räkning och former; vag pizzascen oförändrad. Japanska さんすう har snävare skolstadium, endast sv-ledtrådsfält får ändras; kontrollera svensk uppslagning och behåll lokala betydelser.",
       "dependencies": [
@@ -637,7 +879,14 @@
           },
           "operation": "no peer source edit; check exact Swedish lookup and local scope"
         }
-      ]
+      ],
+      "recoveryReview": "Barnvänlig och konkret definition, självständig vag pizzascen; adapterprovet ändrar endast svensk ledtråd på exakt ID, lokala betydelser bibehålls.",
+      "gameplayLevel": "medium",
+      "currentSource": {
+        "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      }
     },
     {
       "contentId": "shared.school.written-test.sv:direct",
@@ -664,7 +913,7 @@
       "originalSourceDisplayWord": "SKRIFTLIGT PROV",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-hold-not-approved",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "reviewNote": "Bevarat originalförslag, men även en vanlig arbetsuppgift kan beskrivas så här. Håll separat före aktivering tills prov/kunskapskontroll tydligt särskilts och godkänts. Ingen ny omskrivning.",
       "dependencies": [
@@ -748,7 +997,14 @@
           },
           "operation": "no peer source edit; check exact Swedish lookup and local scope"
         }
-      ]
+      ],
+      "recoveryReview": "HOLD: ny skoluppgift skiljer inte prov från vanlig uppgift. Bevarat original.",
+      "gameplayLevel": "hard",
+      "currentSource": {
+        "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      }
     },
     {
       "contentId": "shared.expression.high-school.sv:direct",
@@ -776,7 +1032,7 @@
       "originalSourceDisplayWord": "SEKUNDÄRSKOLA",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-hold-not-approved",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "reviewNote": "Bevarat originalförslag. Franska lycée avser senare skolstadium efter collège; engelska HIGH SCHOOL kan avse en snävare nivå. Håll separat före aktivering tills faktisk svensk ledtrådsuppslagning och redan fastlagda lokala betydelser är kontrollerade; inget nytt synonym- eller översättningsbeslut.",
       "dependencies": [
@@ -860,26 +1116,14 @@
           },
           "operation": "no peer source edit; check exact Swedish lookup and local scope"
         }
-      ]
+      ],
+      "recoveryReview": "HOLD: regionalt olika skolstadier och faktisk #46 ändrar samma rad; ingen ny synonym/mapping.",
+      "gameplayLevel": "hard",
+      "currentSource": {
+        "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      }
     }
-  ],
-  "provenance": {
-    "createdFor": "2026-12-22 07:16 CET",
-    "journal": "#731",
-    "scope": "storage only; not approval, release queue or runtime source"
-  },
-  "next": {
-    "oddRotation": [
-      "legacy.sv.0087:vague",
-      "legacy.sv.0088:vague",
-      "legacy.sv.0091:direct",
-      "legacy.sv.0091:vague"
-    ],
-    "evenRotation": [
-      "is.ordinary.315.01",
-      "is.ordinary.315.02",
-      "is.ordinary.315.03"
-    ],
-    "condition": "Food originals #731/7668871294 and 7671183575, existing current catalog hashes equal original before and no exact field in 12 examined sv draft manifests or 4 checked adapters; fresh dedup and old exact shard read first. Icelandic checkpoint #731/7938149092. No food edits this pass."
-  }
+  ]
 }
