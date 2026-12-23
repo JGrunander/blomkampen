@@ -3,6 +3,7 @@
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 
+const TRUSTED_REPOSITORY = 'JGrunander/blomkampen';
 const DATA_PATH = 'src/content/shareCategoryCopy.json';
 const MAX_FILE_BYTES = 4096;
 const MAX_TEXT_LENGTH = 240;
@@ -203,24 +204,107 @@ function validateDataDiff(files) {
   return compareTextData(file.before, file.after);
 }
 
+function validateDispatchPull(pull, expected) {
+  const {number, repository, base, head} = expected;
+  const shaPattern = /^[0-9a-f]{40}$/u;
+  if (!Number.isSafeInteger(number) || number < 1 ||
+      repository !== TRUSTED_REPOSITORY ||
+      !shaPattern.test(base) || !shaPattern.test(head) || base === head ||
+      pull?.number !== number || pull?.state !== 'open' || pull?.merged_at ||
+      pull.base?.ref !== 'main' || pull.base?.sha !== base ||
+      pull.base?.repo?.full_name !== repository ||
+      pull.head?.sha !== head || pull.head?.repo?.full_name !== repository) {
+    fail('dispatch must identify the exact open same-repository PR targeting current main');
+  }
+  return {
+    number,
+    base: {ref: 'main', sha: base, repo: {full_name: repository}},
+    head: {sha: head, repo: {full_name: repository}},
+  };
+}
+
+function validateDispatchRefs(output, number, base, head) {
+  const expectedRefs = new Map([
+    ['refs/heads/main', base],
+    [`refs/pull/${number}/head`, head],
+  ]);
+  if (typeof output !== 'string' || !Number.isSafeInteger(number) || number < 1 ||
+      !/^[0-9a-f]{40}$/u.test(base) || !/^[0-9a-f]{40}$/u.test(head)) {
+    fail('invalid exact refs supplied to dispatch verifier');
+  }
+  const liveRefs = new Map();
+  for (const row of output.split('\n').filter(Boolean)) {
+    const match = row.match(/^([0-9a-f]{40})\t(refs\/heads\/main|refs\/pull\/[1-9][0-9]*\/head)$/u);
+    if (!match || liveRefs.has(match[2])) fail('malformed or duplicate live dispatch ref');
+    liveRefs.set(match[2], match[1]);
+  }
+  if (liveRefs.size !== expectedRefs.size) fail('incomplete live dispatch refs');
+  if (liveRefs.get('refs/heads/main') !== base ||
+      liveRefs.get(`refs/pull/${number}/head`) !== head) {
+    fail('dispatch PR refs changed or do not match the requested exact SHAs');
+  }
+}
+
+async function createDispatchEvent(root, numberInput, base, head, repository) {
+  if (typeof numberInput !== 'string' || !/^[1-9][0-9]*$/u.test(numberInput)) {
+    fail('invalid pull request number');
+  }
+  const number = Number(numberInput);
+  if (!Number.isSafeInteger(number)) fail('invalid pull request number');
+  const url = `https://api.github.com/repos/${TRUSTED_REPOSITORY}/pulls/${number}`;
+  let response;
+  try {
+    response = await fetch(url, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'blomkampen-b1-text-policy',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch (error) {
+    throw new Error(`could not verify dispatch PR (${error.message})`, {cause: error});
+  }
+  if (!response.ok) fail(`could not verify dispatch PR (HTTP ${response.status})`);
+  const pull = validateDispatchPull(await response.json(), {number, repository, base, head});
+  const output = runGit(root, [
+    'ls-remote', 'origin', 'refs/heads/main', `refs/pull/${number}/head`,
+  ]);
+  validateDispatchRefs(output, number, base, head);
+  return {pull_request: pull};
+}
+
 module.exports = {
   DATA_PATH,
   MAX_FILE_BYTES,
+  TRUSTED_REPOSITORY,
   ROUTES,
   TEXT_KEYS,
   assertTrustedRunner,
   compareTextData,
   classifyDiff,
+  createDispatchEvent,
   parseTextData,
   runDataPolicy,
   validateDataDiff,
+  validateDispatchPull,
+  validateDispatchRefs,
   validatePlainText,
   verifyExactRefs,
 };
 
 if (require.main === module) {
-  try {
+  (async () => {
+    try {
     const args = process.argv.slice(2);
+    if (args[0] === '--verify-dispatch') {
+      const [, number, base, head, repository] = args;
+      const event = await createDispatchEvent(
+        path.resolve(__dirname, '..'), number, base, head, repository,
+      );
+      process.stdout.write(`${JSON.stringify(event)}\n`);
+      return;
+    }
     const classify = args[0] === '--classify';
     const [base, head, expectedBase, expectedHead] = classify ? args.slice(1) : args;
     const root = path.resolve(__dirname, '..');
@@ -237,4 +321,5 @@ if (require.main === module) {
     process.stderr.write(`UI text data BLOCK: ${error.message}\n`);
     process.exitCode = 1;
   }
+  })();
 }

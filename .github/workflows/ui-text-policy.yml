@@ -1,29 +1,41 @@
 name: Trusted UI text policy (advisory)
 
 on:
-  # The workflow is read from the PR base, so the candidate cannot replace this policy job.
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, edited]
+  workflow_dispatch:
+    inputs:
+      pull_request_number:
+        description: Open same-repository PR targeting main
+        required: true
+        type: string
+      base_sha:
+        description: Exact current main SHA
+        required: true
+        type: string
+      head_sha:
+        description: Exact PR head SHA
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: ui-text-policy-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: ui-text-policy-${{ inputs.pull_request_number }}
+  cancel-in-progress: false
 
 jobs:
   classify-and-probe:
     name: Classify text package (not a required check)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
     steps:
-      - name: Check out the exact trusted PR base
+      - name: Check out trusted main
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: refs/heads/main
           fetch-depth: 0
           persist-credentials: false
 
@@ -32,23 +44,29 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch and verify exact candidate ref
+      - name: Verify trusted dispatch and exact PR refs
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_REF: ${{ github.event.pull_request.base.ref }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ inputs.pull_request_number }}
+          BASE_SHA: ${{ inputs.base_sha }}
+          HEAD_SHA: ${{ inputs.head_sha }}
         run: |
           set -euo pipefail
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
-          test "$BASE_REF" = main
           [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
           [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_SHA" = "$BASE_SHA"
+          test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/ui-text-policy.yml@refs/heads/main"
           test "$(git rev-parse HEAD)" = "$BASE_SHA"
+          node scripts/ui-text-policy.cjs --verify-dispatch \
+            "$PR_NUMBER" "$BASE_SHA" "$HEAD_SHA" "$GITHUB_REPOSITORY" \
+            > "$RUNNER_TEMP/verified-pr-event.json"
           git fetch --no-tags origin "+refs/pull/$PR_NUMBER/head:refs/remotes/pull/$PR_NUMBER/head"
           test "$(git rev-parse "refs/remotes/pull/$PR_NUMBER/head^{commit}")" = "$HEAD_SHA"
+          git fetch --no-tags origin "+refs/heads/main:refs/remotes/origin/main"
+          test "$(git rev-parse 'refs/remotes/origin/main^{commit}')" = "$BASE_SHA"
           printf 'Verified base=%s head=%s\n' "$BASE_SHA" "$HEAD_SHA" >> "$GITHUB_STEP_SUMMARY"
-          echo 'This is advisory and only supports PRs targeting main. Protect main and do not require this context until a separately reviewed ruleset binds it to a distinct trusted check source (for example a dedicated GitHub App); candidate workflows can create same-name Actions checks. Repository settings are unchanged.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Started manually from trusted main. This advisory result is not a PR check or approval and must not be used as a merge gate.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run trusted policy contract tests
         run: node --test scripts/ui-text-policy.test.cjs
@@ -56,8 +74,8 @@ jobs:
       - name: Classify exact base/head diff
         id: classify
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ inputs.base_sha }}
+          HEAD_SHA: ${{ inputs.head_sha }}
         run: |
           set -euo pipefail
           result=$(node scripts/ui-text-policy.cjs --classify "$BASE_SHA" "$HEAD_SHA" "$BASE_SHA" "$HEAD_SHA")
@@ -80,15 +98,16 @@ jobs:
       - name: Enforce text-only policy from trusted base
         if: steps.classify.outputs.classification == 'text-package'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ inputs.base_sha }}
+          HEAD_SHA: ${{ inputs.head_sha }}
         run: node scripts/ui-text-policy.cjs "$BASE_SHA" "$HEAD_SHA" "$BASE_SHA" "$HEAD_SHA"
 
       - name: Probe exact base and isolated candidate builds
         if: steps.classify.outputs.classification == 'text-package'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ inputs.base_sha }}
+          HEAD_SHA: ${{ inputs.head_sha }}
+          GITHUB_EVENT_PATH: ${{ runner.temp }}/verified-pr-event.json
         run: node scripts/ui-text-probe.cjs "$BASE_SHA" "$HEAD_SHA" "$BASE_SHA" "$HEAD_SHA"
 
       - name: Explain non-text classification and trust boundary
@@ -103,3 +122,18 @@ jobs:
         if: steps.classify.outputs.classification == 'text-package'
         run: |
           echo 'No deployment or production verification was run. After an explicitly approved pilot merge, use the existing scripts/verify-production.cjs against the exact merge SHA.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Reconfirm exact PR identity and refs after checks
+        if: always()
+        env:
+          PR_NUMBER: ${{ inputs.pull_request_number }}
+          BASE_SHA: ${{ inputs.base_sha }}
+          HEAD_SHA: ${{ inputs.head_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_SHA" = "$BASE_SHA"
+          test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/ui-text-policy.yml@refs/heads/main"
+          node scripts/ui-text-policy.cjs --verify-dispatch \
+            "$PR_NUMBER" "$BASE_SHA" "$HEAD_SHA" "$GITHUB_REPOSITORY" \
+            > /dev/null

@@ -133,12 +133,119 @@ test('runs the trusted workflow only for the classifier’s text-package output'
     path.join(__dirname, '../.github/workflows/ui-text-policy.yml'),
     'utf8',
   );
-  assert.match(workflow, /pull_request_target:/u);
-  assert.match(workflow, /test "\$BASE_REF" = main/u);
+  assert.match(workflow, /workflow_dispatch:/u);
+  assert.doesNotMatch(workflow, /^\s*pull_request(?:_target)?:/mu);
+  assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/u);
+  assert.match(workflow, /GITHUB_WORKFLOW_REF.*refs\/heads\/main/u);
+  assert.match(workflow, /--verify-dispatch/u);
+  assert.match(workflow, /refs\/pull\/\$PR_NUMBER\/head/u);
+  assert.match(workflow, /test "\$GITHUB_SHA" = "\$BASE_SHA"/u);
   assert.match(workflow, /echo "classification=\$classification" >> "\$GITHUB_OUTPUT"/u);
   assert.match(workflow, /if: steps\.classify\.outputs\.classification == 'text-package'/u);
   assert.match(workflow, /if: steps\.classify\.outputs\.classification == 'not-text-package'/u);
+  assert.match(workflow, /This advisory result is not a PR check or approval/u);
+  assert.match(workflow, /Reconfirm exact PR identity and refs after checks/u);
+  assert.match(workflow, /if: always\(\)/u);
+  assert.equal((workflow.match(/--verify-dispatch/gu) || []).length, 2);
+  assert.doesNotMatch(workflow, /(?:contents|pull-requests|checks|actions):\s*write/u);
   assert.doesNotMatch(workflow, /\$\{\{\s*secrets\./u);
+});
+
+test('accepts dispatch metadata only for the exact open same-repository main PR', () => {
+  const expected = {
+    number: 42,
+    repository: 'JGrunander/blomkampen',
+    base: 'a'.repeat(40),
+    head: 'b'.repeat(40),
+  };
+  const pull = {
+    number: expected.number,
+    state: 'open',
+    merged_at: null,
+    base: {
+      ref: 'main',
+      sha: expected.base,
+      repo: {full_name: expected.repository},
+    },
+    head: {
+      sha: expected.head,
+      repo: {full_name: expected.repository},
+    },
+  };
+  assert.deepEqual(policy.validateDispatchPull(pull, expected), {
+    number: expected.number,
+    base: {ref: 'main', sha: expected.base, repo: {full_name: expected.repository}},
+    head: {sha: expected.head, repo: {full_name: expected.repository}},
+  });
+  for (const invalid of [
+    {...pull, state: 'closed'},
+    {...pull, number: 43},
+    {...pull, base: {...pull.base, ref: 'other'}},
+    {...pull, base: {...pull.base, sha: 'c'.repeat(40)}},
+    {...pull, head: {...pull.head, sha: 'c'.repeat(40)}},
+    {...pull, head: {...pull.head, repo: {full_name: 'attacker/fork'}}},
+  ]) {
+    assert.throws(() => policy.validateDispatchPull(invalid, expected));
+  }
+});
+
+test('rejects invalid PR metadata and manipulated live dispatch refs', () => {
+  const expected = {
+    number: 42,
+    repository: 'JGrunander/blomkampen',
+    base: 'a'.repeat(40),
+    head: 'b'.repeat(40),
+  };
+  const pull = {
+    number: expected.number,
+    state: 'open',
+    merged_at: null,
+    base: {
+      ref: 'main',
+      sha: expected.base,
+      repo: {full_name: expected.repository},
+    },
+    head: {
+      sha: expected.head,
+      repo: {full_name: expected.repository},
+    },
+  };
+  for (const invalid of [
+    {...pull, state: 'closed'},
+    {...pull, merged_at: '2026-12-23T00:00:00Z'},
+    {...pull, number: 43},
+    {...pull, base: {...pull.base, ref: 'other'}},
+    {...pull, base: {...pull.base, sha: 'c'.repeat(40)}},
+    {...pull, base: {...pull.base, repo: {full_name: 'attacker/fork'}}},
+    {...pull, head: {...pull.head, sha: 'c'.repeat(40)}},
+    {...pull, head: {...pull.head, repo: {full_name: 'attacker/fork'}}},
+  ]) {
+    assert.throws(() => policy.validateDispatchPull(invalid, expected));
+  }
+  assert.throws(() => policy.validateDispatchPull(pull, {...expected, base: 'bad-sha'}));
+  assert.throws(() => policy.validateDispatchPull(pull, {...expected, head: 'bad-sha'}));
+
+  const validRefs =
+    `${expected.base}\trefs/heads/main\n${expected.head}\trefs/pull/42/head\n`;
+  assert.doesNotThrow(() => policy.validateDispatchRefs(
+    validRefs, expected.number, expected.base, expected.head,
+  ));
+  for (const manipulated of [
+    `${'c'.repeat(40)}\trefs/heads/main\n${expected.head}\trefs/pull/42/head\n`,
+    `${expected.base}\trefs/heads/main\n${'c'.repeat(40)}\trefs/pull/42/head\n`,
+    `${expected.head}\trefs/pull/42/head\n`,
+    `${expected.base}\trefs/heads/main\n`,
+    `${expected.base}\trefs/heads/main\n${expected.head}\trefs/pull/43/head\n`,
+    `${expected.base}\trefs/heads/main\n${expected.head}\trefs/pull/42/head\n${expected.head}\trefs/pull/42/head\n`,
+    'malformed ref output\n',
+  ]) {
+    assert.throws(() => policy.validateDispatchRefs(
+      manipulated, expected.number, expected.base, expected.head,
+    ));
+  }
+  assert.throws(() => policy.validateDispatchRefs(
+    validRefs, 0, expected.base, expected.head,
+  ));
 });
 
 for (const [label, invalid] of [
