@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-typed-source-handoff",
+  "status": "conditional-subset-prepared-hold-release-gates",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -140,9 +140,11 @@
         "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "language": "en",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0524:direct",
@@ -173,9 +175,11 @@
         "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "language": "en",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0534:direct",
@@ -206,9 +210,11 @@
         "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "language": "en",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0540:direct",
@@ -239,9 +245,1065 @@
         "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7799929765"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold-not-approved",
       "activationApproved": false,
-      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification."
+      "baselineVerification": "Historical exact source diff and current source/catalogue pair, identity, answer and difficulty verified; no live verification.",
+      "language": "en",
+      "clueLanguage": "en"
     }
-  ]
+  ],
+  "eligibleDraftContentIds": [
+    "legacy.en.0519:direct",
+    "legacy.en.0524:direct",
+    "legacy.en.0534:direct"
+  ],
+  "heldContentIds": [
+    "legacy.en.0540:direct"
+  ],
+  "recoveryCheckpoint20261223T2316": {
+    "scheduledLocal": "2026-12-23T23:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "en",
+    "rotation": "Svenska/Engelska",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/en/clue-en-b19-20261222",
+      "head": "fd019f769377942937e58d7b1c8412b1350ba478",
+      "blob": "eba33e0b7f5760abcf09b72635efe809e2d6de40"
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8011178581,
+    "priorPackageStatus": "held-for-typed-source-handoff",
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0519:direct",
+        "entryId": "legacy.en.0519",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": ":16",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Bakes bread and cakes.",
+        "next": "A person who makes bread, cakes and other baked foods.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/279/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "entryId": "legacy.en.0519",
+          "language": "en",
+          "answer": "BAKER",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": "easy",
+          "answer": "BAKER"
+        },
+        "counterpartBefore": {
+          "hint": "Bakes bread and cakes.",
+          "vagueHint": "The dough rises before the loaves go into the oven."
+        },
+        "counterpartAfter": {
+          "hint": "A person who makes bread, cakes and other baked foods.",
+          "vagueHint": "The dough rises before the loaves go into the oven."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next, current source and existing adapter verified. No new authorship. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/279",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "The dough rises before the loaves go into the oven.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "7de98028f4842fe648b444909ff024214fb6296ac1b51af6b3bcdd12e34694a6",
+          "secondSignature": null,
+          "currentReviewedSignature": "307e63021029b277f4d79244425fbb2bd0b9ccfd58151b13ef3c5902d52bb94c",
+          "currentSecondSignature": "307e63021029b277f4d79244425fbb2bd0b9ccfd58151b13ef3c5902d52bb94c"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0519|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "legacy.en.0519|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "legacy.sr.0519|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "subject.job.baker.de|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "subject.job.baker.es|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "subject.job.baker.zh-Hans|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "subject.job.baker.ja|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "subject.job.baker.ko|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "subject.job.baker.fr|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "subject.job.baker.fi|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "legacy.sr.0457|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          },
+          {
+            "key": "extension.fr.en.0457|en",
+            "before": {
+              "hint": "Bakes bread and cakes.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            },
+            "after": {
+              "hint": "A person who makes bread, cakes and other baked foods.",
+              "vagueHint": "The dough rises before the loaves go into the oven."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0524:direct",
+        "entryId": "legacy.en.0524",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": ":16",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Takes care of teeth.",
+        "next": "A health professional who examines and treats teeth and gums.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/209/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "entryId": "legacy.en.0524",
+          "language": "en",
+          "answer": "DENTIST",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": "easy",
+          "answer": "DENTIST"
+        },
+        "counterpartBefore": {
+          "hint": "Takes care of teeth.",
+          "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+        },
+        "counterpartAfter": {
+          "hint": "A health professional who examines and treats teeth and gums.",
+          "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next, current source and existing adapter verified. No new authorship. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/209",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "May use a small mirror to spot a cavity in a back tooth.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "03e01131b4fec297ce1076bbe91c5fdedf6a34644bfcea268580b8fcee6c13cd",
+          "secondSignature": null,
+          "currentReviewedSignature": "d3de9b73e07ab30b6e20273eaf92b4ea16c30bfbf833ff94563d2d915d6bab68",
+          "currentSecondSignature": "d3de9b73e07ab30b6e20273eaf92b4ea16c30bfbf833ff94563d2d915d6bab68"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0524|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "legacy.en.0524|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "legacy.sr.0524|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "subject.job.dentist.de|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "subject.job.dentist.es|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "subject.job.dentist.zh-Hans|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "subject.job.dentist.ja|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "subject.job.dentist.ko|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "subject.job.dentist.fr|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          },
+          {
+            "key": "subject.job.dentist.fi|en",
+            "before": {
+              "hint": "Takes care of teeth.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            },
+            "after": {
+              "hint": "A health professional who examines and treats teeth and gums.",
+              "vagueHint": "May use a small mirror to spot a cavity in a back tooth."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0534:direct",
+        "entryId": "legacy.en.0534",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": ":16",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Draws and plans buildings",
+        "next": "A professional who designs buildings and prepares plans for how they will be built.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/291/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "entryId": "legacy.en.0534",
+          "language": "en",
+          "answer": "ARCHITECT",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": "hard",
+          "answer": "ARCHITECT"
+        },
+        "counterpartBefore": {
+          "hint": "Draws and plans buildings",
+          "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+        },
+        "counterpartAfter": {
+          "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+          "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next, current source and existing adapter verified. No new authorship. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/291",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "Rooms, doors and stairs must fit together on the plans before construction starts.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "cffcf69f6cf5b3eebbfe4585a5cbeaeaf31795b7f7a7119435e48f7318cba70a",
+          "secondSignature": null,
+          "currentReviewedSignature": "cffcf69f6cf5b3eebbfe4585a5cbeaeaf31795b7f7a7119435e48f7318cba70a",
+          "currentSecondSignature": "cffcf69f6cf5b3eebbfe4585a5cbeaeaf31795b7f7a7119435e48f7318cba70a"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0534|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "legacy.en.0534|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "legacy.sr.0534|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "subject.job.architect.de|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "subject.job.architect.es|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "subject.job.architect.zh-Hans|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "subject.job.architect.ja|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "subject.job.architect.ko|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "subject.job.architect.fr|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          },
+          {
+            "key": "subject.job.architect.fi|en",
+            "before": {
+              "hint": "Draws and plans buildings",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            },
+            "after": {
+              "hint": "A professional who designs buildings and prepares plans for how they will be built.",
+              "vagueHint": "Rooms, doors and stairs must fit together on the plans before construction starts."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0540:direct",
+        "entryId": "legacy.en.0540",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": ":16",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Writes code for computers",
+        "next": "A person who writes and tests computer code to make software work.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/296/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "entryId": "legacy.en.0540",
+          "language": "en",
+          "answer": "PROGRAMMER",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": "hard",
+          "answer": "PROGRAMMER"
+        },
+        "counterpartBefore": {
+          "hint": "Writes code for computers",
+          "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+        },
+        "counterpartAfter": {
+          "hint": "A person who writes and tests computer code to make software work.",
+          "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+        },
+        "status": "hold-not-approved",
+        "rationale": "#46 has a different companion vague clue for this same stable ID; coordinate exact intended pair/old signature before materialization; no rewritten clue.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/296",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "Writes instructions and looks for bugs so that an app can work.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "2bb1657c34342cbcc0b8147b87acf45d3dcd4409471335359545b28322c4fbfa",
+          "secondSignature": null,
+          "currentReviewedSignature": "138521b2399e9e02c8f6f07a1f835c79565e7913220deed149c7df3010a6ac4a",
+          "currentSecondSignature": "138521b2399e9e02c8f6f07a1f835c79565e7913220deed149c7df3010a6ac4a"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0540|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "legacy.en.0540|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "legacy.sr.0540|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "subject.job.programmer.de|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "subject.job.programmer.es|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "subject.job.programmer.zh-Hans|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "subject.job.programmer.ja|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "subject.job.programmer.ko|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "subject.job.programmer.fr|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          },
+          {
+            "key": "subject.job.programmer.fi|en",
+            "before": {
+              "hint": "Writes code for computers",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            },
+            "after": {
+              "hint": "A person who writes and tests computer code to make software work.",
+              "vagueHint": "A button in the app does the wrong thing, so this person investigates the instructions behind it."
+            }
+          }
+        ]
+      }
+    ],
+    "selectedIds": [
+      "legacy.en.0519:direct",
+      "legacy.en.0524:direct",
+      "legacy.en.0534:direct"
+    ],
+    "heldIds": [
+      "legacy.en.0540:direct"
+    ],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 728,
+      "uniqueRelevantJsonBlobsRead": 478,
+      "exactTargetNextDuplicates": 0,
+      "oldPR46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "scope": "Exact stable entryId + field + desired value; #46 old signatures/rows not to be adopted wholesale; reconcile older signature/metadata and recheck all reservations before materializing. No new branch or queue."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 7,
+      "rawEntries": 75,
+      "correctionRows": 63,
+      "lookupCount": 720,
+      "selectedTogether": {
+        "result": "PASS",
+        "changedLookups": 35,
+        "sv": 3,
+        "en": 32,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "selected": [
+          "legacy.en.0519",
+          "legacy.en.0524",
+          "legacy.en.0534",
+          "legacy.sv.0114",
+          "legacy.sv.0116",
+          "legacy.sv.0117"
+        ]
+      },
+      "individualLookupChanges": [
+        {
+          "id": "legacy.en.0519",
+          "count": 12,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0524",
+          "count": 10,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0534",
+          "count": 10,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0540",
+          "count": 10,
+          "language": "en"
+        }
+      ],
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "exactBaseBytesVerified": true,
+      "fullQA": false,
+      "liveVerified": false,
+      "limitations": "Scoped local adapter/lookup only. No full build or QA; EN historical companions are prepared exact byte deltas, full receiver build must prove source/metadata signature compatibility and runtime mappings."
+    },
+    "handoff": "Only existing release owner :00, current #731/#794 sequence B1 A/B/C, design/#798 reservation/priority per 8011178581. #793 archive, not receiver. No activation or new PR/QA. Exact base, predecessor packages, #761 and #46 dedup, full build/history, proper GitHub QA, explicit owner approval and actual Cloudflare receipt required. No competing release.",
+    "media": {
+      "text": "Existing clue reviewed",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration, existing voice mapping must be verified by recipient",
+      "elevenLabs": "Not required for clue-only change",
+      "design": "Not required; shared routes unchanged"
+    },
+    "next": "B20 existing ref drafts/clues/en/clue-en-b20-20261222; legacy.en.0530, .0517, .0522, .0523; B17/B18 first for release.",
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/danish-19.json",
+        "baseBlob": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+        "preparedBlob": "f5705e7bcd0f0975871b591afca0e0d9e7d93703",
+        "changes": [
+          {
+            "p": "/entries/3/pairs/en/hint",
+            "a": "Bakes bread and cakes.",
+            "b": "A person who makes bread, cakes and other baked foods."
+          },
+          {
+            "p": "/entries/8/pairs/en/hint",
+            "a": "Takes care of teeth.",
+            "b": "A health professional who examines and treats teeth and gums."
+          },
+          {
+            "p": "/entries/17/pairs/en/hint",
+            "a": "Draws and plans buildings.",
+            "b": "A professional who designs buildings and prepares plans for how they will be built."
+          }
+        ],
+        "originalSource": "634c53ea1ee519849826ab51bce0c63e1f47dbd7",
+        "originalNext": "e9f726eb687da53127491508e450716c8c265fb0"
+      },
+      {
+        "path": "content/source/danish-75.json",
+        "baseBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+        "preparedBlob": "4128e441afcfb0c97aa9fc1c43ab0b16a7ba546f",
+        "changes": [
+          {
+            "p": "/rows/13/sourceHint",
+            "a": "Bakes bread and cakes.",
+            "b": "A person who makes bread, cakes and other baked foods."
+          },
+          {
+            "p": "/rows/87/sourceHint",
+            "a": "Takes care of teeth.",
+            "b": "A health professional who examines and treats teeth and gums."
+          }
+        ],
+        "originalSource": "38472739169afc9acd91faab8538b75bed051d19",
+        "originalNext": "4c2b60b410db42bb509ee31ca9fe603ed9394ee3"
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "baseBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "preparedBlob": "832faa8132d7eba54308016f135c43ba99e04e83",
+        "changes": [
+          {
+            "p": "/existingEnglishClueEdits/191/hint",
+            "a": "Bakes bread and cakes.",
+            "b": "A person who makes bread, cakes and other baked foods."
+          },
+          {
+            "p": "/existingEnglishClueEdits/194/hint",
+            "a": "Takes care of teeth.",
+            "b": "A health professional who examines and treats teeth and gums."
+          }
+        ],
+        "originalSource": "a83740a096ea142dd87278c62d8d7b0b588a39ea",
+        "originalNext": "7d0b8eb62cabab6a88479925a93f58c4b83ffd6f"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "preparedBlob": "b16b1dc900761b7b9d25d99ef56caaf8db9cb888",
+        "changes": [
+          {
+            "p": "/209/hint",
+            "a": "Takes care of teeth.",
+            "b": "A health professional who examines and treats teeth and gums."
+          },
+          {
+            "p": "/279/hint",
+            "a": "Bakes bread and cakes.",
+            "b": "A person who makes bread, cakes and other baked foods."
+          },
+          {
+            "p": "/291/hint",
+            "a": "Draws and plans buildings",
+            "b": "A professional who designs buildings and prepares plans for how they will be built."
+          }
+        ],
+        "originalSource": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+        "originalNext": "80dfa634a12cabab33e012355af36ca14b049305"
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "baseBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "preparedBlob": "b61e9a4744fff2e5fcff0a71f89f6884bd09cf0f",
+        "changes": [
+          {
+            "p": "/rows/19/hintTranslations/en/hint",
+            "a": "Bakes bread and cakes.",
+            "b": "A person who makes bread, cakes and other baked foods."
+          },
+          {
+            "p": "/rows/24/hintTranslations/en/hint",
+            "a": "Takes care of teeth.",
+            "b": "A health professional who examines and treats teeth and gums."
+          }
+        ],
+        "originalSource": "33316bf26afedc151d601f25e424d4600575f510",
+        "originalNext": "b4fa2b7018fbd26be04c1bf5e3ae8e741b2b23fc"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "ee9f566bb6ccf07c4bc811f656091028d0d60bfb",
+        "changes": [
+          {
+            "p": "/entries/49",
+            "b": {
+              "entryId": "legacy.en.0519",
+              "previous": {
+                "reviewedEntrySignatures": "307e63021029b277f4d79244425fbb2bd0b9ccfd58151b13ef3c5902d52bb94c",
+                "secondReviewSignatures": "307e63021029b277f4d79244425fbb2bd0b9ccfd58151b13ef3c5902d52bb94c"
+              },
+              "current": "63c502d5afcf23547ee98a97bb4f6f48c0f66041e3e5a7bf4043c98bc0b2ac60",
+              "historicalComparisonSignature": "307e63021029b277f4d79244425fbb2bd0b9ccfd58151b13ef3c5902d52bb94c",
+              "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av en person som gör bröd, kakor och andra bakverk; situationen med deg och ugn behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/101"
+          },
+          {
+            "p": "/entries/50",
+            "b": {
+              "entryId": "legacy.en.0524",
+              "previous": {
+                "reviewedEntrySignatures": "d3de9b73e07ab30b6e20273eaf92b4ea16c30bfbf833ff94563d2d915d6bab68",
+                "secondReviewSignatures": "d3de9b73e07ab30b6e20273eaf92b4ea16c30bfbf833ff94563d2d915d6bab68"
+              },
+              "current": "5355d478918cebe909adbd0c13e13174e58234bf3855ffd4265f9a7a070955f8",
+              "historicalComparisonSignature": "d3de9b73e07ab30b6e20273eaf92b4ea16c30bfbf833ff94563d2d915d6bab68",
+              "decision": "Ersätter den allmänna omsorgsfrasen med en fullständig direktdefinition av en vårdyrkesperson som undersöker och behandlar tänder och tandkött; spegel- och hålsituationen behålls."
+            },
+            "historicalPath": "/entries/102"
+          },
+          {
+            "p": "/entries/51",
+            "b": {
+              "entryId": "legacy.en.0534",
+              "previous": {
+                "reviewedEntrySignatures": "cffcf69f6cf5b3eebbfe4585a5cbeaeaf31795b7f7a7119435e48f7318cba70a",
+                "secondReviewSignatures": "cffcf69f6cf5b3eebbfe4585a5cbeaeaf31795b7f7a7119435e48f7318cba70a"
+              },
+              "current": "b97849bd14b86111add601543c7c93279327fb19ffd3f1ea3f3c69f79e6268fa",
+              "historicalComparisonSignature": "cffcf69f6cf5b3eebbfe4585a5cbeaeaf31795b7f7a7119435e48f7318cba70a",
+              "decision": "Ersätter ritfragmentet med en fullständig yrkesdefinition av en person som utformar byggnader och tar fram planer för hur de ska byggas; den separata plansituationen behålls."
+            },
+            "historicalPath": "/entries/103"
+          }
+        ],
+        "originalSource": "44105aaba1529f1f71ba9eb5d9af0ae638c5ab1d",
+        "originalNext": "045fc4279798827751ddc291f741f0a45607da50"
+      },
+      {
+        "path": "src/content/reviews/finnish-continuation-04-2026-11-06.json",
+        "baseBlob": "144f006d02b909d9e2f67a14036d5c43d2e3f931",
+        "preparedBlob": "79ef83cea0db608ff0e8a244636a79e494eee9b3",
+        "changes": [
+          {
+            "p": "/patches/legacy.sr.0457/changes/hintTranslations/en/hint",
+            "a": "Bakes bread and cakes.",
+            "b": "A person who makes bread, cakes and other baked foods."
+          },
+          {
+            "p": "/patches/extension.fr.en.0457/changes/hintTranslations/en/hint",
+            "a": "Bakes bread and cakes.",
+            "b": "A person who makes bread, cakes and other baked foods."
+          }
+        ],
+        "originalSource": "ef57f85a74a5d29f96eb77c753b1bcba447434bf",
+        "originalNext": "5b7806715631500d9fc0fd326242940bd8cf43c4"
+      }
+    ],
+    "historicalSourceEvidence": {
+      "journal": 7799929765,
+      "originalBase": "3d696f103cd18f8578433ba8c5d0cfc5f31ef4aa",
+      "originalHead": "d8c3f67a8b4d86066ac4bbce147d30805d20d4a3",
+      "originalSourceFiles": [
+        {
+          "path": "content/source/danish-19.json",
+          "previousBlob": "634c53ea1ee519849826ab51bce0c63e1f47dbd7",
+          "historicalHeadBlob": "e9f726eb687da53127491508e450716c8c265fb0"
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "previousBlob": "38472739169afc9acd91faab8538b75bed051d19",
+          "historicalHeadBlob": "4c2b60b410db42bb509ee31ca9fe603ed9394ee3"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "previousBlob": "a83740a096ea142dd87278c62d8d7b0b588a39ea",
+          "historicalHeadBlob": "7d0b8eb62cabab6a88479925a93f58c4b83ffd6f"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "previousBlob": "b89542b5f86bb5d27d458fbf1f9f0e64b702fdcf",
+          "historicalHeadBlob": "80dfa634a12cabab33e012355af36ca14b049305"
+        },
+        {
+          "path": "content/source/icelandic-15.json",
+          "previousBlob": "33316bf26afedc151d601f25e424d4600575f510",
+          "historicalHeadBlob": "b4fa2b7018fbd26be04c1bf5e3ae8e741b2b23fc"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "previousBlob": "44105aaba1529f1f71ba9eb5d9af0ae638c5ab1d",
+          "historicalHeadBlob": "045fc4279798827751ddc291f741f0a45607da50"
+        },
+        {
+          "path": "src/content/reviews/finnish-continuation-04-2026-11-06.json",
+          "previousBlob": "ef57f85a74a5d29f96eb77c753b1bcba447434bf",
+          "historicalHeadBlob": "5b7806715631500d9fc0fd326242940bd8cf43c4"
+        }
+      ],
+      "signatureValidation": {
+        "decisionsPath": "content/source/existing-review-decisions.json",
+        "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+        "exactCurrentPreviousMatches": 4,
+        "recomputeSuccessorInFullBuild": true
+      },
+      "supportVariantIds": [
+        {
+          "entryId": "legacy.sr.0457",
+          "supportCluesFromEntryId": "legacy.sr.0519"
+        },
+        {
+          "entryId": "extension.fr.en.0457",
+          "supportCluesFromEntryId": "subject.job.baker.fr"
+        }
+      ]
+    },
+    "counts": {
+      "checked": 4,
+      "conditional": 3,
+      "hold": 1,
+      "allPackageConditional": 3,
+      "allPackageHeld": 1,
+      "allPackageUnchecked": 0,
+      "addedNewContent": 0,
+      "intake": 0,
+      "live": 0
+    }
+  },
+  "next": "B20 existing ref drafts/clues/en/clue-en-b20-20261222; legacy.en.0530, .0517, .0522, .0523; B17/B18 first for release."
 }
