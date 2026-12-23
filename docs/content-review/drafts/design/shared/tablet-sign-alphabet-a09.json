@@ -86,5 +86,136 @@
     "coordinated": "Test source inspected; no new run, exact 25% baseline acceptance unresolved",
     "live": "not verified"
   },
-  "handoff": "Existing #759 coordinated stream only; central owner must resolve measured baseline and run exact targeted/full QA when WIP allows. Reference archive, not release queue or runtime source."
+  "handoff": "Existing #759 coordinated stream only; central owner must resolve measured baseline and run exact targeted/full QA when WIP allows. Reference archive, not release queue or runtime source.",
+  "manualDelivery20261223": {
+    "date": "2026-12-23",
+    "requestedBy": "Joakim",
+    "request": "Manuell publicering av de redan beställda designändringarna, rätt märkning och placering, så snart ordinarie säkerhetsgrindar tillåter.",
+    "priority": "high",
+    "type": "design",
+    "language": "shared",
+    "owner": ":30",
+    "centralJournal": 731,
+    "introductionGate": 794,
+    "activeB1FixPR": 799,
+    "publication": "existing central release chain only; no direct main or duplicate release",
+    "status": "requested; not approved for activation; no new runtime QA",
+    "activationApproved": false,
+    "entryIds": [
+      "A06",
+      "A07",
+      "A08",
+      "A09"
+    ],
+    "linkedPr": 759,
+    "verifiedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "actualOriginalHead": "f9f1eb3bee8dd75d4f9800d5bd9f028a337f5feb",
+    "mainSourceHunkChecks": [
+      {
+        "path": "e2e/hand-alphabet-menu.spec.ts",
+        "mainBlob": "9b75339c0bd43e7b9d9b4739519e0d7fbf818887",
+        "hunks": [
+          {
+            "header": "@@ -108,3 +108,49 @@ for (const viewport of [",
+            "exactMatches": 1
+          }
+        ]
+      },
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "mainBlob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+        "hunks": [
+          {
+            "header": "@@ -572,6 +572,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur",
+            "exactMatches": 1
+          },
+          {
+            "header": "@@ -1403,7 +1413,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur",
+            "exactMatches": 1
+          },
+          {
+            "header": "@@ -1790,7 +1800,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur",
+            "exactMatches": 1
+          },
+          {
+            "header": "@@ -2031,6 +2046,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur",
+            "exactMatches": 1
+          },
+          {
+            "header": "@@ -2047,9 +2063,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur",
+            "exactMatches": 1
+          }
+        ]
+      },
+      {
+        "path": "src/components/ToddlerDragDrop.tsx",
+        "mainBlob": "5f066f2af5891a936778c2803350f76a04f567ea",
+        "hunks": [
+          {
+            "header": "@@ -13,6 +13,7 @@ import type { LetterSize, RowCount, KeyboardLayout } from \"./Keyboard\";",
+            "exactMatches": 1
+          },
+          {
+            "header": "@@ -59,7 +60,7 @@ const sizeClasses = {",
+            "exactMatches": 1
+          },
+          {
+            "header": "@@ -220,11 +221,10 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL",
+            "exactMatches": 1
+          },
+          {
+            "header": "@@ -265,8 +265,11 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, word, guessedL",
+            "exactMatches": 1
+          }
+        ]
+      },
+      {
+        "path": "src/index.css",
+        "mainBlob": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+        "hunks": [
+          {
+            "header": "@@ -2589,3 +2589,71 @@ button.round-graphite:hover { background: #373841; color: white; }",
+            "exactMatches": 1
+          }
+        ]
+      }
+    ],
+    "coordinatedExactHead": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+    "coordinatedFiles": [
+      {
+        "path": "e2e/handAlphabetTablet.spec.ts",
+        "blob": "6f6e3a151c7e9f9af6941f15cfc46625fd96241c"
+      },
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "101660e3205f3070c2968da160e74e30f15d075b"
+      },
+      {
+        "path": "src/components/ToddlerDragDrop.tsx",
+        "blob": "fb98b441c9b6e4cb3b139ee6aa56b019547c663e"
+      },
+      {
+        "path": "src/index.css",
+        "blob": "0b52b032115ade7b4bf9b68b2b34371a4b093d56"
+      },
+      {
+        "path": "src/test/handAlphabetTabletTarget.test.tsx",
+        "blob": "800bf8c0083434525956baaa56cd6e5130c06099"
+      }
+    ],
+    "wordDisplay": {
+      "path": "src/components/WordDisplay.tsx",
+      "blob": "802db5dce0ee927ea06859930eb8ce4c9a74c496",
+      "empty": "?",
+      "filled": "correct letter in same well"
+    },
+    "acceptanceClarification": [
+      "Teckenbild till vänster, frågetecken-/bokstavs-/dropruta i ETT gemensamt verkligt mittmål, blomma till höger; samma fria kant-till-kant-avstånd och oförändrad visuell placering när ? ersätts med bokstav efter tryck eller släpp.",
+      "Gäller båda inmatningssätten och stående/liggande iPad, även helskärm. Kontrollera övriga viewport och gemensamma huvud/Dela/sv-en-vägar utan att ändra orelaterade flöden.",
+      "Dra-och-släpp-rutan: 75 % av faktiskt uppmätt tidigare bredd och höjd; originalutkastets 36×42/42×48 px är ett källdelta, inte ny uppmätt acceptans. Samma storlek och läge i tangentbordsläge. Frigjort utrymme för större tangentbord och bokstäver; alla 29 knappar.",
+      "Testa att endast en ruta finns, ? syns före svar, korrekt bokstav ersätter ? i samma mål vid klick och faktisk drop; felaktig bokstav ska inte fylla målet. Mät de faktiska kanterna och de ursprungliga dimensionerna i normal-/fullscreenläge."
+    ],
+    "concreteHold": "Current #759 CSS uses clamp(96px,17vw,138px) / clamp(96px,13vw,138px); test compares target width to 80% of image width, not 75% of prior drop target. Original 4-file patch contexts are uniquely present (11/11), but no app/browser QA; coordinated implementation must be size-corrected and tested rather than blind merge.",
+    "releaseScope": "Reuse only the unique layout deltas in existing #759 stream, not unrelated QR/sharing changes just because they share the PR; preserve all other existing work; no duplicate implementation or concurrent PR while #799/B1 is active."
+  }
 }
