@@ -7,7 +7,7 @@
   "mode": "alla-ord",
   "role": ":16",
   "rotation": "Svenska/Engelska",
-  "status": "draft-not-approved",
+  "status": "hold-exact-duplicate-reference-only",
   "activationApproved": false,
   "base": {
     "ref": "main",
@@ -370,5 +370,56 @@
   "provenance": {
     "kind": "recovered-authored-editorial-draft-after-history-dedup",
     "note": "Storage-only exact handoff. This file is not owner approval, runtime source, a pull request, a release-queue entry, a merge or publication instruction. #793 currently lacks general source-JSON/history promotion."
+  },
+  "originalStatus": "draft-not-approved",
+  "type": "clues",
+  "recoveryCheckpoint20261223T1416": {
+    "scheduledLocal": "2026-12-23T14:16:00+01:00",
+    "role": ":16",
+    "language": "sv",
+    "type": "clues",
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "originalRef": {
+      "ref": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+      "head": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+      "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+      "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json"
+    },
+    "canonicalReference": {
+      "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+      "head": "e2dadb848015d6b8fdc26f8508e2974c6ff25272",
+      "blob": "e01d05494e8983fcaa2ed67af04578417b52bc6c",
+      "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+    },
+    "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+    "exactDuplicateFields": [
+      "legacy.sv.0470:hint",
+      "legacy.sv.0471:hint",
+      "legacy.sv.0473:hint",
+      "legacy.sv.0474:vagueHint",
+      "legacy.sv.0476:vagueHint",
+      "legacy.sv.0477:hint",
+      "legacy.sv.0479:hint",
+      "legacy.sv.0479:vagueHint",
+      "legacy.sv.0480:hint",
+      "legacy.sv.0481:vagueHint",
+      "legacy.sv.0482:hint",
+      "legacy.sv.0482:vagueHint",
+      "legacy.sv.0483:hint",
+      "legacy.sv.0483:vagueHint",
+      "legacy.sv.0484:hint",
+      "legacy.sv.0484:vagueHint",
+      "legacy.sv.0485:hint",
+      "legacy.sv.0485:vagueHint"
+    ],
+    "verification": "All 18 original entries match existing B22 exactly on stable entryId, field, operation, previous and next. Original entries preserved for history, not separate intake/materialization. Existing B22 changes carry 6 conditionally prepared and 12 pair-reconciliation hold fields with current source proof and test.",
+    "status": "Historical duplicate/reference only; zero independent changes; never materialize from this branch in addition to B22.",
+    "countAsNew": 0,
+    "activeIntakeReady": 0,
+    "liveVerified": 0,
+    "journalCheckedThrough": 7994390952
   }
 }
